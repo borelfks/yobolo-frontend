@@ -724,7 +724,10 @@
       "principales": "Nos principales filières",
       "actualite": "Actualité",
       "photo": "Photo de {{nom}}",
-      "voirPlus": "Voir plus"
+      "voirPlus": "Voir plus",
+      "atoutsPlus_one": "Voir l’autre point fort",
+      "atoutsPlus_other": "Voir les {{count}} autres points forts",
+      "atoutsMoins": "Voir moins"
     },
     "formations": {
       "titre": "Nos formations ({{n}})",

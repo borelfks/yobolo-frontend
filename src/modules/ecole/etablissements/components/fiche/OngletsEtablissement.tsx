@@ -91,6 +91,9 @@ function Actualite({ id, petite }: { id: string; petite?: boolean }) {
   )
 }
 
+/** Le nombre de points forts montrés d'emblée dans la carte Présentation. */
+const ATOUTS_MONTRES = 6
+
 /* --- 1. Aperçu -------------------------------------------------------------- */
 
 /** Onglet « Aperçu » : vidéo de présentation, présentation, informations clés, principales filières, actualité. */
@@ -103,6 +106,9 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
   const [vue, setVue] = useState<number | null>(null)
   const principales = principalesFilieres(formations)
   const atouts = (e.atouts ?? []).filter((a) => a.trim())
+  // Beaucoup de points forts : les 6 premiers, puis « Voir les N autres » (la carte ne s'allonge pas sans fin).
+  const [tousLesAtouts, setTousLesAtouts] = useState(false)
+  const atoutsMontres = tousLesAtouts ? atouts : atouts.slice(0, ATOUTS_MONTRES)
   const diplomes = [...new Set(formations.map((f) => f.diplome))]
   const nomMedia = t(media?.video ? 'fiche.apercu.video' : 'fiche.apercu.photo', { nom: e.sigle || e.nom })
   return (
@@ -124,13 +130,18 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
           <p className="text-sm leading-relaxed [overflow-wrap:anywhere] text-foreground-soft">{e.description}</p>
           {atouts.length > 0 && (
             <ul className={cn('grid gap-2', atouts.length > 3 && 'lg:grid-cols-2 lg:gap-x-4')}>
-              {atouts.map((a) => (
-                <li key={a} className="flex min-w-0 items-start gap-2.5 text-sm font-semibold [overflow-wrap:anywhere] text-foreground">
+              {atoutsMontres.map((a, i) => (
+                <li key={`${i}-${a}`} className="flex min-w-0 items-start gap-2.5 text-sm font-semibold [overflow-wrap:anywhere] text-foreground">
                   <CircleCheck className="mt-px size-[18px] shrink-0 fill-success text-card" aria-hidden />
                   <span className="min-w-0">{a}</span>
                 </li>
               ))}
             </ul>
+          )}
+          {atouts.length > ATOUTS_MONTRES && (
+            <Button variant="link" size="sm" className="h-auto self-start p-0 text-meta font-bold" aria-expanded={tousLesAtouts} onClick={() => setTousLesAtouts((v) => !v)}>
+              {tousLesAtouts ? t('fiche.apercu.atoutsMoins') : t('fiche.apercu.atoutsPlus', { count: atouts.length - ATOUTS_MONTRES })}
+            </Button>
           )}
         </div>
       </Carte>

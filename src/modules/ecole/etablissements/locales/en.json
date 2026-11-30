@@ -724,7 +724,10 @@
       "principales": "Our main fields of study",
       "actualite": "News",
       "photo": "{{nom}} photo",
-      "voirPlus": "See more"
+      "voirPlus": "See more",
+      "atoutsPlus_one": "See the other strength",
+      "atoutsPlus_other": "See the {{count}} other strengths",
+      "atoutsMoins": "See less"
     },
     "formations": {
       "titre": "Our programmes ({{n}})",
