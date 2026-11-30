@@ -32,6 +32,7 @@
   --color-track: #dde3ee; /* barre d'étapes et jauge du mot de passe non remplies */
   --color-footer-foreground: #c9d3e6; /* texte du pied de page (fond bleu nuit) */
   --color-overlay: rgb(11 27 63 / 0.45); /* fond des fenêtres */
+  --color-noir: #000000; /* fond de la visionneuse plein écran (à 80 % : la page reste devinée derrière) */
 
   /* --- Bordures et champs -------------------------------------------------- */
   --color-border: #e0e4ec; /* cartes, séparateurs */
