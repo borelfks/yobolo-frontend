@@ -488,8 +488,10 @@ export type DemandeAssistance = {
   sujet: string
   message: string
   envoyeeLe: string
-  /** « Envoyée » à l'arrivée, « En cours » quand l'équipe s'en occupe, « Traitée » une fois répondue. */
+  /** « Envoyée » à l'arrivée (« Nouvelle »), « En cours » dès qu'un membre de l'équipe l'a ouverte (« Lue »), « Traitée » une fois répondue. */
   statut: 'Envoyée' | 'En cours' | 'Traitée'
+  /** Le membre de l'équipe qui l'a ouverte le premier (ou rouverte). */
+  luePar?: string
   /** Le nom et l'e-mail ou le téléphone saisis (visiteur compris). */
   nom?: string
   contact?: string
