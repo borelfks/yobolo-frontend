@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { useNavigate, useParams } from '@tanstack/react-router'
+import { Navigate, useNavigate, useParams } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { Trans, useTranslation } from 'react-i18next'
 import { Sparkles } from 'lucide-react'
@@ -32,6 +32,12 @@ const DUREES = ['3', '6', '9', '12', '18', '24', '36']
 const MODES = ['Jour', 'Soir'] as const
 const CLES_MODES = { Jour: 'jour', Soir: 'soir' } as const
 const SANS_OPTION = 'aucune'
+/** Les onglets du formulaire (segment de l'adresse) ; le premier n'a pas de segment. */
+const ONGLETS = ['', 'presentation', 'admission'] as const
+type Onglet = (typeof ONGLETS)[number]
+const CLES_ONGLETS = { '': 'general', presentation: 'presentation', admission: 'admission' } as const
+/** L'onglet de chaque champ obligatoire : après un essai d'enregistrement, on ouvre celui de la première erreur. */
+const ONGLET_DU_CHAMP: Record<string, Onglet> = { diplome: '', specialite: '', duree: '', dateLimite: '', rentree: '', modes: '', description: 'presentation' }
 const DATE_LONGUE = 'longueSimple' as const
 
 /** L'heure d'enregistrement (ISO). */
@@ -40,19 +46,28 @@ const maintenant = () => new Date().toISOString()
 /** 4.2 Créer (ou modifier) une formation : nomenclature en cascade, nom composé, organisation, description. */
 export function CreerFormation() {
   const { t } = useTranslation('pro', { keyPrefix: 'creer' })
-  const { id } = useParams({ strict: false })
+  const { id, tab = '' } = useParams({ strict: false })
+  const onglet: Onglet = ONGLETS.find((o) => o === tab) ?? ''
   const titre = id ? t('titreModifier') : t('titre')
+  const adresse = (o: Onglet) => (id ? ROUTES.pro.editTraining(id, o || undefined) : ROUTES.pro.newTrainingTab(o || undefined))
+  // Un segment inconnu ramène au premier onglet.
+  if (tab !== onglet) return <Navigate to={adresse('')} replace />
   return (
     <div className="flex flex-col gap-2">
-      <EntetePro miettes={[{ label: t('miette'), to: ROUTES.pro.trainings }, { label: titre }]} titre={titre} sousTitre={id ? t('sousTitreModifier') : t('sousTitre')} />
+      <EntetePro
+        miettes={[{ label: t('miette'), to: ROUTES.pro.trainings }, { label: titre, to: onglet ? adresse('') : undefined }, ...(onglet ? [{ label: t(`onglets.${CLES_ONGLETS[onglet]}`) }] : [])]}
+        titre={titre}
+        sousTitre={id ? t('sousTitreModifier') : t('sousTitre')}
+        onglets={ONGLETS.map((o) => ({ label: t(`onglets.${CLES_ONGLETS[o]}`), to: adresse(o) }))}
+      />
       <ChargementDonnees fallback={<SquelettePro cartes={3} colonne entete={false} />}>
-        <FormulaireFormation key={id ?? 'nouvelle'} id={id} />
+        <FormulaireFormation key={id ?? 'nouvelle'} id={id} onglet={onglet} adresse={adresse} />
       </ChargementDonnees>
     </div>
   )
 }
 
-function FormulaireFormation({ id }: { id?: string }) {
+function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Onglet; adresse: (o: Onglet) => string }) {
   const { t } = useTranslation('pro', { keyPrefix: 'creer' })
   const { t: tp } = useTranslation('pro')
   const uid = useId()
@@ -196,7 +211,12 @@ function FormulaireFormation({ id }: { id?: string }) {
       if (description.trim().length < 10) e.description = t('erreurs.description')
     }
     setErreurs(e)
-    if (Object.keys(e).length > 0) return void toast.error(t('erreurs.corriger'))
+    if (Object.keys(e).length > 0) {
+      // Les erreurs sont peut-être dans un autre onglet : on ouvre celui de la première.
+      const ouvrir = Object.keys(e).map((c) => ONGLET_DU_CHAMP[c] ?? '')
+      if (!ouvrir.includes(onglet)) void navigate({ href: adresse(ouvrir[0] ?? '') })
+      return void toast.error(t('erreurs.corriger'))
+    }
     setEnCours(statut)
     try {
       await enregistrer(statut)
@@ -230,80 +250,92 @@ function FormulaireFormation({ id }: { id?: string }) {
             <span className="text-sm text-muted-foreground">{t('nom.vide')}</span>
           )}
         </section>
-        <CartePro titre={<TitreNumerote n={1}>{t('blocs.general')}</TitreNumerote>}>
-          <div className="grid gap-3.5 lg:grid-cols-2">
-            {liste('diplome', t('champs.diplome'), true, diplome, setDiplome, [{ choix: diplomes.map((d) => ({ value: d, label: d })) }], t('champs.choisir'))}
-            {liste('secteur', t('champs.secteur'), true, secteur, (v) => (setSecteur(v), setDomaine(''), setSpecialite(''), setOption('')), [{ choix: choix(enfants(undefined, 'secteur')) }], t('champs.choisir'))}
-            {liste('domaine', t('champs.domaine'), true, domaine, (v) => (setDomaine(v), setSpecialite(''), setOption('')), [{ choix: secteur ? choix(enfants(secteur, 'domaine')) : [] }], secteur ? t('champs.choisir') : t('champs.secteurDabord'))}
-            {liste('specialite', t('champs.specialite'), true, specialite, (v) => (setSpecialite(v), setOption('')), domaine ? enfants(domaine, 'filiere').map((f) => ({ titre: t('champs.groupeFiliere', { nom: f.nom }), choix: choix(enfants(f.id, 'specialite')) })) : [], domaine ? t('champs.choisir') : t('champs.domaineDabord'))}
-            {liste('option', t('champs.option'), false, option, (v) => setOption(v === SANS_OPTION ? '' : v), [{ choix: options.length ? [{ value: SANS_OPTION, label: t('champs.sansOption') }, ...options] : [] }], specialite && options.length === 0 ? t('champs.aucuneOption') : t('champs.facultatif'))}
-            {liste('niveau', t('champs.niveau'), true, niveau, (v) => setNiveau(NIVEAUX_CLES.find((l) => l === v) ?? 'bac'), [{ choix: NIVEAUX_CLES.map((l) => ({ value: l, label: t(`niveaux.${l}`) })) }], t('champs.choisir'))}
-          </div>
-        </CartePro>
-        <CartePro titre={<TitreNumerote n={2}>{t('blocs.organisation')}</TitreNumerote>}>
-          <div className="grid gap-3.5 lg:grid-cols-2">
-            <Champ id={`${uid}-duree`} label={t('champs.duree')} requis erreur={erreurs.duree}>
-              <ListeDeroulante id={`${uid}-duree`} valeur={duree} onChange={setDuree} placeholder={t('champs.choisir')} invalide={!!erreurs.duree} options={DUREES.map((d) => ({ value: d, label: libelleDuree(d) }))} />
-            </Champ>
-            <Champ id={`${uid}-date`} label={t('champs.dateLimite')} requis erreur={erreurs.dateLimite}>
-              <Input id={`${uid}-date`} type="date" value={dateLimite} onChange={(e) => setDateLimite(e.target.value)} aria-invalid={!!erreurs.dateLimite || undefined} />
-            </Champ>
-            <Champ id={`${uid}-rentree`} label={t('champs.rentree')} requis erreur={erreurs.rentree}>
-              <Input id={`${uid}-rentree`} type="date" value={rentree} onChange={(e) => setRentree(e.target.value)} aria-invalid={!!erreurs.rentree || undefined} />
-            </Champ>
-          </div>
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 text-sm font-bold text-foreground">
-              {t('champs.typeCours')} <span className="text-destructive">*</span>
-            </legend>
-            <ToggleGroup type="multiple" variant="outline" size="lg" value={modes} onValueChange={setModes} className="flex-wrap">
-              {MODES.map((m) => (
-                <ToggleGroupItem key={m} value={m}>
-                  {t(`modes.${CLES_MODES[m]}`)}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-            {erreurs.modes && <p className="text-xs font-semibold text-destructive">{erreurs.modes}</p>}
-          </fieldset>
-        </CartePro>
-        <CartePro titre={<TitreNumerote n={3}>{t('blocs.description')}</TitreNumerote>}>
-          <Champ id={`${uid}-desc`} label={t('champs.presentation')} requis erreur={erreurs.description}>
-            <Textarea id={`${uid}-desc`} rows={4} maxLength={300} value={description} onChange={(e) => setDescription(e.target.value)} aria-invalid={!!erreurs.description || undefined} />
-            <span className="text-right text-xs font-medium text-muted-foreground">{tp('profil.general.caracteres', { n: description.length, max: 300 })}</span>
-          </Champ>
-          <Champ id={`${uid}-photo`} label={t('champs.photo')} facultatif aide={t('champs.photoAide')}>
-            <div className="flex flex-wrap items-center gap-3.5">
-              <img src={photo ?? ecole.couverture ?? ecole.image} alt={t('champs.photo')} className="h-[100px] w-[160px] max-w-full shrink-0 rounded-md bg-muted object-cover" />
-              <span className="flex flex-wrap gap-2">
-                <BoutonFichier label={photo ? t('champs.remplacerPhoto') : t('champs.choisirPhoto')} accept="image/png,image/jpeg" onFichier={(f) => void choisirPhoto(f)} />
-                {photo && (
-                  <Button type="button" variant="ghost" size="sm" className="h-[34px] text-destructive hover:text-destructive" onClick={() => setPhoto(undefined)}>
-                    {t('champs.retirerPhoto')}
-                  </Button>
-                )}
-              </span>
-            </div>
-          </Champ>
-          <Champ id={`${uid}-objectifs`} label={t('champs.objectifs')} facultatif>
-            <ListeLibre id={`${uid}-objectifs`} valeurs={objectifs} onChange={setObjectifs} textes={{ aria: (n) => t('objectifs.aria', { n }), retirer: (n) => t('objectifs.retirer', { n }), ajouter: t('objectifs.ajouter'), exemple: t('objectifs.exemple') }} />
-          </Champ>
-        </CartePro>
-        <CartePro titre={<TitreNumerote n={4}>{t('blocs.admission')}</TitreNumerote>}>
-          <Champ id={`${uid}-selection`} label={t('champs.selection')} facultatif>
-            <Input id={`${uid}-selection`} value={selection} maxLength={120} placeholder={t('champs.selectionExemple')} onChange={(e) => setSelection(e.target.value)} />
-          </Champ>
-          <Champ id={`${uid}-pieces`} label={t('champs.pieces')} facultatif>
-            <ListeLibre id={`${uid}-pieces`} valeurs={pieces} onChange={setPieces} textes={{ aria: (n) => t('pieces.aria', { n }), retirer: (n) => t('pieces.retirer', { n }), ajouter: t('pieces.ajouter'), exemple: t('pieces.exemple') }} />
-          </Champ>
-        </CartePro>
-        <CartePro titre={<TitreNumerote n={5}>{t('blocs.programme')}</TitreNumerote>} description={t('programme.aide')}>
-          <EditeurProgramme id={`${uid}-programme`} semestres={semestres} onChange={setSemestres} />
-        </CartePro>
-        <CartePro titre={<TitreNumerote n={6}>{t('blocs.debouches')}</TitreNumerote>}>
-          <Champ id={`${uid}-debouches`} label={t('champs.debouches')} facultatif>
-            <ListeLibre id={`${uid}-debouches`} valeurs={debouches} onChange={setDebouches} textes={{ aria: (n) => t('debouches.aria', { n }), retirer: (n) => t('debouches.retirer', { n }), ajouter: t('debouches.ajouter'), exemple: t('debouches.exemple') }} />
-          </Champ>
-        </CartePro>
+        {onglet === '' && (
+          <>
+            <CartePro titre={<TitreNumerote n={1}>{t('blocs.general')}</TitreNumerote>}>
+              <div className="grid gap-3.5 lg:grid-cols-2">
+                {liste('diplome', t('champs.diplome'), true, diplome, setDiplome, [{ choix: diplomes.map((d) => ({ value: d, label: d })) }], t('champs.choisir'))}
+                {liste('secteur', t('champs.secteur'), true, secteur, (v) => (setSecteur(v), setDomaine(''), setSpecialite(''), setOption('')), [{ choix: choix(enfants(undefined, 'secteur')) }], t('champs.choisir'))}
+                {liste('domaine', t('champs.domaine'), true, domaine, (v) => (setDomaine(v), setSpecialite(''), setOption('')), [{ choix: secteur ? choix(enfants(secteur, 'domaine')) : [] }], secteur ? t('champs.choisir') : t('champs.secteurDabord'))}
+                {liste('specialite', t('champs.specialite'), true, specialite, (v) => (setSpecialite(v), setOption('')), domaine ? enfants(domaine, 'filiere').map((f) => ({ titre: t('champs.groupeFiliere', { nom: f.nom }), choix: choix(enfants(f.id, 'specialite')) })) : [], domaine ? t('champs.choisir') : t('champs.domaineDabord'))}
+                {liste('option', t('champs.option'), false, option, (v) => setOption(v === SANS_OPTION ? '' : v), [{ choix: options.length ? [{ value: SANS_OPTION, label: t('champs.sansOption') }, ...options] : [] }], specialite && options.length === 0 ? t('champs.aucuneOption') : t('champs.facultatif'))}
+                {liste('niveau', t('champs.niveau'), true, niveau, (v) => setNiveau(NIVEAUX_CLES.find((l) => l === v) ?? 'bac'), [{ choix: NIVEAUX_CLES.map((l) => ({ value: l, label: t(`niveaux.${l}`) })) }], t('champs.choisir'))}
+              </div>
+            </CartePro>
+            <CartePro titre={<TitreNumerote n={2}>{t('blocs.organisation')}</TitreNumerote>}>
+              <div className="grid gap-3.5 lg:grid-cols-2">
+                <Champ id={`${uid}-duree`} label={t('champs.duree')} requis erreur={erreurs.duree}>
+                  <ListeDeroulante id={`${uid}-duree`} valeur={duree} onChange={setDuree} placeholder={t('champs.choisir')} invalide={!!erreurs.duree} options={DUREES.map((d) => ({ value: d, label: libelleDuree(d) }))} />
+                </Champ>
+                <Champ id={`${uid}-date`} label={t('champs.dateLimite')} requis erreur={erreurs.dateLimite}>
+                  <Input id={`${uid}-date`} type="date" value={dateLimite} onChange={(e) => setDateLimite(e.target.value)} aria-invalid={!!erreurs.dateLimite || undefined} />
+                </Champ>
+                <Champ id={`${uid}-rentree`} label={t('champs.rentree')} requis erreur={erreurs.rentree}>
+                  <Input id={`${uid}-rentree`} type="date" value={rentree} onChange={(e) => setRentree(e.target.value)} aria-invalid={!!erreurs.rentree || undefined} />
+                </Champ>
+              </div>
+              <fieldset className="flex flex-col gap-2">
+                <legend className="mb-2 text-sm font-bold text-foreground">
+                  {t('champs.typeCours')} <span className="text-destructive">*</span>
+                </legend>
+                <ToggleGroup type="multiple" variant="outline" size="lg" value={modes} onValueChange={setModes} className="flex-wrap">
+                  {MODES.map((m) => (
+                    <ToggleGroupItem key={m} value={m}>
+                      {t(`modes.${CLES_MODES[m]}`)}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+                {erreurs.modes && <p className="text-xs font-semibold text-destructive">{erreurs.modes}</p>}
+              </fieldset>
+            </CartePro>
+          </>
+        )}
+        {onglet === 'presentation' && (
+          <>
+            <CartePro titre={<TitreNumerote n={3}>{t('blocs.description')}</TitreNumerote>}>
+              <Champ id={`${uid}-desc`} label={t('champs.presentation')} requis erreur={erreurs.description}>
+                <Textarea id={`${uid}-desc`} rows={4} maxLength={300} value={description} onChange={(e) => setDescription(e.target.value)} aria-invalid={!!erreurs.description || undefined} />
+                <span className="text-right text-xs font-medium text-muted-foreground">{tp('profil.general.caracteres', { n: description.length, max: 300 })}</span>
+              </Champ>
+              <Champ id={`${uid}-photo`} label={t('champs.photo')} facultatif aide={t('champs.photoAide')}>
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <img src={photo ?? ecole.couverture ?? ecole.image} alt={t('champs.photo')} className="h-[100px] w-[160px] max-w-full shrink-0 rounded-md bg-muted object-cover" />
+                  <span className="flex flex-wrap gap-2">
+                    <BoutonFichier label={photo ? t('champs.remplacerPhoto') : t('champs.choisirPhoto')} accept="image/png,image/jpeg" onFichier={(f) => void choisirPhoto(f)} />
+                    {photo && (
+                      <Button type="button" variant="ghost" size="sm" className="h-[34px] text-destructive hover:text-destructive" onClick={() => setPhoto(undefined)}>
+                        {t('champs.retirerPhoto')}
+                      </Button>
+                    )}
+                  </span>
+                </div>
+              </Champ>
+              <Champ id={`${uid}-objectifs`} label={t('champs.objectifs')} facultatif>
+                <ListeLibre id={`${uid}-objectifs`} valeurs={objectifs} onChange={setObjectifs} textes={{ aria: (n) => t('objectifs.aria', { n }), retirer: (n) => t('objectifs.retirer', { n }), ajouter: t('objectifs.ajouter'), exemple: t('objectifs.exemple') }} />
+              </Champ>
+            </CartePro>
+            <CartePro titre={<TitreNumerote n={4}>{t('blocs.debouches')}</TitreNumerote>}>
+              <Champ id={`${uid}-debouches`} label={t('champs.debouches')} facultatif>
+                <ListeLibre id={`${uid}-debouches`} valeurs={debouches} onChange={setDebouches} textes={{ aria: (n) => t('debouches.aria', { n }), retirer: (n) => t('debouches.retirer', { n }), ajouter: t('debouches.ajouter'), exemple: t('debouches.exemple') }} />
+              </Champ>
+            </CartePro>
+          </>
+        )}
+        {onglet === 'admission' && (
+          <>
+            <CartePro titre={<TitreNumerote n={5}>{t('blocs.admission')}</TitreNumerote>}>
+              <Champ id={`${uid}-selection`} label={t('champs.selection')} facultatif>
+                <Input id={`${uid}-selection`} value={selection} maxLength={120} placeholder={t('champs.selectionExemple')} onChange={(e) => setSelection(e.target.value)} />
+              </Champ>
+              <Champ id={`${uid}-pieces`} label={t('champs.pieces')} facultatif>
+                <ListeLibre id={`${uid}-pieces`} valeurs={pieces} onChange={setPieces} textes={{ aria: (n) => t('pieces.aria', { n }), retirer: (n) => t('pieces.retirer', { n }), ajouter: t('pieces.ajouter'), exemple: t('pieces.exemple') }} />
+              </Champ>
+            </CartePro>
+            <CartePro titre={<TitreNumerote n={6}>{t('blocs.programme')}</TitreNumerote>} description={t('programme.aide')}>
+              <EditeurProgramme id={`${uid}-programme`} semestres={semestres} onChange={setSemestres} />
+            </CartePro>
+          </>
+        )}
         <PiedFormulaire>
           <Button asChild variant="outline">
             <Lien to={ROUTES.pro.trainings}>{tp('commun.annuler')}</Lien>
@@ -325,9 +357,9 @@ function FormulaireFormation({ id }: { id?: string }) {
             { nom: t('blocs.general'), faite: faits.general },
             { nom: t('blocs.organisation'), faite: faits.organisation },
             { nom: t('blocs.description'), faite: faits.description },
+            { nom: t('blocs.debouches'), faite: faits.debouches },
             { nom: t('blocs.admission'), faite: faits.admission },
             { nom: t('blocs.programme'), faite: faits.programme },
-            { nom: t('blocs.debouches'), faite: faits.debouches },
           ]}
         />
         <CartePro titre={t('bonASavoir.titre')} serree>

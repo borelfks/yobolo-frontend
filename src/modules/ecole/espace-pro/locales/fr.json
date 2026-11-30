@@ -528,6 +528,11 @@
       "matieresAide": "Une matière par ligne.",
       "ajouter": "Ajouter un semestre",
       "retirer": "Retirer le semestre {{n}}"
+    },
+    "onglets": {
+      "general": "Informations générales",
+      "presentation": "Présentation",
+      "admission": "Admission et programme"
     }
   },
   "contenus": {

@@ -528,6 +528,11 @@
       "matieresAide": "One subject per line.",
       "ajouter": "Add a semester",
       "retirer": "Remove semester {{n}}"
+    },
+    "onglets": {
+      "general": "General information",
+      "presentation": "Overview",
+      "admission": "Admission and curriculum"
     }
   },
   "contenus": {
