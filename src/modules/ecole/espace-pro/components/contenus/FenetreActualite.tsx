@@ -4,7 +4,6 @@ import { toast } from 'sonner'
 import { ImagePlus } from 'lucide-react'
 import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
 import { data } from '@/data'
-import { useParametres } from '@/data/hooks'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from '@/shared/shadcn/dialog'
@@ -12,7 +11,7 @@ import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import type { Actualite } from '@/shared/types'
-import { CATEGORIES_ACTUALITE, IMAGES_ACTUALITE, dateDuJour, prefixer, sousCles, texte } from '@/modules/ecole/espace-pro/proData'
+import { CATEGORIES_ACTUALITE, IMAGES_ACTUALITE, dateDuJour } from '@/modules/ecole/espace-pro/proData'
 
 type Categorie = keyof typeof CATEGORIES_ACTUALITE
 const CATEGORIES = Object.keys(CATEGORIES_ACTUALITE) as Categorie[]
@@ -27,12 +26,10 @@ export function FenetreActualite({ open, onClose, actu }: { open: boolean; onClo
   const { t: tp } = useTranslation('pro')
   const id = useId()
   const { ecole } = useMonEcole()
-  const reglages = useParametres(ecole.id)
-  const saisis = actu ? sousCles(`actualite.${actu.id}`, reglages) : {}
   const [titre, setTitre] = useState(actu?.titre ?? '')
   const [categorie, setCategorie] = useState<Categorie>(CATEGORIES.find((c) => CATEGORIES_ACTUALITE[c] === actu?.categorie) ?? 'admission')
-  const [limite, setLimite] = useState(texte(saisis, 'limite', ''))
-  const [corps, setCorps] = useState(texte(saisis, 'texte', ''))
+  const [limite, setLimite] = useState(actu?.dateLimite ?? '')
+  const [corps, setCorps] = useState(actu?.texte ?? '')
   const [image, setImage] = useState<{ nom: string; src: string } | null>(null)
   const [erreur, setErreur] = useState('')
   const [enCours, setEnCours] = useState(false)
@@ -45,13 +42,10 @@ export function FenetreActualite({ open, onClose, actu }: { open: boolean; onClo
     if (!titre.trim()) return void setErreur(t('titreRequis'))
     setEnCours(true)
     try {
-      const champs = { titre: titre.trim(), categorie: CATEGORIES_ACTUALITE[categorie], statut, ...(image ? { image: image.src } : {}) }
-      const aid = actu
-        ? (await data.update('actualites', actu.id, champs))?.id
-        : (await data.create('actualites', { image: IMAGES_ACTUALITE[categorie], ...champs, etablissementId: ecole.id, date: dateDuJour() }, 'actualite')).id
-      if (aid && (limite || corps || saisis.texte !== undefined || saisis.limite !== undefined)) {
-        await data.put('parametres', { id: ecole.id, valeurs: { ...reglages, ...prefixer(`actualite.${aid}`, { limite, texte: corps }) } })
-      }
+      const champs = { titre: titre.trim(), categorie: CATEGORIES_ACTUALITE[categorie], statut, texte: corps.trim() || undefined, dateLimite: limite || undefined, ...(image ? { image: image.src } : {}) }
+      if (actu) await data.update('actualites', actu.id, champs)
+      else
+        await data.create('actualites', { image: IMAGES_ACTUALITE[categorie], ...champs, etablissementId: ecole.id, date: dateDuJour() }, 'actualite')
       toast.success(t(statut === 'Publiée' ? 'publiee' : 'brouillonEnregistre'))
       if (!actu) {
         setTitre('')

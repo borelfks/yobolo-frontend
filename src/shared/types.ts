@@ -280,6 +280,10 @@ export type Actualite = {
   statut: 'Publiée' | 'Brouillon'
   categorie: string
   image: string
+  /** Le texte complet, lu dans le détail de l'actualité. */
+  texte?: string
+  /** La date limite (« 2026-12-06 »), facultative. */
+  dateLimite?: string
 }
 
 export type DocumentPro = {
@@ -400,7 +404,16 @@ export type Evenement = {
   /** Quand (ISO). */
   le: string
 }
-export type MediaEtablissement = { id: string; etablissementId: string; src: string; video: boolean }
+export type MediaEtablissement = {
+  id: string
+  etablissementId: string
+  src: string
+  video: boolean
+  /** L'image d'attente d'une vidéo (sinon la première image de la vidéo). */
+  poster?: string
+  /** Le média montré dans l'onglet Aperçu de la fiche (un seul par établissement). */
+  apercu?: boolean
+}
 export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string; diplome: string; image: string; formationId: string }
 export type PhotoAutoEcole = { id: string; autoEcoleId: string; usage: 'apercu' | 'galerie'; image: string }
 

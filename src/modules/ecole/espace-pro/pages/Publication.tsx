@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
 import { ecoleUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { data } from '@/data'
-import { useActualite, useParametres } from '@/data/hooks'
+import { useActualite } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -32,11 +32,10 @@ function MaPublication() {
   const navigate = useNavigate()
   const a = useActualite(id)
   const { ecole } = useMonEcole()
-  const reglages = useParametres(ecole.id)
   const [edition, setEdition] = useState(false)
-  // Texte et date limite saisis dans « Modifier » (réglages) : seul ce qui a été saisi s'affiche.
-  const corps = reglages[`actualite.${a.id}.texte`]
-  const limite = reglages[`actualite.${a.id}.limite`]
+  // Texte et date limite de l'actualité : seul ce qui a été saisi s'affiche.
+  const corps = a.texte
+  const limite = a.dateLimite
   const lienPublic = `${window.location.origin}${ecoleUrl(ecole)}`
   const copier = async () => {
     try {

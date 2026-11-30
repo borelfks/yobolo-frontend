@@ -300,7 +300,14 @@
       "ajouter": "Add photos or videos",
       "deposer": "Drag and drop your files here or click to select",
       "formats": "Images: JPG, PNG (max. 2 MB) · Videos: MP4 (max. 3 MB)",
-      "ajoute": "{{name}} has been added to the gallery."
+      "ajoute": "{{name}} has been added to the gallery.",
+      "apercu": {
+        "badge": "Overview",
+        "afficher": "Show on the Overview",
+        "retirer": "Remove from the Overview",
+        "affiche": "Shown on your page Overview.",
+        "retire": "Removed from your page Overview."
+      }
     }
   },
   "formations": {

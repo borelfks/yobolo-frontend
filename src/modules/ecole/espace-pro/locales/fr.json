@@ -300,7 +300,14 @@
       "ajouter": "Ajouter des photos ou vidéos",
       "deposer": "Glissez-déposez vos fichiers ici ou cliquez pour sélectionner",
       "formats": "Images : JPG, PNG (max. 2 Mo) · Vidéos : MP4 (max. 3 Mo)",
-      "ajoute": "{{name}} est ajouté à la galerie."
+      "ajoute": "{{name}} est ajouté à la galerie.",
+      "apercu": {
+        "badge": "Aperçu",
+        "afficher": "Afficher sur l’Aperçu",
+        "retirer": "Retirer de l’Aperçu",
+        "affiche": "Affiché sur l’Aperçu de votre page.",
+        "retire": "Retiré de l’Aperçu de votre page."
+      }
     }
   },
   "formations": {

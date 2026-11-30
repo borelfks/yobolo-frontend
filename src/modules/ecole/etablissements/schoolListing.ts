@@ -130,15 +130,15 @@ export function parmi<T extends string>(valeur: string | null, liste: readonly T
 }
 
 /**
- * Les principales filières d'un établissement : les domaines de ses formations
- * publiées (ceux du filtre « Filière » des annuaires), du plus fourni au moins
- * fourni, `max` au plus. Calculées, jamais saisies.
+ * Les principales filières d'un établissement : les filières que l'école a
+ * choisies en créant ses formations publiées (nomenclature), de la plus
+ * fournie à la moins fournie, `max` au plus. Calculées, jamais saisies.
  */
 export function principalesFilieres(formations: Formation[], max = 5): string[] {
   const compte = new Map<string, number>()
   for (const f of formations) {
     if (f.statut !== 'Publiée') continue
-    const nom = f.domaine ?? f.filiere
+    const nom = f.filiere ?? f.domaine
     if (nom) compte.set(nom, (compte.get(nom) ?? 0) + 1)
   }
   return [...compte.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, max).map(([nom]) => nom)

@@ -6,6 +6,7 @@ import { useActualites, useAlbums, useDocuments, useFaq, useFichiers, useMedias,
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/shadcn/dialog'
 import { Input } from '@/shared/shadcn/input'
 import { VisionneuseMedias, type MediaVisionneuse } from '@/shared/blocs/Visionneuse'
 import { Lien } from '@/shared/ui/Lien'
@@ -21,7 +22,7 @@ import { TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/component
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
-import { demoDate } from '@/shared/utils/dates'
+import { demoDate, formaterDate } from '@/shared/utils/dates'
 
 /** Une ligne « clé : valeur » d'une carte (Informations clés). */
 function LigneCle({ cle, valeur }: { cle: string; valeur: string | number }) {
@@ -43,20 +44,43 @@ export function LigneInfo({ cle, valeur }: { cle: string; valeur: string }) {
   )
 }
 
-/** La dernière actualité publiée : photo, catégorie et date, titre. */
+/** La dernière actualité publiée : photo, catégorie et date, titre ; un clic ouvre son détail (texte complet, date limite). */
 function Actualite({ id, petite }: { id: string; petite?: boolean }) {
+  const { t } = useTranslation('schools')
   const actualite = useActualites(id).find((a) => a.statut === 'Publiée')
+  const [ouverte, setOuverte] = useState(false)
   if (!actualite) return null
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <img src={actualite.image} alt="" className={cn('max-w-full flex-[1_1_180px] rounded-md object-cover', petite ? 'h-[110px]' : 'h-[130px]')} />
-      <div className="flex flex-[999_1_240px] flex-col gap-1.5">
-        <span className="text-xs font-bold text-primary-strong">
-          {actualite.categorie} · {demoDate(actualite.date)}
+    <>
+      <button
+        type="button"
+        onClick={() => setOuverte(true)}
+        aria-label={t('fiche.actualite.lire', { titre: actualite.titre })}
+        className="group flex cursor-pointer flex-wrap items-center gap-4 rounded-md text-left focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <img src={actualite.image} alt="" className={cn('max-w-full flex-[1_1_180px] rounded-md object-cover', petite ? 'h-[110px]' : 'h-[130px]')} />
+        <span className="flex flex-[999_1_240px] flex-col gap-1.5">
+          <span className="text-xs font-bold text-primary-strong">
+            {actualite.categorie} · {demoDate(actualite.date)}
+          </span>
+          <b className={cn('leading-snug text-foreground group-hover:text-primary group-hover:underline', petite ? 'text-ui' : 'text-base')}>{actualite.titre}</b>
+          <span className="text-meta font-bold text-primary">{t('fiche.actualite.voir')}</span>
         </span>
-        <b className={cn('leading-snug text-foreground', petite ? 'text-ui' : 'text-base')}>{actualite.titre}</b>
-      </div>
-    </div>
+      </button>
+      <Dialog open={ouverte} onOpenChange={setOuverte}>
+        <DialogContent className="max-h-[calc(100dvh-2rem)] gap-3.5 overflow-y-auto p-0 sm:max-w-[560px]">
+          <img src={actualite.image} alt="" className="h-[200px] w-full object-cover sm:rounded-t-lg" />
+          <div className="flex flex-col gap-3 px-5 pb-5">
+            <span className="text-xs font-bold text-primary-strong">
+              {actualite.categorie} · {demoDate(actualite.date)}
+            </span>
+            <DialogTitle className="text-xl leading-snug font-extrabold">{actualite.titre}</DialogTitle>
+            {actualite.texte && <DialogDescription className="text-sm leading-relaxed whitespace-pre-line text-foreground-soft">{actualite.texte}</DialogDescription>}
+            {actualite.dateLimite && <p className="text-sm font-semibold text-foreground">{t('fiche.actualite.dateLimite', { date: formaterDate(actualite.dateLimite, 'longueSimple') })}</p>}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }
 
@@ -66,20 +90,25 @@ function Actualite({ id, petite }: { id: string; petite?: boolean }) {
 export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Etablissement; formations: Formation[]; ongletFormations: string }) {
   const { t } = useTranslation('schools')
   const cours = useCoursDe()
-  const video = useVideos('etablissement', e.id, 'presentation')[0]
+  // Le média choisi dans Profil › Médias (« Afficher sur l'Aperçu ») : une photo ou une vidéo.
+  const media = useMedias(e.id).find((m) => m.apercu)
   const aActualite = useActualites(e.id).some((a) => a.statut === 'Publiée')
   const [vue, setVue] = useState<number | null>(null)
   const principales = principalesFilieres(formations)
   const atouts = (e.atouts ?? []).filter((a) => a.trim())
   const diplomes = [...new Set(formations.map((f) => f.diplome))]
-  const titreVideo = t('fiche.apercu.video', { nom: e.sigle || e.nom })
+  const nomMedia = t(media?.video ? 'fiche.apercu.video' : 'fiche.apercu.photo', { nom: e.sigle || e.nom })
   return (
     <>
-      <div className={cn('flex flex-col gap-2 sm:grid sm:items-stretch', video ? 'sm:grid-cols-[1.1fr_1fr_1fr]' : 'sm:grid-cols-2')}>
-        {video && (
+      <div className={cn('flex flex-col gap-2 sm:grid sm:items-stretch', media ? 'sm:grid-cols-[1.1fr_1fr_1fr]' : 'sm:grid-cols-2')}>
+        {media && (
           <>
-            <TuileVideo grand poster={video.poster} titre={titreVideo} onClick={() => setVue(0)} className="min-h-[220px] rounded-none sm:rounded-lg" />
-            <VisionneuseMedias medias={[{ src: video.src, poster: video.poster, video: true, alt: titreVideo }]} index={vue} onClose={() => setVue(null)} />
+            {media.video ? (
+              <TuileVideo grand legende={false} poster={media.poster} src={media.src} titre={nomMedia} onClick={() => setVue(0)} className="min-h-[220px] rounded-none sm:rounded-lg" />
+            ) : (
+              <TuilePhoto src={media.src} libelle={nomMedia} onClick={() => setVue(0)} className="min-h-[220px] rounded-none sm:rounded-lg" />
+            )}
+            <VisionneuseMedias medias={[{ src: media.src, poster: media.poster, video: media.video, alt: nomMedia }]} index={vue} onClose={() => setVue(null)} />
           </>
         )}
         <Carte>
@@ -109,7 +138,12 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
       </div>
       {principales.length > 0 && (
         <Carte>
-          <TitreCarte>{t('fiche.apercu.principales')}</TitreCarte>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <TitreCarte>{t('fiche.apercu.principales')}</TitreCarte>
+            <Lien to={ongletFormations} className="text-meta font-bold text-primary no-underline hover:underline">
+              {t('fiche.apercu.voirPlus')}
+            </Lien>
+          </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {principales.map((f) => (
               <Lien key={f} to={ongletFormations} className="flex flex-col items-center justify-center gap-1.5 rounded-md bg-muted px-2 py-3.5 text-center text-meta font-bold text-foreground no-underline hover:bg-accent hover:text-primary">

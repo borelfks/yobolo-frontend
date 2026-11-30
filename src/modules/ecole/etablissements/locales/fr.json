@@ -711,7 +711,7 @@
       "soir": "Soir"
     },
     "apercu": {
-      "video": "Découvrir {{nom}} en 1 minute",
+      "video": "Vidéo de présentation de {{nom}}",
       "presentation": "Présentation",
       "infosCles": "Informations clés",
       "cles": {
@@ -722,7 +722,9 @@
         "localisation": "Localisation"
       },
       "principales": "Nos principales filières",
-      "actualite": "Actualité"
+      "actualite": "Actualité",
+      "photo": "Photo de {{nom}}",
+      "voirPlus": "Voir plus"
     },
     "formations": {
       "titre": "Nos formations ({{n}})",
@@ -784,6 +786,11 @@
     "apercuPublic": {
       "texte": "Aperçu de votre page publique : c’est ce que voient les visiteurs.",
       "retour": "Retour à mon espace"
+    },
+    "actualite": {
+      "lire": "Lire l’actualité : {{titre}}",
+      "voir": "Voir le détail",
+      "dateLimite": "Date limite : {{date}}"
     }
   },
   "formation": {

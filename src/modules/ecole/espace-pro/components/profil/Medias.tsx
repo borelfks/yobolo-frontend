@@ -42,6 +42,13 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
     await data.create('medias', { etablissementId: ecole.id, src: await lireFichier(fichier), video }, 'media')
     toast.success(t('ajoute', { name: fichier.name }))
   }
+  // Un seul média sur l'Aperçu de la fiche : choisir l'un retire l'autre.
+  const mettreEnApercu = async (m: MediaEtablissement) => {
+    const retirer = m.apercu
+    await Promise.all(medias.filter((x) => x.apercu && x.id !== m.id).map((x) => data.update('medias', x.id, { apercu: false })))
+    await data.update('medias', m.id, { apercu: !retirer })
+    toast.success(t(retirer ? 'apercu.retire' : 'apercu.affiche'))
+  }
   const filtres: { id: Filtre; n: number }[] = [
     { id: 'toutes', n: medias.length },
     { id: 'photos', n: medias.length - videos },
@@ -87,7 +94,7 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
             {montres.map((m) => (
               <li key={m.id} className="relative overflow-hidden rounded-md bg-foreground">
                 <button type="button" onClick={() => setVue(m)} aria-label={t(m.video ? 'voirVideo' : 'voirPhoto')} className="block w-full cursor-pointer">
-                  {m.video && m.src.startsWith('data:video') ? <video src={m.src} muted className="h-[130px] w-full object-cover opacity-85 lg:h-[140px]" /> : <img src={m.src} alt="" className={cn('h-[130px] w-full object-cover lg:h-[140px]', m.video && 'opacity-85')} />}
+                  {m.video && !m.poster ? <video src={m.src} muted className="h-[130px] w-full object-cover opacity-85 lg:h-[140px]" /> : <img src={m.src} alt="" className={cn('h-[130px] w-full object-cover lg:h-[140px]', m.video && 'opacity-85')} />}
                   {m.video && (
                     <span className="absolute inset-0 grid place-items-center" aria-hidden>
                       <span className="grid size-10 place-items-center rounded-full bg-card text-primary">
@@ -96,12 +103,16 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
                     </span>
                   )}
                 </button>
-                <span className="absolute top-2 left-2 rounded-full bg-foreground/80 px-2 py-0.5 text-legende font-bold text-white">{t(m.video ? 'video' : 'photo')}</span>
+                <span className="absolute top-2 left-2 flex gap-1">
+                  <span className="rounded-full bg-foreground/80 px-2 py-0.5 text-legende font-bold text-white">{t(m.video ? 'video' : 'photo')}</span>
+                  {m.apercu && <span className="rounded-full bg-primary px-2 py-0.5 text-legende font-bold text-primary-foreground">{t('apercu.badge')}</span>}
+                </span>
                 <MenuPlus
                   label={t('options')}
                   className="absolute top-1.5 right-1.5 size-8 bg-card text-foreground hover:bg-card"
                   actions={[
                     { label: t('voir'), onSelect: () => setVue(m) },
+                    { label: m.apercu ? t('apercu.retirer') : t('apercu.afficher'), onSelect: () => void mettreEnApercu(m) },
                     { label: t('supprimer'), danger: true, onSelect: async () => { await data.remove('medias', m.id); toast.success(t('supprime')) } },
                   ]}
                 />
@@ -120,7 +131,7 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
       <Dialog open={vue !== null} onOpenChange={(o) => !o && setVue(null)}>
         <DialogContent className="sm:max-w-3xl">
           <DialogTitle>{t(vue?.video ? 'video' : 'photo')}</DialogTitle>
-          {vue && (vue.video && (vue.src.startsWith('data:video') || vue.src.endsWith('.webm') || vue.src.endsWith('.mp4')) ? <video src={vue.src} controls className="max-h-[70vh] w-full rounded-md" /> : <img src={vue.src} alt="" className="max-h-[70vh] w-full rounded-md object-contain" />)}
+          {vue && (vue.video ? <video src={vue.src} controls className="max-h-[70vh] w-full rounded-md" /> : <img src={vue.src} alt="" className="max-h-[70vh] w-full rounded-md object-contain" />)}
         </DialogContent>
       </Dialog>
     </>

@@ -82,16 +82,16 @@ export function BoutonPartager({ titre }: { titre: string }) {
 }
 
 /** Une vidéo d'une galerie : son image, le bouton lecture au centre, son titre en bas à gauche. */
-export function TuileVideo({ poster, titre, onClick, className, grand }: { poster: string; titre: string; onClick: () => void; className?: string; grand?: boolean }) {
+export function TuileVideo({ poster, src, titre, onClick, className, grand, legende = true }: { poster?: string; src?: string; titre: string; onClick: () => void; className?: string; grand?: boolean; legende?: boolean }) {
   return (
     <Button variant="ghost" aria-label={titre} onClick={onClick} className={cn('relative block h-auto overflow-hidden rounded-md border-0 bg-foreground p-0 hover:bg-foreground', className)}>
-      <img src={poster} alt="" className="block size-full object-cover opacity-85" />
+      {poster || !src ? <img src={poster} alt="" className="block size-full object-cover opacity-85" /> : <video src={src} muted preload="metadata" className="block size-full object-cover opacity-85" />}
       <span className="absolute inset-0 grid place-items-center">
         <span className={cn('grid place-items-center rounded-full bg-card text-primary', grand ? 'size-16' : 'size-12')}>
           <Play className={cn('fill-current', grand ? 'size-7' : 'size-5')} aria-hidden />
         </span>
       </span>
-      <span className="absolute bottom-2 left-2 rounded-full bg-foreground/80 px-2 py-0.5 text-xs font-bold text-white">{titre}</span>
+      {legende && <span className="absolute bottom-2 left-2 rounded-full bg-foreground/80 px-2 py-0.5 text-xs font-bold text-white">{titre}</span>}
     </Button>
   )
 }

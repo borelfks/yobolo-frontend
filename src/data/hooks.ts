@@ -413,7 +413,7 @@ export function useAccords(etablissementId: string) {
 }
 
 /** Les vidéos d'un établissement ou d'une auto-école (celles « pour tous » comprises). */
-export function useVideos(cible: 'etablissement' | 'auto-ecole', cibleId: string, usage?: 'presentation' | 'galerie') {
+export function useVideos(cible: 'etablissement' | 'auto-ecole', cibleId: string, usage?: 'galerie') {
   return useCollection('videos').filter((v) => v.cible === cible && (v.cibleId === cibleId || v.cibleId === POUR_TOUS) && (!usage || v.usage === usage))
 }
 

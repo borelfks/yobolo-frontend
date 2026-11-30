@@ -711,7 +711,7 @@
       "soir": "Evening"
     },
     "apercu": {
-      "video": "Discover {{nom}} in 1 minute",
+      "video": "{{nom}} presentation video",
       "presentation": "Presentation",
       "infosCles": "Key information",
       "cles": {
@@ -722,7 +722,9 @@
         "localisation": "Location"
       },
       "principales": "Our main fields of study",
-      "actualite": "News"
+      "actualite": "News",
+      "photo": "{{nom}} photo",
+      "voirPlus": "See more"
     },
     "formations": {
       "titre": "Our programmes ({{n}})",
@@ -784,6 +786,11 @@
     "apercuPublic": {
       "texte": "Preview of your public page: this is what visitors see.",
       "retour": "Back to my space"
+    },
+    "actualite": {
+      "lire": "Read the news: {{titre}}",
+      "voir": "See details",
+      "dateLimite": "Deadline: {{date}}"
     }
   },
   "formation": {
