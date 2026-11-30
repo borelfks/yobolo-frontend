@@ -206,9 +206,10 @@ const ATOUTS_INFOS = ['a1', 'a2', 'a3', 'a4'] as const
 
 /**
  * Onglet « Informations » : les 7 rubriques à la suite ; à gauche (puces sur
- * téléphone), leur sommaire, qui mène à chacune.
+ * téléphone), leur sommaire, qui mène à chacune. `apercu` (sa propre page) :
+ * sans « Voir sur la carte » ni « Télécharger ».
  */
-export function InformationsEtablissement({ e, formations }: { e: Etablissement; formations: Formation[] }) {
+export function InformationsEtablissement({ e, formations, apercu = false }: { e: Etablissement; formations: Formation[]; apercu?: boolean }) {
   const { t } = useTranslation('schools')
   const cours = useCoursDe()
   const [section, setSection] = useState<Section>('presentation')
@@ -303,15 +304,17 @@ export function InformationsEtablissement({ e, formations }: { e: Etablissement;
               <LigneInfo cle={r('adresse')} valeur={e.adresse ?? `${e.quartier}, ${e.ville}`} />
               <LigneInfo cle={r('horaires')} valeur={r('horairesValue')} />
             </dl>
-            <Button asChild variant="secondary" className="self-start">
-              <a href={lienCarte(e.adresse ?? e.quartier, e.ville)} target="_blank" rel="noreferrer">
-                {t('ecoleProfil.informations.seeOnMap')}
-              </a>
-            </Button>
+            {!apercu && (
+              <Button asChild variant="secondary" className="self-start">
+                <a href={lienCarte(e.adresse ?? e.quartier, e.ville)} target="_blank" rel="noreferrer">
+                  {t('ecoleProfil.informations.seeOnMap')}
+                </a>
+              </Button>
+            )}
           </>,
         )}
         {rubrique('actualites', <ActualitesPubliees id={e.id} />)}
-        {rubrique('documents', <DocumentsPublies id={e.id} />)}
+        {rubrique('documents', <DocumentsPublies id={e.id} apercu={apercu} />)}
         {rubrique('faq', <FaqPubliee id={e.id} />)}
       </div>
     </Carte>
@@ -327,7 +330,7 @@ function ActualitesPubliees({ id }: { id: string }) {
   return aucune ? <p className="text-sm text-muted-foreground">{t('ecoleProfil.informations.contenus.noNews')}</p> : <Actualite id={id} petite />
 }
 
-function DocumentsPublies({ id }: { id: string }) {
+function DocumentsPublies({ id, apercu = false }: { id: string; apercu?: boolean }) {
   const { t } = useTranslation('schools')
   const documents = useDocuments(id).filter((d) => d.statut === 'Publié')
   const fichiers = useFichiers()
@@ -345,18 +348,20 @@ function DocumentsPublies({ id }: { id: string }) {
                 {d.taille} · {d.date}
               </span>
             </span>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                if (!f) return void toast(t('ecoleProfil.informations.contenus.noFile'))
-                telecharger(f.dataUrl, f.nom)
-                void mesurer({ type: 'telechargement', etablissementId: id, documentId: d.id })
-              }}
-            >
-              <Download aria-hidden />
-              {t('ecoleProfil.informations.contenus.download')}
-            </Button>
+            {!apercu && (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  if (!f) return void toast(t('ecoleProfil.informations.contenus.noFile'))
+                  telecharger(f.dataUrl, f.nom)
+                  void mesurer({ type: 'telechargement', etablissementId: id, documentId: d.id })
+                }}
+              >
+                <Download aria-hidden />
+                {t('ecoleProfil.informations.contenus.download')}
+              </Button>
+            )}
           </li>
         )
       })}

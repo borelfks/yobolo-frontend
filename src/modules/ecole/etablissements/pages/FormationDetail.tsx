@@ -71,7 +71,8 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   return (
     <>
       {apercu && <BandeauApercu />}
-      <Ariane items={[{ label: t('ui.ariane.ecole'), to: ROUTES.schools }, ...(slug === 'auto-ecoles' ? [] : [{ label: typeNom, to: ROUTES.schoolType(slug) }]), { label: e.sigle || e.nom, to: fiche }, { label: f.nom }]} />
+      {/* Aperçu : pas de liens vers les annuaires ; le lien vers sa propre fiche reste. */}
+      <Ariane items={[{ label: t('ui.ariane.ecole'), to: apercu ? undefined : ROUTES.schools }, ...(slug === 'auto-ecoles' ? [] : [{ label: typeNom, to: apercu ? undefined : ROUTES.schoolType(slug) }]), { label: e.sigle || e.nom, to: fiche }, { label: f.nom }]} />
       <GrilleFiche aside={<AsideFormation f={f} e={e} infos={infos} autres={autres} contact={contact} fiche={fiche} apercu={apercu} />}>
         <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
           <img src={f.photoEntete ?? f.image} alt="" className="h-[170px] w-full bg-border object-cover sm:h-[240px]" />

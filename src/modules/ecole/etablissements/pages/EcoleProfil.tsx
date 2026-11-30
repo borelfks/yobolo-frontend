@@ -66,7 +66,8 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
   return (
     <>
       {apercu && <BandeauApercu />}
-      <Ariane items={[{ label: t('ui.ariane.ecole'), to: ROUTES.schools }, { label: typeNom, to: ROUTES.schoolType(slug) }, { label: e.sigle || e.nom }]} />
+      {/* Aperçu : le fil d'Ariane reste, sans liens vers les annuaires (l'école ne voit que ce qui est à elle). */}
+      <Ariane items={[{ label: t('ui.ariane.ecole'), to: apercu ? undefined : ROUTES.schools }, { label: typeNom, to: apercu ? undefined : ROUTES.schoolType(slug) }, { label: e.sigle || e.nom }]} />
       <EnteteFiche
         couverture={e.couverture ?? e.photoFiche ?? e.image}
         logo={e.logo ?? e.vignette}
@@ -108,13 +109,13 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
         aside={
           <>
             <ContactEtablissement e={e} apercu={apercu} />
-            {memeType.length > 1 && <AutresEtablissements type={slug} autres={memeType.filter((x) => x.id !== e.id).slice(0, 3)} total={memeType.length} />}
+            {!apercu && memeType.length > 1 && <AutresEtablissements type={slug} autres={memeType.filter((x) => x.id !== e.id).slice(0, 3)} total={memeType.length} />}
           </>
         }
       >
         {onglet === '' && <ApercuEtablissement e={e} formations={formations} ongletFormations={lien('formations')} />}
         {onglet === 'formations' && <FormationsEtablissement formations={formations} />}
-        {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} />}
+        {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} />}
         {onglet === 'avis' && <AvisEtablissement e={e} />}
         {onglet === 'galerie' && <GalerieEtablissement e={e} />}
       </GrilleFiche>
