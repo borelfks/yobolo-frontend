@@ -23,7 +23,7 @@ export function useNonLusAide() {
  * conversation », ou tous avec l'historique), « en train d'écrire »,
  * envoyer une question (réponse tout de suite si une question fréquente
  * correspond, sinon la demande part à l'équipe), poser une question
- * fréquente, demander l'équipe, laisser un contact (visiteur), marquer les
+ * fréquente, laisser un contact (visiteur), marquer les
  * réponses de l'équipe comme lues.
  */
 export function useConversationAide(chemin: string) {
@@ -38,8 +38,6 @@ export function useConversationAide(chemin: string) {
   const messages = historique ? tous : tous.filter((m) => m.le >= debut || (m.auteur === 'equipe' && !m.lu))
   const demandes = useCollection('demandesAssistance').filter((d) => d.conversation === conversation)
   const [ecrit, setEcrit] = useState(false)
-  // Après « Parler à un membre de l'équipe », la prochaine question part à l'équipe sans chercher dans l'aide.
-  const [versEquipe, setVersEquipe] = useState(false)
   // Le dernier message de l'assistant, à dérouler lettre à lettre.
   const [aDerouler, setADerouler] = useState<string | null>(null)
   const faq = QUESTIONS_AIDE.map((q) => ({ id: q.id, question: t(`aide.faq.${q.id}.q`), reponse: t(`aide.faq.${q.id}.r`) }))
@@ -76,10 +74,6 @@ export function useConversationAide(chemin: string) {
   const envoyer = (texte: string) => {
     const question = texte.trim()
     if (!question) return Promise.resolve()
-    if (versEquipe) {
-      setVersEquipe(false)
-      return echange(question, () => confierAEquipe(question))
-    }
     return echange(question, async () => {
       if (estSalutation(question)) return t('bulle.chat.salutation')
       return meilleureReponse(question, faq)?.reponse ?? confierAEquipe(question)
@@ -87,11 +81,6 @@ export function useConversationAide(chemin: string) {
   }
   /** Une question fréquente choisie dans le menu : sa réponse, sans chercher. */
   const poserFaq = (id: (typeof QUESTIONS_AIDE)[number]['id']) => echange(t(`aide.faq.${id}.q`), async () => t(`aide.faq.${id}.r`))
-  /** « Parler à un membre de l'équipe » : l'assistant invite à écrire la question. */
-  const parlerEquipe = () => echange(t('bulle.menu.equipe'), async () => {
-    setVersEquipe(true)
-    return t('bulle.chat.ecrivezEquipe')
-  })
 
   /** Le visiteur laisse son e-mail ou son téléphone : il est ajouté à ses demandes en attente. */
   const laisserContact = async (contact: string) => {
@@ -105,7 +94,6 @@ export function useConversationAide(chemin: string) {
     save(`aide-debut:${conversation}`, d)
     setDebut(d)
     setHistorique(false)
-    setVersEquipe(false)
     setADerouler(null)
   }
 
@@ -119,7 +107,6 @@ export function useConversationAide(chemin: string) {
     finDeroulement: () => setADerouler(null),
     envoyer,
     poserFaq,
-    parlerEquipe,
     contactManquant,
     laisserContact,
     nouvelleConversation,

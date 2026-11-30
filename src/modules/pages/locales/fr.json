@@ -173,17 +173,13 @@
       "fermer": "Fermer"
     },
     "menu": {
-      "titre": "Comment puis-je vous aider ?",
-      "faq": "Questions fréquentes",
-      "equipe": "Parler à un membre de l’équipe",
-      "retour": "Retour"
+      "titre": "Comment puis-je vous aider ?"
     },
     "chat": {
       "accueil": "Bonjour ! Je suis l’assistant YIBOLO. Posez votre question, ou choisissez ci-dessous.",
       "salutation": "Bonjour ! Posez-moi votre question sur YIBOLO : votre compte, les écoles et formations, les auto-écoles, les avis, l’espace professionnel…",
       "equipe": "Je n’ai pas de réponse toute prête à cette question. Un membre de l’équipe YIBOLO va vous répondre ici, en général sous 24 h.",
       "equipeVisiteur": "Je n’ai pas de réponse toute prête à cette question. Un membre de l’équipe YIBOLO va vous répondre, en général sous 24 h. Laissez-nous votre e-mail ou votre téléphone pour être prévenu.",
-      "ecrivezEquipe": "D’accord. Écrivez votre question : un membre de l’équipe YIBOLO vous répondra ici, en général sous 24 h.",
       "contactMerci": "Merci ! Nous vous écrirons à {{contact}}. La réponse s’affichera aussi ici.",
       "sujet": "Bulle d’aide",
       "placeholder": "Une école, un permis, votre compte…",

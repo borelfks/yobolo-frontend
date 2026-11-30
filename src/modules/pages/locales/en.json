@@ -173,17 +173,13 @@
       "fermer": "Close"
     },
     "menu": {
-      "titre": "How can I help you?",
-      "faq": "Frequent questions",
-      "equipe": "Talk to a team member",
-      "retour": "Back"
+      "titre": "How can I help you?"
     },
     "chat": {
       "accueil": "Hello! I’m the YIBOLO assistant. Ask your question, or choose below.",
       "salutation": "Hello! Ask me anything about YIBOLO: your account, schools and programmes, driving schools, reviews, the professional space…",
       "equipe": "I don’t have a ready-made answer to this question. A member of the YIBOLO team will reply here, usually within 24 hours.",
       "equipeVisiteur": "I don’t have a ready-made answer to this question. A member of the YIBOLO team will reply, usually within 24 hours. Leave your e-mail or phone number to be notified.",
-      "ecrivezEquipe": "All right. Type your question: a member of the YIBOLO team will reply here, usually within 24 hours.",
       "contactMerci": "Thank you! We will write to you at {{contact}}. The reply will also appear here.",
       "sujet": "Help bubble",
       "placeholder": "A school, a licence, your account…",

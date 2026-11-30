@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { isToday, isYesterday } from 'date-fns'
-import { ArrowRight, ChevronLeft, ChevronRight, History, SquarePen, TextAlignStart, X } from 'lucide-react'
+import { ArrowRight, History, SquarePen, TextAlignStart, X } from 'lucide-react'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useConversationAide } from '@/modules/pages/hooks/useConversationAide'
-import { QUESTIONS_AIDE, suggestionsPour, THEMES_AIDE, type ThemeAide } from '@/modules/pages/pagesContenu'
+import { QUESTIONS_AIDE, SUGGESTIONS_PAR_DEFAUT, suggestionsPour } from '@/modules/pages/pagesContenu'
 import { SymboleYibolo } from '@/shared/blocs/Marque'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -107,71 +107,28 @@ function EnTrainDEcrire() {
   )
 }
 
-/** Une ligne du menu « Comment puis-je vous aider ? » : bordée, sur toute la largeur, une flèche si elle ouvre une sous-liste. */
-function Choix({ children, onClick, sousListe = false, retour = false }: { children: ReactNode; onClick: () => void; sousListe?: boolean; retour?: boolean }) {
-  return (
-    <Button
-      variant="outline"
-      onClick={onClick}
-      className={cn('h-auto min-h-11 w-full justify-between rounded-md border-border bg-card px-4 py-2.5 text-left text-sm font-medium whitespace-normal text-foreground hover:border-primary hover:bg-primary-wash', retour && 'justify-start gap-1.5 text-muted-foreground')}
-    >
-      {retour && <ChevronLeft aria-hidden />}
-      <span className={cn(!retour && 'flex-1')}>{children}</span>
-      {sousListe && <ChevronRight className="text-muted-foreground" aria-hidden />}
-    </Button>
-  )
-}
-
-type Niveau = 'principal' | 'themes' | ThemeAide
+type IdQuestion = (typeof QUESTIONS_AIDE)[number]['id']
 
 /**
- * Le menu du chat (« Comment puis-je vous aider ? »), trois choix qui
- * s'écrivent dans la conversation : les questions fréquentes par thème
- * (sous-listes), la question la plus utile sur cette page, parler à un
- * membre de l'équipe.
+ * Le menu du chat (« Comment puis-je vous aider ? ») : trois questions
+ * fréquentes, sur toute la largeur ; la question choisie s'écrit dans la
+ * conversation et reçoit sa réponse.
  */
-function MenuAide({ chemin, onFaq, onEquipe }: { chemin: string; onFaq: (id: (typeof QUESTIONS_AIDE)[number]['id']) => void; onEquipe: () => void }) {
+function MenuAide({ questions, onFaq }: { questions: IdQuestion[]; onFaq: (id: IdQuestion) => void }) {
   const { t } = useTranslation('pages')
-  const { account } = useSession()
-  const [niveau, setNiveau] = useState<Niveau>('principal')
-  const ecole = Boolean(account?.ecoleId)
-  const [suggestion] = suggestionsPour(chemin)
   return (
     <li className="flex flex-col gap-2 pt-1">
       <p className="text-xs font-extrabold tracking-[0.06em] text-muted-foreground uppercase">{t('bulle.menu.titre')}</p>
-      {niveau === 'principal' && (
-        <>
-          <Choix sousListe onClick={() => setNiveau('themes')}>
-            {t('bulle.menu.faq')}
-          </Choix>
-          <Choix onClick={() => onFaq(suggestion)}>{t(`aide.faq.${suggestion}.q`)}</Choix>
-          <Choix onClick={onEquipe}>{t('bulle.menu.equipe')}</Choix>
-        </>
-      )}
-      {niveau === 'themes' && (
-        <>
-          <Choix retour onClick={() => setNiveau('principal')}>
-            {t('bulle.menu.retour')}
-          </Choix>
-          {THEMES_AIDE.filter((th) => th !== 'pro' || ecole).map((th) => (
-            <Choix key={th} sousListe onClick={() => setNiveau(th)}>
-              {t(`aide.themes.${th}`)}
-            </Choix>
-          ))}
-        </>
-      )}
-      {niveau !== 'principal' && niveau !== 'themes' && (
-        <>
-          <Choix retour onClick={() => setNiveau('themes')}>
-            {t(`aide.themes.${niveau}`)}
-          </Choix>
-          {QUESTIONS_AIDE.filter((q) => q.theme === niveau).map((q) => (
-            <Choix key={q.id} onClick={() => onFaq(q.id)}>
-              {t(`aide.faq.${q.id}.q`)}
-            </Choix>
-          ))}
-        </>
-      )}
+      {questions.map((id) => (
+        <Button
+          key={id}
+          variant="outline"
+          onClick={() => onFaq(id)}
+          className="h-auto min-h-11 w-full justify-start rounded-md border-border bg-card px-4 py-2.5 text-left text-sm font-medium whitespace-normal text-foreground hover:border-primary hover:bg-primary-wash"
+        >
+          {t(`aide.faq.${id}.q`)}
+        </Button>
+      ))}
     </li>
   )
 }
@@ -242,6 +199,12 @@ export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreI
     void c.envoyer(question).then(apresQuestion)
   }
   const occupe = c.ecrit || Boolean(c.aDerouler)
+  // Les trois questions du menu : celles de cette page d'abord, sans celles déjà posées (ni celles de l'espace pro pour une personne).
+  const { account } = useSession()
+  const posees = new Set(c.messages.filter((m) => m.auteur === 'moi').map((m) => m.texte))
+  const questions = [...new Set<IdQuestion>([...suggestionsPour(chemin), ...SUGGESTIONS_PAR_DEFAUT, ...QUESTIONS_AIDE.map((q) => q.id)])]
+    .filter((id) => (QUESTIONS_AIDE.find((q) => q.id === id)?.theme !== 'pro' || account?.ecoleId) && !posees.has(t(`aide.faq.${id}.q`)))
+    .slice(0, 3)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col bg-card">
@@ -293,14 +256,7 @@ export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreI
           {c.ecrit && <EnTrainDEcrire />}
           {c.contactManquant && !occupe && <LaisserContact onEnvoyer={c.laisserContact} />}
           {menu && !occupe && !c.contactManquant && (
-            <MenuAide
-              chemin={chemin}
-              onFaq={(id) => void c.poserFaq(id).then(apresQuestion)}
-              onEquipe={() => {
-                setMenu(false)
-                void c.parlerEquipe().then(() => champ.current?.focus())
-              }}
-            />
+            <MenuAide questions={questions} onFaq={(id) => void c.poserFaq(id).then(apresQuestion)} />
           )}
         </ol>
         <div ref={fin} />
