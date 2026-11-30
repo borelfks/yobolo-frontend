@@ -367,6 +367,8 @@ export type Quartier = { id: string; nom: string }
 export type Departement = { id: string; region: string; nom: string; chefLieu: string }
 /** `ville` : la ville de l'arrondissement (« Douala III » → « Douala »). */
 export type Arrondissement = { id: string; departement: string; nom: string; ville: string }
+/** L'indicatif téléphonique d'un pays (« +237 », Cameroun). */
+export type Indicatif = { id: string; pays: string; indicatif: string }
 /** Un lieu saisi avec la sélection géographique ; la ville se déduit de l'arrondissement. */
 export type Lieu = { region: string; departement: string; arrondissement: string; quartier: string }
 /** Un album de la galerie d'un établissement (une photo). */

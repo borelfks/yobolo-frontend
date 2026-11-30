@@ -1,0 +1,15 @@
+[
+  {"id": "cm", "pays": "Cameroun", "indicatif": "+237"},
+  {"id": "ga", "pays": "Gabon", "indicatif": "+241"},
+  {"id": "td", "pays": "Tchad", "indicatif": "+235"},
+  {"id": "cg", "pays": "Congo", "indicatif": "+242"},
+  {"id": "cd", "pays": "RD Congo", "indicatif": "+243"},
+  {"id": "cf", "pays": "Centrafrique", "indicatif": "+236"},
+  {"id": "gq", "pays": "Guinée équatoriale", "indicatif": "+240"},
+  {"id": "ng", "pays": "Nigeria", "indicatif": "+234"},
+  {"id": "ci", "pays": "Côte d’Ivoire", "indicatif": "+225"},
+  {"id": "sn", "pays": "Sénégal", "indicatif": "+221"},
+  {"id": "fr", "pays": "France", "indicatif": "+33"},
+  {"id": "be", "pays": "Belgique", "indicatif": "+32"},
+  {"id": "ca", "pays": "Canada", "indicatif": "+1"}
+]
