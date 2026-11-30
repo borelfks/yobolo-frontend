@@ -29,7 +29,8 @@
 | Situation | Résultat |
 |---|---|
 | Compte sans établissement sur `/pro/ecole…` | → `/connexion?espace=ecole` |
-| Pages publiques (annuaires, fiches, préinscription, inscription en auto-école, avis, favoris) | ouvertes à tous |
+| Visiteur sur la landing, « Aide et contact », « Conditions générales », la connexion, l'inscription, le mot de passe oublié, une adresse inconnue | ouvertes, avec la navigation de la landing (en-tête et pied de page) |
+| Visiteur sur toute autre page (annuaires, fiches, formations, auto-écoles, accueil connecté, favoris, Consultation, Emploi…), y compris depuis une carte ou la recherche de la landing | → `/connexion?retour=<page>`, puis la page demandée une fois connecté (`GardeConnexion`, décision du 2026-11-30) |
 | « Se déconnecter » | → `/connexion` |
 
 - Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école). Personne : Mes favoris · Paramètres · Aide et contact · Se déconnecter. École : Profil de l'établissement · Statistiques · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter. On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).

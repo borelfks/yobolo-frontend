@@ -75,7 +75,8 @@ Mots anglais : glossaire de [.claude/rules/traduction.md](../.claude/rules/tradu
 
 | Écran | Adresse | Contenu |
 |---|---|---|
-| **Landing** | `/` | copie gelée de yibolo-client, réservée aux visiteurs (un compte connecté va à `/accueil`) |
+| **Landing** | `/` | copie gelée de yibolo-client, réservée aux visiteurs (un compte connecté va à `/accueil`) ; une carte ou la recherche mène à la connexion, puis à la page demandée |
+| **Accès des visiteurs** | — | seules la landing, « Aide et contact », « Conditions générales », la connexion, l'inscription et le mot de passe oublié sont ouvertes ; le reste mène à `/connexion?retour=…`. Un visiteur garde l'en-tête et le pied de page de la landing (décision du 2026-11-30) |
 | **Connexion** | `/connexion` | cadre de connexion (formulaire à gauche, photo et 4 points de la marque à droite) : e-mail ou téléphone, mot de passe (afficher / masquer), « Se souvenir de moi », « Mot de passe oublié ? », « Se connecter », « Créer un compte », « Continuer sans compte » ; erreur « Identifiant ou mot de passe incorrect. » |
 | **Créer un compte** | `/inscription` | Profil (École / IPES et Personne physique ouverts ; Consultant et Entreprise « Bientôt disponible ») puis les étapes du profil (§ 5.1) |
 | **Mot de passe oublié** | `/mot-de-passe-oublie` | numéro du compte → code à 6 chiffres → nouveau mot de passe → connexion |

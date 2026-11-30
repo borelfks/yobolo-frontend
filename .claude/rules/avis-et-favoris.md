@@ -19,4 +19,4 @@
 4. Messages : « Ajouté à vos favoris » (avec le dossier), « Retiré de vos favoris », « Tous vos favoris ont été supprimés ».
 5. Page **Mes favoris** (`/favoris`) : filtres Tous les favoris · Formations · Établissements, avec leur nombre ; retirer un favori ; tout supprimer.
 6. Logique : `useFavorites()` (`src/shared/hooks/useFavorites.tsx`), enregistrée dans la table `favoris` de la base. Un permis a pour identifiant `<auto-école>:<code>` et va dans « Mes formations ». Favoris de départ : 2 formations de l'IPC et l'IPC (vignettes de la maquette).
-7. Le cœur et « Ajouter aux favoris » sont ouverts à tous (démo) ; la page « Mes favoris » est réservée à la personne physique (une école est renvoyée à l'accueil).
+7. Le cœur et « Ajouter aux favoris » sont sur des pages réservées aux comptes connectés (décision du 2026-11-30) ; la page « Mes favoris » est réservée à la personne physique (une école est renvoyée à l'accueil).

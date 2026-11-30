@@ -13,6 +13,7 @@ import { TitreAuth } from '@/modules/compte/auth/components/TitreAuth'
 import { VerificationCode } from '@/modules/compte/auth/components/VerificationCode'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CaseACocher, Champ, ChampMotDePasse, ChampTexte, Encadre } from '@/shared/blocs/Formulaire'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { normaliserIdentifiant, verifierMotDePasse } from '@/shared/utils/motDePasse'
@@ -29,6 +30,12 @@ export function Connexion() {
   const { signIn } = useSession()
   const navigate = useNavigate()
   const comptes = useComptes()
+  // La page demandée avant la connexion (« ?retour=/ecoles/ipes ») : on y revient, si c'est bien une page du site.
+  const [params] = useParametresRecherche()
+  const retourDemande = () => {
+    const retour = params.get('retour')
+    return retour && retour.startsWith('/') && !retour.startsWith('//') && !retour.startsWith(ROUTES.signIn) ? retour : null
+  }
   // Coché par défaut, comme sur le canevas.
   const [retenir, setRetenir] = useState(true)
   // Un compte dont le code reçu à l'inscription n'a jamais été saisi : on le redemande.
@@ -76,7 +83,7 @@ export function Connexion() {
     signIn(compte, retenir)
     await data.create('activiteSecurite', { compteId: compte.id, evenement: 'connexion', le: maintenant(), appareil: decrireAppareil(), ok: true }, 'activite')
     toast.success(t('connexion.welcome', { name: compte.name }))
-    navigate({ href: ROUTES.accueil })
+    navigate({ href: retourDemande() ?? ROUTES.accueil })
   }
 
   const numeroConfirme = async () => {

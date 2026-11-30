@@ -4,8 +4,8 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
- * Les listes d'écoles et d'auto-écoles sont pour les visiteurs et les
- * personnes physiques : un compte école qui en ouvre une est mené à son
+ * Les listes d'écoles et d'auto-écoles sont pour les personnes physiques
+ * (un visiteur est déjà mené à la connexion, GardeConnexion) : un compte école qui en ouvre une est mené à son
  * espace professionnel (décision du 2026-11-25). Les fiches restent ouvertes
  * (« Voir ma page publique »).
  */

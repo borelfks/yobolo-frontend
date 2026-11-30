@@ -1,6 +1,7 @@
 import { createRoute, type RouteComponent } from '@tanstack/react-router'
 import { PublicLayout } from '@/app/layouts/PublicLayout'
 import { ROUTES, ROUTE_PATTERNS as P } from '@/shared/utils/routes'
+import { GardeConnexion } from './GardeConnexion'
 import { GardeListing } from './GardeListing'
 import {
   Accueil,
@@ -23,8 +24,16 @@ import {
 } from './pages'
 import { racine } from './racine'
 
-/** Le cadre des pages publiques (barre du haut, pied de page). */
-const cadre = createRoute({ getParentRoute: () => racine, id: 'public', component: PublicLayout })
+/** Le cadre des pages publiques (barre du haut, pied de page), réservé aux comptes sauf Aide et Conditions (GardeConnexion). */
+const cadre = createRoute({
+  getParentRoute: () => racine,
+  id: 'public',
+  component: () => (
+    <GardeConnexion>
+      <PublicLayout />
+    </GardeConnexion>
+  ),
+})
 
 /** Une page du cadre public ; `garde` : une école connectée est renvoyée vers son espace (GardeListing). */
 const page = (path: string, Page: RouteComponent, garde = false) =>

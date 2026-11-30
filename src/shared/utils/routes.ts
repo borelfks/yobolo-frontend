@@ -71,6 +71,8 @@ export const ROUTES = {
 
   // -- Authentification -----------------------------------------------------
   signIn: '/connexion',
+  /** La connexion, puis retour à la page demandée (un visiteur qui ouvre une page réservée aux comptes). */
+  signInVers: (retour: string) => `/connexion?retour=${encodeURIComponent(retour)}`,
   /** Connexion qui présélectionne un compte école. */
   signInSchool: '/connexion?espace=ecole',
   signUp: '/inscription',

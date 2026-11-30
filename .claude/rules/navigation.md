@@ -26,7 +26,8 @@ Les listes de liens des cadres sont dans `navConfig.ts`, avec des **clés de tra
   - espace pro : `/pro/ecole`, `/pro/ecole/profil/:onglet?`, `/pro/ecole/formations`, `/pro/ecole/formations/nouvelle`, `/pro/ecole/contenus/:onglet?`, `/pro/ecole/statistiques`, `/pro/ecole/parametres/:onglet?` ;
   - `/connexion` (`?espace=ecole`), `/mot-de-passe-oublie`, `/inscription`, `/aide`, `/conditions`, `/consultation`, `/emploi`.
 - Pages **masquées** (décision du 2026-11-25), sans adresse : préinscription, inscription en auto-école et sa modification, Mon espace et ses dossiers.
-- **`/` (la landing) est réservée aux visiteurs** : un compte connecté qui l'ouvre va à `account.home` (`GardeAccueil`). Un visiteur qui ouvre `/accueil` va à `/connexion`.
+- **`/` (la landing) est réservée aux visiteurs** : un compte connecté qui l'ouvre va à `account.home` (`GardeAccueil`).
+- **Pages ouvertes aux visiteurs** (décision du 2026-11-30) : la landing, « Aide et contact », « Conditions générales », la connexion, l'inscription, le mot de passe oublié et la page introuvable. Toute autre page mène un visiteur à `ROUTES.signInVers(page)` (`/connexion?retour=…`, `GardeConnexion`), et la connexion le ramène à la page demandée. Tant qu'il n'est pas connecté, la navigation ne change pas : l'en-tête et le pied de page de la landing (`PublicLayout`), la barre de l'app n'apparaît qu'une fois connecté.
 - Une nouvelle page : son adresse dans `ROUTES` **et** `ROUTE_PATTERNS`, sa page dans `pages.ts` (`lazy`), sa route dans le fichier du bon cadre.
 
 ## Onglets
