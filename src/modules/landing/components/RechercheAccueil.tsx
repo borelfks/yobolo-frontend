@@ -17,7 +17,7 @@ const MODULES: { cle: CleModule; vers: string; parametre: string }[] = [
 
 /**
  * La recherche en pilule du héro (copiée de yibolo-client) : le module choisi
- * à gauche, le champ, la flèche orange. Elle part vers la page du module.
+ * à gauche, le champ, la flèche bleue (bouton du canevas). Elle part vers la page du module.
  */
 export function RechercheAccueil() {
   const { t } = useTranslation('landing')
@@ -79,7 +79,7 @@ export function RechercheAccueil() {
       <button
         type="submit"
         aria-label={t('recherche.envoyer')}
-        className="grid size-11 shrink-0 place-items-center rounded-full bg-orange text-white transition-colors hover:bg-orange/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:size-12"
+        className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none sm:size-12"
       >
         <ArrowRight className="size-5" aria-hidden="true" />
       </button>

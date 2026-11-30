@@ -23,7 +23,7 @@ En attendant l'API de **yibolo-backend**, les écrans lisent de **fausses donné
 8. **TypeScript `strict`**, pas de `any`, **pas de nouvelle dépendance** sans accord (installées : TanStack Query, Router, Table ; Orval, axios ; shadcn/ui + Radix, cmdk ; recharts ; sonner ; **date-fns** pour toutes les dates, voir [dates-et-nombres.md](.claude/rules/dates-et-nombres.md) ; **libphonenumber-js** pour les numéros de téléphone, `src/shared/utils/telephone.ts`).
 9. **Vérifier avant de dire « fait »** : `npm run typecheck`, `npm run lint`, `npm run i18n:check`, `npm run build`, puis le navigateur (`http://localhost:5199`, 1440 et 390 px, français et anglais) à côté de la planche du canevas.
 10. **Commiter seul après chaque étape importante** (lot d'écrans, migration, nouvelle brique), message en français ; **pousser seulement sur demande**.
-11. **La landing (`/`) est gelée** : copie de yibolo-client, ses couleurs restent les siennes (`.theme-client`).
+11. **La landing (`/`) est gelée** : copie de yibolo-client, sa mise en page, ses textes et ses images ne changent pas ; elle a la **police et les couleurs du canevas** depuis le 2026-11-30 (`.theme-client` ne garde que le fond blanc, les arrondis et l'espacement d'origine).
 12. Répondre **en français**, avec « vous », **court**, simplement : ce qui a été fait, vérifié, **pas** fait.
 
 ## Commandes

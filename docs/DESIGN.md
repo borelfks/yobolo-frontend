@@ -8,7 +8,7 @@ La référence est le **canevas YIBOLO** : chaque écran a sa planche à **1440 
 3. **Jetons seulement** (`src/app/styles/theme.css`, noms shadcn) : jamais `[#…]`, `text-[…px]` ni `style={{ color }}`. Une valeur du canevas qui manque devient un jeton.
 4. **Toujours en composants**, à 4 niveaux : briques shadcn → blocs → composants métier → pages qui assemblent (voir `.claude/rules/composants.md`).
 5. **Pas de mode sombre.** Animations rares et courtes, toujours avec `motion-reduce:`.
-6. La **landing** (`/`) est une copie gelée de yibolo-client : elle garde ses valeurs (`.theme-client`, police Geist).
+6. La **landing** (`/`) est une copie gelée de yibolo-client : sa mise en page, ses arrondis et son espacement (`.theme-client`) ne changent pas ; depuis le 2026-11-30 elle a la police (Plus Jakarta Sans) et les couleurs du canevas (texte bleu nuit, gris, bordures, bouton bleu, bande du bas grise). L'orange ne sert plus qu'au décor (« ici ! », traits, carte École).
 
 ## 2. Couleurs (jetons)
 | Rôle | Jeton | Valeur |

@@ -82,10 +82,9 @@
      Tailwind (p-*, m-*, gap-*, size-*, h-*…) lisent --spacing là où ils
      s'appliquent, la page garde donc exactement ses mesures d'origine sans
      changer celles des autres pages ;
-   - la police Geist, le fond blanc et l'encre presque noire. */
+   - le fond blanc. La police et les couleurs sont celles du canevas (2026-11-30). */
 .theme-client {
   --spacing: 0.3rem;
-  font-family: var(--font-client);
   background: var(--color-background);
   color: var(--color-foreground);
   -webkit-font-smoothing: antialiased;
@@ -96,7 +95,7 @@
   --color-survol: var(--color-survol-appuye);
 }
 .theme-client main :is(.bg-card, .bg-background, .bg-popover) {
-  --color-survol: #f4f1eb;
+  --color-survol: var(--color-secondary);
 }
 
 /* L'apparition au défilement : posée par `Apparition`, déclenchée une seule
