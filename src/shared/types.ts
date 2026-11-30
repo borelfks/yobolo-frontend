@@ -55,6 +55,8 @@ export type Etablissement = {
   /** Les filières mises en avant sur la fiche (img33). */
   /** Les points forts affichés sous la présentation (Aperçu), 3 au plus, saisis dans Profil › Informations générales. */
   atouts?: string[]
+  /** La photo ou la vidéo à côté de la présentation (Aperçu), déposée dans Profil › Informations générales. */
+  mediaPresentation?: { src: string; video: boolean }
 }
 
 export type Formation = {
@@ -404,16 +406,7 @@ export type Evenement = {
   /** Quand (ISO). */
   le: string
 }
-export type MediaEtablissement = {
-  id: string
-  etablissementId: string
-  src: string
-  video: boolean
-  /** L'image d'attente d'une vidéo (sinon la première image de la vidéo). */
-  poster?: string
-  /** Le média montré dans l'onglet Aperçu de la fiche (un seul par établissement). */
-  apercu?: boolean
-}
+export type MediaEtablissement = { id: string; etablissementId: string; src: string; video: boolean }
 export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string; diplome: string; image: string; formationId: string }
 export type PhotoAutoEcole = { id: string; autoEcoleId: string; usage: 'apercu' | 'galerie'; image: string }
 

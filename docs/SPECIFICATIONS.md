@@ -115,7 +115,7 @@ En-tête : couverture, logo, nom, type et lieu, « Établissement vérifié », 
 
 | Onglet | Segment | Contenu |
 |---|---|---|
-| **Aperçu** | — | le média choisi par l'école (photo ou vidéo, sans légende : Profil › Médias › « Afficher sur l'Aperçu », un seul), présentation courte (Profil › Informations générales) et ses **points forts** (3 au plus, saisis au même endroit ; rien si aucun), informations clés, **principales filières calculées** (filières choisies en créant les formations publiées, de la plus fournie à la moins fournie, 5 au plus ; le même chiffre au tableau de bord et au profil) avec « Voir plus » vers l'onglet Formations, dernière actualité (un clic ouvre son détail : texte complet, date limite) |
+| **Aperçu** | — | la photo ou la vidéo de présentation, à côté du texte (sans légende ; déposée dans Profil › Informations générales, sous la présentation courte ; rien si aucune), présentation courte (Profil › Informations générales) et ses **points forts** (3 au plus, saisis au même endroit ; rien si aucun), informations clés, **principales filières calculées** (filières choisies en créant les formations publiées, de la plus fournie à la moins fournie, 5 au plus ; le même chiffre au tableau de bord et au profil) avec « Voir plus » vers l'onglet Formations, dernière actualité (un clic ouvre son détail : texte complet, date limite) |
 | **Formations** | `formations` | formations publiées, filtres par diplôme et cours |
 | **Informations** | `informations` | présentation, conditions d'admission, calendrier, actualités, documents à télécharger, FAQ, contact et localisation |
 | **Avis** | `avis` | profils (Tous, Étudiants, Anciens étudiants, Entreprises), résumé des notes, avis triés, Utile, réponse de l'établissement, « Donner mon avis » |

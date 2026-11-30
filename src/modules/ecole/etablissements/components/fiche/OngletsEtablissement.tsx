@@ -90,8 +90,8 @@ function Actualite({ id, petite }: { id: string; petite?: boolean }) {
 export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Etablissement; formations: Formation[]; ongletFormations: string }) {
   const { t } = useTranslation('schools')
   const cours = useCoursDe()
-  // Le média choisi dans Profil › Médias (« Afficher sur l'Aperçu ») : une photo ou une vidéo.
-  const media = useMedias(e.id).find((m) => m.apercu)
+  // La photo ou la vidéo de présentation (Profil › Informations générales), à côté du texte.
+  const media = e.mediaPresentation
   const aActualite = useActualites(e.id).some((a) => a.statut === 'Publiée')
   const [vue, setVue] = useState<number | null>(null)
   const principales = principalesFilieres(formations)
@@ -104,11 +104,11 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
         {media && (
           <>
             {media.video ? (
-              <TuileVideo grand legende={false} poster={media.poster} src={media.src} titre={nomMedia} onClick={() => setVue(0)} className="min-h-[220px] rounded-none sm:rounded-lg" />
+              <TuileVideo grand legende={false} src={media.src} titre={nomMedia} onClick={() => setVue(0)} className="min-h-[220px] rounded-none sm:rounded-lg" />
             ) : (
               <TuilePhoto src={media.src} libelle={nomMedia} onClick={() => setVue(0)} className="min-h-[220px] rounded-none sm:rounded-lg" />
             )}
-            <VisionneuseMedias medias={[{ src: media.src, poster: media.poster, video: media.video, alt: nomMedia }]} index={vue} onClose={() => setVue(null)} />
+            <VisionneuseMedias medias={[{ src: media.src, video: media.video, alt: nomMedia }]} index={vue} onClose={() => setVue(null)} />
           </>
         )}
         <Carte>

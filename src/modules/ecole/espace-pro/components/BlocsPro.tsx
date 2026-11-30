@@ -300,3 +300,14 @@ export function SquelettePro({ cartes = 2, onglets = false, colonne = false, ent
   )
 }
 
+/** Un bouton qui ouvre le choix d'un fichier (champ caché). */
+export function BoutonFichier({ label, accept, onFichier, className }: { label: string; accept: string; onFichier: (f: File) => void; className?: string }) {
+  return (
+    <Button asChild variant="secondary" size="sm" className={cn('h-[34px] cursor-pointer px-3.5 focus-within:outline-2 focus-within:outline-ring', className)}>
+      <label>
+        {label}
+        <input type="file" accept={accept} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
+      </label>
+    </Button>
+  )
+}
