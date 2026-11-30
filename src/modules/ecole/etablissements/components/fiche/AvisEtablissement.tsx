@@ -12,38 +12,33 @@ import { Textarea } from '@/shared/shadcn/textarea'
 import type { AvisEtablissement as Avis, Etablissement } from '@/shared/types'
 import { notifier } from '@/shared/utils/notifications'
 import { load, save } from '@/shared/utils/storage'
-import { Carte, RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
+import { Carte } from '@/modules/ecole/etablissements/components/Bases'
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { dateDesDonnees } from '@/shared/utils/dates'
 
-type Profil = 'tous' | 'etudiants' | 'anciens' | 'entreprises'
 type Tri = 'recents' | 'mieuxNotes' | 'utiles'
 
 /** Rôle d'un auteur d'avis (valeur fixe des données) → fin de sa clé de traduction. */
 const ROLES = { Étudiant: 'etudiant', Étudiante: 'etudiante', 'Ancien étudiant': 'ancienEtudiant', 'Ancienne étudiante': 'ancienneEtudiante', Entreprise: 'entreprise' } as const
-const profilDe = (role: string): Exclude<Profil, 'tous'> => (role.startsWith('Ancien') ? 'anciens' : role === 'Entreprise' ? 'entreprises' : 'etudiants')
 
 /**
- * Onglet « Avis » de la fiche d'un établissement : profils (Tous, Étudiants,
- * Anciens étudiants, Entreprises), résumé des notes, « Donner mon avis »,
- * puis les avis, triés. L'établissement connecté répond à ses avis.
+ * Onglet « Avis » de la fiche d'un établissement : résumé des notes,
+ * « Donner mon avis », puis les avis, triés (sans filtre par profil, décision
+ * du 2026-11-30). L'établissement connecté répond à ses avis.
  */
 export function AvisEtablissement({ e }: { e: Etablissement }) {
   const { t } = useTranslation('schools')
   const avis = useAvisEtablissement(e.id)
   const repartition = useRepartitionEtablissement(e.id)
   const { account } = useSession()
-  const [profil, setProfil] = useState<Profil>('tous')
   const [tri, setTri] = useState<Tri>('recents')
   const [donner, setDonner] = useState(false)
   // Sa propre page (aperçu) : pas de « Donner mon avis » ; « Répondre » reste.
   const maPage = account?.ecoleId === e.id
   const ouvrirAvis = maPage ? undefined : () => setDonner(true)
-  const nombre = (p: Profil) => (p === 'tous' ? avis.length : avis.filter((a) => profilDe(a.role) === p).length)
-  const liste = avis.filter((a) => profil === 'tous' || profilDe(a.role) === profil).sort((a, b) => (tri === 'mieuxNotes' ? b.note - a.note : tri === 'utiles' ? b.utile - a.utile : 0))
+  const liste = [...avis].sort((a, b) => (tri === 'mieuxNotes' ? b.note - a.note : tri === 'utiles' ? b.utile - a.utile : 0))
   return (
     <Carte>
-      <RangeePuces<Profil> valeur={profil} onChange={setProfil} options={(['tous', 'etudiants', 'anciens', 'entreprises'] as const).map((p) => ({ valeur: p, libelle: t(`fiche.avis.profils.${p}`, { n: nombre(p) }) }))} />
       {avis.length === 0 ? (
         <AucunAvis texte={t('fiche.avis.invitation')} onDonner={ouvrirAvis} />
       ) : (
@@ -62,7 +57,6 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
           {liste.map((a) => (
             <LigneAvis key={a.id} a={a} ecole={e.sigle || e.nom} peutRepondre={maPage} />
           ))}
-          {liste.length === 0 && <p className="text-sm text-muted-foreground">{t('fiche.avis.aucunProfil')}</p>}
         </>
       )}
       <ModaleAvis genre="etablissement" id={e.id} nom={e.nom} open={donner} onClose={() => setDonner(false)} />

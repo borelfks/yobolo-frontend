@@ -744,12 +744,6 @@
       "sommaire": "Rubriques"
     },
     "avis": {
-      "profils": {
-        "tous": "Tous ({{n}})",
-        "etudiants": "Étudiants ({{n}})",
-        "anciens": "Anciens étudiants ({{n}})",
-        "entreprises": "Entreprises ({{n}})"
-      },
       "nombre_one": "{{count}} avis",
       "nombre_other": "{{count}} avis",
       "titre": "Avis des apprenants ({{n}})",
@@ -759,7 +753,6 @@
         "utiles": "Les plus utiles"
       },
       "utile": "Avis utile",
-      "aucunProfil": "Aucun avis pour ce profil pour le moment.",
       "invitation": "Vous avez étudié ici ? Soyez le premier à donner votre avis."
     },
     "galerie": {

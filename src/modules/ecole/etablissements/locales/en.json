@@ -744,12 +744,6 @@
       "sommaire": "Sections"
     },
     "avis": {
-      "profils": {
-        "tous": "All ({{n}})",
-        "etudiants": "Students ({{n}})",
-        "anciens": "Former students ({{n}})",
-        "entreprises": "Companies ({{n}})"
-      },
       "nombre_one": "{{count}} review",
       "nombre_other": "{{count}} reviews",
       "titre": "Learner reviews ({{n}})",
@@ -759,7 +753,6 @@
         "utiles": "Most helpful"
       },
       "utile": "Helpful review",
-      "aucunProfil": "No reviews from this profile yet.",
       "invitation": "Did you study here? Be the first to give your review."
     },
     "galerie": {
