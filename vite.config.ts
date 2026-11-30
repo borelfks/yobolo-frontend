@@ -32,6 +32,8 @@ export default defineConfig({
       'react-i18next',
       '@tanstack/react-query',
       '@tanstack/react-router',
+      '@tanstack/react-query-devtools',
+      '@tanstack/react-router-devtools',
       '@tanstack/react-table',
       'radix-ui',
       'axios',
