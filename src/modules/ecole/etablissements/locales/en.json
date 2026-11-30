@@ -742,10 +742,8 @@
       "titre": "Learner reviews ({{n}})",
       "tris": {
         "recents": "Most recent",
-        "mieuxNotes": "Best rated",
-        "utiles": "Most helpful"
+        "mieuxNotes": "Best rated"
       },
-      "utile": "Helpful review",
       "invitation": "Did you study here? Be the first to give your review."
     },
     "galerie": {

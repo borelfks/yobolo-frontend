@@ -742,10 +742,8 @@
       "titre": "Avis des apprenants ({{n}})",
       "tris": {
         "recents": "Les plus récents",
-        "mieuxNotes": "Les mieux notés",
-        "utiles": "Les plus utiles"
+        "mieuxNotes": "Les mieux notés"
       },
-      "utile": "Avis utile",
       "invitation": "Vous avez étudié ici ? Soyez le premier à donner votre avis."
     },
     "galerie": {

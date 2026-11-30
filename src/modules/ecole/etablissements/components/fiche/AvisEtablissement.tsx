@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { ThumbsUp } from 'lucide-react'
 import { data } from '@/data'
 import { useAvisEtablissement, useRepartitionEtablissement } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -11,12 +10,11 @@ import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { AvisEtablissement as Avis, Etablissement } from '@/shared/types'
 import { notifier } from '@/shared/utils/notifications'
-import { load, save } from '@/shared/utils/storage'
 import { Carte } from '@/modules/ecole/etablissements/components/Bases'
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { dateDesDonnees } from '@/shared/utils/dates'
 
-type Tri = 'recents' | 'mieuxNotes' | 'utiles'
+type Tri = 'recents' | 'mieuxNotes'
 
 
 /**
@@ -34,7 +32,7 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
   // Sa propre page (aperçu) : pas de « Donner mon avis » ; « Répondre » reste.
   const maPage = account?.ecoleId === e.id
   const ouvrirAvis = maPage ? undefined : () => setDonner(true)
-  const liste = [...avis].sort((a, b) => (tri === 'mieuxNotes' ? b.note - a.note : tri === 'utiles' ? b.utile - a.utile : 0))
+  const liste = [...avis].sort((a, b) => (tri === 'mieuxNotes' ? b.note - a.note : 0))
   return (
     <Carte>
       {avis.length === 0 ? (
@@ -48,7 +46,7 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
               <MenuTri<Tri>
                 valeur={tri}
                 onChange={setTri}
-                options={(['recents', 'mieuxNotes', 'utiles'] as const).map((v) => ({ valeur: v, libelle: t(`fiche.avis.tris.${v}`) }))}
+                options={(['recents', 'mieuxNotes'] as const).map((v) => ({ valeur: v, libelle: t(`fiche.avis.tris.${v}`) }))}
               />
             }
           />
@@ -62,20 +60,11 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
   )
 }
 
-/** Un avis d'établissement : « Avis utile » (compté dans la base) et, pour l'établissement, Répondre / Modifier / Retirer. */
+/** Un avis d'établissement ; pour l'établissement, Répondre / Modifier / Retirer (plus de « Avis utile », décision du 2026-11-30). */
 function LigneAvis({ a, ecole, peutRepondre }: { a: Avis; ecole: string; peutRepondre: boolean }) {
   const { t } = useTranslation('schools')
   const [repondre, setRepondre] = useState(false)
   const [texte, setTexte] = useState(a.reponse?.texte ?? '')
-  // « Utile » : le nombre est dans la base ; ce navigateur retient qu'il a déjà voté.
-  const [utile, setUtile] = useState(() => load<string[]>('avis-utiles', []).includes(a.id))
-  const voter = async () => {
-    const votes = load<string[]>('avis-utiles', [])
-    const suivant = !utile
-    setUtile(suivant)
-    save('avis-utiles', suivant ? [...votes, a.id] : votes.filter((x) => x !== a.id))
-    await data.update('avisEtablissements', a.id, { utile: Math.max(0, a.utile + (suivant ? 1 : -1)) })
-  }
   const publier = async () => {
     if (texte.trim().length < 2) return void toast.error(t('ecoleProfil.avis.reply.tooShort'))
     await data.update('avisEtablissements', a.id, { reponse: { texte: texte.trim(), le: dateDesDonnees() } })
@@ -99,13 +88,6 @@ function LigneAvis({ a, ecole, peutRepondre }: { a: Avis; ecole: string; peutRep
       texte={a.texte}
       actions={
         <>
-          {!peutRepondre && (
-            <ActionAvis actif={utile} aria-pressed={utile} onClick={() => void voter()}>
-              <ThumbsUp className="size-4" fill={utile ? 'currentColor' : 'none'} aria-hidden />
-              {t('fiche.avis.utile')}
-              {a.utile > 0 && ` (${a.utile})`}
-            </ActionAvis>
-          )}
           {peutRepondre && !repondre && (
             <>
               <ActionAvis onClick={() => setRepondre(true)}>{a.reponse ? t('ecoleProfil.avis.reply.edit') : t('ecoleProfil.avis.reply.reply')}</ActionAvis>
