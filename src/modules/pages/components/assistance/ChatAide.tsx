@@ -1,28 +1,26 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useNavigate } from '@tanstack/react-router'
+import { isToday, isYesterday } from 'date-fns'
 import { ArrowRight, ChevronLeft, ChevronRight, History, SquarePen, TextAlignStart, X } from 'lucide-react'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useConversationAide } from '@/modules/pages/hooks/useConversationAide'
 import { QUESTIONS_AIDE, THEMES_AIDE, type ThemeAide } from '@/modules/pages/pagesContenu'
 import { SymboleYibolo } from '@/shared/blocs/Marque'
-import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import type { MessageAssistance } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
-import { dateRelative, formaterDate } from '@/shared/utils/dates'
+import { formaterDate, jourISO, versDate } from '@/shared/utils/dates'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Un contact laissé par un visiteur : un e-mail ou un numéro de téléphone (clé du message d'erreur). */
 const schemaContact = z.object({ contact: z.string().trim().regex(/^(\S+@\S+\.\S+|[+\d][\d\s]{7,})$/, 'contactErreur') })
 
-/** L'heure d'un message : « 09:30 » aujourd'hui, sinon son âge (« hier », « il y a 3 j »). */
-const quand = (le: string) => (formaterDate(le, 'chiffres') === formaterDate(new Date(), 'chiffres') ? formaterDate(le, 'heure') : dateRelative(le, { semaine: false }))
 
 /** Le petit rond de l'assistant, à gauche de ses messages. */
 function Avatar() {
@@ -51,8 +49,21 @@ function TexteDeroule({ texte, onFin }: { texte: string; onFin: () => void }) {
   return <>{texte.slice(0, n)}</>
 }
 
+/** Le trait qui sépare les jours : « Aujourd’hui », « Hier » ou la date. */
+function Jour({ le }: { le: string }) {
+  const { t } = useTranslation('pages', { keyPrefix: 'bulle' })
+  const d = versDate(le)
+  return (
+    <li className="flex items-center gap-3 text-xs font-bold text-subtle-foreground">
+      <span aria-hidden className="h-px flex-1 bg-border" />
+      {isToday(d) ? t('aujourdhui') : isYesterday(d) ? t('hier') : formaterDate(d, 'longueSimple')}
+      <span aria-hidden className="h-px flex-1 bg-border" />
+    </li>
+  )
+}
+
 /** Un message : la personne à droite (bleu YIBOLO), YIBOLO à gauche (assistant en gris, équipe en bleu pâle avec son nom) ; l'heure dessous. */
-function Message({ m, deroule, nouveau, onFinDeroulement }: { m: MessageAssistance; deroule: boolean; nouveau: boolean; onFinDeroulement: () => void }) {
+function Message({ m, deroule, onFinDeroulement }: { m: MessageAssistance; deroule: boolean; onFinDeroulement: () => void }) {
   const { t } = useTranslation('pages', { keyPrefix: 'bulle.chat' })
   const moi = m.auteur === 'moi'
   return (
@@ -62,7 +73,6 @@ function Message({ m, deroule, nouveau, onFinDeroulement }: { m: MessageAssistan
         {m.auteur === 'equipe' && (
           <span className="flex items-center gap-1.5 text-xs font-bold text-primary-strong">
             {t('equipeNom', { nom: m.par ?? '' })}
-            {nouveau && <Badge variant="red">{t('nouveau')}</Badge>}
           </span>
         )}
         <p
@@ -76,7 +86,7 @@ function Message({ m, deroule, nouveau, onFinDeroulement }: { m: MessageAssistan
           {deroule ? <TexteDeroule texte={m.texte} onFin={onFinDeroulement} /> : m.texte}
         </p>
         <time dateTime={m.le} className="px-0.5 text-xs font-bold text-subtle-foreground">
-          {quand(m.le)}
+          {formaterDate(m.le, 'heure')}
         </time>
       </div>
     </li>
@@ -212,10 +222,8 @@ export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreI
   const navigate = useNavigate()
   const c = useConversationAide(chemin)
   const [texte, setTexte] = useState('')
-  // Les réponses de l'équipe non lues à l'ouverture : marquées « Nouveau » le temps de la visite.
-  const [nouveaux] = useState(() => new Set(c.messages.filter((m) => m.auteur === 'equipe' && !m.lu).map((m) => m.id)))
   // Une réponse de l'équipe à lire : pas de menu tout de suite (il la pousserait hors de vue).
-  const [menu, setMenu] = useState(() => nouveaux.size === 0)
+  const [menu, setMenu] = useState(() => !c.messages.some((m) => m.auteur === 'equipe' && !m.lu))
   const fin = useRef<HTMLDivElement>(null)
   const champ = useRef<HTMLInputElement>(null)
 
@@ -283,8 +291,11 @@ export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreI
               <p className="max-w-[80%] rounded-xl bg-secondary px-3.5 py-2.5 text-sm leading-relaxed text-foreground">{t('bulle.chat.accueil')}</p>
             </li>
           )}
-          {c.messages.map((m) => (
-            <Message key={m.id} m={m} deroule={m.id === c.aDerouler} nouveau={nouveaux.has(m.id)} onFinDeroulement={c.finDeroulement} />
+          {c.messages.map((m, i) => (
+            <Fragment key={m.id}>
+              {(i === 0 || jourISO(c.messages[i - 1].le) !== jourISO(m.le)) && <Jour le={m.le} />}
+              <Message m={m} deroule={m.id === c.aDerouler} onFinDeroulement={c.finDeroulement} />
+            </Fragment>
           ))}
           {c.ecrit && <EnTrainDEcrire />}
           {c.contactManquant && !occupe && <LaisserContact onEnvoyer={c.laisserContact} />}

@@ -195,11 +195,12 @@
       "envoyer": "Send",
       "ecrit": "YIBOLO is typing…",
       "equipeNom": "{{nom}} · YIBOLO team",
-      "nouveau": "New",
       "contact": "Your e-mail or phone",
       "contactExemple": "you@example.cm or 690 12 34 56",
       "contactEnvoyer": "Send",
       "contactErreur": "Enter an e-mail or a phone number."
-    }
+    },
+    "aujourdhui": "Today",
+    "hier": "Yesterday"
   }
 }
