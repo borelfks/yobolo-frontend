@@ -3,5 +3,12 @@
   {"id":"salles","nom":"Salles de cours"},
   {"id":"laboratoires","nom":"Laboratoires"},
   {"id":"bibliotheque","nom":"Bibliothèque"},
-  {"id":"vie-etudiante","nom":"Vie étudiante"}
+  {"id":"vie-etudiante","nom":"Vie étudiante"},
+  {"id":"ateliers","nom":"Ateliers & travaux pratiques"},
+  {"id":"equipe","nom":"Équipe pédagogique"},
+  {"id":"evenements","nom":"Événements"},
+  {"id":"diplomes","nom":"Remise des diplômes"},
+  {"id":"stages","nom":"Stages & visites d’entreprise"},
+  {"id":"sport","nom":"Sport & loisirs"},
+  {"id":"restauration","nom":"Restauration & hébergement"}
 ]
