@@ -12,6 +12,7 @@ import { BandeauChiffres, CartePro, SquelettePro } from '@/modules/ecole/espace-
 import { ActionsRapides, ApercuPagePublique, CarteAFaire, CarteCompletude, CarteInfos, type Tache } from '@/modules/ecole/espace-pro/components/tableau/BlocsTableau'
 import { useFormationsEcole } from '@/modules/ecole/espace-pro/hooks/useFormationsEcole'
 import { etatDuProfil, type EtapeProfil, type InfoAGerer } from '@/modules/ecole/espace-pro/proStats'
+import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/usePrincipalesFilieres'
 
 /** Où compléter chaque étape du profil et chaque information à gérer. */
 const VERS_ETAPE: Record<EtapeProfil, string> = {
@@ -48,7 +49,7 @@ function Tableau() {
   const sansReponse = avis.filter((a) => !a.reponse)
   const brouillons = lignes.filter((f) => f.statut === 'Brouillon')
   const publiees = lignes.length - brouillons.length
-  const filieres = ecole.principales ?? ecole.filieres
+  const filieres = usePrincipalesFilieres(ecole.id)
   const pagePublique = ecoleUrl(ecole)
   const pageAvis = ecoleUrl(ecole, 'avis')
 

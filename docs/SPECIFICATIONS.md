@@ -115,7 +115,7 @@ En-tête : couverture, logo, nom, type et lieu, « Établissement vérifié », 
 
 | Onglet | Segment | Contenu |
 |---|---|---|
-| **Aperçu** | — | vidéo de présentation, présentation, informations clés, principales filières, dernière actualité |
+| **Aperçu** | — | vidéo de présentation, présentation courte (Profil › Informations générales) et ses **points forts** (3 au plus, saisis au même endroit ; rien si aucun), informations clés, **principales filières calculées** (domaines des formations publiées, du plus fourni au moins fourni, 5 au plus ; le même chiffre au tableau de bord et au profil), dernière actualité |
 | **Formations** | `formations` | formations publiées, filtres par diplôme et cours |
 | **Informations** | `informations` | présentation, conditions d'admission, calendrier, actualités, documents à télécharger, FAQ, contact et localisation |
 | **Avis** | `avis` | profils (Tous, Étudiants, Anciens étudiants, Entreprises), résumé des notes, avis triés, Utile, réponse de l'établissement, « Donner mon avis » |

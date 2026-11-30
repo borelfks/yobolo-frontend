@@ -713,11 +713,6 @@
     "apercu": {
       "video": "Découvrir {{nom}} en 1 minute",
       "presentation": "Présentation",
-      "atouts": {
-        "professional": "Formations professionnalisantes",
-        "experts": "Encadrement par des experts",
-        "internships": "Stages et insertion professionnelle"
-      },
       "infosCles": "Informations clés",
       "cles": {
         "formations": "Formations",

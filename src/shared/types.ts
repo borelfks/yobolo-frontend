@@ -53,7 +53,8 @@ export type Etablissement = {
   /** Photo du bâtiment dans l'en-tête de la fiche. */
   photoFiche?: string
   /** Les filières mises en avant sur la fiche (img33). */
-  principales?: string[]
+  /** Les points forts affichés sous la présentation (Aperçu), 3 au plus, saisis dans Profil › Informations générales. */
+  atouts?: string[]
 }
 
 export type Formation = {

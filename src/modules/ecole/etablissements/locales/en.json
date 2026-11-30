@@ -713,11 +713,6 @@
     "apercu": {
       "video": "Discover {{nom}} in 1 minute",
       "presentation": "Presentation",
-      "atouts": {
-        "professional": "Career-focused programmes",
-        "experts": "Supervision by experts",
-        "internships": "Internships and job placement"
-      },
       "infosCles": "Key information",
       "cles": {
         "formations": "Programmes",

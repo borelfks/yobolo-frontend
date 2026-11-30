@@ -204,6 +204,12 @@
       "choisirAnnee": "Choose the year",
       "presentation": "Overview (short)",
       "caracteres": "{{n}} / {{max}} characters",
+      "atouts": {
+        "titre": "Strengths",
+        "aide": "Up to 3, shown under the presentation on your public page.",
+        "aria": "Strength {{n}}",
+        "exemple": "E.g. Internships and job placement"
+      },
       "statut": {
         "titre": "Status and visibility",
         "verifie": "Verified institution",

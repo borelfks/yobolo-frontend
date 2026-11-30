@@ -19,6 +19,7 @@ import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/c
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
+import { principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
 import { demoDate } from '@/shared/utils/dates'
 
@@ -61,8 +62,6 @@ function Actualite({ id, petite }: { id: string; petite?: boolean }) {
 
 /* --- 1. Aperçu -------------------------------------------------------------- */
 
-const ATOUTS = ['professional', 'experts', 'internships'] as const
-
 /** Onglet « Aperçu » : vidéo de présentation, présentation, informations clés, principales filières, actualité. */
 export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Etablissement; formations: Formation[]; ongletFormations: string }) {
   const { t } = useTranslation('schools')
@@ -70,7 +69,8 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
   const video = useVideos('etablissement', e.id, 'presentation')[0]
   const aActualite = useActualites(e.id).some((a) => a.statut === 'Publiée')
   const [vue, setVue] = useState<number | null>(null)
-  const principales = e.principales ?? e.filieres.slice(0, 5)
+  const principales = principalesFilieres(formations)
+  const atouts = (e.atouts ?? []).filter((a) => a.trim())
   const diplomes = [...new Set(formations.map((f) => f.diplome))]
   const titreVideo = t('fiche.apercu.video', { nom: e.sigle || e.nom })
   return (
@@ -85,14 +85,16 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
         <Carte>
           <TitreCarte>{t('fiche.apercu.presentation')}</TitreCarte>
           <p className="text-sm leading-relaxed text-foreground-soft">{e.description}</p>
-          <ul className="flex flex-col gap-2">
-            {ATOUTS.map((a) => (
-              <li key={a} className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
-                <CircleCheck className="size-[18px] shrink-0 fill-success text-card" aria-hidden />
-                {t(`fiche.apercu.atouts.${a}`)}
-              </li>
-            ))}
-          </ul>
+          {atouts.length > 0 && (
+            <ul className="flex flex-col gap-2">
+              {atouts.map((a) => (
+                <li key={a} className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
+                  <CircleCheck className="size-[18px] shrink-0 fill-success text-card" aria-hidden />
+                  {a}
+                </li>
+              ))}
+            </ul>
+          )}
         </Carte>
         <Carte>
           <TitreCarte>{t('fiche.apercu.infosCles')}</TitreCarte>

@@ -48,12 +48,16 @@ export function sousCles(prefixe: string, valeurs: Valeurs): Valeurs {
 
 const TYPES: TypeEcole[] = ['IPES', 'CFP', 'Auto-école', 'Autre']
 
+/** Les champs des points forts dans le formulaire du profil. */
+const ATOUTS_CLES = ['atout1', 'atout2', 'atout3'] as const
+
 /**
  * Champs du formulaire « Profil » qui existent dans la fiche publique
  * (type Etablissement) : publiés, ils changent la fiche. Les autres
  * restent dans les réglages. Les accords d'ouverture ont leur propre table (`accordsEtablissement`).
+ * `ecole` : la fiche actuelle, pour garder les points forts qui n'ont pas été modifiés.
  */
-export function patchEtablissement(valeurs: Valeurs): Partial<Etablissement> {
+export function patchEtablissement(valeurs: Valeurs, ecole: Etablissement): Partial<Etablissement> {
   const patch: Partial<Etablissement> = {}
   const s = (cle: string) => (typeof valeurs[cle] === 'string' ? (valeurs[cle] as string) : undefined)
   const champs = ['nom', 'sigle', 'description', 'region', 'departement', 'arrondissement', 'ville', 'quartier', 'telephone', 'email', 'anneeCreation', 'lieuDit', 'adresse', 'siteWeb', 'niu'] as const
@@ -63,6 +67,8 @@ export function patchEtablissement(valeurs: Valeurs): Partial<Etablissement> {
   }
   const type = TYPES.find((x) => x === s('type'))
   if (type) patch.type = type
+  // Les points forts (Profil › Informations générales) : 3 champs, les vides sont retirés.
+  if (ATOUTS_CLES.some((k) => s(k) !== undefined)) patch.atouts = ATOUTS_CLES.map((k, i) => s(k) ?? ecole.atouts?.[i] ?? '').map((a) => a.trim()).filter(Boolean)
   return patch
 }
 

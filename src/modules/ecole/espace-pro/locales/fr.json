@@ -204,6 +204,12 @@
       "choisirAnnee": "Choisir l’année",
       "presentation": "Présentation (courte)",
       "caracteres": "{{n}} / {{max}} caractères",
+      "atouts": {
+        "titre": "Points forts",
+        "aide": "Jusqu’à 3, affichés sous la présentation de votre page publique.",
+        "aria": "Point fort {{n}}",
+        "exemple": "Ex. : Stages et insertion professionnelle"
+      },
       "statut": {
         "titre": "Statut et visibilité",
         "verifie": "Établissement vérifié",

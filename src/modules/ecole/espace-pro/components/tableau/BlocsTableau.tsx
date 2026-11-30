@@ -9,6 +9,7 @@ import { num } from '@/shared/utils/format'
 import type { Etablissement } from '@/shared/types'
 import { CartePro, Pastille, type TonPastille } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { ETAPES_PROFIL, INFOS_A_GERER, type EtapeProfil, type InfoAGerer } from '@/modules/ecole/espace-pro/proStats'
+import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/usePrincipalesFilieres'
 
 /** Une tâche du bloc « À faire » : pastille, titre, texte, bouton. */
 export type Tache = { id: string; icone: LucideIcon; ton: TonPastille; titre: string; texte: string; action: string; to: string; principale?: boolean }
@@ -94,7 +95,7 @@ export function CarteInfos({ infos, liens }: { infos: Record<InfoAGerer, boolean
 /** « Aperçu de votre page publique » : la carte de l'établissement telle que les visiteurs la voient. */
 export function ApercuPagePublique({ ecole, pagePublique }: { ecole: Etablissement; pagePublique: string }) {
   const { t } = useTranslation('pro')
-  const filieres = ecole.principales ?? ecole.filieres
+  const filieres = usePrincipalesFilieres(ecole.id)
   return (
     <CartePro titre={t('tableau.apercu.titre')} serree>
       <Lien to={pagePublique} className="flex flex-col overflow-hidden rounded-lg border border-border text-foreground no-underline hover:shadow-card-hover">

@@ -9,6 +9,7 @@ import { num } from '@/shared/utils/format'
 import type { Etablissement } from '@/shared/types'
 import { CartePro, LigneReglage } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import type { ProfilForm } from '@/modules/ecole/espace-pro/proData'
+import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/usePrincipalesFilieres'
 
 const TYPES = [
   { value: 'IPES', cle: 'ipes' },
@@ -25,7 +26,8 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
   const id = useId()
   const description = form.texte('description', ecole.description)
   const publie = form.oui('publie', true)
-  const filieres = (ecole.principales ?? ecole.filieres).length
+  const filieres = usePrincipalesFilieres(ecole.id).length
+  const atouts = [0, 1, 2].map((i) => form.texte(`atout${i + 1}`, ecole.atouts?.[i] ?? ''))
   return (
     <>
       <CartePro titre={t('titre')}>
@@ -46,6 +48,21 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
         <Champ id={`${id}-desc`} label={t('presentation')} erreur={form.erreur('description')}>
           <Textarea id={`${id}-desc`} rows={4} maxLength={300} value={description} onChange={(e) => form.changer('description', e.target.value)} />
           <span className="text-right text-xs font-medium text-muted-foreground">{t('caracteres', { n: description.length, max: 300 })}</span>
+        </Champ>
+        <Champ id={`${id}-atout1`} label={t('atouts.titre')} facultatif aide={t('atouts.aide')}>
+          <div className="flex flex-col gap-2">
+            {atouts.map((a, i) => (
+              <Input
+                key={i}
+                id={`${id}-atout${i + 1}`}
+                value={a}
+                maxLength={60}
+                aria-label={t('atouts.aria', { n: i + 1 })}
+                placeholder={t('atouts.exemple')}
+                onChange={(e) => form.changer(`atout${i + 1}`, e.target.value)}
+              />
+            ))}
+          </div>
         </Champ>
       </CartePro>
       <CartePro titre={t('statut.titre')}>
