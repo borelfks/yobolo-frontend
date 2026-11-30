@@ -47,8 +47,9 @@ export function ProLayout() {
               className="h-[52px] w-full justify-start gap-2.5 rounded-none border-b border-border bg-card px-4 text-ui text-foreground hover:bg-card lg:hidden"
             >
               <Menu className="size-[22px]" aria-hidden />
-              <span className="flex-1 text-left">{t('pro.menuMobile')}</span>
-              <span className="text-meta font-semibold text-primary-strong">{t(rubrique.labelKey)}</span>
+              {/* Sur un petit téléphone (320 px), les deux textes se raccourcissent (« … ») au lieu de sortir de l'écran. */}
+              <span className="min-w-0 flex-1 truncate text-left">{t('pro.menuMobile')}</span>
+              <span className="min-w-0 max-w-[55%] truncate text-meta font-semibold text-primary-strong">{t(rubrique.labelKey)}</span>
             </Button>
           </SheetTrigger>
           <SheetContent side="left" showCloseButton={false} aria-describedby={undefined} className="w-[300px] max-w-[85vw] gap-0 overflow-y-auto shadow-drawer sm:max-w-[300px]">
