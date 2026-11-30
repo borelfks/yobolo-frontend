@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { data, useCollection, useCollectionWhenReady } from '@/data'
+import { data, useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { conversationDe, estSalutation, meilleureReponse } from '@/modules/pages/assistanceChat'
 import { QUESTIONS_AIDE } from '@/modules/pages/pagesContenu'
@@ -11,22 +11,14 @@ const delaiDeReponse = () => (window.matchMedia('(prefers-reduced-motion: reduce
 const attendre = (ms: number) => new Promise((ok) => window.setTimeout(ok, ms))
 const maintenant = () => new Date().toISOString()
 
-/** Le nombre de réponses de l'équipe pas encore lues (pastille rouge de la bulle) ; ne fait pas attendre le cadre. */
-export function useNonLusAide() {
-  const { account } = useSession()
-  const conversation = conversationDe(account?.id)
-  return useCollectionWhenReady('messagesAssistance').filter((m) => m.conversation === conversation && m.auteur === 'equipe' && !m.lu).length
-}
-
 /**
  * La conversation de la bulle d'aide : les messages (depuis la « nouvelle
  * conversation », ou tous avec l'historique), « en train d'écrire »,
  * envoyer une question (réponse tout de suite si une question fréquente
- * correspond, sinon la demande part à l'équipe), poser une question
- * fréquente, laisser un contact (visiteur), marquer les
- * réponses de l'équipe comme lues.
+ * correspond ; sinon l'assistant propose d'écrire à l'assistance YIBOLO),
+ * poser une question fréquente.
  */
-export function useConversationAide(chemin: string) {
+export function useConversationAide() {
   const { t } = useTranslation('pages')
   const { account } = useSession()
   const conversation = conversationDe(account?.id)
@@ -35,58 +27,34 @@ export function useConversationAide(chemin: string) {
   const tous = useCollection('messagesAssistance')
     .filter((m) => m.conversation === conversation)
     .sort((a, b) => a.le.localeCompare(b.le))
-  const messages = historique ? tous : tous.filter((m) => m.le >= debut || (m.auteur === 'equipe' && !m.lu))
-  const demandes = useCollection('demandesAssistance').filter((d) => d.conversation === conversation)
+  const messages = historique ? tous : tous.filter((m) => m.le >= debut)
   const [ecrit, setEcrit] = useState(false)
   // Le dernier message de l'assistant, à dérouler lettre à lettre.
   const [aDerouler, setADerouler] = useState<string | null>(null)
   const faq = QUESTIONS_AIDE.map((q) => ({ id: q.id, question: t(`aide.faq.${q.id}.q`), reponse: t(`aide.faq.${q.id}.r`) }))
-  // Un visiteur dont une question attend l'équipe sans moyen de le prévenir.
-  const contactManquant = !account && demandes.some((d) => d.statut !== 'Traitée' && !d.contact)
 
-  const ecrire = (auteur: 'moi' | 'assistant', texte: string) => data.create('messagesAssistance', { conversation, auteur, texte, le: maintenant() }, 'msg')
-  const repondre = async (texte: string) => {
-    const m = await ecrire('assistant', texte)
-    setADerouler(m.id)
-  }
-  /** La question, puis « YIBOLO écrit… », puis la réponse. */
-  const echange = async (question: string, reponse: () => Promise<string>) => {
+  /** La question, puis « YIBOLO écrit… », puis la réponse (ou, sans réponse, l'invitation à écrire à l'assistance). */
+  const echange = async (question: string, reponse: () => string | null) => {
     if (ecrit) return
-    await ecrire('moi', question)
+    await data.create('messagesAssistance', { conversation, auteur: 'moi', texte: question, le: maintenant() }, 'msg')
     setEcrit(true)
     try {
       await attendre(delaiDeReponse())
-      await repondre(await reponse())
+      const texte = reponse()
+      const m = await data.create('messagesAssistance', { conversation, auteur: 'assistant', texte: texte ?? t('bulle.chat.inconnu'), le: maintenant(), ...(texte ? {} : { question }) }, 'msg')
+      setADerouler(m.id)
     } finally {
       setEcrit(false)
     }
-  }
-  /** La demande part à l'équipe YIBOLO (table `demandesAssistance`, vue dans l'administration). */
-  const confierAEquipe = async (question: string) => {
-    await data.create(
-      'demandesAssistance',
-      { compteId: account?.id ?? '', nom: account?.name, contact: account?.identifiant, sujet: t('bulle.chat.sujet', { lng: 'fr' }), message: question, envoyeeLe: maintenant(), statut: 'Envoyée', page: chemin, conversation },
-      'demande',
-    )
-    return account ? t('bulle.chat.equipe') : t('bulle.chat.equipeVisiteur')
   }
 
   const envoyer = (texte: string) => {
     const question = texte.trim()
     if (!question) return Promise.resolve()
-    return echange(question, async () => {
-      if (estSalutation(question)) return t('bulle.chat.salutation')
-      return meilleureReponse(question, faq)?.reponse ?? confierAEquipe(question)
-    })
+    return echange(question, () => (estSalutation(question) ? t('bulle.chat.salutation') : (meilleureReponse(question, faq)?.reponse ?? null)))
   }
   /** Une question fréquente choisie dans le menu : sa réponse, sans chercher. */
-  const poserFaq = (id: (typeof QUESTIONS_AIDE)[number]['id']) => echange(t(`aide.faq.${id}.q`), async () => t(`aide.faq.${id}.r`))
-
-  /** Le visiteur laisse son e-mail ou son téléphone : il est ajouté à ses demandes en attente. */
-  const laisserContact = async (contact: string) => {
-    await Promise.all(demandes.filter((d) => !d.contact).map((d) => data.update('demandesAssistance', d.id, { contact })))
-    await repondre(t('bulle.chat.contactMerci', { contact }))
-  }
+  const poserFaq = (id: (typeof QUESTIONS_AIDE)[number]['id']) => echange(t(`aide.faq.${id}.q`), () => t(`aide.faq.${id}.r`))
 
   /** « Nouvelle conversation » : on repart de zéro (les anciens messages restent dans l'historique). */
   const nouvelleConversation = () => {
@@ -97,9 +65,6 @@ export function useConversationAide(chemin: string) {
     setADerouler(null)
   }
 
-  /** Les réponses de l'équipe sont lues (bulle ouverte). */
-  const marquerLu = () => Promise.all(tous.filter((m) => m.auteur === 'equipe' && !m.lu).map((m) => data.update('messagesAssistance', m.id, { lu: true })))
-
   return {
     messages,
     ecrit,
@@ -107,12 +72,9 @@ export function useConversationAide(chemin: string) {
     finDeroulement: () => setADerouler(null),
     envoyer,
     poserFaq,
-    contactManquant,
-    laisserContact,
     nouvelleConversation,
     historique,
     basculerHistorique: () => setHistorique((h) => !h),
     aDesAnciens: tous.length > messages.length,
-    marquerLu,
   }
 }

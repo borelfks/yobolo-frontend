@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -111,7 +111,7 @@ export function QuestionsAide({ theme, recherche, onToutes }: { theme: ThemeAide
 }
 
 /** « Vous ne trouvez pas votre réponse ? » : la demande est enregistrée pour l'assistance YIBOLO (table `demandesAssistance`). */
-export function ContactAide() {
+export function ContactAide({ question = '' }: { question?: string }) {
   const { t } = useTranslation('pages', { keyPrefix: 'aide.contact' })
   const { account } = useSession()
   const [envoye, setEnvoye] = useState(false)
@@ -123,8 +123,13 @@ export function ContactAide() {
   })
   const { register, handleSubmit, formState, watch, setValue } = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { nom: account?.name ?? '', contact: account?.identifiant ?? '', sujet: 'compte' as const, message: '' },
+    defaultValues: { nom: account?.name ?? '', contact: account?.identifiant ?? '', sujet: question ? ('autre' as const) : ('compte' as const), message: question },
   })
+  // Venue de la bulle d'aide avec sa question : le formulaire se montre, prêt à compléter.
+  const titre = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    if (question) titre.current?.scrollIntoView({ block: 'start' })
+  }, [question])
   const e = formState.errors
   const envoyer = handleSubmit(async (v) => {
     try {
@@ -140,7 +145,7 @@ export function ContactAide() {
   })
   return (
     <CartePage aria-labelledby="aide-contact">
-      <h2 id="aide-contact" className="text-xl font-bold text-foreground">
+      <h2 ref={titre} id="aide-contact" className="scroll-mt-32 text-xl font-bold text-foreground">
         {t('titre')}
       </h2>
       <p className="text-ui text-muted-foreground">{t('texte')}</p>

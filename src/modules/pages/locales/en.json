@@ -156,16 +156,13 @@
   },
   "bulle": {
     "ouvrir": "Help and contact",
-    "ouvrirNonLus_one": "Help and contact ({{count}} unread reply)",
-    "ouvrirNonLus_other": "Help and contact ({{count}} unread replies)",
     "fermer": "Close help",
     "titre": "YIBOLO",
     "sousTitre": "YIBOLO assistant · available 24/7",
     "conversation": "Conversation with YIBOLO",
     "historiqueTitre": "All your conversations",
     "historiqueVide": "No earlier conversation.",
-    "note": "Answers come from YIBOLO help; the team answers other questions.",
-    "conditions": "Terms",
+    "note": "Automatic answers, taken from YIBOLO help.",
     "icones": {
       "menu": "Menu",
       "nouvelle": "New conversation",
@@ -178,18 +175,11 @@
     "chat": {
       "accueil": "Hello! I’m the YIBOLO assistant. Ask your question, or choose below.",
       "salutation": "Hello! Ask me anything about YIBOLO: your account, schools and programmes, driving schools, reviews, the professional space…",
-      "equipe": "I don’t have a ready-made answer to this question. A member of the YIBOLO team will reply here, usually within 24 hours.",
-      "equipeVisiteur": "I don’t have a ready-made answer to this question. A member of the YIBOLO team will reply, usually within 24 hours. Leave your e-mail or phone number to be notified.",
-      "contactMerci": "Thank you! We will write to you at {{contact}}. The reply will also appear here.",
-      "sujet": "Help bubble",
       "placeholder": "A school, a licence, your account…",
       "envoyer": "Send",
       "ecrit": "YIBOLO is typing…",
-      "equipeNom": "{{nom}} · YIBOLO team",
-      "contact": "Your e-mail or phone",
-      "contactExemple": "you@example.cm or 690 12 34 56",
-      "contactEnvoyer": "Send",
-      "contactErreur": "Enter an e-mail or a phone number."
+      "inconnu": "I don’t have a ready answer to this question. Write to YIBOLO support: we reply by email or SMS.",
+      "ecrireAssistance": "Write to YIBOLO support"
     },
     "aujourdhui": "Today",
     "hier": "Yesterday"

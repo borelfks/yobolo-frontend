@@ -1,10 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
-import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
 import { isToday, isYesterday } from 'date-fns'
-import { ArrowRight, History, SquarePen, TextAlignStart, X } from 'lucide-react'
+import { ArrowRight, History, Mail, SquarePen, TextAlignStart, X } from 'lucide-react'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useConversationAide } from '@/modules/pages/hooks/useConversationAide'
 import { QUESTIONS_AIDE, SUGGESTIONS_PAR_DEFAUT, suggestionsPour } from '@/modules/pages/pagesContenu'
@@ -16,10 +13,6 @@ import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { formaterDate, jourISO, versDate } from '@/shared/utils/dates'
 import { ROUTES } from '@/shared/utils/routes'
-
-/** Un contact laissé par un visiteur : un e-mail ou un numéro de téléphone (clé du message d'erreur). */
-const schemaContact = z.object({ contact: z.string().trim().regex(/^(\S+@\S+\.\S+|[+\d][\d\s]{7,})$/, 'contactErreur') })
-
 
 /** Le petit rond de l'assistant, à gauche de ses messages. */
 function Avatar() {
@@ -61,29 +54,29 @@ function Jour({ le }: { le: string }) {
   )
 }
 
-/** Un message : la personne à droite (bleu YIBOLO), YIBOLO à gauche (assistant en gris, équipe en bleu pâle avec son nom) ; l'heure dessous. */
-function Message({ m, deroule, onFinDeroulement }: { m: MessageAssistance; deroule: boolean; onFinDeroulement: () => void }) {
+/**
+ * Un message : la personne à droite (bleu YIBOLO), l'assistant à gauche (gris) ;
+ * l'heure dessous. Sans réponse toute prête, « Écrire à l'assistance YIBOLO »
+ * mène au formulaire de la page Aide et contact, la question déjà écrite.
+ */
+function Message({ m, deroule, onFinDeroulement, onFermer }: { m: MessageAssistance; deroule: boolean; onFinDeroulement: () => void; onFermer: () => void }) {
   const { t } = useTranslation('pages', { keyPrefix: 'bulle.chat' })
   const moi = m.auteur === 'moi'
   return (
     <li className={cn('flex gap-2.5', moi ? 'justify-end' : 'items-start')}>
       {!moi && <Avatar />}
       <div className={cn('flex max-w-[80%] flex-col gap-1', moi && 'items-end')}>
-        {m.auteur === 'equipe' && (
-          <span className="flex items-center gap-1.5 text-xs font-bold text-primary-strong">
-            {t('equipeNom', { nom: m.par ?? '' })}
-          </span>
-        )}
-        <p
-          className={cn(
-            'rounded-xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line',
-            moi && 'bg-primary text-primary-foreground',
-            m.auteur === 'assistant' && 'bg-secondary text-foreground',
-            m.auteur === 'equipe' && 'border border-primary-line bg-primary-wash text-foreground',
-          )}
-        >
+        <p className={cn('rounded-xl px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line', moi ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground')}>
           {deroule ? <TexteDeroule texte={m.texte} onFin={onFinDeroulement} /> : m.texte}
         </p>
+        {m.question && !deroule && (
+          <Button asChild size="md" className="mt-1 self-start">
+            <Lien to={`${ROUTES.help}?${new URLSearchParams({ question: m.question }).toString()}`} onClick={onFermer}>
+              <Mail aria-hidden />
+              {t('ecrireAssistance')}
+            </Lien>
+          </Button>
+        )}
         <time dateTime={m.le} className="px-0.5 text-xs font-bold text-subtle-foreground">
           {formaterDate(m.le, 'heure')}
         </time>
@@ -133,29 +126,6 @@ function MenuAide({ questions, onFaq }: { questions: IdQuestion[]; onFaq: (id: I
   )
 }
 
-/** Le visiteur laisse son e-mail ou son téléphone pour être prévenu de la réponse de l'équipe. */
-function LaisserContact({ onEnvoyer }: { onEnvoyer: (contact: string) => Promise<void> }) {
-  const { t } = useTranslation('pages', { keyPrefix: 'bulle.chat' })
-  const { register, handleSubmit, formState } = useForm({ resolver: zodResolver(schemaContact), defaultValues: { contact: '' } })
-  const erreur = formState.errors.contact?.message
-  return (
-    <li className="ml-[42px]">
-      <form noValidate onSubmit={(e) => void handleSubmit((v) => onEnvoyer(v.contact.trim()))(e)} className="flex flex-col gap-1.5 rounded-md border border-border bg-card p-3">
-        <label htmlFor="bulle-contact" className="text-meta font-bold text-foreground">
-          {t('contact')}
-        </label>
-        <div className="flex gap-2">
-          <Input id="bulle-contact" autoComplete="email" placeholder={t('contactExemple')} aria-invalid={!!erreur || undefined} className="h-10" {...register('contact')} />
-          <Button type="submit" size="md" loading={formState.isSubmitting}>
-            {t('contactEnvoyer')}
-          </Button>
-        </div>
-        {erreur && <p className="text-xs text-destructive">{t('contactErreur')}</p>}
-      </form>
-    </li>
-  )
-}
-
 /** Un bouton d'icône de l'en-tête du chat. */
 function BoutonEntete({ libelle, onClick, actif = false, children }: { libelle: string; onClick: () => void; actif?: boolean; children: ReactNode }) {
   return (
@@ -170,22 +140,16 @@ function BoutonEntete({ libelle, onClick, actif = false, children }: { libelle: 
  * conversation, historique, fermer), conversation (questions à droite,
  * réponses à gauche, « YIBOLO écrit… » puis la réponse qui se déroule), menu
  * « Comment puis-je vous aider ? », champ de saisie et petite note. Sans
- * réponse toute prête, la demande part à l'équipe, dont la réponse arrive ici.
+ * réponse toute prête, l'assistant propose d'écrire à l'assistance YIBOLO.
  */
 export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreId: string; onFermer: () => void }) {
   const { t } = useTranslation('pages')
-  const c = useConversationAide(chemin)
+  const c = useConversationAide()
   const [texte, setTexte] = useState('')
-  // Une réponse de l'équipe à lire : pas de menu tout de suite (il la pousserait hors de vue).
-  const [menu, setMenu] = useState(() => !c.messages.some((m) => m.auteur === 'equipe' && !m.lu))
+  const [menu, setMenu] = useState(true)
   const fin = useRef<HTMLDivElement>(null)
   const champ = useRef<HTMLInputElement>(null)
 
-  // Une seule fois, à l'ouverture : les réponses de l'équipe sont lues.
-  const marquer = useRef(c.marquerLu)
-  useEffect(() => {
-    void marquer.current()
-  }, [])
   useEffect(() => {
     fin.current?.scrollIntoView({ block: 'end', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }, [c.messages.length, c.ecrit, c.aDerouler, menu])
@@ -250,12 +214,11 @@ export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreI
           {c.messages.map((m, i) => (
             <Fragment key={m.id}>
               {(i === 0 || jourISO(c.messages[i - 1].le) !== jourISO(m.le)) && <Jour le={m.le} />}
-              <Message m={m} deroule={m.id === c.aDerouler} onFinDeroulement={c.finDeroulement} />
+              <Message m={m} deroule={m.id === c.aDerouler} onFinDeroulement={c.finDeroulement} onFermer={onFermer} />
             </Fragment>
           ))}
           {c.ecrit && <EnTrainDEcrire />}
-          {c.contactManquant && !occupe && <LaisserContact onEnvoyer={c.laisserContact} />}
-          {menu && !occupe && !c.contactManquant && (
+          {menu && !occupe && (
             <MenuAide questions={questions} onFaq={(id) => void c.poserFaq(id).then(apresQuestion)} />
           )}
         </ol>
@@ -286,12 +249,7 @@ export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreI
             <ArrowRight aria-hidden />
           </Button>
         </form>
-        <p className="text-center text-legende font-bold tracking-[0.04em] text-muted-foreground uppercase">
-          {t('bulle.note')}{' '}
-          <Lien to={ROUTES.terms} onClick={onFermer} className="text-muted-foreground underline">
-            {t('bulle.conditions')}
-          </Lien>
-        </p>
+        <p className="text-center text-xs text-muted-foreground">{t('bulle.note')}</p>
       </div>
     </div>
   )
