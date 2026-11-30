@@ -17,13 +17,6 @@
     "noteGlobale": "Votre note globale",
     "etoiles_one": "{{count}} étoile",
     "etoiles_other": "{{count}} étoiles",
-    "notes": {
-      "decevant": "Décevant",
-      "moyen": "Moyen",
-      "bien": "Bien",
-      "tresBien": "Très bien",
-      "excellent": "Excellent"
-    },
     "commentaire": "Votre commentaire",
     "placeholder": {
       "autoEcole": "Décrivez brièvement votre expérience (ex. : qualité de la formation, moniteurs, organisation, véhicules, etc.).",
@@ -36,10 +29,6 @@
       "honnete": "Soyez honnête et constructif.",
       "aspects": "Évaluez les aspects les plus importants.",
       "courtois": "Restez courtois et respectueux."
-    },
-    "verifie": {
-      "titre": "Avis vérifié",
-      "texte": "Votre avis sera marqué « Vérifié » après validation par YIBOLO (inscription ou formation confirmée)."
     },
     "visiteur": "Visiteur",
     "aLInstant": "À l’instant",

@@ -1,17 +1,14 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { ShieldCheck, Star } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { data } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { Champ, Encadre } from '@/shared/blocs/Formulaire'
+import { Champ } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/shadcn/dialog'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { cn } from '@/shared/utils/cn'
-
-/** Libellé de chaque note, de 1 à 5 étoiles. */
-const LIBELLES = ['decevant', 'moyen', 'bien', 'tresBien', 'excellent'] as const
 
 /** Valeurs préremplies de la maquette : 4/5. */
 const NOTE_DEPART = 4
@@ -78,7 +75,6 @@ export function ModaleAvis({ genre, id, nom, open, onClose }: { genre: 'etabliss
     }
   }
 
-  const libelle = note > 0 ? LIBELLES[note - 1] : undefined
   return (
     <Dialog open={open} onOpenChange={(o) => !o && fermer()}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto sm:max-w-[560px]">
@@ -88,22 +84,15 @@ export function ModaleAvis({ genre, id, nom, open, onClose }: { genre: 'etabliss
         </DialogHeader>
         <p className="text-sm text-foreground-soft">{t('donnerAvis.intro')}</p>
         <Champ id="avis-note" label={t('donnerAvis.noteGlobale')} requis erreur={erreurs.note}>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <SaisieEtoiles
-              grande
-              libelle={t('donnerAvis.noteGlobale')}
-              valeur={note}
-              onChange={(v) => {
-                setNote(v)
-                setErreurs((x) => ({ ...x, note: undefined }))
-              }}
-            />
-            {libelle && (
-              <span className="rounded-sm bg-primary-tint px-2.5 py-1 text-sm text-primary-strong">
-                <b>{note}/5</b> – {t(`donnerAvis.notes.${libelle}`)}
-              </span>
-            )}
-          </div>
+          <SaisieEtoiles
+            grande
+            libelle={t('donnerAvis.noteGlobale')}
+            valeur={note}
+            onChange={(v) => {
+              setNote(v)
+              setErreurs((x) => ({ ...x, note: undefined }))
+            }}
+          />
         </Champ>
         <Champ id="avis-commentaire" label={t('donnerAvis.commentaire')} requis erreur={erreurs.texte} aide={t('donnerAvis.compteur', { n: texte.length })}>
           <Textarea
@@ -119,9 +108,6 @@ export function ModaleAvis({ genre, id, nom, open, onClose }: { genre: 'etabliss
             placeholder={ae ? t('donnerAvis.placeholder.autoEcole') : t('donnerAvis.placeholder.ecole')}
           />
         </Champ>
-        <Encadre ton="info" icone={ShieldCheck}>
-          {t('donnerAvis.verifie.texte')}
-        </Encadre>
         <DialogFooter className="gap-2">
           <Button variant="outline" onClick={fermer}>
             {t('donnerAvis.annuler')}

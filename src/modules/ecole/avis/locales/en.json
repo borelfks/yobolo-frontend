@@ -17,13 +17,6 @@
     "noteGlobale": "Your overall rating",
     "etoiles_one": "{{count}} star",
     "etoiles_other": "{{count}} stars",
-    "notes": {
-      "decevant": "Disappointing",
-      "moyen": "Average",
-      "bien": "Good",
-      "tresBien": "Very good",
-      "excellent": "Excellent"
-    },
     "commentaire": "Your comment",
     "placeholder": {
       "autoEcole": "Briefly describe your experience (e.g. quality of training, instructors, organisation, vehicles, etc.).",
@@ -36,10 +29,6 @@
       "honnete": "Be honest and constructive.",
       "aspects": "Rate the most important aspects.",
       "courtois": "Stay polite and respectful."
-    },
-    "verifie": {
-      "titre": "Verified review",
-      "texte": "Your review will be marked “Verified” once approved by YIBOLO (confirmed enrolment or training)."
     },
     "visiteur": "Visitor",
     "aLInstant": "Just now",

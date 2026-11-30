@@ -3,7 +3,7 @@
 ## Avis
 1. On donne un avis sur un **établissement** ou une **auto-école** depuis l'onglet **Avis** de sa fiche : « Donner mon avis » ouvre une **fenêtre** (`ModaleAvis`, `modules/ecole/avis/components/`), plus une page (décision du 2026-11-25).
 2. Le formulaire :
-   - **note globale** obligatoire, 1 à 5 étoiles (Décevant, Moyen, Bien, Très bien, Excellent) ;
+   - **note globale** obligatoire, 1 à 5 étoiles (sans libellé à côté ni encadré « Votre avis sera marqué Vérifié… », retirés le 2026-11-30) ;
    - **commentaire** d'au moins 10 caractères ;
 3. « Publier mon avis » : l'avis est enregistré dans la base et s'affiche en tête des avis (« À l'instant »). Message : « Merci ! Votre avis sera publié après vérification par YIBOLO. », retour à l'onglet Avis.
 4. Affichage : les blocs de `modules/ecole/avis/components/BlocsAvis.tsx` (`Etoiles`, `ResumeAvis` : note globale, répartition et « Donner mon avis », `EnteteListeAvis`, `ArticleAvis`, `ActionAvis`, `ReponseAvis`, `AucunAvis`) ; sur les vignettes, `NoteCourte` (« ★ 4,5 (4 avis) » ou « Pas encore d'avis »). La note, le nombre d'avis et la répartition des étoiles sont **calculés** à partir des avis de la fiche (`useAvisEtablissement`, `useRepartitionEtablissement`, `useAvisAutoEcole`, `useRepartitionAutoEcole`) ; plus de notes par critère (retirées le 2026-11-30). Chaque avis garde sa date (`le`, ISO) et l'affiche au moment où on le lit (`quandAvis`, `modules/ecole/avis/avisDates.ts` : « à l'instant », « hier », « il y a 3 jours ») ; « Les plus récents » trie par cette date. Les avis de départ sont rattachés à l'IPC et à Conduite Plus.
