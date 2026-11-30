@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -8,7 +8,7 @@ import { Car, GraduationCap, Heart, LayoutDashboard, Search, Star, UserRound, ty
 import { data } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { QUESTIONS_AIDE, SUJETS_CONTACT, THEMES_AIDE, type ThemeAide } from '@/modules/pages/pagesContenu'
-import { Champ, Encadre, ListeDeroulante } from '@/shared/blocs/Formulaire'
+import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -114,7 +114,6 @@ export function QuestionsAide({ theme, recherche, onToutes }: { theme: ThemeAide
 export function ContactAide({ question = '' }: { question?: string }) {
   const { t } = useTranslation('pages', { keyPrefix: 'aide.contact' })
   const { account } = useSession()
-  const [envoye, setEnvoye] = useState(false)
   const schema = z.object({
     nom: z.string().trim().min(1, t('erreurs.nom')),
     contact: z.string().trim().min(1, t('erreurs.contact')),
@@ -125,12 +124,16 @@ export function ContactAide({ question = '' }: { question?: string }) {
     resolver: zodResolver(schema),
     defaultValues: { nom: account?.name ?? '', contact: account?.identifiant ?? '', sujet: question ? ('autre' as const) : ('compte' as const), message: question },
   })
-  // Venue de la bulle d'aide avec sa question : le formulaire se montre, prêt à compléter.
+  const e = formState.errors
+  // Venue de la bulle d'aide avec sa question (adresse en « #aide-contact ») : le formulaire se montre, la question écrite.
+  // Le routeur descend à l'ancre quand la page est déjà chargée ; sinon, c'est fait ici, à l'arrivée du formulaire.
   const titre = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    if (question) titre.current?.scrollIntoView({ block: 'start' })
-  }, [question])
-  const e = formState.errors
+    if (!question) return
+    setValue('message', question)
+    setValue('sujet', 'autre')
+    titre.current?.scrollIntoView({ block: 'start' })
+  }, [question, setValue])
   const envoyer = handleSubmit(async (v) => {
     try {
       await data.create(
@@ -138,7 +141,9 @@ export function ContactAide({ question = '' }: { question?: string }) {
         { compteId: account?.id ?? '', nom: v.nom, contact: v.contact, sujet: t(`sujets.${v.sujet}`, { lng: 'fr' }), message: v.message, envoyeeLe: new Date().toISOString(), statut: 'Envoyée' },
         'demande',
       )
-      setEnvoye(true)
+      // Le formulaire reste ; seul le message est vidé, pour en écrire un autre.
+      setValue('message', '')
+      toast.success(t('envoye'))
     } catch {
       toast.error(t('erreurs.envoi'))
     }
@@ -149,31 +154,25 @@ export function ContactAide({ question = '' }: { question?: string }) {
         {t('titre')}
       </h2>
       <p className="text-ui text-muted-foreground">{t('texte')}</p>
-      {envoye ? (
-        <Encadre ton="succes" className="rounded-md text-ui">
-          <b>{t('merci')}</b> {t('envoye')}
-        </Encadre>
-      ) : (
-        <form noValidate onSubmit={(ev) => void envoyer(ev)} className="flex flex-col gap-3">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Champ id="aide-nom" label={t('nom')} erreur={e.nom?.message}>
-              <Input id="aide-nom" placeholder={t('nomExemple')} aria-invalid={!!e.nom || undefined} {...register('nom')} />
-            </Champ>
-            <Champ id="aide-contact-champ" label={t('contact')} erreur={e.contact?.message}>
-              <Input id="aide-contact-champ" placeholder={t('contactExemple')} aria-invalid={!!e.contact || undefined} {...register('contact')} />
-            </Champ>
-          </div>
-          <Champ id="aide-sujet" label={t('sujet')}>
-            <ListeDeroulante id="aide-sujet" valeur={watch('sujet')} onChange={(v) => setValue('sujet', v as (typeof SUJETS_CONTACT)[number])} options={SUJETS_CONTACT.map((s) => ({ value: s, label: t(`sujets.${s}`) }))} />
+      <form noValidate onSubmit={(ev) => void envoyer(ev)} className="flex flex-col gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Champ id="aide-nom" label={t('nom')} erreur={e.nom?.message}>
+            <Input id="aide-nom" placeholder={t('nomExemple')} aria-invalid={!!e.nom || undefined} {...register('nom')} />
           </Champ>
-          <Champ id="aide-message" label={t('message')} erreur={e.message?.message}>
-            <Textarea id="aide-message" placeholder={t('messageExemple')} className="h-[120px]" aria-invalid={!!e.message || undefined} {...register('message')} />
+          <Champ id="aide-contact-champ" label={t('contact')} erreur={e.contact?.message}>
+            <Input id="aide-contact-champ" placeholder={t('contactExemple')} aria-invalid={!!e.contact || undefined} {...register('contact')} />
           </Champ>
-          <Button type="submit" loading={formState.isSubmitting} className="self-start">
-            {t('envoyer')}
-          </Button>
-        </form>
-      )}
+        </div>
+        <Champ id="aide-sujet" label={t('sujet')}>
+          <ListeDeroulante id="aide-sujet" valeur={watch('sujet')} onChange={(v) => setValue('sujet', v as (typeof SUJETS_CONTACT)[number])} options={SUJETS_CONTACT.map((s) => ({ value: s, label: t(`sujets.${s}`) }))} />
+        </Champ>
+        <Champ id="aide-message" label={t('message')} erreur={e.message?.message}>
+          <Textarea id="aide-message" placeholder={t('messageExemple')} className="h-[120px]" aria-invalid={!!e.message || undefined} {...register('message')} />
+        </Champ>
+        <Button type="submit" loading={formState.isSubmitting} className="self-start">
+          {t('envoyer')}
+        </Button>
+      </form>
     </CartePage>
   )
 }

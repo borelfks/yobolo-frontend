@@ -7,14 +7,13 @@ import { useEstTelephone } from '@/shared/hooks/useEstTelephone'
 import { Button } from '@/shared/shadcn/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/shared/shadcn/sheet'
-import { ROUTES } from '@/shared/utils/routes'
 
 // Le chat ne se charge qu'à la première ouverture : les cadres restent légers.
 const ChatAide = lazy(() => import('@/modules/pages/components/assistance/ChatAide').then((m) => ({ default: m.ChatAide })))
 
 /**
  * La bulle d'aide, en bas à droite des pages publiques, du compte et de
- * l'espace pro (pas sur la page « Aide et contact », qui fait la même chose).
+ * l'espace pro, sur toutes les pages (Aide et contact comprise).
  * Elle ouvre le chat au-dessus d'elle (400 px ; tiroir plein écran
  * sur téléphone).
  */
@@ -24,7 +23,6 @@ export function BulleAide() {
   const telephone = useEstTelephone()
   const [ouverte, setOuverte] = useState(false)
   const titreId = useId()
-  if (chemin === ROUTES.help) return null
 
   const bouton = (
     <Button

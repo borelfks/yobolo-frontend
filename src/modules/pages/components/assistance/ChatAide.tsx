@@ -71,7 +71,7 @@ function Message({ m, deroule, onFinDeroulement, onFermer }: { m: MessageAssista
         </p>
         {m.question && !deroule && (
           <Button asChild size="md" className="mt-1 self-start">
-            <Lien to={`${ROUTES.help}?${new URLSearchParams({ question: m.question }).toString()}`} onClick={onFermer}>
+            <Lien to={`${ROUTES.help}?${new URLSearchParams({ question: m.question }).toString()}#aide-contact`} onClick={onFermer}>
               <Mail aria-hidden />
               {t('ecrireAssistance')}
             </Lien>
