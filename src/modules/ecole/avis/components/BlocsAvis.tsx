@@ -27,7 +27,7 @@ export function Etoiles({ note, className }: { note: number; className?: string 
  * Le résumé des notes : « Note globale », la moyenne en grand, les étoiles, le
  * nombre d'avis ; la répartition 5 → 1 étoiles en barres ; « Donner mon avis ».
  */
-export function ResumeAvis({ note, nombre, repartition, onDonner }: { note: number; nombre: string; repartition: { etoiles: number; pct: number }[]; onDonner: () => void }) {
+export function ResumeAvis({ note, nombre, repartition, onDonner }: { note: number; nombre: string; repartition: { etoiles: number; pct: number }[]; onDonner?: () => void }) {
   const { t } = useTranslation('reviews')
   return (
     <div className="flex flex-wrap items-center gap-6 py-2">
@@ -48,9 +48,11 @@ export function ResumeAvis({ note, nombre, repartition, onDonner }: { note: numb
           </li>
         ))}
       </ul>
-      <Button onClick={onDonner} className="max-sm:w-full">
-        {t('blocs.donnerAvis')}
-      </Button>
+      {onDonner && (
+        <Button onClick={onDonner} className="max-sm:w-full">
+          {t('blocs.donnerAvis')}
+        </Button>
+      )}
     </div>
   )
 }
@@ -110,7 +112,7 @@ export function ReponseAvis({ titre, date, texte }: { titre: string; date?: stri
 }
 
 /** Aucun avis encore : étoiles vides, « Pas encore d’avis », une invitation et « Donner mon avis ». */
-export function AucunAvis({ texte, onDonner }: { texte: string; onDonner: () => void }) {
+export function AucunAvis({ texte, onDonner }: { texte: string; onDonner?: () => void }) {
   const { t } = useTranslation('reviews')
   return (
     <div className="flex flex-col items-center gap-2.5 px-2 py-6 text-center">
@@ -119,7 +121,7 @@ export function AucunAvis({ texte, onDonner }: { texte: string; onDonner: () => 
       </span>
       <b className="text-intro text-foreground">{t('blocs.aucun')}</b>
       <p className="text-sm text-muted-foreground">{texte}</p>
-      <Button onClick={onDonner}>{t('blocs.donnerAvis')}</Button>
+      {onDonner && <Button onClick={onDonner}>{t('blocs.donnerAvis')}</Button>}
     </div>
   )
 }

@@ -36,16 +36,19 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
   const [profil, setProfil] = useState<Profil>('tous')
   const [tri, setTri] = useState<Tri>('recents')
   const [donner, setDonner] = useState(false)
+  // Sa propre page (aperçu) : pas de « Donner mon avis » ; « Répondre » reste.
+  const maPage = account?.ecoleId === e.id
+  const ouvrirAvis = maPage ? undefined : () => setDonner(true)
   const nombre = (p: Profil) => (p === 'tous' ? avis.length : avis.filter((a) => profilDe(a.role) === p).length)
   const liste = avis.filter((a) => profil === 'tous' || profilDe(a.role) === profil).sort((a, b) => (tri === 'mieuxNotes' ? b.note - a.note : tri === 'utiles' ? b.utile - a.utile : 0))
   return (
     <Carte>
       <RangeePuces<Profil> valeur={profil} onChange={setProfil} options={(['tous', 'etudiants', 'anciens', 'entreprises'] as const).map((p) => ({ valeur: p, libelle: t(`fiche.avis.profils.${p}`, { n: nombre(p) }) }))} />
       {avis.length === 0 ? (
-        <AucunAvis texte={t('fiche.avis.invitation')} onDonner={() => setDonner(true)} />
+        <AucunAvis texte={t('fiche.avis.invitation')} onDonner={ouvrirAvis} />
       ) : (
         <>
-          <ResumeAvis note={e.note} nombre={t('fiche.avis.nombre', { count: avis.length })} repartition={repartition} onDonner={() => setDonner(true)} />
+          <ResumeAvis note={e.note} nombre={t('fiche.avis.nombre', { count: avis.length })} repartition={repartition} onDonner={ouvrirAvis} />
           <EnteteListeAvis
             titre={t('fiche.avis.titre', { n: liste.length })}
             tri={
@@ -57,7 +60,7 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
             }
           />
           {liste.map((a) => (
-            <LigneAvis key={a.id} a={a} ecole={e.sigle || e.nom} peutRepondre={account?.ecoleId === e.id} />
+            <LigneAvis key={a.id} a={a} ecole={e.sigle || e.nom} peutRepondre={maPage} />
           ))}
           {liste.length === 0 && <p className="text-sm text-muted-foreground">{t('fiche.avis.aucunProfil')}</p>}
         </>
@@ -105,11 +108,13 @@ function LigneAvis({ a, ecole, peutRepondre }: { a: Avis; ecole: string; peutRep
       texte={a.texte}
       actions={
         <>
-          <ActionAvis actif={utile} aria-pressed={utile} onClick={() => void voter()}>
-            <ThumbsUp className="size-4" fill={utile ? 'currentColor' : 'none'} aria-hidden />
-            {t('fiche.avis.utile')}
-            {a.utile > 0 && ` (${a.utile})`}
-          </ActionAvis>
+          {!peutRepondre && (
+            <ActionAvis actif={utile} aria-pressed={utile} onClick={() => void voter()}>
+              <ThumbsUp className="size-4" fill={utile ? 'currentColor' : 'none'} aria-hidden />
+              {t('fiche.avis.utile')}
+              {a.utile > 0 && ` (${a.utile})`}
+            </ActionAvis>
+          )}
           {peutRepondre && !repondre && (
             <>
               <ActionAvis onClick={() => setRepondre(true)}>{a.reponse ? t('ecoleProfil.avis.reply.edit') : t('ecoleProfil.avis.reply.reply')}</ActionAvis>

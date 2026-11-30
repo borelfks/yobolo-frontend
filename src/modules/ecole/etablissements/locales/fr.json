@@ -785,6 +785,10 @@
         "autres_one": "Voir l’établissement →",
         "autres_other": "Voir les {{count}} établissements →"
       }
+    },
+    "apercuPublic": {
+      "texte": "Aperçu de votre page publique : c’est ce que voient les visiteurs.",
+      "retour": "Retour à mon espace"
     }
   },
   "formation": {

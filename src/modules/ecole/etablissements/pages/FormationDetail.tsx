@@ -12,7 +12,7 @@ import { Lien } from '@/shared/ui/Lien'
 import { LienActif } from '@/shared/ui/LienActif'
 import { ROUTES } from '@/shared/utils/routes'
 import { Ariane, BoutonFavori, Carte } from '@/modules/ecole/etablissements/components/Bases'
-import { GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { BandeauApercu, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { AdmissionFormation, AsideFormation, DebouchesFormation, DetailsFormation, EtablissementDeFormation, FaitsFormation, ProgrammeFormation } from '@/modules/ecole/etablissements/components/formation/Formation'
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
@@ -55,6 +55,8 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   const { account } = useSession()
   // Une vue de la formation, pour les statistiques de l'établissement.
   useMesureALaVue(account?.ecoleId === e.id ? null : { type: 'vueFormation', etablissementId: e.id, formationId: f.id }, `formation-${f.id}`)
+  // Une formation de sa propre page (aperçu) : sans Contacter ni favori.
+  const apercu = account?.ecoleId === e.id
   const base = ROUTES.training(f.id)
   if (!(ONGLETS as readonly string[]).includes(tab)) return <Navigate to={base} replace />
   const onglet = tab as Onglet
@@ -68,8 +70,9 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   const detaille = semestres.length > 0
   return (
     <>
+      {apercu && <BandeauApercu />}
       <Ariane items={[{ label: t('ui.ariane.ecole'), to: ROUTES.schools }, ...(slug === 'auto-ecoles' ? [] : [{ label: typeNom, to: ROUTES.schoolType(slug) }]), { label: e.sigle || e.nom, to: fiche }, { label: f.nom }]} />
-      <GrilleFiche aside={<AsideFormation f={f} e={e} infos={infos} autres={autres} contact={contact} fiche={fiche} />}>
+      <GrilleFiche aside={<AsideFormation f={f} e={e} infos={infos} autres={autres} contact={contact} fiche={fiche} apercu={apercu} />}>
         <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
           <img src={f.photoEntete ?? f.image} alt="" className="h-[170px] w-full bg-border object-cover sm:h-[240px]" />
           <div className="flex flex-col gap-3 px-5 pt-[18px] pb-5">
@@ -83,12 +86,14 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
               <Badge variant="green">{t('vignette.rentreeLe', { date: demoDate(f.rentree) })}</Badge>
             </div>
             <FaitsFormation f={f} />
-            <div className="flex flex-wrap gap-2 pt-1">
-              <Button asChild>
-                <Lien to={contact}>{t('formationDetail.aside.contact')}</Lien>
-              </Button>
-              <BoutonFavori id={f.id} kind="formation" />
-            </div>
+            {!apercu && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Button asChild>
+                  <Lien to={contact}>{t('formationDetail.aside.contact')}</Lien>
+                </Button>
+                <BoutonFavori id={f.id} kind="formation" />
+              </div>
+            )}
           </div>
         </section>
         <Carte className="gap-0 overflow-hidden p-0">

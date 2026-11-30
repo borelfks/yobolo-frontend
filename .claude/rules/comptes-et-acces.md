@@ -34,6 +34,7 @@
 | « Se déconnecter » | → `/connexion` |
 
 - Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école). Personne : Mes favoris · Paramètres · Aide et contact · Se déconnecter. École : Profil de l'établissement · Statistiques · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter. On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).
+- « Voir ma page publique » ouvre un **aperçu** de la fiche de l'école : sans actions, seulement la navigation et « Répondre » aux avis (voir [avis-et-favoris.md](avis-et-favoris.md)).
 - Il n'y a pas de vraie sécurité (pas encore d'API) : ces gardes servent la démonstration. Ne pas ajouter de logique d'authentification réelle.
 
 ## Espace pro : compte et sécurité

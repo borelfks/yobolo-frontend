@@ -210,7 +210,7 @@ export function DebouchesFormation({ f, detaille }: { f: Formation; detaille: bo
 }
 
 /** La colonne de droite d'une formation : prochaine rentrée, l'établissement, ses autres formations. */
-export function AsideFormation({ f, e, infos, autres, contact, fiche }: { f: Formation; e: Etablissement; infos: string; autres: Formation[]; contact: string; fiche: string }) {
+export function AsideFormation({ f, e, infos, autres, contact, fiche, apercu = false }: { f: Formation; e: Etablissement; infos: string; autres: Formation[]; contact: string; fiche: string; apercu?: boolean }) {
   const { t } = useTranslation('schools')
   return (
     <>
@@ -218,9 +218,11 @@ export function AsideFormation({ f, e, infos, autres, contact, fiche }: { f: For
         <div className="flex justify-between gap-3 text-sm text-muted-foreground">
           {t('formationDetail.aside.nextIntake')} <b className="text-foreground">{demoDate(f.rentree)}</b>
         </div>
-        <Button asChild size="md">
-          <Lien to={contact}>{t('formationDetail.aside.contact')}</Lien>
-        </Button>
+        {!apercu && (
+          <Button asChild size="md">
+            <Lien to={contact}>{t('formationDetail.aside.contact')}</Lien>
+          </Button>
+        )}
       </Carte>
       <Carte className="p-4">
         <TitreCarte className="text-base">{t('formation.aPropos')}</TitreCarte>

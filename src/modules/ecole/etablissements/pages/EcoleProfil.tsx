@@ -13,7 +13,7 @@ import { ShieldCheck } from 'lucide-react'
 import { Ariane, BoutonFavori, NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
 import { AutresEtablissements, ContactEtablissement } from '@/modules/ecole/etablissements/components/fiche/AsideEtablissement'
 import { AvisEtablissement } from '@/modules/ecole/etablissements/components/fiche/AvisEtablissement'
-import { BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { ApercuEtablissement, FormationsEtablissement, GalerieEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
@@ -51,6 +51,8 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
   const { account } = useSession()
   // Une vue de la fiche, pour les statistiques de l'établissement (pas celle de l'établissement lui-même).
   useMesureALaVue(account?.ecoleId === e.id ? null : { type: 'vue', etablissementId: e.id }, `vue-${e.id}`)
+  // Sa propre page, ouverte par « Voir ma page publique » : un aperçu sans actions.
+  const apercu = account?.ecoleId === e.id
   const slug = slugOfType(e.type)
   if (slug === 'auto-ecoles') return <Navigate to={ROUTES.drivingSchool(e.id)} replace />
   const base = ROUTES.school(slug, e.id)
@@ -63,6 +65,7 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
   const lien = (o: Onglet) => ROUTES.school(slug, e.id, o || undefined)
   return (
     <>
+      {apercu && <BandeauApercu />}
       <Ariane items={[{ label: t('ui.ariane.ecole'), to: ROUTES.schools }, { label: typeNom, to: ROUTES.schoolType(slug) }, { label: e.sigle || e.nom }]} />
       <EnteteFiche
         couverture={e.couverture ?? e.photoFiche ?? e.image}
@@ -83,13 +86,15 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
           </>
         }
         actions={
-          <>
-            <Button asChild>
-              <Lien to={`${lien('informations')}#info-contact`}>{t('fiche.contacter')}</Lien>
-            </Button>
-            <BoutonFavori id={e.id} kind="etablissement" />
-            <BoutonPartager titre={e.nom} />
-          </>
+          apercu ? undefined : (
+            <>
+              <Button asChild>
+                <Lien to={`${lien('informations')}#info-contact`}>{t('fiche.contacter')}</Lien>
+              </Button>
+              <BoutonFavori id={e.id} kind="etablissement" />
+              <BoutonPartager titre={e.nom} />
+            </>
+          )
         }
         onglets={[
           { to: base, label: t('fiche.onglets.apercu'), fin: true },
@@ -102,7 +107,7 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
       <GrilleFiche
         aside={
           <>
-            <ContactEtablissement e={e} />
+            <ContactEtablissement e={e} apercu={apercu} />
             {memeType.length > 1 && <AutresEtablissements type={slug} autres={memeType.filter((x) => x.id !== e.id).slice(0, 3)} total={memeType.length} />}
           </>
         }

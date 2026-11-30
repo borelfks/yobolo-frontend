@@ -1,14 +1,17 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Play, Send } from 'lucide-react'
+import { Eye, Play, Send } from 'lucide-react'
+import { Encadre } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Skeleton } from '@/shared/shadcn/skeleton'
 import { tabTriggerClasses } from '@/shared/shadcn/tabs'
 import { SkeletonText, SkeletonZone } from '@/shared/blocs/Squelettes'
+import { Lien } from '@/shared/ui/Lien'
 import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
 import { partager } from '@/shared/utils/liens'
+import { ROUTES } from '@/shared/utils/routes'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
 
 /** Un onglet de fiche (un segment de l'adresse ; `fin` : actif sur son adresse exacte seulement). */
@@ -19,7 +22,7 @@ export type OngletFiche = { to: string; label: string; fin?: boolean }
  * logo qui la chevauche, nom, sous-titre, badges et chiffres, boutons, puis
  * les onglets (dans l'adresse), soulignés en bleu.
  */
-export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, actions, onglets }: { couverture: string; logo?: string; logoAlt: string; nom: string; sousTitre: string; meta: ReactNode; actions: ReactNode; onglets: OngletFiche[] }) {
+export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, actions, onglets }: { couverture: string; logo?: string; logoAlt: string; nom: string; sousTitre: string; meta: ReactNode; actions?: ReactNode; onglets: OngletFiche[] }) {
   const { t } = useTranslation('schools')
   return (
     <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
@@ -31,7 +34,7 @@ export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, a
           <p className="text-sm text-muted-foreground">{sousTitre}</p>
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-sm">{meta}</div>
         </div>
-        <div className="flex flex-wrap gap-2 self-end">{actions}</div>
+        {actions && <div className="flex flex-wrap gap-2 self-end">{actions}</div>}
       </div>
       <nav aria-label={t('fiche.ongletsAria')} className="mt-3 flex gap-6 overflow-x-auto border-t border-border px-5 [scrollbar-width:none] sm:overflow-visible">
         {onglets.map((o) => (
@@ -135,5 +138,22 @@ export function SqueletteFiche() {
         </div>
       </GrilleFiche>
     </SkeletonZone>
+  )
+}
+
+/**
+ * L'aperçu de sa propre page publique (« Voir ma page publique ») : un
+ * établissement voit sa fiche comme les visiteurs, sans les actions (favoris,
+ * contacter, partager, donner un avis) ; il peut naviguer et répondre aux avis.
+ */
+export function BandeauApercu() {
+  const { t } = useTranslation('schools')
+  return (
+    <Encadre ton="info" icone={Eye} className="rounded-md max-sm:mx-4">
+      {t('fiche.apercuPublic.texte')}{' '}
+      <Lien to={ROUTES.pro.root} className="font-bold whitespace-nowrap text-primary">
+        {t('fiche.apercuPublic.retour')}
+      </Lien>
+    </Encadre>
   )
 }

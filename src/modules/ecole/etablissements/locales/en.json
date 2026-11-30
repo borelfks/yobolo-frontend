@@ -785,6 +785,10 @@
         "autres_one": "See the institution →",
         "autres_other": "See the {{count}} institutions →"
       }
+    },
+    "apercuPublic": {
+      "texte": "Preview of your public page: this is what visitors see.",
+      "retour": "Back to my space"
     }
   },
   "formation": {

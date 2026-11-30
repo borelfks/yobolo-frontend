@@ -7,14 +7,15 @@ import { ROUTES } from '@/shared/utils/routes'
 import { Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import type { EcoleResumee } from '@/modules/ecole/etablissements/schoolListing'
 
-/** La carte « Contacter l’établissement » : téléphone, e-mail, Appeler, WhatsApp. */
-export function ContactEtablissement({ e }: { e: Etablissement }) {
+/** La carte « Contacter l’établissement » : téléphone, e-mail, Appeler, WhatsApp (sans les boutons dans l'aperçu de sa propre page). */
+export function ContactEtablissement({ e, apercu = false }: { e: Etablissement; apercu?: boolean }) {
   const { t } = useTranslation('schools')
   return (
     <Carte className="gap-2.5 p-4">
       <TitreCarte className="text-base">{t('fiche.aside.contacter')}</TitreCarte>
       <p className="text-sm text-foreground-soft">{e.telephone}</p>
       <p className="text-sm text-foreground-soft">{e.email}</p>
+      {!apercu && (
       <div className="grid grid-cols-2 gap-2">
         <Button asChild className="px-3">
           <a href={lienTelephone(e.telephone)}>{t('fiche.aside.appeler')}</a>
@@ -25,6 +26,7 @@ export function ContactEtablissement({ e }: { e: Etablissement }) {
           </a>
         </Button>
       </div>
+      )}
     </Carte>
   )
 }
