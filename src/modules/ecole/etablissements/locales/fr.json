@@ -317,13 +317,6 @@
         "utiles": "Les plus utiles"
       },
       "seeMore": "Voir plus d’avis ({{n}})",
-      "roles": {
-        "etudiant": "Étudiant",
-        "etudiante": "Étudiante",
-        "ancienEtudiant": "Ancien étudiant",
-        "ancienneEtudiante": "Ancienne étudiante",
-        "entreprise": "Entreprise"
-      },
       "none": "Aucun avis pour ce profil pour le moment.",
       "useful": "Avis utile",
       "reply": {

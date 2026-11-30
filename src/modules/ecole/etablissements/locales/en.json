@@ -317,13 +317,6 @@
         "utiles": "Most helpful"
       },
       "seeMore": "See more reviews ({{n}})",
-      "roles": {
-        "etudiant": "Student",
-        "etudiante": "Student",
-        "ancienEtudiant": "Former student",
-        "ancienneEtudiante": "Former student",
-        "entreprise": "Company"
-      },
       "none": "No reviews for this profile yet.",
       "useful": "Helpful review",
       "reply": {

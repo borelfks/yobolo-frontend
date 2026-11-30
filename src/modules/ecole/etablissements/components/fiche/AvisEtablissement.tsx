@@ -18,8 +18,6 @@ import { dateDesDonnees } from '@/shared/utils/dates'
 
 type Tri = 'recents' | 'mieuxNotes' | 'utiles'
 
-/** Rôle d'un auteur d'avis (valeur fixe des données) → fin de sa clé de traduction. */
-const ROLES = { Étudiant: 'etudiant', Étudiante: 'etudiante', 'Ancien étudiant': 'ancienEtudiant', 'Ancienne étudiante': 'ancienneEtudiante', Entreprise: 'entreprise' } as const
 
 /**
  * Onglet « Avis » de la fiche d'un établissement : résumé des notes,
@@ -92,12 +90,11 @@ function LigneAvis({ a, ecole, peutRepondre }: { a: Avis; ecole: string; peutRep
     setTexte('')
     toast.success(t('ecoleProfil.avis.reply.removed'))
   }
-  const role = a.role in ROLES ? t(`ecoleProfil.avis.roles.${ROLES[a.role as keyof typeof ROLES]}`) : a.role
   return (
     <ArticleAvis
       avatar={a.avatar}
       nom={a.nom}
-      meta={`${role} · ${a.date}`}
+      meta={a.date}
       note={a.note}
       texte={a.texte}
       actions={
