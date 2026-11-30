@@ -20,7 +20,7 @@
     "faq": {
       "creerCompte": {
         "q": "Comment créer un compte ?",
-        "r": "Touchez « Créer un compte », choisissez votre profil (Personne physique ou École / IPES), remplissez vos informations, puis saisissez le code reçu par SMS."
+        "r": "Touchez « Créer un compte », choisissez votre profil (Personne physique ou École), remplissez vos informations, puis saisissez le code reçu par SMS."
       },
       "motDePasse": {
         "q": "J’ai oublié mon mot de passe. Que faire ?",
@@ -60,7 +60,7 @@
       },
       "ajouterEtablissement": {
         "q": "Mon établissement n’est pas sur YIBOLO. Comment l’ajouter ?",
-        "r": "Créez un compte « École / IPES » et joignez vos documents (autorisation d’ouverture, NIU). Votre fiche est publiée après vérification par YIBOLO."
+        "r": "Créez un compte « École » et joignez vos documents (autorisation d’ouverture, NIU). Votre fiche est publiée après vérification par YIBOLO."
       },
       "modifierFiche": {
         "q": "Comment modifier la fiche de mon établissement ?",
@@ -108,7 +108,7 @@
       },
       "a2": {
         "titre": "Création de compte",
-        "p1": "Vous créez un compte « Personne physique » ou « École / IPES » avec des informations exactes. Votre numéro de téléphone est confirmé par un code envoyé par SMS.",
+        "p1": "Vous créez un compte « Personne physique » ou « École » avec des informations exactes. Votre numéro de téléphone est confirmé par un code envoyé par SMS.",
         "p2": "Vous gardez votre mot de passe secret. Tout ce qui est fait depuis votre compte est réputé fait par vous."
       },
       "a3": {

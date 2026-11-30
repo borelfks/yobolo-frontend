@@ -38,7 +38,7 @@
     },
     "profiles": {
       "ecole": {
-        "title": "School / IPES",
+        "title": "School",
         "desc": "Training institute, centre, driving school, etc."
       },
       "consultant": {

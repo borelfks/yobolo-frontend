@@ -20,7 +20,7 @@
     "faq": {
       "creerCompte": {
         "q": "How do I create an account?",
-        "r": "Tap “Create an account”, choose your profile (Individual or School / IPES), fill in your details, then enter the code received by SMS."
+        "r": "Tap “Create an account”, choose your profile (Individual or School), fill in your details, then enter the code received by SMS."
       },
       "motDePasse": {
         "q": "I forgot my password. What should I do?",
@@ -60,7 +60,7 @@
       },
       "ajouterEtablissement": {
         "q": "My institution is not on YIBOLO. How do I add it?",
-        "r": "Create a “School / IPES” account and attach your documents (operating licence, NIU). Your page is published after being checked by YIBOLO."
+        "r": "Create a “School” account and attach your documents (operating licence, NIU). Your page is published after being checked by YIBOLO."
       },
       "modifierFiche": {
         "q": "How do I edit my institution’s page?",
@@ -108,7 +108,7 @@
       },
       "a2": {
         "titre": "Creating an account",
-        "p1": "You create an “Individual” or “School / IPES” account with accurate information. Your phone number is confirmed by a code sent by SMS.",
+        "p1": "You create an “Individual” or “School” account with accurate information. Your phone number is confirmed by a code sent by SMS.",
         "p2": "You keep your password secret. Anything done from your account is deemed to have been done by you."
       },
       "a3": {

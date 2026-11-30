@@ -55,7 +55,7 @@ export function SectionFormulaires() {
       <RadioGroup value={profil} onValueChange={setProfil} className="grid gap-3 sm:grid-cols-2">
         {['personne', 'ecole'].map((p) => (
           <RadioGroupCard key={p} value={p}>
-            <b className="text-base">{p === 'personne' ? 'Personne physique' : 'École / IPES'}</b>
+            <b className="text-base">{p === 'personne' ? 'Personne physique' : 'École'}</b>
           </RadioGroupCard>
         ))}
       </RadioGroup>
