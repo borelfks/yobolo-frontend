@@ -48,7 +48,7 @@
 | Fil d'Ariane · carte de section · titre de carte | `Ariane` · `Carte` · `TitreCarte` (`Bases.tsx`) |
 | Favoris · note courte · « Établissement vérifié » · puces à choix unique | `CoeurFavori`, `BoutonFavori` · `NoteCourte` · `MentionVerifie` · `RangeePuces` (`Bases.tsx`) |
 | En-tête de fiche (couverture, logo, onglets) · grille fiche + colonne · partager | `EnteteFiche` · `GrilleFiche` · `BoutonPartager` (`fiche/Fiche.tsx`) |
-| Galerie | `TuilePhoto`, `TuileVideo` (`fiche/Fiche.tsx`) |
+| Galerie | `TuileAlbum` (un album : couverture, nom, nombre), `TuilePhoto`, `TuileVideo` (`fiche/Fiche.tsx`) |
 | Listes (IPES, CFP, Autres, auto-écoles) | `EnteteListe`, `RangeePilules`, `FiltreListe`, `FiltreBascule`, `BarreResultats`, `MenuTri`, `PaginationListe` (`liste/`), `VignetteEcole`, `GrilleVignettes` (`Vignette.tsx`) |
 | Avis (`modules/ecole/avis/components/`) | `ResumeAvis`, `ArticleAvis`, `ActionAvis`, `ReponseAvis`, `AucunAvis`, `Etoiles`, fenêtre `ModaleAvis` |
 

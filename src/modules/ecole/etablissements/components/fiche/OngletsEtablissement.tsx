@@ -18,12 +18,11 @@ import { mesurer } from '@/shared/utils/mesures'
 import { ROUTES } from '@/shared/utils/routes'
 import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
-import { TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { TuileAlbum, TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
-import { num } from '@/shared/utils/format'
 
 /** Une ligne « clé : valeur » d'une carte (Informations clés). */
 function LigneCle({ cle, valeur }: { cle: string; valeur: string | number }) {
@@ -444,47 +443,46 @@ function FaqPubliee({ id }: { id: string }) {
 
 /* --- 5. Galerie ------------------------------------------------------------- */
 
-/** Onglet « Galerie » : les photos et vidéos que l'établissement dépose dans Profil › Médias, regroupées par titre (dans l'ordre de la liste des titres). */
+/** Onglet « Galerie » : un album par titre (Profil › Médias), dans l'ordre de la liste des titres ; un album s'ouvre dans la visionneuse. */
 export function GalerieEtablissement({ e }: { e: Etablissement }) {
   const { t } = useTranslation('schools')
   const rubriques = useRubriquesGalerie()
   const medias = useMedias(e.id)
-  const [vue, setVue] = useState<number | null>(null)
-  // Un groupe par titre ; un titre retiré de la liste range ses médias dans « Autres ».
+  const [ouvert, setOuvert] = useState<string | null>(null)
+  // Un album par titre ; un titre retiré de la liste range ses médias dans « Autres ».
   const connus = new Set(rubriques.map((r) => r.id))
-  const groupes = [
+  const albums = [
     ...rubriques.map((r) => ({ id: r.id, nom: r.nom, medias: medias.filter((m) => m.rubrique === r.id) })),
     { id: 'autres', nom: t('fiche.galerie.autres'), medias: medias.filter((m) => !connus.has(m.rubrique)) },
-  ].filter((g) => g.medias.length > 0)
-  // La visionneuse suit l'ordre affiché, groupe après groupe.
-  const ordre = groupes.flatMap((g) => g.medias.map((m) => ({ ...m, titre: g.nom })))
-  const elements: MediaVisionneuse[] = ordre.map((m) => ({ src: m.src, alt: m.titre, video: m.video }))
-  const ouvrir = (id: string) => setVue(ordre.findIndex((m) => m.id === id))
+  ].filter((a) => a.medias.length > 0)
+  const album = albums.find((a) => a.id === ouvert)
+  const elements: MediaVisionneuse[] = (album?.medias ?? []).map((m) => ({ src: m.src, alt: album?.nom ?? e.nom, video: m.video }))
   return (
     <Carte>
       <TitreCarte>{t('fiche.galerie.titre')}</TitreCarte>
       <p className="text-sm text-muted-foreground">{t('fiche.galerie.intro')}</p>
-      {groupes.length === 0 ? (
+      {albums.length === 0 ? (
         <p className="py-4 text-sm text-muted-foreground">{t('fiche.galerie.vide')}</p>
       ) : (
-        groupes.map((g) => (
-          <section key={g.id} className="flex flex-col gap-2.5 pt-1">
-            <TitreCarte niveau={3}>
-              {g.nom} <span className="font-semibold text-muted-foreground">({num(g.medias.length)})</span>
-            </TitreCarte>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {g.medias.map((m, i) =>
-                m.video ? (
-                  <TuileVideo key={m.id} src={m.src} titre={t('fiche.galerie.element', { nom: g.nom, n: i + 1 })} legende={false} onClick={() => ouvrir(m.id)} className="h-[150px]" />
-                ) : (
-                  <TuilePhoto key={m.id} src={m.src} libelle={t('fiche.galerie.element', { nom: g.nom, n: i + 1 })} onClick={() => ouvrir(m.id)} className="h-[150px]" />
-                ),
-              )}
-            </div>
-          </section>
-        ))
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {albums.map((a) => {
+            const couverture = a.medias.find((m) => !m.video) ?? a.medias[0]!
+            return (
+              <TuileAlbum
+                key={a.id}
+                couverture={couverture.src}
+                video={couverture.video}
+                nom={a.nom}
+                nombre={a.medias.length}
+                libelle={t('fiche.galerie.album', { nom: a.nom, count: a.medias.length })}
+                onClick={() => setOuvert(a.id)}
+                className="h-[150px]"
+              />
+            )
+          })}
+        </div>
       )}
-      <VisionneuseMedias medias={elements} index={vue} onClose={() => setVue(null)} />
+      <VisionneuseMedias medias={elements} index={album ? 0 : null} onClose={() => setOuvert(null)} />
     </Carte>
   )
 }
