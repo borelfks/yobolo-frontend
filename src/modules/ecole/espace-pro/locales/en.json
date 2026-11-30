@@ -409,7 +409,10 @@
     "blocs": {
       "general": "General information",
       "organisation": "Programme organisation",
-      "description": "Description (preview)"
+      "description": "Programme overview",
+      "admission": "Admission requirements",
+      "programme": "Curriculum",
+      "debouches": "Career prospects"
     },
     "champs": {
       "diplome": "Diploma",
@@ -428,7 +431,19 @@
       "duree": "Duration",
       "dateLimite": "Application deadline",
       "typeCours": "Class type",
-      "presentation": "Short programme overview"
+      "presentation": "Short programme overview",
+      "rentree": "Intake date",
+      "photo": "Programme photo",
+      "photoAide": "Without a photo, your banner is shown. JPG or PNG (max. 2 MB).",
+      "choisirPhoto": "Choose a photo",
+      "remplacerPhoto": "Replace",
+      "retirerPhoto": "Remove",
+      "photoTropLourde": "The photo is over 2 MB: choose a lighter image.",
+      "objectifs": "Programme objectives",
+      "selection": "Selection method",
+      "selectionExemple": "E.g. Application review and/or interview",
+      "pieces": "Required documents",
+      "debouches": "Possible jobs"
     },
     "niveaux": {
       "none": "None",
@@ -448,7 +463,8 @@
       "dateLimite": "Enter the application deadline.",
       "modes": "Choose at least one class type.",
       "description": "Write an overview of at least 10 characters.",
-      "corriger": "Correct the fields in red before saving."
+      "corriger": "Correct the fields in red before saving.",
+      "rentree": "Enter the intake date."
     },
     "publiee": "The programme is saved and published.",
     "brouillon": "The programme is saved as a draft.",
@@ -476,7 +492,42 @@
       "filiere": "Field",
       "duree": "Duration",
       "cours": "Classes",
-      "dateLimite": "Application deadline"
+      "dateLimite": "Application deadline",
+      "rentree": "Intake"
+    },
+    "objectifs": {
+      "aria": "Objective {{n}}",
+      "retirer": "Remove objective {{n}}",
+      "ajouter": "Add an objective",
+      "exemple": "E.g. Keep an organisation’s accounts"
+    },
+    "pieces": {
+      "aria": "Document {{n}}",
+      "retirer": "Remove document {{n}}",
+      "ajouter": "Add a document",
+      "exemple": "E.g. Copy of the baccalaureate"
+    },
+    "debouches": {
+      "aria": "Job {{n}}",
+      "retirer": "Remove job {{n}}",
+      "ajouter": "Add a job",
+      "exemple": "E.g. Accountant"
+    },
+    "programme": {
+      "aide": "Optional. One block per semester; semesters of the same year are grouped on your page.",
+      "vide": "No semester yet.",
+      "legende": "Semester {{n}}",
+      "annee": "Year",
+      "anneeExemple": "E.g. 1st year",
+      "semestre": "Semester",
+      "semestreExemple": "E.g. Semester 1",
+      "semestreNumero": "Semestre {{n}}",
+      "heures": "Hours",
+      "matieres": "Subjects",
+      "matieresExemple": "General accounting\nBusiness law\nComputing",
+      "matieresAide": "One subject per line.",
+      "ajouter": "Add a semester",
+      "retirer": "Remove semester {{n}}"
     }
   },
   "contenus": {

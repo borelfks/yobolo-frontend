@@ -84,6 +84,14 @@ export type Formation = {
   statut: 'Publiée' | 'Brouillon'
   image: string
   description: string
+  /** Ce que l'établissement publie dans « Créer une formation » ; une partie vide ne s'affiche pas. */
+  objectifs?: string[]
+  /** Métiers accessibles (onglet « Débouchés »). */
+  debouches?: string[]
+  /** Mode de sélection (« Étude du dossier et/ou entretien »). */
+  selection?: string
+  /** Pièces à fournir pour l'admission. */
+  pieces?: string[]
 }
 
 /** Les trois types d'école qui partagent le même gabarit (IPES, CFP, Autres). */

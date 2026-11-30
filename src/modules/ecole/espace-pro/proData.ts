@@ -1,5 +1,5 @@
 import { dateDesDonnees } from '@/shared/utils/dates'
-import type { Etablissement, ModeCours, TypeEcole } from '@/shared/types'
+import type { Etablissement, ModeCours, SemestreProgramme, TypeEcole } from '@/shared/types'
 
 /**
  * Écritures de l'espace pro : mise en forme des valeurs enregistrées dans la
@@ -98,6 +98,32 @@ export function modeCours(modes: string[]): ModeCours {
 export function nomFormation(diplome: string, specialite: string, option?: string) {
   return `${diplome} ${specialite}`.trim() + (option ? ` – option ${option}` : '')
 }
+
+/** Un semestre du programme tel qu'il est saisi dans « Créer une formation » (matières : une par ligne). */
+export type SemestreSaisi = { cle: string; annee: string; semestre: string; heures: string; matieres: string }
+
+/** Une matière par ligne dans le champ « Matières ». */
+const SAUT = '\n'
+
+/** Les semestres enregistrés (table `programme`) → les blocs du formulaire. */
+export function versSemestresSaisis(lignes: SemestreProgramme[]): SemestreSaisi[] {
+  return lignes.map((l) => ({ cle: l.id, annee: l.annee, semestre: l.semestre, heures: l.heures ? String(l.heures) : '', matieres: l.ue.join(SAUT) }))
+}
+
+/** Un nouveau semestre : la même année que le précédent ; `nom` : « Semestre 3 » (en français, c'est une donnée). */
+export function nouveauSemestre(avant: SemestreSaisi[], nom: string): SemestreSaisi {
+  return { cle: `nouveau-${Date.now()}-${avant.length}`, annee: avant.at(-1)?.annee ?? '', semestre: nom, heures: '', matieres: '' }
+}
+
+/** Les blocs du formulaire → les lignes à enregistrer (sans les semestres vides ; les matières sans lignes vides). */
+export function versLignesProgramme(saisis: SemestreSaisi[], formationId: string): Omit<SemestreProgramme, 'id'>[] {
+  return saisis
+    .map((s) => ({ formationId, annee: s.annee.trim(), semestre: s.semestre.trim(), heures: Math.max(0, Number.parseInt(s.heures, 10) || 0), ue: s.matieres.split(SAUT).map((m) => m.trim()).filter(Boolean) }))
+    .filter((s) => s.semestre || s.ue.length > 0)
+}
+
+/** Une liste libre saisie (objectifs, pièces, métiers) : sans les lignes vides. */
+export const sansVides = (liste: string[]) => liste.map((x) => x.trim()).filter(Boolean)
 
 /** Code d'une nouvelle formation, sur le modèle de la maquette : « BTS Comptabilité & Gestion » → « BTS-CG ». */
 export function codeFormation(intitule: string, diplome: string) {

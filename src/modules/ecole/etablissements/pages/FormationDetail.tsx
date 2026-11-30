@@ -66,8 +66,6 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   const typeNom = slug === 'auto-ecoles' ? '' : t(`ui.genresCourts.${slug}`)
   const infos = `${typeNom} · ${e.ville}, ${e.quartier}`
   const cours = t(`modes.${modeKey[f.mode]}`)
-  // Objectifs et débouchés : publiés avec le programme détaillé de la formation.
-  const detaille = semestres.length > 0
   return (
     <>
       {apercu && <BandeauApercu />}
@@ -84,7 +82,7 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
             <div className="flex flex-wrap gap-1.5">
               <Badge variant="blue">{f.diplome}</Badge>
               <Badge variant="gray">{cours}</Badge>
-              <Badge variant="green">{t('vignette.rentreeLe', { date: demoDate(f.rentree) })}</Badge>
+              {f.rentree && <Badge variant="green">{t('vignette.rentreeLe', { date: demoDate(f.rentree) })}</Badge>}
             </div>
             <FaitsFormation f={f} />
             {!apercu && (
@@ -106,10 +104,10 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
             ))}
           </nav>
           <div className="flex flex-col gap-3.5 p-5">
-            {onglet === '' && <DetailsFormation f={f} cours={cours} detaille={detaille} />}
+            {onglet === '' && <DetailsFormation f={f} cours={cours} />}
             {onglet === 'programme' && <ProgrammeFormation f={f} cours={cours} semestres={semestres} />}
             {onglet === 'admission' && <AdmissionFormation f={f} />}
-            {onglet === 'debouches' && <DebouchesFormation f={f} detaille={detaille} />}
+            {onglet === 'debouches' && <DebouchesFormation f={f} />}
           </div>
         </Carte>
       </GrilleFiche>

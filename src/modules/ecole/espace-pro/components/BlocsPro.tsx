@@ -1,9 +1,10 @@
 import { Fragment, useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MoreHorizontal, type LucideIcon } from 'lucide-react'
+import { MoreHorizontal, Plus, X, type LucideIcon } from 'lucide-react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/shared/shadcn/breadcrumb'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
+import { Input } from '@/shared/shadcn/input'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { Skeleton } from '@/shared/shadcn/skeleton'
 import { tabTriggerClasses } from '@/shared/shadcn/tabs'
@@ -309,5 +310,29 @@ export function BoutonFichier({ label, accept, onFichier, className }: { label: 
         <input type="file" accept={accept} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
       </label>
     </Button>
+  )
+}
+
+/**
+ * Une liste libre (points forts, objectifs, pièces à fournir, métiers) :
+ * une ligne par élément avec une croix pour la retirer, puis « Ajouter ».
+ * `textes` : libellés traduits (ligne n, retirer la ligne n, ajouter, exemple).
+ */
+export function ListeLibre({ id, valeurs, onChange, textes, maxLength = 120 }: { id: string; valeurs: string[]; onChange: (v: string[]) => void; textes: { aria: (n: number) => string; retirer: (n: number) => string; ajouter: string; exemple?: string }; maxLength?: number }) {
+  return (
+    <div className="flex flex-col gap-2">
+      {valeurs.map((v, i) => (
+        <div key={i} className="flex items-center gap-2">
+          <Input id={i === 0 ? id : `${id}-${i + 1}`} value={v} maxLength={maxLength} aria-label={textes.aria(i + 1)} placeholder={textes.exemple} onChange={(e) => onChange(valeurs.map((x, k) => (k === i ? e.target.value : x)))} className="min-w-0 flex-1" />
+          <Button type="button" variant="ghost" size="icon-sm" aria-label={textes.retirer(i + 1)} onClick={() => onChange(valeurs.filter((_, k) => k !== i))}>
+            <X aria-hidden />
+          </Button>
+        </div>
+      ))}
+      <Button type="button" variant="outline" size="sm" className="self-start" onClick={() => onChange([...valeurs, ''])}>
+        <Plus aria-hidden />
+        {textes.ajouter}
+      </Button>
+    </div>
   )
 }

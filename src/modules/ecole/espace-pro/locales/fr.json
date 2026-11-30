@@ -409,7 +409,10 @@
     "blocs": {
       "general": "Informations générales",
       "organisation": "Organisation de la formation",
-      "description": "Description (aperçu)"
+      "description": "Présentation de la formation",
+      "admission": "Conditions d’admission",
+      "programme": "Programme",
+      "debouches": "Débouchés"
     },
     "champs": {
       "diplome": "Diplôme",
@@ -428,7 +431,19 @@
       "duree": "Durée",
       "dateLimite": "Date limite d’inscription",
       "typeCours": "Type de cours",
-      "presentation": "Présentation courte de la formation"
+      "presentation": "Présentation courte de la formation",
+      "rentree": "Date de rentrée",
+      "photo": "Photo de la formation",
+      "photoAide": "Sans photo, celle de votre bannière s’affiche. JPG ou PNG (max. 2 Mo).",
+      "choisirPhoto": "Choisir une photo",
+      "remplacerPhoto": "Remplacer",
+      "retirerPhoto": "Retirer",
+      "photoTropLourde": "La photo dépasse 2 Mo : choisissez une image plus légère.",
+      "objectifs": "Objectifs de la formation",
+      "selection": "Mode de sélection",
+      "selectionExemple": "Ex. : Étude du dossier et/ou entretien",
+      "pieces": "Pièces à fournir",
+      "debouches": "Métiers accessibles"
     },
     "niveaux": {
       "none": "Aucun",
@@ -448,7 +463,8 @@
       "dateLimite": "Indiquez la date limite d’inscription.",
       "modes": "Choisissez au moins un type de cours.",
       "description": "Écrivez une présentation d’au moins 10 caractères.",
-      "corriger": "Corrigez les champs en rouge avant d’enregistrer."
+      "corriger": "Corrigez les champs en rouge avant d’enregistrer.",
+      "rentree": "Indiquez la date de rentrée."
     },
     "publiee": "La formation est enregistrée et publiée.",
     "brouillon": "La formation est enregistrée en brouillon.",
@@ -476,7 +492,42 @@
       "filiere": "Filière",
       "duree": "Durée",
       "cours": "Cours",
-      "dateLimite": "Date limite d’inscription"
+      "dateLimite": "Date limite d’inscription",
+      "rentree": "Rentrée"
+    },
+    "objectifs": {
+      "aria": "Objectif {{n}}",
+      "retirer": "Retirer l’objectif {{n}}",
+      "ajouter": "Ajouter un objectif",
+      "exemple": "Ex. : Tenir la comptabilité d’une organisation"
+    },
+    "pieces": {
+      "aria": "Pièce {{n}}",
+      "retirer": "Retirer la pièce {{n}}",
+      "ajouter": "Ajouter une pièce",
+      "exemple": "Ex. : Copie du baccalauréat"
+    },
+    "debouches": {
+      "aria": "Métier {{n}}",
+      "retirer": "Retirer le métier {{n}}",
+      "ajouter": "Ajouter un métier",
+      "exemple": "Ex. : Comptable"
+    },
+    "programme": {
+      "aide": "Facultatif. Un bloc par semestre ; les semestres de la même année sont regroupés sur votre page.",
+      "vide": "Aucun semestre pour le moment.",
+      "legende": "Semestre {{n}}",
+      "annee": "Année",
+      "anneeExemple": "Ex. : 1ère année",
+      "semestre": "Semestre",
+      "semestreExemple": "Ex. : Semestre 1",
+      "semestreNumero": "Semestre {{n}}",
+      "heures": "Volume horaire (h)",
+      "matieres": "Matières",
+      "matieresExemple": "Comptabilité générale\nDroit des affaires\nInformatique",
+      "matieresAide": "Une matière par ligne.",
+      "ajouter": "Ajouter un semestre",
+      "retirer": "Retirer le semestre {{n}}"
     }
   },
   "contenus": {

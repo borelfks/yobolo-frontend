@@ -352,32 +352,16 @@
       "nextIntake": "Next intake",
       "deadline": "Application deadline"
     },
-    "jobs": {
-      "comptable": "Accountant",
-      "assistantGestion": "Management assistant",
-      "gestionnaireTresorerie": "Treasury manager",
-      "assistantControle": "Management control assistant",
-      "collaborateurCabinet": "Accounting firm associate"
-    },
     "details": {
       "diplome": "Diploma",
       "duree": "Duration",
       "cours": "Classes",
       "presentationTitle": "About the programme",
-      "presentationText": "The {{name}} trains senior technicians able to manage the accounting, financial operations and management control of an organisation.",
       "objectives": "Objectives",
-      "objectivesList": {
-        "o1": "Keep the accounts of an organisation",
-        "o2": "Prepare financial statements",
-        "o3": "Manage cash flow",
-        "o4": "Contribute to management control",
-        "o5": "Master accounting and financial tools (SAGE, Excel, etc.)"
-      },
       "outcomes": "Career prospects"
     },
     "programme": {
       "overview": "Curriculum overview",
-      "overviewText": "A career-focused curriculum combining accounting, management, finance and digital tools, with real-life work placements in companies.",
       "duree": "Duration",
       "cours": "Classes",
       "volume": "Total hours",
@@ -388,56 +372,21 @@
       "units_one": "{{count}} teaching unit",
       "units_other": "{{count}} teaching units",
       "hours_one": "≈ {{n}} hour",
-      "hours_other": "≈ {{n}} hours",
-      "aucun": "The detailed programme has not been published by the institution yet."
+      "hours_other": "≈ {{n}} hours"
     },
     "admission": {
       "title": "Admission requirements",
       "intro": "The requirements below apply to the {{name}} programme.",
       "niveau": "Required level",
-      "niveauValue": "Baccalaureate (all series)",
       "selection": "Selection method",
-      "selectionValue": "Application review and/or interview",
-      "periode": "Application period",
-      "periodeValue": "From 1 July to 30 September 2026",
       "documents": "Required documents",
-      "pieces": {
-        "bac": "Copy of the baccalaureate",
-        "releves": "Baccalaureate transcripts",
-        "cni": "Copy of ID card or birth certificate",
-        "photo": "Recent passport photo"
-      },
-      "required": "Required",
-      "goodToKnow": "Good to know",
-      "incomplete": "Incomplete applications will not be accepted."
+      "required": "Required"
     },
     "debouches": {
       "jobsTitle": "Accessible careers",
-      "jobsIntro": "After a {{name}}, you can work in particular as:",
-      "sectors": "Sectors that are hiring",
-      "sectorTiles": {
-        "entreprises1": "Companies",
-        "entreprises2": "(private and public)",
-        "banques1": "Banks &",
-        "banques2": "insurance",
-        "cabinets1": "Chartered",
-        "cabinets2": "accounting firms",
-        "commerce1": "Trade &",
-        "commerce2": "distribution"
-      },
-      "career": "Career progression",
-      "careerIntro": "Opportunities to progress to positions of responsibility:",
-      "steps": {
-        "comptable": "Accountant",
-        "chef1": "Chief",
-        "chef2": "accountant",
-        "controleur1": "Management",
-        "controleur2": "controller",
-        "raf1": "Administrative",
-        "raf2": "and financial",
-        "raf3": "manager (CFO)"
-      }
-    }
+      "jobsIntro": "After this programme, you can work as:"
+    },
+    "vide": "Not yet provided by the institution."
   },
   "preinscription": {
     "sent": {
@@ -782,7 +731,6 @@
     "heuresCourt": "{{n}} h",
     "aPropos": "About the institution",
     "voirFiche": "See the profile",
-    "autres": "Other programmes of the institution",
-    "debouchesVide": "The institution has not published the career prospects yet."
+    "autres": "Other programmes of the institution"
   }
 }

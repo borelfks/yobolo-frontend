@@ -352,32 +352,16 @@
       "nextIntake": "Prochaine rentrée",
       "deadline": "Date limite d’inscription"
     },
-    "jobs": {
-      "comptable": "Comptable",
-      "assistantGestion": "Assistant(e) de gestion",
-      "gestionnaireTresorerie": "Gestionnaire de trésorerie",
-      "assistantControle": "Assistant(e) en contrôle de gestion",
-      "collaborateurCabinet": "Collaborateur en cabinet comptable"
-    },
     "details": {
       "diplome": "Diplôme",
       "duree": "Durée",
       "cours": "Cours",
       "presentationTitle": "Présentation de la formation",
-      "presentationText": "Le {{name}} forme des techniciens supérieurs capables de gérer la comptabilité, les opérations financières et le contrôle de gestion d’une organisation.",
       "objectives": "Objectifs",
-      "objectivesList": {
-        "o1": "Tenir la comptabilité d’une organisation",
-        "o2": "Établir les états financiers",
-        "o3": "Assurer la gestion de la trésorerie",
-        "o4": "Contribuer au contrôle de gestion",
-        "o5": "Maîtriser les outils comptables et financiers (SAGE, Excel, etc.)"
-      },
       "outcomes": "Débouchés professionnels"
     },
     "programme": {
       "overview": "Aperçu du programme",
-      "overviewText": "Un programme professionnalisant qui allie comptabilité, gestion, finance et outils numériques, avec des mises en situation réelles en entreprise.",
       "duree": "Durée",
       "cours": "Cours",
       "volume": "Volume horaire",
@@ -388,56 +372,21 @@
       "units_one": "{{count}} unités d’enseignement",
       "units_other": "{{count}} unités d’enseignement",
       "hours_one": "≈ {{n}} heures",
-      "hours_other": "≈ {{n}} heures",
-      "aucun": "Le programme détaillé n’a pas encore été publié par l’établissement."
+      "hours_other": "≈ {{n}} heures"
     },
     "admission": {
       "title": "Conditions d’admission",
       "intro": "Les conditions ci-dessous s’appliquent à la formation {{name}}.",
       "niveau": "Niveau requis",
-      "niveauValue": "Baccalauréat (toutes séries)",
       "selection": "Mode de sélection",
-      "selectionValue": "Étude du dossier et/ou entretien",
-      "periode": "Période de candidature",
-      "periodeValue": "Du 01 juillet au 30 septembre 2026",
       "documents": "Pièces à fournir",
-      "pieces": {
-        "bac": "Copie du baccalauréat",
-        "releves": "Relevés de notes du baccalauréat",
-        "cni": "Copie de la CNI ou acte de naissance",
-        "photo": "Photo d’identité récente"
-      },
-      "required": "Obligatoire",
-      "goodToKnow": "Bon à savoir",
-      "incomplete": "Les dossiers incomplets ne sont pas recevables."
+      "required": "Obligatoire"
     },
     "debouches": {
       "jobsTitle": "Métiers accessibles",
-      "jobsIntro": "Après un {{name}}, vous pouvez exercer notamment comme :",
-      "sectors": "Secteurs qui recrutent",
-      "sectorTiles": {
-        "entreprises1": "Entreprises",
-        "entreprises2": "(privées et publiques)",
-        "banques1": "Banques &",
-        "banques2": "assurances",
-        "cabinets1": "Cabinets",
-        "cabinets2": "d’expertise comptable",
-        "commerce1": "Commerce &",
-        "commerce2": "distribution"
-      },
-      "career": "Évolution de carrière",
-      "careerIntro": "Des perspectives d’évolution vers des postes à responsabilités :",
-      "steps": {
-        "comptable": "Comptable",
-        "chef1": "Chef",
-        "chef2": "comptable",
-        "controleur1": "Contrôleur",
-        "controleur2": "de gestion",
-        "raf1": "Responsable",
-        "raf2": "administratif",
-        "raf3": "et financier (RAF)"
-      }
-    }
+      "jobsIntro": "Après cette formation, vous pouvez exercer notamment comme :"
+    },
+    "vide": "Pas encore renseigné par l’établissement."
   },
   "preinscription": {
     "sent": {
@@ -782,7 +731,6 @@
     "heuresCourt": "{{n}} h",
     "aPropos": "À propos de l’établissement",
     "voirFiche": "Voir la fiche",
-    "autres": "Autres formations de l’établissement",
-    "debouchesVide": "Les débouchés n’ont pas encore été publiés par l’établissement."
+    "autres": "Autres formations de l’établissement"
   }
 }

@@ -6,7 +6,7 @@ import { Sparkles } from 'lucide-react'
 import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
 import { isTypeSlug, slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 import { data, newId } from '@/data'
-import { useDiplomes, useNomenclature, useParametres } from '@/data/hooks'
+import { useDiplomes, useNomenclature, useParametres, useProgramme } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
@@ -17,11 +17,13 @@ import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
 import type { ElementNomenclature, Formation, StatutPublication } from '@/shared/types'
-import { CartePro, EntetePro, PiedFormulaire, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { BoutonFichier, CartePro, EntetePro, ListeLibre, PiedFormulaire, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { EditeurProgramme } from '@/modules/ecole/espace-pro/components/formations/EditeurProgramme'
 import { ApercuFiche, ChoixNomenclature, ProgressionCreation, TitreNumerote, type Choix } from '@/modules/ecole/espace-pro/components/formations/FormulaireFormation'
 import { useFormationsEcole } from '@/modules/ecole/espace-pro/hooks/useFormationsEcole'
-import { IMAGE_FORMATION, NIVEAUX, PREFIXE_FORMATION_CREEE, codeFormation, modeCours, nomFormation, prefixer, sousCles, texte } from '@/modules/ecole/espace-pro/proData'
-import { formaterDate } from '@/shared/utils/dates'
+import { IMAGE_FORMATION, NIVEAUX, PREFIXE_FORMATION_CREEE, codeFormation, modeCours, nomFormation, prefixer, sansVides, sousCles, texte, versLignesProgramme, versSemestresSaisis } from '@/modules/ecole/espace-pro/proData'
+import { dateDesDonnees, formaterDate, jourISO, lireDateFrancaise } from '@/shared/utils/dates'
+import { lireFichier, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 
 /** Valeurs fixes des listes : enregistrées telles quelles, affichées via une clé de traduction. */
 const NIVEAUX_CLES = ['none', 'probatoire', 'bac', 'btsHnd', 'licence'] as const
@@ -89,6 +91,19 @@ function FormulaireFormation({ id }: { id?: string }) {
   })
   const [dateLimite, setDateLimite] = useState(() => texte(saisis, 'dateLimite', edit?.dateLimite ?? ''))
   const [description, setDescription] = useState(() => texte(saisis, 'description', formation?.description ?? ''))
+  // La rentrée est gardée en français dans les données (« 06 oct. 2026 ») ; le champ date veut « 2026-10-06 ».
+  const [rentree, setRentree] = useState(() => {
+    const d = edit?.rentree ? lireDateFrancaise(edit.rentree) : undefined
+    return d ? jourISO(d) : ''
+  })
+  // Photo choisie (data URL) ; sans photo, la couverture de l'établissement.
+  const [photo, setPhoto] = useState<string | undefined>(() => (formation?.image && formation.image !== IMAGE_FORMATION ? (formation.photoEntete ?? formation.image) : undefined))
+  const [objectifs, setObjectifs] = useState<string[]>(() => formation?.objectifs ?? [])
+  const [selection, setSelection] = useState(() => formation?.selection ?? '')
+  const [pieces, setPieces] = useState<string[]>(() => formation?.pieces ?? [])
+  const [debouches, setDebouches] = useState<string[]>(() => formation?.debouches ?? [])
+  const programme = useProgramme(id ?? '')
+  const [semestres, setSemestres] = useState(() => versSemestresSaisis(programme))
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
   const [apercu, setApercu] = useState(false)
   const [enCours, setEnCours] = useState<StatutPublication | null>(null)
@@ -101,7 +116,18 @@ function FormulaireFormation({ id }: { id?: string }) {
   // Le nom de la formation : composé à partir du diplôme, de la spécialité et de l'option.
   const nom = spec ? nomFormation(diplome, spec.nom, opt?.nom) : (edit?.nom ?? '')
   const chemin = [element(secteur)?.nom, element(domaine)?.nom, filiere?.nom].filter(Boolean).join(' › ')
-  const faits = { general: !!diplome && !!spec, organisation: !!duree && modes.length > 0 && !!dateLimite, description: description.trim().length >= 10 }
+  const faits = {
+    general: !!diplome && !!spec,
+    organisation: !!duree && modes.length > 0 && !!dateLimite && !!rentree,
+    description: description.trim().length >= 10,
+    admission: !!selection.trim() || sansVides(pieces).length > 0,
+    programme: versLignesProgramme(semestres, '').length > 0,
+    debouches: sansVides(debouches).length > 0,
+  }
+  const choisirPhoto = async (fichier: File) => {
+    if (fichier.size > TAILLE_MAX_PHOTO) return void toast.error(t('champs.photoTropLourde'))
+    setPhoto(await lireFichier(fichier))
+  }
   const libelleDuree = (d: string) => tp('commun.duree', { count: Number(d) })
   const apercuLignes: [string, string][] = [
     [t('apercu.diplome'), diplome || '—'],
@@ -109,6 +135,7 @@ function FormulaireFormation({ id }: { id?: string }) {
     [t('apercu.duree'), duree ? libelleDuree(duree) : '—'],
     [t('apercu.cours'), modes.length ? MODES.filter((m) => modes.includes(m)).map((m) => t(`modes.${CLES_MODES[m]}`)).join(' & ') : '—'],
     [t('apercu.dateLimite'), dateLimite ? formaterDate(dateLimite, DATE_LONGUE) : '—'],
+    [t('apercu.rentree'), rentree ? formaterDate(rentree, DATE_LONGUE) : '—'],
   ]
 
   /** Enregistre la fiche et sa ligne du tableau. « Publiée » tout de suite (pas de validation par YIBOLO) ; sinon « Brouillon ». */
@@ -116,8 +143,17 @@ function FormulaireFormation({ id }: { id?: string }) {
     const fid = id ?? newId(PREFIXE_FORMATION_CREEE)
     const code = edit?.code ?? codeFormation(nom, diplome)
     const nomFiliere = filiere?.nom ?? edit?.filiere ?? ''
+    const texteRentree = rentree ? dateDesDonnees(new Date(`${rentree}T00:00:00`)) : ''
     const fiche: Formation = {
-      ...(formation ?? { etablissementId: ecole.id, image: IMAGE_FORMATION, rentree: '' }),
+      ...(formation ?? { etablissementId: ecole.id }),
+      // La photo choisie, sinon la couverture de l'établissement (plus la même photo pour toutes les formations).
+      image: photo ?? ecole.couverture ?? ecole.image ?? IMAGE_FORMATION,
+      photoEntete: undefined,
+      rentree: texteRentree,
+      objectifs: sansVides(objectifs),
+      debouches: sansVides(debouches),
+      selection: selection.trim() || undefined,
+      pieces: sansVides(pieces),
       id: fid,
       nom,
       code,
@@ -137,9 +173,12 @@ function FormulaireFormation({ id }: { id?: string }) {
       publieeLe: statut === 'Publiée' ? (formation?.publieeLe ?? maintenant()) : formation?.publieeLe,
     }
     await data.put('formations', fiche)
-    const champs = { nom, code, filiere: nomFiliere, diplome, duree: duree ? `${duree} mois` : '', dateLimite: dateLimite || undefined, statut }
+    // Le programme : les semestres d'avant sont remplacés par ceux du formulaire.
+    for (const s of programme) await data.remove('programme', s.id)
+    for (const s of versLignesProgramme(semestres, fid)) await data.create('programme', s, 'semestre')
+    const champs = { nom, code, filiere: nomFiliere, diplome, duree: duree ? `${duree} mois` : '', dateLimite: dateLimite || undefined, statut, rentree: texteRentree || '—' }
     if (ligne) await data.update('formationsPro', fid, champs)
-    else await data.create('formationsPro', { id: fid, etablissementId: ecole.id, ton: 'blue', rentree: '—', ...champs })
+    else await data.create('formationsPro', { id: fid, etablissementId: ecole.id, ton: 'blue', ...champs })
     await data.put('parametres', { id: ecole.id, valeurs: { ...reglages, ...prefixer(`formation.${fid}`, { niveau, modes: modes.join(','), dateLimite, description }) } })
   }
 
@@ -152,6 +191,7 @@ function FormulaireFormation({ id }: { id?: string }) {
       if (!spec) e.specialite = t('erreurs.specialite')
       if (!duree) e.duree = t('erreurs.duree')
       if (!dateLimite) e.dateLimite = t('erreurs.dateLimite')
+      if (!rentree) e.rentree = t('erreurs.rentree')
       if (modes.length === 0) e.modes = t('erreurs.modes')
       if (description.trim().length < 10) e.description = t('erreurs.description')
     }
@@ -208,6 +248,9 @@ function FormulaireFormation({ id }: { id?: string }) {
             <Champ id={`${uid}-date`} label={t('champs.dateLimite')} requis erreur={erreurs.dateLimite}>
               <Input id={`${uid}-date`} type="date" value={dateLimite} onChange={(e) => setDateLimite(e.target.value)} aria-invalid={!!erreurs.dateLimite || undefined} />
             </Champ>
+            <Champ id={`${uid}-rentree`} label={t('champs.rentree')} requis erreur={erreurs.rentree}>
+              <Input id={`${uid}-rentree`} type="date" value={rentree} onChange={(e) => setRentree(e.target.value)} aria-invalid={!!erreurs.rentree || undefined} />
+            </Champ>
           </div>
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-2 text-sm font-bold text-foreground">
@@ -227,6 +270,38 @@ function FormulaireFormation({ id }: { id?: string }) {
           <Champ id={`${uid}-desc`} label={t('champs.presentation')} requis erreur={erreurs.description}>
             <Textarea id={`${uid}-desc`} rows={4} maxLength={300} value={description} onChange={(e) => setDescription(e.target.value)} aria-invalid={!!erreurs.description || undefined} />
             <span className="text-right text-xs font-medium text-muted-foreground">{tp('profil.general.caracteres', { n: description.length, max: 300 })}</span>
+          </Champ>
+          <Champ id={`${uid}-photo`} label={t('champs.photo')} facultatif aide={t('champs.photoAide')}>
+            <div className="flex flex-wrap items-center gap-3.5">
+              <img src={photo ?? ecole.couverture ?? ecole.image} alt={t('champs.photo')} className="h-[100px] w-[160px] max-w-full shrink-0 rounded-md bg-muted object-cover" />
+              <span className="flex flex-wrap gap-2">
+                <BoutonFichier label={photo ? t('champs.remplacerPhoto') : t('champs.choisirPhoto')} accept="image/png,image/jpeg" onFichier={(f) => void choisirPhoto(f)} />
+                {photo && (
+                  <Button type="button" variant="ghost" size="sm" className="h-[34px] text-destructive hover:text-destructive" onClick={() => setPhoto(undefined)}>
+                    {t('champs.retirerPhoto')}
+                  </Button>
+                )}
+              </span>
+            </div>
+          </Champ>
+          <Champ id={`${uid}-objectifs`} label={t('champs.objectifs')} facultatif>
+            <ListeLibre id={`${uid}-objectifs`} valeurs={objectifs} onChange={setObjectifs} textes={{ aria: (n) => t('objectifs.aria', { n }), retirer: (n) => t('objectifs.retirer', { n }), ajouter: t('objectifs.ajouter'), exemple: t('objectifs.exemple') }} />
+          </Champ>
+        </CartePro>
+        <CartePro titre={<TitreNumerote n={4}>{t('blocs.admission')}</TitreNumerote>}>
+          <Champ id={`${uid}-selection`} label={t('champs.selection')} facultatif>
+            <Input id={`${uid}-selection`} value={selection} maxLength={120} placeholder={t('champs.selectionExemple')} onChange={(e) => setSelection(e.target.value)} />
+          </Champ>
+          <Champ id={`${uid}-pieces`} label={t('champs.pieces')} facultatif>
+            <ListeLibre id={`${uid}-pieces`} valeurs={pieces} onChange={setPieces} textes={{ aria: (n) => t('pieces.aria', { n }), retirer: (n) => t('pieces.retirer', { n }), ajouter: t('pieces.ajouter'), exemple: t('pieces.exemple') }} />
+          </Champ>
+        </CartePro>
+        <CartePro titre={<TitreNumerote n={5}>{t('blocs.programme')}</TitreNumerote>} description={t('programme.aide')}>
+          <EditeurProgramme id={`${uid}-programme`} semestres={semestres} onChange={setSemestres} />
+        </CartePro>
+        <CartePro titre={<TitreNumerote n={6}>{t('blocs.debouches')}</TitreNumerote>}>
+          <Champ id={`${uid}-debouches`} label={t('champs.debouches')} facultatif>
+            <ListeLibre id={`${uid}-debouches`} valeurs={debouches} onChange={setDebouches} textes={{ aria: (n) => t('debouches.aria', { n }), retirer: (n) => t('debouches.retirer', { n }), ajouter: t('debouches.ajouter'), exemple: t('debouches.exemple') }} />
           </Champ>
         </CartePro>
         <PiedFormulaire>
@@ -250,6 +325,9 @@ function FormulaireFormation({ id }: { id?: string }) {
             { nom: t('blocs.general'), faite: faits.general },
             { nom: t('blocs.organisation'), faite: faits.organisation },
             { nom: t('blocs.description'), faite: faits.description },
+            { nom: t('blocs.admission'), faite: faits.admission },
+            { nom: t('blocs.programme'), faite: faits.programme },
+            { nom: t('blocs.debouches'), faite: faits.debouches },
           ]}
         />
         <CartePro titre={t('bonASavoir.titre')} serree>
