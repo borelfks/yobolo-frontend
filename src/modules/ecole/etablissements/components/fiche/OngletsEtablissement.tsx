@@ -155,7 +155,7 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(120px,1fr))]">
             {principales.map((f) => (
-              <Lien key={f} to={ongletFormations} className="flex flex-col items-center justify-center gap-1.5 rounded-md bg-muted px-2 py-3.5 text-center text-meta font-bold text-foreground no-underline hover:bg-accent hover:text-primary">
+              <Lien key={f} to={ongletFormations} className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-md bg-muted px-2 py-3.5 text-center text-meta font-bold [overflow-wrap:anywhere] text-foreground no-underline hover:bg-accent hover:text-primary">
                 <Layers className="size-6 text-primary" aria-hidden />
                 {f}
               </Lien>

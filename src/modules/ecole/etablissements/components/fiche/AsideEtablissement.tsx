@@ -11,10 +11,11 @@ import type { EcoleResumee } from '@/modules/ecole/etablissements/schoolListing'
 export function ContactEtablissement({ e, apercu = false }: { e: Etablissement; apercu?: boolean }) {
   const { t } = useTranslation('schools')
   return (
-    <Carte className="gap-2.5 p-4">
+    <Carte className="min-w-0 gap-2.5 p-4">
       <TitreCarte className="text-base">{t('fiche.aside.contacter')}</TitreCarte>
-      <p className="text-sm text-foreground-soft">{e.telephone}</p>
-      <p className="text-sm text-foreground-soft">{e.email}</p>
+      {/* Un e-mail long passe à la ligne au lieu de sortir de la carte. */}
+      <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.telephone}</p>
+      <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.email}</p>
       {!apercu && (
       <div className="grid grid-cols-2 gap-2">
         <Button asChild className="px-3">
