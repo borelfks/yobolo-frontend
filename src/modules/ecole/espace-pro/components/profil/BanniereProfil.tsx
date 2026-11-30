@@ -17,9 +17,10 @@ export function BanniereProfil({ ecole }: { ecole: Etablissement }) {
           <Lien to={ROUTES.pro.profile('medias')}>{t('profil.banniere.changer')}</Lien>
         </Button>
       </div>
-      <div className="-mt-9 flex flex-wrap items-end gap-3.5 px-5">
+      {/* Le logo chevauche la bannière (au-dessus d'elle) ; le nom commence sous la photo, à côté du logo, ou dessous sur téléphone. */}
+      <div className="relative z-10 -mt-9 flex flex-col gap-3 px-5 sm:flex-row sm:items-start sm:gap-3.5">
         <img src={ecole.logo ?? ecole.vignette ?? ecole.image} alt={t('profil.banniere.logoAlt')} className="size-[88px] shrink-0 rounded-xl border-[3px] border-card bg-card object-cover shadow-thumb" />
-        <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-[3px] pb-0.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-[3px] pb-0.5 sm:pt-11">
           <b className="text-lg leading-snug text-foreground">{ecole.nom}</b>
           <span className="text-meta text-muted-foreground">{t('profil.banniere.devise')}</span>
           <span className="flex flex-wrap items-center gap-2 text-meta">
