@@ -3,12 +3,11 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { useNavigate } from '@tanstack/react-router'
 import { isToday, isYesterday } from 'date-fns'
 import { ArrowRight, ChevronLeft, ChevronRight, History, SquarePen, TextAlignStart, X } from 'lucide-react'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useConversationAide } from '@/modules/pages/hooks/useConversationAide'
-import { QUESTIONS_AIDE, THEMES_AIDE, type ThemeAide } from '@/modules/pages/pagesContenu'
+import { QUESTIONS_AIDE, suggestionsPour, THEMES_AIDE, type ThemeAide } from '@/modules/pages/pagesContenu'
 import { SymboleYibolo } from '@/shared/blocs/Marque'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -126,15 +125,17 @@ function Choix({ children, onClick, sousListe = false, retour = false }: { child
 type Niveau = 'principal' | 'themes' | ThemeAide
 
 /**
- * Le menu du chat (« Comment puis-je vous aider ? ») : questions fréquentes
- * par thème (sous-listes), aller aux écoles ou aux auto-écoles, ses favoris
- * ou son espace professionnel, parler à un membre de l'équipe, la page d'aide.
+ * Le menu du chat (« Comment puis-je vous aider ? »), trois choix qui
+ * s'écrivent dans la conversation : les questions fréquentes par thème
+ * (sous-listes), la question la plus utile sur cette page, parler à un
+ * membre de l'équipe.
  */
-function MenuAide({ onFaq, onEquipe, onAller }: { onFaq: (id: (typeof QUESTIONS_AIDE)[number]['id']) => void; onEquipe: () => void; onAller: (vers: string) => void }) {
+function MenuAide({ chemin, onFaq, onEquipe }: { chemin: string; onFaq: (id: (typeof QUESTIONS_AIDE)[number]['id']) => void; onEquipe: () => void }) {
   const { t } = useTranslation('pages')
   const { account } = useSession()
   const [niveau, setNiveau] = useState<Niveau>('principal')
   const ecole = Boolean(account?.ecoleId)
+  const [suggestion] = suggestionsPour(chemin)
   return (
     <li className="flex flex-col gap-2 pt-1">
       <p className="text-xs font-extrabold tracking-[0.06em] text-muted-foreground uppercase">{t('bulle.menu.titre')}</p>
@@ -143,11 +144,8 @@ function MenuAide({ onFaq, onEquipe, onAller }: { onFaq: (id: (typeof QUESTIONS_
           <Choix sousListe onClick={() => setNiveau('themes')}>
             {t('bulle.menu.faq')}
           </Choix>
-          <Choix onClick={() => onAller(ROUTES.schools)}>{t('bulle.menu.ecoles')}</Choix>
-          <Choix onClick={() => onAller(ROUTES.drivingSchools)}>{t('bulle.menu.autoEcoles')}</Choix>
-          {account && <Choix onClick={() => onAller(ecole ? ROUTES.pro.root : ROUTES.favorites)}>{ecole ? t('bulle.menu.pro') : t('bulle.menu.favoris')}</Choix>}
+          <Choix onClick={() => onFaq(suggestion)}>{t(`aide.faq.${suggestion}.q`)}</Choix>
           <Choix onClick={onEquipe}>{t('bulle.menu.equipe')}</Choix>
-          <Choix onClick={() => onAller(ROUTES.help)}>{t('bulle.menu.aide')}</Choix>
         </>
       )}
       {niveau === 'themes' && (
@@ -219,7 +217,6 @@ function BoutonEntete({ libelle, onClick, actif = false, children }: { libelle: 
  */
 export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreId: string; onFermer: () => void }) {
   const { t } = useTranslation('pages')
-  const navigate = useNavigate()
   const c = useConversationAide(chemin)
   const [texte, setTexte] = useState('')
   // Une réponse de l'équipe à lire : pas de menu tout de suite (il la pousserait hors de vue).
@@ -243,10 +240,6 @@ export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreI
   const envoyer = (question: string) => {
     setTexte('')
     void c.envoyer(question).then(apresQuestion)
-  }
-  const aller = (vers: string) => {
-    onFermer()
-    void navigate({ href: vers })
   }
   const occupe = c.ecrit || Boolean(c.aDerouler)
 
@@ -301,12 +294,12 @@ export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreI
           {c.contactManquant && !occupe && <LaisserContact onEnvoyer={c.laisserContact} />}
           {menu && !occupe && !c.contactManquant && (
             <MenuAide
+              chemin={chemin}
               onFaq={(id) => void c.poserFaq(id).then(apresQuestion)}
               onEquipe={() => {
                 setMenu(false)
                 void c.parlerEquipe().then(() => champ.current?.focus())
               }}
-              onAller={aller}
             />
           )}
         </ol>
