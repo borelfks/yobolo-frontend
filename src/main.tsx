@@ -13,7 +13,7 @@ import '@/app/styles/globals.css'
 
 // Outils de TanStack Query, en développement seulement (absents du build).
 const QueryDevtools = import.meta.env.DEV
-  ? lazy(() => import('@tanstack/react-query-devtools').then((m) => ({ default: m.ReactQueryDevtools })))
+  ? lazy(() => import('@tanstack/react-query-devtools').then((m) => ({ default: () => <m.ReactQueryDevtools buttonPosition="bottom-left" /> })))
   : () => null
 
 const container = document.getElementById('root')

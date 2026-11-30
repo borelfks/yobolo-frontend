@@ -153,5 +153,53 @@
         "p2": ""
       }
     }
+  },
+  "bulle": {
+    "ouvrir": "Aide et contact",
+    "ouvrirNonLus_one": "Aide et contact ({{count}} réponse non lue)",
+    "ouvrirNonLus_other": "Aide et contact ({{count}} réponses non lues)",
+    "fermer": "Fermer l’aide",
+    "titre": "YIBOLO",
+    "sousTitre": "Assistant YIBOLO · disponible 24/7",
+    "conversation": "Conversation avec YIBOLO",
+    "historiqueTitre": "Tous vos échanges",
+    "historiqueVide": "Pas d’échange plus ancien.",
+    "note": "Réponses tirées de l’aide YIBOLO ; l’équipe répond aux autres questions.",
+    "conditions": "Conditions",
+    "icones": {
+      "menu": "Menu",
+      "nouvelle": "Nouvelle conversation",
+      "historique": "Historique",
+      "fermer": "Fermer"
+    },
+    "menu": {
+      "titre": "Comment puis-je vous aider ?",
+      "faq": "Questions fréquentes",
+      "ecoles": "Trouver une école ou une formation",
+      "autoEcoles": "Trouver une auto-école",
+      "favoris": "Mes favoris",
+      "pro": "Mon espace professionnel",
+      "equipe": "Parler à un membre de l’équipe",
+      "aide": "Page Aide et contact",
+      "retour": "Retour"
+    },
+    "chat": {
+      "accueil": "Bonjour ! Je suis l’assistant YIBOLO. Posez votre question, ou choisissez ci-dessous.",
+      "salutation": "Bonjour ! Posez-moi votre question sur YIBOLO : votre compte, les écoles et formations, les auto-écoles, les avis, l’espace professionnel…",
+      "equipe": "Je n’ai pas de réponse toute prête à cette question. Un membre de l’équipe YIBOLO va vous répondre ici, en général sous 24 h.",
+      "equipeVisiteur": "Je n’ai pas de réponse toute prête à cette question. Un membre de l’équipe YIBOLO va vous répondre, en général sous 24 h. Laissez-nous votre e-mail ou votre téléphone pour être prévenu.",
+      "ecrivezEquipe": "D’accord. Écrivez votre question : un membre de l’équipe YIBOLO vous répondra ici, en général sous 24 h.",
+      "contactMerci": "Merci ! Nous vous écrirons à {{contact}}. La réponse s’affichera aussi ici.",
+      "sujet": "Bulle d’aide",
+      "placeholder": "Une école, un permis, votre compte…",
+      "envoyer": "Envoyer",
+      "ecrit": "YIBOLO écrit…",
+      "equipeNom": "{{nom}} · Équipe YIBOLO",
+      "nouveau": "Nouveau",
+      "contact": "Votre e-mail ou téléphone",
+      "contactExemple": "vous@exemple.cm ou 690 12 34 56",
+      "contactEnvoyer": "Envoyer",
+      "contactErreur": "Indiquez un e-mail ou un téléphone."
+    }
   }
 }

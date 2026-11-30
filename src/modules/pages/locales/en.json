@@ -153,5 +153,53 @@
         "p2": ""
       }
     }
+  },
+  "bulle": {
+    "ouvrir": "Help and contact",
+    "ouvrirNonLus_one": "Help and contact ({{count}} unread reply)",
+    "ouvrirNonLus_other": "Help and contact ({{count}} unread replies)",
+    "fermer": "Close help",
+    "titre": "YIBOLO",
+    "sousTitre": "YIBOLO assistant · available 24/7",
+    "conversation": "Conversation with YIBOLO",
+    "historiqueTitre": "All your conversations",
+    "historiqueVide": "No earlier conversation.",
+    "note": "Answers come from YIBOLO help; the team answers other questions.",
+    "conditions": "Terms",
+    "icones": {
+      "menu": "Menu",
+      "nouvelle": "New conversation",
+      "historique": "History",
+      "fermer": "Close"
+    },
+    "menu": {
+      "titre": "How can I help you?",
+      "faq": "Frequent questions",
+      "ecoles": "Find a school or a programme",
+      "autoEcoles": "Find a driving school",
+      "favoris": "My favourites",
+      "pro": "My professional space",
+      "equipe": "Talk to a team member",
+      "aide": "Help and contact page",
+      "retour": "Back"
+    },
+    "chat": {
+      "accueil": "Hello! I’m the YIBOLO assistant. Ask your question, or choose below.",
+      "salutation": "Hello! Ask me anything about YIBOLO: your account, schools and programmes, driving schools, reviews, the professional space…",
+      "equipe": "I don’t have a ready-made answer to this question. A member of the YIBOLO team will reply here, usually within 24 hours.",
+      "equipeVisiteur": "I don’t have a ready-made answer to this question. A member of the YIBOLO team will reply, usually within 24 hours. Leave your e-mail or phone number to be notified.",
+      "ecrivezEquipe": "All right. Type your question: a member of the YIBOLO team will reply here, usually within 24 hours.",
+      "contactMerci": "Thank you! We will write to you at {{contact}}. The reply will also appear here.",
+      "sujet": "Help bubble",
+      "placeholder": "A school, a licence, your account…",
+      "envoyer": "Send",
+      "ecrit": "YIBOLO is typing…",
+      "equipeNom": "{{nom}} · YIBOLO team",
+      "nouveau": "New",
+      "contact": "Your e-mail or phone",
+      "contactExemple": "you@example.cm or 690 12 34 56",
+      "contactEnvoyer": "Send",
+      "contactErreur": "Enter an e-mail or a phone number."
+    }
   }
 }

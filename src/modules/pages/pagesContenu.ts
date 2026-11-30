@@ -1,5 +1,7 @@
+import { ROUTES } from '@/shared/utils/routes'
+
 /**
- * Le contenu des pages « Aide et contact » et « Conditions générales »
+ * Le contenu de la page « Aide et contact » (et du chat d'aide) et des « Conditions générales »
  * (canevas, planche « Legal ») : les identifiants seulement, les textes sont
  * dans locales/ (namespace « pages ») pour être traduits.
  */
@@ -40,3 +42,19 @@ export const ARTICLES_CONDITIONS = [
   { id: 'a9', n: 9, paras: ['p1'] },
   { id: 'a10', n: 10, paras: ['p1'] },
 ] as const
+
+/**
+ * Les questions proposées par la bulle d'aide selon la page où l'on est
+ * (le premier début d'adresse qui correspond), puis celles de toutes les pages.
+ */
+export const SUGGESTIONS_AIDE: { debut: string; questions: (typeof QUESTIONS_AIDE)[number]['id'][] }[] = [
+  { debut: ROUTES.pro.root, questions: ['modifierFiche', 'ajouterEtablissement', 'verifie'] },
+  { debut: ROUTES.drivingSchools, questions: ['choisirAuto', 'tarifs', 'donnerAvis'] },
+  { debut: ROUTES.schools, questions: ['trouverFormation', 'verifie', 'contacter'] },
+  { debut: ROUTES.favorites, questions: ['favoris', 'trouverFormation'] },
+  { debut: ROUTES.accueil, questions: ['trouverFormation', 'favoris', 'donnerAvis'] },
+]
+export const SUGGESTIONS_PAR_DEFAUT: (typeof QUESTIONS_AIDE)[number]['id'][] = ['creerCompte', 'trouverFormation', 'motDePasse']
+
+/** Les questions à proposer sur la page `chemin`. */
+export const suggestionsPour = (chemin: string) => SUGGESTIONS_AIDE.find((s) => chemin.startsWith(s.debut))?.questions ?? SUGGESTIONS_PAR_DEFAUT

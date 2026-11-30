@@ -11,6 +11,7 @@ import { ROUTES } from '@/shared/utils/routes'
 import { Entete } from './Entete'
 import { MenuPro } from './MenuPro'
 import { proNav } from './navConfig'
+import { BulleAide } from '@/modules/pages/components/assistance/BulleAide'
 import { PiedDePage } from './PiedDePage'
 
 /**
@@ -69,6 +70,7 @@ export function ProLayout() {
         </main>
       </div>
       <PiedDePage />
+      <BulleAide />
     </div>
   )
 }

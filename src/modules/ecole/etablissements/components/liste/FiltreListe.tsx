@@ -9,7 +9,7 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/sha
 import { Toggle } from '@/shared/shadcn/toggle'
 import { toggleVariants } from '@/shared/shadcn/variants'
 import { cn } from '@/shared/utils/cn'
-import { useEstTelephone } from '@/modules/ecole/etablissements/hooks/useEstTelephone'
+import { useEstTelephone } from '@/shared/hooks/useEstTelephone'
 
 export type OptionFiltre = { valeur: string; libelle: string; nombre: number }
 

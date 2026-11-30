@@ -481,7 +481,44 @@ export type SujetNotification = 'preRegistration' | 'session' | 'review' | 'mess
 /** Les canaux choisis pour un sujet (Paramètres › Notifications). */
 export type PreferenceNotification = { app: boolean; sms: boolean; email: boolean }
 /** Une demande envoyée au support (« Assistance YIBOLO »). */
-export type DemandeAssistance = { id: string; compteId: string; sujet: string; message: string; envoyeeLe: string; statut: 'Envoyée'; /** Page « Aide et contact » : le nom et l'e-mail ou le téléphone saisis (visiteur compris). */ nom?: string; contact?: string }
+/** Une demande à l'assistance YIBOLO (page Aide et contact, bulle d'aide, espace pro). */
+export type DemandeAssistance = {
+  id: string
+  compteId: string
+  sujet: string
+  message: string
+  envoyeeLe: string
+  /** « Envoyée » à l'arrivée, « En cours » quand l'équipe s'en occupe, « Traitée » une fois répondue. */
+  statut: 'Envoyée' | 'En cours' | 'Traitée'
+  /** Le nom et l'e-mail ou le téléphone saisis (visiteur compris). */
+  nom?: string
+  contact?: string
+  /** L'adresse de la page d'où la demande est partie (bulle d'aide). */
+  page?: string
+  /** La réponse de l'équipe YIBOLO. */
+  reponse?: { texte: string; le: string; par: string }
+  /** La conversation de la bulle d'aide d'où vient la demande (voir `MessageAssistance`). */
+  conversation?: string
+}
+
+/**
+ * Un message de la bulle d'aide. `conversation` : le compte connecté
+ * (`compte:<id>`) ou le navigateur d'un visiteur (`visiteur:<id>`).
+ * `assistant` : la réponse tout de suite (questions fréquentes) ; `equipe` :
+ * la réponse d'un membre de l'équipe YIBOLO, non lue tant que la bulle n'a
+ * pas été ouverte.
+ */
+export type MessageAssistance = {
+  id: string
+  conversation: string
+  auteur: 'moi' | 'assistant' | 'equipe'
+  texte: string
+  le: string
+  /** Réponse de l'équipe : son auteur (« Carine Fouda »). */
+  par?: string
+  /** Réponse de l'équipe : vraie une fois lue. */
+  lu?: boolean
+}
 /** Le signalement d'un avis. */
 export type SignalementAvis = { id: string; avisId: string; cible: 'etablissement' | 'auto-ecole'; compteId?: string; motif: string; le: string }
 /** Un commentaire sous une publication de l'accueil. */

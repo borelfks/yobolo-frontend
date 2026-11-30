@@ -1,4 +1,5 @@
 import type {
+  MessageAssistance,
   SujetPublication,
   Lecture,
   Arrondissement,
@@ -112,6 +113,7 @@ export type Collections = {
   videos: Video
   notificationsCompte: NotificationCompte
   demandesAssistance: DemandeAssistance
+  messagesAssistance: MessageAssistance
   signalementsAvis: SignalementAvis
   commentaires: Commentaire
   lectures: Lecture
@@ -172,6 +174,7 @@ export const COLLECTIONS = [
   'videos',
   'notificationsCompte',
   'demandesAssistance',
+  'messagesAssistance',
   'signalementsAvis',
   'commentaires',
   'lectures',

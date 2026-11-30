@@ -1,3 +1,3 @@
 [
-
+  {"id": "demande-jean-1", "compteId": "compte-jean-dupont", "nom": "Jean Dupont", "contact": "jean.dupont@exemple.cm", "sujet": "Bulle d’aide", "message": "Comment savoir si un établissement est reconnu par l’État avant de m’y inscrire ?", "envoyeeLe": "2026-11-24T09:12:00.000Z", "statut": "Traitée", "page": "/ecoles", "conversation": "compte:compte-jean-dupont", "reponse": {"texte": "Bonjour Jean, un établissement « vérifié » a enregistré sur YIBOLO ses accords de création et d’ouverture. Vous les retrouvez dans l’onglet Informations de sa fiche.", "le": "2026-11-24T15:40:00.000Z", "par": "Carine Fouda"}}
 ]

@@ -3,6 +3,7 @@ import { useLocation } from '@tanstack/react-router'
 import { RouteOutlet } from '@/app/routes/RouteOutlet'
 import { noterPage } from '@/shared/utils/mesures'
 import { Entete } from './Entete'
+import { BulleAide } from '@/modules/pages/components/assistance/BulleAide'
 import { PiedDePage } from './PiedDePage'
 
 /** Le cadre des pages publiques et des comptes : barre du haut, page, pied de page (canevas). */
@@ -17,6 +18,7 @@ export function PublicLayout() {
         <RouteOutlet />
       </main>
       <PiedDePage />
+      <BulleAide />
     </div>
   )
 }
