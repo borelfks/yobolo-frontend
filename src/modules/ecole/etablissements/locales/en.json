@@ -790,7 +790,8 @@
     "actualite": {
       "lire": "Read the news: {{titre}}",
       "voir": "See details",
-      "dateLimite": "Deadline: {{date}}"
+      "dateLimite": "Deadline: {{date}}",
+      "fermer": "Close"
     }
   },
   "formation": {

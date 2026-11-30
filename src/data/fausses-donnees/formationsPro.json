@@ -10,5 +10,7 @@
   {"id":"f-banque2-ipc","nom":"Licence Banque et Finance","code":"LIC-BF","filiere":"Finance","ton":"orange","diplome":"Licence","duree":"36 mois","rentree":"05 oct. 2026","statut":"Publiée","etablissementId":"ipc"},
   {"id":"f-info2-ipc","nom":"Licence Informatique","code":"LIC-IN","filiere":"Informatique","ton":"sky","diplome":"Licence","duree":"36 mois","rentree":"05 oct. 2026","statut":"Publiée","etablissementId":"ipc"},
   {"id":"f-sec-ipc","nom":"BTS Secrétariat de Direction","code":"BTS-SD","filiere":"Gestion","ton":"green","diplome":"BTS","duree":"24 mois","rentree":"05 oct. 2026","statut":"Publiée","etablissementId":"ipc"},
-  {"id":"f-trans-ipc","nom":"BTS Transit et Douane","code":"BTS-TD","filiere":"Logistique","ton":"sky","diplome":"BTS","duree":"24 mois","rentree":"05 oct. 2026","statut":"Publiée","etablissementId":"ipc"}
+  {"id":"f-trans-ipc","nom":"BTS Transit et Douane","code":"BTS-TD","filiere":"Logistique","ton":"sky","diplome":"BTS","duree":"24 mois","rentree":"05 oct. 2026","statut":"Publiée","etablissementId":"ipc"},
+  {"id":"f-droit-ipc","nom":"BTS Droit des affaires et de l’entreprise","code":"BTS-DAE","filiere":"Carrières juridiques","ton":"amber","diplome":"BTS","duree":"24 mois","rentree":"06 oct. 2026","statut":"Publiée","etablissementId":"ipc"},
+  {"id":"f-com-ipc","nom":"Licence Communication des organisations","code":"LIC-COM","filiere":"Information et Communication","ton":"violet","diplome":"Licence","duree":"36 mois","rentree":"06 oct. 2026","statut":"Publiée","etablissementId":"ipc"}
 ]

@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { CircleCheck, Download, Layers, Search } from 'lucide-react'
+import { CircleCheck, Download, Layers, Search, X } from 'lucide-react'
 import { useActualites, useAlbums, useDocuments, useFaq, useFichiers, useMedias, useVideos } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/shadcn/dialog'
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/shared/shadcn/dialog'
 import { Input } from '@/shared/shadcn/input'
 import { VisionneuseMedias, type MediaVisionneuse } from '@/shared/blocs/Visionneuse'
 import { Lien } from '@/shared/ui/Lien'
@@ -68,8 +68,15 @@ function Actualite({ id, petite }: { id: string; petite?: boolean }) {
         </span>
       </button>
       <Dialog open={ouverte} onOpenChange={setOuverte}>
-        <DialogContent className="max-h-[calc(100dvh-2rem)] gap-3.5 overflow-y-auto p-0 sm:max-w-[560px]">
-          <img src={actualite.image} alt="" className="h-[200px] w-full object-cover sm:rounded-t-lg" />
+        <DialogContent showCloseButton={false} className="max-h-[calc(100dvh-2rem)] gap-3.5 overflow-y-auto p-0 sm:max-w-[560px]">
+          <div className="relative">
+            <img src={actualite.image} alt="" className="h-[200px] w-full object-cover sm:rounded-t-lg" />
+            <DialogClose asChild>
+              <Button variant="outline" size="icon-sm" aria-label={t('fiche.actualite.fermer')} className="absolute top-3 right-3 bg-card shadow-thumb">
+                <X aria-hidden />
+              </Button>
+            </DialogClose>
+          </div>
           <div className="flex flex-col gap-3 px-5 pb-5">
             <span className="text-xs font-bold text-primary-strong">
               {actualite.categorie} · {demoDate(actualite.date)}
@@ -144,7 +151,7 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
               {t('fiche.apercu.voirPlus')}
             </Lien>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(120px,1fr))]">
             {principales.map((f) => (
               <Lien key={f} to={ongletFormations} className="flex flex-col items-center justify-center gap-1.5 rounded-md bg-muted px-2 py-3.5 text-center text-meta font-bold text-foreground no-underline hover:bg-accent hover:text-primary">
                 <Layers className="size-6 text-primary" aria-hidden />

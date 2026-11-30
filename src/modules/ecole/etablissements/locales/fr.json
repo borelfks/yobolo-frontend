@@ -790,7 +790,8 @@
     "actualite": {
       "lire": "Lire l’actualité : {{titre}}",
       "voir": "Voir le détail",
-      "dateLimite": "Date limite : {{date}}"
+      "dateLimite": "Date limite : {{date}}",
+      "fermer": "Fermer"
     }
   },
   "formation": {

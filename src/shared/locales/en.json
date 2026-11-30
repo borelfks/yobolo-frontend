@@ -175,7 +175,9 @@
   },
   "visionneuse": {
     "previous": "Previous photo",
-    "next": "Next photo"
+    "next": "Next photo",
+    "fermer": "Close",
+    "afficher": "Show item {{n}}"
   },
   "assistance": {
     "title": "YIBOLO support",
