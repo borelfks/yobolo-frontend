@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { CircleCheck, Download, Layers, Search, X } from 'lucide-react'
-import { useActualites, useDocuments, useFaq, useFichiers, useMedias } from '@/data/hooks'
+import { useActualites, useDocuments, useFaq, useFichiers, useMedias, useRubriquesGalerie } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -446,9 +446,10 @@ function FaqPubliee({ id }: { id: string }) {
 /** Onglet « Galerie » : les photos et vidéos que l'établissement dépose dans Profil › Médias, avec leur titre. */
 export function GalerieEtablissement({ e }: { e: Etablissement }) {
   const { t } = useTranslation('schools')
-  const medias = useMedias(e.id)
+  const rubriques = useRubriquesGalerie()
+  const medias = useMedias(e.id).map((m) => ({ ...m, titre: rubriques.find((r) => r.id === m.rubrique)?.nom }))
   const [vue, setVue] = useState<number | null>(null)
-  const elements: MediaVisionneuse[] = medias.map((m) => ({ src: m.src, alt: m.titre || e.nom, video: m.video }))
+  const elements: MediaVisionneuse[] = medias.map((m) => ({ src: m.src, alt: m.titre ?? e.nom, video: m.video }))
   return (
     <Carte>
       <TitreCarte>{t('fiche.galerie.titre')}</TitreCarte>
@@ -461,9 +462,9 @@ export function GalerieEtablissement({ e }: { e: Etablissement }) {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {medias.map((m, i) =>
               m.video ? (
-                <TuileVideo key={m.id} src={m.src} titre={m.titre || e.nom} legende={Boolean(m.titre)} onClick={() => setVue(i)} className="h-[150px]" />
+                <TuileVideo key={m.id} src={m.src} titre={m.titre ?? e.nom} legende={Boolean(m.titre)} onClick={() => setVue(i)} className="h-[150px]" />
               ) : (
-                <TuilePhoto key={m.id} src={m.src} nom={m.titre || undefined} libelle={e.nom} onClick={() => setVue(i)} className="h-[150px]" />
+                <TuilePhoto key={m.id} src={m.src} nom={m.titre} libelle={e.nom} onClick={() => setVue(i)} className="h-[150px]" />
               ),
             )}
           </div>

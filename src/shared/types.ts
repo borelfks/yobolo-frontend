@@ -403,8 +403,10 @@ export type Evenement = {
   /** Quand (ISO). */
   le: string
 }
-/** Une photo ou une vidéo de la galerie d'un établissement (Profil › Médias) ; `titre` : son nom, affiché sur la galerie. */
-export type MediaEtablissement = { id: string; etablissementId: string; src: string; video: boolean; titre?: string }
+/** Une photo ou une vidéo de la galerie d'un établissement (Profil › Médias) ; `rubrique` : son titre (obligatoire), choisi dans la table `rubriquesGalerie`. */
+export type MediaEtablissement = { id: string; etablissementId: string; src: string; video: boolean; rubrique: string }
+/** Un titre proposé pour les photos et vidéos d'une galerie (« Campus & bâtiments », « Salles de cours »…). */
+export type RubriqueGalerie = { id: string; nom: string }
 export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string; diplome: string; image: string; formationId: string }
 export type PhotoAutoEcole = { id: string; autoEcoleId: string; usage: 'apercu' | 'galerie'; image: string }
 

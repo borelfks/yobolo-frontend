@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ImagePlus, Play } from 'lucide-react'
 import { data } from '@/data'
-import { useMedias } from '@/data/hooks'
-import { Dialog, DialogContent, DialogTitle } from '@/shared/shadcn/dialog'
+import { useMedias, useRubriquesGalerie } from '@/data/hooks'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/shadcn/dialog'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { lireFichier, TAILLE_MAX_DOCUMENT, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { changerMediaPresentation, changerVisuel } from '@/modules/ecole/espace-pro/proFichiers'
@@ -12,7 +12,7 @@ import { cn } from '@/shared/utils/cn'
 import type { Etablissement, MediaEtablissement } from '@/shared/types'
 import { BoutonFichier, CartePro, MenuPlus } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { Button } from '@/shared/shadcn/button'
-import { Input } from '@/shared/shadcn/input'
+import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 
 type Filtre = 'toutes' | 'photos' | 'videos'
 
@@ -27,11 +27,12 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
   const tropLourd = t('tropLourd')
   const messages = { ok: t('presentation.ajoute'), retire: t('presentation.retire'), tropLourd: t('presentation.tropLourd') }
   const media = ecole.mediaPresentation
-  const ajouter = async (fichier: File) => {
+  // Un fichier choisi s'ouvre d'abord dans une fenêtre, pour choisir son titre (obligatoire).
+  const [nouveau, setNouveau] = useState<{ nom: string; src: string; video: boolean } | null>(null)
+  const choisirFichier = async (fichier: File) => {
     const video = fichier.type.startsWith('video/')
     if (fichier.size > (video ? TAILLE_MAX_DOCUMENT : TAILLE_MAX_PHOTO)) return void toast.error(tropLourd)
-    await data.create('medias', { etablissementId: ecole.id, src: await lireFichier(fichier), video }, 'media')
-    toast.success(t('ajoute', { name: fichier.name }))
+    setNouveau({ nom: fichier.name, src: await lireFichier(fichier), video })
   }
   const filtres: { id: Filtre; n: number }[] = [
     { id: 'toutes', n: medias.length },
@@ -129,7 +130,7 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
           <b className="text-ui text-foreground">{t('ajouter')}</b>
           <span className="text-xs font-medium text-muted-foreground">{t('deposer')}</span>
           <span className="text-xs font-medium text-muted-foreground">{t('formats')}</span>
-          <input type="file" accept="image/png,image/jpeg,video/mp4" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void ajouter(f) }} />
+          <input type="file" accept="image/png,image/jpeg,video/mp4" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void choisirFichier(f) }} />
         </label>
       </CartePro>
       <Dialog open={vue !== null} onOpenChange={(o) => !o && setVue(null)}>
@@ -138,28 +139,81 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
           {vue && (vue.video ? <video src={vue.src} controls className="max-h-[70vh] w-full rounded-md" /> : <img src={vue.src} alt="" className="max-h-[70vh] w-full rounded-md object-contain" />)}
         </DialogContent>
       </Dialog>
+      <ModaleNouveauMedia ecoleId={ecole.id} media={nouveau} onClose={() => setNouveau(null)} />
     </>
   )
 }
 
-/** Le titre d'une photo ou d'une vidéo, affiché sur la galerie de la fiche ; enregistré en quittant le champ. */
+/** La liste des titres proposés (table `rubriquesGalerie`). */
+function ListeTitres({ id, valeur, onChange, invalide }: { id?: string; valeur: string; onChange: (v: string) => void; invalide?: boolean }) {
+  const { t } = useTranslation('pro', { keyPrefix: 'profil.medias' })
+  const rubriques = useRubriquesGalerie()
+  return <ListeDeroulante id={id} valeur={valeur} onChange={onChange} invalide={invalide} placeholder={t('choisirTitre')} ariaLabel={t('titreMedia')} options={rubriques.map((r) => ({ value: r.id, label: r.nom }))} />
+}
+
+/** Le titre d'une photo ou d'une vidéo de la galerie (obligatoire), affiché sur la fiche ; enregistré dès qu'il est choisi. */
 function TitreMedia({ media }: { media: MediaEtablissement }) {
   const { t } = useTranslation('pro', { keyPrefix: 'profil.medias' })
-  const enregistrer = async (valeur: string) => {
-    const titre = valeur.trim()
-    if (titre === (media.titre ?? '')) return
-    await data.update('medias', media.id, { titre })
+  const choisir = async (rubrique: string) => {
+    if (rubrique === media.rubrique) return
+    await data.update('medias', media.id, { rubrique })
     toast.success(t('titreEnregistre'))
   }
+  return <ListeTitres valeur={media.rubrique} onChange={(v) => void choisir(v)} />
+}
+
+/** Ajouter une photo ou une vidéo : aperçu du fichier choisi et son titre, obligatoire. */
+function ModaleNouveauMedia({ ecoleId, media, onClose }: { ecoleId: string; media: { nom: string; src: string; video: boolean } | null; onClose: () => void }) {
+  const { t } = useTranslation('pro', { keyPrefix: 'profil.medias' })
+  const { t: tp } = useTranslation('pro')
+  const [rubrique, setRubrique] = useState('')
+  const [erreur, setErreur] = useState(false)
+  const [envoi, setEnvoi] = useState(false)
+  const fermer = () => {
+    setRubrique('')
+    setErreur(false)
+    onClose()
+  }
+  const enregistrer = async () => {
+    if (!media) return
+    if (!rubrique) return void setErreur(true)
+    setEnvoi(true)
+    try {
+      await data.create('medias', { etablissementId: ecoleId, src: media.src, video: media.video, rubrique }, 'media')
+      toast.success(t('ajoute', { name: media.nom }))
+      fermer()
+    } finally {
+      setEnvoi(false)
+    }
+  }
   return (
-    <Input
-      defaultValue={media.titre ?? ''}
-      placeholder={t('titrePlaceholder')}
-      aria-label={t('titreMedia')}
-      maxLength={60}
-      className="h-9 text-meta"
-      onBlur={(e) => void enregistrer(e.target.value)}
-      onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-    />
+    <Dialog open={media !== null} onOpenChange={(o) => !o && fermer()}>
+      <DialogContent className="gap-5 sm:max-w-[480px]">
+        <DialogHeader className="text-left">
+          <DialogTitle>{t(media?.video ? 'nouvelleVideo' : 'nouvellePhoto')}</DialogTitle>
+          <DialogDescription className="[overflow-wrap:anywhere]">{media?.nom}</DialogDescription>
+        </DialogHeader>
+        {media && (media.video ? <video src={media.src} muted controls className="h-[220px] w-full rounded-md bg-foreground object-contain" /> : <img src={media.src} alt="" className="h-[220px] w-full rounded-md bg-muted object-contain" />)}
+        <Champ id="media-titre" label={t('titre')} requis erreur={erreur ? t('titreObligatoire') : undefined}>
+          <ListeTitres
+            id="media-titre"
+            valeur={rubrique}
+            invalide={erreur}
+            onChange={(v) => {
+              setRubrique(v)
+              setErreur(false)
+            }}
+          />
+        </Champ>
+        <DialogFooter className="gap-2">
+          <Button variant="outline" onClick={fermer}>
+            {tp('commun.annuler')}
+          </Button>
+          <Button loading={envoi} onClick={() => void enregistrer()}>
+            {t('ajouterMedia')}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }

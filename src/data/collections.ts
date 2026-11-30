@@ -17,6 +17,7 @@ import type {
   FormationPopulaire,
   MediaEtablissement,
   PhotoAutoEcole,
+  RubriqueGalerie,
   Actualite,
   Compte,
   DiplomeType,
@@ -94,6 +95,7 @@ export type Collections = {
   medias: MediaEtablissement
   formationsPopulaires: FormationPopulaire
   photosAutoEcole: PhotoAutoEcole
+  rubriquesGalerie: RubriqueGalerie
   // Accueil de l'utilisateur connecté
   domainesExpertise: DomaineExpertise
   experts: Expert
@@ -153,6 +155,7 @@ export const COLLECTIONS = [
   'medias',
   'formationsPopulaires',
   'photosAutoEcole',
+  'rubriquesGalerie',
   'domainesExpertise',
   'experts',
   'publications',

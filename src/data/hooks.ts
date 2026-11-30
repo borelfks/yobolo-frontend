@@ -351,6 +351,11 @@ export function useMedias(etablissementId: string) {
   return useCollection('medias').filter(pourCet(etablissementId))
 }
 
+/** Les titres proposés pour les photos et vidéos d'une galerie (Profil › Médias). */
+export function useRubriquesGalerie() {
+  return useCollection('rubriquesGalerie')
+}
+
 export function useFormationsPopulaires(slug: TypeSlug) {
   return useCollection('formationsPopulaires').filter((f) => f.typeSlug === slug)
 }

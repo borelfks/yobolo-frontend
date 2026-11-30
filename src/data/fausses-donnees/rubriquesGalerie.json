@@ -1,0 +1,7 @@
+[
+  {"id":"campus","nom":"Campus & bâtiments"},
+  {"id":"salles","nom":"Salles de cours"},
+  {"id":"laboratoires","nom":"Laboratoires"},
+  {"id":"bibliotheque","nom":"Bibliothèque"},
+  {"id":"vie-etudiante","nom":"Vie étudiante"}
+]

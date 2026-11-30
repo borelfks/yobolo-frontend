@@ -1,7 +1,7 @@
 [
-  {"id":"media-ipc-campus-batiments","etablissementId":"ipc","src":"/images/maquette/album-campus.jpg","video":false,"titre":"Campus & bâtiments"},
-  {"id":"media-ipc-salles-de-cours","etablissementId":"ipc","src":"/images/maquette/album-salles.jpg","video":false,"titre":"Salles de cours"},
-  {"id":"media-ipc-laboratoires","etablissementId":"ipc","src":"/images/maquette/album-labos.jpg","video":false,"titre":"Laboratoires"},
-  {"id":"media-ipc-bibliotheque","etablissementId":"ipc","src":"/images/maquette/album-biblio.jpg","video":false,"titre":"Bibliothèque"},
-  {"id":"media-ipc-vie-etudiante","etablissementId":"ipc","src":"/images/maquette/album-vie.jpg","video":false,"titre":"Vie étudiante"}
+  {"id":"media-ipc-campus-batiments","etablissementId":"ipc","src":"/images/maquette/album-campus.jpg","video":false,"rubrique":"campus"},
+  {"id":"media-ipc-salles-de-cours","etablissementId":"ipc","src":"/images/maquette/album-salles.jpg","video":false,"rubrique":"salles"},
+  {"id":"media-ipc-laboratoires","etablissementId":"ipc","src":"/images/maquette/album-labos.jpg","video":false,"rubrique":"laboratoires"},
+  {"id":"media-ipc-bibliotheque","etablissementId":"ipc","src":"/images/maquette/album-biblio.jpg","video":false,"rubrique":"bibliotheque"},
+  {"id":"media-ipc-vie-etudiante","etablissementId":"ipc","src":"/images/maquette/album-vie.jpg","video":false,"rubrique":"vie-etudiante"}
 ]
