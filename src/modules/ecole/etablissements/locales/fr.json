@@ -742,7 +742,8 @@
     "galerie": {
       "titre": "Galerie de l’établissement",
       "intro": "Découvrez en images notre campus, nos infrastructures et la vie étudiante.",
-      "nombre": "Photos et vidéos de l’établissement ({{n}})",
+      "autres": "Autres",
+      "element": "{{nom}}, photo ou vidéo {{n}}",
       "vide": "La galerie n’a pas encore été publiée par l’établissement."
     },
     "aside": {

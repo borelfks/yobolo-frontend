@@ -119,7 +119,7 @@ En-tête : couverture, logo, nom, type et lieu, « Établissement vérifié », 
 | **Formations** | `formations` | formations publiées, filtres par diplôme et cours |
 | **Informations** | `informations` | présentation, conditions d'admission, calendrier, actualités, documents à télécharger, FAQ, contact et localisation |
 | **Avis** | `avis` | résumé des notes (sans filtre par profil), avis triés (Les plus récents, Les mieux notés), sans rôle ni « Avis utile », réponse de l'établissement, « Donner mon avis » |
-| **Galerie** | `galerie` | photos et vidéos déposées par l'école (Profil › Médias), avec leur titre (choisi dans une liste, obligatoire), dans la visionneuse |
+| **Galerie** | `galerie` | photos et vidéos déposées par l'école (Profil › Médias), **regroupées par titre** (choisi dans une liste, obligatoire ; « Laboratoires (2) »), dans la visionneuse |
 
 ### 7.4 Formation — `/ecoles/formations/:id/:onglet?`
 En-tête (photo, établissement, nom, diplôme, cours, rentrée), onglets **Détails** · **Programme** (`programme`) · **Conditions d'admission** (`admission`) · **Débouchés** (`debouches`) ; à droite : l'établissement, prochaine rentrée, autres formations. Plus aucune mention des frais (décision du 2026-11-27).

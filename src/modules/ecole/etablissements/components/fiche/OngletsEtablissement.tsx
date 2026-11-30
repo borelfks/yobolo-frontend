@@ -23,6 +23,7 @@ import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
+import { num } from '@/shared/utils/format'
 
 /** Une ligne « clé : valeur » d'une carte (Informations clés). */
 function LigneCle({ cle, valeur }: { cle: string; valeur: string | number }) {
@@ -443,32 +444,45 @@ function FaqPubliee({ id }: { id: string }) {
 
 /* --- 5. Galerie ------------------------------------------------------------- */
 
-/** Onglet « Galerie » : les photos et vidéos que l'établissement dépose dans Profil › Médias, avec leur titre. */
+/** Onglet « Galerie » : les photos et vidéos que l'établissement dépose dans Profil › Médias, regroupées par titre (dans l'ordre de la liste des titres). */
 export function GalerieEtablissement({ e }: { e: Etablissement }) {
   const { t } = useTranslation('schools')
   const rubriques = useRubriquesGalerie()
-  const medias = useMedias(e.id).map((m) => ({ ...m, titre: rubriques.find((r) => r.id === m.rubrique)?.nom }))
+  const medias = useMedias(e.id)
   const [vue, setVue] = useState<number | null>(null)
-  const elements: MediaVisionneuse[] = medias.map((m) => ({ src: m.src, alt: m.titre ?? e.nom, video: m.video }))
+  // Un groupe par titre ; un titre retiré de la liste range ses médias dans « Autres ».
+  const connus = new Set(rubriques.map((r) => r.id))
+  const groupes = [
+    ...rubriques.map((r) => ({ id: r.id, nom: r.nom, medias: medias.filter((m) => m.rubrique === r.id) })),
+    { id: 'autres', nom: t('fiche.galerie.autres'), medias: medias.filter((m) => !connus.has(m.rubrique)) },
+  ].filter((g) => g.medias.length > 0)
+  // La visionneuse suit l'ordre affiché, groupe après groupe.
+  const ordre = groupes.flatMap((g) => g.medias.map((m) => ({ ...m, titre: g.nom })))
+  const elements: MediaVisionneuse[] = ordre.map((m) => ({ src: m.src, alt: m.titre, video: m.video }))
+  const ouvrir = (id: string) => setVue(ordre.findIndex((m) => m.id === id))
   return (
     <Carte>
       <TitreCarte>{t('fiche.galerie.titre')}</TitreCarte>
       <p className="text-sm text-muted-foreground">{t('fiche.galerie.intro')}</p>
-      {elements.length === 0 ? (
+      {groupes.length === 0 ? (
         <p className="py-4 text-sm text-muted-foreground">{t('fiche.galerie.vide')}</p>
       ) : (
-        <>
-          <b className="text-sm text-foreground">{t('fiche.galerie.nombre', { n: elements.length })}</b>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {medias.map((m, i) =>
-              m.video ? (
-                <TuileVideo key={m.id} src={m.src} titre={m.titre ?? e.nom} legende={Boolean(m.titre)} onClick={() => setVue(i)} className="h-[150px]" />
-              ) : (
-                <TuilePhoto key={m.id} src={m.src} nom={m.titre} libelle={e.nom} onClick={() => setVue(i)} className="h-[150px]" />
-              ),
-            )}
-          </div>
-        </>
+        groupes.map((g) => (
+          <section key={g.id} className="flex flex-col gap-2.5 pt-1">
+            <TitreCarte niveau={3}>
+              {g.nom} <span className="font-semibold text-muted-foreground">({num(g.medias.length)})</span>
+            </TitreCarte>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {g.medias.map((m, i) =>
+                m.video ? (
+                  <TuileVideo key={m.id} src={m.src} titre={t('fiche.galerie.element', { nom: g.nom, n: i + 1 })} legende={false} onClick={() => ouvrir(m.id)} className="h-[150px]" />
+                ) : (
+                  <TuilePhoto key={m.id} src={m.src} libelle={t('fiche.galerie.element', { nom: g.nom, n: i + 1 })} onClick={() => ouvrir(m.id)} className="h-[150px]" />
+                ),
+              )}
+            </div>
+          </section>
+        ))
       )}
       <VisionneuseMedias medias={elements} index={vue} onClose={() => setVue(null)} />
     </Carte>

@@ -742,7 +742,8 @@
     "galerie": {
       "titre": "Institution gallery",
       "intro": "Discover our campus, facilities and student life in pictures.",
-      "nombre": "Photos and videos of the institution ({{n}})",
+      "autres": "Others",
+      "element": "{{nom}}, photo or video {{n}}",
       "vide": "The institution has not published its gallery yet."
     },
     "aside": {
