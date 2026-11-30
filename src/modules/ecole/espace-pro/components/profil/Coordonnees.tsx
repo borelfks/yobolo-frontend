@@ -3,12 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { Globe, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react'
 import { useDecoupage } from '@/data/hooks'
 import { Input } from '@/shared/shadcn/input'
-import { Champ, CaseACocher } from '@/shared/blocs/Formulaire'
+import { Champ, ChampTelephone, CaseACocher } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { lienCarte } from '@/shared/utils/liens'
 import type { Etablissement, Lieu } from '@/shared/types'
-import { ChampIndicatif, CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { sansIndicatif, type ProfilForm } from '@/modules/ecole/espace-pro/proData'
 
 /** Profil › Coordonnées : le lieu, les contacts, puis l'aperçu de ce que voit le public (valeurs enregistrées). */
@@ -49,11 +49,11 @@ export function Coordonnees({ form, ecole }: { form: ProfilForm; ecole: Etabliss
             <Input id={`${id}-adresse`} {...champ('adresse', ecole.adresse ?? '')} />
           </Champ>
           <Champ id={`${id}-tel`} label={t('telephone')} requis erreur={form.erreur('telephone')}>
-            <ChampIndicatif id={`${id}-tel`} value={sansIndicatif(form.texte('telephone', ecole.telephone))} onChange={(e) => form.changer('telephone', e.target.value)} aria-invalid={!!form.erreur('telephone') || undefined} />
+            <ChampTelephone taille="md" id={`${id}-tel`} value={sansIndicatif(form.texte('telephone', ecole.telephone))} onChange={(e) => form.changer('telephone', e.target.value)} aria-invalid={!!form.erreur('telephone') || undefined} />
             <CaseACocher label={t('whatsapp')} checked={form.oui('whatsapp', true)} onCheckedChange={(v) => form.changer('whatsapp', v === true)} className="text-meta" />
           </Champ>
           <Champ id={`${id}-tel2`} label={t('telephone2')} facultatif>
-            <ChampIndicatif id={`${id}-tel2`} placeholder={t('telephoneExemple')} value={sansIndicatif(form.texte('telephone2', ''))} onChange={(e) => form.changer('telephone2', e.target.value)} />
+            <ChampTelephone taille="md" id={`${id}-tel2`} placeholder={t('telephoneExemple')} value={sansIndicatif(form.texte('telephone2', ''))} onChange={(e) => form.changer('telephone2', e.target.value)} />
           </Champ>
           <Champ id={`${id}-email`} label={t('email')} requis erreur={form.erreur('email')}>
             <Input id={`${id}-email`} type="email" {...champ('email', ecole.email)} aria-invalid={!!form.erreur('email') || undefined} />

@@ -73,7 +73,6 @@
       "nom": "Nom",
       "nomExemple": "Ex. : Aïcha Mbarga",
       "contact": "E-mail ou téléphone",
-      "indicatif": "Indicatif du pays",
       "contactExemple": "vous@exemple.cm ou 690 12 34 56",
       "sujet": "Sujet",
       "message": "Message",
@@ -91,7 +90,7 @@
       },
       "erreurs": {
         "nom": "Indiquez votre nom.",
-        "contact": "Indiquez un e-mail ou un numéro de téléphone (8 chiffres au moins).",
+        "contact": "Indiquez un e-mail ou un numéro de téléphone camerounais (ex. : 690 12 34 56).",
         "message": "Le message compte au moins 10 caractères.",
         "envoi": "La demande n’a pas pu être envoyée. Réessayez."
       }

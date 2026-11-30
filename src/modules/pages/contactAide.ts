@@ -1,21 +1,19 @@
+import { formaterNumero, numeroValide } from '@/shared/utils/telephone'
+
 /*
  * Le contact laissé dans le formulaire « Vous ne trouvez pas votre réponse ? » :
- * un e-mail, ou un téléphone, avec l'indicatif du pays choisi à côté du champ.
+ * un e-mail, ou un téléphone camerounais (vérifié par libphonenumber-js).
  */
 
-/** L'indicatif proposé d'abord (Cameroun). */
-export const INDICATIF_PAR_DEFAUT = '+237'
+/** Vrai si le texte est un numéro (chiffres, espaces, « + »…) : la case « +237 » s'affiche à côté. */
+export const estNumero = (texte: string) => /^\+?[\d\s().-]+$/.test(texte.trim()) && /\d/.test(texte)
 
-/** Vrai si le texte est un numéro sans indicatif (chiffres, espaces, tirets…) : la liste des indicatifs s'affiche. */
-export const estNumeroLocal = (texte: string) => /^[\d\s().-]+$/.test(texte.trim()) && /\d/.test(texte)
-
-/** Vrai pour un e-mail, ou un téléphone de 8 à 15 chiffres (avec ou sans « + »). */
+/** Vrai pour un e-mail, ou un numéro camerounais valide. */
 export function contactValide(texte: string) {
   const v = texte.trim()
   if (v.includes('@')) return /^\S+@\S+\.\S+$/.test(v)
-  const chiffres = v.replace(/\D/g, '').length
-  return /^\+?[\d\s().-]+$/.test(v) && chiffres >= 8 && chiffres <= 15
+  return numeroValide(v)
 }
 
-/** Le contact enregistré : un numéro local reçoit l'indicatif choisi (« +241 06 12 34 56 »). */
-export const contactComplet = (texte: string, indicatif: string) => (estNumeroLocal(texte) ? `${indicatif} ${texte.trim()}` : texte.trim())
+/** Le contact enregistré : un numéro au format des données (« +237 690 12 34 56 »), un e-mail tel quel. */
+export const contactComplet = (texte: string) => (estNumero(texte) && numeroValide(texte) ? formaterNumero(texte) : texte.trim())

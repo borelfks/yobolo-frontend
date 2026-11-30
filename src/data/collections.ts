@@ -1,5 +1,4 @@
 import type {
-  Indicatif,
   MessageAssistance,
   SujetPublication,
   Lecture,
@@ -89,7 +88,6 @@ export type Collections = {
   quartiers: Quartier
   departements: Departement
   arrondissements: Arrondissement
-  indicatifs: Indicatif
   albums: Album
   programme: SemestreProgramme
   permis: PermisInfo
@@ -152,7 +150,6 @@ export const COLLECTIONS = [
   'quartiers',
   'departements',
   'arrondissements',
-  'indicatifs',
   'albums',
   'programme',
   'permis',

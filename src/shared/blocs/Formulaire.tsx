@@ -7,6 +7,7 @@ import { Input } from '@/shared/shadcn/input'
 import { Label } from '@/shared/shadcn/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/shadcn/select'
 import { cn } from '@/shared/utils/cn'
+import { INDICATIF } from '@/shared/utils/telephone'
 import { forceDuMotDePasse, NIVEAUX_FORCE } from '@/shared/utils/motDePasse'
 
 /**
@@ -64,14 +65,19 @@ export function ChampTexte({ className, ...props }: ComponentProps<typeof Input>
   return <Input className={cn('h-12', className)} {...props} />
 }
 
-/** Un numéro de téléphone camerounais : « +237 » devant, puis le numéro. */
-export function ChampTelephone({ className, ...props }: Omit<ComponentProps<typeof Input>, 'type'>) {
+/** Un numéro de téléphone : l'indicatif (« +237 », seul pays ouvert) dans sa case, puis le numéro ; `taille` lg 48 px, md 44 px. */
+export function ChampTelephone({ className, taille = 'lg', ...props }: Omit<ComponentProps<typeof Input>, 'type'> & { taille?: 'lg' | 'md' }) {
   return (
     <div className="flex gap-2">
-      <span className="grid h-12 shrink-0 place-items-center rounded-sm border border-input bg-muted px-3.5 text-ui font-bold text-foreground">+237</span>
-      <Input type="tel" inputMode="tel" placeholder="690 12 34 56" className={cn('h-12', className)} {...props} />
+      <Indicatif taille={taille} />
+      <Input type="tel" inputMode="tel" placeholder="690 12 34 56" className={cn('min-w-0 flex-1', taille === 'lg' ? 'h-12' : 'h-11', className)} {...props} />
     </div>
   )
+}
+
+/** L'indicatif du pays, dans une case grise à gauche d'un numéro (rien à choisir : seuls les numéros camerounais sont acceptés). */
+export function Indicatif({ taille = 'lg' }: { taille?: 'lg' | 'md' }) {
+  return <span className={cn('grid shrink-0 place-items-center rounded-sm border border-input bg-muted px-3.5 text-ui font-bold text-foreground', taille === 'lg' ? 'h-12' : 'h-11')}>{INDICATIF}</span>
 }
 
 /** Mot de passe avec « Afficher » / « Masquer » posé dans le champ (connexion du canevas). */

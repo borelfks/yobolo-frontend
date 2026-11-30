@@ -6,7 +6,7 @@
 4. **Messages** : traduits, sous le champ (`Champ`, `aria-invalid`) ou en message éphémère, et disent **comment corriger** (« Le mot de passe compte au moins 8 caractères. »). Les messages zod sont des clés, résolues par `t`.
 5. **Règles actuelles :**
    - connexion : identifiant obligatoire, mot de passe de 6 caractères au moins ;
-   - inscription d'une personne : prénom, nom, civilité, nationalité, lieu ; téléphone de 9 chiffres sans 0 devant ; e-mail facultatif ; mot de passe de 8 caractères + confirmation ; puis code à 6 chiffres ;
+   - inscription d'une personne : prénom, nom, civilité, nationalité, lieu ; téléphone camerounais (9 chiffres sans 0 devant, mobile 6… ou fixe 2…, vérifié par libphonenumber-js, `numeroValide`) ; e-mail facultatif ; mot de passe de 8 caractères + confirmation ; puis code à 6 chiffres ;
    - inscription d'une école : type, raison sociale, sigle, responsable, téléphone, e-mail, lieu, mot de passe ; puis code ; puis pièces (accords de création et d'ouverture, NIU et son certificat) ;
    - avis : note obligatoire, commentaire d'au moins 10 caractères, confirmation d'avoir suivi une formation ;
    - mot de passe (paramètres) : 8 caractères, une majuscule, un chiffre, un caractère spécial.
@@ -15,3 +15,4 @@
 8. **Étapes** : création de compte en 4 étapes (personne : Profil, Vous, Votre accès, Code ; école : Profil, Infos, Code, Documents), avec `BarreEtapes` ; on peut revenir en arrière.
 9. **Pièces à fournir** : `PieceAJoindre` ; le fichier est **enregistré dans la base** (table `fichiers`, data URL, 3 Mo au plus ; photos 2 Mo), son nom s'affiche, on peut le revoir ou le remplacer. Formats affichés comme sur le canevas (« PDF, JPG ou PNG (max. 5 Mo) »).
 10. **Envoi** : bouton `loading` pendant l'enregistrement ; tout est enregistré dans la base, puis message de réussite et retour à la page parente ou écran de confirmation. Les envois d'un compte connecté portent son `compteId`.
+11. **Téléphone** : `ChampTelephone` (case « +237 » puis le numéro ; `taille` lg 48 px, md 44 px). Seuls les numéros **camerounais** sont acceptés : la case de l'indicatif ne s'ouvre pas. Vérifier et mettre en forme avec `src/shared/utils/telephone.ts` (libphonenumber-js, commun avec l'admin) : `numeroValide`, `formaterNumero` (« +237 690 12 34 56 », forme des données), `numeroLocal`, `numeroPropre`, `masquerNumero`. Jamais d'expression régulière écrite à la main pour un numéro.

@@ -2,9 +2,9 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { numeroPropre, numeroValide } from '@/modules/compte/auth/authOtp'
+import { numeroPropre, numeroValide } from '@/shared/utils/telephone'
 import { data } from '@/data'
-import { Champ } from '@/shared/blocs/Formulaire'
+import { Champ, ChampTelephone } from '@/shared/blocs/Formulaire'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -13,7 +13,7 @@ import { Lien } from '@/shared/ui/Lien'
 import { initials } from '@/shared/utils/format'
 import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
-import { ChampIndicatif, CartePro, LigneReglage, PiedFormulaire } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, LigneReglage, PiedFormulaire } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { useReglages } from '@/modules/ecole/espace-pro/hooks/useReglages'
 import { sansIndicatif } from '@/modules/ecole/espace-pro/proData'
 
@@ -76,7 +76,7 @@ export function Compte() {
             <Input id={`${id}-nom`} value={nom} onChange={(e) => setSaisie((s) => ({ ...s, nom: e.target.value }))} aria-invalid={!!erreurs.nom || undefined} />
           </Champ>
           <Champ id={`${id}-tel`} label={t('telephone')} erreur={erreurs.telephone}>
-            <ChampIndicatif id={`${id}-tel`} value={telephone} onChange={(e) => setSaisie((s) => ({ ...s, telephone: e.target.value }))} aria-invalid={!!erreurs.telephone || undefined} />
+            <ChampTelephone taille="md" id={`${id}-tel`} value={telephone} onChange={(e) => setSaisie((s) => ({ ...s, telephone: e.target.value }))} aria-invalid={!!erreurs.telephone || undefined} />
           </Champ>
           <Champ id={`${id}-email`} label={t('email')} erreur={erreurs.email}>
             <Input id={`${id}-email`} type="email" value={email} onChange={(e) => setSaisie((s) => ({ ...s, email: e.target.value }))} aria-invalid={!!erreurs.email || undefined} />

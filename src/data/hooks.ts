@@ -234,11 +234,6 @@ export function useQuartiers() {
   return useCollection('quartiers')
 }
 
-/** Les indicatifs téléphoniques des pays (« +237 » Cameroun d'abord). */
-export function useIndicatifs() {
-  return useCollection('indicatifs')
-}
-
 /** Le découpage officiel : départements et arrondissements (sélection géographique). */
 export function useDecoupage() {
   return { regions: useCollection('regions'), departements: useCollection('departements'), arrondissements: useCollection('arrondissements') }

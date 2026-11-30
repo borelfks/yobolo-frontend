@@ -73,7 +73,6 @@
       "nom": "Name",
       "nomExemple": "E.g. Aïcha Mbarga",
       "contact": "Email or phone",
-      "indicatif": "Country code",
       "contactExemple": "you@example.cm or 690 12 34 56",
       "sujet": "Subject",
       "message": "Message",
@@ -91,7 +90,7 @@
       },
       "erreurs": {
         "nom": "Enter your name.",
-        "contact": "Enter an email address or a phone number (at least 8 digits).",
+        "contact": "Enter an email address or a Cameroonian phone number (e.g. 690 12 34 56).",
         "message": "The message must be at least 10 characters.",
         "envoi": "The request could not be sent. Try again."
       }

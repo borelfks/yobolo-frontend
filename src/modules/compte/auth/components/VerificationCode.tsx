@@ -5,7 +5,8 @@ import { MessageCircle } from 'lucide-react'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Encadre } from '@/shared/blocs/Formulaire'
-import { DELAI_RENVOI, LONGUEUR_CODE, masquerNumero, nouveauCode } from '@/modules/compte/auth/authOtp'
+import { DELAI_RENVOI, LONGUEUR_CODE, nouveauCode } from '@/modules/compte/auth/authOtp'
+import { masquerNumero } from '@/shared/utils/telephone'
 
 /**
  * Saisie du code reçu sur le téléphone (canevas « Code ») : six cases, le SMS

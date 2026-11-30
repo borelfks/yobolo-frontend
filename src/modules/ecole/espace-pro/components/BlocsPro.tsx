@@ -1,11 +1,10 @@
-import { Fragment, useId, type ComponentProps, type ReactNode } from 'react'
+import { Fragment, useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MoreHorizontal, type LucideIcon } from 'lucide-react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/shared/shadcn/breadcrumb'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
-import { Input } from '@/shared/shadcn/input'
 import { Skeleton } from '@/shared/shadcn/skeleton'
 import { tabTriggerClasses } from '@/shared/shadcn/tabs'
 import { SkeletonText, SkeletonZone } from '@/shared/blocs/Squelettes'
@@ -301,12 +300,3 @@ export function SquelettePro({ cartes = 2, onglets = false, colonne = false, ent
   )
 }
 
-/** Un numéro camerounais en 44 px : « +237 » dans sa case, puis le numéro. */
-export function ChampIndicatif(props: Omit<ComponentProps<typeof Input>, 'type'>) {
-  return (
-    <div className="flex gap-2">
-      <span className="grid h-11 shrink-0 place-items-center rounded-sm border border-input bg-muted px-3 text-ui font-bold text-foreground">+237</span>
-      <Input type="tel" inputMode="tel" {...props} />
-    </div>
-  )
-}

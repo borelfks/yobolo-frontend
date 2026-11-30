@@ -14,6 +14,7 @@ export default defineConfig({
   // deux copies de React (« Invalid hook call »).
   optimizeDeps: {
     include: [
+      'libphonenumber-js/min',
       'react',
       'react-dom',
       'react-dom/client',

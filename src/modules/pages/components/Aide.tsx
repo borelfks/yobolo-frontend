@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -6,15 +6,13 @@ import { z } from 'zod'
 import { toast } from 'sonner'
 import { Car, GraduationCap, Heart, LayoutDashboard, Search, Star, UserRound, type LucideIcon } from 'lucide-react'
 import { data } from '@/data'
-import { useIndicatifs } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { contactComplet, contactValide, estNumeroLocal, INDICATIF_PAR_DEFAUT } from '@/modules/pages/contactAide'
+import { contactComplet, contactValide, estNumero } from '@/modules/pages/contactAide'
 import { QUESTIONS_AIDE, SUJETS_CONTACT, THEMES_AIDE, type ThemeAide } from '@/modules/pages/pagesContenu'
-import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
+import { Champ, Indicatif, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@/shared/shadcn/select'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { cn } from '@/shared/utils/cn'
@@ -113,30 +111,11 @@ export function QuestionsAide({ theme, recherche, onToutes }: { theme: ThemeAide
   )
 }
 
-/**
- * L'e-mail ou le téléphone : dès qu'un numéro est tapé (sans « + »), la liste
- * des indicatifs apparaît à gauche (+237 d'abord). Un numéro écrit avec son
- * « + » est gardé tel quel.
- */
-function ChampContact({ id, valeur, indicatif, onIndicatif, invalide, champ }: { id: string; valeur: string; indicatif: string; onIndicatif: (v: string) => void; invalide: boolean; champ: ReactNode }) {
-  const { t } = useTranslation('pages', { keyPrefix: 'aide.contact' })
-  const indicatifs = useIndicatifs()
+/** L'e-mail ou le téléphone : dès qu'un numéro est tapé, la case « +237 » apparaît à gauche (seuls les numéros camerounais sont acceptés). */
+function ChampContact({ valeur, champ }: { valeur: string; champ: ReactNode }) {
   return (
     <div className="flex gap-2">
-      {estNumeroLocal(valeur) && (
-        <Select value={indicatif} onValueChange={onIndicatif}>
-          <SelectTrigger aria-label={t('indicatif')} aria-invalid={invalide || undefined} aria-controls={id} className="w-[92px] shrink-0">
-            {indicatif}
-          </SelectTrigger>
-          <SelectContent position="popper" className="max-h-72">
-            {indicatifs.map((p) => (
-              <SelectItem key={p.id} value={p.indicatif}>
-                {p.pays} ({p.indicatif})
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      )}
+      {estNumero(valeur) && <Indicatif taille="md" />}
       {champ}
     </div>
   )
@@ -157,7 +136,6 @@ export function ContactAide({ question = '' }: { question?: string }) {
     defaultValues: { nom: account?.name ?? '', contact: account?.identifiant ?? '', sujet: question ? ('autre' as const) : ('compte' as const), message: question },
   })
   const e = formState.errors
-  const [indicatif, setIndicatif] = useState(INDICATIF_PAR_DEFAUT)
   // Venue de la bulle d'aide avec sa question (adresse en « #aide-contact ») : le formulaire se montre, la question écrite.
   // Le routeur descend à l'ancre quand la page est déjà chargée ; sinon, c'est fait ici, à l'arrivée du formulaire.
   const titre = useRef<HTMLHeadingElement>(null)
@@ -171,7 +149,7 @@ export function ContactAide({ question = '' }: { question?: string }) {
     try {
       await data.create(
         'demandesAssistance',
-        { compteId: account?.id ?? '', nom: v.nom, contact: contactComplet(v.contact, indicatif), sujet: t(`sujets.${v.sujet}`, { lng: 'fr' }), message: v.message, envoyeeLe: new Date().toISOString(), statut: 'Envoyée' },
+        { compteId: account?.id ?? '', nom: v.nom, contact: contactComplet(v.contact), sujet: t(`sujets.${v.sujet}`, { lng: 'fr' }), message: v.message, envoyeeLe: new Date().toISOString(), statut: 'Envoyée' },
         'demande',
       )
       // Le formulaire reste ; seul le message est vidé, pour en écrire un autre.
@@ -194,11 +172,7 @@ export function ContactAide({ question = '' }: { question?: string }) {
           </Champ>
           <Champ id="aide-contact-champ" label={t('contact')} erreur={e.contact?.message}>
             <ChampContact
-              id="aide-contact-champ"
               valeur={watch('contact')}
-              indicatif={indicatif}
-              onIndicatif={setIndicatif}
-              invalide={!!e.contact}
               champ={<Input id="aide-contact-champ" placeholder={t('contactExemple')} aria-invalid={!!e.contact || undefined} className="min-w-0 flex-1" {...register('contact')} />}
             />
           </Champ>

@@ -7,7 +7,7 @@ yibolo-frontend (ce dépôt) et **yibolo-admin** (`C:\Users\USER\Documents\yibol
 |---|---|
 | `src/shared/shadcn/` | toutes les briques |
 | `src/shared/blocs/` | blocs communs : Chargement, Squelettes, Etats, ChargementDonnees, BandeauHorsLigne, Formulaire, Marque, ChoixLangue, CadreConnexion |
-| `src/shared/utils/` | `cn.ts`, `dates.ts` |
+| `src/shared/utils/` | `cn.ts`, `dates.ts`, `telephone.ts` (libphonenumber-js) |
 | `src/app/styles/theme.css` | les jetons (le front ajoute ceux de la landing et quelques couleurs propres) |
 
 Blocs propres à un seul projet (pas recopiés) : front : `CadreCompte`, `Visionneuse` ; admin : `EntetePage`, `Cartes`, `Barres`, `ChoixPeriode`, `GraphiqueBarres`, `Rangees`, `TableauDonnees`, `liensPage.ts`.

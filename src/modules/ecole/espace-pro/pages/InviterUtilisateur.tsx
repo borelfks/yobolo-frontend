@@ -6,17 +6,17 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
-import { numeroPropre, numeroValide } from '@/modules/compte/auth/authOtp'
+import { numeroPropre, numeroValide } from '@/shared/utils/telephone'
 import { data } from '@/data'
 import { useRoles } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
-import { Champ } from '@/shared/blocs/Formulaire'
+import { Champ, ChampTelephone } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import { ChampIndicatif, CartePro, Conseil, EntetePro, PiedFormulaire, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, Conseil, EntetePro, PiedFormulaire, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { cleRole } from '@/modules/ecole/espace-pro/proRoles'
 
 /** 7.6 Inviter un utilisateur : la personne (nom, téléphone, e-mail facultatif) et son rôle ; l'invitation est enregistrée « En attente ». */
@@ -77,7 +77,7 @@ function FormulaireInvitation() {
             <Input id={`${id}-nom`} placeholder={t('nomExemple')} aria-invalid={!!errors.nom || undefined} {...register('nom')} />
           </Champ>
           <Champ id={`${id}-tel`} label={t('telephone')} requis erreur={errors.telephone?.message}>
-            <ChampIndicatif id={`${id}-tel`} placeholder={t('telephoneExemple')} aria-invalid={!!errors.telephone || undefined} {...register('telephone')} />
+            <ChampTelephone taille="md" id={`${id}-tel`} placeholder={t('telephoneExemple')} aria-invalid={!!errors.telephone || undefined} {...register('telephone')} />
           </Champ>
           <Champ id={`${id}-email`} label={t('email')} facultatif erreur={errors.email?.message}>
             <Input id={`${id}-email`} type="email" placeholder={t('emailExemple')} aria-invalid={!!errors.email || undefined} {...register('email')} />
