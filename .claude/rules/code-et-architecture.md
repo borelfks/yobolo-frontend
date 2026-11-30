@@ -61,7 +61,7 @@ modules/ecole/etablissements/
   (2026-11-28 : `ecole/avis` passe avant les établissements : ses blocs et la fenêtre « Donner mon avis » ne dépendent que de la session ; l'ancienne page `DonnerAvis`, masquée, est supprimée.)
 
   Une partie n'importe que celles placées **avant** elle ; jamais l'inverse, et pas d'import entre celles du dernier groupe. Aujourd'hui : `ecole/etablissements` et `ecole/auto-ecoles` utilisent `ecole/avis` (blocs d'avis, `ModaleAvis`), `compte/favoris` utilise `ecole/etablissements`, `ecole/espace-pro` utilise `compte/auth` et `ecole/etablissements`, `compte/mon-espace` utilise `compte/auth` et `ecole/etablissements`. Si un besoin va dans l'autre sens, la chose est mal rangée : la mettre dans `shared/`.
-- `app/` peut importer `modules/compte/auth` (session) ; les pages de connexion importent `app/layouts/AuthLayout`.
+- `app/` peut importer `modules/compte/auth` (session) et `modules/pages` (la bulle d'aide `BulleAide`, posée par `PublicLayout` et `ProLayout`) ; les pages de connexion importent `app/layouts/AuthLayout`.
 - Pas de sous-dossiers `services/` ou `utils/` dans une partie : ses fichiers de logique sont à sa racine, préfixés par son nom (`autoEcoleFiche.ts`, `schoolListing.ts`, `proData.ts`).
 - Une page de plus d'environ 500 lignes se découpe dans `components/<sous-dossier>/` de sa partie.
 - **Noms de fichiers** : composants en `PascalCase.tsx`, logique en `camelCase.ts`. Les pages gardent leur nom français (`EcoleProfil.tsx`, `InscriptionAutoEcole.tsx`).

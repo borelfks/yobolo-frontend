@@ -12,8 +12,8 @@ Les listes de liens des cadres sont dans `navConfig.ts`, avec des **clés de tra
 ## Cadres (`src/app/layouts/`)
 | Cadre | Ce qu'il pose |
 |---|---|
-| `PublicLayout` | `Entete` (68 px ; sur téléphone, barre puis rangée des univers), page, `PiedDePage` |
-| `ProLayout` | `Entete`, menu de l'établissement dans une carte de 240 px à gauche (`MenuPro`, reste visible au défilement) ; sur téléphone, bouton « Menu de l'espace pro » et tiroir (`Sheet`) qui se ferme après un choix |
+| `PublicLayout` | `Entete` (68 px ; sur téléphone, barre puis rangée des univers), page, `PiedDePage`, bulle d'aide `BulleAide` |
+| `ProLayout` | `Entete`, menu de l'établissement dans une carte de 240 px à gauche (`MenuPro`, reste visible au défilement) ; sur téléphone, bouton « Menu de l'espace pro » et tiroir (`Sheet`) qui se ferme après un choix ; bulle d'aide `BulleAide` |
 | `AuthLayout` (`AuthShell`, `CadreAuth`, `CarteAuth`) | connexion, inscription, mot de passe oublié, sur le bloc partagé `CadreConnexion` ; ni barre ni menu |
 | `LandingLayout` | la landing (gelée, `.theme-client`) |
 
