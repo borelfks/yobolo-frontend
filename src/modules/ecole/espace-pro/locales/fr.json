@@ -204,23 +204,13 @@
       "choisirAnnee": "Choisir l’année",
       "presentation": "Présentation (courte)",
       "caracteres": "{{n}} / {{max}} caractères",
-      "media": {
-        "titre": "Photo ou vidéo de présentation",
-        "aide": "Affichée à côté de la présentation sur votre page. Image : JPG ou PNG (max. 2 Mo) · Vidéo : MP4 (max. 3 Mo).",
-        "alt": "Photo de présentation",
-        "aucun": "Aucune photo ni vidéo",
-        "choisir": "Choisir une photo ou une vidéo",
-        "remplacer": "Remplacer",
-        "retirer": "Retirer",
-        "ajoute": "Photo ou vidéo de présentation enregistrée.",
-        "retire": "Photo ou vidéo de présentation retirée.",
-        "tropLourd": "Fichier trop lourd : 2 Mo pour une image, 3 Mo pour une vidéo."
-      },
       "atouts": {
         "titre": "Points forts",
-        "aide": "Jusqu’à 3, affichés sous la présentation de votre page publique.",
+        "aide": "Affichés sous la présentation de votre page publique. Ajoutez-en autant que vous voulez.",
         "aria": "Point fort {{n}}",
-        "exemple": "Ex. : Stages et insertion professionnelle"
+        "exemple": "Ex. : Stages et insertion professionnelle",
+        "ajouter": "Ajouter un point fort",
+        "retirer": "Retirer le point fort {{n}}"
       },
       "statut": {
         "titre": "Statut et visibilité",
@@ -312,7 +302,19 @@
       "ajouter": "Ajouter des photos ou vidéos",
       "deposer": "Glissez-déposez vos fichiers ici ou cliquez pour sélectionner",
       "formats": "Images : JPG, PNG (max. 2 Mo) · Vidéos : MP4 (max. 3 Mo)",
-      "ajoute": "{{name}} est ajouté à la galerie."
+      "ajoute": "{{name}} est ajouté à la galerie.",
+      "presentation": {
+        "titre": "Photo ou vidéo de présentation",
+        "aide": "Affichée à côté de la présentation, dans l’onglet Aperçu de votre page. Image : JPG ou PNG (max. 2 Mo) · Vidéo : MP4 (max. 3 Mo).",
+        "alt": "Photo de présentation",
+        "aucun": "Aucune photo ni vidéo",
+        "choisir": "Choisir une photo ou une vidéo",
+        "remplacer": "Remplacer",
+        "retirer": "Retirer",
+        "ajoute": "Photo ou vidéo de présentation enregistrée.",
+        "retire": "Photo ou vidéo de présentation retirée.",
+        "tropLourd": "Fichier trop lourd : 2 Mo pour une image, 3 Mo pour une vidéo."
+      }
     }
   },
   "formations": {

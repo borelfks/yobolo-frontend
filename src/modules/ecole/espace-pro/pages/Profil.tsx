@@ -94,7 +94,7 @@ function ProfilEcole() {
       const valeurs: Valeurs = { ...enregistres, ...saisie }
       for (const cle of ['telephone', 'telephone2'] as const) if (typeof valeurs[cle] === 'string' && valeurs[cle]) valeurs[cle] = numeroPropre(valeurs[cle] as string)
       await data.put('parametres', { id: ecole.id, valeurs: { ...reglages, ...prefixer('profil', valeurs) } })
-      const patch = patchEtablissement(valeurs, ecole)
+      const patch = patchEtablissement(valeurs)
       if (Object.keys(patch).length > 0) await data.update('etablissements', ecole.id, patch)
       setSaisie({})
       toast.success(tp('commun.enregistre'))

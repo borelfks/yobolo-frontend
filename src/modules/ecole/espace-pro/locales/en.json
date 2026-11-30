@@ -204,23 +204,13 @@
       "choisirAnnee": "Choose the year",
       "presentation": "Overview (short)",
       "caracteres": "{{n}} / {{max}} characters",
-      "media": {
-        "titre": "Presentation photo or video",
-        "aide": "Shown next to the presentation on your page. Image: JPG or PNG (max. 2 MB) · Video: MP4 (max. 3 MB).",
-        "alt": "Presentation photo",
-        "aucun": "No photo or video",
-        "choisir": "Choose a photo or a video",
-        "remplacer": "Replace",
-        "retirer": "Remove",
-        "ajoute": "Presentation photo or video saved.",
-        "retire": "Presentation photo or video removed.",
-        "tropLourd": "File too large: 2 MB for an image, 3 MB for a video."
-      },
       "atouts": {
         "titre": "Strengths",
-        "aide": "Up to 3, shown under the presentation on your public page.",
+        "aide": "Shown under the presentation on your public page. Add as many as you like.",
         "aria": "Strength {{n}}",
-        "exemple": "E.g. Internships and job placement"
+        "exemple": "E.g. Internships and job placement",
+        "ajouter": "Add a strength",
+        "retirer": "Remove strength {{n}}"
       },
       "statut": {
         "titre": "Status and visibility",
@@ -312,7 +302,19 @@
       "ajouter": "Add photos or videos",
       "deposer": "Drag and drop your files here or click to select",
       "formats": "Images: JPG, PNG (max. 2 MB) · Videos: MP4 (max. 3 MB)",
-      "ajoute": "{{name}} has been added to the gallery."
+      "ajoute": "{{name}} has been added to the gallery.",
+      "presentation": {
+        "titre": "Presentation photo or video",
+        "aide": "Shown next to the presentation, in the Overview tab of your page. Image: JPG or PNG (max. 2 MB) · Video: MP4 (max. 3 MB).",
+        "alt": "Presentation photo",
+        "aucun": "No photo or video",
+        "choisir": "Choose a photo or a video",
+        "remplacer": "Replace",
+        "retirer": "Remove",
+        "ajoute": "Presentation photo or video saved.",
+        "retire": "Presentation photo or video removed.",
+        "tropLourd": "File too large: 2 MB for an image, 3 MB for a video."
+      }
     }
   },
   "formations": {

@@ -118,21 +118,21 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
             <VisionneuseMedias medias={[{ src: media.src, video: media.video, alt: nomMedia }]} index={vue} onClose={() => setVue(null)} />
           </>
         )}
-        <Carte>
+        <Carte className="min-w-0">
           <TitreCarte>{t('fiche.apercu.presentation')}</TitreCarte>
-          <p className="text-sm leading-relaxed text-foreground-soft">{e.description}</p>
+          <p className="text-sm leading-relaxed [overflow-wrap:anywhere] text-foreground-soft">{e.description}</p>
           {atouts.length > 0 && (
             <ul className="flex flex-col gap-2">
               {atouts.map((a) => (
-                <li key={a} className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
-                  <CircleCheck className="size-[18px] shrink-0 fill-success text-card" aria-hidden />
-                  {a}
+                <li key={a} className="flex min-w-0 items-start gap-2.5 text-sm font-semibold [overflow-wrap:anywhere] text-foreground">
+                  <CircleCheck className="mt-px size-[18px] shrink-0 fill-success text-card" aria-hidden />
+                  <span className="min-w-0">{a}</span>
                 </li>
               ))}
             </ul>
           )}
         </Carte>
-        <Carte>
+        <Carte className="min-w-0">
           <TitreCarte>{t('fiche.apercu.infosCles')}</TitreCarte>
           <dl>
             <LigneCle cle={t('fiche.apercu.cles.formations')} valeur={formations.length} />

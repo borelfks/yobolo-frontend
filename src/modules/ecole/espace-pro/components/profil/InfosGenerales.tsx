@@ -7,9 +7,10 @@ import { Textarea } from '@/shared/shadcn/textarea'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { num } from '@/shared/utils/format'
 import type { Etablissement } from '@/shared/types'
-import { BoutonFichier, CartePro, LigneReglage } from '@/modules/ecole/espace-pro/components/BlocsPro'
-import { changerMediaPresentation } from '@/modules/ecole/espace-pro/proFichiers'
+import { CartePro, LigneReglage } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { lireAtouts } from '@/modules/ecole/espace-pro/proData'
 import { Button } from '@/shared/shadcn/button'
+import { Plus, X } from 'lucide-react'
 import type { ProfilForm } from '@/modules/ecole/espace-pro/proData'
 import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/usePrincipalesFilieres'
 
@@ -29,8 +30,9 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
   const description = form.texte('description', ecole.description)
   const publie = form.oui('publie', true)
   const filieres = usePrincipalesFilieres(ecole.id).length
-  const messages = { ok: t('media.ajoute'), retire: t('media.retire'), tropLourd: t('media.tropLourd') }
-  const atouts = [0, 1, 2].map((i) => form.texte(`atout${i + 1}`, ecole.atouts?.[i] ?? ''))
+  // Les points forts : autant que l'école veut, gardés en liste (texte JSON) dans le formulaire du profil.
+  const atouts = lireAtouts(form.texte('atouts', JSON.stringify(ecole.atouts ?? [])))
+  const changerAtouts = (liste: string[]) => form.changer('atouts', JSON.stringify(liste))
   return (
     <>
       <CartePro titre={t('titre')}>
@@ -52,40 +54,28 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
           <Textarea id={`${id}-desc`} rows={4} maxLength={300} value={description} onChange={(e) => form.changer('description', e.target.value)} />
           <span className="text-right text-xs font-medium text-muted-foreground">{t('caracteres', { n: description.length, max: 300 })}</span>
         </Champ>
-        <Champ id={`${id}-media`} label={t('media.titre')} facultatif aide={t('media.aide')}>
-          <div className="flex flex-wrap items-center gap-3.5">
-            {ecole.mediaPresentation ? (
-              ecole.mediaPresentation.video ? (
-                <video src={ecole.mediaPresentation.src} muted controls className="h-[120px] w-[180px] shrink-0 rounded-md bg-foreground object-cover" />
-              ) : (
-                <img src={ecole.mediaPresentation.src} alt={t('media.alt')} className="h-[120px] w-[180px] shrink-0 rounded-md object-cover" />
-              )
-            ) : (
-              <span className="grid h-[120px] w-[180px] shrink-0 place-items-center rounded-md border-2 border-dashed border-border-strong text-xs font-medium text-muted-foreground">{t('media.aucun')}</span>
-            )}
-            <span className="flex flex-wrap gap-2">
-              <BoutonFichier label={ecole.mediaPresentation ? t('media.remplacer') : t('media.choisir')} accept="image/png,image/jpeg,video/mp4" onFichier={(f) => void changerMediaPresentation(ecole.id, f, messages)} />
-              {ecole.mediaPresentation && (
-                <Button variant="ghost" size="sm" className="h-[34px] text-destructive hover:text-destructive" onClick={() => void changerMediaPresentation(ecole.id, null, messages)}>
-                  {t('media.retirer')}
-                </Button>
-              )}
-            </span>
-          </div>
-        </Champ>
         <Champ id={`${id}-atout1`} label={t('atouts.titre')} facultatif aide={t('atouts.aide')}>
           <div className="flex flex-col gap-2">
             {atouts.map((a, i) => (
-              <Input
-                key={i}
-                id={`${id}-atout${i + 1}`}
-                value={a}
-                maxLength={60}
-                aria-label={t('atouts.aria', { n: i + 1 })}
-                placeholder={t('atouts.exemple')}
-                onChange={(e) => form.changer(`atout${i + 1}`, e.target.value)}
-              />
+              <div key={i} className="flex items-center gap-2">
+                <Input
+                  id={`${id}-atout${i + 1}`}
+                  value={a}
+                  maxLength={80}
+                  aria-label={t('atouts.aria', { n: i + 1 })}
+                  placeholder={t('atouts.exemple')}
+                  onChange={(e) => changerAtouts(atouts.map((x, k) => (k === i ? e.target.value : x)))}
+                  className="min-w-0 flex-1"
+                />
+                <Button type="button" variant="ghost" size="icon-sm" aria-label={t('atouts.retirer', { n: i + 1 })} onClick={() => changerAtouts(atouts.filter((_, k) => k !== i))}>
+                  <X aria-hidden />
+                </Button>
+              </div>
             ))}
+            <Button type="button" variant="outline" size="sm" className="self-start" onClick={() => changerAtouts([...atouts, ''])}>
+              <Plus aria-hidden />
+              {t('atouts.ajouter')}
+            </Button>
           </div>
         </Champ>
       </CartePro>

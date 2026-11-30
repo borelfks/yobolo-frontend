@@ -7,14 +7,15 @@ import { useMedias } from '@/data/hooks'
 import { Dialog, DialogContent, DialogTitle } from '@/shared/shadcn/dialog'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { lireFichier, TAILLE_MAX_DOCUMENT, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
-import { changerVisuel } from '@/modules/ecole/espace-pro/proFichiers'
+import { changerMediaPresentation, changerVisuel } from '@/modules/ecole/espace-pro/proFichiers'
 import { cn } from '@/shared/utils/cn'
 import type { Etablissement, MediaEtablissement } from '@/shared/types'
 import { BoutonFichier, CartePro, MenuPlus } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { Button } from '@/shared/shadcn/button'
 
 type Filtre = 'toutes' | 'photos' | 'videos'
 
-/** Profil › Médias : bannière et logo, puis la galerie (photos et vidéos). */
+/** Profil › Médias : bannière et logo, photo ou vidéo de présentation (onglet Aperçu de la fiche), puis la galerie (photos et vidéos). */
 export function Medias({ ecole }: { ecole: Etablissement }) {
   const { t } = useTranslation('pro', { keyPrefix: 'profil.medias' })
   const medias = useMedias(ecole.id)
@@ -23,6 +24,8 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
   const videos = medias.filter((m) => m.video).length
   const montres = medias.filter((m) => filtre === 'toutes' || (filtre === 'videos') === m.video)
   const tropLourd = t('tropLourd')
+  const messages = { ok: t('presentation.ajoute'), retire: t('presentation.retire'), tropLourd: t('presentation.tropLourd') }
+  const media = ecole.mediaPresentation
   const ajouter = async (fichier: File) => {
     const video = fichier.type.startsWith('video/')
     if (fichier.size > (video ? TAILLE_MAX_DOCUMENT : TAILLE_MAX_PHOTO)) return void toast.error(tropLourd)
@@ -57,6 +60,27 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
               </span>
             </div>
           </div>
+        </div>
+      </CartePro>
+      <CartePro titre={t('presentation.titre')} description={t('presentation.aide')}>
+        <div className="flex flex-wrap items-center gap-3.5">
+          {media ? (
+            media.video ? (
+              <video src={media.src} muted controls className="h-[150px] w-[220px] max-w-full shrink-0 rounded-md bg-foreground object-cover" />
+            ) : (
+              <img src={media.src} alt={t('presentation.alt')} className="h-[150px] w-[220px] max-w-full shrink-0 rounded-md object-cover" />
+            )
+          ) : (
+            <span className="grid h-[150px] w-[220px] max-w-full shrink-0 place-items-center rounded-md border-2 border-dashed border-border-strong text-xs font-medium text-muted-foreground">{t('presentation.aucun')}</span>
+          )}
+          <span className="flex flex-wrap gap-2">
+            <BoutonFichier label={media ? t('presentation.remplacer') : t('presentation.choisir')} accept="image/png,image/jpeg,video/mp4" onFichier={(f) => void changerMediaPresentation(ecole.id, f, messages)} />
+            {media && (
+              <Button variant="ghost" size="sm" className="h-[34px] text-destructive hover:text-destructive" onClick={() => void changerMediaPresentation(ecole.id, null, messages)}>
+                {t('presentation.retirer')}
+              </Button>
+            )}
+          </span>
         </div>
       </CartePro>
       <CartePro titre={t('galerie')}>
