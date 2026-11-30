@@ -6,6 +6,7 @@ import { useAvisEtablissement, useRepartitionEtablissement } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ActionAvis, ArticleAvis, AucunAvis, EnteteListeAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
+import { quandAvis } from '@/modules/ecole/avis/avisDates'
 import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { AvisEtablissement as Avis, Etablissement } from '@/shared/types'
@@ -32,7 +33,7 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
   // Sa propre page (aperçu) : pas de « Donner mon avis » ; « Répondre » reste.
   const maPage = account?.ecoleId === e.id
   const ouvrirAvis = maPage ? undefined : () => setDonner(true)
-  const liste = [...avis].sort((a, b) => (tri === 'mieuxNotes' ? b.note - a.note : 0))
+  const liste = [...avis].sort((a, b) => (tri === 'mieuxNotes' ? b.note - a.note : b.le.localeCompare(a.le)))
   return (
     <Carte>
       {avis.length === 0 ? (
@@ -83,7 +84,7 @@ function LigneAvis({ a, ecole, peutRepondre }: { a: Avis; ecole: string; peutRep
     <ArticleAvis
       avatar={a.avatar}
       nom={a.nom}
-      meta={a.date}
+      meta={quandAvis(a.le)}
       note={a.note}
       texte={a.texte}
       actions={

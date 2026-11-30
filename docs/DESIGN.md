@@ -61,6 +61,6 @@ La référence est le **canevas YIBOLO** : chaque écran a sa planche à **1440 
 Chaque écran prévoit : chargement (squelette de la même forme), vide (`EmptyState` avec une action), erreur (`ErrorState` avec « Réessayer »), accès refusé et 404 (`MessagePage`), hors connexion (`BandeauHorsLigne`), messages éphémères (sonner). Voir `.claude/rules/erreurs-et-etats.md`.
 
 ## 8. Images et logo
-- Photos découpées du canevas et de la maquette dans `public/images/maquette/` ; vidéos légères dans `public/videos/`.
+- Photos découpées du canevas et de la maquette dans `public/images/maquette/`.
 - Logo : **celui de la landing**, partout (barre du haut, pied de page, connexion ; front et admin) : carré bleu de 24 px, « Yibolo » en Geist, devise « Apprendre · Évoluer · Réussir » dessous à partir de `sm`.
 - Icônes : lucide-react uniquement.

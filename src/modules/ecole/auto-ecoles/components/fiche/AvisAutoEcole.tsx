@@ -16,7 +16,7 @@ import { partager } from '@/shared/utils/liens'
 import { load, save } from '@/shared/utils/storage'
 import { Carte } from '@/modules/ecole/etablissements/components/Bases'
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
-import { reviewDate } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
+import { quandAvis } from '@/modules/ecole/avis/avisDates'
 
 type Tri = 'recents' | 'mieuxNotes'
 const MOTIFS = ['inappropriate', 'false', 'spam', 'other'] as const
@@ -36,7 +36,7 @@ export function AvisAutoEcole({ a }: { a: AutoEcole }) {
   const [donner, setDonner] = useState(false)
   const [signaler, setSignaler] = useState<string | null>(null)
   const [signales, setSignales] = useState<string[]>([])
-  const liste = tri === 'mieuxNotes' ? [...avis].sort((x, y) => y.note - x.note) : avis
+  const liste = [...avis].sort((x, y) => (tri === 'mieuxNotes' ? y.note - x.note : y.le.localeCompare(x.le)))
   return (
     <Carte>
       {avis.length === 0 ? (
@@ -101,7 +101,7 @@ function LigneAvis({ r, nom, signale, onSignaler }: { r: Avis; nom: string; sign
     <ArticleAvis
       avatar={r.avatar}
       nom={r.nom}
-      meta={reviewDate(t, r.date)}
+      meta={quandAvis(r.le)}
       note={r.note}
       texte={r.texte}
       actions={

@@ -24,28 +24,10 @@
       "tresBien": "Très bien",
       "excellent": "Excellent"
     },
-    "criteresTitre": "Évaluez les points suivants",
-    "facultatif": "(facultatif)",
-    "criteres": {
-      "qualiteFormation": "Qualité de la formation",
-      "competenceMoniteurs": "Compétence des moniteurs",
-      "organisationPlanning": "Organisation & planning",
-      "infrastructuresVehicules": "Infrastructures & véhicules",
-      "accueilAccompagnement": "Accueil & accompagnement",
-      "qualiteEnseignements": "Qualité des enseignements",
-      "competenceEnseignants": "Compétence des enseignants",
-      "organisationAdministration": "Organisation & administration",
-      "infrastructuresEquipements": "Infrastructures & équipements",
-      "insertionPro": "Insertion professionnelle"
-    },
     "commentaire": "Votre commentaire",
     "placeholder": {
       "autoEcole": "Décrivez brièvement votre expérience (ex. : qualité de la formation, moniteurs, organisation, véhicules, etc.).",
       "ecole": "Décrivez brièvement votre expérience (ex. : qualité de la formation, enseignants, organisation, équipements, etc.)."
-    },
-    "confirm": {
-      "autoEcole": "Je confirme avoir suivi une formation dans cette auto-école.",
-      "ecole": "Je confirme avoir suivi une formation dans cet établissement."
     },
     "annuler": "Annuler",
     "publier": "Publier mon avis",
@@ -63,8 +45,6 @@
     "aLInstant": "À l’instant",
     "toasts": {
       "tropCourt": "Votre commentaire doit compter au moins 10 caractères.",
-      "confirmAutoEcole": "Confirmez avoir suivi une formation dans cette auto-école.",
-      "confirmEcole": "Confirmez avoir suivi une formation dans cet établissement.",
       "merci": "Merci ! Votre avis sera publié après vérification par YIBOLO.",
       "echec": "Votre avis n’a pas pu être enregistré. Réessayez.",
       "note": "Choisissez une note de 1 à 5 étoiles."

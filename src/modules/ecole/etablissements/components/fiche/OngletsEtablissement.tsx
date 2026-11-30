@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { CircleCheck, Download, Layers, Search, X } from 'lucide-react'
-import { useActualites, useAlbums, useDocuments, useFaq, useFichiers, useMedias, useVideos } from '@/data/hooks'
+import { useActualites, useDocuments, useFaq, useFichiers, useMedias } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -443,19 +443,12 @@ function FaqPubliee({ id }: { id: string }) {
 
 /* --- 5. Galerie ------------------------------------------------------------- */
 
-/** Onglet « Galerie » : vidéo de la visite, albums, puis les photos et vidéos ajoutées par l'établissement. */
+/** Onglet « Galerie » : les photos et vidéos que l'établissement dépose dans Profil › Médias, avec leur titre. */
 export function GalerieEtablissement({ e }: { e: Etablissement }) {
   const { t } = useTranslation('schools')
-  const videos = useVideos('etablissement', e.id, 'galerie')
-  const albums = useAlbums(e.id)
   const medias = useMedias(e.id)
   const [vue, setVue] = useState<number | null>(null)
-  // Une seule visionneuse pour tout : vidéos, albums, médias ajoutés, dans l'ordre affiché.
-  const elements: MediaVisionneuse[] = [
-    ...videos.map((v) => ({ src: v.src, poster: v.poster, video: true, alt: v.titre })),
-    ...albums.map((a) => ({ src: a.image, alt: a.nom })),
-    ...medias.map((m) => ({ src: m.src, alt: e.nom, video: m.video })),
-  ]
+  const elements: MediaVisionneuse[] = medias.map((m) => ({ src: m.src, alt: m.titre || e.nom, video: m.video }))
   return (
     <Carte>
       <TitreCarte>{t('fiche.galerie.titre')}</TitreCarte>
@@ -466,17 +459,11 @@ export function GalerieEtablissement({ e }: { e: Etablissement }) {
         <>
           <b className="text-sm text-foreground">{t('fiche.galerie.nombre', { n: elements.length })}</b>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {videos.map((v, i) => (
-              <TuileVideo key={v.id} poster={v.poster} titre={v.titre} onClick={() => setVue(i)} className="h-[150px]" />
-            ))}
-            {albums.map((a, i) => (
-              <TuilePhoto key={a.id} src={a.image} nom={a.nom} onClick={() => setVue(videos.length + i)} className="h-[150px]" />
-            ))}
             {medias.map((m, i) =>
               m.video ? (
-                <TuileVideo key={m.id} poster="" titre={e.nom} onClick={() => setVue(videos.length + albums.length + i)} className="h-[150px]" />
+                <TuileVideo key={m.id} src={m.src} titre={m.titre || e.nom} legende={Boolean(m.titre)} onClick={() => setVue(i)} className="h-[150px]" />
               ) : (
-                <TuilePhoto key={m.id} src={m.src} libelle={e.nom} onClick={() => setVue(videos.length + albums.length + i)} className="h-[150px]" />
+                <TuilePhoto key={m.id} src={m.src} nom={m.titre || undefined} libelle={e.nom} onClick={() => setVue(i)} className="h-[150px]" />
               ),
             )}
           </div>

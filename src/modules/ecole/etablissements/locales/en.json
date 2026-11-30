@@ -337,13 +337,6 @@
           "quand": "Just now"
         }
       }
-    },
-    "galerie": {
-      "title": "Institution gallery",
-      "intro": "Discover our campus, facilities and student life in pictures.",
-      "all": "All photos",
-      "videoAlt": "Presentation video",
-      "medias": "Institution photos and videos ({{count}})"
     }
   },
   "formationDetail": {

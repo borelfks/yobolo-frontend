@@ -199,9 +199,6 @@
       "photoAlt": "Photo {{n}} – {{name}}",
       "photos_one": "{{count}} photo",
       "photos_other": "{{count}} photos",
-      "videos_one": "{{count}} video",
-      "videos_other": "{{count}} videos",
-      "videosTitre": "Videos",
       "vide": "No photos yet."
     },
     "reviews": {

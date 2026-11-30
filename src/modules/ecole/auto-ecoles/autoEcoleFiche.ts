@@ -53,10 +53,3 @@ export function sessionDuration(t: T, value: string) {
   return m ? t('sessions.duration', { count: Number(m[1]) }) : value
 }
 
-/** « Il y a 3 jours » / « Il y a 1 semaine » (avis de démo) → date relative traduite. */
-export function reviewDate(t: T, value: string) {
-  const m = /^Il y a (\d+) (jours?|semaines?)$/.exec(value)
-  if (!m) return value
-  const count = Number(m[1])
-  return m[2]!.startsWith('jour') ? t('reviewDate.days', { count }) : t('reviewDate.weeks', { count })
-}

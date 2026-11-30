@@ -8,7 +8,7 @@
    - connexion : identifiant obligatoire, mot de passe de 6 caractères au moins ;
    - inscription d'une personne : prénom, nom, civilité, nationalité, lieu ; téléphone camerounais (9 chiffres sans 0 devant, mobile 6… ou fixe 2…, vérifié par libphonenumber-js, `numeroValide`) ; e-mail facultatif ; mot de passe de 8 caractères + confirmation ; puis code à 6 chiffres ;
    - inscription d'une école : type, raison sociale, sigle, responsable, téléphone, e-mail, lieu, mot de passe ; puis code ; puis pièces (accords de création et d'ouverture, NIU et son certificat) ;
-   - avis : note obligatoire, commentaire d'au moins 10 caractères, confirmation d'avoir suivi une formation ;
+   - avis : note obligatoire, commentaire d'au moins 10 caractères ;
    - mot de passe (paramètres) : 8 caractères, une majuscule, un chiffre, un caractère spécial.
 6. **Champs** : les blocs de `src/shared/blocs/Formulaire.tsx` (`Champ`, `ChampTexte` 48 px, `ChampTelephone` +237, `ChampMotDePasse`, `JaugeMotDePasse`, `CaseACocher`, `ListeDeroulante`, `Encadre`, `BarreEtapes`, `PieceAJoindre`) et les briques shadcn (`Input`, `Textarea`, `Select…`, `RadioGroup…`, `Switch`). Lieu : `ChampsLieu` (région → département → arrondissement → quartier). Accords : `ListeAccords`, `ChampsAccord`. Astérisque rouge si obligatoire, « (facultatif) » quand le canevas l'écrit.
 7. **Dates saisies** : champ `type="date"` (valeur « 2026-11-15 ») ; affichage avec `formaterDate` (voir [dates-et-nombres.md](dates-et-nombres.md)).

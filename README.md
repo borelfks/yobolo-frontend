@@ -110,7 +110,7 @@ src/
 ├── i18n/                index.ts, i18next.d.ts
 └── assets/              polices, logo
 
-public/                  images/maquette/ (photos découpées), videos/, icons/, favicon, site.webmanifest
+public/                  images/maquette/ (photos découpées), icons/, favicon, site.webmanifest
 scripts/check-i18n.mjs   vérification des clés de traduction
 docs/                    cahier des charges, design, décisions
 .claude/rules/           règles détaillées pour coder

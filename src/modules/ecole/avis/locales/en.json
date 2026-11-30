@@ -24,28 +24,10 @@
       "tresBien": "Very good",
       "excellent": "Excellent"
     },
-    "criteresTitre": "Rate the following points",
-    "facultatif": "(optional)",
-    "criteres": {
-      "qualiteFormation": "Quality of training",
-      "competenceMoniteurs": "Instructors’ skills",
-      "organisationPlanning": "Organisation & schedule",
-      "infrastructuresVehicules": "Facilities & vehicles",
-      "accueilAccompagnement": "Welcome & support",
-      "qualiteEnseignements": "Quality of teaching",
-      "competenceEnseignants": "Teachers’ skills",
-      "organisationAdministration": "Organisation & administration",
-      "infrastructuresEquipements": "Facilities & equipment",
-      "insertionPro": "Employability"
-    },
     "commentaire": "Your comment",
     "placeholder": {
       "autoEcole": "Briefly describe your experience (e.g. quality of training, instructors, organisation, vehicles, etc.).",
       "ecole": "Briefly describe your experience (e.g. quality of training, teachers, organisation, equipment, etc.)."
-    },
-    "confirm": {
-      "autoEcole": "I confirm that I trained at this driving school.",
-      "ecole": "I confirm that I trained at this institution."
     },
     "annuler": "Cancel",
     "publier": "Publish my review",
@@ -63,8 +45,6 @@
     "aLInstant": "Just now",
     "toasts": {
       "tropCourt": "Your comment must be at least 10 characters long.",
-      "confirmAutoEcole": "Please confirm that you trained at this driving school.",
-      "confirmEcole": "Please confirm that you trained at this institution.",
       "merci": "Thank you! Your review will be published once checked by YIBOLO.",
       "echec": "Your review could not be saved. Try again.",
       "note": "Choose a rating from 1 to 5 stars."

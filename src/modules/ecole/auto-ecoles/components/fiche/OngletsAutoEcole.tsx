@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { usePermisCatalogue, usePhotosAutoEcole, useSessions, useVideos } from '@/data/hooks'
+import { usePermisCatalogue, usePhotosAutoEcole, useSessions } from '@/data/hooks'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/shadcn/table'
@@ -10,7 +10,7 @@ import type { AutoEcole, PermisCode } from '@/shared/types'
 import { fcfa } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
-import { TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { TuilePhoto } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { ListeCoches } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { includedKeys, permisDe, sessionDays, sessionDuration, sessionHours, tipKeys, TYPES_FORMATION, type TypeFormation } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 import { demoDate } from '@/shared/utils/dates'
@@ -268,16 +268,13 @@ export function PlanningAutoEcole({ a }: { a: AutoEcole }) {
 
 /* --- 5. Galerie ------------------------------------------------------------- */
 
-/** Onglet « Galerie » : photos puis vidéos, ouvertes dans la visionneuse. */
+/** Onglet « Galerie » : les photos de l'auto-école, ouvertes dans la visionneuse. */
 export function GalerieAutoEcole({ a }: { a: AutoEcole }) {
   const { t } = useTranslation('driving-schools')
   const photos = usePhotosAutoEcole(a.id, 'galerie')
-  const videos = useVideos('auto-ecole', a.id, 'galerie')
   const [vue, setVue] = useState<number | null>(null)
-  // Une seule visionneuse : les photos, puis les vidéos, dans l'ordre affiché.
   const medias: MediaVisionneuse[] = [
     ...photos.map((p, i) => ({ src: p.image, alt: t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 }) })),
-    ...videos.map((v) => ({ src: v.src, poster: v.poster, video: true, alt: v.titre })),
   ]
   return (
     <Carte>
@@ -288,25 +285,13 @@ export function GalerieAutoEcole({ a }: { a: AutoEcole }) {
       ) : (
         <>
           <b className="text-meta text-foreground">
-            {t('profile.gallery.photos', { count: photos.length })} · {t('profile.gallery.videos', { count: videos.length })}
+            {t('profile.gallery.photos', { count: photos.length })}
           </b>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {photos.map((p, i) => (
               <TuilePhoto key={p.id} src={p.image} libelle={t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 })} onClick={() => setVue(i)} className="h-[120px] sm:h-[140px]" />
             ))}
           </div>
-          {videos.length > 0 && (
-            <>
-              <TitreCarte niveau={3} className="mt-1">
-                {t('profile.gallery.videosTitre')}
-              </TitreCarte>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {videos.map((v, i) => (
-                  <TuileVideo key={v.id} poster={v.poster} titre={v.titre} onClick={() => setVue(photos.length + i)} className="h-[120px] sm:h-[140px]" />
-                ))}
-              </div>
-            </>
-          )}
         </>
       )}
       <VisionneuseMedias medias={medias} index={vue} onClose={() => setVue(null)} />

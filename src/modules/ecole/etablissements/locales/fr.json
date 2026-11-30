@@ -337,13 +337,6 @@
           "quand": "À l’instant"
         }
       }
-    },
-    "galerie": {
-      "title": "Galerie de l’établissement",
-      "intro": "Découvrez en images notre campus, nos infrastructures et la vie étudiante.",
-      "all": "Toutes les photos",
-      "videoAlt": "Vidéo de présentation",
-      "medias": "Photos et vidéos de l’établissement ({{count}})"
     }
   },
   "formationDetail": {

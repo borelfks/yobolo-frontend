@@ -12,16 +12,13 @@ import type {
   AccordEtablissement,
   ElementNomenclature,
   SignalementAvis,
-  Video,
   ActiviteSecurite,
   Evenement,
   FormationPopulaire,
   MediaEtablissement,
   PhotoAutoEcole,
   Actualite,
-  Album,
   Compte,
-  CritereAvis,
   DiplomeType,
   Domaine,
   NotificationPro,
@@ -88,10 +85,8 @@ export type Collections = {
   quartiers: Quartier
   departements: Departement
   arrondissements: Arrondissement
-  albums: Album
   programme: SemestreProgramme
   permis: PermisInfo
-  criteresAvis: CritereAvis
   roles: RolePro
   notifications: NotificationPro
   activiteSecurite: ActiviteSecurite
@@ -110,7 +105,6 @@ export type Collections = {
   piecesEtablissement: PieceEtablissement
   accordsEtablissement: AccordEtablissement
   nomenclatureFormations: ElementNomenclature
-  videos: Video
   notificationsCompte: NotificationCompte
   demandesAssistance: DemandeAssistance
   messagesAssistance: MessageAssistance
@@ -150,10 +144,8 @@ export const COLLECTIONS = [
   'quartiers',
   'departements',
   'arrondissements',
-  'albums',
   'programme',
   'permis',
-  'criteresAvis',
   'roles',
   'notifications',
   'activiteSecurite',
@@ -171,7 +163,6 @@ export const COLLECTIONS = [
   'piecesEtablissement',
   'accordsEtablissement',
   'nomenclatureFormations',
-  'videos',
   'notificationsCompte',
   'demandesAssistance',
   'messagesAssistance',

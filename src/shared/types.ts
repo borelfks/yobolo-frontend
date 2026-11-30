@@ -89,7 +89,8 @@ export type Formation = {
 /** Les trois types d'école qui partagent le même gabarit (IPES, CFP, Autres). */
 export type TypeSlug = 'ipes' | 'cfp' | 'autres'
 
-export type Avis = { id: string; nom: string; role: string; note: number; date: string; texte: string; utile: number; avatar: string }
+/** Un avis : `le` est sa date (ISO), affichée « il y a 3 jours », « hier »… au moment où on la lit. */
+export type Avis = { id: string; nom: string; role: string; note: number; le: string; texte: string; utile: number; avatar: string }
 
 /* --- Auto-écoles et permis ------------------------------------------------- */
 
@@ -262,11 +263,10 @@ export type AvisAutoEcole = {
   autoEcoleId: string
   /** Le compte qui l'a écrit (Mon espace › Mes avis). */
   compteId?: string
-  /** Notes par critère (dans l'ordre de la table `criteresAvis`), quand l'auteur les a données. */
-  criteres?: number[]
   reponse?: ReponseAvis
   nom: string
-  date: string
+  /** Sa date (ISO). */
+  le: string
   note: number
   texte: string
   avatar: string
@@ -377,12 +377,9 @@ export type Arrondissement = { id: string; departement: string; nom: string; vil
 /** Un lieu saisi avec la sélection géographique ; la ville se déduit de l'arrondissement. */
 export type Lieu = { region: string; departement: string; arrondissement: string; quartier: string }
 /** Un album de la galerie d'un établissement (une photo). */
-export type Album = { id: string; etablissementId: string; nom: string; image: string }
 /** Un semestre du programme d'une formation. */
 export type SemestreProgramme = { id: string; formationId: string; annee: string; semestre: string; ue: string[]; heures: number }
 export type PermisInfo = Permis & { id: PermisCode }
-/** Un critère d'avis d'auto-école ; sa note est la moyenne de celles des avis (calculée). */
-export type CritereAvis = { id: string; nom: string }
 export type RolePro = { id: string; nom: string; description: string }
 export type NotificationPro = { id: string; /** L'établissement destinataire (absent : tous, comme celles de la maquette). */ etablissementId?: string; type: string; titre: string; texte: string; date: string; lu: boolean }
 /** Un événement de sécurité d'un compte (connexion, tentative échouée, mot de passe changé). */
@@ -406,7 +403,8 @@ export type Evenement = {
   /** Quand (ISO). */
   le: string
 }
-export type MediaEtablissement = { id: string; etablissementId: string; src: string; video: boolean }
+/** Une photo ou une vidéo de la galerie d'un établissement (Profil › Médias) ; `titre` : son nom, affiché sur la galerie. */
+export type MediaEtablissement = { id: string; etablissementId: string; src: string; video: boolean; titre?: string }
 export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string; diplome: string; image: string; formationId: string }
 export type PhotoAutoEcole = { id: string; autoEcoleId: string; usage: 'apercu' | 'galerie'; image: string }
 
@@ -478,7 +476,6 @@ export type ElementNomenclature = { id: string; niveau: NiveauNomenclature; nom:
 
 export type AccordEtablissement = { id: string; etablissementId: string; nature: NatureAccord; autorite: string; numero: string; delivreLe: string; expireLe?: string; fichierId?: string; nomFichier?: string; taille?: string }
 /** Une vidéo (présentation ou galerie) d'un établissement ou d'une auto-école ; `cibleId` '*' : pour tous. */
-export type Video = { id: string; cible: 'etablissement' | 'auto-ecole'; cibleId: string; usage: 'presentation' | 'galerie'; titre: string; poster: string; src: string }
 /** Une notification de la cloche pour un compte. */
 export type NotificationCompte = { id: string; compteId: string; type: SujetNotification; titre: string; texte: string; quand: string; lu: boolean; /** La page qu'elle ouvre (sinon : celle de son sujet). */ vers?: string }
 

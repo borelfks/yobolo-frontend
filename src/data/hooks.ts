@@ -240,11 +240,6 @@ export function useDecoupage() {
 }
 
 /** Les albums de la galerie d'un établissement : une photo chacun (celle qui s'affiche). */
-export function useAlbums(etablissementId: string) {
-  return useCollection('albums')
-    .filter((a) => a.etablissementId === etablissementId)
-    .map((a) => ({ ...a, count: 1 }))
-}
 
 /** Le programme (semestres) d'une formation : vide tant que l'établissement ne l'a pas donné. */
 export function useProgramme(formationId: string) {
@@ -413,9 +408,6 @@ export function useAccords(etablissementId: string) {
 }
 
 /** Les vidéos d'un établissement ou d'une auto-école (celles « pour tous » comprises). */
-export function useVideos(cible: 'etablissement' | 'auto-ecole', cibleId: string, usage?: 'galerie') {
-  return useCollection('videos').filter((v) => v.cible === cible && (v.cibleId === cibleId || v.cibleId === POUR_TOUS) && (!usage || v.usage === usage))
-}
 
 export function useNotificationsCompte(compteId: string | undefined) {
   // Préinscription masquée (demande du porteur du projet, 2026-11-25) : ses notifications ne s'affichent plus.

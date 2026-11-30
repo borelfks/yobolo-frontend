@@ -119,7 +119,7 @@ En-tête : couverture, logo, nom, type et lieu, « Établissement vérifié », 
 | **Formations** | `formations` | formations publiées, filtres par diplôme et cours |
 | **Informations** | `informations` | présentation, conditions d'admission, calendrier, actualités, documents à télécharger, FAQ, contact et localisation |
 | **Avis** | `avis` | résumé des notes (sans filtre par profil), avis triés (Les plus récents, Les mieux notés), sans rôle ni « Avis utile », réponse de l'établissement, « Donner mon avis » |
-| **Galerie** | `galerie` | vidéos, albums et médias ajoutés, dans la visionneuse |
+| **Galerie** | `galerie` | photos et vidéos déposées par l'école (Profil › Médias), avec leur titre, dans la visionneuse |
 
 ### 7.4 Formation — `/ecoles/formations/:id/:onglet?`
 En-tête (photo, établissement, nom, diplôme, cours, rentrée), onglets **Détails** · **Programme** (`programme`) · **Conditions d'admission** (`admission`) · **Débouchés** (`debouches`) ; à droite : l'établissement, prochaine rentrée, autres formations. Plus aucune mention des frais (décision du 2026-11-27).
@@ -145,7 +145,7 @@ Un seul prix par permis (table `permis`), partout (décision du 2026-11-28).
 Gabarit des fiches (pas de planche dans le canevas) : « Permis B – Véhicule léger », l'auto-école, durée, âge minimum, prix ; Ajouter aux favoris, Partager. Onglets **Aperçu** (présentation, programme, conditions) · **Programme** · **Conditions** · **Tarifs** · **Planning** ; à droite : le prix et ce qu'il comprend, Contact & accès. Un permis que l'auto-école ne propose pas ramène à son onglet Formations & Permis.
 
 ### 7.8 Avis
-« Donner mon avis » ouvre une fenêtre : note globale (1 à 5), notes par critère facultatives, commentaire d'au moins 10 caractères, confirmation d'avoir suivi une formation. L'avis s'enregistre et s'affiche en tête ; message « Merci ! Votre avis sera publié après vérification par YIBOLO. ». L'établissement connecté répond aux avis de sa fiche.
+« Donner mon avis » ouvre une fenêtre : note globale (1 à 5), commentaire d'au moins 10 caractères. L'avis s'enregistre et s'affiche en tête ; message « Merci ! Votre avis sera publié après vérification par YIBOLO. ». L'établissement connecté répond aux avis de sa fiche.
 
 ### 7.9 Favoris — `/favoris`
 Le cœur (vignettes) et « Ajouter aux favoris » (fiches) ajoutent ou retirent un favori ; dossiers Mes formations, Mes établissements, À comparer. La page « Mes favoris » (personne physique) : filtres Tous · Formations · Établissements avec leur nombre, retirer, tout supprimer.

@@ -12,6 +12,7 @@ import { cn } from '@/shared/utils/cn'
 import type { Etablissement, MediaEtablissement } from '@/shared/types'
 import { BoutonFichier, CartePro, MenuPlus } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { Button } from '@/shared/shadcn/button'
+import { Input } from '@/shared/shadcn/input'
 
 type Filtre = 'toutes' | 'photos' | 'videos'
 
@@ -96,26 +97,29 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
         ) : (
           <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
             {montres.map((m) => (
-              <li key={m.id} className="relative overflow-hidden rounded-md bg-foreground">
-                <button type="button" onClick={() => setVue(m)} aria-label={t(m.video ? 'voirVideo' : 'voirPhoto')} className="block w-full cursor-pointer">
-                  {m.video ? <video src={m.src} muted className="h-[130px] w-full object-cover opacity-85 lg:h-[140px]" /> : <img src={m.src} alt="" className={cn('h-[130px] w-full object-cover lg:h-[140px]', m.video && 'opacity-85')} />}
-                  {m.video && (
-                    <span className="absolute inset-0 grid place-items-center" aria-hidden>
-                      <span className="grid size-10 place-items-center rounded-full bg-card text-primary">
-                        <Play className="size-[18px] fill-current" />
+              <li key={m.id} className="flex min-w-0 flex-col gap-1.5">
+                <div className="relative overflow-hidden rounded-md bg-foreground">
+                  <button type="button" onClick={() => setVue(m)} aria-label={t(m.video ? 'voirVideo' : 'voirPhoto')} className="block w-full cursor-pointer">
+                    {m.video ? <video src={m.src} muted className="h-[130px] w-full object-cover opacity-85 lg:h-[140px]" /> : <img src={m.src} alt="" className={cn('h-[130px] w-full object-cover lg:h-[140px]', m.video && 'opacity-85')} />}
+                    {m.video && (
+                      <span className="absolute inset-0 grid place-items-center" aria-hidden>
+                        <span className="grid size-10 place-items-center rounded-full bg-card text-primary">
+                          <Play className="size-[18px] fill-current" />
+                        </span>
                       </span>
-                    </span>
-                  )}
-                </button>
-                <span className="absolute top-2 left-2 rounded-full bg-foreground/80 px-2 py-0.5 text-legende font-bold text-white">{t(m.video ? 'video' : 'photo')}</span>
-                <MenuPlus
-                  label={t('options')}
-                  className="absolute top-1.5 right-1.5 size-8 bg-card text-foreground hover:bg-card"
-                  actions={[
-                    { label: t('voir'), onSelect: () => setVue(m) },
-                    { label: t('supprimer'), danger: true, onSelect: async () => { await data.remove('medias', m.id); toast.success(t('supprime')) } },
-                  ]}
-                />
+                    )}
+                  </button>
+                  <span className="absolute top-2 left-2 rounded-full bg-foreground/80 px-2 py-0.5 text-legende font-bold text-white">{t(m.video ? 'video' : 'photo')}</span>
+                  <MenuPlus
+                    label={t('options')}
+                    className="absolute top-1.5 right-1.5 size-8 bg-card text-foreground hover:bg-card"
+                    actions={[
+                      { label: t('voir'), onSelect: () => setVue(m) },
+                      { label: t('supprimer'), danger: true, onSelect: async () => { await data.remove('medias', m.id); toast.success(t('supprime')) } },
+                    ]}
+                  />
+                </div>
+                <TitreMedia media={m} />
               </li>
             ))}
           </ul>
@@ -135,5 +139,27 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
         </DialogContent>
       </Dialog>
     </>
+  )
+}
+
+/** Le titre d'une photo ou d'une vidéo, affiché sur la galerie de la fiche ; enregistré en quittant le champ. */
+function TitreMedia({ media }: { media: MediaEtablissement }) {
+  const { t } = useTranslation('pro', { keyPrefix: 'profil.medias' })
+  const enregistrer = async (valeur: string) => {
+    const titre = valeur.trim()
+    if (titre === (media.titre ?? '')) return
+    await data.update('medias', media.id, { titre })
+    toast.success(t('titreEnregistre'))
+  }
+  return (
+    <Input
+      defaultValue={media.titre ?? ''}
+      placeholder={t('titrePlaceholder')}
+      aria-label={t('titreMedia')}
+      maxLength={60}
+      className="h-9 text-meta"
+      onBlur={(e) => void enregistrer(e.target.value)}
+      onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+    />
   )
 }
