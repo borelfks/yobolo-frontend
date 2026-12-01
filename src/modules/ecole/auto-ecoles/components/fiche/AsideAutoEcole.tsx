@@ -20,8 +20,8 @@ export function ListeCoches({ elements, className }: { elements: ReactNode[]; cl
   )
 }
 
-/** « Contact & accès » : adresse, téléphone, e-mail, site, puis Appeler et Voir sur la carte. */
-export function ContactAutoEcole({ a }: { a: AutoEcole }) {
+/** « Contact & accès » : adresse, téléphone, e-mail, site, puis Appeler et Voir sur la carte (pas dans l'aperçu de sa propre page). */
+export function ContactAutoEcole({ a, apercu = false }: { a: AutoEcole; apercu?: boolean }) {
   const { t } = useTranslation('driving-schools')
   const adresse = [a.adresse, a.quartier, a.ville].filter(Boolean).join(', ')
   return (
@@ -31,6 +31,7 @@ export function ContactAutoEcole({ a }: { a: AutoEcole }) {
       <p className="text-sm text-foreground-soft">{a.telephone}</p>
       <p className="text-sm text-foreground-soft">{a.email}</p>
       {a.site && <p className="text-sm text-foreground-soft">{a.site}</p>}
+      {!apercu && (
       <div className="grid grid-cols-2 gap-2">
         <Button asChild className="px-3">
           <a href={lienTelephone(a.telephone)}>{t('profile.fiche.appeler')}</a>
@@ -41,6 +42,7 @@ export function ContactAutoEcole({ a }: { a: AutoEcole }) {
           </a>
         </Button>
       </div>
+      )}
     </Carte>
   )
 }

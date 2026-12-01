@@ -69,5 +69,22 @@
     "annuler": "Cancel",
     "envoyer": "Send report",
     "signalementEnvoye": "Thank you: the review has been reported to YIBOLO."
+  },
+  "reponse": {
+    "repondre": "Reply",
+    "modifier": "Edit reply",
+    "retirer": "Remove reply",
+    "libelle": "Your reply",
+    "exemple": "Thank the author, add some detail…",
+    "publier": "Publish reply",
+    "annuler": "Cancel",
+    "publiee": "Reply published",
+    "retiree": "Reply removed",
+    "tropCourte": "Write your reply.",
+    "notification": {
+      "titre": "Reply to your review",
+      "texte": "{{school}} replied to your review.",
+      "quand": "Just now"
+    }
   }
 }

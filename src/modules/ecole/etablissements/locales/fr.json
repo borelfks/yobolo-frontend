@@ -296,22 +296,7 @@
       "none": "Aucun avis pour ce profil pour le moment.",
       "useful": "Avis utile",
       "reply": {
-        "from": "Réponse de l’établissement",
-        "reply": "Répondre",
-        "edit": "Modifier la réponse",
-        "remove": "Retirer la réponse",
-        "label": "Votre réponse",
-        "placeholder": "Remerciez l’auteur, apportez une précision…",
-        "publish": "Publier la réponse",
-        "cancel": "Annuler",
-        "published": "Réponse publiée",
-        "removed": "Réponse retirée",
-        "tooShort": "Écrivez votre réponse.",
-        "notification": {
-          "titre": "Réponse à votre avis",
-          "texte": "{{school}} a répondu à votre avis.",
-          "quand": "À l’instant"
-        }
+        "from": "Réponse de l’établissement"
       }
     }
   },

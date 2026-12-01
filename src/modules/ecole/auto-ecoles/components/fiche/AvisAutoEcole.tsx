@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { useAvisAutoEcole, useRepartitionAutoEcole } from '@/data/hooks'
 import { ArticleAvis, AucunAvis, EnteteListeAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
 import { ActionsAvis, FenetreSignalement } from '@/modules/ecole/avis/components/ActionsAvis'
+import { ActionsReponse, FormulaireReponse } from '@/modules/ecole/avis/components/ReponseEcole'
+import { useReponseAvis } from '@/modules/ecole/avis/hooks/useReponseAvis'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
 import type { AutoEcole, AvisAutoEcole as Avis } from '@/shared/types'
 import { Carte } from '@/modules/ecole/etablissements/components/Bases'
@@ -25,14 +28,18 @@ export function AvisAutoEcole({ a }: { a: AutoEcole }) {
   const [donner, setDonner] = useState(false)
   const [signaler, setSignaler] = useState<string | null>(null)
   const [signales, setSignales] = useState<string[]>([])
+  const { account } = useSession()
+  // Sa propre page (aperçu) : pas de « Donner mon avis » ni d'Utile / Partager / Signaler ; « Répondre » à la place.
+  const maPage = account?.ecoleId === a.id
+  const ouvrirAvis = maPage ? undefined : () => setDonner(true)
   const liste = [...avis].sort((x, y) => (tri === 'mieuxNotes' ? y.note - x.note : y.le.localeCompare(x.le)))
   return (
     <Carte>
       {avis.length === 0 ? (
-        <AucunAvis texte={t('profile.reviews.invitation')} onDonner={() => setDonner(true)} />
+        <AucunAvis texte={t('profile.reviews.invitation')} onDonner={ouvrirAvis} />
       ) : (
         <>
-          <ResumeAvis note={a.note} nombre={t('profile.reviews.basedOn', { count: avis.length })} repartition={repartition} onDonner={() => setDonner(true)} />
+          <ResumeAvis note={a.note} nombre={t('profile.reviews.basedOn', { count: avis.length })} repartition={repartition} onDonner={ouvrirAvis} />
           <EnteteListeAvis
             titre={t('profile.reviews.title', { count: avis.length })}
             tri={
@@ -48,7 +55,7 @@ export function AvisAutoEcole({ a }: { a: AutoEcole }) {
             }
           />
           {liste.map((r) => (
-            <LigneAvis key={r.id} r={r} nom={a.nom} signale={signales.includes(r.id)} onSignaler={() => setSignaler(r.id)} />
+            <LigneAvis key={r.id} r={r} nom={a.nom} maPage={maPage} signale={signales.includes(r.id)} onSignaler={() => setSignaler(r.id)} />
           ))}
         </>
       )}
@@ -58,9 +65,10 @@ export function AvisAutoEcole({ a }: { a: AutoEcole }) {
   )
 }
 
-/** Un avis d'auto-école : Utile, Partager, Signaler ; puis la réponse de l'auto-école, s'il y en a une. */
-function LigneAvis({ r, nom, signale, onSignaler }: { r: Avis; nom: string; signale: boolean; onSignaler: () => void }) {
+/** Un avis d'auto-école : Utile, Partager, Signaler (Répondre pour l'auto-école sur sa page) ; puis sa réponse, s'il y en a une. */
+function LigneAvis({ r, nom, maPage, signale, onSignaler }: { r: Avis; nom: string; maPage: boolean; signale: boolean; onSignaler: () => void }) {
   const { t } = useTranslation('driving-schools')
+  const reponse = useReponseAvis(r, 'avisAutoEcoles', nom)
   return (
     <ArticleAvis
       avatar={r.avatar}
@@ -68,9 +76,10 @@ function LigneAvis({ r, nom, signale, onSignaler }: { r: Avis; nom: string; sign
       meta={quandAvis(r.le)}
       note={r.note}
       texte={r.texte}
-      actions={<ActionsAvis avisId={r.id} table="avisAutoEcoles" utile={r.utile ?? 0} titrePartage={nom} signale={signale} onSignaler={onSignaler} />}
+      actions={maPage ? <ActionsReponse reponse={reponse} /> : <ActionsAvis avisId={r.id} table="avisAutoEcoles" utile={r.utile ?? 0} titrePartage={nom} signale={signale} onSignaler={onSignaler} />}
     >
-      {r.reponse && <ReponseAvis titre={t('profile.reviews.replyFrom')} date={r.reponse.le} texte={r.reponse.texte} />}
+      {r.reponse && !reponse.ouverte && <ReponseAvis titre={t('profile.reviews.replyFrom')} date={r.reponse.le} texte={r.reponse.texte} />}
+      <FormulaireReponse reponse={reponse} />
     </ArticleAvis>
   )
 }

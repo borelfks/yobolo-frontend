@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Download, MessageCircle } from 'lucide-react'
 import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
 import { formationUrl } from '@/modules/ecole/etablissements/schoolLinks'
-import { useAvisEtablissement, useStatistiques } from '@/data/hooks'
+import { permisDe } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
+import { useAvisRecus, useStatistiques } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
@@ -49,19 +50,24 @@ export function Statistiques() {
 
 function Chiffres() {
   const { t } = useTranslation('pro', { keyPrefix: 'statistiques' })
+  const { t: td } = useTranslation('driving-schools')
   const { ecole, formations } = useMonEcole()
   const [jours, setJours] = useState<number>(30)
   // L'instant de référence, fixé à l'ouverture de la page.
   const [maintenant] = useState(() => Date.now())
   const stats = useStatistiques(ecole.id, jours, maintenant)
-  const sansReponse = useAvisEtablissement(ecole.id).filter((a) => !a.reponse).length
+  const sansReponse = useAvisRecus(ecole.id).filter((a) => !a.reponse).length
   const tendance = (x: number | null): Pick<Chiffre, 'detail' | 'ton'> => (x === null ? { detail: t('kpis.sansComparaison') } : { detail: t(x >= 0 ? 'kpis.hausse' : 'kpis.baisse', { n: Math.abs(x) }), ton: x >= 0 ? 'hausse' : 'baisse' })
   const parSemaine = jours > 31
   const points = stats.serie.map((p) => ({ date: parSemaine ? t('courbe.semaineDu', { date: formaterDate(new Date(p.le), 'jourMois') }) : formaterDate(new Date(p.le), 'jourMois'), vues: p.value }))
   const totalSources = stats.sources.reduce((s, x) => s + x.value, 0)
   const maxSource = Math.max(1, ...stats.sources.map((s) => s.value))
-  const top = formations
-    .map((f) => ({ f, vues: stats.vuesFormations[f.id] ?? 0 }))
+  // Les plus consultés : ses formations, ou ses permis pour une auto-école (vues de `<auto-école>:<code>`).
+  const autoEcole = ecole.type === 'Auto-école'
+  const consultes = autoEcole
+    ? permisDe({ permis: ecole.permis ?? [] }).map((c) => ({ id: c, nom: td('common.licenceTitle', { code: c, name: td(`permis.${c}.name`) }), to: ROUTES.license(ecole.id, c), vues: stats.vuesFormations[`${ecole.id}:${c}`] ?? 0 }))
+    : formations.map((f) => ({ id: f.id, nom: f.nom, to: formationUrl(f), vues: stats.vuesFormations[f.id] ?? 0 }))
+  const top = consultes
     .filter((x) => x.vues > 0)
     .sort((a, b) => b.vues - a.vues)
     .slice(0, 5)
@@ -95,10 +101,10 @@ function Chiffres() {
             ? vide(t('vides.sources'))
             : stats.sources.map((s) => <BarreRepartition key={s.id} nom={t(`sources.${s.id}`)} valeur={num(s.value)} part={t('pourcent', { n: Math.round((s.value / totalSources) * 100) })} relatif={(s.value / maxSource) * 100} />)}
         </CartePro>
-        <CartePro titre={t('top.titre')}>
-          {top.length === 0 ? vide(t('vides.top')) : top.map((x, i) => <LigneClassement key={x.f.id} rang={i + 1} nom={x.f.nom} vues={t('top.vues', { count: x.vues, n: num(x.vues) })} relatif={(x.vues / top[0]!.vues) * 100} to={formationUrl(x.f)} />)}
-          <Lien to={ROUTES.pro.trainings} className="text-sm font-bold text-primary no-underline hover:underline">
-            {t('top.toutes')}
+        <CartePro titre={autoEcole ? t('topPermis.titre') : t('top.titre')}>
+          {top.length === 0 ? vide(autoEcole ? t('topPermis.vide') : t('vides.top')) : top.map((x, i) => <LigneClassement key={x.id} rang={i + 1} nom={x.nom} vues={t('top.vues', { count: x.vues, n: num(x.vues) })} relatif={(x.vues / top[0]!.vues) * 100} to={x.to} />)}
+          <Lien to={autoEcole ? ROUTES.pro.permis : ROUTES.pro.trainings} className="text-sm font-bold text-primary no-underline hover:underline">
+            {autoEcole ? t('topPermis.tous') : t('top.toutes')}
           </Lien>
         </CartePro>
       </div>

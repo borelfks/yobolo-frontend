@@ -296,22 +296,7 @@
       "none": "No reviews for this profile yet.",
       "useful": "Helpful review",
       "reply": {
-        "from": "Reply from the institution",
-        "reply": "Reply",
-        "edit": "Edit reply",
-        "remove": "Remove reply",
-        "label": "Your reply",
-        "placeholder": "Thank the author, add some detail…",
-        "publish": "Publish reply",
-        "cancel": "Cancel",
-        "published": "Reply published",
-        "removed": "Reply removed",
-        "tooShort": "Write your reply.",
-        "notification": {
-          "titre": "Reply to your review",
-          "texte": "{{school}} replied to your review.",
-          "quand": "Just now"
-        }
+        "from": "Reply from the institution"
       }
     }
   },

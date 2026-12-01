@@ -28,7 +28,8 @@
       "actif": "Actif",
       "inactif": "Inactif",
       "enAttente": "En attente"
-    }
+    },
+    "agreee": "Auto-école agréée"
   },
   "roles": {
     "admin": {
@@ -66,7 +67,11 @@
       "avis": "Avis reçus",
       "avisDetail_one": "★ {{note}} · {{count}} sans réponse",
       "avisDetail_other": "★ {{note}} · {{count}} sans réponse",
-      "sansAvis": "Pas encore d’avis"
+      "sansAvis": "Pas encore d’avis",
+      "permis": "Permis proposés",
+      "sessions": "Sessions à venir",
+      "prochaine": "Prochaine : {{date}}",
+      "sansSession": "Aucune session prévue"
     },
     "aFaire": {
       "titre": "À faire",
@@ -78,12 +83,24 @@
         "titre_other": "{{count}} avis attendent votre réponse",
         "texte_one": "{{noms}} a donné son avis sur votre établissement.",
         "texte_other": "{{noms}} ont donné leur avis sur votre établissement.",
-        "action": "Répondre"
+        "action": "Répondre",
+        "texteAutoEcole_one": "{{noms}} a donné son avis sur votre auto-école.",
+        "texteAutoEcole_other": "{{noms}} ont donné leur avis sur votre auto-école."
       },
       "galerie": {
         "titre": "Ajoutez des photos à votre galerie",
         "texte": "Les établissements avec une galerie complète reçoivent plus de visites.",
         "action": "Ajouter"
+      },
+      "planning": {
+        "titre": "Aucune session à venir",
+        "texte": "Ajoutez vos prochaines sessions pour que les candidats puissent s’organiser.",
+        "action": "Ajouter"
+      },
+      "tarifs": {
+        "titre": "Indiquez le prix de vos permis",
+        "texte": "Chaque permis proposé affiche son prix sur votre page.",
+        "action": "Compléter"
       }
     },
     "completude": {
@@ -96,7 +113,9 @@
         "trainings": "Formations",
         "info": "Informations",
         "gallery": "Galerie",
-        "optimisation": "Optimisation"
+        "optimisation": "Optimisation",
+        "permis": "Permis & tarifs",
+        "planning": "Planning"
       },
       "faite": "(terminée)",
       "aFaire": "(à faire)",
@@ -114,6 +133,10 @@
           "nom": "Présentation",
           "texte": "Décrivez votre établissement"
         },
+        "description": {
+          "nom": "Présentation",
+          "texte": "Décrivez votre auto-école"
+        },
         "admission": {
           "nom": "Conditions d’admission",
           "texte": "Définissez les critères et pièces"
@@ -129,6 +152,18 @@
         "contact": {
           "nom": "Contact & localisation",
           "texte": "Vos coordonnées et adresse"
+        },
+        "tarifs": {
+          "nom": "Permis & tarifs",
+          "texte": "Vos permis et leurs prix"
+        },
+        "planning": {
+          "nom": "Planning",
+          "texte": "Vos prochaines sessions"
+        },
+        "agrement": {
+          "nom": "Agrément",
+          "texte": "Votre agrément du ministère des Transports"
         }
       }
     },
@@ -137,7 +172,11 @@
       "plus": "+{{count}}",
       "formations_one": "{{count}} formation",
       "formations_other": "{{count}} formations",
-      "rentree": "Rentrée le {{date}}"
+      "rentree": "Rentrée le {{date}}",
+      "permis_one": "{{count}} permis",
+      "permis_other": "{{count}} permis",
+      "listePermis": "Permis {{liste}}",
+      "session": "Prochaine session le {{date}}"
     },
     "rapides": {
       "titre": "Actions rapides",
@@ -146,8 +185,12 @@
       "avis": "Répondre aux avis ({{count}})",
       "infos": "Mettre à jour les informations",
       "actu": "Publier une actualité",
-      "stats": "Voir les statistiques"
-    }
+      "stats": "Voir les statistiques",
+      "session": "Ajouter une session",
+      "tarifs": "Mettre à jour les tarifs"
+    },
+    "sousTitreAutoEcole": "Gérez et actualisez toutes les informations de votre auto-école sur YIBOLO.",
+    "ajouterSession": "+ Ajouter une session"
   },
   "profil": {
     "titre": "Profil de l’établissement",
@@ -215,7 +258,10 @@
         "titre": "Chiffres clés (optionnel)",
         "formations": "Formations",
         "filieres": "Filières",
-        "aide": "Calculés à partir de vos formations : ils se mettent à jour tout seuls."
+        "aide": "Calculés à partir de vos formations : ils se mettent à jour tout seuls.",
+        "permis": "Permis proposés",
+        "sessions": "Sessions au planning",
+        "aideAutoEcole": "Calculés à partir de vos permis et de votre planning : ils se mettent à jour tout seuls."
       }
     },
     "coordonnees": {
@@ -755,6 +801,11 @@
       "sources": "Les sources s’afficheront dès les premières visites.",
       "top": "Aucune formation consultée sur cette période.",
       "activites": "Aucune activité aujourd’hui ni hier."
+    },
+    "topPermis": {
+      "titre": "Permis les plus consultés",
+      "tous": "Voir les permis & tarifs →",
+      "vide": "Aucun permis consulté sur cette période."
     }
   },
   "parametres": {

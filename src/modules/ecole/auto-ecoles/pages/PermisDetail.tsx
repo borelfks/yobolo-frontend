@@ -8,7 +8,9 @@ import type { PermisCode } from '@/shared/types'
 import { fcfa } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import { Ariane, BoutonFavori } from '@/modules/ecole/etablissements/components/Bases'
-import { BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { ContactAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { ConditionsPermis, PlanningPermis, PresentationPermis, PrixPermis, ProgrammePermis, TarifPermis } from '@/modules/ecole/auto-ecoles/components/permis/BlocsPermis'
 import { ONGLETS_PERMIS, prixDe, type OngletPermis } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
@@ -33,7 +35,11 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
   const { t } = useTranslation('driving-schools')
   const catalogue = usePermisCatalogue()
   const a = useAutoEcoles().find((x) => x.id === id)
+  const { account } = useSession()
+  // Une vue du permis, pour les statistiques de l'auto-école (pas la sienne).
+  useMesureALaVue(a && account?.ecoleId !== a.id ? { type: 'vueFormation', etablissementId: a.id, formationId: `${a.id}:${code}` } : null, `vue-${id}-${code}`)
   if (!a) return <MessagePage type="404" />
+  const apercu = account?.ecoleId === a.id
   // Un permis que l'auto-école ne propose pas : retour à sa fiche.
   if (!a.permis.includes(code as PermisCode)) return <Navigate to={ROUTES.drivingSchool(a.id, 'formations')} replace />
   const c = code as PermisCode
@@ -43,10 +49,11 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
   const nom = t('common.licenceTitle', { code: c, name: t(`permis.${c}.name`) })
   return (
     <>
+      {apercu && <BandeauApercu />}
       <Ariane
         items={[
-          { label: t('common.crumbs.school'), to: ROUTES.schools },
-          { label: t('common.crumbs.drivingSchools'), to: ROUTES.drivingSchools },
+          { label: t('common.crumbs.school'), to: apercu ? undefined : ROUTES.schools },
+          { label: t('common.crumbs.drivingSchools'), to: apercu ? undefined : ROUTES.drivingSchools },
           { label: a.nom, to: ROUTES.drivingSchool(a.id) },
           { label: t('common.licence', { code: c }) },
         ]}
@@ -65,10 +72,12 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
           </>
         }
         actions={
-          <>
-            <BoutonFavori id={`${a.id}:${c}`} kind="permis" />
-            <BoutonPartager titre={`${nom} · ${a.nom}`} />
-          </>
+          apercu ? undefined : (
+            <>
+              <BoutonFavori id={`${a.id}:${c}`} kind="permis" />
+              <BoutonPartager titre={`${nom} · ${a.nom}`} />
+            </>
+          )
         }
         onglets={[
           { to: lien(''), label: t('licence.tabs.overview'), fin: true },
@@ -82,7 +91,7 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
         aside={
           <>
             <PrixPermis code={c} prix={prixDe(a, c)} />
-            <ContactAutoEcole a={a} />
+            <ContactAutoEcole a={a} apercu={apercu} />
           </>
         }
       >

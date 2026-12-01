@@ -13,6 +13,7 @@ import { Lien } from '@/shared/ui/Lien'
 import type { SessionAutoEcole } from '@/shared/types'
 import { lireDateFrancaise } from '@/shared/utils/dates'
 import { ROUTES } from '@/shared/utils/routes'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { parDate } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 import { ecoleUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { CartePro, EntetePro, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
@@ -42,6 +43,17 @@ function Planning({ titre, sousTitre }: { titre: string; sousTitre: string }) {
   const sessions = parDate(useSessions(ecole.id))
   const permis = ecole.permis ?? []
   const [fenetre, setFenetre] = useState<{ session: SessionAutoEcole | null } | null>(null)
+  // « Ajouter une session » du tableau de bord arrive avec `?nouvelle=1`.
+  const [params, setParams] = useParametresRecherche()
+  const nouvelle = params.get('nouvelle') === '1' && permis.length > 0
+  const fermer = () => {
+    setFenetre(null)
+    if (nouvelle)
+      setParams((p) => {
+        p.delete('nouvelle')
+        return p
+      }, { replace: true })
+  }
   // Le jour, lu une fois : une session commencée avant est « passée ».
   const [aujourdhui] = useState(() => startOfDay(new Date()))
   const passee = (s: SessionAutoEcole) => (lireDateFrancaise(s.debut)?.getTime() ?? 0) < aujourdhui.getTime()
@@ -85,7 +97,7 @@ function Planning({ titre, sousTitre }: { titre: string; sousTitre: string }) {
           />
         </CartePro>
       )}
-      <FenetreSession open={fenetre !== null} autoEcoleId={ecole.id} permis={permis} session={fenetre?.session ?? null} onClose={() => setFenetre(null)} />
+      <FenetreSession open={fenetre !== null || nouvelle} autoEcoleId={ecole.id} permis={permis} session={fenetre?.session ?? null} onClose={fermer} />
     </div>
   )
 }

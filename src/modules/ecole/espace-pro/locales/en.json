@@ -28,7 +28,8 @@
       "actif": "Active",
       "inactif": "Inactive",
       "enAttente": "Pending"
-    }
+    },
+    "agreee": "Approved driving school"
   },
   "roles": {
     "admin": {
@@ -66,7 +67,11 @@
       "avis": "Reviews received",
       "avisDetail_one": "★ {{note}} · {{count}} unanswered",
       "avisDetail_other": "★ {{note}} · {{count}} unanswered",
-      "sansAvis": "No reviews yet"
+      "sansAvis": "No reviews yet",
+      "permis": "Licences offered",
+      "sessions": "Upcoming sessions",
+      "prochaine": "Next: {{date}}",
+      "sansSession": "No session planned"
     },
     "aFaire": {
       "titre": "To do",
@@ -78,12 +83,24 @@
         "titre_other": "{{count}} reviews await your reply",
         "texte_one": "{{noms}} reviewed your institution.",
         "texte_other": "{{noms}} reviewed your institution.",
-        "action": "Reply"
+        "action": "Reply",
+        "texteAutoEcole_one": "{{noms}} reviewed your driving school.",
+        "texteAutoEcole_other": "{{noms}} reviewed your driving school."
       },
       "galerie": {
         "titre": "Add photos to your gallery",
         "texte": "Institutions with a full gallery get more visits.",
         "action": "Add"
+      },
+      "planning": {
+        "titre": "No upcoming session",
+        "texte": "Add your next sessions so candidates can plan ahead.",
+        "action": "Add"
+      },
+      "tarifs": {
+        "titre": "Set the price of your licences",
+        "texte": "Each licence you offer shows its price on your page.",
+        "action": "Complete"
       }
     },
     "completude": {
@@ -96,7 +113,9 @@
         "trainings": "Programmes",
         "info": "Information",
         "gallery": "Gallery",
-        "optimisation": "Optimisation"
+        "optimisation": "Optimisation",
+        "permis": "Licences & prices",
+        "planning": "Schedule"
       },
       "faite": "(done)",
       "aFaire": "(to do)",
@@ -114,6 +133,10 @@
           "nom": "Overview",
           "texte": "Describe your institution"
         },
+        "description": {
+          "nom": "Overview",
+          "texte": "Describe your driving school"
+        },
         "admission": {
           "nom": "Admission requirements",
           "texte": "Set the criteria and documents"
@@ -129,6 +152,18 @@
         "contact": {
           "nom": "Contact & location",
           "texte": "Your contact details and address"
+        },
+        "tarifs": {
+          "nom": "Licences & prices",
+          "texte": "Your licences and their prices"
+        },
+        "planning": {
+          "nom": "Schedule",
+          "texte": "Your next sessions"
+        },
+        "agrement": {
+          "nom": "Approval",
+          "texte": "Your Ministry of Transport approval"
         }
       }
     },
@@ -137,7 +172,11 @@
       "plus": "+{{count}}",
       "formations_one": "{{count}} programme",
       "formations_other": "{{count}} programmes",
-      "rentree": "Intake on {{date}}"
+      "rentree": "Intake on {{date}}",
+      "permis_one": "{{count}} licence",
+      "permis_other": "{{count}} licences",
+      "listePermis": "Licences {{liste}}",
+      "session": "Next session on {{date}}"
     },
     "rapides": {
       "titre": "Quick actions",
@@ -146,8 +185,12 @@
       "avis": "Reply to reviews ({{count}})",
       "infos": "Update the information",
       "actu": "Publish a news item",
-      "stats": "View statistics"
-    }
+      "stats": "View statistics",
+      "session": "Add a session",
+      "tarifs": "Update prices"
+    },
+    "sousTitreAutoEcole": "Manage and update all your driving school’s information on YIBOLO.",
+    "ajouterSession": "+ Add a session"
   },
   "profil": {
     "titre": "Institution profile",
@@ -215,7 +258,10 @@
         "titre": "Key figures (optional)",
         "formations": "Programmes",
         "filieres": "Fields of study",
-        "aide": "Calculated from your programmes: they update automatically."
+        "aide": "Calculated from your programmes: they update automatically.",
+        "permis": "Licences offered",
+        "sessions": "Sessions in the schedule",
+        "aideAutoEcole": "Calculated from your licences and schedule: they update automatically."
       }
     },
     "coordonnees": {
@@ -755,6 +801,11 @@
       "sources": "Sources will appear after the first visits.",
       "top": "No programme viewed in this period.",
       "activites": "No activity today or yesterday."
+    },
+    "topPermis": {
+      "titre": "Most viewed licences",
+      "tous": "See licences & prices →",
+      "vide": "No licence viewed in this period."
     }
   },
   "parametres": {

@@ -69,5 +69,22 @@
     "annuler": "Annuler",
     "envoyer": "Envoyer le signalement",
     "signalementEnvoye": "Merci : l’avis a été signalé à YIBOLO."
+  },
+  "reponse": {
+    "repondre": "Répondre",
+    "modifier": "Modifier la réponse",
+    "retirer": "Retirer la réponse",
+    "libelle": "Votre réponse",
+    "exemple": "Remerciez l’auteur, apportez une précision…",
+    "publier": "Publier la réponse",
+    "annuler": "Annuler",
+    "publiee": "Réponse publiée",
+    "retiree": "Réponse retirée",
+    "tropCourte": "Écrivez votre réponse.",
+    "notification": {
+      "titre": "Réponse à votre avis",
+      "texte": "{{school}} a répondu à votre avis.",
+      "quand": "À l’instant"
+    }
   }
 }

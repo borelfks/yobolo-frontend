@@ -1,20 +1,16 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-import { data } from '@/data'
 import { useAvisEtablissement, useRepartitionEtablissement } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { ActionAvis, ArticleAvis, AucunAvis, EnteteListeAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
+import { ArticleAvis, AucunAvis, EnteteListeAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
 import { ActionsAvis, FenetreSignalement } from '@/modules/ecole/avis/components/ActionsAvis'
+import { ActionsReponse, FormulaireReponse } from '@/modules/ecole/avis/components/ReponseEcole'
+import { useReponseAvis } from '@/modules/ecole/avis/hooks/useReponseAvis'
 import { quandAvis } from '@/modules/ecole/avis/avisDates'
-import { Button } from '@/shared/shadcn/button'
-import { Textarea } from '@/shared/shadcn/textarea'
 import type { AvisEtablissement as Avis, Etablissement } from '@/shared/types'
-import { notifier } from '@/shared/utils/notifications'
 import { Carte } from '@/modules/ecole/etablissements/components/Bases'
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
-import { dateDesDonnees } from '@/shared/utils/dates'
 
 type Tri = 'recents' | 'mieuxNotes'
 
@@ -69,22 +65,7 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
 /** Un avis d'établissement : Utile, Partager, Signaler pour les visiteurs ; Répondre / Modifier / Retirer pour l'établissement sur sa page. */
 function LigneAvis({ a, ecole, peutRepondre, signale, onSignaler }: { a: Avis; ecole: string; peutRepondre: boolean; signale: boolean; onSignaler: () => void }) {
   const { t } = useTranslation('schools')
-  const [repondre, setRepondre] = useState(false)
-  const [texte, setTexte] = useState(a.reponse?.texte ?? '')
-  const publier = async () => {
-    if (texte.trim().length < 2) return void toast.error(t('ecoleProfil.avis.reply.tooShort'))
-    await data.update('avisEtablissements', a.id, { reponse: { texte: texte.trim(), le: dateDesDonnees() } })
-    // L'auteur de l'avis est prévenu, s'il a un compte (une première réponse seulement).
-    if (a.compteId && !a.reponse)
-      await notifier(a.compteId, { type: 'review', titre: t('ecoleProfil.avis.reply.notification.titre'), texte: t('ecoleProfil.avis.reply.notification.texte', { school: ecole }), quand: t('ecoleProfil.avis.reply.notification.quand'), vers: window.location.pathname })
-    setRepondre(false)
-    toast.success(t('ecoleProfil.avis.reply.published'))
-  }
-  const retirer = async () => {
-    await data.update('avisEtablissements', a.id, { reponse: undefined })
-    setTexte('')
-    toast.success(t('ecoleProfil.avis.reply.removed'))
-  }
+  const reponse = useReponseAvis(a, 'avisEtablissements', ecole)
   return (
     <ArticleAvis
       avatar={a.avatar}
@@ -92,43 +73,10 @@ function LigneAvis({ a, ecole, peutRepondre, signale, onSignaler }: { a: Avis; e
       meta={quandAvis(a.le)}
       note={a.note}
       texte={a.texte}
-      actions={
-        <>
-          {!peutRepondre && <ActionsAvis avisId={a.id} table="avisEtablissements" utile={a.utile ?? 0} titrePartage={ecole} signale={signale} onSignaler={onSignaler} />}
-          {peutRepondre && !repondre && (
-            <>
-              <ActionAvis onClick={() => setRepondre(true)}>{a.reponse ? t('ecoleProfil.avis.reply.edit') : t('ecoleProfil.avis.reply.reply')}</ActionAvis>
-              {a.reponse && (
-                <ActionAvis actif ton="destructive" onClick={() => void retirer()}>
-                  {t('ecoleProfil.avis.reply.remove')}
-                </ActionAvis>
-              )}
-            </>
-          )}
-        </>
-      }
+      actions={peutRepondre ? <ActionsReponse reponse={reponse} /> : <ActionsAvis avisId={a.id} table="avisEtablissements" utile={a.utile ?? 0} titrePartage={ecole} signale={signale} onSignaler={onSignaler} />}
     >
-      {a.reponse && !repondre && <ReponseAvis titre={t('ecoleProfil.avis.reply.from')} date={a.reponse.le} texte={a.reponse.texte} />}
-      {repondre && (
-        <div className="mt-1 flex flex-col gap-2">
-          <Textarea value={texte} onChange={(ev) => setTexte(ev.target.value)} rows={3} aria-label={t('ecoleProfil.avis.reply.label')} placeholder={t('ecoleProfil.avis.reply.placeholder')} className="min-h-[88px]" />
-          <div className="flex gap-2">
-            <Button size="md" onClick={() => void publier()}>
-              {t('ecoleProfil.avis.reply.publish')}
-            </Button>
-            <Button
-              size="md"
-              variant="outline"
-              onClick={() => {
-                setRepondre(false)
-                setTexte(a.reponse?.texte ?? '')
-              }}
-            >
-              {t('ecoleProfil.avis.reply.cancel')}
-            </Button>
-          </div>
-        </div>
-      )}
+      {a.reponse && !reponse.ouverte && <ReponseAvis titre={t('ecoleProfil.avis.reply.from')} date={a.reponse.le} texte={a.reponse.texte} />}
+      <FormulaireReponse reponse={reponse} />
     </ArticleAvis>
   )
 }

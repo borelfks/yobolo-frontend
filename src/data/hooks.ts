@@ -85,9 +85,14 @@ export function useEtablissements() {
 
 export function useEtablissement(id?: string) {
   const avis = useCollection('avisEtablissements')
+  const avisAE = useCollection('avisAutoEcoles')
   const formations = useCollection('formations')
   const all = useCollection('etablissements')
-  return avecChiffres(all.find((e) => e.id === id) ?? all[0]!, avis, formations)
+  const e = avecChiffres(all.find((x) => x.id === id) ?? all[0]!, avis, formations)
+  // Une auto-école : sa note et son nombre d'avis viennent de ses propres avis.
+  if (!estAutoEcole(e)) return e
+  const siens = avisAE.filter((a) => a.autoEcoleId === e.id)
+  return { ...e, note: moyenne(siens.map((a) => a.note)), avis: siens.length }
 }
 
 export function useFormations() {
@@ -106,6 +111,16 @@ export function useFormationsOf(etablissementId: string) {
 /** Les avis d'un établissement (les siens seulement : ses chiffres en sont tirés). */
 export function useAvisEtablissement(etablissementId: string) {
   return useCollection('avisEtablissements').filter((a) => a.etablissementId === etablissementId)
+}
+
+/**
+ * Les avis reçus par une école de l'espace pro, établissement ou auto-école
+ * (tableau de bord, statistiques) : l'essentiel de chacun.
+ */
+export function useAvisRecus(etablissementId: string) {
+  const etab = useCollection('avisEtablissements').filter((a) => a.etablissementId === etablissementId)
+  const ae = useCollection('avisAutoEcoles').filter((a) => a.autoEcoleId === etablissementId)
+  return [...etab, ...ae].map((a) => ({ id: a.id, nom: a.nom, note: a.note, le: a.le, reponse: a.reponse }))
 }
 
 /** Répartition des notes d'un établissement, tirée de ses avis. */
@@ -333,7 +348,7 @@ const heureDe = (x: number) => format(x, 'HH:mm')
  */
 export function useStatistiques(etablissementId: string, jours: number, maintenant: number) {
   const evenements = useEvenements(etablissementId)
-  const avis = useAvisEtablissement(etablissementId)
+  const avis = useAvisRecus(etablissementId)
   const debut = subDays(maintenant, jours).getTime()
   const vues = evenements.filter((e) => e.type === 'vue')
   const telechargements = evenements.filter((e) => e.type === 'telechargement')

@@ -9,7 +9,9 @@ import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
 import { Ariane, BoutonFavori, NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
-import { BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { ContactAutoEcole, PourquoiNousChoisir } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { AvisAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/AvisAutoEcole'
 import { ApercuAutoEcole, FormationsAutoEcole, GalerieAutoEcole, PlanningAutoEcole, TarifsAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/OngletsAutoEcole'
@@ -35,14 +37,20 @@ export function AutoEcoleProfil() {
 function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
   const { t } = useTranslation('driving-schools')
   const a = useAutoEcoles().find((x) => x.id === id)
+  const { account } = useSession()
+  // Une vue de la fiche, pour ses statistiques (pas celle de l'auto-école elle-même).
+  useMesureALaVue(a && account?.ecoleId !== a.id ? { type: 'vue', etablissementId: a.id } : null, `vue-${id}`)
   if (!a) return <MessagePage type="404" />
+  // Sa propre page, ouverte par « Voir ma page publique » : un aperçu sans actions.
+  const apercu = account?.ecoleId === a.id
   const base = ROUTES.drivingSchool(a.id)
   if (!(ONGLETS_AUTO_ECOLE as readonly string[]).includes(tab)) return <Navigate to={base} replace />
   const onglet = tab as OngletAutoEcole
   const lien = (o: OngletAutoEcole) => (o ? ROUTES.drivingSchool(a.id, o) : base)
   return (
     <>
-      <Ariane items={[{ label: t('common.crumbs.school'), to: ROUTES.schools }, { label: t('common.crumbs.drivingSchools'), to: ROUTES.drivingSchools }, { label: a.nom }]} />
+      {apercu && <BandeauApercu />}
+      <Ariane items={[{ label: t('common.crumbs.school'), to: apercu ? undefined : ROUTES.schools }, { label: t('common.crumbs.drivingSchools'), to: apercu ? undefined : ROUTES.drivingSchools }, { label: a.nom }]} />
       <EnteteFiche
         couverture={a.image}
         logo={a.logo}
@@ -62,13 +70,15 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
           </>
         }
         actions={
-          <>
-            <Button asChild>
-              <Lien to={`${lien(onglet)}#contact`}>{t('profile.fiche.contacter')}</Lien>
-            </Button>
-            <BoutonFavori id={a.id} kind="auto-ecole" />
-            <BoutonPartager titre={a.nom} />
-          </>
+          apercu ? undefined : (
+            <>
+              <Button asChild>
+                <Lien to={`${lien(onglet)}#contact`}>{t('profile.fiche.contacter')}</Lien>
+              </Button>
+              <BoutonFavori id={a.id} kind="auto-ecole" />
+              <BoutonPartager titre={a.nom} />
+            </>
+          )
         }
         onglets={[
           { to: base, label: t('profile.tabs.overview'), fin: true },
@@ -82,7 +92,7 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
       <GrilleFiche
         aside={
           <>
-            <ContactAutoEcole a={a} />
+            <ContactAutoEcole a={a} apercu={apercu} />
             <PourquoiNousChoisir atouts={a.atouts} />
           </>
         }

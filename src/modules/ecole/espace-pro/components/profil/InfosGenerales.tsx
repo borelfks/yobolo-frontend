@@ -6,6 +6,7 @@ import { Switch } from '@/shared/shadcn/switch'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { num } from '@/shared/utils/format'
+import { useSessions } from '@/data/hooks'
 import type { Etablissement } from '@/shared/types'
 import { CartePro, LigneReglage, ListeLibre } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { lireAtouts } from '@/modules/ecole/espace-pro/proData'
@@ -28,6 +29,9 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
   const description = form.texte('description', ecole.description)
   const publie = form.oui('publie', true)
   const filieres = usePrincipalesFilieres(ecole.id).length
+  // Une auto-école : pas de type à choisir ; ses chiffres sont ses permis et ses sessions.
+  const autoEcole = ecole.type === 'Auto-école'
+  const sessions = useSessions(ecole.id).length
   // Les points forts : autant que l'école veut, gardés en liste (texte JSON) dans le formulaire du profil.
   const atouts = lireAtouts(form.texte('atouts', JSON.stringify(ecole.atouts ?? [])))
   const changerAtouts = (liste: string[]) => form.changer('atouts', JSON.stringify(liste))
@@ -41,9 +45,11 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
           <Champ id={`${id}-sigle`} label={t('sigle')}>
             <Input id={`${id}-sigle`} value={form.texte('sigle', ecole.sigle)} onChange={(e) => form.changer('sigle', e.target.value)} />
           </Champ>
+          {!autoEcole && (
           <Champ id={`${id}-type`} label={t('type')} requis>
             <ListeDeroulante id={`${id}-type`} valeur={form.texte('type', ecole.type)} onChange={(v) => form.changer('type', v)} options={TYPES.map((x) => ({ value: x.value, label: t(`types.${x.cle}`) }))} />
           </Champ>
+          )}
           <Champ id={`${id}-annee`} label={t('annee')}>
             <ListeDeroulante id={`${id}-annee`} valeur={form.texte('anneeCreation', ecole.anneeCreation ?? '')} onChange={(v) => form.changer('anneeCreation', v)} placeholder={t('choisirAnnee')} options={ANNEES.map((a) => ({ value: a, label: a }))} />
           </Champ>
@@ -74,17 +80,23 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
       </CartePro>
       <CartePro titre={t('chiffres.titre')}>
         <div className="grid gap-3.5 lg:grid-cols-2">
-          {[
-            [t('chiffres.formations'), nbFormations],
-            [t('chiffres.filieres'), filieres],
-          ].map(([nom, n]) => (
+          {(autoEcole
+            ? [
+                [t('chiffres.permis'), (ecole.permis ?? []).length],
+                [t('chiffres.sessions'), sessions],
+              ]
+            : [
+                [t('chiffres.formations'), nbFormations],
+                [t('chiffres.filieres'), filieres],
+              ]
+          ).map(([nom, n]) => (
             <div key={nom} className="flex flex-col gap-0.5 rounded-md bg-muted px-3.5 py-3">
               <span className="text-xs font-medium text-muted-foreground">{nom}</span>
               <b className="text-2xl font-extrabold text-foreground">{num(Number(n))}</b>
             </div>
           ))}
         </div>
-        <span className="text-xs font-medium text-muted-foreground">{t('chiffres.aide')}</span>
+        <span className="text-xs font-medium text-muted-foreground">{autoEcole ? t('chiffres.aideAutoEcole') : t('chiffres.aide')}</span>
       </CartePro>
     </>
   )

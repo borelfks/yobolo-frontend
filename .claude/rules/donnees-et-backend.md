@@ -43,7 +43,7 @@
 - Aucun contenu « pour tous » (`etablissementId: '*'`) dans la base de départ : chaque fiche ne montre que ce qui lui appartient.
 
 ## Écrire une date dans la base
-- **Date relative dans les fausses données** : un champ `le` peut s'écrire « J-3 10:15 » (il y a 3 jours à 10 h 15) ; il devient une vraie date (ISO) au moment où le navigateur copie les données (`sources/fauxSource.ts`). C'est le cas des événements des statistiques (`evenements`, un an de vues pour l'IPC, le CFP du BTP et le Centre Linguistique) et des avis de départ : ils restent « récents » quel que soit le jour de la démonstration.
+- **Date relative dans les fausses données** : un champ `le` peut s'écrire « J-3 10:15 » (il y a 3 jours à 10 h 15) ; il devient une vraie date (ISO) au moment où le navigateur copie les données (`sources/fauxSource.ts`). C'est le cas des événements des statistiques (`evenements`, un an de vues pour l'IPC, le CFP du BTP, le Centre Linguistique et Conduite Plus ; une vue de permis a pour `formationId` `<auto-école>:<code>`) et des avis de départ : ils restent « récents » quel que soit le jour de la démonstration.
 - Horodatage technique (`le`, `envoyeeLe`…) : `new Date().toISOString()`.
 - Date lisible gardée dans une donnée (« 27 nov. 2026 ») : `dateDesDonnees()`, **toujours en français** (voir [dates-et-nombres.md](dates-et-nombres.md)).
 
