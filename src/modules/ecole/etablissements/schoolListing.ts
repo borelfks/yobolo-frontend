@@ -1,3 +1,4 @@
+import { lireDateFrancaise } from '@/shared/utils/dates'
 import type { FavoriteKind, Formation, PermisCode, TypeSlug } from '@/shared/types'
 
 /**
@@ -141,4 +142,12 @@ export function principalesFilieres(formations: Formation[], max = 5): string[] 
     if (nom) compte.set(nom, (compte.get(nom) ?? 0) + 1)
   }
   return [...compte.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, max).map(([nom]) => nom)
+}
+
+/** La prochaine rentrée des formations d'une école (à partir d'aujourd'hui) ; `undefined` s'il n'y en a pas. */
+export function prochaineRentree(formations: Formation[], aujourdhui: Date): Date | undefined {
+  return formations
+    .map((f) => (f.rentree ? lireDateFrancaise(f.rentree) : undefined))
+    .filter((d): d is Date => !!d && d >= aujourdhui)
+    .sort((x, y) => x.getTime() - y.getTime())[0]
 }

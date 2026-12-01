@@ -29,7 +29,7 @@ export function LogoEcole({ src, nom, alt, className }: { src?: string; nom: str
 export function VignetteEcole({ ecole: e }: { ecole: EcoleResumee }) {
   const { t } = useTranslation('schools')
   const auto = e.genre === 'auto'
-  const rentree = /^chaque/i.test(e.rentree) ? t('vignette.rentreeChaqueMois') : t('vignette.rentreeLe', { date: demoDate(e.rentree) })
+  const rentree = !e.rentree ? '' : /^chaque/i.test(e.rentree) ? t('vignette.rentreeChaqueMois') : t('vignette.rentreeLe', { date: demoDate(e.rentree) })
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-card-hover max-sm:h-[330px] motion-reduce:transition-none">
       <img src={e.image} alt="" className="h-[110px] w-full bg-border object-cover" />
@@ -50,8 +50,7 @@ export function VignetteEcole({ ecole: e }: { ecole: EcoleResumee }) {
         {!auto && <span className="text-meta text-muted-foreground max-sm:truncate">{resumeFilieres(e.filieres).join(' · ')}</span>}
         <span className="mt-auto border-t border-secondary pt-2 text-meta text-muted-foreground">
           <b className="text-foreground">{auto ? t('vignette.permis', { codes: e.permis.join(', ') }) : t('vignette.formations', { count: e.formations.length })}</b>
-          {' · '}
-          {auto ? t('vignette.depuis', { annee: e.creation }) : rentree}
+          {auto ? ` · ${t('vignette.depuis', { annee: e.creation })}` : rentree && ` · ${rentree}`}
         </span>
       </div>
     </article>

@@ -21,11 +21,11 @@ import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/c
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { TuileAlbum, TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
-import { principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
+import { prochaineRentree, principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
 import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { parseISO, startOfDay } from 'date-fns'
-import { demoDate, formaterDate, lireDateFrancaise } from '@/shared/utils/dates'
+import { demoDate, formaterDate } from '@/shared/utils/dates'
 
 /** Une ligne « clé : valeur » d'une carte (Informations clés). */
 function LigneCle({ cle, valeur }: { cle: string; valeur: string | number }) {
@@ -287,7 +287,7 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
   // Calendrier : la prochaine date limite d'inscription et la prochaine rentrée de ses formations.
   const prochaine = (dates: (Date | undefined)[]) => dates.filter((d): d is Date => !!d && d >= aujourdhui).sort((x, y) => x.getTime() - y.getTime())[0]
   const limite = prochaine(formations.map((f) => (f.dateLimite ? parseISO(f.dateLimite) : undefined)))
-  const rentree = prochaine(formations.map((f) => (f.rentree ? lireDateFrancaise(f.rentree) : undefined)))
+  const rentree = prochaineRentree(formations, aujourdhui)
   const aContact = visible.contacts || visible.adresse
 
   const sections: Section[] = [

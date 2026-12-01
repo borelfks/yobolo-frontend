@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { startOfDay } from 'date-fns'
 import { Trans, useTranslation } from 'react-i18next'
 import { BarChart3, ChevronRight, ImagePlus, Megaphone, MessageCircle, Pencil, Plus, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { Badge } from '@/shared/shadcn/badge'
@@ -10,6 +12,9 @@ import type { Etablissement } from '@/shared/types'
 import { CartePro, Pastille, type TonPastille } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { ETAPES_PROFIL, INFOS_A_GERER, type EtapeProfil, type InfoAGerer } from '@/modules/ecole/espace-pro/proStats'
 import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/usePrincipalesFilieres'
+import { prochaineRentree } from '@/modules/ecole/etablissements/schoolListing'
+import { useFormations } from '@/data/hooks'
+import { formaterDate } from '@/shared/utils/dates'
 
 /** Une tâche du bloc « À faire » : pastille, titre, texte, bouton. */
 export type Tache = { id: string; icone: LucideIcon; ton: TonPastille; titre: string; texte: string; action: string; to: string; principale?: boolean }
@@ -96,6 +101,9 @@ export function CarteInfos({ infos, liens }: { infos: Record<InfoAGerer, boolean
 export function ApercuPagePublique({ ecole, pagePublique }: { ecole: Etablissement; pagePublique: string }) {
   const { t } = useTranslation('pro')
   const filieres = usePrincipalesFilieres(ecole.id)
+  // La prochaine rentrée de ses formations (pas une date fixe).
+  const [aujourdhui] = useState(() => startOfDay(new Date()))
+  const rentree = prochaineRentree(useFormations().filter((f) => f.etablissementId === ecole.id), aujourdhui)
   return (
     <CartePro titre={t('tableau.apercu.titre')} serree>
       <Lien to={pagePublique} className="flex flex-col overflow-hidden rounded-lg border border-border text-foreground no-underline hover:shadow-card-hover">
@@ -119,7 +127,7 @@ export function ApercuPagePublique({ ecole, pagePublique }: { ecole: Etablisseme
           )}
           <span className="mt-1 border-t border-secondary pt-2 text-meta text-muted-foreground">
             <b className="text-foreground">{t('tableau.apercu.formations', { count: ecole.formations })}</b>
-            {ecole.rentree && ` · ${t('tableau.apercu.rentree', { date: ecole.rentree })}`}
+            {rentree && ` · ${t('tableau.apercu.rentree', { date: formaterDate(rentree, 'longueSimple') })}`}
           </span>
         </span>
       </Lien>
