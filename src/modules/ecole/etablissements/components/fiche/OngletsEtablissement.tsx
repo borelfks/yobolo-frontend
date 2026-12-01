@@ -22,6 +22,7 @@ import { TuileAlbum, TuilePhoto, TuileVideo } from '@/modules/ecole/etablissemen
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
+import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
 
 /** Une ligne « clé : valeur » d'une carte (Informations clés). */
@@ -265,7 +266,7 @@ const ATOUTS_INFOS = ['a1', 'a2', 'a3', 'a4'] as const
  * téléphone), leur sommaire, qui mène à chacune. `apercu` (sa propre page) :
  * sans « Voir sur la carte » ni « Télécharger ».
  */
-export function InformationsEtablissement({ e, formations, apercu = false }: { e: Etablissement; formations: Formation[]; apercu?: boolean }) {
+export function InformationsEtablissement({ e, formations, apercu = false, visible = { contacts: true, adresse: true, avis: true } }: { e: Etablissement; formations: Formation[]; apercu?: boolean; visible?: VisibiliteFiche }) {
   const { t } = useTranslation('schools')
   const cours = useCoursDe()
   const [section, setSection] = useState<Section>('presentation')
@@ -355,12 +356,13 @@ export function InformationsEtablissement({ e, formations, apercu = false }: { e
           'contact',
           <>
             <dl>
-              <LigneInfo cle={r('telephone')} valeur={e.telephone} />
-              <LigneInfo cle={r('email')} valeur={e.email} />
-              <LigneInfo cle={r('adresse')} valeur={e.adresse ?? `${e.quartier}, ${e.ville}`} />
+              {/* Contacts et adresse : seulement si l'établissement les montre (Paramètres › Préférences). */}
+              {visible.contacts && <LigneInfo cle={r('telephone')} valeur={e.telephone} />}
+              {visible.contacts && <LigneInfo cle={r('email')} valeur={e.email} />}
+              {visible.adresse && <LigneInfo cle={r('adresse')} valeur={e.adresse ?? `${e.quartier}, ${e.ville}`} />}
               <LigneInfo cle={r('horaires')} valeur={r('horairesValue')} />
             </dl>
-            {!apercu && (
+            {!apercu && visible.adresse && (
               <Button asChild variant="secondary" className="self-start">
                 <a href={lienCarte(e.adresse ?? e.quartier, e.ville)} target="_blank" rel="noreferrer">
                   {t('ecoleProfil.informations.seeOnMap')}

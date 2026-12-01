@@ -15,6 +15,7 @@ import { Ariane, BoutonFavori, Carte } from '@/modules/ecole/etablissements/comp
 import { BandeauApercu, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { AdmissionFormation, AsideFormation, DebouchesFormation, DetailsFormation, EtablissementDeFormation, FaitsFormation, ProgrammeFormation } from '@/modules/ecole/etablissements/components/formation/Formation'
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
+import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 import { demoDate } from '@/shared/utils/dates'
 
@@ -57,6 +58,8 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   useMesureALaVue(account?.ecoleId === e.id ? null : { type: 'vueFormation', etablissementId: e.id, formationId: f.id }, `formation-${f.id}`)
   // Une formation de sa propre page (aperçu) : sans Contacter ni favori.
   const apercu = account?.ecoleId === e.id
+  // Ses contacts masqués (Paramètres › Préférences) : pas de « Contacter l'établissement ».
+  const { contacts } = useVisibilite(e.id)
   const base = ROUTES.training(f.id)
   if (!(ONGLETS as readonly string[]).includes(tab)) return <Navigate to={base} replace />
   const onglet = tab as Onglet
@@ -71,7 +74,7 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
       {apercu && <BandeauApercu />}
       {/* Aperçu : pas de liens vers les annuaires ; le lien vers sa propre fiche reste. */}
       <Ariane items={[{ label: t('ui.ariane.ecole'), to: apercu ? undefined : ROUTES.schools }, ...(slug === 'auto-ecoles' ? [] : [{ label: typeNom, to: apercu ? undefined : ROUTES.schoolType(slug) }]), { label: e.sigle || e.nom, to: fiche }, { label: f.nom }]} />
-      <GrilleFiche aside={<AsideFormation f={f} e={e} infos={infos} autres={autres} contact={contact} fiche={fiche} apercu={apercu} />}>
+      <GrilleFiche aside={<AsideFormation f={f} e={e} infos={infos} autres={autres} contact={contacts ? contact : undefined} fiche={fiche} apercu={apercu} />}>
         <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
           <img src={f.photoEntete ?? f.image} alt="" className="h-[170px] w-full bg-border object-cover sm:h-[240px]" />
           <div className="flex flex-col gap-3 px-5 pt-[18px] pb-5">
@@ -87,9 +90,11 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
             <FaitsFormation f={f} />
             {!apercu && (
               <div className="flex flex-wrap gap-2 pt-1">
-                <Button asChild>
-                  <Lien to={contact}>{t('formationDetail.aside.contact')}</Lien>
-                </Button>
+                {contacts && (
+                  <Button asChild>
+                    <Lien to={contact}>{t('formationDetail.aside.contact')}</Lien>
+                  </Button>
+                )}
                 <BoutonFavori id={f.id} kind="formation" />
               </div>
             )}

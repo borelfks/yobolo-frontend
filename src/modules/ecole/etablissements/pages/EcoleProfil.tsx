@@ -13,6 +13,7 @@ import { ShieldCheck } from 'lucide-react'
 import { Ariane, BoutonFavori, NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
 import { AutresEtablissements, ContactEtablissement } from '@/modules/ecole/etablissements/components/fiche/AsideEtablissement'
 import { AvisEtablissement } from '@/modules/ecole/etablissements/components/fiche/AvisEtablissement'
+import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { ApercuEtablissement, FormationsEtablissement, GalerieEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
@@ -53,10 +54,13 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
   useMesureALaVue(account?.ecoleId === e.id ? null : { type: 'vue', etablissementId: e.id }, `vue-${e.id}`)
   // Sa propre page, ouverte par « Voir ma page publique » : un aperçu sans actions.
   const apercu = account?.ecoleId === e.id
+  // Ce que l'établissement montre (Paramètres › Préférences › Visibilité).
+  const visible = useVisibilite(e.id)
   const slug = slugOfType(e.type)
   if (slug === 'auto-ecoles') return <Navigate to={ROUTES.drivingSchool(e.id)} replace />
   const base = ROUTES.school(slug, e.id)
-  if (!(ONGLETS as readonly string[]).includes(tab)) return <Navigate to={base} replace />
+  // Un onglet inconnu, ou l'onglet Avis quand l'établissement ne montre pas ses avis : le premier onglet.
+  if (!(ONGLETS as readonly string[]).includes(tab) || (tab === 'avis' && !visible.avis)) return <Navigate to={base} replace />
   const onglet = tab as Onglet
   const resume = ecoles.find((x) => x.id === e.id)
   const formations = resume?.formations ?? []
@@ -82,16 +86,18 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
                 {t('ui.verifie')}
               </Badge>
             )}
-            <NoteCourte note={e.note} nbAvis={e.avis} />
+            {visible.avis && <NoteCourte note={e.note} nbAvis={e.avis} />}
             <span className="text-muted-foreground">{t('vignette.formations', { count: formations.length })}</span>
           </>
         }
         actions={
           apercu ? undefined : (
             <>
-              <Button asChild>
-                <Lien to={`${lien('informations')}#info-contact`}>{t('fiche.contacter')}</Lien>
-              </Button>
+              {visible.contacts && (
+                <Button asChild>
+                  <Lien to={`${lien('informations')}#info-contact`}>{t('fiche.contacter')}</Lien>
+                </Button>
+              )}
               <BoutonFavori id={e.id} kind="etablissement" />
               <BoutonPartager titre={e.nom} />
             </>
@@ -101,21 +107,21 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
           { to: base, label: t('fiche.onglets.apercu'), fin: true },
           { to: lien('formations'), label: t('fiche.onglets.formations', { n: formations.length }) },
           { to: lien('informations'), label: t('fiche.onglets.informations') },
-          { to: lien('avis'), label: t('fiche.onglets.avis', { n: e.avis }) },
+          ...(visible.avis ? [{ to: lien('avis'), label: t('fiche.onglets.avis', { n: e.avis }) }] : []),
           { to: lien('galerie'), label: t('fiche.onglets.galerie') },
         ]}
       />
       <GrilleFiche
         aside={
           <>
-            <ContactEtablissement e={e} apercu={apercu} />
+            {visible.contacts && <ContactEtablissement e={e} apercu={apercu} />}
             {!apercu && memeType.length > 1 && <AutresEtablissements type={slug} autres={memeType.filter((x) => x.id !== e.id).slice(0, 3)} total={memeType.length} />}
           </>
         }
       >
         {onglet === '' && <ApercuEtablissement e={e} formations={formations} ongletFormations={lien('formations')} />}
         {onglet === 'formations' && <FormationsEtablissement formations={formations} />}
-        {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} />}
+        {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} />}
         {onglet === 'avis' && <AvisEtablissement e={e} />}
         {onglet === 'galerie' && <GalerieEtablissement e={e} />}
       </GrilleFiche>

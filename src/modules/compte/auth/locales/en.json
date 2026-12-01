@@ -25,6 +25,11 @@
       "bouton": "Confirm and continue",
       "retour": "Back to sign in",
       "reprise": "Number confirmed. You still need to provide your institution’s documents."
+    },
+    "deuxFacteurs": {
+      "titre": "Sign-in code",
+      "texte": "Two-factor authentication is on for your institution. Enter the code sent by text.",
+      "bouton": "Confirm and sign in"
     }
   },
   "inscription": {

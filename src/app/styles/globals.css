@@ -122,3 +122,22 @@
     transition: none;
   }
 }
+
+/*
+ * Impression (« Exporter (PDF) » des statistiques) : seulement le contenu de
+ * la page, sans la barre du haut, le menu de l'espace pro, le pied de page ni
+ * la bulle d'aide. Un élément à ne pas imprimer porte `data-imprimer="non"`.
+ */
+@media print {
+  header,
+  footer,
+  [data-imprimer='non'] {
+    display: none !important;
+  }
+  body {
+    background: var(--color-card);
+  }
+  .app-cadre > div {
+    display: block;
+  }
+}

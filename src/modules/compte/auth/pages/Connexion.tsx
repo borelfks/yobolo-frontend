@@ -24,6 +24,13 @@ import { decrireAppareil } from '@/shared/utils/appareil'
 /** L'instant présent, en texte ISO (appelé hors du rendu). */
 const maintenant = () => new Date().toISOString()
 
+/** L'école du compte a activé la double authentification (espace pro › Paramètres › Sécurité) : un code est demandé à la connexion. */
+async function deuxFacteursActive(compte: Compte) {
+  if (!compte.ecoleId) return false
+  const reglages = (await data.list('parametres')).find((p) => p.id === compte.ecoleId)?.valeurs ?? {}
+  return reglages['securite.deuxFacteurs'] === true
+}
+
 /** Connexion (planches « Connexion — 1. Normale » et « 2. Identifiant ou mot de passe incorrect »). */
 export function Connexion() {
   const { t } = useTranslation('auth')
@@ -38,8 +45,9 @@ export function Connexion() {
   }
   // Coché par défaut, comme sur le canevas.
   const [retenir, setRetenir] = useState(true)
-  // Un compte dont le code reçu à l'inscription n'a jamais été saisi : on le redemande.
-  const [aConfirmer, setAConfirmer] = useState<Compte | null>(null)
+  // Un code à saisir avant d'entrer : le numéro jamais confirmé à l'inscription (`confirmer`),
+  // ou la double authentification de l'école (`deuxFacteurs`, Paramètres › Sécurité).
+  const [code, setCode] = useState<{ compte: Compte; raison: 'confirmer' | 'deuxFacteurs' } | null>(null)
   // Construit dans le composant : les messages suivent la langue.
   const schema = useMemo(
     () =>
@@ -67,7 +75,11 @@ export function Connexion() {
       return
     }
     if (compte.telephoneVerifie === false) {
-      setAConfirmer(compte)
+      setCode({ compte, raison: 'confirmer' })
+      return
+    }
+    if (await deuxFacteursActive(compte)) {
+      setCode({ compte, raison: 'deuxFacteurs' })
       return
     }
     await ouvrir(compte)
@@ -86,19 +98,20 @@ export function Connexion() {
     navigate({ href: retourDemande() ?? ROUTES.accueil })
   }
 
-  const numeroConfirme = async () => {
-    if (!aConfirmer) return
-    const confirme = await data.update('comptes', aConfirmer.id, { telephoneVerifie: true })
+  const codeBon = async () => {
+    if (!code) return
+    if (code.raison === 'deuxFacteurs') return void (await ouvrir(code.compte))
+    const confirme = await data.update('comptes', code.compte.id, { telephoneVerifie: true })
     if (confirme) await ouvrir(confirme)
   }
 
-  if (aConfirmer)
+  if (code)
     return (
       <AuthShell>
-        <TitreAuth titre={t('connexion.confirmer.titre')} texte={t('connexion.confirmer.texte')} />
+        <TitreAuth titre={t(`connexion.${code.raison}.titre`)} texte={t(`connexion.${code.raison}.texte`)} />
         <div className="mt-7 flex flex-col gap-4">
-          <VerificationCode telephone={aConfirmer.telephone} libelleBouton={t('connexion.confirmer.bouton')} onVerifie={numeroConfirme} />
-          <Button variant="outline" size="lg" className="h-[50px] w-full text-base" onClick={() => setAConfirmer(null)}>
+          <VerificationCode telephone={code.compte.telephone} libelleBouton={t(`connexion.${code.raison}.bouton`)} onVerifie={codeBon} />
+          <Button variant="outline" size="lg" className="h-[50px] w-full text-base" onClick={() => setCode(null)}>
             <ArrowLeft aria-hidden />
             {t('connexion.confirmer.retour')}
           </Button>

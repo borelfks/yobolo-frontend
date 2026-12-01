@@ -1,6 +1,6 @@
 import { addDays, format, isSameDay, startOfDay, subDays } from 'date-fns'
 import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Etablissement, Evenement, Formation, InscriptionAutoEcole, PermisCode, ProvenanceVisite, TypeSlug } from '@/shared/types'
-import { dateDeCreation, POUR_TOUS, useCollection } from './index'
+import { POUR_TOUS, useCollection } from './index'
 
 /**
  * Lectures par sujet, pour les écrans : toutes les données viennent de la
@@ -321,7 +321,7 @@ export function useStatistiques(etablissementId: string, jours: number, maintena
   // Activité d'aujourd'hui et d'hier : avis reçus et téléchargements réels.
   const jourDe = (x: number) => (isSameDay(x, maintenant) ? 'today' : isSameDay(x, subDays(maintenant, 1)) ? 'yesterday' : null)
   const recents = [
-    ...avis.flatMap((a) => (dateDeCreation(a.id) ? [{ id: 'reviews' as const, x: dateDeCreation(a.id)!.getTime() }] : [])),
+    ...avis.map((a) => ({ id: 'reviews' as const, x: new Date(a.le).getTime() })),
     ...telechargements.map((e) => ({ id: 'downloads' as const, x: instantDe(e) })),
   ]
   const activites: { id: 'reviews' | 'downloads'; jour: 'today' | 'yesterday'; count: number; heure: string }[] = []

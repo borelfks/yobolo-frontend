@@ -1,3 +1,5 @@
 [
-
+  {"id":"doc-ipc-brochure","etablissementId":"ipc","fichierId":"fichier-doc-ipc-brochure","nom":"Brochure des formations 2026-2027","type":"PDF","categorie":"Brochure","taille":"1 Ko","date":"12 sept. 2026","statut":"Publié"},
+  {"id":"doc-ipc-admission","etablissementId":"ipc","fichierId":"fichier-doc-ipc-admission","nom":"Conditions d’admission","type":"PDF","categorie":"Admission","taille":"1 Ko","date":"20 sept. 2026","statut":"Publié"},
+  {"id":"doc-ipc-calendrier","etablissementId":"ipc","fichierId":"fichier-doc-ipc-calendrier","nom":"Calendrier académique 2026-2027","type":"PDF","categorie":"Calendrier","taille":"1 Ko","date":"02 oct. 2026","statut":"Publié"}
 ]

@@ -36,13 +36,14 @@ export function ProLayout() {
       <Entete />
       <div className="mx-auto flex w-full max-w-pro flex-1 flex-col gap-2 pb-4 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:px-4 lg:pt-6 lg:pb-10">
         {/* Ordinateur : le menu dans une carte, qui reste visible au défilement. */}
-        <div className="sticky top-[84px] hidden overflow-hidden rounded-lg border border-border bg-card lg:block">
+        <div data-imprimer="non" className="sticky top-[84px] hidden overflow-hidden rounded-lg border border-border bg-card lg:block">
           <MenuPro />
         </div>
         {/* Téléphone : le bouton du menu, puis le tiroir. */}
         <Sheet open={ouvert} onOpenChange={setOuvert}>
           <SheetTrigger asChild>
             <Button
+              data-imprimer="non"
               variant="ghost"
               className="h-[52px] w-full justify-start gap-2.5 rounded-none border-b border-border bg-card px-4 text-ui text-foreground hover:bg-card lg:hidden"
             >

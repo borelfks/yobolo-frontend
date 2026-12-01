@@ -38,7 +38,8 @@ export function Securite() {
     { id: 'chiffre', ok: /\d/.test(nouveau) },
     { id: 'special', ok: /[^A-Za-z0-9]/.test(nouveau) },
   ] as const
-  const deuxFacteurs = reglages.oui('deuxFacteurs', true)
+  // Désactivée tant que l'école ne l'active pas ; activée, un code est demandé à chaque connexion.
+  const deuxFacteurs = reglages.oui('deuxFacteurs', false)
 
   const mettreAJour = async () => {
     if (!account) return

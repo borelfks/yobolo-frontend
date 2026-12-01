@@ -35,7 +35,7 @@ export function Statistiques() {
         titre={t('titre')}
         sousTitre={t('sousTitre')}
         actions={
-          <Button variant="outline" onClick={() => window.print()}>
+          <Button data-imprimer="non" variant="outline" onClick={() => window.print()}>
             {t('exporter')}
           </Button>
         }

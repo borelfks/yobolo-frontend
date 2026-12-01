@@ -25,6 +25,11 @@
       "bouton": "Confirmer et continuer",
       "retour": "Retour à la connexion",
       "reprise": "Numéro confirmé. Il reste à fournir les pièces de votre établissement."
+    },
+    "deuxFacteurs": {
+      "titre": "Code de connexion",
+      "texte": "La double authentification est activée pour votre établissement. Saisissez le code envoyé par SMS.",
+      "bouton": "Valider et entrer"
     }
   },
   "inscription": {

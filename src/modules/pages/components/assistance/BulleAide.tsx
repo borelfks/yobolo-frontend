@@ -26,6 +26,7 @@ export function BulleAide() {
 
   const bouton = (
     <Button
+      data-imprimer="non"
       aria-label={ouverte ? t('fermer') : t('ouvrir')}
       className="fixed right-4 bottom-4 z-40 size-14 rounded-full p-0 shadow-floating sm:right-6 sm:bottom-6 [&_svg]:size-6"
     >

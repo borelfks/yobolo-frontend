@@ -223,7 +223,7 @@ export function DebouchesFormation({ f }: { f: Formation }) {
 }
 
 /** La colonne de droite d'une formation : prochaine rentrée et date limite, l'établissement, ses autres formations (ces deux cartes : pas dans l'aperçu de sa propre page). */
-export function AsideFormation({ f, e, infos, autres, contact, fiche, apercu = false }: { f: Formation; e: Etablissement; infos: string; autres: Formation[]; contact: string; fiche: string; apercu?: boolean }) {
+export function AsideFormation({ f, e, infos, autres, contact, fiche, apercu = false }: { f: Formation; e: Etablissement; infos: string; autres: Formation[]; contact?: string; fiche: string; apercu?: boolean }) {
   const { t } = useTranslation('schools')
   return (
     <>
@@ -238,7 +238,7 @@ export function AsideFormation({ f, e, infos, autres, contact, fiche, apercu = f
             {t('formationDetail.aside.deadline')} <b className="text-right text-foreground">{formaterDate(f.dateLimite, 'moyenne')}</b>
           </div>
         )}
-        {!apercu && (
+        {!apercu && contact && (
           <Button asChild size="md">
             <Lien to={contact}>{t('formationDetail.aside.contact')}</Lien>
           </Button>
