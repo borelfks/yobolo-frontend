@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { Globe, Mail, MapPin, Phone, type LucideIcon } from 'lucide-react'
 import { useDecoupage } from '@/data/hooks'
 import { Input } from '@/shared/shadcn/input'
+import { CarteLieu } from '@/shared/blocs/CarteLieu'
 import { Champ, ChampTelephone, CaseACocher } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { villeDuLieu } from '@/shared/utils/geographie'
-import { lienCarte } from '@/shared/utils/liens'
 import type { Etablissement, Lieu } from '@/shared/types'
 import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { sansIndicatif, type ProfilForm } from '@/modules/ecole/espace-pro/proData'
@@ -78,15 +78,7 @@ export function Coordonnees({ form, ecole }: { form: ProfilForm; ecole: Etabliss
           </ul>
           <div className="flex flex-col gap-2">
             <b className="text-sm text-foreground">{t('apercu.plan')}</b>
-            <div role="img" aria-label={t('apercu.planAria', { lieu: `${ecole.quartier}, ${ecole.ville}` })} className="relative h-[180px] overflow-hidden rounded-md border border-border bg-success-wash bg-[linear-gradient(90deg,var(--color-card)_6px,transparent_6px),linear-gradient(0deg,var(--color-card)_6px,transparent_6px)] bg-[length:70px_54px]">
-              <MapPin className="absolute top-1/2 left-1/2 size-9 -translate-x-1/2 -translate-y-full fill-destructive text-card" aria-hidden />
-              <span className="absolute bottom-2.5 left-2.5 rounded-full bg-card px-2.5 py-1 text-xs font-bold text-foreground shadow-raised">
-                {ecole.sigle || ecole.nom} · {ecole.quartier}, {ecole.ville}
-              </span>
-            </div>
-            <a className="text-sm font-bold text-primary no-underline hover:underline" href={lienCarte(ecole.adresse, ecole.quartier, ecole.ville)} target="_blank" rel="noreferrer">
-              {t('apercu.googleMaps')}
-            </a>
+            <CarteLieu quartier={ecole.quartier} ville={ecole.ville} lieu={`${ecole.sigle || ecole.nom}, ${ecole.quartier}, ${ecole.ville}`} />
           </div>
         </div>
       </CartePro>

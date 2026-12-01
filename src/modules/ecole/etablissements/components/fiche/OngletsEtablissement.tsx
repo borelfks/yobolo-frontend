@@ -9,11 +9,11 @@ import { Button } from '@/shared/shadcn/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/shared/shadcn/dialog'
 import { Input } from '@/shared/shadcn/input'
 import { VisionneuseMedias, type MediaVisionneuse } from '@/shared/blocs/Visionneuse'
+import { CarteLieu } from '@/shared/blocs/CarteLieu'
 import { Lien } from '@/shared/ui/Lien'
 import type { Actualite as ActualiteType, Etablissement, Formation } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { telecharger } from '@/shared/utils/fichiers'
-import { lienCarte } from '@/shared/utils/liens'
 import { mesurer } from '@/shared/utils/mesures'
 import { ROUTES } from '@/shared/utils/routes'
 import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
@@ -382,13 +382,8 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
               {visible.contacts && <LigneInfo cle={r('email')} valeur={e.email} />}
               {visible.adresse && <LigneInfo cle={r('adresse')} valeur={e.adresse ?? `${e.quartier}, ${e.ville}`} />}
             </dl>
-            {!apercu && visible.adresse && (
-              <Button asChild variant="secondary" className="self-start">
-                <a href={lienCarte(e.adresse ?? e.quartier, e.ville)} target="_blank" rel="noreferrer">
-                  {t('ecoleProfil.informations.seeOnMap')}
-                </a>
-              </Button>
-            )}
+            {/* La carte de l'adresse ; « Ouvrir dans Google Maps » sauf dans l'aperçu de sa propre page. */}
+            {visible.adresse && <CarteLieu quartier={e.quartier} ville={e.ville} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} />}
           </>,
         )}
         {rubrique('actualites', <ActualitesPubliees id={e.id} />)}

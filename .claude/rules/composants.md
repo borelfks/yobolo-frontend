@@ -38,6 +38,7 @@
 | Cadre de connexion (formulaire à gauche, photo à droite ; front et admin) | `CadreConnexion` (`logo`, `retour` facultatif, `photo`, `titre`, `points`) |
 | Pages de compte (menu de 240 px, puces sur téléphone) | `CadreCompte`, `CarteCompte` (`danger`), `EnTeteCompte`, `PucesCompte` (`CadreCompte.tsx`) |
 | Photos et vidéos en grand | `VisionneuseMedias` (`Visionneuse.tsx`) |
+| Carte d'un quartier (Google Maps intégré, sans clé) | `CarteLieu` (`CarteLieu.tsx`, propre au front) : profil › Coordonnées et page publique (Contact & localisation) |
 | Langue | `ChoixLangue` (`auth` : écrans de connexion ; `compact` : globe seul) |
 | Champ de formulaire | `Champ` (libellé, astérisque, « (facultatif) », aide ou erreur), `ChampTexte` (48 px), `ChampTelephone` (case « +237 » qui ne s'ouvre pas, puis le numéro ; `taille` lg/md), `Indicatif` (la case seule), `ChampMotDePasse` (Afficher / Masquer), `JaugeMotDePasse`, `CaseACocher`, `ListeDeroulante` (`Formulaire.tsx`) |
 | Message dans un formulaire · étapes · pièce à joindre | `Encadre` (`info`, `succes`, `erreur`) · `BarreEtapes` · `PieceAJoindre` (`Formulaire.tsx`) |

@@ -238,9 +238,7 @@
         "telephoneWhatsapp": "Téléphone et WhatsApp",
         "email": "E-mail",
         "site": "Site web",
-        "plan": "Plan d’accès",
-        "planAria": "Plan d’accès : {{lieu}}",
-        "googleMaps": "Ouvrir dans Google Maps →"
+        "plan": "Plan d’accès"
       }
     },
     "agrement": {

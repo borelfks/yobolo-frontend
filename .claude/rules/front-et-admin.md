@@ -10,7 +10,7 @@ yibolo-frontend (ce dépôt) et **yibolo-admin** (`C:\Users\USER\Documents\yibol
 | `src/shared/utils/` | `cn.ts`, `dates.ts`, `telephone.ts` (libphonenumber-js) |
 | `src/app/styles/theme.css` | les jetons (le front ajoute ceux de la landing et quelques couleurs propres) |
 
-Blocs propres à un seul projet (pas recopiés) : front : `CadreCompte`, `Visionneuse` ; admin : `EntetePage`, `Cartes`, `Barres`, `ChoixPeriode`, `GraphiqueBarres`, `Rangees`, `TableauDonnees`, `liensPage.ts`.
+Blocs propres à un seul projet (pas recopiés) : front : `CadreCompte`, `Visionneuse`, `CarteLieu` ; admin : `EntetePage`, `Cartes`, `Barres`, `ChoixPeriode`, `GraphiqueBarres`, `Rangees`, `TableauDonnees`, `liensPage.ts`.
 
 ## Modifier un fichier commun
 1. Le modifier **d'abord dans le front**.

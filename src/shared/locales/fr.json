@@ -335,5 +335,9 @@
       "remplacer": "Remplacer",
       "voir": "Voir le document"
     }
+  },
+  "carte": {
+    "titre": "Carte : {{lieu}}",
+    "ouvrir": "Ouvrir dans Google Maps →"
   }
 }
