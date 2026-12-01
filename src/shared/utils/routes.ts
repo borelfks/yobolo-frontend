@@ -91,6 +91,9 @@ export const ROUTES = {
     contents: (tab?: string) => withTab('/pro/ecole/contenus', tab),
     publication: (id: string) => `/pro/ecole/contenus/actualites/${id}`,
     statistics: '/pro/ecole/statistiques',
+    /** Auto-école : ses permis et ses prix, ses sessions. */
+    permis: '/pro/ecole/permis',
+    planning: '/pro/ecole/planning',
     settings: (section?: string) => withTab('/pro/ecole/parametres', section),
     inviteUser: '/pro/ecole/parametres/utilisateurs/inviter',
   },
@@ -126,6 +129,8 @@ export const ROUTE_PATTERNS = {
     publication: 'contenus/actualites/$id',
     contents: 'contenus/{-$tab}',
     statistics: 'statistiques',
+    permis: 'permis',
+    planning: 'planning',
     inviteUser: 'parametres/utilisateurs/inviter',
     settings: 'parametres/{-$section}',
   },

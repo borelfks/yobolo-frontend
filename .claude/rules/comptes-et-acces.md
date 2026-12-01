@@ -7,6 +7,7 @@
 | `ipes` | IPC Yaoundé | `ipc` | `/accueil` |
 | `cfp` | CFP du BTP | `cfp-btp` | `/accueil` |
 | `autre` | Centre Linguistique | `langues` | `/accueil` |
+| `autre` | Conduite Plus (auto-école) | `conduite-plus` | `/accueil` |
 
 - **Tous les comptes arrivent sur l'accueil connecté** (`account.home` = `/accueil`, `useSession`) ; une école ouvre son espace pro depuis le menu du compte ou « École ». « Mes favoris » est réservé à la personne physique.
 - **Un compte = un espace.** Pas de changement de rôle : on change de compte en se déconnectant puis en se reconnectant.
@@ -15,7 +16,7 @@
 
 ## Connexion (`/connexion`)
 1. Identifiant (e-mail ou téléphone) + mot de passe, validés par zod ; n'importe quelles valeurs valides sont acceptées.
-2. L'identifiant (e-mail ou téléphone) et le mot de passe sont **vérifiés dans la base** (mot de passe haché, `shared/utils/motDePasse.ts`). Comptes de départ : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm` (École – IPES), `contact@cfp-btp.cm` (École – CFP), `contact@langues.cm` (École – Autre), tous avec le mot de passe `yibolo2026`. Erreur : « Identifiant ou mot de passe incorrect. ».
+2. L'identifiant (e-mail ou téléphone) et le mot de passe sont **vérifiés dans la base** (mot de passe haché, `shared/utils/motDePasse.ts`). Comptes de départ : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm` (École – IPES), `contact@cfp-btp.cm` (École – CFP), `contact@langues.cm` (École – Autre), `contact@conduiteplus.cm` (Auto-école), tous avec le mot de passe `yibolo2026`. Erreur : « Identifiant ou mot de passe incorrect. ».
 3. Après connexion : message « Bienvenue, … ! » et arrivée sur la première page du compte.
 4. « Mot de passe oublié ? » : page `/mot-de-passe-oublie` (comme yibolo-client) : numéro du compte → code à 6 chiffres (affiché à l'écran, faute de SMS sans serveur) → nouveau mot de passe enregistré (haché). « Se souvenir de moi » coché : la session reste après fermeture du navigateur ; sinon elle s'arrête (stockage de la visite). « Continuer sans compte » mène à l'accueil.
 

@@ -119,7 +119,8 @@ export function useRepartitionEtablissement(etablissementId: string) {
 export function useAutoEcoles() {
   const avis = useCollection('avisAutoEcoles')
   const inscriptions = useCollection('inscriptionsAutoEcole')
-  const agreees = new Set(useCollection('accordsEtablissement').filter((a) => a.nature === 'agrement').map((a) => a.etablissementId))
+  // « Agréée » : au moins un accord enregistré (agrément du ministère des Transports, Profil › Agrément & documents).
+  const agreees = new Set(useCollection('accordsEtablissement').map((a) => a.etablissementId))
   return useCollection('etablissements')
     .filter(estAutoEcole)
     .map((e) => versAutoEcole(e, avis, inscriptions, agreees))

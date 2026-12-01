@@ -1,3 +1,4 @@
+import { GardeType } from '@/modules/ecole/espace-pro/components/GardeType'
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
@@ -23,7 +24,16 @@ const TRIS = ['recent', 'nom', 'rentree'] as const
 type Tri = (typeof TRIS)[number]
 
 /** 4.1 Gérer les formations : recherche, filière, tri, tableau paginé (une formation enregistrée est publiée : pas de brouillon). */
+/** Réservée aux établissements (une auto-école va à ses permis). */
 export function Formations() {
+  return (
+    <GardeType pour="etablissement">
+      <FormationsEtablissement />
+    </GardeType>
+  )
+}
+
+function FormationsEtablissement() {
   const { t } = useTranslation('pro', { keyPrefix: 'formations' })
   return (
     <div className="flex flex-col gap-2">

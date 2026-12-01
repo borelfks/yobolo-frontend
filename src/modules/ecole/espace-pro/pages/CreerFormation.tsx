@@ -1,3 +1,4 @@
+import { GardeType } from '@/modules/ecole/espace-pro/components/GardeType'
 import { useId, useState } from 'react'
 import { Navigate, useNavigate, useParams } from '@tanstack/react-router'
 import { toast } from 'sonner'
@@ -44,7 +45,16 @@ const DATE_LONGUE = 'longueSimple' as const
 const maintenant = () => new Date().toISOString()
 
 /** 4.2 Créer (ou modifier) une formation : nomenclature en cascade, nom composé, organisation, description. */
+/** Réservée aux établissements (une auto-école va à ses permis). */
 export function CreerFormation() {
+  return (
+    <GardeType pour="etablissement">
+      <CreerFormationEtablissement />
+    </GardeType>
+  )
+}
+
+function CreerFormationEtablissement() {
   const { t } = useTranslation('pro', { keyPrefix: 'creer' })
   const { id, tab = '' } = useParams({ strict: false })
   const onglet: Onglet = ONGLETS.find((o) => o === tab) ?? ''

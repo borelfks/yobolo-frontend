@@ -51,11 +51,14 @@
   },
   "sessions": {
     "days": {
-      "monFri": "Lun – Ven"
+      "monFri": "Lun – Ven",
+      "monSat": "Lun – Sam",
+      "satSun": "Sam – Dim"
     },
     "hours": "{{from}}h – {{to}}h",
     "duration_one": "≈ {{count}} mois",
-    "duration_other": "≈ {{count}} mois"
+    "duration_other": "≈ {{count}} mois",
+    "hour": "{{h}}h"
   },
   "reviewDate": {
     "days_one": "Il y a {{count}} jour",

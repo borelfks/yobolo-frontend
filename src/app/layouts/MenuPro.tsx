@@ -8,8 +8,8 @@ import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
-import { ROUTES } from '@/shared/utils/routes'
-import { proNav } from './navConfig'
+import { useAccords } from '@/data/hooks'
+import { menuPro } from './navConfig'
 
 /**
  * Le menu de l'espace professionnel (canevas) : l'établissement (logo, nom,
@@ -20,8 +20,10 @@ import { proNav } from './navConfig'
 export function MenuPro({ onNavigate, enTete }: { onNavigate?: () => void; /** Le bouton « Fermer » du tiroir (téléphone). */ enTete?: ReactNode }) {
   const { t } = useTranslation('layout')
   const { ecole } = useMonEcole()
-  // Une auto-école inscrite n'a pas encore de fiche d'auto-école : sa page publique est celle d'un établissement « Autres ».
-  const pagePublique = ecole.type === 'Auto-école' ? ROUTES.school('autres', ecole.id) : ecoleUrl(ecole)
+  const pagePublique = ecoleUrl(ecole)
+  const autoEcole = ecole.type === 'Auto-école'
+  // Une auto-école est « Agréée » quand elle a enregistré son agrément (Profil › Agrément & documents).
+  const agreee = useAccords(ecole.id).length > 0
   return (
     <>
       <div className="flex flex-col gap-2 border-b border-border p-4">
@@ -36,10 +38,12 @@ export function MenuPro({ onNavigate, enTete }: { onNavigate?: () => void; /** L
           </span>
           {enTete}
         </div>
-        <span className="inline-flex items-center gap-1 text-xs font-bold text-success">
-          <ShieldCheck className="size-3.5" strokeWidth={2.4} aria-hidden />
-          {t('pro.verified')}
-        </span>
+        {(!autoEcole || agreee) && (
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-success">
+            <ShieldCheck className="size-3.5" strokeWidth={2.4} aria-hidden />
+            {autoEcole ? t('pro.agreee') : t('pro.verified')}
+          </span>
+        )}
         <Button asChild variant="link" className="self-start">
           <Lien to={pagePublique} onClick={onNavigate}>
             {t('pro.pagePublique')}
@@ -47,7 +51,7 @@ export function MenuPro({ onNavigate, enTete }: { onNavigate?: () => void; /** L
         </Button>
       </div>
       <nav aria-label={t('pro.navAria')} className="flex flex-col py-2">
-        {proNav.map((item) => (
+        {menuPro(ecole.type).map((item) => (
           <div key={item.labelKey}>
             <LienActif
               to={item.to}

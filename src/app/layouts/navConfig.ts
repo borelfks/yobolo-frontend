@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { Briefcase, Building2, ChartColumn, FileText, GraduationCap, House, LayoutDashboard, SlidersVertical, Users } from 'lucide-react'
+import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, House, LayoutDashboard, SlidersVertical, Users } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -53,3 +53,16 @@ export const proNav: ProNavItem[] = [
   { labelKey: 'pro.nav.statistics', to: ROUTES.pro.statistics, icon: ChartColumn },
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
 ]
+
+/** Le menu de l'espace pro d'une auto-école : pas de formations ni de contenus (sa fiche n'en montre pas), mais ses permis et son planning. */
+export const proNavAutoEcole: ProNavItem[] = [
+  { labelKey: 'pro.nav.dashboard', to: ROUTES.pro.root, icon: LayoutDashboard, end: true },
+  { labelKey: 'pro.nav.profileAutoEcole', to: ROUTES.pro.profile(), icon: Building2 },
+  { labelKey: 'pro.nav.permis', to: ROUTES.pro.permis, icon: CarFront },
+  { labelKey: 'pro.nav.planning', to: ROUTES.pro.planning, icon: CalendarDays },
+  { labelKey: 'pro.nav.statistics', to: ROUTES.pro.statistics, icon: ChartColumn },
+  { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
+]
+
+/** Le menu de l'espace pro selon l'établissement géré. */
+export const menuPro = (type?: string) => (type === 'Auto-école' ? proNavAutoEcole : proNav)

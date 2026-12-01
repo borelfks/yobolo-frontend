@@ -969,5 +969,84 @@
       "telephone": "Indiquez un numéro à 9 chiffres, sans le 0 du début (ex. 690 12 34 56).",
       "email": "Indiquez une adresse e-mail valide, ou laissez le champ vide."
     }
+  },
+  "autoEcole": {
+    "permis": {
+      "titre": "Permis & tarifs",
+      "sousTitre": "Les permis que vous proposez, votre prix pour chacun et ce qu’il comprend.",
+      "vosPermis": "Vos permis",
+      "vosPermisAide": "Activez chaque permis que vous préparez et indiquez son prix pour la formation complète.",
+      "propose": "Proposé",
+      "nonPropose": "Non proposé",
+      "proposeAria": "{{nom}} : proposé",
+      "prixAria": "Prix du {{nom}}, en FCFA",
+      "prixExemple": "Ex. : 300000",
+      "inclusTitre": "Ce que comprend le tarif",
+      "inclusAide": "Affiché dans l’onglet Tarifs de votre page.",
+      "inclus": {
+        "aria": "Élément {{n}}",
+        "retirer": "Retirer l’élément {{n}}",
+        "ajouter": "Ajouter un élément",
+        "exemple": "Ex. : Cours de code (théorie)"
+      },
+      "voirTarifs": "Voir mes tarifs sur ma page →",
+      "planningRappel": "Les dates de vos prochaines sessions se gèrent dans",
+      "planningLien": "Planning",
+      "erreurs": {
+        "aucun": "Proposez au moins un permis.",
+        "prix": "Indiquez le prix de ce permis (1 000 FCFA au moins).",
+        "corriger": "Corrigez les champs en rouge avant d’enregistrer."
+      }
+    },
+    "planning": {
+      "titre": "Planning",
+      "sousTitre": "Vos sessions de formation au permis : elles s’affichent dans l’onglet Planning de votre page.",
+      "ajouter": "+ Ajouter une session",
+      "vosSessions_one": "{{count}} session",
+      "vosSessions_other": "{{count}} sessions",
+      "voirPlanning": "Voir mon planning →",
+      "passee": "Passée",
+      "modifier": "Modifier",
+      "supprimer": "Supprimer",
+      "supprimee": "La session est supprimée.",
+      "ajoutee": "La session est ajoutée à votre planning.",
+      "modifiee": "La session est modifiée.",
+      "actionsAria": "Actions pour {{nom}} du {{date}}",
+      "ajouterTitre": "Ajouter une session",
+      "modifierTitre": "Modifier la session",
+      "fenetreAide": "Elle s’affichera dans le planning de votre page et sur la page du permis.",
+      "colonnes": {
+        "permis": "Permis",
+        "debut": "Début",
+        "horaires": "Horaires",
+        "duree": "Durée",
+        "places": "Places",
+        "actions": "Actions"
+      },
+      "champs": {
+        "permis": "Permis",
+        "debut": "Date de début",
+        "jours": "Jours",
+        "duree": "Durée",
+        "de": "De",
+        "a": "À",
+        "places": "Places"
+      },
+      "erreurs": {
+        "permis": "Choisissez le permis.",
+        "debut": "Indiquez la date de début.",
+        "places": "Indiquez entre 1 et 99 places.",
+        "horaires": "L’heure de fin doit être après l’heure de début."
+      },
+      "vide": {
+        "titre": "Aucune session pour le moment",
+        "texte": "Ajoutez vos prochaines sessions : les candidats les verront sur votre page."
+      },
+      "sansPermis": {
+        "titre": "Aucun permis proposé",
+        "texte": "Indiquez d’abord les permis que vous proposez.",
+        "action": "Permis & tarifs"
+      }
+    }
   }
 }

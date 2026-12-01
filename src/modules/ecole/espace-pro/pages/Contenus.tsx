@@ -1,3 +1,4 @@
+import { GardeType } from '@/modules/ecole/espace-pro/components/GardeType'
 import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
@@ -17,7 +18,16 @@ const CLES = { '': 'actualites', documents: 'documents', faq: 'faq' } as const
  * Contenus et informations (canevas 5.2 à 5.6) : en-tête et onglets (avec leur nombre), puis l'onglet ouvert.
  * Plus d'onglet « Présentation » (2026-12-01) : la présentation se rédige dans Profil › Informations générales.
  */
+/** Réservée aux établissements (une auto-école va à ses permis). */
 export function Contenus() {
+  return (
+    <GardeType pour="etablissement">
+      <ContenusEtablissement />
+    </GardeType>
+  )
+}
+
+function ContenusEtablissement() {
   const { tab = '' } = useParams({ strict: false })
   const onglet: Onglet = ONGLETS.find((o) => o === tab) ?? ''
   // Un segment inconnu (dont l'ancien « actualites ») ramène au premier onglet.

@@ -34,9 +34,17 @@ export const permisDe = (a: Pick<AutoEcole, 'permis'>) => ORDRE_PERMIS.filter((c
 export const TYPES_FORMATION = ['tous', 'initial', 'refresher'] as const
 export type TypeFormation = (typeof TYPES_FORMATION)[number]
 
-/** « Lun – Ven » → libellé traduit. */
+/** Les jours d'une session : la valeur des données (en français) et la clé de son libellé traduit. */
+export const JOURS_SESSION = [
+  { valeur: 'Lun – Ven', cle: 'monFri' },
+  { valeur: 'Lun – Sam', cle: 'monSat' },
+  { valeur: 'Sam – Dim', cle: 'satSun' },
+] as const
+
+/** « Lun – Ven » → libellé traduit ; une autre valeur reste telle quelle. */
 export function sessionDays(t: T, value: string) {
-  return value === 'Lun – Ven' ? t('sessions.days.monFri') : value
+  const j = JOURS_SESSION.find((x) => x.valeur === value)
+  return j ? t(`sessions.days.${j.cle}`) : value
 }
 
 /** « 08h – 12h » → horaires traduits. */

@@ -23,11 +23,15 @@
       "documents": "Downloadable documents",
       "faq": "FAQ (Frequent questions)",
       "statistics": "Statistics",
-      "settings": "Settings"
+      "settings": "Settings",
+      "profileAutoEcole": "Driving school profile",
+      "permis": "Licences & prices",
+      "planning": "Schedule"
     },
     "menuMobile": "Professional space menu",
     "pagePublique": "View my public page →",
-    "navAria": "Professional space"
+    "navAria": "Professional space",
+    "agreee": "Approved driving school"
   },
   "schoolType": {
     "IPES": "IPES",

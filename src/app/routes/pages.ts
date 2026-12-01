@@ -47,6 +47,8 @@ export const CreerFormation = page(() => import('@/modules/ecole/espace-pro/page
 export const Contenus = page(() => import('@/modules/ecole/espace-pro/pages/Contenus'), 'Contenus')
 export const Publication = page(() => import('@/modules/ecole/espace-pro/pages/Publication'), 'Publication')
 export const Statistiques = page(() => import('@/modules/ecole/espace-pro/pages/Statistiques'), 'Statistiques')
+export const PermisEtTarifs = page(() => import('@/modules/ecole/espace-pro/pages/PermisEtTarifs'), 'PermisEtTarifs')
+export const PlanningSessions = page(() => import('@/modules/ecole/espace-pro/pages/PlanningSessions'), 'PlanningSessions')
 export const Parametres = page(() => import('@/modules/ecole/espace-pro/pages/Parametres'), 'Parametres')
 export const InviterUtilisateur = page(() => import('@/modules/ecole/espace-pro/pages/InviterUtilisateur'), 'InviterUtilisateur')
 

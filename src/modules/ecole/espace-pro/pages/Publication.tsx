@@ -1,3 +1,4 @@
+import { GardeType } from '@/modules/ecole/espace-pro/components/GardeType'
 import { useState } from 'react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
@@ -17,7 +18,16 @@ import { FenetreActualite } from '@/modules/ecole/espace-pro/components/contenus
 import { formaterDate } from '@/shared/utils/dates'
 
 /** 5.4 Voir ma publication : l'actualité telle que les visiteurs la voient, ses détails et les actions rapides. */
+/** Réservée aux établissements (une auto-école va à ses permis). */
 export function Publication() {
+  return (
+    <GardeType pour="etablissement">
+      <PublicationEtablissement />
+    </GardeType>
+  )
+}
+
+function PublicationEtablissement() {
   return (
     <ChargementDonnees fallback={<SquelettePro cartes={2} colonne />}>
       <MaPublication />

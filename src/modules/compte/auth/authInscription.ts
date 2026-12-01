@@ -26,7 +26,7 @@ export const PAR_TYPE: Record<TypeEtablissement, { type: TypeEcole; role: Exclud
   ipes: { type: 'IPES', role: 'ipes', autorite: 'MINESUP', exemple: 'minesup' },
   cfp: { type: 'CFP', role: 'cfp', autorite: 'MINEFOP', exemple: 'minefop' },
   autres: { type: 'Autre', role: 'autre', autorite: 'MINEFOP', exemple: 'minefop' },
-  // Pas encore d'espace auto-école : le compte est rattaché aux « Autres » (son établissement garde le type Auto-école).
+  // Le rôle des écoles « Autres » ; l'espace pro s'adapte au type de l'établissement (Auto-école : permis et planning).
   auto: { type: 'Auto-école', role: 'autre', autorite: 'MINT', exemple: 'mint' },
 }
 

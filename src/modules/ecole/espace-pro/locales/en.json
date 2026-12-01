@@ -969,5 +969,84 @@
       "telephone": "Enter a 9-digit number without the leading 0 (e.g. 690 12 34 56).",
       "email": "Enter a valid email address, or leave the field empty."
     }
+  },
+  "autoEcole": {
+    "permis": {
+      "titre": "Licences & prices",
+      "sousTitre": "The licences you offer, your price for each and what it includes.",
+      "vosPermis": "Your licences",
+      "vosPermisAide": "Switch on each licence you train for and enter its price for the full programme.",
+      "propose": "Offered",
+      "nonPropose": "Not offered",
+      "proposeAria": "{{nom}}: offered",
+      "prixAria": "Price of {{nom}}, in FCFA",
+      "prixExemple": "E.g. 300000",
+      "inclusTitre": "What the price includes",
+      "inclusAide": "Shown in the Prices tab of your page.",
+      "inclus": {
+        "aria": "Item {{n}}",
+        "retirer": "Remove item {{n}}",
+        "ajouter": "Add an item",
+        "exemple": "E.g. Highway code lessons (theory)"
+      },
+      "voirTarifs": "See my prices on my page →",
+      "planningRappel": "The dates of your next sessions are managed in",
+      "planningLien": "Schedule",
+      "erreurs": {
+        "aucun": "Offer at least one licence.",
+        "prix": "Enter the price of this licence (at least 1,000 FCFA).",
+        "corriger": "Fix the fields in red before saving."
+      }
+    },
+    "planning": {
+      "titre": "Schedule",
+      "sousTitre": "Your licence training sessions: they are shown in the Schedule tab of your page.",
+      "ajouter": "+ Add a session",
+      "vosSessions_one": "{{count}} session",
+      "vosSessions_other": "{{count}} sessions",
+      "voirPlanning": "See my schedule →",
+      "passee": "Past",
+      "modifier": "Edit",
+      "supprimer": "Delete",
+      "supprimee": "The session has been deleted.",
+      "ajoutee": "The session has been added to your schedule.",
+      "modifiee": "The session has been updated.",
+      "actionsAria": "Actions for {{nom}} on {{date}}",
+      "ajouterTitre": "Add a session",
+      "modifierTitre": "Edit the session",
+      "fenetreAide": "It will be shown in your page’s schedule and on the licence page.",
+      "colonnes": {
+        "permis": "Licence",
+        "debut": "Start",
+        "horaires": "Hours",
+        "duree": "Duration",
+        "places": "Places",
+        "actions": "Actions"
+      },
+      "champs": {
+        "permis": "Licence",
+        "debut": "Start date",
+        "jours": "Days",
+        "duree": "Duration",
+        "de": "From",
+        "a": "To",
+        "places": "Places"
+      },
+      "erreurs": {
+        "permis": "Choose the licence.",
+        "debut": "Enter the start date.",
+        "places": "Enter between 1 and 99 places.",
+        "horaires": "The end time must be after the start time."
+      },
+      "vide": {
+        "titre": "No session yet",
+        "texte": "Add your next sessions: applicants will see them on your page."
+      },
+      "sansPermis": {
+        "titre": "No licence offered",
+        "texte": "First say which licences you offer.",
+        "action": "Licences & prices"
+      }
+    }
   }
 }

@@ -169,7 +169,7 @@ export type AutoEcole = {
   atouts: string[]
   tarifs: Partial<Record<PermisCode, number>>
   inclus: string[]
-  /** Un agrément du ministère des Transports est enregistré (badge « Agréée »). */
+  /** Au moins un accord (agrément du ministère des Transports) est enregistré : badge « Agréée ». */
   agreee: boolean
 }
 
@@ -506,8 +506,7 @@ export type NatureAccord = 'creation' | 'ouverture'
 export type NiveauNomenclature = 'secteur' | 'domaine' | 'filiere' | 'specialite' | 'option'
 export type ElementNomenclature = { id: string; niveau: NiveauNomenclature; nom: string; parentId?: string }
 
-/** `nature` : de création ou d'ouverture (établissements), ou `agrement` (auto-écoles, ministère des Transports). */
-export type AccordEtablissement = { id: string; etablissementId: string; nature: NatureAccord | 'agrement'; autorite: string; numero: string; delivreLe: string; expireLe?: string; fichierId?: string; nomFichier?: string; taille?: string }
+export type AccordEtablissement = { id: string; etablissementId: string; nature: NatureAccord; autorite: string; numero: string; delivreLe: string; expireLe?: string; fichierId?: string; nomFichier?: string; taille?: string }
 /** Une vidéo (présentation ou galerie) d'un établissement ou d'une auto-école ; `cibleId` '*' : pour tous. */
 /** Une notification de la cloche pour un compte. */
 export type NotificationCompte = { id: string; compteId: string; type: SujetNotification; titre: string; texte: string; quand: string; lu: boolean; /** La page qu'elle ouvre (sinon : celle de son sujet). */ vers?: string }

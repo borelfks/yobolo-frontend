@@ -23,11 +23,15 @@
       "documents": "Documents à télécharger",
       "faq": "FAQ (Questions fréquentes)",
       "statistics": "Statistiques",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "profileAutoEcole": "Profil de l’auto-école",
+      "permis": "Permis & tarifs",
+      "planning": "Planning"
     },
     "menuMobile": "Menu de l’espace pro",
     "pagePublique": "Voir ma page publique →",
-    "navAria": "Espace professionnel"
+    "navAria": "Espace professionnel",
+    "agreee": "Auto-école agréée"
   },
   "schoolType": {
     "IPES": "IPES",

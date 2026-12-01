@@ -10,7 +10,8 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/sha
 import { ROUTES } from '@/shared/utils/routes'
 import { Entete } from './Entete'
 import { MenuPro } from './MenuPro'
-import { proNav } from './navConfig'
+import { useCollectionWhenReady } from '@/data'
+import { menuPro } from './navConfig'
 import { BulleAide } from '@/modules/pages/components/assistance/BulleAide'
 import { PiedDePage } from './PiedDePage'
 
@@ -26,11 +27,14 @@ export function ProLayout() {
   const { account, pret, compteId } = useSession()
   const { pathname } = useLocation()
   const [ouvert, setOuvert] = useState(false)
+  // Le type de l'établissement géré, sans attendre la base : le menu d'une auto-école n'est pas celui d'une école.
+  const type = useCollectionWhenReady('etablissements')?.find((e) => e.id === account?.ecoleId)?.type
   // Un compte gardé dans le navigateur : on attend la base pour savoir s'il peut entrer.
   if (compteId && !pret) return <PageSpinner />
   if (!account?.ecoleId) return <Navigate to={ROUTES.signInSchool} replace />
   // La rubrique ouverte, rappelée à droite du bouton du menu (téléphone).
-  const rubrique = [...proNav].reverse().find((i) => (i.end ? pathname === i.to : pathname.startsWith(i.to))) ?? proNav[0]!
+  const nav = menuPro(type)
+  const rubrique = [...nav].reverse().find((i) => (i.end ? pathname === i.to : pathname.startsWith(i.to))) ?? nav[0]!
   return (
     <div className="app-cadre flex min-h-dvh flex-col bg-background">
       <Entete />
