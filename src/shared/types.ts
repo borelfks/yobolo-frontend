@@ -171,6 +171,10 @@ export type AutoEcole = {
   inclus: string[]
   /** Au moins un accord (agrément du ministère des Transports) est enregistré : badge « Agréée ». */
   agreee: boolean
+  /** Saisis dans son profil : sigle, lieu-dit, photo ou vidéo de présentation. */
+  sigle?: string
+  lieuDit?: string
+  mediaPresentation?: { src: string; video: boolean }
 }
 
 /* --- Inscription en auto-école --------------------------------------------- */

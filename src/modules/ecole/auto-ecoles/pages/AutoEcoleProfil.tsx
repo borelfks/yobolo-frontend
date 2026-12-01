@@ -12,6 +12,7 @@ import { Ariane, BoutonFavori, NoteCourte } from '@/modules/ecole/etablissements
 import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
+import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { ContactAutoEcole, PourquoiNousChoisir } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { AvisAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/AvisAutoEcole'
 import { ApercuAutoEcole, FormationsAutoEcole, GalerieAutoEcole, PlanningAutoEcole, TarifsAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/OngletsAutoEcole'
@@ -38,13 +39,15 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
   const { t } = useTranslation('driving-schools')
   const a = useAutoEcoles().find((x) => x.id === id)
   const { account } = useSession()
+  // Ce que l'auto-école montre (Paramètres › Préférences) : contacts, adresse, avis.
+  const visible = useVisibilite(id)
   // Une vue de la fiche, pour ses statistiques (pas celle de l'auto-école elle-même).
   useMesureALaVue(a && account?.ecoleId !== a.id ? { type: 'vue', etablissementId: a.id } : null, `vue-${id}`)
   if (!a) return <MessagePage type="404" />
   // Sa propre page, ouverte par « Voir ma page publique » : un aperçu sans actions.
   const apercu = account?.ecoleId === a.id
   const base = ROUTES.drivingSchool(a.id)
-  if (!(ONGLETS_AUTO_ECOLE as readonly string[]).includes(tab)) return <Navigate to={base} replace />
+  if (!(ONGLETS_AUTO_ECOLE as readonly string[]).includes(tab) || (tab === 'avis' && !visible.avis)) return <Navigate to={base} replace />
   const onglet = tab as OngletAutoEcole
   const lien = (o: OngletAutoEcole) => (o ? ROUTES.drivingSchool(a.id, o) : base)
   return (
@@ -54,7 +57,7 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
       <EnteteFiche
         couverture={a.image}
         logo={a.logo}
-        logoAlt={t('profile.fiche.logoAlt', { nom: a.nom })}
+        logoAlt={t('profile.fiche.logoAlt', { nom: a.sigle || a.nom })}
         nom={a.nom}
         sousTitre={t('profile.fiche.sousTitre', { lieu: `${a.ville}, ${a.quartier} (${a.region})` })}
         meta={
@@ -65,16 +68,18 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
                 {t('common.approved')}
               </Badge>
             )}
-            <NoteCourte note={a.note} nbAvis={a.avis} />
+            {visible.avis && <NoteCourte note={a.note} nbAvis={a.avis} />}
             {a.creation > 0 && <span className="text-muted-foreground">{t('profile.fiche.depuis', { annee: a.creation })}</span>}
           </>
         }
         actions={
           apercu ? undefined : (
             <>
-              <Button asChild>
-                <Lien to={`${lien(onglet)}#contact`}>{t('profile.fiche.contacter')}</Lien>
-              </Button>
+              {(visible.contacts || visible.adresse) && (
+                <Button asChild>
+                  <Lien to={`${lien(onglet)}#contact`}>{t('profile.fiche.contacter')}</Lien>
+                </Button>
+              )}
               <BoutonFavori id={a.id} kind="auto-ecole" />
               <BoutonPartager titre={a.nom} />
             </>
@@ -86,18 +91,18 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
           { to: lien('tarifs'), label: t('profile.tabs.prices') },
           { to: lien('planning'), label: t('profile.tabs.schedule') },
           { to: lien('galerie'), label: t('profile.tabs.gallery') },
-          { to: lien('avis'), label: t('profile.tabs.reviews', { count: a.avis }) },
+          ...(visible.avis ? [{ to: lien('avis'), label: t('profile.tabs.reviews', { count: a.avis }) }] : []),
         ]}
       />
       <GrilleFiche
         aside={
           <>
-            <ContactAutoEcole a={a} apercu={apercu} />
+            <ContactAutoEcole a={a} visible={visible} apercu={apercu} />
             <PourquoiNousChoisir atouts={a.atouts} />
           </>
         }
       >
-        {onglet === '' && <ApercuAutoEcole a={a} />}
+        {onglet === '' && <ApercuAutoEcole a={a} visible={visible} apercu={apercu} />}
         {onglet === 'formations' && <FormationsAutoEcole a={a} />}
         {onglet === 'tarifs' && <TarifsAutoEcole a={a} />}
         {onglet === 'planning' && <PlanningAutoEcole a={a} />}

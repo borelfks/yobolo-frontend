@@ -10,7 +10,10 @@ import type { AutoEcole, PermisCode } from '@/shared/types'
 import { fcfa } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
-import { TuilePhoto } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
+import { CarteLieu } from '@/shared/blocs/CarteLieu'
+import { cn } from '@/shared/utils/cn'
 import { ListeCoches } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { parDate, permisDe, prixDe, sessionDays, sessionDuration, sessionHours, TYPES_FORMATION, type TypeFormation } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 import { GalerieEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
@@ -43,22 +46,41 @@ function PucesPermis({ codes, valeur, onChange }: { codes: PermisCode[]; valeur:
 
 /* --- 1. Aperçu -------------------------------------------------------------- */
 
-/** Onglet « Aperçu » : sa présentation, ses repères, ses permis, puis six de ses photos. */
-export function ApercuAutoEcole({ a }: { a: AutoEcole }) {
+/** Onglet « Aperçu » : sa présentation (avec sa photo ou vidéo de présentation), ses repères, ses permis, ses albums, puis son plan d'accès. */
+export function ApercuAutoEcole({ a, visible, apercu }: { a: AutoEcole; visible: VisibiliteFiche; apercu: boolean }) {
   const { t } = useTranslation('driving-schools')
   const codes = permisDe(a)
-  const photos = useMedias(a.id).filter((m) => !m.video).slice(0, 6)
+  const nbMedias = useMedias(a.id).length
+  const media = a.mediaPresentation
   const [vue, setVue] = useState<number | null>(null)
+  const nomMedia = t(media?.video ? 'profile.overview.video' : 'profile.overview.photo', { name: a.sigle || a.nom })
   const faits = [
     ...(a.creation ? [{ k: t('profile.overview.facts.founded'), v: String(a.creation) }] : []),
     { k: t('profile.overview.facts.location'), v: `${a.ville} – ${a.quartier}` },
     ...(a.agreee ? [{ k: t('profile.overview.facts.status'), v: t('common.approved') }] : []),
   ]
+  const adresse = [a.adresse, a.lieuDit && !a.adresse?.includes(a.lieuDit) ? a.lieuDit : undefined, `${a.quartier}, ${a.ville}`].filter(Boolean).join(' — ')
   return (
     <>
+      {/* Comme la fiche d'un établissement : la photo ou la vidéo (4:3) à gauche du texte, au-dessus sur téléphone. */}
+      <Carte className={cn('min-w-0 gap-4', media && 'sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start sm:gap-5')}>
+        {media && (
+          <>
+            {media.video ? (
+              <TuileVideo grand legende={false} src={media.src} titre={nomMedia} onClick={() => setVue(0)} className="aspect-[4/3] w-full" />
+            ) : (
+              <TuilePhoto src={media.src} libelle={nomMedia} onClick={() => setVue(0)} className="aspect-[4/3] w-full" />
+            )}
+            <VisionneuseMedias medias={[{ src: media.src, video: media.video, alt: nomMedia }]} index={vue} onClose={() => setVue(null)} />
+          </>
+        )}
+        <div className="flex min-w-0 flex-col gap-3">
+          <TitreCarte>{t('profile.overview.presentationTitle')}</TitreCarte>
+          <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{a.description}</p>
+        </div>
+      </Carte>
       <Carte>
-        <TitreCarte>{t('profile.overview.presentationTitle')}</TitreCarte>
-        <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{a.description}</p>
+        <TitreCarte>{t('profile.overview.keyInfo')}</TitreCarte>
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {faits.map((f) => (
             <div key={f.k} className="flex flex-col gap-0.5 rounded-md bg-background px-3 py-2.5">
@@ -81,20 +103,27 @@ export function ApercuAutoEcole({ a }: { a: AutoEcole }) {
           ))}
         </ul>
       </Carte>
-      {photos.length > 0 && (
-        <Carte>
-          <div className="flex items-center justify-between gap-2">
-            <TitreCarte>{t('profile.overview.gallery', { count: photos.length })}</TitreCarte>
+      {/* La galerie en albums, comme l'onglet Galerie : les six premiers. */}
+      {nbMedias > 0 && (
+        <GalerieEtablissement
+          e={a}
+          pour="auto-ecole"
+          titre={t('profile.overview.gallery', { count: nbMedias })}
+          intro={null}
+          max={6}
+          lien={
             <Lien to={ROUTES.drivingSchool(a.id, 'galerie')} className="text-sm font-bold text-primary no-underline hover:underline">
               {t('profile.overview.seeGallery')}
             </Lien>
-          </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {photos.map((p, i) => (
-              <TuilePhoto key={p.id} src={p.src} libelle={t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 })} onClick={() => setVue(i)} className="h-[110px] sm:h-[120px]" />
-            ))}
-          </div>
-          <VisionneuseMedias medias={photos.map((p, i) => ({ src: p.src, alt: t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 }) }))} index={vue} onClose={() => setVue(null)} />
+          }
+        />
+      )}
+      {/* Le plan d'accès (point exact choisi dans son profil, sinon le quartier), si l'auto-école montre son adresse. */}
+      {visible.adresse && (
+        <Carte>
+          <TitreCarte>{t('profile.overview.mapTitle')}</TitreCarte>
+          <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{adresse}</p>
+          <CarteLieu quartier={a.quartier} ville={a.ville} position={a.position} lieu={`${a.sigle || a.nom}, ${a.quartier}, ${a.ville}`} lien={!apercu} />
         </Carte>
       )}
     </>

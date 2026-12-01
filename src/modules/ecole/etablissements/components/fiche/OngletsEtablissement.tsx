@@ -484,7 +484,7 @@ function FaqPubliee({ id }: { id: string }) {
 /* --- 5. Galerie ------------------------------------------------------------- */
 
 /** Onglet « Galerie » : un album par titre (Profil › Médias), dans l'ordre de la liste des titres ; un album s'ouvre dans la visionneuse. */
-export function GalerieEtablissement({ e, pour = 'etablissement', titre, intro, vide }: { e: Pick<Etablissement, 'id' | 'nom'>; pour?: 'etablissement' | 'auto-ecole'; titre?: string; intro?: string; vide?: string }) {
+export function GalerieEtablissement({ e, pour = 'etablissement', titre, intro, vide, lien, max }: { e: Pick<Etablissement, 'id' | 'nom'>; pour?: 'etablissement' | 'auto-ecole'; titre?: string; intro?: string | null; vide?: string; lien?: ReactNode; max?: number }) {
   const { t } = useTranslation('schools')
   const rubriques = useRubriquesGalerie(pour)
   const medias = useMedias(e.id)
@@ -499,13 +499,17 @@ export function GalerieEtablissement({ e, pour = 'etablissement', titre, intro, 
   const elements: MediaVisionneuse[] = (album?.medias ?? []).map((m) => ({ src: m.src, alt: album?.nom ?? e.nom, video: m.video }))
   return (
     <Carte>
-      <TitreCarte>{titre ?? t('fiche.galerie.titre')}</TitreCarte>
-      <p className="text-sm text-muted-foreground">{intro ?? t('fiche.galerie.intro')}</p>
+      {/* `lien` (« Voir la galerie ») à droite du titre ; `max` : les premiers albums seulement (Aperçu). */}
+      <div className="flex items-center justify-between gap-2">
+        <TitreCarte>{titre ?? t('fiche.galerie.titre')}</TitreCarte>
+        {lien}
+      </div>
+      {intro !== null && <p className="text-sm text-muted-foreground">{intro ?? t('fiche.galerie.intro')}</p>}
       {albums.length === 0 ? (
         <p className="py-4 text-sm text-muted-foreground">{vide ?? t('fiche.galerie.vide')}</p>
       ) : (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {albums.map((a) => {
+          {albums.slice(0, max).map((a) => {
             const couverture = a.medias.find((m) => !m.video) ?? a.medias[0]!
             return (
               <TuileAlbum

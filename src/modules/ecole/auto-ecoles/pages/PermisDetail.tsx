@@ -11,6 +11,7 @@ import { Ariane, BoutonFavori } from '@/modules/ecole/etablissements/components/
 import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
+import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { ContactAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { ConditionsPermis, PlanningPermis, PresentationPermis, PrixPermis, ProgrammePermis, TarifPermis } from '@/modules/ecole/auto-ecoles/components/permis/BlocsPermis'
 import { ONGLETS_PERMIS, prixDe, type OngletPermis } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
@@ -36,6 +37,7 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
   const catalogue = usePermisCatalogue()
   const a = useAutoEcoles().find((x) => x.id === id)
   const { account } = useSession()
+  const visible = useVisibilite(id)
   // Une vue du permis, pour les statistiques de l'auto-école (pas la sienne).
   useMesureALaVue(a && account?.ecoleId !== a.id ? { type: 'vueFormation', etablissementId: a.id, formationId: `${a.id}:${code}` } : null, `vue-${id}-${code}`)
   if (!a) return <MessagePage type="404" />
@@ -91,7 +93,7 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
         aside={
           <>
             <PrixPermis code={c} prix={prixDe(a, c)} />
-            <ContactAutoEcole a={a} apercu={apercu} />
+            <ContactAutoEcole a={a} visible={visible} apercu={apercu} />
           </>
         }
       >

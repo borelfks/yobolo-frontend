@@ -137,7 +137,11 @@
       "gallery": "Gallery ({{count}})",
       "seeGallery": "View the gallery",
       "contactTitle": "Contact & access",
-      "seeOnMap": "View on the map"
+      "seeOnMap": "View on the map",
+      "keyInfo": "Key information",
+      "mapTitle": "How to find us",
+      "photo": "Presentation photo of {{name}}",
+      "video": "Presentation video of {{name}}"
     },
     "trainings": {
       "type": "Programme type",
@@ -193,7 +197,8 @@
       "toutes": "All",
       "tous": "All",
       "appeler": "Call",
-      "permisAria": "See licence {{code}}"
+      "permisAria": "See licence {{code}}",
+      "whatsapp": "WhatsApp"
     }
   },
   "licence": {

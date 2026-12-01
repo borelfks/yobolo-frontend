@@ -137,7 +137,11 @@
       "gallery": "Galerie ({{count}})",
       "seeGallery": "Voir la galerie",
       "contactTitle": "Contact & accès",
-      "seeOnMap": "Voir sur la carte"
+      "seeOnMap": "Voir sur la carte",
+      "keyInfo": "Informations clés",
+      "mapTitle": "Plan d’accès",
+      "photo": "Photo de présentation de {{name}}",
+      "video": "Vidéo de présentation de {{name}}"
     },
     "trainings": {
       "type": "Type de formation",
@@ -193,7 +197,8 @@
       "toutes": "Toutes",
       "tous": "Tous",
       "appeler": "Appeler",
-      "permisAria": "Voir le permis {{code}}"
+      "permisAria": "Voir le permis {{code}}",
+      "whatsapp": "WhatsApp"
     }
   },
   "licence": {

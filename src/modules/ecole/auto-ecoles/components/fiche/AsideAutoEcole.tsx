@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { CircleCheck } from 'lucide-react'
 import { Button } from '@/shared/shadcn/button'
 import type { AutoEcole } from '@/shared/types'
-import { lienCarte, lienTelephone } from '@/shared/utils/liens'
+import { cn } from '@/shared/utils/cn'
+import { lienCarte, lienDuPoint, lienSiteWeb, lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
+import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 
 /** Une liste à coches vertes (« Pourquoi nous choisir ? », « Ce que comprend le tarif »). */
@@ -20,28 +22,56 @@ export function ListeCoches({ elements, className }: { elements: ReactNode[]; cl
   )
 }
 
-/** « Contact & accès » : adresse, téléphone, e-mail, site, puis Appeler et Voir sur la carte (pas dans l'aperçu de sa propre page). */
-export function ContactAutoEcole({ a, apercu = false }: { a: AutoEcole; apercu?: boolean }) {
+/**
+ * « Contact & accès » : adresse, téléphones, e-mail, site, puis Appeler et
+ * WhatsApp (s'il l'a coché) ou Voir sur la carte. Suit ce que l'auto-école
+ * montre (Paramètres › Préférences) ; pas de boutons dans l'aperçu de sa propre page.
+ */
+export function ContactAutoEcole({ a, visible, apercu = false }: { a: AutoEcole; visible: VisibiliteFiche; apercu?: boolean }) {
   const { t } = useTranslation('driving-schools')
+  if (!visible.contacts && !visible.adresse) return null
   const adresse = [a.adresse, a.quartier, a.ville].filter(Boolean).join(', ')
+  const whatsapp = visible.contacts && a.whatsapp !== false
+  const carte = a.position ? lienDuPoint(a.position) : lienCarte(a.adresse, a.quartier, a.ville)
   return (
-    <Carte id="contact" className="scroll-mt-24 gap-2.5 p-4">
+    <Carte id="contact" className="min-w-0 scroll-mt-24 gap-2.5 p-4">
       <TitreCarte className="text-base">{t('profile.overview.contactTitle')}</TitreCarte>
-      <p className="text-sm text-foreground-soft">{adresse}</p>
-      <p className="text-sm text-foreground-soft">{a.telephone}</p>
-      <p className="text-sm text-foreground-soft">{a.email}</p>
-      {a.site && <p className="text-sm text-foreground-soft">{a.site}</p>}
+      {visible.adresse && <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{adresse}</p>}
+      {visible.contacts && (
+        <>
+          <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{a.telephone}</p>
+          {a.telephone2 && <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{a.telephone2}</p>}
+          <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{a.email}</p>
+        </>
+      )}
+      {a.site && (
+        <a href={lienSiteWeb(a.site)} target="_blank" rel="noreferrer" className="text-sm font-semibold [overflow-wrap:anywhere] text-primary no-underline hover:underline">
+          {a.site}
+        </a>
+      )}
       {!apercu && (
-      <div className="grid grid-cols-2 gap-2">
-        <Button asChild className="px-3">
-          <a href={lienTelephone(a.telephone)}>{t('profile.fiche.appeler')}</a>
-        </Button>
-        <Button asChild variant="secondary" className="px-3">
-          <a href={lienCarte(a.adresse, a.quartier, a.ville)} target="_blank" rel="noreferrer">
-            {t('profile.overview.seeOnMap')}
-          </a>
-        </Button>
-      </div>
+        <div className={cn('grid gap-2', (visible.contacts ? 1 : 0) + (whatsapp || visible.adresse ? 1 : 0) === 2 && 'grid-cols-2')}>
+          {visible.contacts && (
+            <Button asChild className="px-3">
+              <a href={lienTelephone(a.telephone)}>{t('profile.fiche.appeler')}</a>
+            </Button>
+          )}
+          {whatsapp ? (
+            <Button asChild variant="secondary" className="px-3">
+              <a href={lienWhatsApp(a.telephone)} target="_blank" rel="noreferrer">
+                {t('profile.fiche.whatsapp')}
+              </a>
+            </Button>
+          ) : (
+            visible.adresse && (
+              <Button asChild variant="secondary" className="px-3">
+                <a href={carte} target="_blank" rel="noreferrer">
+                  {t('profile.overview.seeOnMap')}
+                </a>
+              </Button>
+            )
+          )}
+        </div>
       )}
     </Carte>
   )
