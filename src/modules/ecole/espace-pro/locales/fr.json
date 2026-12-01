@@ -416,7 +416,10 @@
       "selection": "Mode de sélection",
       "selectionExemple": "Ex. : Étude du dossier et/ou entretien",
       "pieces": "Pièces à fournir",
-      "debouches": "Métiers accessibles"
+      "debouches": "Métiers accessibles",
+      "secteurs": "Secteurs qui recrutent",
+      "carriere": "Évolution de carrière",
+      "carriereAide": "Les postes dans l’ordre, du premier emploi aux postes à responsabilités."
     },
     "niveaux": {
       "none": "Aucun",
@@ -503,6 +506,18 @@
       "general": "Informations générales",
       "presentation": "Présentation",
       "admission": "Admission et programme"
+    },
+    "secteurs": {
+      "aria": "Secteur {{n}}",
+      "retirer": "Retirer le secteur {{n}}",
+      "ajouter": "Ajouter un secteur",
+      "exemple": "Ex. : Banques & assurances"
+    },
+    "carriere": {
+      "aria": "Étape {{n}}",
+      "retirer": "Retirer l’étape {{n}}",
+      "ajouter": "Ajouter une étape",
+      "exemple": "Ex. : Chef comptable"
     }
   },
   "contenus": {

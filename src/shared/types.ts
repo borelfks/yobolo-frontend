@@ -87,6 +87,10 @@ export type Formation = {
   objectifs?: string[]
   /** Métiers accessibles (onglet « Débouchés »). */
   debouches?: string[]
+  /** Secteurs qui recrutent (onglet « Débouchés »). */
+  secteurs?: string[]
+  /** Évolution de carrière : les postes, dans l'ordre (onglet « Débouchés »). */
+  carriere?: string[]
   /** Mode de sélection (« Étude du dossier et/ou entretien »). */
   selection?: string
   /** Pièces à fournir pour l'admission. */

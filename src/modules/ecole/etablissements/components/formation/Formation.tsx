@@ -168,20 +168,56 @@ export function AdmissionFormation({ f }: { f: Formation }) {
   )
 }
 
-/** Onglet « Débouchés » : les métiers accessibles, quand l'établissement les a publiés. */
+/** Onglet « Débouchés » : métiers accessibles, secteurs qui recrutent, évolution de carrière ; une partie vide ne s'affiche pas. */
 export function DebouchesFormation({ f }: { f: Formation }) {
   const { t } = useTranslation('schools')
   const debouches = f.debouches ?? []
-  if (debouches.length === 0) return <PasRenseigne />
+  const secteurs = f.secteurs ?? []
+  const carriere = f.carriere ?? []
+  if (debouches.length + secteurs.length + carriere.length === 0) return <PasRenseigne />
   return (
     <>
-      <TitreCarte>{t('formationDetail.debouches.jobsTitle')}</TitreCarte>
-      <p className="text-sm text-foreground-soft">{t('formationDetail.debouches.jobsIntro')}</p>
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        {debouches.map((m, i) => (
-          <Fait key={i} valeur={m} className="min-w-0 [overflow-wrap:anywhere]" />
-        ))}
-      </div>
+      {debouches.length > 0 && (
+        <>
+          <TitreCarte>{t('formationDetail.debouches.jobsTitle')}</TitreCarte>
+          <p className="text-sm text-foreground-soft">{t('formationDetail.debouches.jobsIntro')}</p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {debouches.map((m, i) => (
+              <Fait key={i} valeur={m} className="min-w-0 [overflow-wrap:anywhere]" />
+            ))}
+          </div>
+        </>
+      )}
+      {secteurs.length > 0 && (
+        <>
+          <TitreCarte niveau={3}>{t('formationDetail.debouches.sectors')}</TitreCarte>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {secteurs.map((x, i) => (
+              <span key={i} className="flex min-w-0 items-center justify-center rounded-md bg-muted p-3 text-center text-meta font-bold [overflow-wrap:anywhere] text-foreground">
+                {x}
+              </span>
+            ))}
+          </div>
+        </>
+      )}
+      {carriere.length > 0 && (
+        <>
+          <TitreCarte niveau={3}>{t('formationDetail.debouches.career')}</TitreCarte>
+          <p className="text-sm text-foreground-soft">{t('formationDetail.debouches.careerIntro')}</p>
+          <ol className="flex flex-wrap items-center gap-2">
+            {carriere.map((poste, i) => (
+              <li key={i} className="flex min-w-0 items-center gap-2">
+                <span className={cn('inline-flex min-h-9 min-w-0 items-center rounded-full px-3.5 py-1.5 text-meta font-bold [overflow-wrap:anywhere]', i === 0 ? 'bg-primary text-primary-foreground' : 'bg-primary-soft text-primary-strong')}>{poste}</span>
+                {i < carriere.length - 1 && (
+                  <span aria-hidden className="font-extrabold text-input">
+                    →
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
     </>
   )
 }

@@ -119,6 +119,8 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
   const [selection, setSelection] = useState(() => formation?.selection ?? '')
   const [pieces, setPieces] = useState<string[]>(() => formation?.pieces ?? [])
   const [debouches, setDebouches] = useState<string[]>(() => formation?.debouches ?? [])
+  const [secteurs, setSecteurs] = useState<string[]>(() => formation?.secteurs ?? [])
+  const [carriere, setCarriere] = useState<string[]>(() => formation?.carriere ?? [])
   const programme = useProgramme(id ?? depuis ?? '')
   const [semestres, setSemestres] = useState(() => versSemestresSaisis(programme))
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
@@ -138,7 +140,7 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
     description: description.trim().length >= 10,
     admission: !!selection.trim() || sansVides(pieces).length > 0,
     programme: versLignesProgramme(semestres, '').length > 0,
-    debouches: sansVides(debouches).length > 0,
+    debouches: sansVides(debouches).length + sansVides(secteurs).length + sansVides(carriere).length > 0,
   }
   const choisirPhoto = async (fichier: File) => {
     if (fichier.size > TAILLE_MAX_PHOTO) return void toast.error(t('champs.photoTropLourde'))
@@ -169,6 +171,8 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
       rentree: texteRentree,
       objectifs: sansVides(objectifs),
       debouches: sansVides(debouches),
+      secteurs: sansVides(secteurs),
+      carriere: sansVides(carriere),
       selection: selection.trim() || undefined,
       pieces: sansVides(pieces),
       id: fid,
@@ -312,6 +316,12 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
             <CartePro titre={<TitreNumerote n={4}>{t('blocs.debouches')}</TitreNumerote>}>
               <Champ id={`${uid}-debouches`} label={t('champs.debouches')} facultatif>
                 <ListeLibre id={`${uid}-debouches`} valeurs={debouches} onChange={setDebouches} textes={{ aria: (n) => t('debouches.aria', { n }), retirer: (n) => t('debouches.retirer', { n }), ajouter: t('debouches.ajouter'), exemple: t('debouches.exemple') }} />
+              </Champ>
+              <Champ id={`${uid}-secteurs`} label={t('champs.secteurs')} facultatif>
+                <ListeLibre id={`${uid}-secteurs`} valeurs={secteurs} onChange={setSecteurs} textes={{ aria: (n) => t('secteurs.aria', { n }), retirer: (n) => t('secteurs.retirer', { n }), ajouter: t('secteurs.ajouter'), exemple: t('secteurs.exemple') }} />
+              </Champ>
+              <Champ id={`${uid}-carriere`} label={t('champs.carriere')} facultatif aide={t('champs.carriereAide')}>
+                <ListeLibre id={`${uid}-carriere`} valeurs={carriere} onChange={setCarriere} textes={{ aria: (n) => t('carriere.aria', { n }), retirer: (n) => t('carriere.retirer', { n }), ajouter: t('carriere.ajouter'), exemple: t('carriere.exemple') }} />
               </Champ>
             </CartePro>
           </>

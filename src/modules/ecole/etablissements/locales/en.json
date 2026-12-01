@@ -384,7 +384,10 @@
     },
     "debouches": {
       "jobsTitle": "Accessible careers",
-      "jobsIntro": "After this programme, you can work as:"
+      "jobsIntro": "After this programme, you can work as:",
+      "sectors": "Sectors that are hiring",
+      "career": "Career progression",
+      "careerIntro": "Opportunities to progress to positions of responsibility:"
     },
     "vide": "Not yet provided by the institution."
   },

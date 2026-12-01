@@ -416,7 +416,10 @@
       "selection": "Selection method",
       "selectionExemple": "E.g. Application review and/or interview",
       "pieces": "Required documents",
-      "debouches": "Possible jobs"
+      "debouches": "Possible jobs",
+      "secteurs": "Sectors that are hiring",
+      "carriere": "Career progression",
+      "carriereAide": "The positions in order, from the first job to positions of responsibility."
     },
     "niveaux": {
       "none": "None",
@@ -503,6 +506,18 @@
       "general": "General information",
       "presentation": "Overview",
       "admission": "Admission and curriculum"
+    },
+    "secteurs": {
+      "aria": "Sector {{n}}",
+      "retirer": "Remove sector {{n}}",
+      "ajouter": "Add a sector",
+      "exemple": "E.g. Banking & insurance"
+    },
+    "carriere": {
+      "aria": "Step {{n}}",
+      "retirer": "Remove step {{n}}",
+      "ajouter": "Add a step",
+      "exemple": "E.g. Chief accountant"
     }
   },
   "contenus": {

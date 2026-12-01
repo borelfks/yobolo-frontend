@@ -384,7 +384,10 @@
     },
     "debouches": {
       "jobsTitle": "Métiers accessibles",
-      "jobsIntro": "Après cette formation, vous pouvez exercer notamment comme :"
+      "jobsIntro": "Après cette formation, vous pouvez exercer notamment comme :",
+      "sectors": "Secteurs qui recrutent",
+      "career": "Évolution de carrière",
+      "careerIntro": "Des perspectives d’évolution vers des postes à responsabilités :"
     },
     "vide": "Pas encore renseigné par l’établissement."
   },
