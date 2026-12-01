@@ -524,7 +524,6 @@
     "titre": "Content and information",
     "sousTitre": "Manage your institution’s overview, news and documents.",
     "onglets": {
-      "presentation": "Overview",
       "actualites": "News",
       "documents": "Documents",
       "faq": "FAQ"
@@ -535,37 +534,6 @@
       "event": "Event",
       "training": "Programme",
       "results": "Results"
-    },
-    "presentation": {
-      "titre": "Institution overview",
-      "description": "Describe your institution, its mission, vision and strengths.",
-      "titreLabel": "Overview title",
-      "titreDefaut": "About {{sigle}}",
-      "titreDefautVoyelle": "About {{sigle}}",
-      "contenuLabel": "Overview content",
-      "miseEnForme": "Formatting",
-      "outils": {
-        "gras": "Bold",
-        "italique": "Italic",
-        "liste": "Bulleted list",
-        "lien": "Link"
-      },
-      "lienTexte": "link text",
-      "requis": "Enter the overview title and content.",
-      "publiee": "The overview is published.",
-      "brouillon": "The overview is saved as a draft.",
-      "conseil": "Write a clear, concise text (300 to 500 characters) highlighting your mission, programmes and strengths.",
-      "actualites": "Latest news",
-      "aucuneActualite": "No news published yet.",
-      "publieeLe": "Published on {{date}}",
-      "nouvelleActualite": "+ New news item",
-      "documents": "Downloadable documents",
-      "documentsDetail_one": "Published documents · {{count}} draft",
-      "documentsDetail_other": "Published documents · {{count}} drafts",
-      "gererDocuments": "Manage documents →",
-      "faq": "FAQ",
-      "faqDetail": "Questions / answers",
-      "gererFaq": "Manage the FAQ →"
     },
     "actualites": {
       "titre": "News ({{n}})",

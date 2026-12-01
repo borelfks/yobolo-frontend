@@ -23,7 +23,7 @@ Les listes de liens des cadres sont dans `navConfig.ts`, avec des **clés de tra
   - univers École : `/ecoles`, `/ecoles/:type` (`ipes`, `cfp`, `autres`), `/ecoles/:type/etablissement/:id/:onglet?`, `/ecoles/formations/:id/:onglet?` ;
   - auto-écoles : `/ecoles/auto-ecoles`, `/ecoles/auto-ecoles/:id/:onglet?` (`formations`, `tarifs`, `planning`, `galerie`, `avis`), `/ecoles/auto-ecoles/:id/permis/:code/:onglet?` (`programme`, `conditions`, `tarifs`, `planning`) ;
   - compte de la personne : `/accueil` (fil : `?vue=enregistres`, `?domaine=`, `?sujet=`, `?q=`), `/accueil/publications/:id`, `/favoris`, `/notifications`, `/profil`, `/parametres` ;
-  - espace pro : `/pro/ecole`, `/pro/ecole/profil/:onglet?`, `/pro/ecole/formations`, `/pro/ecole/formations/nouvelle/:onglet?` et `/pro/ecole/formations/:id/modifier/:onglet?` (`presentation`, `admission`), `/pro/ecole/contenus/:onglet?`, `/pro/ecole/statistiques`, `/pro/ecole/parametres/:onglet?` ;
+  - espace pro : `/pro/ecole`, `/pro/ecole/profil/:onglet?`, `/pro/ecole/formations`, `/pro/ecole/formations/nouvelle/:onglet?` et `/pro/ecole/formations/:id/modifier/:onglet?` (`presentation`, `admission`), `/pro/ecole/contenus/:onglet?` (Actualités, `documents`, `faq`), `/pro/ecole/statistiques`, `/pro/ecole/parametres/:onglet?` ;
   - `/connexion` (`?espace=ecole`), `/mot-de-passe-oublie`, `/inscription`, `/aide`, `/conditions`, `/consultation`, `/emploi`.
 - Pages **masquées** (décision du 2026-11-25), sans adresse : préinscription, inscription en auto-école et sa modification, Mon espace et ses dossiers.
 - **`/` (la landing) est réservée aux visiteurs** : un compte connecté qui l'ouvre va à `account.home` (`GardeAccueil`).

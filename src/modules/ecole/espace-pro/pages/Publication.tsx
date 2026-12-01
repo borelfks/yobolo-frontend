@@ -46,7 +46,7 @@ function MaPublication() {
     }
   }
   const supprimer = async () => {
-    await navigate({ href: ROUTES.pro.contents('actualites') })
+    await navigate({ href: ROUTES.pro.contents() })
     await data.remove('actualites', a.id)
     toast.success(t('supprimee'))
   }
@@ -54,7 +54,7 @@ function MaPublication() {
   return (
     <div className="flex flex-col gap-2">
       <EntetePro
-        miettes={[{ label: t('miettes.contenus'), to: ROUTES.pro.contents() }, { label: t('miettes.actualites'), to: ROUTES.pro.contents('actualites') }, { label: t('titre') }]}
+        miettes={[{ label: t('miettes.contenus'), to: ROUTES.pro.contents() }, { label: t('miettes.actualites'), to: ROUTES.pro.contents() }, { label: t('titre') }]}
         titre={t('titre')}
         sousTitre={t('sousTitre')}
         actions={

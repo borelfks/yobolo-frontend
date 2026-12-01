@@ -23,7 +23,7 @@ const VERS_ETAPE: Record<EtapeProfil, string> = {
   optimisation: ROUTES.pro.profile('medias'),
 }
 const VERS_INFO: Record<InfoAGerer, string> = {
-  presentation: ROUTES.pro.contents(),
+  presentation: ROUTES.pro.profile(),
   admission: ROUTES.pro.contents('faq'),
   calendar: ROUTES.pro.contents('documents'),
   careers: ROUTES.pro.trainings,
@@ -93,7 +93,7 @@ function Tableau() {
         <ApercuPagePublique ecole={ecole} pagePublique={pagePublique} />
         <ActionsRapides
           sansReponse={sansReponse.length}
-          liens={{ creer: ROUTES.pro.newTraining, medias: ROUTES.pro.profile('medias'), avis: pageAvis, infos: ROUTES.pro.profile(), actu: `${ROUTES.pro.contents('actualites')}?nouvelle=1`, stats: ROUTES.pro.statistics }}
+          liens={{ creer: ROUTES.pro.newTraining, medias: ROUTES.pro.profile('medias'), avis: pageAvis, infos: ROUTES.pro.profile(), actu: `${ROUTES.pro.contents()}?nouvelle=1`, stats: ROUTES.pro.statistics }}
         />
       </aside>
     </div>

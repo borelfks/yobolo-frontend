@@ -524,7 +524,6 @@
     "titre": "Contenus et informations",
     "sousTitre": "Gérez la présentation, les actualités et les documents de votre établissement.",
     "onglets": {
-      "presentation": "Présentation",
       "actualites": "Actualités",
       "documents": "Documents",
       "faq": "FAQ"
@@ -535,37 +534,6 @@
       "event": "Événement",
       "training": "Formation",
       "results": "Résultats"
-    },
-    "presentation": {
-      "titre": "Présentation de l’établissement",
-      "description": "Décrivez votre établissement, sa mission, sa vision et ses atouts.",
-      "titreLabel": "Titre de la présentation",
-      "titreDefaut": "À propos de {{sigle}}",
-      "titreDefautVoyelle": "À propos de l’{{sigle}}",
-      "contenuLabel": "Contenu de la présentation",
-      "miseEnForme": "Mise en forme",
-      "outils": {
-        "gras": "Gras",
-        "italique": "Italique",
-        "liste": "Liste à puces",
-        "lien": "Lien"
-      },
-      "lienTexte": "texte du lien",
-      "requis": "Indiquez le titre et le contenu de la présentation.",
-      "publiee": "La présentation est publiée.",
-      "brouillon": "La présentation est enregistrée en brouillon.",
-      "conseil": "Rédigez un texte clair et concis (300 à 500 caractères) mettant en avant votre mission, vos formations et vos atouts.",
-      "actualites": "Dernières actualités",
-      "aucuneActualite": "Aucune actualité publiée pour l’instant.",
-      "publieeLe": "Publiée le {{date}}",
-      "nouvelleActualite": "+ Nouvelle actualité",
-      "documents": "Documents à télécharger",
-      "documentsDetail_one": "Documents publiés · {{count}} brouillon",
-      "documentsDetail_other": "Documents publiés · {{count}} brouillons",
-      "gererDocuments": "Gérer les documents →",
-      "faq": "FAQ",
-      "faqDetail": "Questions / réponses",
-      "gererFaq": "Gérer la FAQ →"
     },
     "actualites": {
       "titre": "Actualités ({{n}})",

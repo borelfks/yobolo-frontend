@@ -307,7 +307,8 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
         {rubrique(
           'presentation',
           <>
-            <p className="text-sm leading-relaxed text-foreground-soft">{t('ecoleProfil.informations.presentationText', { name: e.nom })}</p>
+            {/* La présentation saisie par l'école (Profil › Informations générales), comme sur l'Aperçu. */}
+            <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.description}</p>
             <div className="grid grid-cols-3 gap-2">
               {TUILES.map(([a, b]) => (
                 <span key={a} className="flex flex-col items-center justify-center rounded-md bg-muted px-2 py-3.5 text-center text-meta font-bold text-foreground">
