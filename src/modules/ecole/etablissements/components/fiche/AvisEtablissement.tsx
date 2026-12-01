@@ -6,6 +6,7 @@ import { useAvisEtablissement, useRepartitionEtablissement } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ActionAvis, ArticleAvis, AucunAvis, EnteteListeAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
+import { ActionsAvis, FenetreSignalement } from '@/modules/ecole/avis/components/ActionsAvis'
 import { quandAvis } from '@/modules/ecole/avis/avisDates'
 import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
@@ -21,7 +22,8 @@ type Tri = 'recents' | 'mieuxNotes'
 /**
  * Onglet « Avis » de la fiche d'un établissement : résumé des notes,
  * « Donner mon avis », puis les avis, triés (sans filtre par profil, décision
- * du 2026-11-30). L'établissement connecté répond à ses avis.
+ * du 2026-11-30). Sous chaque avis : Utile, Partager, Signaler (comme les
+ * auto-écoles) ; l'établissement connecté répond à ses avis.
  */
 export function AvisEtablissement({ e }: { e: Etablissement }) {
   const { t } = useTranslation('schools')
@@ -30,6 +32,8 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
   const { account } = useSession()
   const [tri, setTri] = useState<Tri>('recents')
   const [donner, setDonner] = useState(false)
+  const [signaler, setSignaler] = useState<string | null>(null)
+  const [signales, setSignales] = useState<string[]>([])
   // Sa propre page (aperçu) : pas de « Donner mon avis » ; « Répondre » reste.
   const maPage = account?.ecoleId === e.id
   const ouvrirAvis = maPage ? undefined : () => setDonner(true)
@@ -52,17 +56,18 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
             }
           />
           {liste.map((a) => (
-            <LigneAvis key={a.id} a={a} ecole={e.sigle || e.nom} peutRepondre={maPage} />
+            <LigneAvis key={a.id} a={a} ecole={e.sigle || e.nom} peutRepondre={maPage} signale={signales.includes(a.id)} onSignaler={() => setSignaler(a.id)} />
           ))}
         </>
       )}
       <ModaleAvis genre="etablissement" id={e.id} nom={e.nom} open={donner} onClose={() => setDonner(false)} />
+      <FenetreSignalement avisId={signaler} cible="etablissement" onClose={() => setSignaler(null)} onSignale={(id) => setSignales((x) => [...x, id])} />
     </Carte>
   )
 }
 
-/** Un avis d'établissement ; pour l'établissement, Répondre / Modifier / Retirer (plus de « Avis utile », décision du 2026-11-30). */
-function LigneAvis({ a, ecole, peutRepondre }: { a: Avis; ecole: string; peutRepondre: boolean }) {
+/** Un avis d'établissement : Utile, Partager, Signaler pour les visiteurs ; Répondre / Modifier / Retirer pour l'établissement sur sa page. */
+function LigneAvis({ a, ecole, peutRepondre, signale, onSignaler }: { a: Avis; ecole: string; peutRepondre: boolean; signale: boolean; onSignaler: () => void }) {
   const { t } = useTranslation('schools')
   const [repondre, setRepondre] = useState(false)
   const [texte, setTexte] = useState(a.reponse?.texte ?? '')
@@ -89,6 +94,7 @@ function LigneAvis({ a, ecole, peutRepondre }: { a: Avis; ecole: string; peutRep
       texte={a.texte}
       actions={
         <>
+          {!peutRepondre && <ActionsAvis avisId={a.id} table="avisEtablissements" utile={a.utile ?? 0} titrePartage={ecole} signale={signale} onSignaler={onSignaler} />}
           {peutRepondre && !repondre && (
             <>
               <ActionAvis onClick={() => setRepondre(true)}>{a.reponse ? t('ecoleProfil.avis.reply.edit') : t('ecoleProfil.avis.reply.reply')}</ActionAvis>

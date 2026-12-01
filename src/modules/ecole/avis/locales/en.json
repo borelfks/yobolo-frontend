@@ -50,5 +50,24 @@
     "pourcentage": "{{value}}%",
     "donnerAvis": "Give my review",
     "aucun": "No reviews yet"
+  },
+  "actions": {
+    "utile": "Helpful",
+    "partager": "Share",
+    "lienCopie": "Link copied",
+    "partageImpossible": "This link could not be shared.",
+    "signaler": "Report",
+    "signale": "Reported",
+    "signalerTitre": "Report this review",
+    "signalerIntro": "What is wrong with this review? YIBOLO will check it.",
+    "motifs": {
+      "inappropriate": "Offensive or insulting",
+      "false": "False or misleading",
+      "spam": "Advertising or spam",
+      "other": "Other reason"
+    },
+    "annuler": "Cancel",
+    "envoyer": "Send report",
+    "signalementEnvoye": "Thank you: the review has been reported to YIBOLO."
   }
 }

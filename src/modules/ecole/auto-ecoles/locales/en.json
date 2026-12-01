@@ -208,25 +208,8 @@
       "mostRecent": "Most recent",
       "bestRated": "Highest rated",
       "replyFrom": "Reply from the driving school",
-      "share": "Share",
-      "report": "Report",
-      "reportTitle": "Report this review",
-      "reportIntro": "What is wrong with this review? YIBOLO will check it.",
-      "motifs": {
-        "inappropriate": "Offensive or insulting",
-        "false": "False or misleading",
-        "spam": "Advertising or spam",
-        "other": "Other reason"
-      },
-      "cancel": "Cancel",
-      "send": "Send report",
-      "reported": "Thank you: the review has been reported to YIBOLO.",
-      "linkCopied": "Link copied",
       "trier": "Sort:",
-      "utile": "Helpful",
-      "signale": "Reported",
-      "invitation": "Be the first to review this driving school.",
-      "partageImpossible": "This link could not be shared."
+      "invitation": "Be the first to review this driving school."
     },
     "fiche": {
       "sousTitre": "Driving school · {{lieu}}",

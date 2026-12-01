@@ -50,7 +50,7 @@
 | En-tête de fiche (couverture, logo, onglets) · grille fiche + colonne · partager | `EnteteFiche` · `GrilleFiche` · `BoutonPartager` (`fiche/Fiche.tsx`) |
 | Galerie | `TuileAlbum` (un album : couverture, nom, nombre), `TuilePhoto`, `TuileVideo` (`fiche/Fiche.tsx`) |
 | Listes (IPES, CFP, Autres, auto-écoles) | `EnteteListe`, `RangeePilules`, `FiltreListe`, `FiltreBascule`, `BarreResultats`, `MenuTri`, `PaginationListe` (`liste/`), `VignetteEcole`, `GrilleVignettes` (`Vignette.tsx`) |
-| Avis (`modules/ecole/avis/components/`) | `ResumeAvis`, `ArticleAvis`, `ActionAvis`, `ReponseAvis`, `AucunAvis`, `Etoiles`, fenêtre `ModaleAvis` |
+| Avis (`modules/ecole/avis/components/`) | `ResumeAvis`, `ArticleAvis`, `ActionAvis`, `ReponseAvis`, `AucunAvis`, `Etoiles`, fenêtre `ModaleAvis` ; Utile · Partager · Signaler : `ActionsAvis` et la fenêtre `FenetreSignalement` (`ActionsAvis.tsx`) |
 
 Une auto-école ou un permis réutilise ces composants (`EnteteFiche`, `GrilleFiche`, `RangeePuces`…) plutôt que d'en recopier.
 

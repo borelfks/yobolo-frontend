@@ -50,5 +50,24 @@
     "pourcentage": "{{value}} %",
     "donnerAvis": "Donner mon avis",
     "aucun": "Pas encore d’avis"
+  },
+  "actions": {
+    "utile": "Utile",
+    "partager": "Partager",
+    "lienCopie": "Lien copié",
+    "partageImpossible": "Impossible de partager ce lien.",
+    "signaler": "Signaler",
+    "signale": "Signalé",
+    "signalerTitre": "Signaler cet avis",
+    "signalerIntro": "Pourquoi cet avis pose-t-il problème ? YIBOLO le vérifiera.",
+    "motifs": {
+      "inappropriate": "Propos déplacés ou insultants",
+      "false": "Avis faux ou trompeur",
+      "spam": "Publicité ou spam",
+      "other": "Autre raison"
+    },
+    "annuler": "Annuler",
+    "envoyer": "Envoyer le signalement",
+    "signalementEnvoye": "Merci : l’avis a été signalé à YIBOLO."
   }
 }

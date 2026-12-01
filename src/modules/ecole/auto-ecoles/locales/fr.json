@@ -208,25 +208,8 @@
       "mostRecent": "Les plus récents",
       "bestRated": "Les mieux notés",
       "replyFrom": "Réponse de l’auto-école",
-      "share": "Partager",
-      "report": "Signaler",
-      "reportTitle": "Signaler cet avis",
-      "reportIntro": "Pourquoi cet avis pose-t-il problème ? YIBOLO le vérifiera.",
-      "motifs": {
-        "inappropriate": "Propos déplacés ou insultants",
-        "false": "Avis faux ou trompeur",
-        "spam": "Publicité ou spam",
-        "other": "Autre raison"
-      },
-      "cancel": "Annuler",
-      "send": "Envoyer le signalement",
-      "reported": "Merci : l’avis a été signalé à YIBOLO.",
-      "linkCopied": "Lien copié",
       "trier": "Trier :",
-      "utile": "Utile",
-      "signale": "Signalé",
-      "invitation": "Soyez le premier à donner votre avis sur cette auto-école.",
-      "partageImpossible": "Impossible de partager ce lien."
+      "invitation": "Soyez le premier à donner votre avis sur cette auto-école."
     },
     "fiche": {
       "sousTitre": "Auto-école · {{lieu}}",
