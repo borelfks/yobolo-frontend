@@ -51,12 +51,14 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
         sousTitre={t('profile.fiche.sousTitre', { lieu: `${a.ville}, ${a.quartier} (${a.region})` })}
         meta={
           <>
-            <Badge variant="green">
-              <Check aria-hidden />
-              {t('common.approved')}
-            </Badge>
+            {a.agreee && (
+              <Badge variant="green">
+                <Check aria-hidden />
+                {t('common.approved')}
+              </Badge>
+            )}
             <NoteCourte note={a.note} nbAvis={a.avis} />
-            <span className="text-muted-foreground">{t('profile.fiche.depuis', { annee: a.creation })}</span>
+            {a.creation > 0 && <span className="text-muted-foreground">{t('profile.fiche.depuis', { annee: a.creation })}</span>}
           </>
         }
         actions={
@@ -81,7 +83,7 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
         aside={
           <>
             <ContactAutoEcole a={a} />
-            <PourquoiNousChoisir />
+            <PourquoiNousChoisir atouts={a.atouts} />
           </>
         }
       >

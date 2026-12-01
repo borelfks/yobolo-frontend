@@ -11,7 +11,7 @@ import { Ariane, BoutonFavori } from '@/modules/ecole/etablissements/components/
 import { BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { ContactAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { ConditionsPermis, PlanningPermis, PresentationPermis, PrixPermis, ProgrammePermis, TarifPermis } from '@/modules/ecole/auto-ecoles/components/permis/BlocsPermis'
-import { ONGLETS_PERMIS, type OngletPermis } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
+import { ONGLETS_PERMIS, prixDe, type OngletPermis } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 
 /**
  * Le détail d'un permis dans une auto-école (pas de planche du canevas : le
@@ -61,7 +61,7 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
           <>
             <Badge variant="blue">{t(`permis.${c}.duration`)}</Badge>
             <span className="text-muted-foreground">{t('licence.ageMin', { age: catalogue[c].ageMin })}</span>
-            <b className="text-primary">{fcfa(catalogue[c].prix)}</b>
+            <b className="text-primary">{prixDe(a, c) ? fcfa(prixDe(a, c)!) : t('profile.prices.surDemande')}</b>
           </>
         }
         actions={
@@ -81,7 +81,7 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
       <GrilleFiche
         aside={
           <>
-            <PrixPermis code={c} />
+            <PrixPermis code={c} prix={prixDe(a, c)} />
             <ContactAutoEcole a={a} />
           </>
         }
@@ -95,8 +95,8 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
         )}
         {onglet === 'programme' && <ProgrammePermis code={c} />}
         {onglet === 'conditions' && <ConditionsPermis code={c} />}
-        {onglet === 'tarifs' && <TarifPermis code={c} />}
-        {onglet === 'planning' && <PlanningPermis code={c} />}
+        {onglet === 'tarifs' && <TarifPermis code={c} prix={prixDe(a, c)} />}
+        {onglet === 'planning' && <PlanningPermis code={c} autoEcoleId={a.id} />}
       </GrilleFiche>
     </>
   )

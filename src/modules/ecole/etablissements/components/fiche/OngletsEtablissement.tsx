@@ -484,9 +484,9 @@ function FaqPubliee({ id }: { id: string }) {
 /* --- 5. Galerie ------------------------------------------------------------- */
 
 /** Onglet « Galerie » : un album par titre (Profil › Médias), dans l'ordre de la liste des titres ; un album s'ouvre dans la visionneuse. */
-export function GalerieEtablissement({ e }: { e: Etablissement }) {
+export function GalerieEtablissement({ e, pour = 'etablissement', titre, intro, vide }: { e: Pick<Etablissement, 'id' | 'nom'>; pour?: 'etablissement' | 'auto-ecole'; titre?: string; intro?: string; vide?: string }) {
   const { t } = useTranslation('schools')
-  const rubriques = useRubriquesGalerie()
+  const rubriques = useRubriquesGalerie(pour)
   const medias = useMedias(e.id)
   const [ouvert, setOuvert] = useState<string | null>(null)
   // Un album par titre ; un titre retiré de la liste range ses médias dans « Autres ».
@@ -499,10 +499,10 @@ export function GalerieEtablissement({ e }: { e: Etablissement }) {
   const elements: MediaVisionneuse[] = (album?.medias ?? []).map((m) => ({ src: m.src, alt: album?.nom ?? e.nom, video: m.video }))
   return (
     <Carte>
-      <TitreCarte>{t('fiche.galerie.titre')}</TitreCarte>
-      <p className="text-sm text-muted-foreground">{t('fiche.galerie.intro')}</p>
+      <TitreCarte>{titre ?? t('fiche.galerie.titre')}</TitreCarte>
+      <p className="text-sm text-muted-foreground">{intro ?? t('fiche.galerie.intro')}</p>
       {albums.length === 0 ? (
-        <p className="py-4 text-sm text-muted-foreground">{t('fiche.galerie.vide')}</p>
+        <p className="py-4 text-sm text-muted-foreground">{vide ?? t('fiche.galerie.vide')}</p>
       ) : (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {albums.map((a) => {

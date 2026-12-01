@@ -1,3 +1,7 @@
 [
-  {"id":"accord-ipc-minefop","etablissementId":"ipc","nature":"ouverture","autorite":"MINEFOP","numero":"N° 184/MINEFOP","delivreLe":"2015-09-08","nomFichier":"","taille":"2,4 Mo"}
+  {"id":"accord-ipc-minefop","etablissementId":"ipc","nature":"ouverture","autorite":"MINEFOP","numero":"N° 184/MINEFOP","delivreLe":"2015-09-08","nomFichier":"","taille":"2,4 Mo"},
+  {"id":"agrement-conduite-plus","etablissementId":"conduite-plus","nature":"agrement","autorite":"MINT","numero":"MINT/DTT/AE/2014/0217","delivreLe":"2014-03-12"},
+  {"id":"agrement-cameroun-driving","etablissementId":"cameroun-driving","nature":"agrement","autorite":"MINT","numero":"MINT/DTT/AE/2009/0098","delivreLe":"2009-06-02"},
+  {"id":"agrement-union-conduite","etablissementId":"union-conduite","nature":"agrement","autorite":"MINT","numero":"MINT/DTT/AE/2015/0331","delivreLe":"2015-09-21"},
+  {"id":"agrement-conduite-sure","etablissementId":"conduite-sure","nature":"agrement","autorite":"MINT","numero":"MINT/DTT/AE/2006/0045","delivreLe":"2006-01-16"}
 ]

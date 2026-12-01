@@ -3,5 +3,12 @@
   {"id":"media-ipc-salles-de-cours","etablissementId":"ipc","src":"/images/maquette/album-salles.jpg","video":false,"rubrique":"salles"},
   {"id":"media-ipc-laboratoires","etablissementId":"ipc","src":"/images/maquette/album-labos.jpg","video":false,"rubrique":"laboratoires"},
   {"id":"media-ipc-bibliotheque","etablissementId":"ipc","src":"/images/maquette/album-biblio.jpg","video":false,"rubrique":"bibliotheque"},
-  {"id":"media-ipc-vie-etudiante","etablissementId":"ipc","src":"/images/maquette/album-vie.jpg","video":false,"rubrique":"vie-etudiante"}
+  {"id":"media-ipc-vie-etudiante","etablissementId":"ipc","src":"/images/maquette/album-vie.jpg","video":false,"rubrique":"vie-etudiante"},
+  {"id":"media-conduite-plus-aeg-1","etablissementId":"conduite-plus","src":"/images/maquette/aeg-1.jpg","video":false,"rubrique":"ae-locaux"},
+  {"id":"media-conduite-plus-aeg-2","etablissementId":"conduite-plus","src":"/images/maquette/aeg-2.jpg","video":false,"rubrique":"ae-salle-code"},
+  {"id":"media-conduite-plus-aeg-3","etablissementId":"conduite-plus","src":"/images/maquette/aeg-3.jpg","video":false,"rubrique":"ae-vehicules"},
+  {"id":"media-conduite-plus-aeg-5","etablissementId":"conduite-plus","src":"/images/maquette/aeg-5.jpg","video":false,"rubrique":"ae-vehicules"},
+  {"id":"media-conduite-plus-aeg-6","etablissementId":"conduite-plus","src":"/images/maquette/aeg-6.jpg","video":false,"rubrique":"ae-vehicules"},
+  {"id":"media-conduite-plus-aeg-4","etablissementId":"conduite-plus","src":"/images/maquette/aeg-4.jpg","video":false,"rubrique":"ae-piste"},
+  {"id":"media-conduite-plus-aeg-7","etablissementId":"conduite-plus","src":"/images/maquette/aeg-7.jpg","video":false,"rubrique":"ae-moniteurs"}
 ]

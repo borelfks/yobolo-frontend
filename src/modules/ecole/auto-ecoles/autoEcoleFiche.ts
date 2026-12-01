@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next'
 import type { AutoEcole, PermisCode } from '@/shared/types'
+import { lireDateFrancaise } from '@/shared/utils/dates'
 
 /*
  * Logique de la fiche d'une auto-école (planches « Fiche auto-école ») :
@@ -20,17 +21,14 @@ export type OngletPermis = (typeof ONGLETS_PERMIS)[number]
 /** L'ordre des permis à l'affichage. */
 export const ORDRE_PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 
+/** Le prix d'un permis chez une auto-école (« Permis & tarifs » de son espace pro) ; absent : sur demande. */
+export const prixDe = (a: Pick<AutoEcole, 'tarifs'>, code: PermisCode) => a.tarifs[code]
+
+/** Les sessions d'une auto-école de la plus proche à la plus lointaine (dates des données, « 15 nov. 2026 »). */
+export const parDate = <S extends { debut: string }>(sessions: S[]) => [...sessions].sort((x, y) => (lireDateFrancaise(x.debut)?.getTime() ?? 0) - (lireDateFrancaise(y.debut)?.getTime() ?? 0))
+
 /** Les permis proposés par une auto-école, dans l'ordre A → E. */
 export const permisDe = (a: Pick<AutoEcole, 'permis'>) => ORDRE_PERMIS.filter((c) => a.permis.includes(c))
-
-/** « Pourquoi nous choisir ? » (clés de traduction, dans l'ordre de la maquette). */
-export const whyKeys = ['approved', 'instructors', 'vehicles', 'successRate', 'flexibleHours', 'examSupport'] as const
-
-/** « Ce que comprend le tarif ». */
-export const includedKeys = ['code', 'driving', 'materials', 'exam', 'fees'] as const
-
-/** « Bon à savoir » du planning. */
-export const tipKeys = ['code', 'flexible', 'groups', 'open'] as const
 
 /** Les types de formation (onglet Formations & Permis) ; chaque permis est une formation initiale. */
 export const TYPES_FORMATION = ['tous', 'initial', 'refresher'] as const

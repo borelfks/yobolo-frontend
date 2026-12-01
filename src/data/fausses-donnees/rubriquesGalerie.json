@@ -10,5 +10,11 @@
   {"id":"diplomes","nom":"Remise des diplômes"},
   {"id":"stages","nom":"Stages & visites d’entreprise"},
   {"id":"sport","nom":"Sport & loisirs"},
-  {"id":"restauration","nom":"Restauration & hébergement"}
+  {"id":"restauration","nom":"Restauration & hébergement"},
+  {"id":"ae-locaux","nom":"Nos locaux","pour":"auto-ecole"},
+  {"id":"ae-salle-code","nom":"Salle de code","pour":"auto-ecole"},
+  {"id":"ae-vehicules","nom":"Nos véhicules","pour":"auto-ecole"},
+  {"id":"ae-piste","nom":"Piste et leçons de conduite","pour":"auto-ecole"},
+  {"id":"ae-moniteurs","nom":"Moniteurs et apprenants","pour":"auto-ecole"},
+  {"id":"ae-examens","nom":"Examens et réussites","pour":"auto-ecole"}
 ]

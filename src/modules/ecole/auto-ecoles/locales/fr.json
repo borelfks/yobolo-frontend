@@ -116,15 +116,7 @@
       }
     },
     "why": {
-      "title": "Pourquoi nous choisir ?",
-      "items": {
-        "approved": "Auto-école agréée",
-        "instructors": "Moniteurs certifiés et expérimentés",
-        "vehicles": "Véhicules récents et sécurisés",
-        "successRate": "Taux de réussite élevé (≈ 85 %)",
-        "flexibleHours": "Horaires flexibles (jour / soir / week-end)",
-        "examSupport": "Accompagnement jusqu’à l’examen"
-      }
+      "title": "Pourquoi nous choisir ?"
     },
     "filters": {
       "category": "Catégorie de permis",
@@ -133,12 +125,9 @@
     },
     "overview": {
       "presentationTitle": "Présentation",
-      "presentation": "{{name}} est un établissement agréé, spécialisé dans la formation à la conduite et la préparation aux différents permis ({{licences}}). Nous vous offrons un encadrement professionnel, des moniteurs expérimentés et des véhicules en bon état.",
       "facts": {
         "founded": "Année de création",
         "location": "Localisation",
-        "hours": "Horaires",
-        "hoursValue": "Lun – Sam : 08h – 18h",
         "status": "Statut"
       },
       "licences": "Permis proposés",
@@ -163,18 +152,7 @@
       "fullTraining": "Formation complète",
       "note": "Les tarifs peuvent varier selon la session. Consultez le <lien>planning</lien> pour les prochaines dates de formation.",
       "includedTitle": "Ce que comprend le tarif",
-      "included": {
-        "code": "Cours de code (théorie)",
-        "driving": "Conduite pratique avec moniteur",
-        "materials": "Supports pédagogiques",
-        "exam": "Accompagnement à l’examen",
-        "fees": "Frais internes de formation"
-      },
-      "paymentTitle": "Modalités de paiement",
-      "paymentOnce": "Paiement en une seule fois",
-      "discount": "– 5 %",
-      "paymentInstalments": "Paiement en plusieurs échéances",
-      "paymentConditions": "(conditions à l’inscription)"
+      "surDemande": "Prix sur demande"
     },
     "schedule": {
       "title": "Prochaines sessions de formation",
@@ -186,13 +164,6 @@
         "places": "Places"
       },
       "nextIntake": "Prochaine rentrée",
-      "goodToKnow": "Bon à savoir",
-      "tips": {
-        "code": "Cours de code : jour, soir et week-end",
-        "flexible": "Planning flexible selon les sessions",
-        "groups": "Groupes à effectif limité",
-        "open": "Inscription ouverte toute l’année"
-      },
       "debut": "Début : {{date}} · {{duree}}"
     },
     "gallery": {
@@ -241,7 +212,6 @@
     "documents": "Pièces à fournir",
     "priceTitle": "Tarif de la formation",
     "fullTraining": "Formation complète · {{duration}}",
-    "payment": "Paiement en une seule fois (–5 %) ou en plusieurs échéances (conditions à l’inscription).",
     "nextSessions": "Prochaines sessions – Permis {{code}}",
     "noSession": "Aucune session programmée pour le moment. Inscrivez-vous : l’auto-école vous proposera la prochaine date.",
     "startsOn": "Début le {{date}}",

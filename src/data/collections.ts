@@ -16,7 +16,6 @@ import type {
   Evenement,
   FormationPopulaire,
   MediaEtablissement,
-  PhotoAutoEcole,
   RubriqueGalerie,
   Actualite,
   Compte,
@@ -31,7 +30,6 @@ import type {
   TuileAnnuaire,
   TypeEcoleInfo,
   Ville,
-  AutoEcole,
   AvisAutoEcole,
   AvisEtablissement,
   DocumentPro,
@@ -62,7 +60,6 @@ import type {
 export type Collections = {
   etablissements: Etablissement
   formations: Formation
-  autoEcoles: AutoEcole
   sessions: SessionAutoEcole
   avisEtablissements: AvisEtablissement
   avisAutoEcoles: AvisAutoEcole
@@ -92,7 +89,6 @@ export type Collections = {
   evenements: Evenement
   medias: MediaEtablissement
   formationsPopulaires: FormationPopulaire
-  photosAutoEcole: PhotoAutoEcole
   rubriquesGalerie: RubriqueGalerie
   // Accueil de l'utilisateur connecté
   domainesExpertise: DomaineExpertise
@@ -121,7 +117,6 @@ export type CollectionName = keyof Collections
 export const COLLECTIONS = [
   'etablissements',
   'formations',
-  'autoEcoles',
   'sessions',
   'avisEtablissements',
   'avisAutoEcoles',
@@ -151,7 +146,6 @@ export const COLLECTIONS = [
   'evenements',
   'medias',
   'formationsPopulaires',
-  'photosAutoEcole',
   'rubriquesGalerie',
   'domainesExpertise',
   'experts',

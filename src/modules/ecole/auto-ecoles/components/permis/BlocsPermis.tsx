@@ -6,7 +6,7 @@ import type { PermisCode } from '@/shared/types'
 import { fcfa } from '@/shared/utils/format'
 import { Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import { ListeCoches } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
-import { sessionDays, sessionDuration, sessionHours } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
+import { parDate, sessionDays, sessionDuration, sessionHours } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 import { demoDate } from '@/shared/utils/dates'
 
 /*
@@ -79,25 +79,23 @@ export function ConditionsPermis({ code }: { code: PermisCode }) {
   )
 }
 
-/** « Tarif de la formation » : le prix, la durée, ce qui est compris et le paiement. */
-export function TarifPermis({ code }: { code: PermisCode }) {
+/** « Tarif de la formation » : le prix de l'auto-école, la durée et ce qui est compris. */
+export function TarifPermis({ code, prix }: { code: PermisCode; prix?: number }) {
   const { t } = useTranslation('driving-schools')
-  const catalogue = usePermisCatalogue()
   return (
     <Carte>
       <TitreCarte>{t('licence.priceTitle')}</TitreCarte>
-      <b className="text-3xl leading-none font-extrabold text-primary">{fcfa(catalogue[code].prix)}</b>
+      <b className="text-3xl leading-none font-extrabold text-primary">{prix ? fcfa(prix) : t('profile.prices.surDemande')}</b>
       <p className="text-sm text-muted-foreground">{t('licence.fullTraining', { duration: t(`permis.${code}.duration`) })}</p>
       <ListeCoches elements={t(`licence.content.${code}.included`, { returnObjects: true })} />
-      <p className="rounded-md bg-primary-wash px-3.5 py-3 text-sm text-foreground-soft">{t('licence.payment')}</p>
     </Carte>
   )
 }
 
-/** « Prochaines sessions » du permis : date, horaires, durée, places. */
-export function PlanningPermis({ code }: { code: PermisCode }) {
+/** « Prochaines sessions » du permis chez cette auto-école : date, horaires, durée, places. */
+export function PlanningPermis({ code, autoEcoleId }: { code: PermisCode; autoEcoleId: string }) {
   const { t } = useTranslation('driving-schools')
-  const sessions = useSessions().filter((s) => s.permis === code)
+  const sessions = parDate(useSessions(autoEcoleId).filter((s) => s.permis === code))
   return (
     <Carte>
       <TitreCarte>{t('licence.nextSessions', { code })}</TitreCarte>
@@ -123,13 +121,12 @@ export function PlanningPermis({ code }: { code: PermisCode }) {
 }
 
 /** La carte de prix de la colonne de droite : le prix et ce qu'il comprend. */
-export function PrixPermis({ code }: { code: PermisCode }) {
+export function PrixPermis({ code, prix }: { code: PermisCode; prix?: number }) {
   const { t } = useTranslation('driving-schools')
-  const catalogue = usePermisCatalogue()
   return (
     <Carte className="gap-2.5 p-4">
       <TitreCarte className="text-base">{t('licence.priceTitle')}</TitreCarte>
-      <b className="text-2xl font-extrabold text-primary">{fcfa(catalogue[code].prix)}</b>
+      <b className="text-2xl font-extrabold text-primary">{prix ? fcfa(prix) : t('profile.prices.surDemande')}</b>
       <span className="text-meta text-muted-foreground">{t('licence.fullTraining', { duration: t(`permis.${code}.duration`) })}</span>
       <ListeCoches elements={t(`licence.content.${code}.included`, { returnObjects: true })} />
     </Carte>

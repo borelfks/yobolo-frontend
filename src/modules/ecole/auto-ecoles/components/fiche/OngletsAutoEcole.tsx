@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
-import { usePermisCatalogue, usePhotosAutoEcole, useSessions } from '@/data/hooks'
+import { useMedias, usePermisCatalogue, useSessions } from '@/data/hooks'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/shadcn/table'
-import { VisionneuseMedias, type MediaVisionneuse } from '@/shared/blocs/Visionneuse'
+import { VisionneuseMedias } from '@/shared/blocs/Visionneuse'
 import { Lien } from '@/shared/ui/Lien'
 import type { AutoEcole, PermisCode } from '@/shared/types'
 import { fcfa } from '@/shared/utils/format'
@@ -12,7 +12,8 @@ import { ROUTES } from '@/shared/utils/routes'
 import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import { TuilePhoto } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { ListeCoches } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
-import { includedKeys, permisDe, sessionDays, sessionDuration, sessionHours, tipKeys, TYPES_FORMATION, type TypeFormation } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
+import { parDate, permisDe, prixDe, sessionDays, sessionDuration, sessionHours, TYPES_FORMATION, type TypeFormation } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
+import { GalerieEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { demoDate } from '@/shared/utils/dates'
 
 /** Une puce « Catégorie de permis » : toutes, ou un permis. */
@@ -42,28 +43,27 @@ function PucesPermis({ codes, valeur, onChange }: { codes: PermisCode[]; valeur:
 
 /* --- 1. Aperçu -------------------------------------------------------------- */
 
-/** Onglet « Aperçu » : présentation, quatre repères, permis proposés, puis la galerie en six photos. */
+/** Onglet « Aperçu » : sa présentation, ses repères, ses permis, puis six de ses photos. */
 export function ApercuAutoEcole({ a }: { a: AutoEcole }) {
   const { t } = useTranslation('driving-schools')
   const codes = permisDe(a)
-  const photos = usePhotosAutoEcole(a.id, 'apercu')
+  const photos = useMedias(a.id).filter((m) => !m.video).slice(0, 6)
   const [vue, setVue] = useState<number | null>(null)
   const faits = [
-    { k: t('profile.overview.facts.founded'), v: String(a.creation) },
+    ...(a.creation ? [{ k: t('profile.overview.facts.founded'), v: String(a.creation) }] : []),
     { k: t('profile.overview.facts.location'), v: `${a.ville} – ${a.quartier}` },
-    { k: t('profile.overview.facts.hours'), v: t('profile.overview.facts.hoursValue') },
-    { k: t('profile.overview.facts.status'), v: t('common.approved') },
+    ...(a.agreee ? [{ k: t('profile.overview.facts.status'), v: t('common.approved') }] : []),
   ]
   return (
     <>
       <Carte>
         <TitreCarte>{t('profile.overview.presentationTitle')}</TitreCarte>
-        <p className="text-sm leading-relaxed text-foreground-soft">{t('profile.overview.presentation', { name: a.nom, licences: codes.join(', ') })}</p>
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{a.description}</p>
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {faits.map((f) => (
             <div key={f.k} className="flex flex-col gap-0.5 rounded-md bg-background px-3 py-2.5">
               <dt className="text-xs text-muted-foreground">{f.k}</dt>
-              <dd className="text-sm font-bold text-foreground">{f.v}</dd>
+              <dd className="text-sm font-bold [overflow-wrap:anywhere] text-foreground">{f.v}</dd>
             </div>
           ))}
         </dl>
@@ -91,10 +91,10 @@ export function ApercuAutoEcole({ a }: { a: AutoEcole }) {
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {photos.map((p, i) => (
-              <TuilePhoto key={p.id} src={p.image} libelle={t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 })} onClick={() => setVue(i)} className="h-[110px] sm:h-[120px]" />
+              <TuilePhoto key={p.id} src={p.src} libelle={t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 })} onClick={() => setVue(i)} className="h-[110px] sm:h-[120px]" />
             ))}
           </div>
-          <VisionneuseMedias medias={photos.map((p, i) => ({ src: p.image, alt: t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 }) }))} index={vue} onClose={() => setVue(null)} />
+          <VisionneuseMedias medias={photos.map((p, i) => ({ src: p.src, alt: t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 }) }))} index={vue} onClose={() => setVue(null)} />
         </Carte>
       )}
     </>
@@ -136,7 +136,7 @@ export function FormationsAutoEcole({ a }: { a: AutoEcole }) {
             <p className="text-sm text-muted-foreground">{t(`permis.${c}.sub`)}</p>
             <p className="flex flex-wrap gap-x-3.5 text-sm">
               <span className="text-muted-foreground">{t(`permis.${c}.duration`)}</span>
-              <b className="text-primary">{fcfa(catalogue[c].prix)}</b>
+              <b className="text-primary">{prixDe(a, c) ? fcfa(prixDe(a, c)!) : t('profile.prices.surDemande')}</b>
             </p>
           </div>
           <Button asChild variant="secondary" size="md">
@@ -150,51 +150,43 @@ export function FormationsAutoEcole({ a }: { a: AutoEcole }) {
 
 /* --- 3. Tarifs -------------------------------------------------------------- */
 
-/** Onglet « Tarifs » : une carte par permis (formation complète), ce que comprend le tarif, modalités de paiement. */
+/** Onglet « Tarifs » : son prix pour chaque permis (formation complète), puis ce que comprend son tarif. */
 export function TarifsAutoEcole({ a }: { a: AutoEcole }) {
   const { t } = useTranslation('driving-schools')
-  const catalogue = usePermisCatalogue()
   const codes = permisDe(a)
   return (
     <Carte>
       <TitreCarte>{t('profile.prices.title')}</TitreCarte>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {codes.map((c) => (
-          <div key={c} className="flex flex-col gap-1 rounded-md border border-border p-3.5">
+          <div key={c} className="flex min-w-0 flex-col gap-1 rounded-md border border-border p-3.5">
             <CodePermis code={c} />
             <b className="mt-1 text-ui leading-snug text-foreground">{t('common.licenceTitle', { code: c, name: t(`permis.${c}.name`) })}</b>
             <span className="text-meta text-muted-foreground">{t('profile.prices.fullTraining')}</span>
-            <b className="mt-0.5 text-xl font-extrabold text-primary">{fcfa(catalogue[c].prix)}</b>
+            <b className="mt-0.5 text-xl font-extrabold text-primary">{prixDe(a, c) ? fcfa(prixDe(a, c)!) : t('profile.prices.surDemande')}</b>
           </div>
         ))}
       </div>
       <p className="text-meta text-muted-foreground">
         <Trans t={t} i18nKey="profile.prices.note" components={{ lien: <Lien to={ROUTES.drivingSchool(a.id, 'planning')} className="font-bold text-primary no-underline hover:underline" /> }} />
       </p>
-      <TitreCarte niveau={3}>{t('profile.prices.includedTitle')}</TitreCarte>
-      <ListeCoches elements={includedKeys.map((k) => t(`profile.prices.included.${k}`))} className="flex flex-col gap-2" />
-      <TitreCarte niveau={3}>{t('profile.prices.paymentTitle')}</TitreCarte>
-      <dl>
-        <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
-          <dt className="font-bold text-foreground">{t('profile.prices.paymentOnce')}</dt>
-          <dd className="font-bold text-success">{t('profile.prices.discount')}</dd>
-        </div>
-        <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
-          <dt className="font-bold text-foreground">{t('profile.prices.paymentInstalments')}</dt>
-          <dd className="text-muted-foreground">{t('profile.prices.paymentConditions')}</dd>
-        </div>
-      </dl>
+      {a.inclus.length > 0 && (
+        <>
+          <TitreCarte niveau={3}>{t('profile.prices.includedTitle')}</TitreCarte>
+          <ListeCoches elements={a.inclus} className="flex flex-col gap-2" />
+        </>
+      )}
     </Carte>
   )
 }
 
 /* --- 4. Planning ------------------------------------------------------------ */
 
-/** Onglet « Planning » : puces Catégorie, prochaines sessions (tableau ; cartes sur téléphone), prochaine rentrée, bon à savoir. */
+/** Onglet « Planning » : puces Catégorie, ses prochaines sessions (tableau ; cartes sur téléphone), la plus proche. */
 export function PlanningAutoEcole({ a }: { a: AutoEcole }) {
   const { t } = useTranslation('driving-schools')
   const codes = permisDe(a)
-  const sessions = useSessions().filter((s) => a.permis.includes(s.permis))
+  const sessions = parDate(useSessions(a.id).filter((s) => a.permis.includes(s.permis)))
   const [categorie, setCategorie] = useState<ChoixPermis>('tous')
   const liste = sessions.filter((s) => categorie === 'tous' || s.permis === categorie)
   const prochaine = sessions[0]
@@ -256,46 +248,14 @@ export function PlanningAutoEcole({ a }: { a: AutoEcole }) {
           <b className="text-primary">{demoDate(prochaine.debut)}</b>
         </p>
       )}
-      <div className="flex flex-col gap-1 rounded-md bg-warning-soft px-3.5 py-3 text-sm text-foreground-soft">
-        <b className="text-foreground">{t('profile.schedule.goodToKnow')}</b>
-        {tipKeys.map((k) => (
-          <span key={k}>{t(`profile.schedule.tips.${k}`)}</span>
-        ))}
-      </div>
     </Carte>
   )
 }
 
 /* --- 5. Galerie ------------------------------------------------------------- */
 
-/** Onglet « Galerie » : les photos de l'auto-école, ouvertes dans la visionneuse. */
+/** Onglet « Galerie » : ses albums (Profil › Médias de son espace pro), comme la galerie d'un établissement. */
 export function GalerieAutoEcole({ a }: { a: AutoEcole }) {
   const { t } = useTranslation('driving-schools')
-  const photos = usePhotosAutoEcole(a.id, 'galerie')
-  const [vue, setVue] = useState<number | null>(null)
-  const medias: MediaVisionneuse[] = [
-    ...photos.map((p, i) => ({ src: p.image, alt: t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 }) })),
-  ]
-  return (
-    <Carte>
-      <TitreCarte>{t('profile.headers.gallery.title', { name: a.nom })}</TitreCarte>
-      <p className="text-sm text-muted-foreground">{t('profile.headers.gallery.subtitle')}</p>
-      {medias.length === 0 ? (
-        <p className="py-4 text-sm text-muted-foreground">{t('profile.gallery.vide')}</p>
-      ) : (
-        <>
-          <b className="text-meta text-foreground">
-            {t('profile.gallery.photos', { count: photos.length })}
-          </b>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {photos.map((p, i) => (
-              <TuilePhoto key={p.id} src={p.image} libelle={t('profile.gallery.photoAlt', { name: a.nom, n: i + 1 })} onClick={() => setVue(i)} className="h-[120px] sm:h-[140px]" />
-            ))}
-          </div>
-        </>
-      )}
-      <VisionneuseMedias medias={medias} index={vue} onClose={() => setVue(null)} />
-    </Carte>
-  )
+  return <GalerieEtablissement e={a} pour="auto-ecole" titre={t('profile.headers.gallery.title', { name: a.nom })} intro={t('profile.headers.gallery.subtitle')} vide={t('profile.gallery.vide')} />
 }
-

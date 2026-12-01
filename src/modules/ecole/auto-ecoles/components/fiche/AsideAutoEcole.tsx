@@ -5,7 +5,6 @@ import { Button } from '@/shared/shadcn/button'
 import type { AutoEcole } from '@/shared/types'
 import { lienCarte, lienTelephone } from '@/shared/utils/liens'
 import { Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
-import { whyKeys } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 
 /** Une liste à coches vertes (« Pourquoi nous choisir ? », « Ce que comprend le tarif »). */
 export function ListeCoches({ elements, className }: { elements: ReactNode[]; className?: string }) {
@@ -46,13 +45,14 @@ export function ContactAutoEcole({ a }: { a: AutoEcole }) {
   )
 }
 
-/** « Pourquoi nous choisir ? » : les atouts de l'auto-école, cochés en vert. */
-export function PourquoiNousChoisir() {
+/** « Pourquoi nous choisir ? » : les atouts saisis par l'auto-école, cochés en vert ; rien s'il n'y en a pas. */
+export function PourquoiNousChoisir({ atouts }: { atouts: string[] }) {
   const { t } = useTranslation('driving-schools')
+  if (atouts.length === 0) return null
   return (
     <Carte className="gap-3 p-4">
       <TitreCarte className="text-base">{t('profile.why.title')}</TitreCarte>
-      <ListeCoches elements={whyKeys.map((k) => t(`profile.why.items.${k}`))} />
+      <ListeCoches elements={atouts} />
     </Carte>
   )
 }

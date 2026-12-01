@@ -27,6 +27,10 @@ export type Etablissement = {
   adresse?: string
   /** Site web (Profil › Coordonnées) ; absent : l’établissement n’en a pas. */
   siteWeb?: string
+  /** Auto-école : les permis proposés, son prix pour chacun, ce que comprend le tarif (« Permis & tarifs » de l'espace pro). */
+  permis?: PermisCode[]
+  tarifs?: Partial<Record<PermisCode, number>>
+  inclus?: string[]
   /** Téléphone secondaire (Profil › Coordonnées). */
   telephone2?: string
   /** Le téléphone principal est aussi son WhatsApp (Profil › Coordonnées) ; absent : oui. */
@@ -130,6 +134,11 @@ export type Permis = {
   contactRapide?: boolean
 }
 
+/**
+ * Une auto-école telle que l'affichent les pages publiques. Elle est rangée
+ * dans la table `etablissements` (type « Auto-école ») pour partager l'espace
+ * pro ; `useAutoEcoles` la présente sous cette forme.
+ */
 export type AutoEcole = {
   /** Département du découpage officiel. */
   departement?: string
@@ -147,10 +156,21 @@ export type AutoEcole = {
   permis: PermisCode[]
   creation: number
   telephone: string
+  telephone2?: string
+  /** Le téléphone principal est aussi son WhatsApp ; absent : oui. */
+  whatsapp?: boolean
   email: string
   site: string
   adresse?: string
   logo?: string
+  position?: PositionCarte
+  /** Sa présentation, ses atouts (« Pourquoi nous choisir ? »), son prix par permis et ce que comprend le tarif. */
+  description: string
+  atouts: string[]
+  tarifs: Partial<Record<PermisCode, number>>
+  inclus: string[]
+  /** Un agrément du ministère des Transports est enregistré (badge « Agréée »). */
+  agreee: boolean
 }
 
 /* --- Inscription en auto-école --------------------------------------------- */
@@ -255,6 +275,8 @@ export type FormationPro = {
 
 export type SessionAutoEcole = {
   id: string
+  /** L'auto-école qui l'organise. */
+  autoEcoleId: string
   permis: PermisCode
   debut: string
   horaires: string[]
@@ -415,9 +437,8 @@ export type Evenement = {
 /** Une photo ou une vidéo de la galerie d'un établissement (Profil › Médias) ; `rubrique` : son titre (obligatoire), choisi dans la table `rubriquesGalerie`. */
 export type MediaEtablissement = { id: string; etablissementId: string; src: string; video: boolean; rubrique: string }
 /** Un titre proposé pour les photos et vidéos d'une galerie (« Campus & bâtiments », « Salles de cours »…). */
-export type RubriqueGalerie = { id: string; nom: string }
+export type RubriqueGalerie = { id: string; nom: string; /** « auto-ecole » : un titre pour les galeries des auto-écoles ; absent : pour les établissements. */ pour?: 'auto-ecole' }
 export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string; diplome: string; image: string; formationId: string }
-export type PhotoAutoEcole = { id: string; autoEcoleId: string; usage: 'apercu' | 'galerie'; image: string }
 
 /* --- Accueil de l'utilisateur connecté (copie de l'accueil de yibolo-client) --- */
 
@@ -485,7 +506,8 @@ export type NatureAccord = 'creation' | 'ouverture'
 export type NiveauNomenclature = 'secteur' | 'domaine' | 'filiere' | 'specialite' | 'option'
 export type ElementNomenclature = { id: string; niveau: NiveauNomenclature; nom: string; parentId?: string }
 
-export type AccordEtablissement = { id: string; etablissementId: string; nature: NatureAccord; autorite: string; numero: string; delivreLe: string; expireLe?: string; fichierId?: string; nomFichier?: string; taille?: string }
+/** `nature` : de création ou d'ouverture (établissements), ou `agrement` (auto-écoles, ministère des Transports). */
+export type AccordEtablissement = { id: string; etablissementId: string; nature: NatureAccord | 'agrement'; autorite: string; numero: string; delivreLe: string; expireLe?: string; fichierId?: string; nomFichier?: string; taille?: string }
 /** Une vidéo (présentation ou galerie) d'un établissement ou d'une auto-école ; `cibleId` '*' : pour tous. */
 /** Une notification de la cloche pour un compte. */
 export type NotificationCompte = { id: string; compteId: string; type: SujetNotification; titre: string; texte: string; quand: string; lu: boolean; /** La page qu'elle ouvre (sinon : celle de son sujet). */ vers?: string }

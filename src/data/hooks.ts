@@ -29,11 +29,41 @@ function avecChiffres(e: Etablissement, avis: AvisEtablissement[], formations: F
   return { ...e, note: moyenne(siens.map((a) => a.note)), avis: siens.length, formations: formations.filter((f) => f.etablissementId === e.id).length }
 }
 
-/** Une auto-école avec ses vrais chiffres : note et nombre d'avis, candidats inscrits (« formés »). */
-function avecChiffresAE(a: AutoEcole, avis: AvisAutoEcole[], inscriptions: InscriptionAutoEcole[]): AutoEcole {
-  const siens = avis.filter((x) => x.autoEcoleId === a.id)
-  return { ...a, note: moyenne(siens.map((x) => x.note)), avis: siens.length, formes: inscriptions.filter((i) => i.autoEcoleId === a.id && i.statut !== 'Annulée').length }
+/** Une auto-école (ligne « Auto-école » de `etablissements`) sous la forme des pages publiques, avec ses vrais chiffres : note et nombre d'avis, candidats inscrits, agrément. */
+function versAutoEcole(e: Etablissement, avis: AvisAutoEcole[], inscriptions: InscriptionAutoEcole[], agreees: Set<string>): AutoEcole {
+  const siens = avis.filter((x) => x.autoEcoleId === e.id)
+  return {
+    id: e.id,
+    nom: e.nom,
+    region: e.region,
+    departement: e.departement,
+    ville: e.ville,
+    quartier: e.quartier,
+    vedette: e.vedette,
+    image: e.couverture ?? e.image,
+    logo: e.logo ?? e.vignette,
+    permis: e.permis ?? [],
+    creation: Number(e.anneeCreation) || 0,
+    telephone: e.telephone,
+    telephone2: e.telephone2,
+    whatsapp: e.whatsapp,
+    email: e.email,
+    site: e.siteWeb ?? '',
+    adresse: e.adresse,
+    position: e.position,
+    description: e.description,
+    atouts: e.atouts ?? [],
+    tarifs: e.tarifs ?? {},
+    inclus: e.inclus ?? [],
+    agreee: agreees.has(e.id),
+    note: moyenne(siens.map((x) => x.note)),
+    avis: siens.length,
+    formes: inscriptions.filter((i) => i.autoEcoleId === e.id && i.statut !== 'Annulée').length,
+  }
 }
+
+/** Une ligne de `etablissements` est une auto-école. */
+const estAutoEcole = (e: Pick<Etablissement, 'type'>) => e.type === 'Auto-école'
 
 /** Répartition des notes (5 → 1 étoiles), en pourcentage des avis. */
 function repartition(notes: number[]) {
@@ -44,11 +74,12 @@ const pourCet = (cible: string) => (x: { etablissementId: string }) => x.etablis
 
 /* --- Écoles --------------------------------------------------------------- */
 
-/** Les établissements visibles du public : pas ceux qu'un compte vient d'inscrire et que YIBOLO n'a pas encore validés. */
+/** Les établissements (IPES, CFP, Autres) ; les auto-écoles, rangées dans la même table, se lisent avec `useAutoEcoles`. */
 export function useEtablissements() {
   const avis = useCollection('avisEtablissements')
   const formations = useCollection('formations')
   return useCollection('etablissements')
+    .filter((e) => !estAutoEcole(e))
     .map((e) => avecChiffres(e, avis, formations))
 }
 
@@ -84,10 +115,14 @@ export function useRepartitionEtablissement(etablissementId: string) {
 
 /* --- Auto-écoles ---------------------------------------------------------- */
 
+/** Les auto-écoles (lignes « Auto-école » de `etablissements`), sous la forme des pages publiques. */
 export function useAutoEcoles() {
   const avis = useCollection('avisAutoEcoles')
   const inscriptions = useCollection('inscriptionsAutoEcole')
-  return useCollection('autoEcoles').map((a) => avecChiffresAE(a, avis, inscriptions))
+  const agreees = new Set(useCollection('accordsEtablissement').filter((a) => a.nature === 'agrement').map((a) => a.etablissementId))
+  return useCollection('etablissements')
+    .filter(estAutoEcole)
+    .map((e) => versAutoEcole(e, avis, inscriptions, agreees))
 }
 
 export function useAutoEcole(id?: string) {
@@ -95,8 +130,9 @@ export function useAutoEcole(id?: string) {
   return all.find((a) => a.id === id) ?? all[0]!
 }
 
-export function useSessions() {
-  return useCollection('sessions')
+/** Les sessions de permis d'une auto-école (toutes sans identifiant), de la plus proche à la plus lointaine. */
+export function useSessions(autoEcoleId?: string) {
+  return useCollection('sessions').filter((s) => !autoEcoleId || s.autoEcoleId === autoEcoleId)
 }
 
 /** Les avis d'une auto-école (les siens seulement : ses chiffres en sont tirés). */
@@ -180,7 +216,7 @@ export function useTypeEcole(slug: TypeSlug) {
 /** Nombres des tuiles de l'annuaire École (`toutes`, `IPES`, `CFP`, `Auto-école`, `Autre`), calculés. */
 export function useTuilesAnnuaire() {
   const etablissements = useEtablissements()
-  const autoEcoles = useCollection('autoEcoles').length
+  const autoEcoles = useAutoEcoles().length
   const parType = (type: string) => (type === 'Auto-école' ? autoEcoles : etablissements.filter((e) => e.type === type).length)
   return useCollection('tuilesAnnuaire').map((tuile) => ({ ...tuile, count: tuile.id === 'toutes' ? etablissements.length + autoEcoles : parType(tuile.id) }))
 }
@@ -346,18 +382,15 @@ export function useMedias(etablissementId: string) {
   return useCollection('medias').filter(pourCet(etablissementId))
 }
 
-/** Les titres proposés pour les photos et vidéos d'une galerie (Profil › Médias). */
-export function useRubriquesGalerie() {
-  return useCollection('rubriquesGalerie')
+/** Les titres proposés pour les photos et vidéos d'une galerie (Profil › Médias) : ceux des établissements ou ceux des auto-écoles. */
+export function useRubriquesGalerie(pour: 'etablissement' | 'auto-ecole' = 'etablissement') {
+  return useCollection('rubriquesGalerie').filter((r) => (pour === 'auto-ecole' ? r.pour === 'auto-ecole' : !r.pour))
 }
 
 export function useFormationsPopulaires(slug: TypeSlug) {
   return useCollection('formationsPopulaires').filter((f) => f.typeSlug === slug)
 }
 
-export function usePhotosAutoEcole(autoEcoleId: string, usage: 'apercu' | 'galerie') {
-  return useCollection('photosAutoEcole').filter((p) => p.usage === usage && (p.autoEcoleId === autoEcoleId || p.autoEcoleId === POUR_TOUS))
-}
 
 /* --- Accueil de l'utilisateur connecté ------------------------------------- */
 

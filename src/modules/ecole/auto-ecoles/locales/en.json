@@ -116,15 +116,7 @@
       }
     },
     "why": {
-      "title": "Why choose us?",
-      "items": {
-        "approved": "Approved driving school",
-        "instructors": "Certified, experienced instructors",
-        "vehicles": "Recent, safe vehicles",
-        "successRate": "High pass rate (≈ 85%)",
-        "flexibleHours": "Flexible hours (day / evening / weekend)",
-        "examSupport": "Support right up to the exam"
-      }
+      "title": "Why choose us?"
     },
     "filters": {
       "category": "Licence category",
@@ -133,12 +125,9 @@
     },
     "overview": {
       "presentationTitle": "About us",
-      "presentation": "{{name}} is an approved institution specialising in driver training and preparation for the various licences ({{licences}}). We offer professional supervision, experienced instructors and well-maintained vehicles.",
       "facts": {
         "founded": "Year founded",
         "location": "Location",
-        "hours": "Opening hours",
-        "hoursValue": "Mon – Sat: 08:00 – 18:00",
         "status": "Status"
       },
       "licences": "Licences offered",
@@ -163,18 +152,7 @@
       "fullTraining": "Full programme",
       "note": "Prices may vary by session. Check the <lien>schedule</lien> for upcoming programme dates.",
       "includedTitle": "What the price includes",
-      "included": {
-        "code": "Highway code lessons (theory)",
-        "driving": "Practical driving with an instructor",
-        "materials": "Learning materials",
-        "exam": "Support up to the exam",
-        "fees": "Internal training fees"
-      },
-      "paymentTitle": "Payment terms",
-      "paymentOnce": "Single payment",
-      "discount": "– 5%",
-      "paymentInstalments": "Payment in instalments",
-      "paymentConditions": "(terms at enrolment)"
+      "surDemande": "Price on request"
     },
     "schedule": {
       "title": "Next training sessions",
@@ -186,13 +164,6 @@
         "places": "Places"
       },
       "nextIntake": "Next intake",
-      "goodToKnow": "Good to know",
-      "tips": {
-        "code": "Highway code: day, evening and weekend",
-        "flexible": "Flexible schedule depending on sessions",
-        "groups": "Small group sizes",
-        "open": "Enrolment open all year round"
-      },
       "debut": "Starts: {{date}} · {{duree}}"
     },
     "gallery": {
@@ -241,7 +212,6 @@
     "documents": "Required documents",
     "priceTitle": "Programme price",
     "fullTraining": "Full programme · {{duration}}",
-    "payment": "Single payment (–5%) or in instalments (terms at enrolment).",
     "nextSessions": "Next sessions – Licence {{code}}",
     "noSession": "No session scheduled at the moment. Enrol now: the driving school will offer you the next date.",
     "startsOn": "Starts on {{date}}",

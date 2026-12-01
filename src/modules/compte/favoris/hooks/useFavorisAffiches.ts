@@ -94,7 +94,7 @@ export function useFavorisAffiches() {
         image: fav.vignette ?? p.image,
         titre: t('ligne.permis', { code: p.code, nom: p.nom }),
         sous: `${a.nom} · ${a.ville}`,
-        details: [p.duree, fcfa(p.prix)].filter(Boolean).join(' · '),
+        details: [p.duree, a.tarifs[p.code] ? fcfa(a.tarifs[p.code]!) : undefined].filter(Boolean).join(' · '),
         action: t('ligne.voirDetails'),
         vers: ROUTES.license(a.id, p.code),
       })

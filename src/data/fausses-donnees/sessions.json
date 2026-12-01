@@ -1,6 +1,21 @@
 [
-  {"permis":"B","debut":"15 nov. 2026","horaires":["Lun – Ven","08h – 12h"],"duree":"≈ 2 mois","places":12,"id":"session-1"},
-  {"permis":"A","debut":"15 nov. 2026","horaires":["Lun – Ven","14h – 17h"],"duree":"≈ 1 mois","places":8,"id":"session-2"},
-  {"permis":"C","debut":"01 déc. 2026","horaires":["Lun – Ven","08h – 12h"],"duree":"≈ 3 mois","places":10,"id":"session-3"},
-  {"permis":"D","debut":"01 déc. 2026","horaires":["Lun – Ven","14h – 18h"],"duree":"≈ 3 mois","places":8,"id":"session-4"}
+  {"id":"session-1","autoEcoleId":"conduite-plus","permis":"A","debut":"J+6","horaires":["Lun – Ven","08h – 12h"],"duree":"≈ 1 mois","places":8},
+  {"id":"session-2","autoEcoleId":"conduite-plus","permis":"B","debut":"J+13","horaires":["Lun – Ven","14h – 17h"],"duree":"≈ 2 mois","places":12},
+  {"id":"session-3","autoEcoleId":"conduite-plus","permis":"C","debut":"J+20","horaires":["Lun – Ven","14h – 18h"],"duree":"≈ 3 mois","places":10},
+  {"id":"session-4","autoEcoleId":"conduite-plus","permis":"D","debut":"J+27","horaires":["Lun – Ven","08h – 12h"],"duree":"≈ 3 mois","places":8},
+  {"id":"session-5","autoEcoleId":"cameroun-driving","permis":"B","debut":"J+10","horaires":["Lun – Ven","14h – 17h"],"duree":"≈ 2 mois","places":12},
+  {"id":"session-6","autoEcoleId":"cameroun-driving","permis":"C","debut":"J+17","horaires":["Lun – Ven","14h – 18h"],"duree":"≈ 3 mois","places":10},
+  {"id":"session-7","autoEcoleId":"cameroun-driving","permis":"D","debut":"J+24","horaires":["Lun – Ven","08h – 12h"],"duree":"≈ 3 mois","places":8},
+  {"id":"session-8","autoEcoleId":"union-conduite","permis":"A","debut":"J+14","horaires":["Lun – Ven","14h – 18h"],"duree":"≈ 1 mois","places":8},
+  {"id":"session-9","autoEcoleId":"union-conduite","permis":"B","debut":"J+21","horaires":["Lun – Ven","08h – 12h"],"duree":"≈ 2 mois","places":12},
+  {"id":"session-10","autoEcoleId":"conduite-sure","permis":"A","debut":"J+18","horaires":["Lun – Ven","08h – 12h"],"duree":"≈ 1 mois","places":8},
+  {"id":"session-11","autoEcoleId":"conduite-sure","permis":"B","debut":"J+25","horaires":["Lun – Ven","14h – 17h"],"duree":"≈ 2 mois","places":12},
+  {"id":"session-12","autoEcoleId":"conduite-sure","permis":"C","debut":"J+32","horaires":["Lun – Ven","14h – 18h"],"duree":"≈ 3 mois","places":10},
+  {"id":"session-13","autoEcoleId":"nord-conduite","permis":"A","debut":"J+22","horaires":["Lun – Ven","14h – 17h"],"duree":"≈ 1 mois","places":8},
+  {"id":"session-14","autoEcoleId":"nord-conduite","permis":"B","debut":"J+29","horaires":["Lun – Ven","14h – 18h"],"duree":"≈ 2 mois","places":12},
+  {"id":"session-15","autoEcoleId":"nord-conduite","permis":"C","debut":"J+36","horaires":["Lun – Ven","08h – 12h"],"duree":"≈ 3 mois","places":10},
+  {"id":"session-16","autoEcoleId":"nord-conduite","permis":"D","debut":"J+43","horaires":["Lun – Ven","14h – 17h"],"duree":"≈ 3 mois","places":8},
+  {"id":"session-17","autoEcoleId":"securite-routiere","permis":"B","debut":"J+26","horaires":["Lun – Ven","14h – 18h"],"duree":"≈ 2 mois","places":12},
+  {"id":"session-18","autoEcoleId":"securite-routiere","permis":"C","debut":"J+33","horaires":["Lun – Ven","08h – 12h"],"duree":"≈ 3 mois","places":10},
+  {"id":"session-19","autoEcoleId":"securite-routiere","permis":"E","debut":"J+40","horaires":["Lun – Ven","14h – 17h"],"duree":"≈ 1 mois","places":6}
 ]
