@@ -241,7 +241,9 @@
         "plan": "Map",
         "planAria": "Map: {{lieu}}",
         "googleMaps": "Open in Google Maps →"
-      }
+      },
+      "horaires": "Opening hours",
+      "horairesExemple": "E.g. Mon – Sat · 8am – 6pm"
     },
     "agrement": {
       "titre": "Founding and opening approvals",

@@ -244,23 +244,6 @@
         "faq": "Frequently asked questions"
       },
       "presentationTitle": "About the institution",
-      "tiles": {
-        "qualite1": "Quality",
-        "qualite2": "education",
-        "enseignants1": "Experienced",
-        "enseignants2": "teachers",
-        "stages1": "Internships &",
-        "stages2": "jobs"
-      },
-      "mission": "Our mission",
-      "missionText": "To train qualified professionals with practical skills suited to the needs of companies.",
-      "assets": "Our strengths",
-      "assetsList": {
-        "a1": "Career-focused, certified programmes",
-        "a2": "Supervision by industry experts",
-        "a3": "Partnerships with companies",
-        "a4": "Support towards job placement"
-      },
       "general": "General information",
       "statut": "Status",
       "statutValue": "Approved institution",
@@ -271,25 +254,15 @@
       "seeOnMap": "View on the map",
       "rows": {
         "niveau": "Required level",
-        "niveauValue": "Baccalaureate (all series) or equivalent",
         "selection": "Selection method",
-        "selectionValue": "Application review and/or interview",
-        "periode": "Application period",
-        "periodeValue": "1 Jul – 30 Sep 2026",
-        "pieces": "Documents",
-        "piecesValue": "Diploma, transcripts, ID card, 4 photos",
-        "ouverture": "Applications open",
-        "ouvertureValue": "1 July 2026",
-        "cloture": "Applications close",
+        "pieces": "Required documents",
+        "cloture": "Next application deadline",
         "clotureValue": "30 September 2026",
-        "rentree": "Academic intake",
-        "examens": "1st semester exams",
-        "examensValue": "February 2027",
+        "rentree": "Next intake",
         "telephone": "Phone",
         "email": "Email",
         "adresse": "Address",
-        "horaires": "Opening hours",
-        "horairesValue": "Mon – Sat · 8am – 6pm"
+        "horaires": "Opening hours"
       },
       "contenus": {
         "noNews": "No news published yet.",
@@ -297,7 +270,9 @@
         "noFaq": "No questions yet.",
         "download": "Download",
         "noFile": "This document is not yet available for download."
-      }
+      },
+      "formations": "Programmes",
+      "admissionNote": "Each programme gives its own requirements on its page."
     },
     "avis": {
       "filters": {

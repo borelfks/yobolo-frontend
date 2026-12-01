@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { CircleCheck, Download, Layers, Search, X } from 'lucide-react'
-import { useActualites, useDocuments, useFaq, useFichiers, useMedias, useRubriquesGalerie } from '@/data/hooks'
+import { useAccords, useActualites, useDocuments, useFaq, useFichiers, useMedias, useRubriquesGalerie } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -10,7 +10,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { Input } from '@/shared/shadcn/input'
 import { VisionneuseMedias, type MediaVisionneuse } from '@/shared/blocs/Visionneuse'
 import { Lien } from '@/shared/ui/Lien'
-import type { Etablissement, Formation } from '@/shared/types'
+import type { Actualite as ActualiteType, Etablissement, Formation } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { telecharger } from '@/shared/utils/fichiers'
 import { lienCarte } from '@/shared/utils/liens'
@@ -23,7 +23,8 @@ import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
 import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
-import { demoDate, formaterDate } from '@/shared/utils/dates'
+import { parseISO, startOfDay } from 'date-fns'
+import { demoDate, formaterDate, lireDateFrancaise } from '@/shared/utils/dates'
 
 /** Une ligne « clé : valeur » d'une carte (Informations clés). */
 function LigneCle({ cle, valeur }: { cle: string; valeur: string | number }) {
@@ -45,12 +46,10 @@ export function LigneInfo({ cle, valeur }: { cle: string; valeur: string }) {
   )
 }
 
-/** La dernière actualité publiée : photo, catégorie et date, titre ; un clic ouvre son détail (texte complet, date limite). */
-function Actualite({ id, petite }: { id: string; petite?: boolean }) {
+/** Une actualité : photo, catégorie et date, titre ; un clic ouvre son détail (texte complet, date limite). */
+function CarteActualite({ actualite, petite }: { actualite: ActualiteType; petite?: boolean }) {
   const { t } = useTranslation('schools')
-  const actualite = useActualites(id).find((a) => a.statut === 'Publiée')
   const [ouverte, setOuverte] = useState(false)
-  if (!actualite) return null
   return (
     <>
       <button
@@ -90,6 +89,12 @@ function Actualite({ id, petite }: { id: string; petite?: boolean }) {
       </Dialog>
     </>
   )
+}
+
+/** La dernière actualité publiée (onglet Aperçu). */
+function Actualite({ id }: { id: string }) {
+  const actualite = useActualites(id).find((a) => a.statut === 'Publiée')
+  return actualite ? <CarteActualite actualite={actualite} /> : null
 }
 
 /** Le nombre de points forts montrés d'emblée dans la carte Présentation. */
@@ -252,41 +257,65 @@ export function FormationsEtablissement({ formations }: { formations: Formation[
 
 /* --- 3. Informations -------------------------------------------------------- */
 
-const SECTIONS = ['presentation', 'admission', 'calendrier', 'contact', 'actualites', 'documents', 'faq'] as const
-type Section = (typeof SECTIONS)[number]
-const TUILES = [
-  ['qualite1', 'qualite2'],
-  ['enseignants1', 'enseignants2'],
-  ['stages1', 'stages2'],
-] as const
-const ATOUTS_INFOS = ['a1', 'a2', 'a3', 'a4'] as const
+type Section = 'presentation' | 'admission' | 'calendrier' | 'contact' | 'actualites' | 'documents' | 'faq'
+
+/** Les valeurs distinctes d'une liste, sans les vides. */
+const distinctes = (xs: (string | undefined)[]) => [...new Set(xs.map((x) => x?.trim()).filter((x): x is string => !!x))]
 
 /**
- * Onglet « Informations » : les 7 rubriques à la suite ; à gauche (puces sur
- * téléphone), leur sommaire, qui mène à chacune. `apercu` (sa propre page) :
- * sans « Voir sur la carte » ni « Télécharger ».
+ * Onglet « Informations » : les rubriques à la suite ; à gauche (puces sur
+ * téléphone), leur sommaire, qui mène à chacune. Rien n'est figé : présentation
+ * et horaires saisis par l'école (Profil), admission et calendrier repris de
+ * ses formations, statut « agréé » si elle a déposé ses accords. Une rubrique
+ * sans contenu ne s'affiche pas. `apercu` (sa propre page) : sans « Voir sur la
+ * carte » ni « Télécharger ».
  */
 export function InformationsEtablissement({ e, formations, apercu = false, visible = { contacts: true, adresse: true, avis: true } }: { e: Etablissement; formations: Formation[]; apercu?: boolean; visible?: VisibiliteFiche }) {
   const { t } = useTranslation('schools')
   const cours = useCoursDe()
-  const [section, setSection] = useState<Section>('presentation')
+  const agree = useAccords(e.id).length > 0
+  // Le jour, lu une fois : les dates passées ne comptent plus.
+  const [aujourdhui] = useState(() => startOfDay(new Date()))
   const r = (k: Parameters<typeof cleLigne>[0]) => t(cleLigne(k))
-  const diplomes = [...new Set(formations.map((f) => f.diplome))].join(', ') || '—'
+  const diplomes = distinctes(formations.map((f) => f.diplome)).join(', ')
+
+  // Admission : ce que disent ses formations.
+  const niveaux = distinctes(formations.map((f) => f.niveau))
+  const selections = distinctes(formations.map((f) => f.selection))
+  const pieces = distinctes(formations.flatMap((f) => f.pieces ?? []))
+  // Calendrier : la prochaine date limite d'inscription et la prochaine rentrée de ses formations.
+  const prochaine = (dates: (Date | undefined)[]) => dates.filter((d): d is Date => !!d && d >= aujourdhui).sort((x, y) => x.getTime() - y.getTime())[0]
+  const limite = prochaine(formations.map((f) => (f.dateLimite ? parseISO(f.dateLimite) : undefined)))
+  const rentree = prochaine(formations.map((f) => (f.rentree ? lireDateFrancaise(f.rentree) : undefined)))
+  const horaires = e.horaires?.trim()
+  const aContact = visible.contacts || visible.adresse || !!horaires
+
+  const sections: Section[] = [
+    'presentation',
+    ...(niveaux.length || selections.length || pieces.length ? (['admission'] as const) : []),
+    ...(limite || rentree ? (['calendrier'] as const) : []),
+    ...(aContact ? (['contact'] as const) : []),
+    'actualites',
+    'documents',
+    'faq',
+  ]
+  const [section, setSection] = useState<Section>('presentation')
   const titre = (s: Section) => (s === 'presentation' ? t('ecoleProfil.informations.presentationTitle') : t(`ecoleProfil.informations.sections.${s}`))
   const aller = (s: Section) => {
     setSection(s)
     document.getElementById(`info-${s}`)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
   }
-  const rubrique = (s: Section, contenu: ReactNode) => (
-    <div id={`info-${s}`} className="flex scroll-mt-4 flex-col gap-2.5">
-      <TitreCarte>{titre(s)}</TitreCarte>
-      {contenu}
-    </div>
-  )
+  const rubrique = (s: Section, contenu: ReactNode) =>
+    sections.includes(s) && (
+      <div id={`info-${s}`} className="flex scroll-mt-4 flex-col gap-2.5">
+        <TitreCarte>{titre(s)}</TitreCarte>
+        {contenu}
+      </div>
+    )
   return (
     <Carte className="gap-0 p-0 sm:flex-row sm:items-stretch">
       <nav aria-label={t('fiche.infos.sommaire')} className="flex gap-2 overflow-x-auto px-4 pt-3.5 pb-1 [scrollbar-width:none] sm:sticky sm:top-0 sm:flex-[0_0_230px] sm:flex-col sm:gap-0 sm:self-start sm:overflow-visible sm:border-r sm:border-border sm:px-0 sm:py-3">
-        {SECTIONS.map((s) => (
+        {sections.map((s) => (
           <Button
             key={s}
             variant="ghost"
@@ -299,7 +328,7 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
               'sm:h-auto sm:w-full sm:justify-start sm:rounded-none sm:border-0 sm:border-l-[3px] sm:border-transparent sm:px-3 sm:py-2.5 sm:text-left sm:text-sm sm:whitespace-normal sm:hover:bg-muted sm:aria-[current=true]:border-primary sm:aria-[current=true]:bg-primary-soft sm:aria-[current=true]:text-primary-strong',
             )}
           >
-            {s === 'presentation' ? t('ecoleProfil.informations.sections.presentation') : t(`ecoleProfil.informations.sections.${s}`)}
+            {t(`ecoleProfil.informations.sections.${s}`)}
           </Button>
         ))}
       </nav>
@@ -309,48 +338,40 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
           <>
             {/* La présentation saisie par l'école (Profil › Informations générales), comme sur l'Aperçu. */}
             <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.description}</p>
-            <div className="grid grid-cols-3 gap-2">
-              {TUILES.map(([a, b]) => (
-                <span key={a} className="flex flex-col items-center justify-center rounded-md bg-muted px-2 py-3.5 text-center text-meta font-bold text-foreground">
-                  {t(`ecoleProfil.informations.tiles.${a}`)}
-                  <br />
-                  {t(`ecoleProfil.informations.tiles.${b}`)}
-                </span>
-              ))}
-            </div>
-            <TitreCarte niveau={3}>{t('ecoleProfil.informations.mission')}</TitreCarte>
-            <p className="text-sm leading-relaxed text-foreground-soft">{t('ecoleProfil.informations.missionText')}</p>
-            <TitreCarte niveau={3}>{t('ecoleProfil.informations.assets')}</TitreCarte>
-            <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-foreground-soft">
-              {ATOUTS_INFOS.map((a) => (
-                <li key={a}>{t(`ecoleProfil.informations.assetsList.${a}`)}</li>
-              ))}
-            </ul>
             <TitreCarte niveau={3}>{t('ecoleProfil.informations.general')}</TitreCarte>
             <dl>
-              <LigneInfo cle={t('ecoleProfil.informations.statut')} valeur={t('ecoleProfil.informations.statutValue')} />
-              <LigneInfo cle={t('ecoleProfil.informations.diplomes')} valeur={diplomes} />
-              <LigneInfo cle={t('ecoleProfil.informations.cours')} valeur={cours(formations)} />
-              <LigneInfo cle={t('ecoleProfil.informations.rentree')} valeur={demoDate(e.rentree)} />
+              {agree && <LigneInfo cle={t('ecoleProfil.informations.statut')} valeur={t('ecoleProfil.informations.statutValue')} />}
+              {diplomes && <LigneInfo cle={t('ecoleProfil.informations.diplomes')} valeur={diplomes} />}
+              {formations.length > 0 && <LigneInfo cle={t('ecoleProfil.informations.cours')} valeur={cours(formations)} />}
+              <LigneInfo cle={t('ecoleProfil.informations.formations')} valeur={t('vignette.formations', { count: formations.length })} />
             </dl>
           </>,
         )}
         {rubrique(
           'admission',
-          <dl>
-            <LigneInfo cle={r('niveau')} valeur={r('niveauValue')} />
-            <LigneInfo cle={r('selection')} valeur={r('selectionValue')} />
-            <LigneInfo cle={r('periode')} valeur={r('periodeValue')} />
-            <LigneInfo cle={r('pieces')} valeur={r('piecesValue')} />
-          </dl>,
+          <>
+            <dl>
+              {niveaux.length > 0 && <LigneInfo cle={r('niveau')} valeur={niveaux.join(', ')} />}
+              {selections.length > 0 && <LigneInfo cle={r('selection')} valeur={selections.join(' ; ')} />}
+            </dl>
+            {pieces.length > 0 && (
+              <>
+                <TitreCarte niveau={3}>{r('pieces')}</TitreCarte>
+                <ul className="flex list-disc flex-col gap-1 pl-5 text-sm [overflow-wrap:anywhere] text-foreground-soft">
+                  {pieces.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="text-meta text-muted-foreground">{t('ecoleProfil.informations.admissionNote')}</p>
+          </>,
         )}
         {rubrique(
           'calendrier',
           <dl>
-            <LigneInfo cle={r('ouverture')} valeur={r('ouvertureValue')} />
-            <LigneInfo cle={r('cloture')} valeur={r('clotureValue')} />
-            <LigneInfo cle={r('rentree')} valeur={demoDate(e.rentree)} />
-            <LigneInfo cle={r('examens')} valeur={r('examensValue')} />
+            {limite && <LigneInfo cle={r('cloture')} valeur={formaterDate(limite, 'longueSimple')} />}
+            {rentree && <LigneInfo cle={r('rentree')} valeur={formaterDate(rentree, 'longueSimple')} />}
           </dl>,
         )}
         {rubrique(
@@ -361,7 +382,7 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
               {visible.contacts && <LigneInfo cle={r('telephone')} valeur={e.telephone} />}
               {visible.contacts && <LigneInfo cle={r('email')} valeur={e.email} />}
               {visible.adresse && <LigneInfo cle={r('adresse')} valeur={e.adresse ?? `${e.quartier}, ${e.ville}`} />}
-              <LigneInfo cle={r('horaires')} valeur={r('horairesValue')} />
+              {horaires && <LigneInfo cle={r('horaires')} valeur={horaires} />}
             </dl>
             {!apercu && visible.adresse && (
               <Button asChild variant="secondary" className="self-start">
@@ -380,13 +401,23 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
   )
 }
 
-/** Clé d'une ligne des rubriques (textes de la maquette). */
+/** Clé d'une ligne des rubriques. */
 const cleLigne = (k: keyof (typeof import('@/modules/ecole/etablissements/locales/fr.json'))['ecoleProfil']['informations']['rows']) => `ecoleProfil.informations.rows.${k}` as const
 
+/** Toutes les actualités publiées de l'établissement, de la plus récente à la plus ancienne. */
 function ActualitesPubliees({ id }: { id: string }) {
   const { t } = useTranslation('schools')
-  const aucune = !useActualites(id).some((a) => a.statut === 'Publiée')
-  return aucune ? <p className="text-sm text-muted-foreground">{t('ecoleProfil.informations.contenus.noNews')}</p> : <Actualite id={id} petite />
+  const publiees = useActualites(id).filter((a) => a.statut === 'Publiée')
+  if (publiees.length === 0) return <p className="text-sm text-muted-foreground">{t('ecoleProfil.informations.contenus.noNews')}</p>
+  return (
+    <ul className="flex flex-col">
+      {publiees.map((a) => (
+        <li key={a.id} className="border-t border-border py-3 first:border-t-0 first:pt-0">
+          <CarteActualite actualite={a} petite />
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 function DocumentsPublies({ id, apercu = false }: { id: string; apercu?: boolean }) {

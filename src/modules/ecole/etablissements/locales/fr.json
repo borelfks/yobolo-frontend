@@ -244,23 +244,6 @@
         "faq": "Questions fréquentes"
       },
       "presentationTitle": "Présentation de l’établissement",
-      "tiles": {
-        "qualite1": "Formation",
-        "qualite2": "de qualité",
-        "enseignants1": "Enseignants",
-        "enseignants2": "expérimentés",
-        "stages1": "Stages &",
-        "stages2": "emploi"
-      },
-      "mission": "Notre mission",
-      "missionText": "Former des professionnels qualifiés, dotés de compétences pratiques et adaptées aux besoins des entreprises.",
-      "assets": "Nos atouts",
-      "assetsList": {
-        "a1": "Formations professionnalisantes et certifiantes",
-        "a2": "Encadrement par des experts du métier",
-        "a3": "Partenariats avec des entreprises",
-        "a4": "Accompagnement vers l’insertion professionnelle"
-      },
       "general": "Informations générales",
       "statut": "Statut",
       "statutValue": "Établissement agréé",
@@ -271,25 +254,15 @@
       "seeOnMap": "Voir sur la carte",
       "rows": {
         "niveau": "Niveau requis",
-        "niveauValue": "Baccalauréat (toutes séries) ou équivalent",
         "selection": "Mode de sélection",
-        "selectionValue": "Étude du dossier et/ou entretien",
-        "periode": "Période de candidature",
-        "periodeValue": "01 juil. – 30 sept. 2026",
-        "pieces": "Pièces",
-        "piecesValue": "Diplôme, relevés de notes, CNI, 4 photos",
-        "ouverture": "Ouverture des candidatures",
-        "ouvertureValue": "01 juillet 2026",
-        "cloture": "Clôture des candidatures",
+        "pieces": "Pièces à fournir",
+        "cloture": "Prochaine date limite d’inscription",
         "clotureValue": "30 septembre 2026",
-        "rentree": "Rentrée académique",
-        "examens": "Examens du 1er semestre",
-        "examensValue": "Février 2027",
+        "rentree": "Prochaine rentrée",
         "telephone": "Téléphone",
         "email": "E-mail",
         "adresse": "Adresse",
-        "horaires": "Horaires",
-        "horairesValue": "Lun – Sam · 08h – 18h"
+        "horaires": "Horaires"
       },
       "contenus": {
         "noNews": "Aucune actualité publiée pour le moment.",
@@ -297,7 +270,9 @@
         "noFaq": "Aucune question pour le moment.",
         "download": "Télécharger",
         "noFile": "Ce document n’est pas encore disponible au téléchargement."
-      }
+      },
+      "formations": "Formations",
+      "admissionNote": "Chaque formation précise ses propres conditions sur sa page."
     },
     "avis": {
       "filters": {
