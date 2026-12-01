@@ -2,12 +2,13 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import type { Etablissement, TypeSlug } from '@/shared/types'
-import { lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
+import { cn } from '@/shared/utils/cn'
+import { lienSiteWeb, lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
 import { ROUTES } from '@/shared/utils/routes'
 import { Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import type { EcoleResumee } from '@/modules/ecole/etablissements/schoolListing'
 
-/** La carte « Contacter l’établissement » : téléphone, e-mail, Appeler, WhatsApp (sans les boutons dans l'aperçu de sa propre page). */
+/** La carte « Contacter l’établissement » : téléphones, e-mail, site web, Appeler, WhatsApp (s'il l'a coché) ; sans les boutons dans l'aperçu de sa propre page. */
 export function ContactEtablissement({ e, apercu = false }: { e: Etablissement; apercu?: boolean }) {
   const { t } = useTranslation('schools')
   return (
@@ -15,18 +16,27 @@ export function ContactEtablissement({ e, apercu = false }: { e: Etablissement; 
       <TitreCarte className="text-base">{t('fiche.aside.contacter')}</TitreCarte>
       {/* Un e-mail long passe à la ligne au lieu de sortir de la carte. */}
       <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.telephone}</p>
+      {e.telephone2 && <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.telephone2}</p>}
       <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.email}</p>
+      {e.siteWeb && (
+        <a href={lienSiteWeb(e.siteWeb)} target="_blank" rel="noreferrer" className="text-sm font-semibold [overflow-wrap:anywhere] text-primary no-underline hover:underline">
+          {e.siteWeb}
+        </a>
+      )}
       {!apercu && (
-      <div className="grid grid-cols-2 gap-2">
-        <Button asChild className="px-3">
-          <a href={lienTelephone(e.telephone)}>{t('fiche.aside.appeler')}</a>
-        </Button>
-        <Button asChild variant="secondary" className="px-3">
-          <a href={lienWhatsApp(e.telephone)} target="_blank" rel="noreferrer">
-            {t('fiche.aside.whatsapp')}
-          </a>
-        </Button>
-      </div>
+        // WhatsApp seulement si l'école a coché que son numéro principal l'est aussi.
+        <div className={cn('grid gap-2', e.whatsapp !== false && 'grid-cols-2')}>
+          <Button asChild className="px-3">
+            <a href={lienTelephone(e.telephone)}>{t('fiche.aside.appeler')}</a>
+          </Button>
+          {e.whatsapp !== false && (
+            <Button asChild variant="secondary" className="px-3">
+              <a href={lienWhatsApp(e.telephone)} target="_blank" rel="noreferrer">
+                {t('fiche.aside.whatsapp')}
+              </a>
+            </Button>
+          )}
+        </div>
       )}
     </Carte>
   )

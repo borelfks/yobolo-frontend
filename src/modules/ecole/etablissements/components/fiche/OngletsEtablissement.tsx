@@ -10,6 +10,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { Input } from '@/shared/shadcn/input'
 import { VisionneuseMedias, type MediaVisionneuse } from '@/shared/blocs/Visionneuse'
 import { CarteLieu } from '@/shared/blocs/CarteLieu'
+import { lienSiteWeb } from '@/shared/utils/liens'
 import { Lien } from '@/shared/ui/Lien'
 import type { Actualite as ActualiteType, Etablissement, Formation } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
@@ -41,7 +42,7 @@ export function LigneInfo({ cle, valeur }: { cle: string; valeur: string }) {
   return (
     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
       <dt className="text-muted-foreground">{cle}</dt>
-      <dd className="text-right font-bold text-foreground">{valeur}</dd>
+      <dd className="min-w-0 text-right font-bold [overflow-wrap:anywhere] text-foreground">{valeur}</dd>
     </div>
   )
 }
@@ -340,6 +341,7 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
             <TitreCarte niveau={3}>{t('ecoleProfil.informations.general')}</TitreCarte>
             <dl>
               {agree && <LigneInfo cle={t('ecoleProfil.informations.statut')} valeur={t('ecoleProfil.informations.statutValue')} />}
+              {e.anneeCreation && <LigneInfo cle={t('ecoleProfil.informations.creation')} valeur={e.anneeCreation} />}
               {diplomes && <LigneInfo cle={t('ecoleProfil.informations.diplomes')} valeur={diplomes} />}
               {formations.length > 0 && <LigneInfo cle={t('ecoleProfil.informations.cours')} valeur={cours(formations)} />}
               <LigneInfo cle={t('ecoleProfil.informations.formations')} valeur={t('vignette.formations', { count: formations.length })} />
@@ -378,9 +380,20 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
           <>
             <dl>
               {/* Contacts et adresse : seulement si l'établissement les montre (Paramètres › Préférences). */}
-              {visible.contacts && <LigneInfo cle={r('telephone')} valeur={e.telephone} />}
+              {visible.contacts && <LigneInfo cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
+              {visible.contacts && e.telephone2 && <LigneInfo cle={r('telephone2')} valeur={e.telephone2} />}
               {visible.contacts && <LigneInfo cle={r('email')} valeur={e.email} />}
-              {visible.adresse && <LigneInfo cle={r('adresse')} valeur={e.adresse ?? `${e.quartier}, ${e.ville}`} />}
+              {e.siteWeb && (
+                <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
+                  <dt className="text-muted-foreground">{r('site')}</dt>
+                  <dd className="min-w-0 text-right font-bold [overflow-wrap:anywhere]">
+                    <a href={lienSiteWeb(e.siteWeb)} target="_blank" rel="noreferrer" className="text-primary no-underline hover:underline">
+                      {e.siteWeb}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {visible.adresse && <LigneInfo cle={r('adresse')} valeur={[e.adresse, e.lieuDit && !e.adresse?.includes(e.lieuDit) ? e.lieuDit : undefined, `${e.quartier}, ${e.ville}`].filter(Boolean).join(' — ')} />}
             </dl>
             {/* La carte de l'adresse ; « Ouvrir dans Google Maps » sauf dans l'aperçu de sa propre page. */}
             {visible.adresse && <CarteLieu quartier={e.quartier} ville={e.ville} position={e.position} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} />}

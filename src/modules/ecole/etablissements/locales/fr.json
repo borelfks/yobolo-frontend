@@ -260,7 +260,10 @@
         "rentree": "Prochaine rentrée",
         "telephone": "Téléphone",
         "email": "E-mail",
-        "adresse": "Adresse"
+        "adresse": "Adresse",
+        "telephoneWhatsapp": "Téléphone et WhatsApp",
+        "telephone2": "Téléphone secondaire",
+        "site": "Site web"
       },
       "contenus": {
         "noNews": "Aucune actualité publiée pour le moment.",
@@ -270,7 +273,8 @@
         "noFile": "Ce document n’est pas encore disponible au téléchargement."
       },
       "formations": "Formations",
-      "admissionNote": "Chaque formation précise ses propres conditions sur sa page."
+      "admissionNote": "Chaque formation précise ses propres conditions sur sa page.",
+      "creation": "Année de création"
     },
     "avis": {
       "filters": {

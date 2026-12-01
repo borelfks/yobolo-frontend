@@ -260,7 +260,10 @@
         "rentree": "Next intake",
         "telephone": "Phone",
         "email": "Email",
-        "adresse": "Address"
+        "adresse": "Address",
+        "telephoneWhatsapp": "Phone and WhatsApp",
+        "telephone2": "Second phone",
+        "site": "Website"
       },
       "contenus": {
         "noNews": "No news published yet.",
@@ -270,7 +273,8 @@
         "noFile": "This document is not yet available for download."
       },
       "formations": "Programmes",
-      "admissionNote": "Each programme gives its own requirements on its page."
+      "admissionNote": "Each programme gives its own requirements on its page.",
+      "creation": "Year founded"
     },
     "avis": {
       "filters": {

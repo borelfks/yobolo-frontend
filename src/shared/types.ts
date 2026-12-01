@@ -27,6 +27,10 @@ export type Etablissement = {
   adresse?: string
   /** Site web (Profil › Coordonnées) ; absent : l’établissement n’en a pas. */
   siteWeb?: string
+  /** Téléphone secondaire (Profil › Coordonnées). */
+  telephone2?: string
+  /** Le téléphone principal est aussi son WhatsApp (Profil › Coordonnées) ; absent : oui. */
+  whatsapp?: boolean
   /** Numéro de contribuable (Profil › Agrément & documents). Les accords d'ouverture sont dans la table `accordsEtablissement`. */
   niu?: string
   /** Rang parmi les premières cartes de l'annuaire École (absent : après). */

@@ -77,3 +77,6 @@ export function positionDepuisTexte(texte: string): PositionCarte | null {
 
 /** Le point est au Cameroun (à peu près : entre 1,6° et 13,1° de latitude nord, 8,4° et 16,2° de longitude est). */
 export const auCameroun = (p: PositionCarte) => p.lat >= 1.6 && p.lat <= 13.1 && p.lng >= 8.4 && p.lng <= 16.2
+
+/** Le lien d'un site web saisi (« www.ipc.cm » → « https://www.ipc.cm »). */
+export const lienSiteWeb = (site: string) => (/^https?:\/\//i.test(site.trim()) ? site.trim() : `https://${site.trim()}`)

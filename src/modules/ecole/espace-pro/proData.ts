@@ -66,13 +66,15 @@ export function lireAtouts(texte: string): string[] {
 export function patchEtablissement(valeurs: Valeurs): Partial<Etablissement> {
   const patch: Partial<Etablissement> = {}
   const s = (cle: string) => (typeof valeurs[cle] === 'string' ? (valeurs[cle] as string) : undefined)
-  const champs = ['nom', 'sigle', 'description', 'region', 'departement', 'arrondissement', 'ville', 'quartier', 'telephone', 'email', 'anneeCreation', 'lieuDit', 'adresse', 'siteWeb', 'niu'] as const
+  const champs = ['nom', 'sigle', 'description', 'region', 'departement', 'arrondissement', 'ville', 'quartier', 'telephone', 'email', 'anneeCreation', 'lieuDit', 'adresse', 'siteWeb', 'niu', 'telephone2'] as const
   for (const champ of champs) {
     const v = s(champ)
     if (v !== undefined) patch[champ] = v
   }
   const type = TYPES.find((x) => x === s('type'))
   if (type) patch.type = type
+  // Le numéro principal est aussi celui de WhatsApp (case de Profil › Coordonnées).
+  if (typeof valeurs.whatsapp === 'boolean') patch.whatsapp = valeurs.whatsapp
   // Les points forts (Profil › Informations générales) : la liste saisie, sans les lignes vides.
   const atouts = s('atouts')
   if (atouts !== undefined) patch.atouts = lireAtouts(atouts).map((a) => a.trim()).filter(Boolean)
