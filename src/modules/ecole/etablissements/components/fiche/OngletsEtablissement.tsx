@@ -383,7 +383,7 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
               {visible.adresse && <LigneInfo cle={r('adresse')} valeur={e.adresse ?? `${e.quartier}, ${e.ville}`} />}
             </dl>
             {/* La carte de l'adresse ; « Ouvrir dans Google Maps » sauf dans l'aperçu de sa propre page. */}
-            {visible.adresse && <CarteLieu quartier={e.quartier} ville={e.ville} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} />}
+            {visible.adresse && <CarteLieu quartier={e.quartier} ville={e.ville} position={e.position} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} />}
           </>,
         )}
         {rubrique('actualites', <ActualitesPubliees id={e.id} />)}

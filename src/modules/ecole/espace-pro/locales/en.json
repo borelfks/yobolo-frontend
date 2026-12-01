@@ -239,6 +239,22 @@
         "email": "Email",
         "site": "Website",
         "plan": "Map"
+      },
+      "position": {
+        "titre": "Position on the map",
+        "quartier": "The map shows the neighbourhood ({{quartier}}). Place your institution to show the exact building.",
+        "exacte": "The map shows the exact position of your institution.",
+        "lienLabel": "Or paste a Google Maps link (or coordinates)",
+        "lienExemple": "E.g. https://www.google.com/maps/@3.8890,11.5130,17z",
+        "placer": "Place",
+        "placee": "Your institution is placed on the map.",
+        "retirer": "Back to the neighbourhood",
+        "retiree": "The map shows the neighbourhood again.",
+        "illisible": "This link contains no position. In Google Maps, open the place and copy the full page address (not the short “maps.app.goo.gl” link), or paste coordinates (e.g. 3.8890, 11.5130).",
+        "horsCameroun": "This point is not in Cameroon.",
+        "maPosition": "Use my current position",
+        "geolocalisationIndisponible": "Your browser does not provide your position.",
+        "geolocalisationRefusee": "Position unavailable: allow location for this site, or paste a Google Maps link."
       }
     },
     "agrement": {

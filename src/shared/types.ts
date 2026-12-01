@@ -56,6 +56,8 @@ export type Etablissement = {
   atouts?: string[]
   /** La photo ou la vidéo à côté de la présentation (Aperçu), déposée dans Profil › Médias. */
   mediaPresentation?: { src: string; video: boolean }
+  /** Sa position exacte sur la carte (Profil › Coordonnées) ; sans elle, la carte montre son quartier. */
+  position?: PositionCarte
 }
 
 export type Formation = {
@@ -541,3 +543,6 @@ export type Commentaire = {
 export type SujetPublication = { id: string; nom: string }
 /** Une publication ouverte par un compte : une vue, comptée une seule fois par compte. */
 export type Lecture = { id: string; compteId: string; publicationId: string; le: string }
+
+/** Un point sur la carte (degrés). */
+export type PositionCarte = { lat: number; lng: number }

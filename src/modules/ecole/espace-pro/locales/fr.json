@@ -239,6 +239,22 @@
         "email": "E-mail",
         "site": "Site web",
         "plan": "Plan d’accès"
+      },
+      "position": {
+        "titre": "Position sur la carte",
+        "quartier": "La carte montre le quartier ({{quartier}}). Placez votre établissement pour montrer le bâtiment exact.",
+        "exacte": "La carte montre la position exacte de votre établissement.",
+        "lienLabel": "Ou collez un lien Google Maps (ou des coordonnées)",
+        "lienExemple": "Ex. : https://www.google.com/maps/@3.8890,11.5130,17z",
+        "placer": "Placer",
+        "placee": "Votre établissement est placé sur la carte.",
+        "retirer": "Revenir au quartier",
+        "retiree": "La carte montre de nouveau le quartier.",
+        "illisible": "Ce lien ne contient pas de position. Dans Google Maps, ouvrez le lieu puis copiez l’adresse complète de la page (pas le lien court « maps.app.goo.gl »), ou collez des coordonnées (ex. 3.8890, 11.5130).",
+        "horsCameroun": "Ce point n’est pas au Cameroun.",
+        "maPosition": "Utiliser ma position actuelle",
+        "geolocalisationIndisponible": "Votre navigateur ne donne pas la position.",
+        "geolocalisationRefusee": "Position indisponible : autorisez la localisation pour ce site, ou collez un lien Google Maps."
       }
     },
     "agrement": {

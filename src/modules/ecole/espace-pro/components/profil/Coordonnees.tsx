@@ -9,6 +9,7 @@ import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import type { Etablissement, Lieu } from '@/shared/types'
 import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { PositionCarte } from '@/modules/ecole/espace-pro/components/profil/PositionCarte'
 import { sansIndicatif, type ProfilForm } from '@/modules/ecole/espace-pro/proData'
 
 /** Profil › Coordonnées : le lieu, les contacts, puis l'aperçu de ce que voit le public (valeurs enregistrées). */
@@ -78,7 +79,8 @@ export function Coordonnees({ form, ecole }: { form: ProfilForm; ecole: Etabliss
           </ul>
           <div className="flex flex-col gap-2">
             <b className="text-sm text-foreground">{t('apercu.plan')}</b>
-            <CarteLieu quartier={ecole.quartier} ville={ecole.ville} lieu={`${ecole.sigle || ecole.nom}, ${ecole.quartier}, ${ecole.ville}`} />
+            <CarteLieu quartier={ecole.quartier} ville={ecole.ville} position={ecole.position} lieu={`${ecole.sigle || ecole.nom}, ${ecole.quartier}, ${ecole.ville}`} />
+            <PositionCarte ecole={ecole} />
           </div>
         </div>
       </CartePro>
