@@ -241,9 +241,7 @@
         "plan": "Plan d’accès",
         "planAria": "Plan d’accès : {{lieu}}",
         "googleMaps": "Ouvrir dans Google Maps →"
-      },
-      "horaires": "Horaires",
-      "horairesExemple": "Ex. : Lun – Sam · 08h – 18h"
+      }
     },
     "agrement": {
       "titre": "Accords de création et d’ouverture",

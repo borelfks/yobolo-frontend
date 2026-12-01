@@ -265,7 +265,7 @@ const distinctes = (xs: (string | undefined)[]) => [...new Set(xs.map((x) => x?.
 /**
  * Onglet « Informations » : les rubriques à la suite ; à gauche (puces sur
  * téléphone), leur sommaire, qui mène à chacune. Rien n'est figé : présentation
- * et horaires saisis par l'école (Profil), admission et calendrier repris de
+ * saisie par l'école (Profil), admission et calendrier repris de
  * ses formations, statut « agréé » si elle a déposé ses accords. Une rubrique
  * sans contenu ne s'affiche pas. `apercu` (sa propre page) : sans « Voir sur la
  * carte » ni « Télécharger ».
@@ -287,8 +287,7 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
   const prochaine = (dates: (Date | undefined)[]) => dates.filter((d): d is Date => !!d && d >= aujourdhui).sort((x, y) => x.getTime() - y.getTime())[0]
   const limite = prochaine(formations.map((f) => (f.dateLimite ? parseISO(f.dateLimite) : undefined)))
   const rentree = prochaine(formations.map((f) => (f.rentree ? lireDateFrancaise(f.rentree) : undefined)))
-  const horaires = e.horaires?.trim()
-  const aContact = visible.contacts || visible.adresse || !!horaires
+  const aContact = visible.contacts || visible.adresse
 
   const sections: Section[] = [
     'presentation',
@@ -382,7 +381,6 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
               {visible.contacts && <LigneInfo cle={r('telephone')} valeur={e.telephone} />}
               {visible.contacts && <LigneInfo cle={r('email')} valeur={e.email} />}
               {visible.adresse && <LigneInfo cle={r('adresse')} valeur={e.adresse ?? `${e.quartier}, ${e.ville}`} />}
-              {horaires && <LigneInfo cle={r('horaires')} valeur={horaires} />}
             </dl>
             {!apercu && visible.adresse && (
               <Button asChild variant="secondary" className="self-start">

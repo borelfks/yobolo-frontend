@@ -61,9 +61,6 @@ export function Coordonnees({ form, ecole }: { form: ProfilForm; ecole: Etabliss
           <Champ id={`${id}-site`} label={t('site')} facultatif>
             <Input id={`${id}-site`} placeholder={t('siteExemple')} {...champ('siteWeb', ecole.siteWeb ?? '')} />
           </Champ>
-          <Champ id={`${id}-horaires`} label={t('horaires')} facultatif>
-            <Input id={`${id}-horaires`} maxLength={80} placeholder={t('horairesExemple')} {...champ('horaires', ecole.horaires ?? '')} />
-          </Champ>
         </div>
       </CartePro>
       <CartePro titre={t('apercu.titre')}>

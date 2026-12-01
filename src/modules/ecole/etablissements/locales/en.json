@@ -261,8 +261,7 @@
         "rentree": "Next intake",
         "telephone": "Phone",
         "email": "Email",
-        "adresse": "Address",
-        "horaires": "Opening hours"
+        "adresse": "Address"
       },
       "contenus": {
         "noNews": "No news published yet.",

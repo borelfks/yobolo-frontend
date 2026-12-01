@@ -52,8 +52,6 @@ export type Etablissement = {
   rentree: string
   /** Photo du bâtiment dans l'en-tête de la fiche. */
   photoFiche?: string
-  /** Horaires d'ouverture (Profil › Coordonnées), rubrique Contact de la page publique. */
-  horaires?: string
   /** Les points forts affichés sous la présentation (Aperçu), autant que l'école veut, saisis dans Profil › Informations générales. */
   atouts?: string[]
   /** La photo ou la vidéo à côté de la présentation (Aperçu), déposée dans Profil › Médias. */
