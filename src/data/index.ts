@@ -54,6 +54,8 @@ export function startData() {
     source = (SOURCES[wanted] ?? createFauxSource)()
     await source.init()
     await loadAll()
+    // Un autre onglet a enregistré : les écrans de celui-ci se mettent à jour.
+    source.surChangementExterne?.(() => void loadAll())
     pret = true
     notify()
   })()

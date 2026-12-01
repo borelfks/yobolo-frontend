@@ -75,16 +75,26 @@ async function donneesDeDepart(): Promise<Tables> {
   return tables as Tables
 }
 
+/** Le canal par lequel les onglets du même navigateur se préviennent qu'ils ont enregistré. */
+const CANAL = 'yibolo:fausses-donnees'
+
 export function createFauxSource(): DataSource {
   let tables: Tables = {}
   let timer: number | undefined
   /** Faux si le navigateur refuse d'enregistrer : les données restent alors en mémoire. */
   let enregistrable = true
+  /**
+   * Plusieurs onglets ouverts (une école dans l'un, une personne dans l'autre) :
+   * chacun garde les données en mémoire. Sans ce canal, un onglet ne voyait
+   * pas les changements de l'autre et les effaçait en enregistrant les siens.
+   */
+  const canal = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(CANAL)
 
   const save = async () => {
     if (!enregistrable) return
     try {
       await ecrireValeur(CLE, { version: VERSION_DONNEES, tables } satisfies Copie)
+      canal?.postMessage(VERSION_DONNEES)
     } catch {
       enregistrable = false
     }
@@ -92,7 +102,10 @@ export function createFauxSource(): DataSource {
   /** Enregistre, regroupé (une écriture toutes les 150 ms au plus). */
   const persist = () => {
     window.clearTimeout(timer)
-    timer = window.setTimeout(() => void save(), 150)
+    timer = window.setTimeout(() => {
+      timer = undefined
+      void save()
+    }, 150)
   }
   const flush = () => {
     if (timer === undefined) return
@@ -142,6 +155,20 @@ export function createFauxSource(): DataSource {
     async reset() {
       tables = await donneesDeDepart()
       await save()
+    },
+
+    surChangementExterne(rappel) {
+      canal?.addEventListener('message', (ev: MessageEvent<string>) => {
+        if (ev.data !== VERSION_DONNEES) return
+        void (async () => {
+          // Un enregistrement de cet onglet est en attente (moins de 150 ms) : il passera après et préviendra l'autre onglet.
+          if (timer !== undefined) return
+          const copie = await lireValeur<Copie>(CLE).catch(() => undefined)
+          if (copie?.version !== VERSION_DONNEES) return
+          tables = copie.tables
+          rappel()
+        })()
+      })
     },
   }
 }

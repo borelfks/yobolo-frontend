@@ -21,4 +21,6 @@ export interface DataSource {
   remove(collection: CollectionName, id: string): Promise<void>
   /** Efface tout et remet les données de départ. */
   reset(): Promise<void>
+  /** Facultatif : appelle `rappel` quand les données ont changé ailleurs (un autre onglet du navigateur). */
+  surChangementExterne?(rappel: () => void): void
 }

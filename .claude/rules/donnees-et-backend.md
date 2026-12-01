@@ -3,6 +3,7 @@
 ## Fausses données aujourd'hui, yibolo-backend plus tard (décision du 2026-11-27)
 - **SQLite est retiré.** Les écrans lisent de **fausses données** : `src/data/fausses-donnees/`, un fichier JSON par table (une liste d'éléments dans l'ordre d'affichage). **Aucune donnée écrite dans le code** (décision du 2026-11-24 : « rien en dur »).
 - Ce que fait un testeur est gardé **dans son navigateur** (IndexedDB, base `yibolo`, clé `fausses-donnees`) ; si le navigateur refuse (navigation privée stricte), tout marche en mémoire le temps de la visite.
+- **Plusieurs onglets** du même navigateur (une école dans l'un, une personne dans l'autre) se préviennent après chaque enregistrement (`BroadcastChannel`, `surChangementExterne` de la source) : les autres relisent la copie et se mettent à jour. Une **fenêtre privée** ou **un autre navigateur** a sa propre copie : ce qui y est fait ne se voit pas ailleurs (pas de serveur tant que yibolo-backend n'est pas branché).
 - Les lectures passent par **TanStack Query** (`queryClient` de `src/data/index.ts`, une requête par table, clé `['donnees', table]`).
 - **Plus tard, l'API de yibolo-backend** : quand il publiera sa description OpenAPI (springdoc), `npm run api:generate` (Orval, `orval.config.ts`) fabriquera les hooks TanStack Query dans `src/api/generated/`, avec le client axios `src/api/client.ts` (`VITE_API_URL`). On ne la branche que sur demande du porteur du projet.
 - Tout passe par **une seule couche de données** (`src/data/`) : changer de source ne touche pas aux écrans.
