@@ -1,4 +1,5 @@
-import { setHours, setMinutes, startOfDay, subDays } from 'date-fns'
+import { addDays, setHours, setMinutes, startOfDay, subDays } from 'date-fns'
+import { dateDesDonnees, jourISO } from '@/shared/utils/dates'
 import { COLLECTIONS, type CollectionName, type Collections } from '../collections'
 import type { DataSource } from '../source'
 import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
@@ -17,7 +18,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  */
 
 /** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
-export const VERSION_DONNEES = '48'
+export const VERSION_DONNEES = '49'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -27,19 +28,38 @@ type Copie = { version: string; tables: Tables }
 /** Les fichiers JSON, chargés à la demande (ils ne pèsent pas sur la première page). */
 const FICHIERS = import.meta.glob<unknown[]>('../fausses-donnees/*.json', { import: 'default' })
 
-/**
- * Une date relative des fausses données (« J-3 10:15 » : il y a 3 jours à
- * 10 h 15), écrite pour que les statistiques restent vivantes : elle devient
- * une vraie date (ISO) au moment où le navigateur copie les données. Une heure
- * d'aujourd'hui pas encore passée devient « maintenant ».
+/*
+ * Dates relatives des fausses données, pour que la démonstration reste juste
+ * quel que soit le jour : elles deviennent de vraies dates au moment où le
+ * navigateur copie les données.
+ * - `le` (horodatage) : « J-3 10:15 » = il y a 3 jours à 10 h 15 (ISO) ; une heure d'aujourd'hui pas encore passée devient « maintenant ».
+ * - `dateLimite` : « J+6 » = dans 6 jours (« 2026-12-07 »).
+ * - `rentree` : « J+40 » = dans 40 jours, au format des données (« 10 janv. 2027 »).
  */
-const DATE_RELATIVE = /^J-(\d+) (\d{2}):(\d{2})$/
-function dateDeLaCopie(valeur: unknown, maintenant: Date): unknown {
-  if (typeof valeur !== 'string') return valeur
-  const m = DATE_RELATIVE.exec(valeur)
+const HORODATAGE_RELATIF = /^J-(\d+) (\d{2}):(\d{2})$/
+const JOUR_RELATIF = /^J([+-]\d+)$/
+
+function horodatage(valeur: unknown, maintenant: Date): unknown {
+  const m = typeof valeur === 'string' ? HORODATAGE_RELATIF.exec(valeur) : null
   if (!m) return valeur
   const d = setMinutes(setHours(subDays(startOfDay(maintenant), Number(m[1])), Number(m[2])), Number(m[3]))
   return (d > maintenant ? maintenant : d).toISOString()
+}
+
+function jour(valeur: unknown, maintenant: Date, enTexte: boolean): unknown {
+  const m = typeof valeur === 'string' ? JOUR_RELATIF.exec(valeur) : null
+  if (!m) return valeur
+  const d = addDays(startOfDay(maintenant), Number(m[1]))
+  return enTexte ? dateDesDonnees(d) : jourISO(d)
+}
+
+function datesDeLaCopie(ligne: unknown, maintenant: Date): unknown {
+  if (!ligne || typeof ligne !== 'object') return ligne
+  const l = { ...(ligne as Record<string, unknown>) }
+  if ('le' in l) l.le = horodatage(l.le, maintenant)
+  if ('dateLimite' in l) l.dateLimite = jour(l.dateLimite, maintenant, false)
+  if ('rentree' in l) l.rentree = jour(l.rentree, maintenant, true)
+  return l
 }
 
 async function donneesDeDepart(): Promise<Tables> {
@@ -49,8 +69,7 @@ async function donneesDeDepart(): Promise<Tables> {
     COLLECTIONS.map(async (c) => {
       const charger = FICHIERS[`../fausses-donnees/${c}.json`]
       const lignes = charger ? await charger() : []
-      // Le champ `le` (horodatage) peut être une date relative.
-      tables[c] = lignes.map((l) => (l && typeof l === 'object' && 'le' in l ? { ...l, le: dateDeLaCopie(l.le, maintenant) } : l))
+      tables[c] = lignes.map((l) => datesDeLaCopie(l, maintenant))
     }),
   )
   return tables as Tables

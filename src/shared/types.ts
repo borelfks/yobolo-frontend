@@ -489,7 +489,10 @@ export type NotificationCompte = { id: string; compteId: string; type: SujetNoti
 export type SujetNotification = 'preRegistration' | 'session' | 'review' | 'message' | 'info'
 
 /** Les canaux choisis pour un sujet (Paramètres › Notifications). */
-export type PreferenceNotification = { app: boolean; sms: boolean; email: boolean }
+/** Ce qu'un compte reçoit en plus de l'application (une notification arrive toujours dans l'application). */
+export type PreferenceNotification = { sms: boolean; email: boolean }
+/** Les sujets dont une école est prévenue (espace pro › Paramètres › Notifications). */
+export type SujetNotificationEcole = 'avis' | 'assistance'
 /** Une demande envoyée au support (« Assistance YIBOLO »). */
 /** Une demande à l'assistance YIBOLO (page Aide et contact, bulle d'aide, espace pro). */
 export type DemandeAssistance = {

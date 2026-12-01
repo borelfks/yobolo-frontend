@@ -16,7 +16,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { SujetNotification } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { protegerMotDePasse, verifierMotDePasse } from '@/shared/utils/motDePasse'
-import { CANAUX_NOTIFICATION, preferenceDe, SUJETS_NOTIFICATION } from '@/shared/utils/notifications'
+import { CANAUX_NOTIFICATION, preferenceDe, SUJETS_NOTIFICATION, type CanalNotification } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Les règles d'un nouveau mot de passe (les mêmes que dans l'espace pro). */
@@ -27,7 +27,7 @@ const REGLES = [
   { cle: 'special', ok: (m: string) => /[^A-Za-z0-9]/.test(m) },
 ] as const
 
-const COLONNES = 'grid grid-cols-[minmax(0,1fr)_repeat(3,56px)] items-center gap-x-1 sm:grid-cols-[minmax(0,1fr)_repeat(3,72px)]'
+const COLONNES = 'grid grid-cols-[minmax(0,1fr)_repeat(2,56px)] items-center gap-x-1 sm:grid-cols-[minmax(0,1fr)_repeat(2,72px)]'
 
 /**
  * Notifications (canevas) : pour chaque sujet, l'application, le SMS, l'e-mail.
@@ -38,7 +38,7 @@ export function ReglagesNotifications() {
   const { account } = useSession()
   if (!account) return null
   const aUnEmail = account.identifiant.includes('@')
-  const changer = async (sujet: SujetNotification, canal: (typeof CANAUX_NOTIFICATION)[number], valeur: boolean) => {
+  const changer = async (sujet: SujetNotification, canal: CanalNotification, valeur: boolean) => {
     const suite = { ...account.preferencesNotifications, [sujet]: { ...preferenceDe(account, sujet), [canal]: valeur } }
     try {
       await data.update('comptes', account.id, { preferencesNotifications: suite })

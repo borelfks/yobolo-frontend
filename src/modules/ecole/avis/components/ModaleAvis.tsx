@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Star } from 'lucide-react'
 import { data } from '@/data'
+import { notifierEcole } from '@/shared/utils/notifications'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Champ } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
@@ -64,7 +65,7 @@ export function ModaleAvis({ genre, id, nom, open, onClose }: { genre: 'etabliss
         await data.create('avisAutoEcoles', { ...auteur, autoEcoleId: id }, 'avis')
       } else {
         await data.create('avisEtablissements', { ...auteur, etablissementId: id, role: 'Étudiant', utile: 0 }, 'avis')
-        await data.create('notifications', { etablissementId: id, type: 'avis', titre: t('donnerAvis.notification.titre'), texte: t('donnerAvis.notification.texte', { name: auteur.nom, note }), date: t('donnerAvis.aLInstant'), lu: false }, 'notification')
+        await notifierEcole(id, { type: 'avis', titre: t('donnerAvis.notification.titre'), texte: t('donnerAvis.notification.texte', { name: auteur.nom, note }), date: t('donnerAvis.aLInstant') })
       }
       toast.success(t('donnerAvis.toasts.merci'))
       fermer()

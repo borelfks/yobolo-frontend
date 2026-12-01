@@ -857,39 +857,28 @@
       "vide": "No notifications here.",
       "nonLue": "Unread",
       "reglages": "Notification settings",
-      "alertes": {
-        "downloads": {
-          "titre": "Document downloads",
-          "aide": "When your documents are downloaded."
+      "alerteActivee": "Notification on.",
+      "alerteDesactivee": "Notification off.",
+      "reglagesAide": "Your notifications always arrive in the app. Choose whether you also get them by text or email.",
+      "sujet": "Subject",
+      "canaux": {
+        "sms": "Text",
+        "email": "Email"
+      },
+      "sujets": {
+        "avis": {
+          "titre": "Reviews received",
+          "aide": "When a visitor reviews your page."
         },
-        "reviews": {
-          "titre": "Reviews and comments",
-          "aide": "When a visitor reviews your institution."
-        },
-        "reminders": {
-          "titre": "Reminders and deadlines",
-          "aide": "Intake and expiring documents."
-        },
-        "news": {
-          "titre": "YIBOLO news",
-          "aide": "New features and important information."
+        "assistance": {
+          "titre": "Replies from YIBOLO support",
+          "aide": "When the YIBOLO team replies to your requests."
         }
       },
-      "alerteActivee": "Notification on.",
-      "alerteDesactivee": "Notification off."
+      "smsA": "SMS: to {{numero}}.",
+      "emailA": "Email: to {{email}}."
     },
     "preferences": {
-      "publication": "Content publishing",
-      "modes": {
-        "automatique": {
-          "titre": "Automatic publishing",
-          "aide": "Your content is published as soon as it is approved"
-        },
-        "manuelle": {
-          "titre": "Manual publishing",
-          "aide": "You choose when it goes live"
-        }
-      },
       "visibilite": "Institution visibility",
       "visibilites": {
         "contacts": {

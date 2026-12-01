@@ -241,7 +241,6 @@
       "texte": "Choose, for each topic, how YIBOLO lets you know.",
       "sujet": "Topic",
       "canaux": {
-        "app": "App",
         "sms": "Text",
         "email": "Email"
       },

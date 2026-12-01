@@ -857,39 +857,28 @@
       "vide": "Aucune notification ici.",
       "nonLue": "Non lue",
       "reglages": "Paramètres de notifications",
-      "alertes": {
-        "downloads": {
-          "titre": "Téléchargements de documents",
-          "aide": "Quand vos documents sont téléchargés."
+      "alerteActivee": "Notification activée.",
+      "alerteDesactivee": "Notification désactivée.",
+      "reglagesAide": "Vos notifications arrivent toujours dans l’application. Choisissez si vous les recevez aussi par SMS ou par e-mail.",
+      "sujet": "Sujet",
+      "canaux": {
+        "sms": "SMS",
+        "email": "E-mail"
+      },
+      "sujets": {
+        "avis": {
+          "titre": "Avis reçus",
+          "aide": "Quand un visiteur donne son avis sur votre page."
         },
-        "reviews": {
-          "titre": "Avis et commentaires",
-          "aide": "Quand un visiteur donne son avis sur votre établissement."
-        },
-        "reminders": {
-          "titre": "Rappels et échéances",
-          "aide": "Rentrée et documents qui expirent."
-        },
-        "news": {
-          "titre": "Actualités YIBOLO",
-          "aide": "Nouvelles fonctions et informations importantes."
+        "assistance": {
+          "titre": "Réponses de l’assistance YIBOLO",
+          "aide": "Quand l’équipe YIBOLO répond à vos demandes."
         }
       },
-      "alerteActivee": "Notification activée.",
-      "alerteDesactivee": "Notification désactivée."
+      "smsA": "SMS : au {{numero}}.",
+      "emailA": "E-mail : à {{email}}."
     },
     "preferences": {
-      "publication": "Publication des contenus",
-      "modes": {
-        "automatique": {
-          "titre": "Publication automatique",
-          "aide": "Vos contenus sont publiés dès leur validation"
-        },
-        "manuelle": {
-          "titre": "Publication manuelle",
-          "aide": "Vous choisissez le moment de la mise en ligne"
-        }
-      },
       "visibilite": "Visibilité de l’établissement",
       "visibilites": {
         "contacts": {
