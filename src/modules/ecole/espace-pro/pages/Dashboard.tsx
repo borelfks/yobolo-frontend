@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Image, MessageCircle, Pencil } from 'lucide-react'
+import { Image, MessageCircle } from 'lucide-react'
 import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
 import { ecoleUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { useAvisEtablissement, useDocuments, useFaq, useMedias } from '@/data/hooks'
@@ -47,8 +47,6 @@ function Tableau() {
   const avis = useAvisEtablissement(ecole.id)
   const etat = etatDuProfil({ ecole, medias, documents: useDocuments(ecole.id).length, faq: useFaq(ecole.id).length })
   const sansReponse = avis.filter((a) => !a.reponse)
-  const brouillons = lignes.filter((f) => f.statut === 'Brouillon')
-  const publiees = lignes.length - brouillons.length
   const filieres = usePrincipalesFilieres(ecole.id)
   const pagePublique = ecoleUrl(ecole)
   const pageAvis = ecoleUrl(ecole, 'avis')
@@ -58,9 +56,6 @@ function Tableau() {
   if (sansReponse.length > 0) {
     const noms = sansReponse.slice(0, 3).map((a) => a.nom)
     taches.push({ id: 'avis', icone: MessageCircle, ton: 'violet', titre: t('aFaire.avis.titre', { count: sansReponse.length }), texte: t('aFaire.avis.texte', { count: noms.length, noms: noms.join(', ') }), action: t('aFaire.avis.action'), to: pageAvis, principale: true })
-  }
-  if (brouillons.length > 0) {
-    taches.push({ id: 'brouillons', icone: Pencil, ton: 'gris', titre: t('aFaire.brouillons.titre', { count: brouillons.length }), texte: t('aFaire.brouillons.texte', { count: brouillons.length, nom: brouillons[0]!.nom }), action: t('aFaire.brouillons.action'), to: ROUTES.pro.editTraining(brouillons[0]!.id) })
   }
   if (medias === 0) {
     taches.push({ id: 'galerie', icone: Image, ton: 'bleu', titre: t('aFaire.galerie.titre'), texte: t('aFaire.galerie.texte'), action: t('aFaire.galerie.action'), to: ROUTES.pro.profile('medias') })
@@ -83,7 +78,7 @@ function Tableau() {
             colonnes={4}
             colonnesMobile={2}
             chiffres={[
-              { nom: t('chiffres.formations'), valeur: num(lignes.length), detail: `${t('chiffres.publiees', { count: publiees })} · ${t('chiffres.brouillons', { count: brouillons.length })}`, to: ROUTES.pro.trainings },
+              { nom: t('chiffres.formations'), valeur: num(lignes.length), detail: t('chiffres.publiees', { count: lignes.length }), to: ROUTES.pro.trainings },
               { nom: t('chiffres.filieres'), valeur: num(filieres.length), detail: filieres.length ? `${filieres.slice(0, 2).join(', ')}${filieres.length > 2 ? '…' : ''}` : undefined, to: ROUTES.pro.trainings },
               { nom: t('chiffres.medias'), valeur: num(medias), detail: t('chiffres.mediasDetail'), to: ROUTES.pro.profile('medias') },
               { nom: t('chiffres.avis'), valeur: num(avis.length), detail: avis.length ? t('chiffres.avisDetail', { note: num(ecole.note), count: sansReponse.length }) : t('chiffres.sansAvis'), to: pageAvis },

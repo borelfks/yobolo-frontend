@@ -38,7 +38,6 @@ import type {
   Etablissement,
   Favorite,
   Formation,
-  FormationPro,
   InscriptionAutoEcole,
   ParametresEtablissement,
   Preinscription,
@@ -63,7 +62,6 @@ import type {
 export type Collections = {
   etablissements: Etablissement
   formations: Formation
-  formationsPro: FormationPro
   autoEcoles: AutoEcole
   sessions: SessionAutoEcole
   avisEtablissements: AvisEtablissement
@@ -123,7 +121,6 @@ export type CollectionName = keyof Collections
 export const COLLECTIONS = [
   'etablissements',
   'formations',
-  'formationsPro',
   'autoEcoles',
   'sessions',
   'avisEtablissements',

@@ -51,7 +51,7 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   const f = useFormation(id)
   const e = useEtablissement(f.etablissementId)
   const semestres = useProgramme(f.id)
-  const autres = useFormations().filter((x) => x.etablissementId === e.id && x.id !== f.id && x.statut === 'Publiée')
+  const autres = useFormations().filter((x) => x.etablissementId === e.id && x.id !== f.id)
   const { account } = useSession()
   // Une vue de la formation, pour les statistiques de l'établissement.
   useMesureALaVue(account?.ecoleId === e.id ? null : { type: 'vueFormation', etablissementId: e.id, formationId: f.id }, `formation-${f.id}`)

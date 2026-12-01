@@ -60,8 +60,6 @@
       "formations": "Programmes",
       "publiees_one": "{{count}} published",
       "publiees_other": "{{count}} published",
-      "brouillons_one": "{{count}} draft",
-      "brouillons_other": "{{count}} drafts",
       "filieres": "Fields of study",
       "medias": "Photos / Videos",
       "mediasDetail": "In your gallery",
@@ -81,13 +79,6 @@
         "texte_one": "{{noms}} reviewed your institution.",
         "texte_other": "{{noms}} reviewed your institution.",
         "action": "Reply"
-      },
-      "brouillons": {
-        "titre_one": "{{count}} programme in draft",
-        "titre_other": "{{count}} programmes in draft",
-        "texte_one": "{{nom}} is not published yet.",
-        "texte_other": "{{nom}} and other programmes are not published yet.",
-        "action": "Finish"
       },
       "galerie": {
         "titre": "Add photos to your gallery",
@@ -334,11 +325,6 @@
       "titre": "No programmes yet",
       "texte": "Create your first programme: it is published as soon as it is saved."
     },
-    "chiffres": {
-      "toutes": "Programmes",
-      "publiees": "Published",
-      "brouillons": "Draft"
-    },
     "recherche": "Search for a programme...",
     "rechercheAria": "Search for a programme",
     "filiere": "Field of study",
@@ -350,24 +336,12 @@
       "nom": "Sort by: Name (A → Z)",
       "rentree": "Sort by: Next intake"
     },
-    "statutAria": "Status",
-    "statuts": {
-      "toutes": "All ({{n}})",
-      "publiees": "Published ({{n}})",
-      "brouillons": "Drafts ({{n}})"
-    },
     "aucune": "No programme matches these criteria.",
     "reinitialiser": "Reset filters",
     "menu": {
       "voir": "View public page",
       "dupliquer": "Duplicate",
-      "publier": "Publish",
-      "depublier": "Unpublish (draft)",
       "supprimer": "Delete",
-      "copie": "{{name}} (copy)",
-      "dupliquee": "“{{name}}” has been created as a draft.",
-      "publiee": "“{{name}}” is published.",
-      "depubliee": "“{{name}}” is back to draft.",
       "supprimee": "“{{name}}” has been deleted."
     },
     "tableau": {
@@ -378,7 +352,6 @@
       "duree": "Duration",
       "rentree": "Next intake",
       "rentreeCourt": "Intake",
-      "statut": "Status",
       "actions": "Actions",
       "code": "Code: {{code}}",
       "modifier": "Edit {{name}}",
@@ -467,10 +440,7 @@
       "rentree": "Enter the intake date."
     },
     "publiee": "The programme is saved and published.",
-    "brouillon": "The programme is saved as a draft.",
     "actions": {
-      "apercu": "Preview",
-      "brouillon": "Save as draft",
       "continuer": "Save and continue"
     },
     "progression": {

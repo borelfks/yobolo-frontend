@@ -7,9 +7,9 @@ import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import type { FormationPro } from '@/shared/types'
-import { MenuPlus, StatutBadge, type ActionMenu } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { MenuPlus, type ActionMenu } from '@/modules/ecole/espace-pro/components/BlocsPro'
 
-/** Teinte de la pastille du diplôme (valeur `ton` des données). */
+/** Teinte de la pastille du diplôme. */
 const TONS: Record<string, string> = {
   blue: 'bg-primary-tint text-primary-strong',
   violet: 'bg-tone-violet-soft text-tone-violet',
@@ -19,7 +19,10 @@ const TONS: Record<string, string> = {
   orange: 'bg-tone-orange-soft text-tone-orange',
 }
 
-const COLONNES = 'lg:grid lg:grid-cols-[minmax(0,2.4fr)_1.3fr_0.7fr_0.7fr_1fr_0.9fr_84px] lg:items-center lg:gap-3'
+/** Le diplôme → la teinte de sa pastille (les autres diplômes : bleu). */
+const TON_DIPLOME: Record<string, string> = { BTS: 'blue', HND: 'blue', Licence: 'violet', Master: 'green', CQP: 'orange', DQP: 'orange', Certificat: 'sky', Certification: 'sky', Attestation: 'pink' }
+
+const COLONNES = 'lg:grid lg:grid-cols-[minmax(0,2.6fr)_1.4fr_0.8fr_0.8fr_1fr_84px] lg:items-center lg:gap-3'
 
 /** Une cellule : sur téléphone, son libellé à gauche. */
 function Cellule({ label, children }: { label: string; children: React.ReactNode }) {
@@ -37,7 +40,7 @@ export function ListeFormations({ lignes, duree, rentree, actions }: { lignes: F
   return (
     <div role="table" aria-label={t('aria')}>
       <div role="row" className={cn('hidden pb-2.5 text-xs font-bold tracking-[0.02em] text-muted-foreground uppercase', COLONNES)}>
-        {(['formation', 'filiere', 'diplome', 'duree', 'rentree', 'statut'] as const).map((c) => (
+        {(['formation', 'filiere', 'diplome', 'duree', 'rentree'] as const).map((c) => (
           <span key={c} role="columnheader">
             {t(c)}
           </span>
@@ -49,7 +52,7 @@ export function ListeFormations({ lignes, duree, rentree, actions }: { lignes: F
       {lignes.map((f) => (
         <div key={f.id} role="row" className={cn('flex flex-col gap-1.5 border-t border-border py-3.5 lg:py-3', COLONNES)}>
           <span role="cell" className="flex min-w-0 items-center gap-2.5">
-            <span className={cn('grid size-11 shrink-0 place-items-center rounded-md text-legende font-extrabold', TONS[f.ton] ?? TONS.blue)}>{f.diplome}</span>
+            <span className={cn('grid size-11 shrink-0 place-items-center rounded-md text-legende font-extrabold', TONS[TON_DIPLOME[f.diplome] ?? 'blue'] ?? TONS.blue)}>{f.diplome}</span>
             <span className="flex min-w-0 flex-col">
               <Lien to={ROUTES.pro.editTraining(f.id)} className="text-ui font-bold text-foreground no-underline hover:text-primary">
                 {f.nom}
@@ -68,9 +71,6 @@ export function ListeFormations({ lignes, duree, rentree, actions }: { lignes: F
           </span>
           <span role="cell">
             <Cellule label={t('rentreeCourt')}>{rentree(f)}</Cellule>
-          </span>
-          <span role="cell">
-            <StatutBadge statut={f.statut} />
           </span>
           <span role="cell" className="flex justify-end gap-1 max-lg:-mt-1">
             <Button asChild variant="ghost" size="icon" className="bg-primary-soft text-primary-strong hover:bg-primary-tint">

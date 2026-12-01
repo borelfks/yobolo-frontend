@@ -7,16 +7,16 @@ import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
 import { isTypeSlug, slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 import { data, newId } from '@/data'
 import { useDiplomes, useNomenclature, useParametres, useProgramme } from '@/data/hooks'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
-import { Dialog, DialogContent, DialogTitle } from '@/shared/shadcn/dialog'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import type { ElementNomenclature, Formation, StatutPublication } from '@/shared/types'
+import type { ElementNomenclature, Formation } from '@/shared/types'
 import { BoutonFichier, CartePro, EntetePro, ListeLibre, PiedFormulaire, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { EditeurProgramme } from '@/modules/ecole/espace-pro/components/formations/EditeurProgramme'
 import { ApercuFiche, ChoixNomenclature, ProgressionCreation, TitreNumerote, type Choix } from '@/modules/ecole/espace-pro/components/formations/FormulaireFormation'
@@ -73,16 +73,18 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
   const uid = useId()
   const navigate = useNavigate()
   const { ecole } = useMonEcole()
-  const { lignes, toutes } = useFormationsEcole()
+  const { toutes } = useFormationsEcole()
   const reglages = useParametres(ecole.id)
   const nomenclature = useNomenclature()
   const element = (eid?: string) => nomenclature.find((x) => x.id === eid)
   const enfants = (parentId: string | undefined, niveau: ElementNomenclature['niveau']) => nomenclature.filter((x) => x.niveau === niveau && (!parentId || x.parentId === parentId))
 
-  // En édition : la fiche enregistrée, sinon la ligne du tableau « Gérer les formations ».
-  const formation = id ? toutes.find((f) => f.id === id) : undefined
-  const ligne = id ? lignes.find((f) => f.id === id) : undefined
-  const edit = formation ?? (ligne ? { ...ligne, dureeMois: Number.parseInt(ligne.duree, 10) || 0, mode: 'Jour & Soir' as const, specialiteId: undefined, optionId: undefined } : null)
+  // En édition : la formation enregistrée.
+  // « Dupliquer » ouvre une nouvelle formation préremplie avec une autre (`?depuis=`) ; rien n'est enregistré avant « Enregistrer ».
+  const [recherche] = useParametresRecherche()
+  const depuis = id ? undefined : (recherche.get('depuis') ?? undefined)
+  const formation = toutes.find((f) => f.id === (id ?? depuis))
+  const edit = formation ?? null
   // Champs que la fiche ne garde pas au format du formulaire : réglages `formation.<id>.*`.
   const saisis = id ? sousCles(`formation.${id}`, reglages) : {}
   // Les diplômes proposés : ceux du type de l'établissement.
@@ -117,11 +119,10 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
   const [selection, setSelection] = useState(() => formation?.selection ?? '')
   const [pieces, setPieces] = useState<string[]>(() => formation?.pieces ?? [])
   const [debouches, setDebouches] = useState<string[]>(() => formation?.debouches ?? [])
-  const programme = useProgramme(id ?? '')
+  const programme = useProgramme(id ?? depuis ?? '')
   const [semestres, setSemestres] = useState(() => versSemestresSaisis(programme))
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
-  const [apercu, setApercu] = useState(false)
-  const [enCours, setEnCours] = useState<StatutPublication | null>(null)
+  const [enCours, setEnCours] = useState(false)
 
   const choix = (xs: ElementNomenclature[]): Choix[] => xs.map((x) => ({ value: x.id, label: x.nom }))
   const options = specialite ? choix(enfants(specialite, 'option')) : []
@@ -154,13 +155,14 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
   ]
 
   /** Enregistre la fiche et sa ligne du tableau. « Publiée » tout de suite (pas de validation par YIBOLO) ; sinon « Brouillon ». */
-  const enregistrer = async (statut: StatutPublication) => {
+  const enregistrer = async () => {
     const fid = id ?? newId(PREFIXE_FORMATION_CREEE)
-    const code = edit?.code ?? codeFormation(nom, diplome)
+    const code = (id && edit?.code) || codeFormation(nom, diplome)
     const nomFiliere = filiere?.nom ?? edit?.filiere ?? ''
     const texteRentree = rentree ? dateDesDonnees(new Date(`${rentree}T00:00:00`)) : ''
     const fiche: Formation = {
-      ...(formation ?? { etablissementId: ecole.id }),
+      // En modification : la fiche enregistrée ; une copie ne garde que ce que le formulaire reprend.
+      ...(id && formation ? formation : { etablissementId: ecole.id }),
       // La photo choisie, sinon la couverture de l'établissement (plus la même photo pour toutes les formations).
       image: photo ?? ecole.couverture ?? ecole.image ?? IMAGE_FORMATION,
       photoEntete: undefined,
@@ -182,34 +184,27 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
       dureeMois: Number(duree),
       mode: modeCours(modes),
       dateLimite: dateLimite || undefined,
-      statut,
       description,
       // Publiée pour la première fois : elle prend place dans le fil de l'accueil à cette date.
-      publieeLe: statut === 'Publiée' ? (formation?.publieeLe ?? maintenant()) : formation?.publieeLe,
+      publieeLe: (id && formation?.publieeLe) || maintenant(),
     }
     await data.put('formations', fiche)
     // Le programme : les semestres d'avant sont remplacés par ceux du formulaire.
-    for (const s of programme) await data.remove('programme', s.id)
+    if (id) for (const s of programme) await data.remove('programme', s.id)
     for (const s of versLignesProgramme(semestres, fid)) await data.create('programme', s, 'semestre')
-    const champs = { nom, code, filiere: nomFiliere, diplome, duree: duree ? `${duree} mois` : '', dateLimite: dateLimite || undefined, statut, rentree: texteRentree || '—' }
-    if (ligne) await data.update('formationsPro', fid, champs)
-    else await data.create('formationsPro', { id: fid, etablissementId: ecole.id, ton: 'blue', ...champs })
     await data.put('parametres', { id: ecole.id, valeurs: { ...reglages, ...prefixer(`formation.${fid}`, { niveau, modes: modes.join(','), dateLimite, description }) } })
   }
 
-  // Publier demande tout le formulaire ; un brouillon demande au moins la spécialité (le nom).
-  const envoyer = async (statut: StatutPublication) => {
+  // Enregistrer publie la formation tout de suite : tout le formulaire est vérifié.
+  const envoyer = async () => {
     const e: Record<string, string> = {}
-    if (!spec && !nom) e.specialite = t('erreurs.specialite')
-    if (statut === 'Publiée') {
-      if (!diplome) e.diplome = t('erreurs.diplome')
-      if (!spec) e.specialite = t('erreurs.specialite')
-      if (!duree) e.duree = t('erreurs.duree')
-      if (!dateLimite) e.dateLimite = t('erreurs.dateLimite')
-      if (!rentree) e.rentree = t('erreurs.rentree')
-      if (modes.length === 0) e.modes = t('erreurs.modes')
-      if (description.trim().length < 10) e.description = t('erreurs.description')
-    }
+    if (!diplome) e.diplome = t('erreurs.diplome')
+    if (!spec) e.specialite = t('erreurs.specialite')
+    if (!duree) e.duree = t('erreurs.duree')
+    if (!dateLimite) e.dateLimite = t('erreurs.dateLimite')
+    if (!rentree) e.rentree = t('erreurs.rentree')
+    if (modes.length === 0) e.modes = t('erreurs.modes')
+    if (description.trim().length < 10) e.description = t('erreurs.description')
     setErreurs(e)
     if (Object.keys(e).length > 0) {
       // Les erreurs sont peut-être dans un autre onglet : on ouvre celui de la première.
@@ -217,13 +212,13 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
       if (!ouvrir.includes(onglet)) void navigate({ href: adresse(ouvrir[0] ?? '') })
       return void toast.error(t('erreurs.corriger'))
     }
-    setEnCours(statut)
+    setEnCours(true)
     try {
-      await enregistrer(statut)
-      toast.success(t(statut === 'Publiée' ? 'publiee' : 'brouillon'))
+      await enregistrer()
+      toast.success(t('publiee'))
       void navigate({ href: ROUTES.pro.trainings })
     } finally {
-      setEnCours(null)
+      setEnCours(false)
     }
   }
 
@@ -340,13 +335,7 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
           <Button asChild variant="outline">
             <Lien to={ROUTES.pro.trainings}>{tp('commun.annuler')}</Lien>
           </Button>
-          <Button variant="outline" onClick={() => setApercu(true)}>
-            {t('actions.apercu')}
-          </Button>
-          <Button variant="secondary" loading={enCours === 'Brouillon'} onClick={() => void envoyer('Brouillon')}>
-            {t('actions.brouillon')}
-          </Button>
-          <Button loading={enCours === 'Publiée'} onClick={() => void envoyer('Publiée')}>
+          <Button loading={enCours} onClick={() => void envoyer()}>
             {t('actions.continuer')}
           </Button>
         </PiedFormulaire>
@@ -373,13 +362,6 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
           <ApercuFiche nom={nom || t('apercu.sansNom')} etablissement={ecole.nom} lignes={apercuLignes} />
         </CartePro>
       </aside>
-      <Dialog open={apercu} onOpenChange={setApercu}>
-        <DialogContent className="sm:max-w-md">
-          <DialogTitle>{t('apercu.titre')}</DialogTitle>
-          <ApercuFiche nom={nom || t('apercu.sansNom')} etablissement={ecole.nom} lignes={apercuLignes} />
-          {description && <p className="text-sm leading-relaxed text-foreground-soft">{description}</p>}
-        </DialogContent>
-      </Dialog>
     </div>
   )
 }

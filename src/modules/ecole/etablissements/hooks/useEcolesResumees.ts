@@ -16,7 +16,7 @@ const ORDRE_PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 export function useEcolesResumees(): EcoleResumee[] {
   const etablissements = useEtablissements()
   const autoEcoles = useAutoEcoles()
-  const formations = useFormations().filter((f) => f.statut === 'Publiée')
+  const formations = useFormations()
   const accords = new Set(useCollection('accordsEtablissement').map((a) => a.etablissementId))
   const etabs: EcoleResumee[] = etablissements.map((e) => {
     const genre = slugOfType(e.type)

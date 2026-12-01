@@ -54,4 +54,4 @@
 - Lieu : `ChampsLieu` (région → département → arrondissement → quartier).
 
 ## Formations : pas de validation
-- Une formation enregistrée par l'établissement est **publiée tout de suite** (« Publiée ») ou gardée en « Brouillon » ; le statut « En attente » n'existe plus (décision du 2026-11-27). Une pièce d'agrément ajoutée est « Validé » tout de suite.
+- Une formation enregistrée par l'établissement est **publiée tout de suite** : pas de brouillon (décision du 2026-12-01) ni de statut « En attente » (décision du 2026-11-27). Une pièce d'agrément ajoutée est « Validé » tout de suite.

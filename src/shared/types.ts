@@ -81,7 +81,6 @@ export type Formation = {
   optionId?: string
   /** Date limite d'inscription (AAAA-MM-JJ). */
   dateLimite?: string
-  statut: 'Publiée' | 'Brouillon'
   image: string
   description: string
   /** Ce que l'établissement publie dans « Créer une formation » ; une partie vide ne s'affiche pas. */
@@ -234,22 +233,15 @@ export type Compte = Account & {
  * comme avant. Ceux créés par les testeurs portent le vrai identifiant.
  */
 
-export type StatutPublication = 'Publiée' | 'Brouillon'
-
-/** Une ligne du tableau « Gérer les formations » de l'espace pro. */
+/** Une ligne du tableau « Gérer les formations » de l'espace pro, calculée à partir d'une formation (pas de table à part). */
 export type FormationPro = {
   id: string
-  etablissementId: string
   nom: string
   code: string
   filiere: string
-  ton: string
   diplome: string
   duree: string
   rentree: string
-  /** Date limite d'inscription (AAAA-MM-JJ), pour les formations créées avec le nouveau formulaire. */
-  dateLimite?: string
-  statut: StatutPublication
 }
 
 export type SessionAutoEcole = {

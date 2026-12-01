@@ -60,8 +60,6 @@
       "formations": "Formations",
       "publiees_one": "{{count}} publiée",
       "publiees_other": "{{count}} publiées",
-      "brouillons_one": "{{count}} brouillon",
-      "brouillons_other": "{{count}} brouillons",
       "filieres": "Filières",
       "medias": "Photos / Vidéos",
       "mediasDetail": "Dans votre galerie",
@@ -81,13 +79,6 @@
         "texte_one": "{{noms}} a donné son avis sur votre établissement.",
         "texte_other": "{{noms}} ont donné leur avis sur votre établissement.",
         "action": "Répondre"
-      },
-      "brouillons": {
-        "titre_one": "{{count}} formation en brouillon",
-        "titre_other": "{{count}} formations en brouillon",
-        "texte_one": "{{nom}} n’est pas encore publiée.",
-        "texte_other": "{{nom}} et d’autres formations ne sont pas encore publiées.",
-        "action": "Terminer"
       },
       "galerie": {
         "titre": "Ajoutez des photos à votre galerie",
@@ -334,11 +325,6 @@
       "titre": "Aucune formation pour l’instant",
       "texte": "Créez votre première formation : elle sera publiée dès son enregistrement."
     },
-    "chiffres": {
-      "toutes": "Formations",
-      "publiees": "Publiées",
-      "brouillons": "Brouillon"
-    },
     "recherche": "Rechercher une formation...",
     "rechercheAria": "Rechercher une formation",
     "filiere": "Filière",
@@ -350,24 +336,12 @@
       "nom": "Trier par : Nom (A → Z)",
       "rentree": "Trier par : Prochaine rentrée"
     },
-    "statutAria": "Statut",
-    "statuts": {
-      "toutes": "Toutes ({{n}})",
-      "publiees": "Publiées ({{n}})",
-      "brouillons": "Brouillons ({{n}})"
-    },
     "aucune": "Aucune formation ne correspond à ces critères.",
     "reinitialiser": "Réinitialiser les filtres",
     "menu": {
       "voir": "Voir la page publique",
       "dupliquer": "Dupliquer",
-      "publier": "Publier",
-      "depublier": "Dépublier (brouillon)",
       "supprimer": "Supprimer",
-      "copie": "{{name}} (copie)",
-      "dupliquee": "« {{name}} » est créée en brouillon.",
-      "publiee": "« {{name}} » est publiée.",
-      "depubliee": "« {{name}} » est repassée en brouillon.",
       "supprimee": "« {{name}} » est supprimée."
     },
     "tableau": {
@@ -378,7 +352,6 @@
       "duree": "Durée",
       "rentree": "Prochaine rentrée",
       "rentreeCourt": "Rentrée",
-      "statut": "Statut",
       "actions": "Actions",
       "code": "Code : {{code}}",
       "modifier": "Modifier {{name}}",
@@ -467,10 +440,7 @@
       "rentree": "Indiquez la date de rentrée."
     },
     "publiee": "La formation est enregistrée et publiée.",
-    "brouillon": "La formation est enregistrée en brouillon.",
     "actions": {
-      "apercu": "Aperçu",
-      "brouillon": "Enregistrer en brouillon",
       "continuer": "Enregistrer et continuer"
     },
     "progression": {

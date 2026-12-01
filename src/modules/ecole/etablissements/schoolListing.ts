@@ -137,7 +137,6 @@ export function parmi<T extends string>(valeur: string | null, liste: readonly T
 export function principalesFilieres(formations: Formation[], max = 5): string[] {
   const compte = new Map<string, number>()
   for (const f of formations) {
-    if (f.statut !== 'Publiée') continue
     const nom = f.filiere ?? f.domaine
     if (nom) compte.set(nom, (compte.get(nom) ?? 0) + 1)
   }

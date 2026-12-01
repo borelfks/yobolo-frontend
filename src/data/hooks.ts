@@ -22,12 +22,11 @@ function moyenne(notes: number[]) {
   return notes.length ? Math.round((notes.reduce((s, n) => s + n, 0) / notes.length) * 10) / 10 : 0
 }
 
-const publiee = (f: Formation) => f.statut === 'Publiée'
 
 /** Un établissement avec ses vrais chiffres : note et nombre d'avis, formations publiées. */
 function avecChiffres(e: Etablissement, avis: AvisEtablissement[], formations: Formation[]): Etablissement {
   const siens = avis.filter((a) => a.etablissementId === e.id)
-  return { ...e, note: moyenne(siens.map((a) => a.note)), avis: siens.length, formations: formations.filter((f) => f.etablissementId === e.id && publiee(f)).length }
+  return { ...e, note: moyenne(siens.map((a) => a.note)), avis: siens.length, formations: formations.filter((f) => f.etablissementId === e.id).length }
 }
 
 /** Une auto-école avec ses vrais chiffres : note et nombre d'avis, candidats inscrits (« formés »). */
@@ -112,10 +111,6 @@ export function useRepartitionAutoEcole(autoEcoleId: string) {
 
 /* --- Espace pro ------------------------------------------------------------ */
 
-export function useFormationsPro(etablissementId: string) {
-  return useCollection('formationsPro').filter(pourCet(etablissementId))
-}
-
 export function useActualites(etablissementId: string) {
   return useCollection('actualites').filter(pourCet(etablissementId))
 }
@@ -159,14 +154,14 @@ function useDuType(slug: TypeSlug) {
   const type = useCollection('typesEcole').find((t) => t.id === slug)?.type
   const etablissements = useEtablissements().filter((e) => e.type === type)
   const ids = new Set(etablissements.map((e) => e.id))
-  const formations = useFormations().filter((f) => ids.has(f.etablissementId) && publiee(f))
+  const formations = useFormations().filter((f) => ids.has(f.etablissementId))
   return { etablissements, formations }
 }
 
 /** Les chiffres de tous les types d'école, calculés. */
 export function useTypesEcole() {
   const etablissements = useEtablissements()
-  const formations = useFormations().filter(publiee)
+  const formations = useFormations()
   const diplomes = useCollection('diplomes')
   return useCollection('typesEcole').map((t) => {
     const ids = new Set(etablissements.filter((e) => e.type === t.type).map((e) => e.id))
