@@ -1,3 +1,4 @@
+import { setHours, setMinutes, startOfDay, subDays } from 'date-fns'
 import { COLLECTIONS, type CollectionName, type Collections } from '../collections'
 import type { DataSource } from '../source'
 import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
@@ -16,7 +17,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  */
 
 /** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
-export const VERSION_DONNEES = '46'
+export const VERSION_DONNEES = '48'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -26,12 +27,30 @@ type Copie = { version: string; tables: Tables }
 /** Les fichiers JSON, chargés à la demande (ils ne pèsent pas sur la première page). */
 const FICHIERS = import.meta.glob<unknown[]>('../fausses-donnees/*.json', { import: 'default' })
 
+/**
+ * Une date relative des fausses données (« J-3 10:15 » : il y a 3 jours à
+ * 10 h 15), écrite pour que les statistiques restent vivantes : elle devient
+ * une vraie date (ISO) au moment où le navigateur copie les données. Une heure
+ * d'aujourd'hui pas encore passée devient « maintenant ».
+ */
+const DATE_RELATIVE = /^J-(\d+) (\d{2}):(\d{2})$/
+function dateDeLaCopie(valeur: unknown, maintenant: Date): unknown {
+  if (typeof valeur !== 'string') return valeur
+  const m = DATE_RELATIVE.exec(valeur)
+  if (!m) return valeur
+  const d = setMinutes(setHours(subDays(startOfDay(maintenant), Number(m[1])), Number(m[2])), Number(m[3]))
+  return (d > maintenant ? maintenant : d).toISOString()
+}
+
 async function donneesDeDepart(): Promise<Tables> {
   const tables: Record<string, unknown[]> = {}
+  const maintenant = new Date()
   await Promise.all(
     COLLECTIONS.map(async (c) => {
       const charger = FICHIERS[`../fausses-donnees/${c}.json`]
-      tables[c] = charger ? await charger() : []
+      const lignes = charger ? await charger() : []
+      // Le champ `le` (horodatage) peut être une date relative.
+      tables[c] = lignes.map((l) => (l && typeof l === 'object' && 'le' in l ? { ...l, le: dateDeLaCopie(l.le, maintenant) } : l))
     }),
   )
   return tables as Tables

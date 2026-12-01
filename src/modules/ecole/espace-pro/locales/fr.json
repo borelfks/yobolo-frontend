@@ -805,9 +805,7 @@
       },
       "securite": "Sécurité du compte",
       "motDePasse": "Modifier le mot de passe",
-      "motDePasseAide": "Mettez à jour votre mot de passe régulièrement.",
-      "deuxFacteurs": "Authentification à deux facteurs (2FA)",
-      "deuxFacteursAide": "Renforcez la sécurité de votre compte."
+      "motDePasseAide": "Mettez à jour votre mot de passe régulièrement."
     },
     "securite": {
       "motDePasse": "Modifier le mot de passe",

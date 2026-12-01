@@ -8,13 +8,11 @@ import { Champ, ChampTelephone } from '@/shared/blocs/Formulaire'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
-import { Switch } from '@/shared/shadcn/switch'
 import { Lien } from '@/shared/ui/Lien'
 import { initials } from '@/shared/utils/format'
 import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 import { CartePro, LigneReglage, PiedFormulaire } from '@/modules/ecole/espace-pro/components/BlocsPro'
-import { useReglages } from '@/modules/ecole/espace-pro/hooks/useReglages'
 import { sansIndicatif } from '@/modules/ecole/espace-pro/proData'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -25,7 +23,6 @@ export function Compte() {
   const { t: tp } = useTranslation('pro')
   const id = useId()
   const { account } = useSession()
-  const securite = useReglages('securite')
   const [saisie, setSaisie] = useState<{ nom?: string; telephone?: string; email?: string }>({})
   const [erreurs, setErreurs] = useState<{ nom?: string; telephone?: string; email?: string }>({})
   const [enCours, setEnCours] = useState(false)
@@ -52,7 +49,6 @@ export function Compte() {
       setEnCours(false)
     }
   }
-  const deuxFacteurs = securite.oui('deuxFacteurs', true)
   return (
     <>
       <CartePro titre={t('titre')} description={t('description')}>
@@ -92,16 +88,6 @@ export function Compte() {
             <Button asChild variant="secondary" size="sm" className="h-[34px] px-3.5">
               <Lien to={ROUTES.pro.settings('securite')}>{tp('commun.modifier')}</Lien>
             </Button>
-          </LigneReglage>
-          <LigneReglage id={`${id}-2fa`} titre={t('deuxFacteurs')} aide={t('deuxFacteursAide')}>
-            <Switch
-              checked={deuxFacteurs}
-              aria-labelledby={`${id}-2fa`}
-              onCheckedChange={async (v) => {
-                await securite.enregistrer({ deuxFacteurs: v })
-                toast.success(tp(v ? 'parametres.securite.deuxFacteursActive' : 'parametres.securite.deuxFacteursDesactive'))
-              }}
-            />
           </LigneReglage>
         </div>
       </CartePro>

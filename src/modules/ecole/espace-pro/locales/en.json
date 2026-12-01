@@ -805,9 +805,7 @@
       },
       "securite": "Account security",
       "motDePasse": "Change the password",
-      "motDePasseAide": "Update your password regularly.",
-      "deuxFacteurs": "Two-factor authentication (2FA)",
-      "deuxFacteursAide": "Strengthen your account’s security."
+      "motDePasseAide": "Update your password regularly."
     },
     "securite": {
       "motDePasse": "Change the password",
