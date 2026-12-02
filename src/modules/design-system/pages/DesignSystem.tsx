@@ -2,6 +2,7 @@ import { SectionBadges, SectionBoutons, SectionChamps, SectionCouleurs, SectionT
 import { SectionCadres, SectionComplements } from '@/modules/design-system/components/SectionsComplements'
 import { SectionFormulaires } from '@/modules/design-system/components/SectionsFormulaires'
 import { SectionChargement, SectionDonnees, SectionEtats, SectionGraphiques, SectionNavigation, SectionSurfaces } from '@/modules/design-system/components/SectionsBlocs'
+import { SectionGestion } from '@/modules/design-system/components/SectionsGestion'
 
 const SOMMAIRE = [
   ['couleurs', 'Couleurs'],
@@ -14,6 +15,7 @@ const SOMMAIRE = [
   ['surfaces', 'Menus et fenêtres'],
   ['complements', 'Cartes, bulles et listes'],
   ['donnees', 'Tableau'],
+  ['gestion', 'Pages de gestion'],
   ['graphiques', 'Graphiques'],
   ['chargement', 'Chargement'],
   ['etats', 'États et erreurs'],
@@ -59,6 +61,7 @@ export function DesignSystem() {
           <SectionSurfaces />
           <SectionComplements />
           <SectionDonnees />
+          <SectionGestion />
           <SectionGraphiques />
           <SectionChargement />
           <SectionEtats />

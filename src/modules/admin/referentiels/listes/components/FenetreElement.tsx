@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { Label } from '@/shared/shadcn/label'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { PermisCode, TypeSlug } from '@/shared/types'
-import { ChampFenetre, Conseil, FenetreSaisie } from '../../components/Fenetres'
-import { sansAccent, type OngletListe } from '../../referentiels'
-import { CODES_PERMIS, type ElementReferentiel } from '../hooks/useReferentiel'
+import { ChampFenetre, FenetreSaisie } from '@/modules/admin/referentiels/components/Fenetres'
+import { sansAccent, type OngletListe } from '@/modules/admin/referentiels/referentiels'
+import { CODES_PERMIS, type ElementReferentiel } from '@/modules/admin/referentiels/listes/hooks/useReferentiel'
+import { Conseil } from '@/shared/blocs/Formulaire'
 
 const TYPES: TypeSlug[] = ['ipes', 'cfp', 'autres']
 

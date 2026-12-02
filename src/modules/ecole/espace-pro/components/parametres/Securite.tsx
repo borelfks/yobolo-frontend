@@ -13,9 +13,10 @@ import { Switch } from '@/shared/shadcn/switch'
 import { decrireAppareil } from '@/shared/utils/appareil'
 import { protegerMotDePasse, verifierMotDePasse } from '@/shared/utils/motDePasse'
 import { cn } from '@/shared/utils/cn'
-import { CartePro, LigneReglage, Pastille } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, LigneReglage } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { useReglages } from '@/modules/ecole/espace-pro/hooks/useReglages'
 import { formaterDate } from '@/shared/utils/dates'
+import { Pastille } from '@/shared/blocs/Rangees'
 
 const EVENEMENTS = { connexion: { icone: CircleCheck, ton: 'vert' }, echec: { icone: TriangleAlert, ton: 'rouge' }, motDePasse: { icone: KeyRound, ton: 'gris' } } as const
 const DATE_HEURE = 'dateHeure' as const

@@ -11,7 +11,7 @@ import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { ContenuEcole } from '@/shared/types'
-import { useTypeContenu } from '../hooks/useTypeContenu'
+import { useTypeContenu } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
 import { RangeeContenu } from './RangeeContenu'
 
 export type Tuile = { cle: string; nom: string; valeur: string; detail?: string }

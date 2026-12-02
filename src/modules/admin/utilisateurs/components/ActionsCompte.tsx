@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/shadcn/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import type { StatutCompte } from '@/shared/types'
-import { useActionsCompte, type CibleCompte } from '../hooks/useActionsCompte'
+import { useActionsCompte, type CibleCompte } from '@/modules/admin/utilisateurs/hooks/useActionsCompte'
 import { ConfirmerSuppression } from './ConfirmerSuppression'
 import { FenetreSuspendre } from './FenetreSuspendre'
 

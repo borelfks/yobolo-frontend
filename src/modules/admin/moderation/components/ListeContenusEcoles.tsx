@@ -5,13 +5,13 @@ import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { num } from '@/shared/utils/format'
-import type { LigneContenu } from '../hooks/useModeration'
-import { useLibelles } from '../hooks/useLibelles'
-import { estMasque } from '../moderationRegles'
+import type { LigneContenu } from '@/modules/admin/moderation/hooks/useModeration'
+import { useLibelles } from '@/modules/admin/moderation/hooks/useLibelles'
+import { estMasque } from '@/modules/admin/moderation/moderationRegles'
 import { ActionsModeration } from './ActionsModeration'
 import { BadgeStatut } from './BadgeStatut'
 import { CelluleContenu, CelluleTexte } from './CelluleContenu'
-import { FiltreListe } from './FiltreListe'
+import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 
 /** Les familles du filtre « Type » et les types de contenu qu'elles regroupent (valeurs des données). */
 const FAMILLES = { actualites: ['Actualité'], medias: ['Photo', 'Vidéo'], documents: ['Document'] } as const
@@ -41,11 +41,11 @@ export function ListeContenusEcoles({ lignes }: { lignes: LigneContenu[] }) {
       }
       recherche={{ placeholder: t('contenus.recherche'), texte: (l) => `${l.contenu.titre} ${l.contenu.etablissement}` }}
       filtres={
-        <FiltreListe
+        <FiltreDeroulant
           label={t('contenus.type')}
-          tous={t('contenus.tousTypes')}
+          tous={{ valeur: 'tous', libelle: t('contenus.tousTypes') }}
           valeur={famille}
-          onChange={setFamille}
+          surChoix={setFamille}
           options={(Object.keys(FAMILLES) as Famille[]).map((f) => ({ valeur: f, libelle: t(`contenus.tuiles.${f}`) }))}
         />
       }

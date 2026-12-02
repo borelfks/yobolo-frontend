@@ -7,15 +7,15 @@ import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { num } from '@/shared/utils/format'
-import { BoutonStatutCompte } from '../../components/ActionsCompte'
-import { BadgeStatut, CarteHistorique, HautEtablissement } from '../../components/Blocs'
-import { CompteIntrouvable, SqueletteFiche } from '../../components/Etats'
-import { ContenusEtablissement, SignalementsEtablissement, StatistiquesEtablissement, type Tuile } from '../../components/OngletsEtablissement'
-import { useSanction } from '../../hooks/useSanction'
-import { useMedias } from '../../hooks/useTypeContenu'
-import { lienPublic } from '../../utilisateursRegles'
-import { InfosAutoEcole } from '../components/InfosAutoEcole'
-import { useFicheAutoEcole } from '../hooks/useFicheAutoEcole'
+import { BoutonStatutCompte } from '@/modules/admin/utilisateurs/components/ActionsCompte'
+import { BadgeStatut, CarteHistorique, HautEtablissement } from '@/modules/admin/utilisateurs/components/Blocs'
+import { CompteIntrouvable, SqueletteFiche } from '@/modules/admin/utilisateurs/components/Etats'
+import { ContenusEtablissement, SignalementsEtablissement, StatistiquesEtablissement, type Tuile } from '@/modules/admin/utilisateurs/components/OngletsEtablissement'
+import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
+import { useTexteMedias } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
+import { lienPublic } from '@/modules/admin/utilisateurs/utilisateursRegles'
+import { InfosAutoEcole } from '@/modules/admin/utilisateurs/auto-ecole/components/InfosAutoEcole'
+import { useFicheAutoEcole } from '@/modules/admin/utilisateurs/auto-ecole/hooks/useFicheAutoEcole'
 
 /** 6. Fiche d'une auto-école (planches « AdminAutoEcole… ») : informations, statistiques, contenus, signalements, historique. */
 export function FicheAutoEcole() {
@@ -31,7 +31,7 @@ function Contenu() {
   const { id, onglet } = useParams({ strict: false })
   const f = useFicheAutoEcole(id)
   const sanction = useSanction()
-  const medias = useMedias()
+  const medias = useTexteMedias()
   if (!f) return <CompteIntrouvable />
   const { a, suivi, nomCourt } = f
   const aTraiter = suivi.signalements.filter((s) => s.statut === 'a-traiter').length

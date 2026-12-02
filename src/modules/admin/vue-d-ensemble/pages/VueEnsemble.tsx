@@ -13,7 +13,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { initials, num } from '@/shared/utils/format'
 import type { Periode } from '@/shared/utils/periodes'
-import { useVueEnsemble } from '../hooks/useVueEnsemble'
+import { useVueEnsemble } from '@/modules/admin/vue-d-ensemble/hooks/useVueEnsemble'
 
 const tendance = (v: number): Tendance => (v > 0 ? 'hausse' : v < 0 ? 'baisse' : 'neutre')
 

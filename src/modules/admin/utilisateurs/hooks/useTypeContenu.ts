@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { cleTypeContenu } from '../utilisateursRegles'
+import { cleTypeContenu } from '@/modules/admin/utilisateurs/utilisateursRegles'
 
 /** Le libellé traduit d'un type de contenu venu des données (« Actualité », « Photo »…), ou le type tel quel s'il est inconnu. */
 export function useTypeContenu() {
@@ -11,7 +11,7 @@ export function useTypeContenu() {
 }
 
 /** « 10 photos · 2 vidéos », au singulier ou au pluriel selon le nombre. */
-export function useMedias() {
+export function useTexteMedias() {
   const { t } = useTranslation('admin-utilisateurs')
   return (photos: number, videos: number) => `${t('fiche.photos', { count: photos })} · ${t('fiche.videos', { count: videos })}`
 }

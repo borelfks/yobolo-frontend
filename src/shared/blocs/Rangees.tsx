@@ -8,13 +8,15 @@ const TONS = {
   vert: 'bg-success-soft text-success',
   gris: 'bg-secondary text-foreground-soft',
   ambre: 'bg-warning-soft text-warning-strong',
+  violet: 'bg-tone-violet-soft text-tone-violet',
+  orange: 'bg-tone-orange-soft text-tone-orange',
 } as const
 export type TonPastille = keyof typeof TONS
 
-/** Une pastille ronde de 40 px avec une icône (signalement, historique…). */
-export function Pastille({ icone: Icone, ton }: { icone: LucideIcon; ton: TonPastille }) {
+/** Une pastille ronde de 40 px avec une icône (signalement, historique…), ou carrée de 36 px si `carree`. */
+export function Pastille({ icone: Icone, ton, carree = false }: { icone: LucideIcon; ton: TonPastille; carree?: boolean }) {
   return (
-    <span className={cn('grid size-10 flex-none place-items-center rounded-full', TONS[ton])}>
+    <span className={cn('grid flex-none place-items-center', carree ? 'size-9 rounded-lg' : 'size-10 rounded-full', TONS[ton])}>
       <Icone className="size-[18px]" aria-hidden />
     </span>
   )

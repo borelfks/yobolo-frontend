@@ -5,8 +5,8 @@ import { ApercuContenu, Confirmation } from '@/modules/admin/moderation/componen
 import { useLibelles } from '@/modules/admin/moderation/hooks/useLibelles'
 import { Button } from '@/shared/shadcn/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
-import { useActionsSignalements } from '../hooks/useActionsSignalements'
-import type { LigneSignalement } from '../hooks/useSignalements'
+import { useActionsSignalements } from '@/modules/admin/signalements/hooks/useActionsSignalements'
+import type { LigneSignalement } from '@/modules/admin/signalements/hooks/useSignalements'
 
 /** Le bouton « … » d'une ligne (menu d'actions). */
 function BoutonMenu() {

@@ -1,18 +1,18 @@
 import { useTranslation } from 'react-i18next'
 import { Grille } from '@/shared/blocs/Cartes'
 import { num } from '@/shared/utils/format'
-import { SectionInfos } from '../../components/Blocs'
-import { CarteVisuels, TuilesChiffres, type Tuile } from '../../components/OngletsEtablissement'
-import { useSanction } from '../../hooks/useSanction'
-import { useDetailPubliees, useMedias } from '../../hooks/useTypeContenu'
-import { CLE_TYPE } from '../../utilisateursRegles'
-import type { FicheEcoleDonnees } from '../hooks/useFicheEcole'
+import { SectionInfos } from '@/modules/admin/utilisateurs/components/Blocs'
+import { CarteVisuels, TuilesChiffres, type Tuile } from '@/modules/admin/utilisateurs/components/OngletsEtablissement'
+import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
+import { useDetailPubliees, useTexteMedias } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
+import { CLE_TYPE } from '@/modules/admin/utilisateurs/utilisateursRegles'
+import type { FicheEcoleDonnees } from '@/modules/admin/utilisateurs/ecole/hooks/useFicheEcole'
 
 /** École › Informations : chiffres, ce qu'elle a saisi à l'inscription, sa page publique, l'état du compte, ses visuels. */
 export function InfosEcole({ f, tuiles }: { f: FicheEcoleDonnees; tuiles: Tuile[] }) {
   const { t } = useTranslation('admin-utilisateurs')
   const sanction = useSanction()
-  const medias = useMedias()
+  const medias = useTexteMedias()
   const { e, suivi } = f
   const nr = t('fiche.nonRenseigne')
   const detailPubliees = useDetailPubliees()

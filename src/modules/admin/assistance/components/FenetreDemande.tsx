@@ -10,8 +10,8 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, Di
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { DemandeAssistance } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
-import { CLES_STATUT, cleSujet, VARIANTES_STATUT } from '../assistanceRegles'
-import { useActionsAssistance } from '../hooks/useActionsAssistance'
+import { CLES_STATUT, cleSujet, VARIANTES_STATUT } from '@/modules/admin/assistance/assistanceRegles'
+import { useActionsAssistance } from '@/modules/admin/assistance/hooks/useActionsAssistance'
 
 /** La réponse de l'équipe : au moins 10 caractères (clé du message d'erreur). */
 const schemaReponse = z.object({ texte: z.string().trim().min(10, 'reponseCourte') })

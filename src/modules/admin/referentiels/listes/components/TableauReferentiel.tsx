@@ -6,9 +6,9 @@ import { TableauDonnees, type Colonne } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
-import { FenetreConfirmation } from '../../components/Fenetres'
-import type { OngletListe } from '../../referentiels'
-import { useActionsReferentiel, useReferentiel, type ElementReferentiel, type Usage } from '../hooks/useReferentiel'
+import { FenetreConfirmation } from '@/modules/admin/referentiels/components/Fenetres'
+import type { OngletListe } from '@/modules/admin/referentiels/referentiels'
+import { useActionsReferentiel, useReferentiel, type ElementReferentiel, type Usage } from '@/modules/admin/referentiels/listes/hooks/useReferentiel'
 import { FenetreElement, type ValeursElement } from './FenetreElement'
 
 type Fenetre = { type: 'ajouter' } | { type: 'renommer'; element: ElementReferentiel } | { type: 'supprimer'; element: ElementReferentiel } | null

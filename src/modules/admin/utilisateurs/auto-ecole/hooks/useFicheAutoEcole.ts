@@ -1,6 +1,6 @@
 import { useCollection } from '@/data'
-import { useSuiviEtablissement } from '../../hooks/useSuiviEtablissement'
-import { moyenne, nomCourtAutoEcole } from '../../utilisateursRegles'
+import { useSuiviEtablissement } from '@/modules/admin/utilisateurs/hooks/useSuiviEtablissement'
+import { moyenne, nomCourtAutoEcole } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { useAutoEcoles } from '@/data/hooks'
 
 /**

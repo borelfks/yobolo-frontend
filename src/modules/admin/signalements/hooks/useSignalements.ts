@@ -1,7 +1,7 @@
 import { useModeration, type LigneModeration } from '@/modules/admin/moderation/hooks/useModeration'
 import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 import { cleCible, type Cible, type SignalementTraite } from '@/modules/admin/moderation/moderationRegles'
-import type { CompteAuteur } from '../signalementsRegles'
+import type { CompteAuteur } from '@/modules/admin/signalements/signalementsRegles'
 
 /** Un signalement, le contenu qu'il vise (s'il existe encore) et le compte de son auteur (s'il est retrouvé). */
 export type LigneSignalement = {

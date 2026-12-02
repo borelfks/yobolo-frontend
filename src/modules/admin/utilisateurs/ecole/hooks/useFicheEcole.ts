@@ -1,6 +1,6 @@
 import { useCollection } from '@/data'
-import { useSuiviEtablissement } from '../../hooks/useSuiviEtablissement'
-import { moyenne } from '../../utilisateursRegles'
+import { useSuiviEtablissement } from '@/modules/admin/utilisateurs/hooks/useSuiviEtablissement'
+import { moyenne } from '@/modules/admin/utilisateurs/utilisateursRegles'
 
 /**
  * Tout ce que l'admin sait d'une école (IPES, CFP, Autre) : sa fiche

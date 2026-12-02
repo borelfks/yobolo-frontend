@@ -6,8 +6,8 @@ import { CarteSection } from '@/shared/blocs/Cartes'
 import { useEstMobile } from '@/shared/hooks/useEstMobile'
 import { Switch } from '@/shared/shadcn/switch'
 import type { Administrateur } from '@/shared/types'
-import { CANAUX, canauxDe, enregistrerReglages, type Canal, type CanauxNotification } from '../reglagesAdmin'
-import { PiedFormulaire } from './Formulaire'
+import { CANAUX, canauxDe, enregistrerReglages, type Canal, type CanauxNotification } from '@/modules/admin/parametres/reglagesAdmin'
+import { PiedParametres } from './Formulaire'
 
 const COLONNES = 'md:grid md:grid-cols-[minmax(0,1fr)_90px_90px] md:items-center md:gap-3'
 
@@ -73,7 +73,7 @@ export function OngletNotifications({ moi }: { moi: Administrateur }) {
           })}
         </div>
       </CarteSection>
-      <PiedFormulaire onAnnuler={() => setChoix(depart())} enCours={enCours} />
+      <PiedParametres onAnnuler={() => setChoix(depart())} enCours={enCours} />
     </form>
   )
 }

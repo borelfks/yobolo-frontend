@@ -1,7 +1,7 @@
 import { data, newId, useCollection } from '@/data'
 import type { DiplomeType, Domaine, PermisCode, PermisInfo, TypeSlug } from '@/shared/types'
-import { useJournal } from '../../hooks/useJournal'
-import { COLLECTION_LISTE, enSlug, estActif, journalFr, mettreAJour, rangDe, sansAccent, type OngletListe, type Supplement } from '../../referentiels'
+import { useJournal } from '@/modules/admin/referentiels/hooks/useJournal'
+import { COLLECTION_LISTE, enSlug, estActif, journalFr, mettreAJour, rangDe, sansAccent, type OngletListe, type Supplement } from '@/modules/admin/referentiels/referentiels'
 import { useAutoEcoles } from '@/data/hooks'
 
 export type Usage = { experts: number; publications: number; formations: number; autoEcoles: number }

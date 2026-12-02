@@ -6,14 +6,14 @@ import { CarteSection } from '@/shared/blocs/Cartes'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { SkeletonTable, SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Button } from '@/shared/shadcn/button'
-import { ChampRecherche } from '../../components/ChampRecherche'
-import { EnteteReferentiels } from '../../components/EnteteReferentiels'
-import { sansAccent } from '../../referentiels'
-import { ArbreLieux } from '../components/ArbreLieux'
-import { FenetreAjoutLieu, FenetreDesactiverLieu, FenetreRenommerLieu } from '../components/FenetresLieu'
-import { FicheLieu } from '../components/FicheLieu'
-import { ResultatsLieux } from '../components/ResultatsLieux'
-import { ENFANT, rechercheLieu, useActionsLieu, useDecoupage, type Lieu, type NiveauLieu } from '../hooks/useDecoupage'
+import { ChampRecherche } from '@/modules/admin/referentiels/components/ChampRecherche'
+import { EnteteReferentiels } from '@/modules/admin/referentiels/components/EnteteReferentiels'
+import { sansAccent } from '@/modules/admin/referentiels/referentiels'
+import { ArbreLieux } from '@/modules/admin/referentiels/decoupage-geographique/components/ArbreLieux'
+import { FenetreAjoutLieu, FenetreDesactiverLieu, FenetreRenommerLieu } from '@/modules/admin/referentiels/decoupage-geographique/components/FenetresLieu'
+import { FicheLieu } from '@/modules/admin/referentiels/decoupage-geographique/components/FicheLieu'
+import { ResultatsLieux } from '@/modules/admin/referentiels/decoupage-geographique/components/ResultatsLieux'
+import { ENFANT, rechercheLieu, useActionsLieu, useArbreDecoupage, type Lieu, type NiveauLieu } from '@/modules/admin/referentiels/decoupage-geographique/hooks/useDecoupage'
 
 /** 10.6 à 10.13 Référentiels › Découpage géographique. */
 export function DecoupageGeographique() {
@@ -44,7 +44,7 @@ function ExplorateurLieux() {
   const { t } = useTranslation('admin-referentiels')
   const { lieu: cleLieu, q } = useSearch({ strict: false })
   const naviguer = useNavigate({ from: '/admin/referentiels/decoupage-geographique' })
-  const deco = useDecoupage(t('geo.pays'))
+  const deco = useArbreDecoupage(t('geo.pays'))
   const actions = useActionsLieu()
   const [saisie, setSaisie] = useState(q ?? '')
   const [fenetre, setFenetre] = useState<Fenetre>(null)

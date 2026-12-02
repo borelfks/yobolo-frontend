@@ -35,6 +35,7 @@ export default defineConfig({
       '@tanstack/react-router',
       '@tanstack/react-table',
       'radix-ui',
+      'cmdk',
       'axios',
       'date-fns',
       'date-fns/locale',

@@ -148,7 +148,6 @@
     "supprime": "Contenu supprimé."
   },
   "journal": {
-    "quand": "Aujourd’hui, {{heure}}",
     "avecMotif": "{{objet}} · {{motif}}",
     "actions": {
       "masque": "Contenu masqué",

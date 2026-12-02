@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
-import { ChampFenetre, Conseil, FenetreConfirmation, FenetreSaisie } from '../../components/Fenetres'
-import { sansAccent } from '../../referentiels'
-import { CLE_PAYS, ENFANT, type Lieu, type NiveauLieu } from '../hooks/useDecoupage'
+import { ChampFenetre, FenetreConfirmation, FenetreSaisie } from '@/modules/admin/referentiels/components/Fenetres'
+import { sansAccent } from '@/modules/admin/referentiels/referentiels'
+import { CLE_PAYS, ENFANT, type Lieu, type NiveauLieu } from '@/modules/admin/referentiels/decoupage-geographique/hooks/useDecoupage'
+import { Conseil } from '@/shared/blocs/Formulaire'
 
 const NIVEAUX: NiveauLieu[] = ['reg', 'dep', 'arr']
 

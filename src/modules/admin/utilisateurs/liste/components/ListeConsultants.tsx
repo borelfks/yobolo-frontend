@@ -4,9 +4,9 @@ import { Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { TableauDonnees, type Colonne } from '@/shared/blocs/TableauDonnees'
 import { Button } from '@/shared/shadcn/button'
 import { num } from '@/shared/utils/format'
-import { ActionsCompte } from '../../components/ActionsCompte'
-import { BadgeStatut, CelluleIdentite } from '../../components/Blocs'
-import type { LigneConsultant } from '../../hooks/useComptes'
+import { ActionsCompte } from '@/modules/admin/utilisateurs/components/ActionsCompte'
+import { BadgeStatut, CelluleIdentite } from '@/modules/admin/utilisateurs/components/Blocs'
+import type { LigneConsultant } from '@/modules/admin/utilisateurs/hooks/useComptes'
 
 /** Utilisateurs › Consultants (experts) : chiffres, « Bon à savoir », recherche et la liste. */
 export function ListeConsultants({ lignes, publient, publications }: { lignes: LigneConsultant[]; publient: number; publications: number }) {

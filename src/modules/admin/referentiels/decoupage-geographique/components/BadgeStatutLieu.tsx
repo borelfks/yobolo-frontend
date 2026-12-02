@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/shared/shadcn/badge'
-import type { Lieu, StatutLieu } from '../hooks/useDecoupage'
+import type { Lieu, StatutLieu } from '@/modules/admin/referentiels/decoupage-geographique/hooks/useDecoupage'
 
 /** Le statut d'un lieu : « Actif » (vert), « Désactivé » ou « Désactivé avec Centre » (gris), « Nouveau » (ambre). */
 export function BadgeStatutLieu({ lieu, statut }: { lieu: Lieu; statut: StatutLieu }) {

@@ -7,8 +7,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { Administrateur } from '@/shared/types'
 import { PERIODES, type Periode } from '@/shared/utils/periodes'
-import { enregistrerReglages, LIGNES_PAR_PAGE, preferencesDe, type PreferencesAffichage } from '../reglagesAdmin'
-import { Champ, GrilleChamps, PiedFormulaire } from './Formulaire'
+import { enregistrerReglages, LIGNES_PAR_PAGE, preferencesDe, type PreferencesAffichage } from '@/modules/admin/parametres/reglagesAdmin'
+import { GrilleChamps, PiedParametres } from './Formulaire'
+import { Champ } from '@/shared/blocs/Formulaire'
 
 /** L'ordre des périodes de la planche : 30 jours d'abord. */
 const ORDRE_PERIODES: Periode[] = ['30', ...PERIODES.filter((p) => p !== '30')]
@@ -93,7 +94,7 @@ export function OngletPreferences({ moi }: { moi: Administrateur }) {
           </Champ>
         </GrilleChamps>
       </CarteSection>
-      <PiedFormulaire onAnnuler={() => setPrefs(preferencesDe(moi))} enCours={enCours} />
+      <PiedParametres onAnnuler={() => setPrefs(preferencesDe(moi))} enCours={enCours} />
     </form>
   )
 }

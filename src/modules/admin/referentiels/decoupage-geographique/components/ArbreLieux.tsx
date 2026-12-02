@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
-import { CLE_PAYS, rechercheLieu, type Lieu, type StatutLieu } from '../hooks/useDecoupage'
+import { CLE_PAYS, rechercheLieu, type Lieu, type StatutLieu } from '@/modules/admin/referentiels/decoupage-geographique/hooks/useDecoupage'
 
 /** Retrait de chaque profondeur (10 px + 18 px par niveau, comme le canevas). */
 const RETRAITS = ['pl-2.5', 'pl-7', 'pl-[46px]', 'pl-16'] as const

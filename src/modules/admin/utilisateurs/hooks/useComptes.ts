@@ -1,6 +1,6 @@
 import { useCollection } from '@/data'
 import type { PermisCode, StatutCompte, TypeEcole } from '@/shared/types'
-import { moyenne, statutDe } from '../utilisateursRegles'
+import { moyenne, statutDe } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { useAutoEcoles, useEtablissements } from '@/data/hooks'
 import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 
@@ -14,7 +14,7 @@ export type LigneConsultant = { id: string; nom: string; photo: string; domaine:
  * (calculé à partir des données : statut, région, nombre de formations
  * publiées, note moyenne et nombre d'avis, nombre de publications).
  */
-export function useComptes() {
+export function useListeComptes() {
   const personnes = usePersonnes()
   const etablissements = useEtablissements({ avecSuspendus: true })
   const autoEcoles = useAutoEcoles({ avecSuspendus: true })

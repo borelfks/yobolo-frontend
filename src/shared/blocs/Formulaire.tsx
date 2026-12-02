@@ -280,3 +280,25 @@ export function PieceAJoindre({
     </div>
   )
 }
+
+/** L'encadré bleu pâle du canevas (« conseil ») : un titre en gras s'il y en a un, puis le texte. */
+export function Conseil({ titre, children }: { titre?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap gap-x-2.5 gap-y-1.5 rounded-md bg-primary-soft px-3.5 py-3 text-sm text-primary-strong">
+      {titre && <b>{titre}</b>}
+      <span>{children}</span>
+    </div>
+  )
+}
+
+/**
+ * Le pied d'un formulaire : ses boutons à droite sur ordinateur ; sur
+ * téléphone, en pleine largeur sur une bande blanche, le bouton principal en haut.
+ */
+export function PiedFormulaire({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn('flex flex-col-reverse gap-2 border-y border-border bg-card p-4 *:w-full lg:flex-row lg:flex-wrap lg:justify-end lg:border-0 lg:bg-transparent lg:px-0 lg:py-1 lg:*:w-auto', className)}>
+      {children}
+    </div>
+  )
+}

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { moment } from '../utilisateursRegles'
+import { moment } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { formaterDate } from '@/shared/utils/dates'
 
 /** Le moment d'une activité, dans la langue choisie : « Aujourd’hui, 09:30 », « Hier, 20:14 » ou « 20 nov. 2026 ». */

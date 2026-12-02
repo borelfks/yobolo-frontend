@@ -9,10 +9,10 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { num } from '@/shared/utils/format'
-import { Conseil } from '../../components/Fenetres'
-import { ENFANT, rechercheLieu, type Lieu, type NiveauLieu, type Place, type StatutLieu } from '../hooks/useDecoupage'
+import { ENFANT, rechercheLieu, type Lieu, type NiveauLieu, type Place, type StatutLieu } from '@/modules/admin/referentiels/decoupage-geographique/hooks/useDecoupage'
 import { BadgeStatutLieu } from './BadgeStatutLieu'
 import { MenuLieu, type ActionsLieu } from './MenuLieu'
+import { Conseil } from '@/shared/blocs/Formulaire'
 
 type Filtre = 'tous' | 'avec' | 'off'
 const FILTRES: Filtre[] = ['tous', 'avec', 'off']

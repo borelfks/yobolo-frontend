@@ -1,6 +1,6 @@
 import { Fragment, useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MoreHorizontal, Plus, X, type LucideIcon } from 'lucide-react'
+import { MoreHorizontal, Plus, X } from 'lucide-react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/shared/shadcn/breadcrumb'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -114,29 +114,7 @@ export function EntetePro({ miettes, titre, sousTitre, actions, onglets, haut }:
   )
 }
 
-/**
- * Le pied d'un formulaire (Annuler · Enregistrer…) : aligné à droite sur
- * ordinateur ; sur téléphone, une bande blanche, boutons pleine largeur, le
- * principal en haut.
- */
-export function PiedFormulaire({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={cn('flex flex-col-reverse gap-2 border-y border-border bg-card p-4 *:w-full lg:flex-row lg:flex-wrap lg:justify-end lg:border-0 lg:bg-transparent lg:px-0 lg:py-1 lg:*:w-auto', className)}>
-      {children}
-    </div>
-  )
-}
 
-/** Un conseil (fond bleu pâle) : « Conseil » en gras, puis le texte. */
-export function Conseil({ titre, children }: { titre?: string; children: ReactNode }) {
-  const { t } = useTranslation('pro')
-  return (
-    <p className="flex flex-wrap gap-x-2.5 gap-y-1.5 rounded-md bg-primary-soft px-3.5 py-3 text-sm text-primary-strong">
-      <b>{titre ?? t('commun.conseil')}</b>
-      <span>{children}</span>
-    </p>
-  )
-}
 
 /** Une ligne de réglage : titre, aide, et à droite un interrupteur, un badge ou un bouton. */
 export function LigneReglage({ titre, aide, children, id }: { titre: ReactNode; aide?: ReactNode; children?: ReactNode; id?: string }) {
@@ -204,25 +182,7 @@ export function BandeauChiffres({ chiffres, colonnes, colonnesMobile = 1, bordur
   )
 }
 
-const TONS = {
-  bleu: 'bg-primary-tint text-primary',
-  ambre: 'bg-warning-soft text-warning-strong',
-  gris: 'bg-secondary text-foreground-soft',
-  violet: 'bg-tone-violet-soft text-tone-violet',
-  vert: 'bg-success-soft text-success',
-  rouge: 'bg-destructive-soft text-destructive-hover',
-  orange: 'bg-tone-orange-soft text-tone-orange',
-} as const
-export type TonPastille = keyof typeof TONS
 
-/** Une pastille ronde de 40 px avec une icône (ou carrée de 36 px si `carree`). */
-export function Pastille({ icone: Icone, ton, carree = false }: { icone: LucideIcon; ton: TonPastille; carree?: boolean }) {
-  return (
-    <span className={cn('grid shrink-0 place-items-center', carree ? 'size-9 rounded-lg' : 'size-10 rounded-full', TONS[ton])}>
-      <Icone className={carree ? 'size-[18px]' : 'size-5'} aria-hidden />
-    </span>
-  )
-}
 
 const STATUTS = {
   Publiée: { cle: 'publiee', ton: 'green' },

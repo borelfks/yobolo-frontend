@@ -10,10 +10,11 @@ import { Switch } from '@/shared/shadcn/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { cn } from '@/shared/utils/cn'
 import type { NotificationPro } from '@/shared/types'
-import { CartePro, Pastille, type TonPastille } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { useReglages } from '@/modules/ecole/espace-pro/hooks/useReglages'
 import { sousCles } from '@/modules/ecole/espace-pro/proData'
 import { CANAUX_NOTIFICATION, SUJETS_NOTIFICATION_ECOLE, cleNotificationEcole, preferenceEcole } from '@/shared/utils/notifications'
+import { Pastille, type TonPastille } from '@/shared/blocs/Rangees'
 
 /** Apparence de chaque type de notification (valeur `type` des données). */
 const TYPES: Record<string, { icone: typeof Bell; ton: TonPastille }> = {

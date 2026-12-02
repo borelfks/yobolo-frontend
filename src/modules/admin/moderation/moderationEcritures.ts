@@ -1,6 +1,5 @@
 import { data } from '@/data'
-import type { EntreeJournal } from '@/shared/types'
-import { cleCible, quandJournal, type Cible, type SignalementTraite } from './moderationRegles'
+import { cleCible, type Cible, type SignalementTraite } from './moderationRegles'
 
 /**
  * Les écritures de la modération, partagées avec les signalements : masquer
@@ -36,7 +35,3 @@ export async function rouvrirSignalement(s: SignalementTraite) {
   for (const source of s.sources) await data.update(source.table, source.id, { traitement: undefined })
 }
 
-/** Ajoute une ligne en tête du journal d'activité de l'équipe. */
-export async function journaliser(qui: string, action: string, objet: string, ton: EntreeJournal['ton']) {
-  await data.create('journal', { quand: quandJournal(), qui, action, objet, ton }, 'j')
-}

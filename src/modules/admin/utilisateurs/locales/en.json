@@ -210,7 +210,6 @@
     "faite": "{{nom}}’s account is deleted."
   },
   "journal": {
-    "quand": "Today, {{heure}}",
     "suspension": "Suspension",
     "reactivation": "Reactivation",
     "suppression": "Deletion"

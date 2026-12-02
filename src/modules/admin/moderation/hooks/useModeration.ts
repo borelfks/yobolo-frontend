@@ -9,7 +9,7 @@ import {
   titrePublication,
   type Cible,
   type SignalementTraite,
-} from '../moderationRegles'
+} from '@/modules/admin/moderation/moderationRegles'
 
 /** Ce que toutes les lignes de la modération ont en commun (actions, fenêtres, journal). */
 export type LigneModeration = {

@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
-import type { OngletAssistance } from '../assistanceRegles'
-import { FenetreDemande } from '../components/FenetreDemande'
-import { ListeDemandes } from '../components/ListeDemandes'
-import { useAssistance } from '../hooks/useAssistance'
+import type { OngletAssistance } from '@/modules/admin/assistance/assistanceRegles'
+import { FenetreDemande } from '@/modules/admin/assistance/components/FenetreDemande'
+import { ListeDemandes } from '@/modules/admin/assistance/components/ListeDemandes'
+import { useAssistance } from '@/modules/admin/assistance/hooks/useAssistance'
 
 /**
  * Assistance : les demandes envoyées par le formulaire « Vous ne trouvez pas

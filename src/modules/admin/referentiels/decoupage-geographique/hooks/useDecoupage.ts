@@ -1,6 +1,7 @@
 import { data, dateDeCreation, newId, useCollection } from '@/data'
-import { useJournal } from '../../hooks/useJournal'
-import { enSlug, estActif, journalFr, mettreAJour } from '../../referentiels'
+import { useJournal } from '@/modules/admin/referentiels/hooks/useJournal'
+import { enSlug, estActif, journalFr, mettreAJour } from '@/modules/admin/referentiels/referentiels'
+import { useDecoupage } from '@/data/hooks'
 
 export type Niveau = 'pays' | 'reg' | 'dep' | 'arr'
 export type NiveauLieu = Exclude<Niveau, 'pays'>
@@ -44,10 +45,8 @@ export const rechercheLieu = (cle: string) => ({ lieu: cle === CLE_PAYS ? undefi
  * `arrondissements`, avec les établissements et auto-écoles placés dans chaque
  * lieu (région par son nom, département et arrondissement par leur identifiant).
  */
-export function useDecoupage(nomPays: string) {
-  const regions = useCollection('regions')
-  const departements = useCollection('departements')
-  const arrondissements = useCollection('arrondissements')
+export function useArbreDecoupage(nomPays: string) {
+  const { regions, departements, arrondissements } = useDecoupage()
   // Tous les établissements du site, auto-écoles comprises (une seule table).
   const etablissements = useCollection('etablissements')
 

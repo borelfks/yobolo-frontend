@@ -4,12 +4,12 @@ import { Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Button } from '@/shared/shadcn/button'
 import { num } from '@/shared/utils/format'
-import type { LignePublication } from '../hooks/useModeration'
-import { estMasque } from '../moderationRegles'
+import type { LignePublication } from '@/modules/admin/moderation/hooks/useModeration'
+import { estMasque } from '@/modules/admin/moderation/moderationRegles'
 import { ActionsModeration } from './ActionsModeration'
 import { BadgeStatut } from './BadgeStatut'
 import { CelluleContenu, CelluleTexte } from './CelluleContenu'
-import { FiltreListe } from './FiltreListe'
+import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 
 /** 8.1 Modération › Publications : chiffres, recherche, filtres (domaine, statut) et liste des publications de l'accueil. */
 export function ListePublications({ lignes }: { lignes: LignePublication[] }) {
@@ -40,12 +40,12 @@ export function ListePublications({ lignes }: { lignes: LignePublication[] }) {
       recherche={{ placeholder: t('publications.recherche'), texte: (l) => `${l.extrait} ${l.auteur}` }}
       filtres={
         <>
-          <FiltreListe label={t('publications.domaine')} tous={t('publications.tousDomaines')} valeur={domaine} onChange={setDomaine} options={domaines} />
-          <FiltreListe
+          <FiltreDeroulant label={t('publications.domaine')} tous={{ valeur: 'tous', libelle: t('publications.tousDomaines') }} valeur={domaine} surChoix={setDomaine} options={domaines} />
+          <FiltreDeroulant
             label={t('filtres.statut')}
-            tous={t('filtres.tousStatuts')}
+            tous={{ valeur: 'tous', libelle: t('filtres.tousStatuts') }}
             valeur={statut}
-            onChange={setStatut}
+            surChoix={setStatut}
             options={[
               { valeur: 'visible', libelle: t('statuts.visible') },
               { valeur: 'masquee', libelle: t('statuts.masquee') },

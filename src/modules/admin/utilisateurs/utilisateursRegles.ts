@@ -1,6 +1,6 @@
 import type { StatutCompte, StatutDeCompte, TypeEcole } from '@/shared/types'
 import { AUJOURDHUI } from '@/shared/utils/periodes'
-import { addDays, format, parseISO } from 'date-fns'
+import { addDays, parseISO } from 'date-fns'
 import { jourISO } from '@/shared/utils/dates'
 
 /* --- Onglets (segments d'adresse, jamais traduits) ------------------------- */
@@ -60,10 +60,6 @@ export function moment(date: string): { jour: 'aujourdhui' | 'hier' | 'date'; he
   return { jour: 'date' }
 }
 
-/** L'heure actuelle « HH:MM » (journal de l'équipe). */
-export function heureActuelle() {
-  return format(new Date(), 'HH:mm')
-}
 
 /* --- Établissements -------------------------------------------------------- */
 

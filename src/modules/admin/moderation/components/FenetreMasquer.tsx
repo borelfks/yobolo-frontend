@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } f
 import { Label } from '@/shared/shadcn/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/shadcn/select'
 import { Textarea } from '@/shared/shadcn/textarea'
-import { cleMotif, MOTIFS_MASQUAGE, type MotifMasquage } from '../moderationRegles'
+import { cleMotif, MOTIFS_MASQUAGE, type MotifMasquage } from '@/modules/admin/moderation/moderationRegles'
 
 /**
  * 8.5 Fenêtre « Masquer le contenu » : le contenu visé, le motif (obligatoire),

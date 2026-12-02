@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Button } from '@/shared/shadcn/button'
-import { useActionsCompte, type CibleCompte } from '../hooks/useActionsCompte'
+import { useActionsCompte, type CibleCompte } from '@/modules/admin/utilisateurs/hooks/useActionsCompte'
 
 /** Confirmation de « Supprimer le compte » (définitif). `apres` : ce qui suit une suppression réussie (retour à la liste). */
 export function ConfirmerSuppression({ cible, ouverte, surChangement, apres }: { cible: CibleCompte; ouverte: boolean; surChangement: (ouverte: boolean) => void; apres?: () => void }) {

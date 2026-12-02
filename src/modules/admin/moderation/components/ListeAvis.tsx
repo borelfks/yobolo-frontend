@@ -4,12 +4,12 @@ import { Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Button } from '@/shared/shadcn/button'
 import { num } from '@/shared/utils/format'
-import type { LigneAvis } from '../hooks/useModeration'
-import { estMasque } from '../moderationRegles'
+import type { LigneAvis } from '@/modules/admin/moderation/hooks/useModeration'
+import { estMasque } from '@/modules/admin/moderation/moderationRegles'
 import { ActionsModeration } from './ActionsModeration'
 import { BadgeStatut } from './BadgeStatut'
 import { CelluleContenu, CelluleTexte } from './CelluleContenu'
-import { FiltreListe } from './FiltreListe'
+import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 
 const NOTES = [5, 4, 3, 2, 1]
 
@@ -41,12 +41,12 @@ export function ListeAvis({ lignes }: { lignes: LigneAvis[] }) {
       recherche={{ placeholder: t('avis.recherche'), texte: (l) => `${l.avis.auteur} ${l.avis.cible} ${l.avis.texte}` }}
       filtres={
         <>
-          <FiltreListe label={t('avis.note')} tous={t('avis.toutesNotes')} valeur={note} onChange={setNote} options={NOTES.map((n) => ({ valeur: String(n), libelle: t('avis.etoiles', { count: n }) }))} />
-          <FiltreListe
+          <FiltreDeroulant label={t('avis.note')} tous={{ valeur: 'tous', libelle: t('avis.toutesNotes') }} valeur={note} surChoix={setNote} options={NOTES.map((n) => ({ valeur: String(n), libelle: t('avis.etoiles', { count: n }) }))} />
+          <FiltreDeroulant
             label={t('filtres.statut')}
-            tous={t('filtres.tousStatuts')}
+            tous={{ valeur: 'tous', libelle: t('filtres.tousStatuts') }}
             valeur={statut}
-            onChange={setStatut}
+            surChoix={setStatut}
             options={[
               { valeur: 'visible', libelle: t('statuts.visible') },
               { valeur: 'masque', libelle: t('statuts.masque') },

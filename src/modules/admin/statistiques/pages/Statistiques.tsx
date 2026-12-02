@@ -8,8 +8,8 @@ import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
 import { Button } from '@/shared/shadcn/button'
 import type { Periode } from '@/shared/utils/periodes'
-import { OngletAccueil, OngletAudience, OngletComptes, OngletEcole } from '../components/OngletsStatistiques'
-import { estOngletStatistiques, ONGLETS_STATISTIQUES } from '../statistiquesCalculs'
+import { OngletAccueil, OngletAudience, OngletComptes, OngletEcole } from '@/modules/admin/statistiques/components/OngletsStatistiques'
+import { estOngletStatistiques, ONGLETS_STATISTIQUES } from '@/modules/admin/statistiques/statistiquesCalculs'
 
 /** 2. Statistiques (planches « Statistiques ») : Audience, École, Accueil, Comptes, sur la période choisie. */
 export function Statistiques() {

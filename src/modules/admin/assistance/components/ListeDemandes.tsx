@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CelluleContenu, CelluleTexte } from '@/modules/admin/moderation/components/CelluleContenu'
-import { FiltreListe } from '@/modules/admin/moderation/components/FiltreListe'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { DemandeAssistance } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
-import { CLES_STATUT, cleSujet, VARIANTES_STATUT } from '../assistanceRegles'
+import { CLES_STATUT, cleSujet, VARIANTES_STATUT } from '@/modules/admin/assistance/assistanceRegles'
+import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 
 /**
  * La liste des demandes d'assistance (à traiter ou traitées) : qui, message,
@@ -34,7 +34,7 @@ export function ListeDemandes({ lignes, traitees, onOuvrir }: { lignes: DemandeA
       donnees={filtrees}
       getId={(d) => d.id}
       recherche={{ placeholder: t('recherche'), texte: (d) => `${d.nom ?? ''} ${d.contact ?? ''} ${d.message} ${d.sujet} ${d.reponse?.par ?? ''}` }}
-      filtres={<FiltreListe label={t('filtres.sujet')} tous={t('filtres.tousSujets')} valeur={sujet} onChange={setSujet} options={sujets} />}
+      filtres={<FiltreDeroulant label={t('filtres.sujet')} tous={{ valeur: 'tous', libelle: t('filtres.tousSujets') }} valeur={sujet} surChoix={setSujet} options={sujets} />}
       colonnes={[
         { id: 'qui', entete: t('colonnes.qui'), largeur: 'minmax(0, 1.5fr)', cellule: (d) => <CelluleContenu titre={d.nom || t('anonyme')} sous={d.contact && <span className="block truncate" title={d.contact}>{d.contact}</span>} auteur={d.nom || '?'} /> },
         { id: 'message', entete: t('colonnes.message'), largeur: 'minmax(0, 2fr)', cellule: (d) => <span className="block min-w-0 truncate text-foreground-soft" title={d.message}>{d.message}</span> },

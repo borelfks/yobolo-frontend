@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
-import { deciderSignalement, ecrireStatut, journaliser, supprimerContenu } from '../moderationEcritures'
-import { journalFr, type MotifMasquage } from '../moderationRegles'
+import { deciderSignalement, ecrireStatut, supprimerContenu } from '@/modules/admin/moderation/moderationEcritures'
+import { journalFr, type MotifMasquage } from '@/modules/admin/moderation/moderationRegles'
 import type { LigneModeration } from './useModeration'
+import { ajouterAuJournal } from '@/modules/admin/journal'
 
 /**
  * Les actions de la modération : masquer (avec motif), rétablir, supprimer.
@@ -34,13 +35,13 @@ export function useActionsModeration() {
         const fr = journalFr()
         await ecrireStatut(l.cible, true, motif, qui)
         if (traiterSignalements) for (const s of l.aTraiter) await deciderSignalement(s, 'Masqué', qui)
-        await journaliser(qui, fr('journal.actions.masque'), fr('journal.avecMotif', { objet: l.objet, motif: motif.toLowerCase() }), 'gray')
+        await ajouterAuJournal({ qui: qui, action: fr('journal.actions.masque'), objet: fr('journal.avecMotif', { objet: l.objet, motif: motif.toLowerCase() }), ton: 'gray' })
       }, t('toasts.masque')),
 
     retablir: (l: LigneModeration) =>
       executer(async () => {
         await ecrireStatut(l.cible, false)
-        await journaliser(qui, journalFr()('journal.actions.retabli'), l.objet, 'green')
+        await ajouterAuJournal({ qui: qui, action: journalFr()('journal.actions.retabli'), objet: l.objet, ton: 'green' })
       }, t('toasts.retabli')),
 
     supprimer: (l: LigneModeration) =>
@@ -48,7 +49,7 @@ export function useActionsModeration() {
         await supprimerContenu(l.cible)
         // Le contenu n'existe plus : ses signalements en attente sont traités.
         for (const s of l.aTraiter) await deciderSignalement(s, 'Supprimé', qui)
-        await journaliser(qui, journalFr()('journal.actions.supprime'), l.objet, 'red')
+        await ajouterAuJournal({ qui: qui, action: journalFr()('journal.actions.supprime'), objet: l.objet, ton: 'red' })
       }, t('toasts.supprime')),
   }
 }

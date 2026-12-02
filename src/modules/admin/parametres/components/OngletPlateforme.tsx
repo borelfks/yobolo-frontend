@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { ChampTelephone } from '@/shared/blocs/Formulaire'
+import { Champ, ChampTelephone } from '@/shared/blocs/Formulaire'
 import { CarteSection } from '@/shared/blocs/Cartes'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -10,10 +10,10 @@ import { Textarea } from '@/shared/shadcn/textarea'
 import type { Administrateur } from '@/shared/types'
 import { ajouterAuJournal } from '@/modules/admin/journal'
 import type { ParametresPlateforme } from '@/shared/types'
-import { enregistrerReglagesPlateforme, MESSAGES, useReglagesPlateforme } from '../plateforme'
+import { enregistrerReglagesPlateforme, MESSAGES, useReglagesPlateforme } from '@/modules/admin/parametres/plateforme'
 
 type ReglagesPlateforme = Omit<ParametresPlateforme, 'id'>
-import { Champ, GrilleChamps, PiedFormulaire } from './Formulaire'
+import { GrilleChamps, PiedParametres } from './Formulaire'
 import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 
 /** Titre et aide d'une carte (« Messages automatiques », « Motifs de signalement »). */
@@ -136,7 +136,7 @@ export function OngletPlateforme({ moi }: { moi: Administrateur }) {
           </Button>
         </div>
       </CarteSection>
-      <PiedFormulaire
+      <PiedParametres
         onAnnuler={() => {
           setR(depart())
           setNouveauMotif('')

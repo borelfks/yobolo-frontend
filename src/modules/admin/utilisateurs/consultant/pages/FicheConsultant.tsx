@@ -5,12 +5,12 @@ import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
 import { Badge } from '@/shared/shadcn/badge'
 import { num } from '@/shared/utils/format'
-import { BoutonStatutCompte } from '../../components/ActionsCompte'
-import { BadgeStatut, CarteHistorique, HautCompte } from '../../components/Blocs'
-import { CompteIntrouvable, SqueletteFiche } from '../../components/Etats'
-import { useSanction } from '../../hooks/useSanction'
-import { InfosConsultant, PublicationsConsultant } from '../components/OngletsConsultant'
-import { useFicheConsultant } from '../hooks/useFicheConsultant'
+import { BoutonStatutCompte } from '@/modules/admin/utilisateurs/components/ActionsCompte'
+import { BadgeStatut, CarteHistorique, HautCompte } from '@/modules/admin/utilisateurs/components/Blocs'
+import { CompteIntrouvable, SqueletteFiche } from '@/modules/admin/utilisateurs/components/Etats'
+import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
+import { InfosConsultant, PublicationsConsultant } from '@/modules/admin/utilisateurs/consultant/components/OngletsConsultant'
+import { useFicheConsultant } from '@/modules/admin/utilisateurs/consultant/hooks/useFicheConsultant'
 
 /** 7. Fiche d'un consultant (planches « AdminConsultant… ») : informations, publications, historique. */
 export function FicheConsultant() {

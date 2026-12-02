@@ -9,12 +9,13 @@ import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import type { Etablissement } from '@/shared/types'
-import { CartePro, Pastille, type TonPastille } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { ICONES_RAPIDES, type ActionRapide, type EtatProfil, type InfoAGerer } from '@/modules/ecole/espace-pro/proStats'
 import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/usePrincipalesFilieres'
 import { prochaineRentree } from '@/modules/ecole/etablissements/schoolListing'
 import { useFormations } from '@/data/hooks'
 import { formaterDate } from '@/shared/utils/dates'
+import { Pastille, type TonPastille } from '@/shared/blocs/Rangees'
 
 /** Une tâche du bloc « À faire » : pastille, titre, texte, bouton. */
 export type Tache = { id: string; icone: LucideIcon; ton: TonPastille; titre: string; texte: string; action: string; to: string; principale?: boolean }

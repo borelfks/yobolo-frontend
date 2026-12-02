@@ -3,8 +3,8 @@ import { CelluleContenu, CelluleTexte } from '@/modules/admin/moderation/compone
 import { useLibelles } from '@/modules/admin/moderation/hooks/useLibelles'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
-import type { LigneSignalement } from '../hooks/useSignalements'
-import { cleDecision } from '../signalementsRegles'
+import type { LigneSignalement } from '@/modules/admin/signalements/hooks/useSignalements'
+import { cleDecision } from '@/modules/admin/signalements/signalementsRegles'
 import { ActionsTraite } from './ActionsSignalement'
 
 /** La décision prise : « Masqué » ou « Supprimé » en gris, « Ignoré » en bleu, « Auteur suspendu » en rouge. */

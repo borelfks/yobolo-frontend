@@ -12,9 +12,10 @@ import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
-import { BandeauChiffres, CartePro, EntetePro, Pastille, SquelettePro, type Chiffre } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { BandeauChiffres, CartePro, EntetePro, SquelettePro, type Chiffre } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { BarreRepartition, CourbeVisites, LigneClassement } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
 import { formaterDate } from '@/shared/utils/dates'
+import { Pastille } from '@/shared/blocs/Rangees'
 
 /** Les périodes proposées (en jours). */
 const PERIODES = [

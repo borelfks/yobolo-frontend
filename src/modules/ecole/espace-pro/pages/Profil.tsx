@@ -11,7 +11,7 @@ import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import { EntetePro, PiedFormulaire, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { EntetePro, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { Agrement, type ControleAccords } from '@/modules/ecole/espace-pro/components/profil/Agrement'
 import { BanniereProfil } from '@/modules/ecole/espace-pro/components/profil/BanniereProfil'
 import { Coordonnees } from '@/modules/ecole/espace-pro/components/profil/Coordonnees'
@@ -20,6 +20,7 @@ import { Medias } from '@/modules/ecole/espace-pro/components/profil/Medias'
 import { ModaleSiteWeb } from '@/modules/ecole/espace-pro/components/profil/ModaleSiteWeb'
 import { useFormationsEcole } from '@/modules/ecole/espace-pro/hooks/useFormationsEcole'
 import { patchEtablissement, prefixer, sousCles, type ProfilForm, type Valeurs } from '@/modules/ecole/espace-pro/proData'
+import { PiedFormulaire } from '@/shared/blocs/Formulaire'
 
 const ONGLETS = ['', 'coordonnees', 'agrement', 'medias'] as const
 type Onglet = (typeof ONGLETS)[number]

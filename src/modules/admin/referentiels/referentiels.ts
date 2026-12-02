@@ -1,6 +1,5 @@
 import i18next from '@/i18n'
 import { data, type CollectionName, type Collections } from '@/data'
-import { format } from 'date-fns'
 
 /**
  * Logique commune aux référentiels (listes et découpage géographique).
@@ -61,7 +60,3 @@ export function enSlug(texte: string) {
 /** Les textes du journal sont des données : toujours écrits en français, quelle que soit la langue de l'écran. */
 export const journalFr = () => i18next.getFixedT('fr', 'admin-referentiels')
 
-/** « Aujourd’hui, 10:42 » : le moment d'une ligne du journal (même forme que les lignes de départ). */
-export function maintenantJournal() {
-  return journalFr()('journal.quand', { heure: format(new Date(), 'HH:mm') })
-}

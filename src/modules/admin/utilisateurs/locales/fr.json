@@ -210,7 +210,6 @@
     "faite": "Le compte de {{nom}} est supprimé."
   },
   "journal": {
-    "quand": "Aujourd’hui, {{heure}}",
     "suspension": "Suspension",
     "reactivation": "Réactivation",
     "suppression": "Suppression"

@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/shadcn/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
-import { rechercheLieu, type Lieu, type StatutLieu } from '../hooks/useDecoupage'
+import { rechercheLieu, type Lieu, type StatutLieu } from '@/modules/admin/referentiels/decoupage-geographique/hooks/useDecoupage'
 
 export type ActionsLieu = {
   onRenommer: (l: Lieu) => void

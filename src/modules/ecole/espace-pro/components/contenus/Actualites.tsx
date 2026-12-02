@@ -11,9 +11,10 @@ import { Lien } from '@/shared/ui/Lien'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { ROUTES } from '@/shared/utils/routes'
 import type { Actualite } from '@/shared/types'
-import { CartePro, Conseil, MenuPlus, StatutBadge } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, MenuPlus, StatutBadge } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { FenetreActualite } from '@/modules/ecole/espace-pro/components/contenus/FenetreActualite'
 import { CategorieActualite } from '@/modules/ecole/espace-pro/components/contenus/CategorieActualite'
+import { Conseil } from '@/shared/blocs/Formulaire'
 
 /** Contenus › Actualités : la liste (image, catégorie, statut, titre, date) et « + Nouvelle actualité ». `?nouvelle=1` ouvre la fenêtre. */
 export function Actualites() {
@@ -52,7 +53,7 @@ export function Actualites() {
         </Button>
       }
     >
-      <Conseil>{t('conseil')}</Conseil>
+      <Conseil titre={tp('commun.conseil')}>{t('conseil')}</Conseil>
       {actualites.length === 0 ? (
         <div className="flex flex-col items-center gap-2 border-t border-border py-8 text-center">
           <Megaphone className="size-6 text-muted-foreground" aria-hidden />

@@ -17,9 +17,10 @@ import type { Administrateur } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { protegerMotDePasse, verifierMotDePasse } from '@/shared/utils/motDePasse'
 import { horodatage } from '@/shared/utils/dates'
-import { appareilActuel } from '../parametresOnglets'
-import { enregistrerReglages, reglagesDe, type ActiviteSecurite } from '../reglagesAdmin'
-import { Champ, GrilleChamps } from './Formulaire'
+import { appareilActuel } from '@/modules/admin/parametres/parametresOnglets'
+import { enregistrerReglages, reglagesDe, type ActiviteSecurite } from '@/modules/admin/parametres/reglagesAdmin'
+import { GrilleChamps } from './Formulaire'
+import { Champ } from '@/shared/blocs/Formulaire'
 
 /** Les règles du nouveau mot de passe (affichées ✓ / ○ pendant la saisie). */
 const REGLES = [

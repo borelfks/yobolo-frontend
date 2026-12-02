@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { cleMotif, cleType } from '../moderationRegles'
+import { cleMotif, cleType } from '@/modules/admin/moderation/moderationRegles'
 
 /**
  * Traduit à l'affichage les valeurs fixes des données (type de contenu,

@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { data, type CollectionName } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
-import type { EntreeJournal } from '@/shared/types'
-import { heureActuelle, type Duree, type Motif, type TypeCompte } from '../utilisateursRegles'
+import { type Duree, type Motif, type TypeCompte } from '@/modules/admin/utilisateurs/utilisateursRegles'
+import { ajouterAuJournal } from '@/modules/admin/journal'
 
 /** Le compte visé par une action : son type, son identifiant, son nom (et un nom court pour les titres). */
 export type CibleCompte = { type: TypeCompte; id: string; nom: string; nomCourt?: string }
@@ -28,8 +28,6 @@ export function useActionsCompte() {
   // Le journal est une donnée : il s'écrit en français, comme le reste des données.
   const fr = i18next.getFixedT('fr', 'admin-utilisateurs')
 
-  const journaliser = (action: string, objet: string, ton: EntreeJournal['ton']) =>
-    data.create('journal', { quand: fr('journal.quand', { heure: heureActuelle() }), qui: moi?.nom ?? '', action, objet, ton }, 'j')
 
   const essayer = async (faire: () => Promise<void>) => {
     try {
@@ -46,14 +44,14 @@ export function useActionsCompte() {
     suspendre: (cible: CibleCompte, choix: { motif: Motif; duree: Duree }) =>
       essayer(async () => {
         await data.put('statutsComptes', { id: cible.id, statut: 'Suspendu', motif: choix.motif, duree: choix.duree, le: new Date().toISOString(), par: moi?.nom })
-        await journaliser(fr('journal.suspension'), `${cible.nom} · ${fr(`duree.${choix.duree}`)} · ${fr(`motifs.${choix.motif}`).toLowerCase()}`, 'red')
+        await ajouterAuJournal({ qui: moi?.nom ?? '', action: fr('journal.suspension'), objet: `${cible.nom} · ${fr(`duree.${choix.duree}`)} · ${fr(`motifs.${choix.motif}`).toLowerCase()}`, ton: 'red' })
         toast.success(t('suspension.faite', { nom: cible.nom }))
       }),
 
     reactiver: (cible: CibleCompte) =>
       essayer(async () => {
         await data.remove('statutsComptes', cible.id)
-        await journaliser(fr('journal.reactivation'), cible.nom, 'green')
+        await ajouterAuJournal({ qui: moi?.nom ?? '', action: fr('journal.reactivation'), objet: cible.nom, ton: 'green' })
         toast.success(t('reactivation.faite', { nom: cible.nom }))
       }),
 
@@ -61,7 +59,7 @@ export function useActionsCompte() {
       essayer(async () => {
         await data.remove(TABLES[cible.type], cible.id)
         await data.remove('statutsComptes', cible.id)
-        await journaliser(fr('journal.suppression'), cible.nom, 'red')
+        await ajouterAuJournal({ qui: moi?.nom ?? '', action: fr('journal.suppression'), objet: cible.nom, ton: 'red' })
         toast.success(t('suppression.faite', { nom: cible.nom }))
       }),
   }

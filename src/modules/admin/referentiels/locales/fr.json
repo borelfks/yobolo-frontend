@@ -283,7 +283,6 @@
     }
   },
   "journal": {
-    "quand": "Aujourd’hui, {{heure}}",
     "actions": {
       "elementAjoute": "Élément ajouté",
       "elementRenomme": "Élément renommé",

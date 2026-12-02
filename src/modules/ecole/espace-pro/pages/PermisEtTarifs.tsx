@@ -13,10 +13,11 @@ import type { Etablissement, PermisCode } from '@/shared/types'
 import { ROUTES } from '@/shared/utils/routes'
 import { ORDRE_PERMIS } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 import { ecoleUrl } from '@/modules/ecole/etablissements/schoolLinks'
-import { CartePro, EntetePro, ListeLibre, PiedFormulaire, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, EntetePro, ListeLibre, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { LignePermisTarif } from '@/modules/ecole/espace-pro/components/autoEcole/BlocsAutoEcole'
 import { GardeType } from '@/modules/ecole/espace-pro/components/GardeType'
 import { sansVides } from '@/modules/ecole/espace-pro/proData'
+import { PiedFormulaire } from '@/shared/blocs/Formulaire'
 
 /**
  * « Permis & tarifs » (espace pro d'une auto-école) : les permis qu'elle

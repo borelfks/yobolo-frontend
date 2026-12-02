@@ -7,15 +7,15 @@ import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { num } from '@/shared/utils/format'
-import { BoutonStatutCompte } from '../../components/ActionsCompte'
-import { BadgeStatut, CarteHistorique, HautEtablissement } from '../../components/Blocs'
-import { CompteIntrouvable, SqueletteFiche } from '../../components/Etats'
-import { ContenusEtablissement, SignalementsEtablissement, StatistiquesEtablissement, type Tuile } from '../../components/OngletsEtablissement'
-import { useSanction } from '../../hooks/useSanction'
-import { useDetailPubliees, useMedias } from '../../hooks/useTypeContenu'
-import { CLE_TYPE, lienPublic } from '../../utilisateursRegles'
-import { InfosEcole } from '../components/InfosEcole'
-import { useFicheEcole } from '../hooks/useFicheEcole'
+import { BoutonStatutCompte } from '@/modules/admin/utilisateurs/components/ActionsCompte'
+import { BadgeStatut, CarteHistorique, HautEtablissement } from '@/modules/admin/utilisateurs/components/Blocs'
+import { CompteIntrouvable, SqueletteFiche } from '@/modules/admin/utilisateurs/components/Etats'
+import { ContenusEtablissement, SignalementsEtablissement, StatistiquesEtablissement, type Tuile } from '@/modules/admin/utilisateurs/components/OngletsEtablissement'
+import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
+import { useDetailPubliees, useTexteMedias } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
+import { CLE_TYPE, lienPublic } from '@/modules/admin/utilisateurs/utilisateursRegles'
+import { InfosEcole } from '@/modules/admin/utilisateurs/ecole/components/InfosEcole'
+import { useFicheEcole } from '@/modules/admin/utilisateurs/ecole/hooks/useFicheEcole'
 
 /** 5. Fiche d'une école (planches « AdminEcole… ») : informations, statistiques, contenus, signalements, historique. */
 export function FicheEcole() {
@@ -31,7 +31,7 @@ function Contenu() {
   const { id, onglet } = useParams({ strict: false })
   const f = useFicheEcole(id)
   const sanction = useSanction()
-  const medias = useMedias()
+  const medias = useTexteMedias()
   const brouillons = useDetailPubliees()
   if (!f) return <CompteIntrouvable />
   const { e, suivi } = f

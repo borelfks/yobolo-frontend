@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CelluleContenu, CelluleTexte } from '@/modules/admin/moderation/components/CelluleContenu'
-import { FiltreListe } from '@/modules/admin/moderation/components/FiltreListe'
 import { useLibelles } from '@/modules/admin/moderation/hooks/useLibelles'
 import { cleType } from '@/modules/admin/moderation/moderationRegles'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Button } from '@/shared/shadcn/button'
 import { num } from '@/shared/utils/format'
-import type { LigneSignalement } from '../hooks/useSignalements'
+import type { LigneSignalement } from '@/modules/admin/signalements/hooks/useSignalements'
 import { ActionsATraiter } from './ActionsSignalement'
+import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 
 /** 9.1 Signalements › À traiter : recherche, filtres (type, motif), « Masquer » / « Ignorer » sur chaque ligne. */
 export function ListeATraiter({ lignes }: { lignes: LigneSignalement[] }) {
@@ -35,8 +35,8 @@ export function ListeATraiter({ lignes }: { lignes: LigneSignalement[] }) {
       recherche={{ placeholder: t('recherche'), texte: (l) => `${l.s.contenu} ${l.s.auteur} ${l.s.motif}` }}
       filtres={
         <>
-          <FiltreListe label={t('filtres.type')} tous={t('filtres.tousTypes')} valeur={type} onChange={setType} options={types} />
-          <FiltreListe label={t('filtres.motif')} tous={t('filtres.tousMotifs')} valeur={motif} onChange={setMotif} options={motifs} />
+          <FiltreDeroulant label={t('filtres.type')} tous={{ valeur: 'tous', libelle: t('filtres.tousTypes') }} valeur={type} surChoix={setType} options={types} />
+          <FiltreDeroulant label={t('filtres.motif')} tous={{ valeur: 'tous', libelle: t('filtres.tousMotifs') }} valeur={motif} surChoix={setMotif} options={motifs} />
         </>
       }
       colonnes={[

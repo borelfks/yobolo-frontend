@@ -1,7 +1,7 @@
-import { data } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import type { EntreeJournal } from '@/shared/types'
-import { journalFr, maintenantJournal } from '../referentiels'
+import { journalFr } from '@/modules/admin/referentiels/referentiels'
+import { ajouterAuJournal } from '@/modules/admin/journal'
 
 export type ActionJournal =
   | 'elementAjoute'
@@ -19,5 +19,5 @@ export type ActionJournal =
 export function useJournal() {
   const moi = useAdministrateur()
   return (action: ActionJournal, objet: string, ton: EntreeJournal['ton']) =>
-    data.create('journal', { quand: maintenantJournal(), qui: moi?.nom ?? '', action: journalFr()(`journal.actions.${action}`), objet, ton }, 'j')
+    ajouterAuJournal({ qui: moi?.nom ?? '', action: journalFr()(`journal.actions.${action}`), objet, ton })
 }

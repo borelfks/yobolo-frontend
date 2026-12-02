@@ -13,8 +13,7 @@ import { Input } from '@/shared/shadcn/input'
 import { Label } from '@/shared/shadcn/label'
 import { normaliserIdentifiant, nouveauSel, protegerMotDePasse } from '@/shared/utils/motDePasse'
 import { numeroValide, formaterNumero } from '@/shared/utils/telephone'
-import { ChampTelephone } from '@/shared/blocs/Formulaire'
-import { Conseil } from './Conseil'
+import { ChampTelephone, Conseil } from '@/shared/blocs/Formulaire'
 
 /** Messages : clés de traduction (namespace equipe). */
 const schema = z.object({

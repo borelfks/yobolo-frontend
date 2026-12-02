@@ -1,5 +1,5 @@
 import { useCollection } from '@/data'
-import { statutDe } from '../utilisateursRegles'
+import { statutDe } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 import { cleCible } from '@/modules/admin/moderation/moderationRegles'
 

@@ -8,12 +8,12 @@ import { SkeletonPageHeader, SkeletonStats, SkeletonTable, SkeletonZone } from '
 import { Button } from '@/shared/shadcn/button'
 import { num } from '@/shared/utils/format'
 import { AUJOURDHUI } from '@/shared/utils/periodes'
-import { useComptes } from '../../hooks/useComptes'
-import { useMoment } from '../../hooks/useMoment'
-import { CLE_TYPE, telechargerCsv, type OngletListe } from '../../utilisateursRegles'
-import { ListeConsultants, ListeEntreprises } from '../components/ListeConsultants'
-import { ListeAutoEcoles, ListeEcoles } from '../components/ListeEtablissements'
-import { ListePersonnes } from '../components/ListePersonnes'
+import { useListeComptes } from '@/modules/admin/utilisateurs/hooks/useComptes'
+import { useMoment } from '@/modules/admin/utilisateurs/hooks/useMoment'
+import { CLE_TYPE, telechargerCsv, type OngletListe } from '@/modules/admin/utilisateurs/utilisateursRegles'
+import { ListeConsultants, ListeEntreprises } from '@/modules/admin/utilisateurs/liste/components/ListeConsultants'
+import { ListeAutoEcoles, ListeEcoles } from '@/modules/admin/utilisateurs/liste/components/ListeEtablissements'
+import { ListePersonnes } from '@/modules/admin/utilisateurs/liste/components/ListePersonnes'
 import { formaterDate } from '@/shared/utils/dates'
 
 /** 3. Utilisateurs (planches « AdminUtilisateurs… ») : tous les comptes, par type. */
@@ -45,7 +45,7 @@ function Contenu() {
   const { t } = useTranslation('admin-utilisateurs')
   const { onglet } = useParams({ strict: false })
   const actif: OngletListe = onglet === 'ecoles' || onglet === 'auto-ecoles' || onglet === 'consultants' || onglet === 'entreprises' ? onglet : 'personnes'
-  const comptes = useComptes()
+  const comptes = useListeComptes()
   const formations = useCollection('formations')
   const publications = useCollection('publications')
   const quand = useMoment()

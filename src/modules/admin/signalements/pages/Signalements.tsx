@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
-import { ListeATraiter } from '../components/ListeATraiter'
-import { ListeTraites } from '../components/ListeTraites'
-import { useSignalements } from '../hooks/useSignalements'
-import type { OngletSignalements } from '../signalementsRegles'
+import { ListeATraiter } from '@/modules/admin/signalements/components/ListeATraiter'
+import { ListeTraites } from '@/modules/admin/signalements/components/ListeTraites'
+import { useSignalements } from '@/modules/admin/signalements/hooks/useSignalements'
+import type { OngletSignalements } from '@/modules/admin/signalements/signalementsRegles'
 
 /**
  * 9. Signalements (planches « AdminSignalements » et « …Traites ») : ce que le

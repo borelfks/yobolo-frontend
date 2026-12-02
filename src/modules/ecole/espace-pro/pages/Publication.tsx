@@ -12,10 +12,11 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { ouvrir } from '@/shared/utils/liens'
 import { ROUTES } from '@/shared/utils/routes'
-import { CartePro, Conseil, EntetePro, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, EntetePro, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { CategorieActualite } from '@/modules/ecole/espace-pro/components/contenus/CategorieActualite'
 import { FenetreActualite } from '@/modules/ecole/espace-pro/components/contenus/FenetreActualite'
 import { formaterDate } from '@/shared/utils/dates'
+import { Conseil } from '@/shared/blocs/Formulaire'
 
 /** 5.4 Voir ma publication : l'actualité telle que les visiteurs la voient, ses détails et les actions rapides. */
 /** Réservée aux établissements (une auto-école va à ses permis). */
@@ -131,7 +132,7 @@ function MaPublication() {
               </Button>
             </div>
           </CartePro>
-          <Conseil>{t('conseil')}</Conseil>
+          <Conseil titre={tp('commun.conseil')}>{t('conseil')}</Conseil>
         </div>
       </div>
       {edition && <FenetreActualite key={a.id} open onClose={() => setEdition(false)} actu={a} />}

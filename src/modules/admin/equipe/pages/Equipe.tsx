@@ -11,8 +11,8 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { Administrateur } from '@/shared/types'
 import { initials } from '@/shared/utils/format'
-import { FenetreAjout } from '../components/FenetreAjout'
-import { MenuMembre } from '../components/MenuMembre'
+import { FenetreAjout } from '@/modules/admin/equipe/components/FenetreAjout'
+import { MenuMembre } from '@/modules/admin/equipe/components/MenuMembre'
 
 /** Statuts des données → clé de traduction et couleur du badge. */
 const STATUTS = {

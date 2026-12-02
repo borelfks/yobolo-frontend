@@ -1,6 +1,6 @@
 import { useCollection } from '@/data'
 import type { AvisAModerer, CommentaireAModerer, ContenuEcole, StatutModeration } from '@/shared/types'
-import { cleCible, couper, ilYA, libelleMotif, titrePublication, type Cible, type SignalementTraite, type SourceSignalement } from '../moderationRegles'
+import { cleCible, couper, ilYA, libelleMotif, titrePublication, type Cible, type SignalementTraite, type SourceSignalement } from '@/modules/admin/moderation/moderationRegles'
 
 /** Un contenu modérable du site : la vue affichée, le contenu visé, son auteur et son établissement (contenus d'école). */
 export type Contenu<V> = { cible: Cible; vue: V; auteurId?: string; etablissementId?: string }

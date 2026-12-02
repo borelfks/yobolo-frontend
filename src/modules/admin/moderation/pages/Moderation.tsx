@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
-import { ListeAvis } from '../components/ListeAvis'
-import { ListeCommentaires } from '../components/ListeCommentaires'
-import { ListeContenusEcoles } from '../components/ListeContenusEcoles'
-import { ListePublications } from '../components/ListePublications'
-import { useModeration } from '../hooks/useModeration'
-import { ONGLETS_MODERATION, type OngletModeration } from '../moderationRegles'
+import { ListeAvis } from '@/modules/admin/moderation/components/ListeAvis'
+import { ListeCommentaires } from '@/modules/admin/moderation/components/ListeCommentaires'
+import { ListeContenusEcoles } from '@/modules/admin/moderation/components/ListeContenusEcoles'
+import { ListePublications } from '@/modules/admin/moderation/components/ListePublications'
+import { useModeration } from '@/modules/admin/moderation/hooks/useModeration'
+import { ONGLETS_MODERATION, type OngletModeration } from '@/modules/admin/moderation/moderationRegles'
 
 /**
  * 8. Modération (planches « AdminModeration », « …Avis », « …Commentaires »,

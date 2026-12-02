@@ -1,17 +1,17 @@
 import { useTranslation } from 'react-i18next'
 import { Grille } from '@/shared/blocs/Cartes'
 import { fcfa } from '@/shared/utils/format'
-import { SectionInfos } from '../../components/Blocs'
-import { CarteVisuels, TuilesChiffres, type Tuile } from '../../components/OngletsEtablissement'
-import { useSanction } from '../../hooks/useSanction'
-import { useMedias } from '../../hooks/useTypeContenu'
-import type { FicheAutoEcoleDonnees } from '../hooks/useFicheAutoEcole'
+import { SectionInfos } from '@/modules/admin/utilisateurs/components/Blocs'
+import { CarteVisuels, TuilesChiffres, type Tuile } from '@/modules/admin/utilisateurs/components/OngletsEtablissement'
+import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
+import { useTexteMedias } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
+import type { FicheAutoEcoleDonnees } from '@/modules/admin/utilisateurs/auto-ecole/hooks/useFicheAutoEcole'
 
 /** Auto-école › Informations : chiffres, ce qu'elle a saisi à l'inscription, sa page publique, l'état du compte, ses visuels. */
 export function InfosAutoEcole({ f, tuiles }: { f: FicheAutoEcoleDonnees; tuiles: Tuile[] }) {
   const { t } = useTranslation('admin-utilisateurs')
   const sanction = useSanction()
-  const medias = useMedias()
+  const medias = useTexteMedias()
   const { a, suivi } = f
   const nr = t('fiche.nonRenseigne')
 

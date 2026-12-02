@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { TableauDonnees, type Colonne } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import { ENFANT, rechercheLieu, type Lieu, type StatutLieu } from '../hooks/useDecoupage'
+import { ENFANT, rechercheLieu, type Lieu, type StatutLieu } from '@/modules/admin/referentiels/decoupage-geographique/hooks/useDecoupage'
 import { BadgeStatutLieu } from './BadgeStatutLieu'
 
 /**

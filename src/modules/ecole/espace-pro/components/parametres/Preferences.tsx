@@ -5,8 +5,9 @@ import { LANGUES, langueActive } from '@/i18n'
 import { Button } from '@/shared/shadcn/button'
 import { Switch } from '@/shared/shadcn/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
-import { CartePro, LigneReglage, PiedFormulaire } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, LigneReglage } from '@/modules/ecole/espace-pro/components/BlocsPro'
 import { useReglages } from '@/modules/ecole/espace-pro/hooks/useReglages'
+import { PiedFormulaire } from '@/shared/blocs/Formulaire'
 
 const VISIBILITE = ['contacts', 'adresse', 'avis'] as const
 

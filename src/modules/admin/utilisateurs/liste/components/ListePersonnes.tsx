@@ -5,13 +5,13 @@ import { Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { TableauDonnees, type Colonne } from '@/shared/blocs/TableauDonnees'
 import { Button } from '@/shared/shadcn/button'
 import { num } from '@/shared/utils/format'
-import { ActionsCompte } from '../../components/ActionsCompte'
-import { BadgeStatut, CelluleIdentite } from '../../components/Blocs'
-import { FiltreListe } from '../../components/FiltreListe'
-import type { LignePersonne } from '../../hooks/useComptes'
-import { useMoment } from '../../hooks/useMoment'
-import { dansLesDerniersJours } from '../../utilisateursRegles'
+import { ActionsCompte } from '@/modules/admin/utilisateurs/components/ActionsCompte'
+import { BadgeStatut, CelluleIdentite } from '@/modules/admin/utilisateurs/components/Blocs'
+import type { LignePersonne } from '@/modules/admin/utilisateurs/hooks/useComptes'
+import { useMoment } from '@/modules/admin/utilisateurs/hooks/useMoment'
+import { dansLesDerniersJours } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { formaterDate } from '@/shared/utils/dates'
+import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 
 type FiltreStatut = 'tous' | 'Actif' | 'Suspendu'
 type FiltreDate = 'toutes' | '7' | '30' | '365'
@@ -61,7 +61,7 @@ export function ListePersonnes({ lignes }: { lignes: LignePersonne[] }) {
       }
       filtres={
         <>
-          <FiltreListe
+          <FiltreDeroulant
             label={t('filtres.statut')}
             valeur={statut}
             surChoix={setStatut}
@@ -71,8 +71,8 @@ export function ListePersonnes({ lignes }: { lignes: LignePersonne[] }) {
               { valeur: 'Suspendu', libelle: t('statut.Suspendu') },
             ]}
           />
-          <FiltreListe label={t('filtres.region')} valeur={region} surChoix={setRegion} options={[{ valeur: 'toutes', libelle: t('filtres.toutesRegions') }, ...regions.map((r) => ({ valeur: r, libelle: r }))]} />
-          <FiltreListe
+          <FiltreDeroulant label={t('filtres.region')} valeur={region} surChoix={setRegion} options={[{ valeur: 'toutes', libelle: t('filtres.toutesRegions') }, ...regions.map((r) => ({ valeur: r, libelle: r }))]} />
+          <FiltreDeroulant
             label={t('filtres.inscription')}
             valeur={inscription}
             surChoix={setInscription}

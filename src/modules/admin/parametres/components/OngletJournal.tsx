@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import type { Administrateur, EntreeJournal } from '@/shared/types'
 import { fenetre, type Periode } from '@/shared/utils/periodes'
 import { jourDuJournal } from '@/modules/admin/journal'
-import { preferencesDe } from '../reglagesAdmin'
+import { preferencesDe } from '@/modules/admin/parametres/reglagesAdmin'
 
 const TOUS = 'tous'
 /** Les périodes du filtre (planche Journal d'activité). */

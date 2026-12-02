@@ -6,8 +6,8 @@ import { Label } from '@/shared/shadcn/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/shadcn/select'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
-import { useActionsCompte, type CibleCompte } from '../hooks/useActionsCompte'
-import { DUREES, MOTIFS, estDuree, estMotif, type Duree, type Motif } from '../utilisateursRegles'
+import { useActionsCompte, type CibleCompte } from '@/modules/admin/utilisateurs/hooks/useActionsCompte'
+import { DUREES, MOTIFS, estDuree, estMotif, type Duree, type Motif } from '@/modules/admin/utilisateurs/utilisateursRegles'
 
 /**
  * La fenêtre « Suspendre le compte » du canevas : motif, durée (7 jours,

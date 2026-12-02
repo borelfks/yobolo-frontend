@@ -6,7 +6,7 @@ import { toast } from 'sonner'
 import { z } from 'zod'
 import { majAdministrateur } from '@/modules/admin/equipe/equipeMembres'
 import { useEmailPris } from '@/modules/admin/equipe/hooks/useAdministrateur'
-import { ChampTelephone } from '@/shared/blocs/Formulaire'
+import { Champ, ChampTelephone } from '@/shared/blocs/Formulaire'
 import { numeroValide, formaterNumero, numeroLocal } from '@/shared/utils/telephone'
 import { CarteSection } from '@/shared/blocs/Cartes'
 import { Button } from '@/shared/shadcn/button'
@@ -14,7 +14,7 @@ import { Input } from '@/shared/shadcn/input'
 import type { Administrateur } from '@/shared/types'
 import { initials } from '@/shared/utils/format'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
-import { Champ, GrilleChamps, PiedFormulaire } from './Formulaire'
+import { GrilleChamps, PiedParametres } from './Formulaire'
 
 const schema = z.object({
   nom: z.string().trim().min(3, 'compte.erreurs.nom'),
@@ -121,7 +121,7 @@ export function OngletCompte({ moi }: { moi: Administrateur }) {
           </Champ>
         </GrilleChamps>
       </CarteSection>
-      <PiedFormulaire onAnnuler={annuler} enCours={enCours} />
+      <PiedParametres onAnnuler={annuler} enCours={enCours} />
     </form>
   )
 }

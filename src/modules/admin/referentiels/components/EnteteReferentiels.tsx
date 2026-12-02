@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
-import { ONGLETS_LISTES } from '../referentiels'
+import { ONGLETS_LISTES } from '@/modules/admin/referentiels/referentiels'
 
 /** L'en-tête de la rubrique Référentiels (10.1 à 10.13) : fil, titre, sous-titre et les six onglets. */
 export function EnteteReferentiels() {

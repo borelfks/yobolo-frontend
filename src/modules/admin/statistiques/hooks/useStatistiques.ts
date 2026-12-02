@@ -1,7 +1,7 @@
 import { useCollection } from '@/data'
 import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 import { evolution, fenetre, points, type Periode } from '@/shared/utils/periodes'
-import { compter, jour, premiers, serieJournaliere, sommer } from '../statistiquesCalculs'
+import { compter, jour, premiers, serieJournaliere, sommer } from '@/modules/admin/statistiques/statistiquesCalculs'
 import { useAutoEcoles, useEtablissements } from '@/data/hooks'
 import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 

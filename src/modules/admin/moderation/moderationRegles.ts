@@ -1,6 +1,5 @@
 import i18next from 'i18next'
 import type { Publication, SignalementAdmin, StatutModeration } from '@/shared/types'
-import { format } from 'date-fns'
 import { dateRelative } from '@/shared/utils/dates'
 
 /** Les onglets de la modération (segment de l'adresse ; le premier n'en a pas). */
@@ -86,10 +85,6 @@ export const titrePublication = (p: Publication) => p.titre ?? p.texte.split('\n
  */
 export const journalFr = () => i18next.getFixedT('fr', 'admin-moderation')
 
-/** « Aujourd’hui, 10:42 » : l'heure d'une ligne du journal, comme les lignes de départ. */
-export function quandJournal(d = new Date()) {
-  return journalFr()('journal.quand', { heure: format(d, 'HH:mm') })
-}
 
 /**
  * Le motif d'un signalement du site, tel que l'équipe le lit (en français,

@@ -1,6 +1,6 @@
 import { useCollection } from '@/data'
-import { useRegionDeVille } from '../../hooks/useComptes'
-import { memeAuteur } from '../../utilisateursRegles'
+import { useRegionDeVille } from '@/modules/admin/utilisateurs/hooks/useComptes'
+import { memeAuteur } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 

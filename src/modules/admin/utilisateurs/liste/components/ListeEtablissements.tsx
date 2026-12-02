@@ -7,11 +7,11 @@ import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { StatutCompte, TypeEcole } from '@/shared/types'
 import { num } from '@/shared/utils/format'
-import { ActionsCompte } from '../../components/ActionsCompte'
-import { BadgeStatut, CelluleIdentite } from '../../components/Blocs'
-import { FiltreListe } from '../../components/FiltreListe'
-import type { LigneAutoEcole, LigneEtablissement } from '../../hooks/useComptes'
-import { CLE_TYPE, moyenne, nomCourtAutoEcole } from '../../utilisateursRegles'
+import { ActionsCompte } from '@/modules/admin/utilisateurs/components/ActionsCompte'
+import { BadgeStatut, CelluleIdentite } from '@/modules/admin/utilisateurs/components/Blocs'
+import type { LigneAutoEcole, LigneEtablissement } from '@/modules/admin/utilisateurs/hooks/useComptes'
+import { CLE_TYPE, moyenne, nomCourtAutoEcole } from '@/modules/admin/utilisateurs/utilisateursRegles'
+import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 
 type FiltreStatut = 'tous' | StatutCompte
 type Tri = 'note' | 'nom'
@@ -45,7 +45,7 @@ function Filtres({ f }: { f: Omit<ReturnType<typeof useFiltres>, 'filtrer'> }) {
   const { t } = useTranslation('admin-utilisateurs')
   return (
     <>
-      <FiltreListe
+      <FiltreDeroulant
         label={t('filtres.statut')}
         valeur={f.statut}
         surChoix={f.setStatut}
@@ -55,8 +55,8 @@ function Filtres({ f }: { f: Omit<ReturnType<typeof useFiltres>, 'filtrer'> }) {
           { valeur: 'Suspendu', libelle: t('statut.Suspendu') },
         ]}
       />
-      <FiltreListe label={t('filtres.region')} valeur={f.region} surChoix={f.setRegion} options={[{ valeur: 'toutes', libelle: t('filtres.toutesRegions') }, ...f.regions.map((r) => ({ valeur: r, libelle: r }))]} />
-      <FiltreListe
+      <FiltreDeroulant label={t('filtres.region')} valeur={f.region} surChoix={f.setRegion} options={[{ valeur: 'toutes', libelle: t('filtres.toutesRegions') }, ...f.regions.map((r) => ({ valeur: r, libelle: r }))]} />
+      <FiltreDeroulant
         label={t('filtres.tri')}
         valeur={f.tri}
         surChoix={f.setTri}
