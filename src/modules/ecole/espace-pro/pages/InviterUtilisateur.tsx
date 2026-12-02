@@ -16,7 +16,7 @@ import { Input } from '@/shared/shadcn/input'
 import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import { CartePro, EntetePro, SquelettePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { cleRole } from '@/modules/ecole/espace-pro/proRoles'
 
 /** 7.6 Inviter un utilisateur : la personne (nom, téléphone, e-mail facultatif) et son rôle ; l'invitation est enregistrée « En attente ». */

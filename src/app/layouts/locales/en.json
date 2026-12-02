@@ -91,12 +91,31 @@
     "statistiques": "Statistics",
     "deconnexion": "Sign out",
     "rolePersonne": "Individual",
-    "roleEcole": "School – {{type}}"
+    "roleEcole": "School – {{type}}",
+    "roleEntreprise": "Company",
+    "profilEntreprise": "Company profile",
+    "espaceEntreprise": "My company space",
+    "offres": "Job offers",
+    "candidatures": "Applications"
   },
   "pied": {
     "aideLegal": "Help and legal",
     "aide": "Help and contact",
     "conditions": "Terms and conditions",
     "copyright": "© 2026 YIBOLO. All rights reserved."
+  },
+  "entreprise": {
+    "menuMobile": "Company space menu",
+    "enAttente": "Awaiting validation",
+    "validee": "Verified company",
+    "refusee": "Registration declined",
+    "nav": {
+      "dashboard": "Dashboard",
+      "profilEntreprise": "Company profile",
+      "offres": "Job offers",
+      "gererOffres": "Manage offers",
+      "publierOffre": "Post an offer",
+      "candidatures": "Applications"
+    }
   }
 }

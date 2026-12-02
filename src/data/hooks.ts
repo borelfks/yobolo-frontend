@@ -525,3 +525,34 @@ export function useMesInscriptions(compteId?: string) {
     inscriptionsAutoEcole: useCollection('inscriptionsAutoEcole').filter((i) => i.compteId === compteId),
   }
 }
+
+/* --- Emploi : entreprises, offres, candidatures -------------------------- */
+
+/** Les entreprises (toutes : l'administration les valide ; l'espace entreprise lit la sienne). */
+export function useEntreprises() {
+  return useCollection('entreprises')
+}
+
+/** Une entreprise par son identifiant. */
+export function useEntreprise(id?: string) {
+  return useCollection('entreprises').find((e) => e.id === id)
+}
+
+/** Les secteurs d'activité proposés (inscription, profil de l'entreprise). */
+export function useSecteursActivite() {
+  return useCollection('secteursActivite')
+}
+
+/** Les offres d'une entreprise, de la plus récente à la plus ancienne. */
+export function useOffresEntreprise(entrepriseId?: string) {
+  return useCollection('offres')
+    .filter((o) => o.entrepriseId === entrepriseId)
+    .sort((a, b) => b.le.localeCompare(a.le))
+}
+
+/** Les candidatures reçues par une entreprise, de la plus récente à la plus ancienne. */
+export function useCandidaturesEntreprise(entrepriseId?: string) {
+  return useCollection('candidatures')
+    .filter((c) => c.entrepriseId === entrepriseId)
+    .sort((a, b) => b.le.localeCompare(a.le))
+}

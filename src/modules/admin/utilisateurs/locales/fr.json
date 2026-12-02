@@ -159,10 +159,56 @@
   "entreprises": {
     "colonne": "Entreprise",
     "recherche": "Rechercher une entreprise…",
-    "videTitre": "Les comptes Entreprise ne sont pas encore ouverts.",
-    "videTexte": "Ils apparaîtront ici dès que l’inscription des entreprises sera activée.",
-    "voirFonctionnalites": "Voir les fonctionnalités à venir",
-    "unite": "entreprises"
+    "unite": "entreprises",
+    "vide": "Aucune entreprise ne correspond à votre recherche.",
+    "colonnes": {
+      "secteur": "Secteur",
+      "ville": "Ville",
+      "offres": "Offres en ligne",
+      "inscrite": "Inscrite le",
+      "statut": "Statut"
+    },
+    "tuiles": {
+      "total": "Entreprises",
+      "enAttente": "En attente de validation",
+      "validees": "Validées",
+      "offres": "Offres en ligne"
+    },
+    "puces": {
+      "toutes": "Toutes ({{count}})",
+      "enAttente": "En attente ({{count}})",
+      "validees": "Validées ({{count}})",
+      "refusees": "Refusées ({{count}})"
+    },
+    "conseil": "Une entreprise publie ses offres une fois validée : vérifiez son RCCM et son NIU avant de la valider.",
+    "examiner": "Examiner",
+    "examinerNom": "Examiner {{nom}}",
+    "taille": "Taille",
+    "contact": "Contact",
+    "rccm": "RCCM",
+    "rccmDetail": "N° {{numero}} · immatriculée le {{date}}",
+    "niu": "NIU",
+    "voirDocument": "Voir le document",
+    "sansDocument": "Document non joint",
+    "motif": "Motif du refus",
+    "motifExemple": "Ex. : l’extrait du RCCM est illisible.",
+    "motifRequis": "Indiquez le motif du refus (5 caractères au moins).",
+    "fermer": "Fermer",
+    "refuser": "Refuser",
+    "confirmerRefus": "Confirmer le refus",
+    "valider": "Valider l’entreprise",
+    "validee": "{{nom}} est validée : elle peut publier ses offres.",
+    "refusee": "L’inscription de {{nom}} est refusée : l’entreprise est prévenue.",
+    "notification": {
+      "valideeTitre": "Votre entreprise est validée",
+      "valideeTexte": "YIBOLO a vérifié vos documents : vous pouvez publier vos offres d’emploi.",
+      "refuseeTitre": "Votre inscription est refusée",
+      "refuseeTexte": "Motif : {{motif}}. Écrivez-nous depuis « Aide et contact » pour corriger votre dossier."
+    },
+    "journal": {
+      "validee": "Entreprise validée",
+      "refusee": "Entreprise refusée"
+    }
   },
   "duree": {
     "7": "7 jours",

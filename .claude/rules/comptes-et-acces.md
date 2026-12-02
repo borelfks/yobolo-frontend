@@ -8,6 +8,7 @@
 | `cfp` | CFP du BTP | `cfp-btp` | `/accueil` |
 | `autre` | Centre Linguistique | `langues` | `/accueil` |
 | `autre` | Conduite Plus (auto-école) | `conduite-plus` | `/accueil` |
+| `entreprise` | SCD (Société Camerounaise de Distribution, validée), AgriSud Cameroun (en attente) | `entrepriseId` : `scd`, `agrisud` | `/accueil` |
 | `administrateur` | Mireille Atangana (super administratrice), Patrick Essomba, Carine Fouda (équipe YIBOLO) | — | `/admin` |
 
 - **Tous les comptes arrivent sur l'accueil connecté** (`account.home` = `/accueil`, `useSession`) ; une école ouvre son espace pro depuis le menu du compte ou « École ». « Mes favoris » est réservé à la personne physique.
@@ -41,6 +42,13 @@
 - Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école). Personne : Mes favoris · Paramètres · Aide et contact · Se déconnecter. École : Profil de l'établissement · Statistiques · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter. On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).
 - « Voir ma page publique » ouvre un **aperçu** de la fiche de l'école : sans actions, seulement la navigation et « Répondre » aux avis (voir [avis-et-favoris.md](avis-et-favoris.md)).
 - Il n'y a pas de vraie sécurité (pas encore d'API) : ces gardes servent la démonstration. Ne pas ajouter de logique d'authentification réelle.
+
+## Entreprise (univers Emploi, décision du 2026-12-02)
+- Inscription : Profil « Entreprise » → Infos (raison sociale, sigle, secteur, taille, responsable, téléphone, e-mail, siège, mot de passe) → Code → Documents (RCCM : numéro, date, extrait ; NIU et son certificat). L'entreprise est enregistrée **« En attente »** (table `entreprises`) et entre dans son espace (`/pro/entreprise`).
+- **Validée par l'admin** (Utilisateurs › Entreprises › Examiner : Valider, ou Refuser avec un motif) ; l'entreprise en est prévenue (cloche). Tant qu'elle n'est pas validée, elle complète son profil mais **ne publie pas d'offre** (bandeau, bouton désactivé).
+- Espace : Tableau de bord · Profil de l'entreprise (Informations générales, Coordonnées, Documents en lecture) · Offres d'emploi (Gérer, Publier : publiée tout de suite, fermée par l'entreprise ou à sa date limite, dupliquer, supprimer) · Candidatures (Retenir / Refuser : le candidat est prévenu ; « Annuler la décision »).
+- Barre du haut : « Emploi » ouvre son espace ; « École » reste l'annuaire (une entreprise voit les écoles et les publications). Notifications : la page `/notifications` (comme une personne).
+- Pas encore : postuler côté personne, pages publiques des offres et des entreprises, Statistiques et Paramètres de l'espace entreprise.
 
 ## Espace pro : compte et sécurité
 - Paramètres › Compte : nom, téléphone, e-mail et photo du compte enregistrés dans `comptes`.

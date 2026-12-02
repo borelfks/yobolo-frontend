@@ -15,12 +15,15 @@ import { RechercheEntete, RechercheEnteteMobile } from './RechercheEntete'
 function useUnivers() {
   const { account } = useSession()
   // Connecté, « Accueil » et le logo mènent à l'accueil connecté (la landing est réservée aux visiteurs) ;
-  // pour une école, « École » mène à son espace professionnel.
+  // pour une école, « École » mène à son espace professionnel ; pour une entreprise, « Emploi » est le sien.
   const accueil = account ? account.home : ROUTES.home
-  const ecole = !!account && account.role !== 'utilisateur'
-  const vers = (to: string) => (to === ROUTES.home ? accueil : ecole && to === ROUTES.schools ? ROUTES.pro.root : to)
+  const ecole = !!account?.ecoleId
+  const entreprise = account?.role === 'entreprise'
+  const vers = (to: string) => (to === ROUTES.home ? accueil : ecole && to === ROUTES.schools ? ROUTES.pro.root : entreprise && to === ROUTES.emploi ? ROUTES.entreprise.root : to)
   // Consultation et Emploi (« Bientôt ») ne sont montrés qu'aux comptes connectés.
-  const univers = publicNav.filter((l) => !l.bientot || !!account).map((l) => ({ ...l, to: vers(l.to) }))
+  const univers = publicNav
+    .filter((l) => !l.bientot || !!account)
+    .map((l) => ({ ...l, to: vers(l.to), bientot: l.bientot && !(entreprise && l.to === ROUTES.emploi) }))
   return { accueil, univers }
 }
 

@@ -2,7 +2,6 @@ import { Fragment, useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MoreHorizontal, Plus, X } from 'lucide-react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/shared/shadcn/breadcrumb'
-import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
@@ -64,13 +63,13 @@ export type Miette = { label: string; to?: string }
 export type OngletPro = { label: string; to: string; end?: boolean }
 
 /**
- * L'en-tête d'une page de l'espace pro : fil d'Ariane (« Espace pro › … »),
+ * L'en-tête d'une page de l'espace pro ou entreprise : fil d'Ariane (« Espace pro › … »),
  * titre, sous-titre, boutons, puis les onglets soulignés (dans l'adresse).
  * `haut` : ce qui se pose au-dessus (bannière et logo du profil).
  */
-export function EntetePro({ miettes, titre, sousTitre, actions, onglets, haut }: { miettes: Miette[]; titre: string; sousTitre: string; actions?: ReactNode; onglets?: OngletPro[]; haut?: ReactNode }) {
-  const { t } = useTranslation('pro')
-  const fil: Miette[] = [{ label: t('commun.espacePro'), to: ROUTES.pro.root }, ...miettes]
+export function EntetePro({ miettes, titre, sousTitre, actions, onglets, haut, racine }: { miettes: Miette[]; titre: string; sousTitre: string; actions?: ReactNode; onglets?: OngletPro[]; haut?: ReactNode; /** Le début du fil (par défaut « Espace pro »). */ racine?: Miette }) {
+  const { t } = useTranslation()
+  const fil: Miette[] = [racine ?? { label: t('espacePro.fil'), to: ROUTES.pro.root }, ...miettes]
   return (
     <section className={cn(carte, 'overflow-hidden')}>
       {haut}
@@ -101,7 +100,7 @@ export function EntetePro({ miettes, titre, sousTitre, actions, onglets, haut }:
           {actions && <div className="flex flex-wrap gap-2 max-lg:w-full max-lg:*:w-full">{actions}</div>}
         </div>
         {onglets && (
-          <nav aria-label={t('commun.onglets')} className="mt-1 flex flex-wrap gap-x-[18px] border-t border-border lg:gap-x-6">
+          <nav aria-label={t('espacePro.onglets')} className="mt-1 flex flex-wrap gap-x-[18px] border-t border-border lg:gap-x-6">
             {onglets.map((o) => (
               <LienActif key={o.to} to={o.to} end={o.end ?? true} className={tabTriggerClasses}>
                 {o.label}
@@ -183,24 +182,6 @@ export function BandeauChiffres({ chiffres, colonnes, colonnesMobile = 1, bordur
 }
 
 
-
-const STATUTS = {
-  Publiée: { cle: 'publiee', ton: 'green' },
-  Publié: { cle: 'publie', ton: 'green' },
-  Brouillon: { cle: 'brouillon', ton: 'gray' },
-  Actif: { cle: 'actif', ton: 'green' },
-  Inactif: { cle: 'inactif', ton: 'gray' },
-  'En attente': { cle: 'enAttente', ton: 'amber' },
-} as const
-const estStatut = (s: string): s is keyof typeof STATUTS => s in STATUTS
-
-/** Le statut d'une donnée (« Publiée », « Brouillon », « Actif »…), traduit, dans un badge de sa couleur. */
-export function StatutBadge({ statut }: { statut: string }) {
-  const { t } = useTranslation('pro')
-  if (!estStatut(statut)) return <Badge variant="gray">{statut}</Badge>
-  const s = STATUTS[statut]
-  return <Badge variant={s.ton}>{t(`commun.statuts.${s.cle}`)}</Badge>
-}
 
 /** Le format d'un fichier dans une tuile de 44 px (« PDF », « DOCX »). */
 export function VignetteFichier({ format }: { format: string }) {

@@ -210,7 +210,7 @@ export type Favorite = { id: string; kind: FavoriteKind; folder: string; /** Vig
 /* --- Comptes ---------------------------------------------------------------- */
 
 /** Le rôle d'un compte : un compte = un espace. */
-export type Role = 'utilisateur' | 'ipes' | 'cfp' | 'autre' | 'administrateur'
+export type Role = 'utilisateur' | 'ipes' | 'cfp' | 'autre' | 'entreprise' | 'administrateur'
 
 /** Ce que l'interface affiche du compte connecté. */
 export type Account = {
@@ -221,6 +221,8 @@ export type Account = {
   home: string
   /** L'établissement géré, pour les comptes école. */
   ecoleId?: string
+  /** L'entreprise gérée, pour les comptes entreprise. */
+  entrepriseId?: string
 }
 
 /** Un compte enregistré dans la base (table `comptes`). */
@@ -251,6 +253,9 @@ export type Compte = Account & {
   motDePasse: { sel: string; hash: string }
   /** École en cours d'inscription (canevas « Infos ») : type, sigle, responsable, fonction, adresse précise. */
   typeEtablissement?: TypeEcole
+  /** Entreprise en cours d'inscription : son secteur d'activité et sa taille. */
+  secteur?: string
+  taille?: TailleEntreprise
   sigle?: string
   responsable?: string
   fonction?: string
@@ -684,3 +689,108 @@ export type Moderation = { id: string; statut: 'Masqué'; motif: string; le: str
 
 /** La décision de l'équipe sur un signalement : traité (masqué, sans suite…), par qui et quand. */
 export type TraitementSignalement = { statut: string; par: string; le: string }
+
+/* --- Emploi : entreprises, offres d'emploi, candidatures ------------------- */
+
+/** Une entreprise est validée par l'équipe YIBOLO avant de publier ses offres (décision du 2026-12-02). */
+export type StatutEntreprise = 'En attente' | 'Validée' | 'Refusée'
+/** Le nombre d'employés (libellés : emploi, tailles.<clé>). */
+export type TailleEntreprise = '1-10' | '11-50' | '51-200' | '201-500' | '500+'
+/** Un secteur d'activité (table de référence `secteursActivite`). */
+export type SecteurActivite = { id: string; nom: string }
+
+/** Une entreprise (table `entreprises`), gérée par un compte de rôle « entreprise ». */
+export type Entreprise = {
+  id: string
+  nom: string
+  sigle?: string
+  secteur: string
+  taille: TailleEntreprise
+  responsable?: string
+  fonction?: string
+  telephone: string
+  whatsapp?: boolean
+  email: string
+  region: string
+  departement?: string
+  arrondissement?: string
+  ville: string
+  quartier: string
+  adresse?: string
+  logo?: string
+  presentation?: string
+  anneeCreation?: string
+  siteWeb?: string
+  /** « Pourquoi nous rejoindre » : avantages offerts aux salariés. */
+  avantages?: string[]
+  /** Registre du commerce : numéro, date d'immatriculation (AAAA-MM-JJ), extrait (table `fichiers`). */
+  rccm: string
+  dateRccm: string
+  rccmFichierId?: string
+  niu: string
+  niuFichierId?: string
+  statut: StatutEntreprise
+  /** Validation ou refus par l'équipe YIBOLO : quand, par qui, pourquoi (refus). */
+  decideeLe?: string
+  decideePar?: string
+  motifRefus?: string
+  /** Inscription (horodatage ISO). */
+  le: string
+}
+
+export type TypeContrat = 'CDI' | 'CDD' | 'Stage' | 'Alternance' | 'Freelance'
+export type ModeTravail = 'site' | 'hybride' | 'teletravail'
+export type NiveauEtudes = 'aucun' | 'bepc' | 'bac' | 'bac2' | 'licence' | 'master' | 'doctorat'
+export type ExperienceDemandee = 'debutant' | '1-2' | '3-5' | '5+'
+
+/** Une offre d'emploi (table `offres`) : publiée tout de suite, fermée par l'entreprise ou à sa date limite. */
+export type Offre = {
+  id: string
+  entrepriseId: string
+  titre: string
+  postes: number
+  contrat: TypeContrat
+  /** Durée d'un CDD, d'un stage ou d'une alternance, en mois. */
+  dureeMois?: number
+  mode: ModeTravail
+  region: string
+  departement?: string
+  arrondissement?: string
+  ville: string
+  quartier?: string
+  /** Salaire mensuel en FCFA ; sans salaire : « à négocier ». */
+  salaireMin?: number
+  salaireMax?: number
+  description: string
+  missions: string[]
+  niveau: NiveauEtudes
+  experience: ExperienceDemandee
+  competences: string[]
+  /** Date limite (AAAA-MM-JJ) : l'offre se ferme seule ce jour-là. */
+  dateLimite: string
+  /** Pièces demandées en plus du CV. */
+  lettre: boolean
+  diplomes: boolean
+  /** Fermée par l'entreprise (elle peut la rouvrir). */
+  fermee?: boolean
+  /** Publication (horodatage ISO). */
+  le: string
+}
+
+export type StatutCandidature = 'nouvelle' | 'retenue' | 'refusee'
+/** Une candidature à une offre (table `candidatures`). */
+export type Candidature = {
+  id: string
+  offreId: string
+  entrepriseId: string
+  compteId?: string
+  nom: string
+  ville?: string
+  /** Diplôme ou métier, en une ligne (« Licence CCA »). */
+  profil?: string
+  message?: string
+  pieces: { nom: string; fichierId?: string }[]
+  statut: StatutCandidature
+  /** Envoi (horodatage ISO). */
+  le: string
+}

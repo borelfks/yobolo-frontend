@@ -4,6 +4,7 @@ import { ecrireRecherche, lireRecherche } from '@/shared/utils/cible'
 import { routesAdmin } from './admin'
 import { routesAuth } from './auth'
 import { routesDeveloppement } from './developpement'
+import { routesEntreprise } from './entreprise'
 import { routesLanding } from './landing'
 import { routesPro } from './pro'
 import { routesPubliques } from './public'
@@ -21,7 +22,7 @@ import { racine } from './racine'
  * les liens utilisent les adresses calculées par ROUTES (« /ecoles/ipes/… »),
  * qui ne sont pas typées route par route.
  */
-const arbre = racine.addChildren([...routesDeveloppement, ...routesAuth, routesLanding, routesPubliques, routesPro, routesAdmin])
+const arbre = racine.addChildren([...routesDeveloppement, ...routesAuth, routesLanding, routesPubliques, routesPro, routesEntreprise, routesAdmin])
 
 export const router = createRouter({
   routeTree: arbre,

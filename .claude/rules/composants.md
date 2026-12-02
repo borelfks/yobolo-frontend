@@ -43,6 +43,8 @@
 | Champ de formulaire | `Champ` (libellé, astérisque, « (facultatif) », aide ou erreur), `ChampTexte` (48 px), `ChampTelephone` (case « +237 » qui ne s'ouvre pas, puis le numéro ; `taille` lg/md), `Indicatif` (la case seule), `ChampMotDePasse` (Afficher / Masquer), `JaugeMotDePasse`, `CaseACocher`, `ListeDeroulante` (`Formulaire.tsx`) |
 | Message dans un formulaire · étapes · pièce à joindre | `Encadre` (`info`, `succes`, `erreur`) · `BarreEtapes` · `PieceAJoindre` (`Formulaire.tsx`) |
 | Conseil (encadré bleu pâle, titre facultatif) · pied d'un formulaire (boutons à droite, bande blanche sur téléphone) | `Conseil` · `PiedFormulaire` (`Formulaire.tsx`) |
+| Cadre d'un espace de gestion (école, entreprise) · haut et rubriques de son menu | `CadrePro` (`app/layouts/CadrePro.tsx`) · `EnteteMenuPro`, `NavPro` (`MenuPro.tsx`) |
+| Cartes et en-tête de l'espace pro et de l'espace entreprise | `CartePro`, `EntetePro` (`racine` : début du fil), `BandeauChiffres`, `MenuPlus`, `ListeLibre`, `SquelettePro`, `BoutonFichier` (`shared/blocs/BlocsPro.tsx`) ; tableau de bord : `CarteAFaire`, `CarteCompletude`, `ActionsRapides` (`shared/blocs/BlocsTableau.tsx`) |
 | Pages de gestion (espace pro, admin) | `EntetePage`, `CarteSection` et chiffres (`Cartes.tsx`), `Barres`, `ChoixPeriode`, `GraphiqueBarres`, `Pastille` / `Rangee` / `Etape` / `Initiales` (`Rangees.tsx`, tons rouge, bleu, vert, gris, ambre, violet, orange ; `carree`), `TableauDonnees`, filtre en liste déroulante `FiltreDeroulant` |
 
 ## Métier partagé de l'univers École (`modules/ecole/etablissements/components/`)

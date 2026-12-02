@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, House, LayoutDashboard, SlidersVertical, Users } from 'lucide-react'
+import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, House, LayoutDashboard, SlidersVertical, UserCheck, Users } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -26,6 +26,8 @@ export type ProNavItem = {
   icon: Icon
   end?: boolean
   children?: { labelKey: LabelKey; to: string }[]
+  /** Un nombre à traiter, en pastille rouge (candidatures nouvelles). */
+  compteur?: number
 }
 
 export const proNav: ProNavItem[] = [
@@ -64,5 +66,24 @@ export const proNavAutoEcole: ProNavItem[] = [
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
 ]
 
+/** Le menu de l'espace entreprise (univers Emploi). */
+export const entrepriseNav: ProNavItem[] = [
+  { labelKey: 'entreprise.nav.dashboard', to: ROUTES.entreprise.root, icon: LayoutDashboard, end: true },
+  { labelKey: 'entreprise.nav.profilEntreprise', to: ROUTES.entreprise.profil(), icon: Building2 },
+  {
+    labelKey: 'entreprise.nav.offres',
+    to: ROUTES.entreprise.offres,
+    icon: Briefcase,
+    children: [
+      { labelKey: 'entreprise.nav.gererOffres', to: ROUTES.entreprise.offres },
+      { labelKey: 'entreprise.nav.publierOffre', to: ROUTES.entreprise.nouvelleOffre },
+    ],
+  },
+  { labelKey: 'entreprise.nav.candidatures', to: ROUTES.entreprise.candidatures(), icon: UserCheck },
+]
+
 /** Le menu de l'espace pro selon l'établissement géré. */
 export const menuPro = (type?: string) => (type === 'Auto-école' ? proNavAutoEcole : proNav)
+
+/** La rubrique d'un menu ouverte à cette adresse (rappelée à droite du bouton du menu, sur téléphone). */
+export const rubriqueOuverte = (nav: ProNavItem[], pathname: string) => [...nav].reverse().find((i) => (i.end ? pathname === i.to : pathname.startsWith(i.to))) ?? nav[0]!

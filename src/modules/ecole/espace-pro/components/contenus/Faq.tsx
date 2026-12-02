@@ -14,7 +14,7 @@ import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { cn } from '@/shared/utils/cn'
 import type { QuestionFaq } from '@/shared/types'
-import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro } from '@/shared/blocs/BlocsPro'
 
 /** Catégories de la FAQ : valeur enregistrée (en français) → clé de traduction. */
 const CATEGORIES = { Admission: 'admission', Formation: 'formation', Diplômes: 'diplomes' } as const

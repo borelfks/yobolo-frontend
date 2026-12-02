@@ -21,6 +21,7 @@ src/
 │   ├── communaute/       accueil/ (accueil connecté, publications)
 │   ├── landing/          accueil des visiteurs, page « bientôt disponible »
 │   ├── pages/            Aide et contact, Conditions générales
+│   ├── emploi/           espace-entreprise/ (tableau de bord, profil, offres, candidatures)
 │   ├── admin/            administration YIBOLO (/admin) : vue-d-ensemble, statistiques, utilisateurs, moderation, signalements, assistance, referentiels, fonctionnalites, equipe, parametres
 │   └── design-system/    /design-system (développement seulement)
 │                         plus tard : consultation/, emploi/

@@ -192,6 +192,32 @@
       "gerant": "Manager",
       "secretaire": "Secretary",
       "autre": "Other"
+    },
+    "entreprise": {
+      "nom": "Company name",
+      "nomExemple": "E.g. Société Camerounaise de Distribution",
+      "sigleExemple": "E.g. SCD",
+      "secteur": "Business sector",
+      "choisirSecteur": "Choose a sector",
+      "taille": "Company size",
+      "choisirTaille": "Number of employees",
+      "emailExemple": "contact@company.cm",
+      "lieu": "Head office location",
+      "documentsTitre": "Your company’s documents",
+      "rccmTitre": "Trade register",
+      "rccmAide": "Your company’s registration in the Trade and Personal Property Credit Register (RCCM).",
+      "rccm": "RCCM number",
+      "rccmExemple": "E.g. RC/DLA/2024/B/1234",
+      "dateRccm": "Registration date",
+      "extrait": "RCCM extract",
+      "creee": "Your account has been created. YIBOLO is checking your documents before you can post offers.",
+      "erreurs": {
+        "secteur": "Choose your business sector.",
+        "taille": "Give the size of your company.",
+        "rccm": "Enter your RCCM number.",
+        "dateRccm": "Enter the registration date.",
+        "extrait": "Attach the RCCM extract."
+      }
     }
   },
   "otp": {

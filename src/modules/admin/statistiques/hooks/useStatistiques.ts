@@ -104,11 +104,12 @@ export function useStatsComptes(periode: Periode) {
   const ecoles = useEtablissements({ avecSuspendus: true })
   const autoEcoles = useAutoEcoles({ avecSuspendus: true })
   const experts = useCollection('experts')
+  const entreprises = useCollection('entreprises')
   const statuts = useCollection('statutsComptes')
   const villes = useCollection('villes')
   const f = fenetre(periode)
   const trente = fenetre('30')
-  const total = personnes.length + ecoles.length + autoEcoles.length + experts.length
+  const total = personnes.length + ecoles.length + autoEcoles.length + experts.length + entreprises.length
   const inscritsPar = new Map<string, number>()
   for (const p of personnes) inscritsPar.set(jour(p.inscritLe), (inscritsPar.get(jour(p.inscritLe)) ?? 0) + 1)
   const entre = (debut: string, fin: string) => personnes.filter((p) => jour(p.inscritLe) >= debut && jour(p.inscritLe) <= fin).length
@@ -134,7 +135,7 @@ export function useStatsComptes(periode: Periode) {
     actifs: personnes.filter((p) => jour(p.derniereActivite) >= trente.debut).length,
     suspension,
     totalSuspendus,
-    parType: { personnes: personnes.length, ecoles: ecoles.length, autoEcoles: autoEcoles.length, consultants: experts.length },
+    parType: { personnes: personnes.length, ecoles: ecoles.length, autoEcoles: autoEcoles.length, consultants: experts.length, entreprises: entreprises.length },
     parRegion: { lignes: principales.lignes, autres },
     personnes: personnes.length,
   }

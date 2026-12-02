@@ -1,0 +1,306 @@
+import { useMemo, useState } from 'react'
+import { useParams } from '@tanstack/react-router'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { toast } from 'sonner'
+import { FileText } from 'lucide-react'
+import { parseISO } from 'date-fns'
+import { data, useCollection } from '@/data'
+import { useDecoupage, useSecteursActivite } from '@/data/hooks'
+import { BoutonFichier, CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
+import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
+import { MessagePage } from '@/shared/blocs/Etats'
+import { CaseACocher, Champ, ChampTelephone, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { ChampsLieu } from '@/shared/forms/ChampsLieu'
+import { Button } from '@/shared/shadcn/button'
+import { Input } from '@/shared/shadcn/input'
+import { Textarea } from '@/shared/shadcn/textarea'
+import type { Entreprise, Lieu, TailleEntreprise } from '@/shared/types'
+import { formaterDate } from '@/shared/utils/dates'
+import { FONCTIONS_ENTREPRISE, TAILLES_ENTREPRISE } from '@/shared/utils/emploi'
+import { lireFichier, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
+import { villeDuLieu } from '@/shared/utils/geographie'
+import { ROUTES } from '@/shared/utils/routes'
+import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/telephone'
+import { LogoEntreprise } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
+import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
+import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
+
+const ONGLETS = ['coordonnees', 'documents'] as const
+type Onglet = (typeof ONGLETS)[number] | 'infos'
+const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
+
+/**
+ * « Profil de l'entreprise » (canevas « Entreprise › Profil ») : trois onglets
+ * dans l'adresse, Informations générales (logo, présentation, avantages),
+ * Coordonnées, Documents (RCCM et NIU vérifiés par YIBOLO, en lecture).
+ */
+export function ProfilEntreprise() {
+  return (
+    <ChargementDonnees fallback={<SquelettePro cartes={2} onglets />}>
+      <Profil />
+    </ChargementDonnees>
+  )
+}
+
+function Profil() {
+  const { t } = useTranslation('entreprise', { keyPrefix: 'profil' })
+  const { t: tc } = useTranslation()
+  const { tab } = useParams({ strict: false }) as { tab?: string }
+  const onglet: Onglet = ONGLETS.find((o) => o === tab) ?? 'infos'
+  const { entreprise } = useMonEntreprise()
+  if (!entreprise) return <MessagePage type="404" />
+  return (
+    <div className="flex flex-col gap-2">
+      <BandeauValidation entreprise={entreprise} />
+      <EntetePro
+        racine={{ label: tc('espacePro.filEntreprise'), to: ROUTES.entreprise.root }}
+        miettes={[{ label: t('titre') }]}
+        titre={t('titre')}
+        sousTitre={t('sousTitre')}
+        onglets={[
+          { label: t('onglets.infos'), to: ROUTES.entreprise.profil() },
+          { label: t('onglets.coordonnees'), to: ROUTES.entreprise.profil('coordonnees') },
+          { label: t('onglets.documents'), to: ROUTES.entreprise.profil('documents') },
+        ]}
+      />
+      {onglet === 'infos' && <Infos key={entreprise.id} entreprise={entreprise} />}
+      {onglet === 'coordonnees' && <Coordonnees key={entreprise.id} entreprise={entreprise} />}
+      {onglet === 'documents' && <Documents entreprise={entreprise} />}
+    </div>
+  )
+}
+
+/** Enregistre des champs de l'entreprise, avec le message habituel. */
+async function enregistrer(id: string, champs: Partial<Entreprise>, succes: string, echec: string) {
+  try {
+    await data.update('entreprises', id, champs)
+    toast.success(succes)
+  } catch (e) {
+    console.error(e)
+    toast.error(echec)
+  }
+}
+
+function Infos({ entreprise }: { entreprise: Entreprise }) {
+  const { t } = useTranslation('entreprise', { keyPrefix: 'profil' })
+  const { t: tc } = useTranslation()
+  const secteurs = useSecteursActivite()
+  const [avantages, setAvantages] = useState<string[]>(entreprise.avantages ?? [])
+  const schema = useMemo(
+    () =>
+      z.object({
+        nom: z.string().trim().min(2, t('erreurs.nom')),
+        sigle: z.string().trim(),
+        secteur: z.string().min(1, t('erreurs.secteur')),
+        taille: z.string(),
+        anneeCreation: z.string().trim().refine((v) => v === '' || /^\d{4}$/.test(v), t('erreurs.annee')),
+        siteWeb: z.string().trim(),
+        presentation: z.string().trim().max(1000, t('erreurs.presentation')),
+      }),
+    [t],
+  )
+  const depart = () => ({ nom: entreprise.nom, sigle: entreprise.sigle ?? '', secteur: entreprise.secteur, taille: entreprise.taille as string, anneeCreation: entreprise.anneeCreation ?? '', siteWeb: entreprise.siteWeb ?? '', presentation: entreprise.presentation ?? '' })
+  const { register, handleSubmit, watch, setValue, reset, formState } = useForm({ resolver: zodResolver(schema), mode: 'onTouched', defaultValues: depart() })
+  const e = formState.errors
+  // Le logo est enregistré dès qu'il est choisi.
+  const changerLogo = async (f: File) => {
+    if (f.size > TAILLE_MAX_PHOTO) return void toast.error(t('infos.logoTropLourd'))
+    await enregistrer(entreprise.id, { logo: await lireFichier(f) }, t('enregistre'), tc('errors.save'))
+  }
+  return (
+    <form
+      noValidate
+      onSubmit={(ev) =>
+        void handleSubmit((v) =>
+          enregistrer(
+            entreprise.id,
+            { nom: v.nom.trim(), sigle: v.sigle || undefined, secteur: v.secteur, taille: v.taille as TailleEntreprise, anneeCreation: v.anneeCreation || undefined, siteWeb: v.siteWeb || undefined, presentation: v.presentation || undefined, avantages: avantages.length ? avantages : undefined },
+            t('enregistre'),
+            tc('errors.save'),
+          ),
+        )(ev)
+      }
+      className="flex flex-col gap-2"
+    >
+      <CartePro titre={t('infos.titre')}>
+        <div className="flex flex-wrap items-center gap-4 border-b border-border pb-4">
+          <LogoEntreprise entreprise={entreprise} className="size-20 text-lg" />
+          <span className="flex flex-col items-start gap-2">
+            <BoutonFichier label={entreprise.logo ? t('infos.changerLogo') : t('infos.ajouterLogo')} accept=".jpg,.jpeg,.png" onFichier={(f) => void changerLogo(f)} />
+            <span className="text-xs text-muted-foreground">{t('infos.logoAide')}</span>
+          </span>
+        </div>
+        <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <Champ id="p-nom" label={t('infos.nom')} requis erreur={e.nom?.message}>
+            <Input id="p-nom" aria-invalid={!!e.nom || undefined} {...register('nom')} />
+          </Champ>
+          <Champ id="p-sigle" label={t('infos.sigle')} facultatif>
+            <Input id="p-sigle" {...register('sigle')} />
+          </Champ>
+        </div>
+        <div className="grid items-start gap-3.5 lg:grid-cols-3">
+          <Champ id="p-secteur" label={t('infos.secteur')} requis erreur={e.secteur?.message}>
+            <ListeDeroulante id="p-secteur" valeur={watch('secteur')} onChange={(v) => setValue('secteur', v, { shouldValidate: true })} invalide={!!e.secteur} options={secteurs.map((s) => ({ value: s.id, label: s.nom }))} />
+          </Champ>
+          <Champ id="p-taille" label={t('infos.taille')} requis>
+            <ListeDeroulante id="p-taille" valeur={watch('taille')} onChange={(v) => setValue('taille', v)} options={TAILLES_ENTREPRISE.map((k) => ({ value: k, label: tc(`emploi.tailles.${k}`) }))} />
+          </Champ>
+          <Champ id="p-annee" label={t('infos.annee')} facultatif erreur={e.anneeCreation?.message}>
+            <Input id="p-annee" inputMode="numeric" placeholder={t('infos.anneeExemple')} aria-invalid={!!e.anneeCreation || undefined} {...register('anneeCreation')} />
+          </Champ>
+        </div>
+        <Champ id="p-site" label={t('infos.site')} facultatif>
+          <Input id="p-site" placeholder={t('infos.siteExemple')} {...register('siteWeb')} />
+        </Champ>
+        <Champ id="p-presentation" label={t('infos.presentation')} aide={t('infos.presentationAide')} erreur={e.presentation?.message}>
+          <Textarea id="p-presentation" className="h-[130px]" maxLength={1000} placeholder={t('infos.presentationExemple')} aria-invalid={!!e.presentation || undefined} {...register('presentation')} />
+        </Champ>
+        <Champ id="p-avantages" label={t('infos.avantages')} facultatif>
+          <ListeLibre id="p-avantages" valeurs={avantages} onChange={setAvantages} maxLength={60} textes={{ aria: (n) => t('infos.avantage', { n }), retirer: (n) => t('infos.retirerAvantage', { n }), ajouter: t('infos.ajouterAvantage'), exemple: t('infos.avantageExemple') }} />
+        </Champ>
+      </CartePro>
+      <PiedFormulaire>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => {
+            reset(depart())
+            setAvantages(entreprise.avantages ?? [])
+          }}
+        >
+          {t('annuler')}
+        </Button>
+        <Button type="submit" loading={formState.isSubmitting}>
+          {t('enregistrer')}
+        </Button>
+      </PiedFormulaire>
+    </form>
+  )
+}
+
+function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
+  const { t } = useTranslation('entreprise', { keyPrefix: 'profil' })
+  const { t: tc } = useTranslation()
+  const { arrondissements } = useDecoupage()
+  const schema = useMemo(
+    () =>
+      z.object({
+        responsable: z.string().trim(),
+        fonction: z.string(),
+        telephone: z.string().refine(numeroValide, t('erreurs.telephone')),
+        whatsapp: z.boolean(),
+        email: z.email(t('erreurs.email')),
+        region: z.string().min(1, tc('geographie.erreurs.region')),
+        departement: z.string().min(1, tc('geographie.erreurs.departement')),
+        arrondissement: z.string().min(1, tc('geographie.erreurs.arrondissement')),
+        quartier: z.string().trim().min(1, tc('geographie.erreurs.quartier')),
+        adresse: z.string().trim(),
+      }),
+    [t, tc],
+  )
+  const depart = () => ({
+    responsable: entreprise.responsable ?? '',
+    fonction: entreprise.fonction ?? '',
+    telephone: chiffresDuNumero(entreprise.telephone).slice(-9),
+    whatsapp: entreprise.whatsapp ?? false,
+    email: entreprise.email,
+    region: entreprise.region,
+    departement: entreprise.departement ?? '',
+    arrondissement: entreprise.arrondissement ?? '',
+    quartier: entreprise.quartier,
+    adresse: entreprise.adresse ?? '',
+  })
+  const { register, handleSubmit, watch, setValue, reset, formState } = useForm({ resolver: zodResolver(schema), mode: 'onTouched', defaultValues: depart() })
+  const e = formState.errors
+  const lieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
+  return (
+    <form
+      noValidate
+      onSubmit={(ev) =>
+        void handleSubmit((v) =>
+          enregistrer(
+            entreprise.id,
+            { responsable: v.responsable || undefined, fonction: v.fonction || undefined, telephone: formaterNumero(v.telephone), whatsapp: v.whatsapp, email: v.email.trim(), region: v.region, departement: v.departement, arrondissement: v.arrondissement, ville: villeDuLieu(v, arrondissements), quartier: v.quartier.trim(), adresse: v.adresse || undefined },
+            t('enregistre'),
+            tc('errors.save'),
+          ),
+        )(ev)
+      }
+      className="flex flex-col gap-2"
+    >
+      <CartePro titre={t('coordonnees.titre')}>
+        <div className="grid items-start gap-3.5 lg:grid-cols-2">
+          <Champ id="c-responsable" label={t('coordonnees.responsable')}>
+            <Input id="c-responsable" {...register('responsable')} />
+          </Champ>
+          <Champ id="c-fonction" label={t('coordonnees.fonction')}>
+            <ListeDeroulante id="c-fonction" valeur={watch('fonction')} onChange={(v) => setValue('fonction', v)} placeholder={t('coordonnees.choisirFonction')} options={FONCTIONS_ENTREPRISE.map((f) => ({ value: f, label: tc(`emploi.fonctions.${f}`) }))} />
+          </Champ>
+          <Champ id="c-telephone" label={t('coordonnees.telephone')} requis erreur={e.telephone?.message}>
+            <ChampTelephone id="c-telephone" taille="md" aria-invalid={!!e.telephone || undefined} {...register('telephone')} />
+            <CaseACocher className="mt-1" label={t('coordonnees.whatsapp')} checked={watch('whatsapp')} onCheckedChange={(v) => setValue('whatsapp', v === true)} />
+          </Champ>
+          <Champ id="c-email" label={t('coordonnees.email')} requis erreur={e.email?.message}>
+            <Input id="c-email" type="email" aria-invalid={!!e.email || undefined} {...register('email')} />
+          </Champ>
+        </div>
+        <ChampsLieu
+          titre={t('coordonnees.lieu')}
+          valeur={lieu}
+          onChange={(l) => {
+            for (const k of LIEU) setValue(k, l[k], { shouldValidate: formState.isSubmitted })
+          }}
+          erreurs={{ region: e.region?.message, departement: e.departement?.message, arrondissement: e.arrondissement?.message, quartier: e.quartier?.message }}
+        />
+        <Champ id="c-adresse" label={t('coordonnees.adresse')}>
+          <Input id="c-adresse" placeholder={t('coordonnees.adresseExemple')} {...register('adresse')} />
+        </Champ>
+      </CartePro>
+      <PiedFormulaire>
+        <Button type="button" variant="outline" onClick={() => reset(depart())}>
+          {t('annuler')}
+        </Button>
+        <Button type="submit" loading={formState.isSubmitting}>
+          {t('enregistrer')}
+        </Button>
+      </PiedFormulaire>
+    </form>
+  )
+}
+
+function Documents({ entreprise }: { entreprise: Entreprise }) {
+  const { t } = useTranslation('entreprise', { keyPrefix: 'profil.documents' })
+  const fichiers = useCollection('fichiers')
+  const piece = (nom: string, detail: string, fichierId?: string) => {
+    const f = fichiers.find((x) => x.id === fichierId)
+    return (
+      <li className="flex flex-wrap items-center gap-3 border-t border-border py-3.5">
+        <FileText className="size-5 shrink-0 text-primary" aria-hidden />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <b className="text-ui text-foreground">{nom}</b>
+          <span className="text-meta text-muted-foreground">{detail}</span>
+        </span>
+        {f ? (
+          <Button asChild variant="outline" size="sm">
+            <a href={f.dataUrl} target="_blank" rel="noreferrer">
+              {t('voir')}
+            </a>
+          </Button>
+        ) : (
+          <span className="text-meta text-muted-foreground">{t('absent')}</span>
+        )}
+      </li>
+    )
+  }
+  return (
+    <CartePro titre={t('titre')} description={t('texte')}>
+      <ul>
+        {piece(t('rccm'), t('rccmDetail', { numero: entreprise.rccm, date: formaterDate(parseISO(entreprise.dateRccm), 'longue') }), entreprise.rccmFichierId)}
+        {piece(t('niu'), entreprise.niu, entreprise.niuFichierId)}
+      </ul>
+    </CartePro>
+  )
+}

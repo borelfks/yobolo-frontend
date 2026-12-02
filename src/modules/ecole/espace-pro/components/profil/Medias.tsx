@@ -11,7 +11,7 @@ import { lireFichier, TAILLE_MAX_DOCUMENT, TAILLE_MAX_PHOTO } from '@/shared/uti
 import { changerMediaPresentation, changerVisuel } from '@/modules/ecole/espace-pro/proFichiers'
 import { cn } from '@/shared/utils/cn'
 import type { Etablissement, MediaEtablissement } from '@/shared/types'
-import { BoutonFichier, CartePro, MenuPlus } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { BoutonFichier, CartePro, MenuPlus } from '@/shared/blocs/BlocsPro'
 import { Button } from '@/shared/shadcn/button'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 

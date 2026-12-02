@@ -15,7 +15,8 @@
   - **Auto-écoles** : liste (même gabarit, filtres Permis et Ville, tuiles « Les permis »), fiche en 6 onglets, page d'un permis en 5 onglets.
   - **Espace professionnel** : **un seul**, partagé par les IPES, CFP et Autres (`/pro/ecole`). Le compte choisit l'établissement (`useMonEcole`).
 - **Masqué** (décision du 2026-11-25, code gardé sans adresse, à refaire d'après le canevas s'il revient) : préinscription à une formation, inscription en auto-école et sa modification, Mon espace et ses dossiers.
-- **Pas réalisé : Consultation et Emploi** (et Métiers) : page « bientôt disponible » (`HorsPerimetre`). Ne pas les commencer sans accord.
+- **Emploi, commencé** (2026-12-02) : l'espace **entreprise** (inscription validée par l'admin, offres d'emploi, candidatures). Pas encore : postuler côté personne, pages publiques des offres.
+- **Pas réalisé : Consultation** (et Métiers) : page « bientôt disponible » (`HorsPerimetre`). Ne pas les commencer sans accord.
 
 ## Deux espaces totalement différents (principe de la maquette)
 - **Espace professionnel** : l'établissement renseigne et actualise ses informations.

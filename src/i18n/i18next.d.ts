@@ -6,6 +6,7 @@ import type drivingSchoolsFr from '@/modules/ecole/auto-ecoles/locales/fr.json'
 import type reviewsFr from '@/modules/ecole/avis/locales/fr.json'
 import type favoritesFr from '@/modules/compte/favoris/locales/fr.json'
 import type proFr from '@/modules/ecole/espace-pro/locales/fr.json'
+import type entrepriseFr from '@/modules/emploi/espace-entreprise/locales/fr.json'
 import type accueilFr from '@/modules/communaute/accueil/locales/fr.json'
 import type espaceFr from '@/modules/compte/mon-espace/locales/fr.json'
 import type pagesFr from '@/modules/pages/locales/fr.json'
@@ -35,6 +36,7 @@ declare module 'i18next' {
       reviews: typeof reviewsFr
       favorites: typeof favoritesFr
       pro: typeof proFr
+      entreprise: typeof entrepriseFr
       accueil: typeof accueilFr
       espace: typeof espaceFr
       pages: typeof pagesFr

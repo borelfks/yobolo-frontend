@@ -8,7 +8,7 @@ import { ROUTES } from '@/shared/utils/routes'
 
 const ICONES: Record<Profil, LucideIcon> = { personne: UserRound, ecole: GraduationCap, consultant: Briefcase, entreprise: Building2 }
 
-/** Étape « Profil » : une carte par profil ; Consultant et Entreprise sont fermés (« Bientôt disponible »). */
+/** Étape « Profil » : une carte par profil ; Consultant est fermé (« Bientôt disponible »). */
 export function ChoixProfil({ valeur, onChange }: { valeur: Profil; onChange: (p: Profil) => void }) {
   const { t } = useTranslation('auth', { keyPrefix: 'inscription' })
   return (

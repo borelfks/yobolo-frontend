@@ -364,5 +364,90 @@
     "suivant": "Next",
     "page": "Page {{n}}",
     "plusActions": "More actions"
+  },
+  "espacePro": {
+    "fil": "Pro space",
+    "onglets": "Tabs",
+    "filEntreprise": "Company space",
+    "aFaire": {
+      "titre": "To do",
+      "nombre_one": "{{count}} action",
+      "nombre_other": "{{count}} actions",
+      "vide": "Everything is up to date: nothing to do for now."
+    },
+    "completude": {
+      "titre": "Profile completeness",
+      "pourcent": "{{pct}}%",
+      "aria": "Profile completeness",
+      "faite": "(done)",
+      "aFaire": "(to do)",
+      "reste_one": "<b>{{count}} step</b> left for a complete profile; next: {{etape}}.",
+      "reste_other": "<b>{{count}} steps</b> left for a complete profile; next: {{etape}}.",
+      "complet": "Your profile is complete.",
+      "finaliser": "Finish"
+    },
+    "rapides": {
+      "titre": "Quick actions"
+    }
+  },
+  "emploi": {
+    "tailles": {
+      "1-10": "1 to 10 employees",
+      "11-50": "11 to 50 employees",
+      "51-200": "51 to 200 employees",
+      "201-500": "201 to 500 employees",
+      "500+": "More than 500 employees"
+    },
+    "fonctions": {
+      "directeurGeneral": "Managing director",
+      "gerant": "Manager",
+      "responsableRH": "Human resources manager",
+      "chargeRecrutement": "Recruitment officer",
+      "assistant": "Executive assistant",
+      "autre": "Other"
+    },
+    "contrats": {
+      "CDI": "Permanent",
+      "CDD": "Fixed-term",
+      "Stage": "Internship",
+      "Alternance": "Work-study",
+      "Freelance": "Freelance"
+    },
+    "contratDuree": "{{contrat}} · {{count}} months",
+    "modes": {
+      "site": "On site",
+      "hybride": "Hybrid",
+      "teletravail": "Remote"
+    },
+    "niveaux": {
+      "aucun": "No diploma",
+      "bepc": "BEPC / CAP",
+      "bac": "Baccalaureate",
+      "bac2": "2 years after Bac (BTS, DUT)",
+      "licence": "Bachelor’s degree",
+      "master": "Master’s degree",
+      "doctorat": "Doctorate"
+    },
+    "experiences": {
+      "debutant": "Beginners welcome",
+      "1-2": "1 to 2 years",
+      "3-5": "3 to 5 years",
+      "5+": "More than 5 years"
+    },
+    "etats": {
+      "enLigne": "Online",
+      "bientot": "Closing soon",
+      "fermee": "Closed"
+    },
+    "candidatures": {
+      "nouvelle": "New",
+      "retenue": "Shortlisted",
+      "refusee": "Declined"
+    },
+    "statuts": {
+      "enAttente": "Awaiting validation",
+      "validee": "Validated",
+      "refusee": "Declined"
+    }
   }
 }

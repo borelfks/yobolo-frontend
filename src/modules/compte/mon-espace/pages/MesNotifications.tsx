@@ -26,7 +26,7 @@ const rang = (n: NotificationCompte) => dateDeCreation(n.id)?.getTime() ?? 0
 export function MesNotifications() {
   const { account } = useSession()
   if (!account) return <Navigate to={ROUTES.signIn} replace />
-  if (account.role !== 'utilisateur') return <Navigate to={account.home} replace />
+  if (account.role !== 'utilisateur' && account.role !== 'entreprise') return <Navigate to={account.home} replace />
   return (
     <CadreMonCompte page="notifications">
       <ChargementDonnees

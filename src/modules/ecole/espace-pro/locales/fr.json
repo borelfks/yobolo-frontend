@@ -1,7 +1,5 @@
 {
   "commun": {
-    "espacePro": "Espace pro",
-    "onglets": "Onglets",
     "conseil": "Conseil",
     "verifie": "Établissement vérifié",
     "note": "★ {{note}} ({{count}} avis)",
@@ -74,10 +72,6 @@
       "sansSession": "Aucune session prévue"
     },
     "aFaire": {
-      "titre": "À faire",
-      "nombre_one": "{{count}} action",
-      "nombre_other": "{{count}} actions",
-      "vide": "Tout est à jour : rien à faire pour l’instant.",
       "avis": {
         "titre_one": "{{count}} avis attend votre réponse",
         "titre_other": "{{count}} avis attendent votre réponse",
@@ -104,10 +98,7 @@
       }
     },
     "completude": {
-      "titre": "Complétude de votre profil",
       "texte": "Complétez votre page pour qu’elle donne envie aux candidats.",
-      "pourcent": "{{pct}} %",
-      "aria": "Complétude du profil",
       "etapes": {
         "profile": "Profil",
         "trainings": "Formations",
@@ -116,13 +107,7 @@
         "optimisation": "Optimisation",
         "permis": "Permis & tarifs",
         "planning": "Planning"
-      },
-      "faite": "(terminée)",
-      "aFaire": "(à faire)",
-      "reste_one": "Encore <b>{{count}} étape</b> pour un profil complet ; la prochaine : {{etape}}.",
-      "reste_other": "Encore <b>{{count}} étapes</b> pour un profil complet ; la prochaine : {{etape}}.",
-      "complet": "Votre profil est complet.",
-      "finaliser": "Finaliser"
+      }
     },
     "infos": {
       "titre": "Informations à gérer",
@@ -179,7 +164,6 @@
       "session": "Prochaine session le {{date}}"
     },
     "rapides": {
-      "titre": "Actions rapides",
       "creer": "Créer une formation",
       "medias": "Ajouter des photos / vidéos",
       "avis": "Répondre aux avis ({{count}})",

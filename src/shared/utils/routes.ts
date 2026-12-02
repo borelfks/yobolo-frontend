@@ -24,8 +24,6 @@ export const ROUTES = {
   accueilSujet: (sujet: string) => `/accueil?sujet=${encodeURIComponent(sujet)}`,
   /** La recherche de la barre du haut : le fil de l'accueil connecté filtré sur « q ». */
   accueilRecherche: (q: string) => `/accueil?q=${encodeURIComponent(q)}`,
-  /** L'accueil connecté, ouvert sur la fiche d'une offre d'emploi. */
-  accueilOffre: (id: string) => `/accueil?offre=${encodeURIComponent(id)}`,
   consultation: '/consultation',
   emploi: '/emploi',
   /** Formations en ligne et bibliothèque (cartes de la landing) : pas encore réalisées. */
@@ -99,6 +97,17 @@ export const ROUTES = {
     settings: (section?: string) => withTab('/pro/ecole/parametres', section),
     inviteUser: '/pro/ecole/parametres/utilisateurs/inviter',
   },
+
+  // -- Espace entreprise (univers Emploi) --------------------------------------
+  entreprise: {
+    root: '/pro/entreprise',
+    profil: (tab?: string) => withTab('/pro/entreprise/profil', tab),
+    offres: '/pro/entreprise/offres',
+    nouvelleOffre: '/pro/entreprise/offres/nouvelle',
+    modifierOffre: (id: string) => `/pro/entreprise/offres/${encodeURIComponent(id)}/modifier`,
+    /** Les candidatures, filtrées sur une offre si `offre` est donnée. */
+    candidatures: (offre?: string) => (offre ? `/pro/entreprise/candidatures?offre=${encodeURIComponent(offre)}` : '/pro/entreprise/candidatures'),
+  },
 } as const
 
 /** Motifs de la table des routes (src/app/routes), syntaxe de TanStack Router : `$id` paramètre, `{-$tab}` segment facultatif. */
@@ -138,5 +147,13 @@ export const ROUTE_PATTERNS = {
     planning: 'planning',
     inviteUser: 'parametres/utilisateurs/inviter',
     settings: 'parametres/{-$section}',
+  },
+  entreprise: {
+    root: '/pro/entreprise',
+    profil: 'profil/{-$tab}',
+    offres: 'offres',
+    nouvelleOffre: 'offres/nouvelle',
+    modifierOffre: 'offres/$id/modifier',
+    candidatures: 'candidatures',
   },
 } as const

@@ -159,10 +159,56 @@
   "entreprises": {
     "colonne": "Company",
     "recherche": "Search a company…",
-    "videTitre": "Company accounts are not open yet.",
-    "videTexte": "They will appear here as soon as company sign-up is switched on.",
-    "voirFonctionnalites": "See upcoming features",
-    "unite": "companies"
+    "unite": "companies",
+    "vide": "No company matches your search.",
+    "colonnes": {
+      "secteur": "Sector",
+      "ville": "City",
+      "offres": "Offers online",
+      "inscrite": "Registered on",
+      "statut": "Status"
+    },
+    "tuiles": {
+      "total": "Companies",
+      "enAttente": "Awaiting validation",
+      "validees": "Validated",
+      "offres": "Offers online"
+    },
+    "puces": {
+      "toutes": "All ({{count}})",
+      "enAttente": "Pending ({{count}})",
+      "validees": "Validated ({{count}})",
+      "refusees": "Declined ({{count}})"
+    },
+    "conseil": "A company posts its offers once validated: check its RCCM and NIU before validating it.",
+    "examiner": "Review",
+    "examinerNom": "Review {{nom}}",
+    "taille": "Size",
+    "contact": "Contact",
+    "rccm": "RCCM",
+    "rccmDetail": "No. {{numero}} · registered on {{date}}",
+    "niu": "NIU",
+    "voirDocument": "View the document",
+    "sansDocument": "Document not attached",
+    "motif": "Reason for declining",
+    "motifExemple": "E.g. the RCCM extract is unreadable.",
+    "motifRequis": "Give the reason (at least 5 characters).",
+    "fermer": "Close",
+    "refuser": "Decline",
+    "confirmerRefus": "Confirm declining",
+    "valider": "Validate the company",
+    "validee": "{{nom}} is validated: it can post offers.",
+    "refusee": "{{nom}}’s registration is declined: the company has been notified.",
+    "notification": {
+      "valideeTitre": "Your company is validated",
+      "valideeTexte": "YIBOLO has checked your documents: you can post job offers.",
+      "refuseeTitre": "Your registration is declined",
+      "refuseeTexte": "Reason: {{motif}}. Contact us from “Help and contact” to fix your file."
+    },
+    "journal": {
+      "validee": "Company validated",
+      "refusee": "Company declined"
+    }
   },
   "duree": {
     "7": "7 days",

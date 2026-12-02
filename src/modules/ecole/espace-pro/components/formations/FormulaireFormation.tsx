@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Progress } from '@/shared/shadcn/progress'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/shared/shadcn/select'
 import { cn } from '@/shared/utils/cn'
-import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro } from '@/shared/blocs/BlocsPro'
 
 export type Choix = { value: string; label: string }
 export type GroupeChoix = { titre?: string; choix: Choix[] }

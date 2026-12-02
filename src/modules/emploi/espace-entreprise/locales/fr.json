@@ -1,0 +1,307 @@
+{
+  "validation": {
+    "attenteTitre": "Votre compte est en cours de vérification",
+    "attenteTexte": "L’équipe YIBOLO vérifie vos documents. Vous pourrez publier vos offres dès que votre entreprise sera validée ; vous serez prévenu dans la cloche.",
+    "refuseeTitre": "Votre inscription a été refusée",
+    "refuseeTexte": "Motif : {{motif}}. Écrivez-nous depuis « Aide et contact » pour corriger votre dossier.",
+    "publicationBloquee": "Vous pourrez publier vos offres dès que YIBOLO aura validé votre entreprise."
+  },
+  "tableau": {
+    "titre": "Bienvenue sur votre espace entreprise",
+    "sousTitre": "Publiez vos offres d’emploi et suivez les candidatures reçues sur YIBOLO.",
+    "publier": "+ Publier une offre",
+    "chiffres": {
+      "enLigne": "Offres en ligne",
+      "bientot_one": "{{count}} se termine bientôt",
+      "bientot_other": "{{count}} se terminent bientôt",
+      "aucuneBientot": "Aucune ne se termine bientôt",
+      "candidatures": "Candidatures",
+      "nouvelles_one": "{{count}} nouvelle",
+      "nouvelles_other": "{{count}} nouvelles",
+      "aExaminer": "À examiner",
+      "aExaminerDetail": "Candidatures nouvelles",
+      "retenus": "Candidats retenus",
+      "retenusDetail_one": "sur {{count}} offre",
+      "retenusDetail_other": "sur {{count}} offres"
+    },
+    "aFaire": {
+      "candidatures": {
+        "titre_one": "{{count}} candidature à examiner",
+        "titre_other": "{{count}} candidatures à examiner",
+        "texte": "Reçues pour {{offres}}.",
+        "action": "Examiner"
+      },
+      "bientot": {
+        "titre_other": "« {{offre}} » se termine dans {{count}} jours",
+        "titre_one": "« {{offre}} » se termine demain",
+        "titre_zero": "« {{offre}} » se termine aujourd’hui",
+        "texte": "Date limite : {{date}}. Prolongez-la si vous cherchez encore.",
+        "action": "Prolonger"
+      },
+      "premiere": {
+        "titre": "Publiez votre première offre",
+        "texte": "Elle sera visible tout de suite dans l’univers Emploi.",
+        "action": "Publier"
+      },
+      "profil": {
+        "titre": "Complétez le profil de votre entreprise",
+        "texte": "Un logo et une présentation donnent confiance aux candidats.",
+        "action": "Compléter"
+      }
+    },
+    "dernieres": {
+      "titre": "Dernières candidatures",
+      "toutVoir": "Tout voir",
+      "vide": "Aucune candidature pour l’instant."
+    },
+    "completude": {
+      "texte": "Un profil complet inspire confiance aux candidats.",
+      "etapes": {
+        "profil": "Profil",
+        "logo": "Logo",
+        "presentation": "Présentation",
+        "coordonnees": "Coordonnées",
+        "offre": "Première offre"
+      }
+    },
+    "apercu": {
+      "titre": "Votre entreprise",
+      "offres_one": "<b>{{count}} offre</b> en ligne",
+      "offres_other": "<b>{{count}} offres</b> en ligne"
+    },
+    "rapides": {
+      "publier": "Publier une offre",
+      "candidatures": "Voir les candidatures ({{count}})",
+      "profil": "Mettre à jour le profil",
+      "offres": "Gérer les offres"
+    },
+    "ilYA": "{{offre}} · {{quand}}"
+  },
+  "profil": {
+    "titre": "Profil de l’entreprise",
+    "sousTitre": "Ces informations s’affichent sur chacune de vos offres.",
+    "onglets": {
+      "infos": "Informations générales",
+      "coordonnees": "Coordonnées",
+      "documents": "Documents"
+    },
+    "infos": {
+      "titre": "Informations générales",
+      "changerLogo": "Changer le logo",
+      "ajouterLogo": "Ajouter un logo",
+      "logoAide": "JPG ou PNG carré, 2 Mo au maximum.",
+      "logoTropLourd": "Le logo dépasse 2 Mo : choisissez une image plus légère.",
+      "nom": "Raison sociale",
+      "sigle": "Sigle",
+      "secteur": "Secteur d’activité",
+      "taille": "Taille de l’entreprise",
+      "annee": "Année de création",
+      "anneeExemple": "Ex. : 2008",
+      "site": "Site web",
+      "siteExemple": "Ex. : www.entreprise.cm",
+      "presentation": "Présentation de l’entreprise",
+      "presentationExemple": "Votre activité, vos équipes, vos implantations…",
+      "presentationAide": "Affichée sur vos offres. 1 000 caractères au maximum.",
+      "avantages": "Pourquoi nous rejoindre",
+      "avantage": "Avantage {{n}}",
+      "retirerAvantage": "Retirer l’avantage {{n}}",
+      "ajouterAvantage": "Ajouter",
+      "avantageExemple": "Ex. : Transport du personnel"
+    },
+    "coordonnees": {
+      "titre": "Coordonnées",
+      "responsable": "Nom du responsable",
+      "fonction": "Fonction",
+      "choisirFonction": "Choisir une fonction",
+      "telephone": "Téléphone",
+      "whatsapp": "Ce numéro est aussi notre numéro WhatsApp",
+      "email": "Email",
+      "lieu": "Localisation du siège",
+      "adresse": "Adresse précise",
+      "adresseExemple": "Rue, immeuble, étage, repère"
+    },
+    "documents": {
+      "titre": "Documents de l’entreprise",
+      "texte": "Les documents vérifiés par YIBOLO. Pour les changer, écrivez-nous depuis « Aide et contact ».",
+      "rccm": "Registre du commerce (RCCM)",
+      "rccmDetail": "N° {{numero}} · immatriculée le {{date}}",
+      "niu": "Numéro de contribuable (NIU)",
+      "voir": "Voir le document",
+      "absent": "Document non joint"
+    },
+    "erreurs": {
+      "nom": "Indiquez la raison sociale.",
+      "secteur": "Choisissez un secteur.",
+      "annee": "Indiquez une année à 4 chiffres.",
+      "presentation": "La présentation compte 1 000 caractères au maximum.",
+      "email": "Saisissez un e-mail valide.",
+      "telephone": "Saisissez un numéro camerounais valide (9 chiffres)."
+    },
+    "enregistre": "Le profil de l’entreprise est enregistré.",
+    "annuler": "Annuler",
+    "enregistrer": "Enregistrer les modifications"
+  },
+  "offres": {
+    "titre": "Gérer les offres d’emploi",
+    "sousTitre": "Publiez, modifiez, fermez ou rouvrez vos offres. Une offre se ferme seule à sa date limite.",
+    "fil": "Offres d’emploi",
+    "publier": "+ Publier une offre",
+    "liste": "Offres d’emploi",
+    "recherche": "Rechercher une offre…",
+    "contrat": "Contrat",
+    "tousContrats": "Contrat : Tous",
+    "toutes": "Toutes ({{count}})",
+    "enLigne": "En ligne ({{count}})",
+    "fermees": "Fermées ({{count}})",
+    "colonnes": {
+      "offre": "Offre",
+      "contrat": "Contrat",
+      "lieu": "Lieu",
+      "candidatures": "Candidatures",
+      "limite": "Date limite",
+      "statut": "Statut"
+    },
+    "publiee": "Publiée le {{date}}",
+    "postes_one": "{{count}} poste",
+    "postes_other": "{{count}} postes",
+    "nouvelles_one": "({{count}} nouvelle)",
+    "nouvelles_other": "({{count}} nouvelles)",
+    "unite": "offres",
+    "videTitre": "Aucune offre",
+    "videTexte": "Publiez votre première offre : elle sera visible tout de suite.",
+    "videRecherche": "Aucune offre ne correspond à votre recherche.",
+    "modifier": "Modifier « {{offre}} »",
+    "plus": "Plus d’actions sur « {{offre}} »",
+    "actions": {
+      "candidatures": "Voir les candidatures",
+      "dupliquer": "Dupliquer",
+      "fermer": "Fermer l’offre",
+      "rouvrir": "Rouvrir l’offre",
+      "supprimer": "Supprimer"
+    },
+    "fermee": "L’offre « {{offre}} » est fermée.",
+    "rouverte": "L’offre « {{offre}} » est rouverte.",
+    "rouvrirDateLimite": "La date limite est passée : prolongez-la pour rouvrir l’offre.",
+    "supprimee": "L’offre « {{offre}} » est supprimée.",
+    "confirmer": {
+      "titre": "Supprimer cette offre ?",
+      "texte": "« {{offre}} » et ses {{count}} candidatures seront supprimées. Cette action est définitive.",
+      "annuler": "Annuler",
+      "supprimer": "Supprimer"
+    }
+  },
+  "edition": {
+    "titreNouvelle": "Publier une offre",
+    "titreModifier": "Modifier l’offre",
+    "sousTitre": "Décrivez le poste. L’offre est publiée tout de suite dans l’univers Emploi.",
+    "introuvable": "Cette offre n’existe plus.",
+    "poste": "Le poste",
+    "intitule": "Intitulé du poste",
+    "intituleExemple": "Ex. : Comptable confirmé",
+    "postes": "Nombre de postes",
+    "contrat": "Type de contrat",
+    "duree": "Durée (en mois)",
+    "dureeExemple": "Ex. : 6",
+    "mode": "Mode de travail",
+    "lieu": "Lieu du poste",
+    "lieuAide": "Proposé par défaut : l’adresse du siège.",
+    "salaire": "Salaire mensuel",
+    "salaireDe": "De",
+    "salaireA": "À",
+    "fcfa": "FCFA",
+    "salaireAide": "Laissez vide pour afficher « Salaire à négocier ».",
+    "description": "Description",
+    "descriptionPoste": "Description du poste",
+    "descriptionExemple": "Présentez le poste, l’équipe et ce que vous attendez de la personne recrutée.",
+    "missions": "Missions principales",
+    "mission": "Mission {{n}}",
+    "retirerMission": "Retirer la mission {{n}}",
+    "missionExemple": "Ex. : Établir les états financiers annuels",
+    "ajouter": "Ajouter",
+    "profil": "Profil recherché",
+    "niveau": "Niveau d’études",
+    "choisirNiveau": "Choisir un niveau",
+    "experience": "Expérience",
+    "choisirExperience": "Choisir l’expérience",
+    "competences": "Compétences",
+    "competence": "Compétence {{n}}",
+    "retirerCompetence": "Retirer la compétence {{n}}",
+    "competenceExemple": "Ex. : SYSCOHADA",
+    "candidature": "Candidature",
+    "dateLimite": "Date limite",
+    "dateLimiteAide": "L’offre se ferme seule à cette date.",
+    "pieces": "Pièces demandées au candidat",
+    "cv": "CV",
+    "cvAide": "(toujours demandé)",
+    "lettre": "Lettre de motivation",
+    "diplomes": "Diplômes",
+    "conseilTitre": "Bon à savoir",
+    "conseil": "Les candidatures arrivent dans « Candidatures » et vous êtes prévenu dans la cloche.",
+    "annuler": "Annuler",
+    "publier": "Publier l’offre",
+    "enregistrer": "Enregistrer les modifications",
+    "publiee": "Votre offre « {{offre}} » est publiée.",
+    "modifiee": "L’offre « {{offre}} » est enregistrée.",
+    "erreurs": {
+      "titre": "Indiquez l’intitulé du poste.",
+      "postes": "Indiquez un nombre de postes (1 au moins).",
+      "duree": "Indiquez une durée en mois.",
+      "lieu": "Choisissez la région, le département et l’arrondissement.",
+      "salaire": "Le salaire maximum doit être supérieur au minimum.",
+      "description": "Décrivez le poste (30 caractères au moins).",
+      "niveau": "Choisissez un niveau d’études.",
+      "experience": "Choisissez l’expérience demandée.",
+      "dateLimite": "Choisissez une date limite à venir."
+    }
+  },
+  "candidatures": {
+    "titre": "Candidatures",
+    "sousTitre": "Les dossiers reçus pour vos offres. Le candidat est prévenu quand vous le retenez ou refusez sa candidature.",
+    "liste": "Candidatures",
+    "recherche": "Rechercher un candidat…",
+    "offre": "Offre",
+    "toutesOffres": "Offre : Toutes",
+    "toutes": "Toutes ({{count}})",
+    "nouvelles": "Nouvelles ({{count}})",
+    "retenues": "Retenues ({{count}})",
+    "refusees": "Refusées ({{count}})",
+    "colonnes": {
+      "candidat": "Candidat",
+      "offre": "Offre",
+      "recue": "Reçue",
+      "pieces": "Pièces",
+      "statut": "Statut"
+    },
+    "unite": "candidatures",
+    "videTitre": "Aucune candidature",
+    "videTexte": "Les candidatures à vos offres arriveront ici.",
+    "videRecherche": "Aucune candidature ne correspond à votre recherche.",
+    "voir": "Voir le dossier",
+    "retenir": "Retenir",
+    "refuser": "Refuser",
+    "refuserAria": "Refuser la candidature de {{nom}}",
+    "annuler": "Annuler la décision",
+    "retenue": "{{nom}} est retenu(e) : le candidat est prévenu.",
+    "refusee": "La candidature de {{nom}} est refusée : le candidat est prévenu.",
+    "remise": "La candidature de {{nom}} redevient « Nouvelle ».",
+    "notification": {
+      "retenueTitre": "Votre candidature est retenue",
+      "retenueTexte": "{{entreprise}} a retenu votre candidature pour « {{offre}} ». L’entreprise va vous contacter.",
+      "refuseeTitre": "Réponse à votre candidature",
+      "refuseeTexte": "{{entreprise}} n’a pas retenu votre candidature pour « {{offre}} »."
+    },
+    "dossier": {
+      "titre": "Dossier de {{nom}}",
+      "offre": "Offre",
+      "recue": "Reçue le",
+      "profil": "Profil",
+      "ville": "Ville",
+      "contact": "Contact",
+      "message": "Message du candidat",
+      "pieces": "Pièces jointes",
+      "ouvrir": "Ouvrir",
+      "nonJointe": "non jointe",
+      "fermer": "Fermer"
+    }
+  }
+}

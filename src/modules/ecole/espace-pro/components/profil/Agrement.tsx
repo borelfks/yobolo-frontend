@@ -15,7 +15,7 @@ import { ListeAccords } from '@/shared/forms/Accords'
 import { accordEnSaisie, accordVide, accordVierge, enregistrerAccord, erreursAccord, etatAccord, NATURES, schemaAccord, supprimerAccord, type AccordSaisi } from '@/shared/utils/accords'
 import { lireFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import type { AccordEtablissement, NatureAccord } from '@/shared/types'
-import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro } from '@/shared/blocs/BlocsPro'
 
 const TON_ETAT = { enCours: 'green', bientot: 'amber', expire: 'red' } as const
 

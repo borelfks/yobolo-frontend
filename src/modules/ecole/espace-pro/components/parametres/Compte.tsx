@@ -12,7 +12,7 @@ import { Lien } from '@/shared/ui/Lien'
 import { initials } from '@/shared/utils/format'
 import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
-import { CartePro, LigneReglage } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, LigneReglage } from '@/shared/blocs/BlocsPro'
 import { sansIndicatif } from '@/modules/ecole/espace-pro/proData'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

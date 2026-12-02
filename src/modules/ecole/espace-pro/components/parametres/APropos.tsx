@@ -3,7 +3,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro } from '@/shared/blocs/BlocsPro'
 import { formaterDate } from '@/shared/utils/dates'
 
 const VALEURS = ['professionnalisme', 'fiabilite', 'inclusion', 'innovation'] as const

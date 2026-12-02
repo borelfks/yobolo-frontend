@@ -192,7 +192,7 @@ export function OngletComptes({ periode }: { periode: Periode }) {
         quoi={(n) => t('comptes.quoi', { count: n })}
       />
       <Grille colonnes="deux">
-        <CarteGraphique titre={t('comptes.parType.titre')} sous={t('comptes.parType.sous', { total: num(s.total) })} lignes={[...types, { nom: t('comptes.parType.entreprises'), valeur: 0 }]} total={s.total} />
+        <CarteGraphique titre={t('comptes.parType.titre')} sous={t('comptes.parType.sous', { total: num(s.total) })} lignes={[...types, { nom: t('comptes.parType.entreprises'), valeur: s.parType.entreprises }]} total={s.total} />
         <CarteGraphique
           titre={t('comptes.parRegion.titre')}
           sous={t('comptes.parRegion.sous')}

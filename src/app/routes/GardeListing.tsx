@@ -11,6 +11,6 @@ import { ROUTES } from '@/shared/utils/routes'
  */
 export function GardeListing({ children }: { children: ReactNode }) {
   const { account } = useSession()
-  if (account && account.role !== 'utilisateur') return <Navigate to={ROUTES.pro.root} replace />
+  if (account?.ecoleId) return <Navigate to={ROUTES.pro.root} replace />
   return children
 }

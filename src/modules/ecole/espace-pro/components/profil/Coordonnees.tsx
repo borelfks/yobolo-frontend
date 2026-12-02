@@ -8,7 +8,7 @@ import { Champ, ChampTelephone, CaseACocher } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import type { Etablissement, Lieu } from '@/shared/types'
-import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro } from '@/shared/blocs/BlocsPro'
 import { PositionCarte } from '@/modules/ecole/espace-pro/components/profil/PositionCarte'
 import { sansIndicatif, type ProfilForm } from '@/modules/ecole/espace-pro/proData'
 

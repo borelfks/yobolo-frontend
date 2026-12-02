@@ -364,5 +364,90 @@
     "suivant": "Suivant",
     "page": "Page {{n}}",
     "plusActions": "Plus d’actions"
+  },
+  "espacePro": {
+    "fil": "Espace pro",
+    "onglets": "Onglets",
+    "filEntreprise": "Espace entreprise",
+    "aFaire": {
+      "titre": "À faire",
+      "nombre_one": "{{count}} action",
+      "nombre_other": "{{count}} actions",
+      "vide": "Tout est à jour : rien à faire pour l’instant."
+    },
+    "completude": {
+      "titre": "Complétude de votre profil",
+      "pourcent": "{{pct}} %",
+      "aria": "Complétude du profil",
+      "faite": "(terminée)",
+      "aFaire": "(à faire)",
+      "reste_one": "Encore <b>{{count}} étape</b> pour un profil complet ; la prochaine : {{etape}}.",
+      "reste_other": "Encore <b>{{count}} étapes</b> pour un profil complet ; la prochaine : {{etape}}.",
+      "complet": "Votre profil est complet.",
+      "finaliser": "Finaliser"
+    },
+    "rapides": {
+      "titre": "Actions rapides"
+    }
+  },
+  "emploi": {
+    "tailles": {
+      "1-10": "1 à 10 employés",
+      "11-50": "11 à 50 employés",
+      "51-200": "51 à 200 employés",
+      "201-500": "201 à 500 employés",
+      "500+": "Plus de 500 employés"
+    },
+    "fonctions": {
+      "directeurGeneral": "Directeur général / Directrice générale",
+      "gerant": "Gérant / Gérante",
+      "responsableRH": "Responsable des ressources humaines",
+      "chargeRecrutement": "Chargé(e) de recrutement",
+      "assistant": "Assistant(e) de direction",
+      "autre": "Autre"
+    },
+    "contrats": {
+      "CDI": "CDI",
+      "CDD": "CDD",
+      "Stage": "Stage",
+      "Alternance": "Alternance",
+      "Freelance": "Freelance"
+    },
+    "contratDuree": "{{contrat}} · {{count}} mois",
+    "modes": {
+      "site": "Sur site",
+      "hybride": "Hybride",
+      "teletravail": "Télétravail"
+    },
+    "niveaux": {
+      "aucun": "Sans diplôme",
+      "bepc": "BEPC / CAP",
+      "bac": "Baccalauréat",
+      "bac2": "Bac + 2 (BTS, DUT)",
+      "licence": "Licence (Bac + 3)",
+      "master": "Master (Bac + 5)",
+      "doctorat": "Doctorat"
+    },
+    "experiences": {
+      "debutant": "Débutant accepté",
+      "1-2": "1 à 2 ans",
+      "3-5": "3 à 5 ans",
+      "5+": "Plus de 5 ans"
+    },
+    "etats": {
+      "enLigne": "En ligne",
+      "bientot": "Se termine bientôt",
+      "fermee": "Fermée"
+    },
+    "candidatures": {
+      "nouvelle": "Nouvelle",
+      "retenue": "Retenue",
+      "refusee": "Refusée"
+    },
+    "statuts": {
+      "enAttente": "En attente de validation",
+      "validee": "Validée",
+      "refusee": "Refusée"
+    }
   }
 }

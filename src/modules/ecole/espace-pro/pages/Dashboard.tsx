@@ -12,10 +12,11 @@ import { Lien } from '@/shared/ui/Lien'
 import { formaterDate, lireDateFrancaise } from '@/shared/utils/dates'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
-import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/modules/ecole/espace-pro/components/BlocsPro'
-import { ActionsRapides, ApercuPagePublique, CarteAFaire, CarteCompletude, CarteInfos, type Tache } from '@/modules/ecole/espace-pro/components/tableau/BlocsTableau'
+import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
+import { ApercuPagePublique, CarteInfos } from '@/modules/ecole/espace-pro/components/tableau/BlocsTableau'
+import { ActionsRapides, CarteAFaire, CarteCompletude, type Tache } from '@/shared/blocs/BlocsTableau'
 import { useFormationsEcole } from '@/modules/ecole/espace-pro/hooks/useFormationsEcole'
-import { etatAutoEcole, etatDuProfil, type ActionRapide, type EtapeProfil, type InfoAGerer } from '@/modules/ecole/espace-pro/proStats'
+import { etatAutoEcole, etatDuProfil, ICONES_RAPIDES, type ActionRapide, type EtapeProfil, type InfoAGerer } from '@/modules/ecole/espace-pro/proStats'
 import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/usePrincipalesFilieres'
 
 /** Où compléter chaque étape du profil et chaque information à gérer (établissement et auto-école). */
@@ -142,12 +143,19 @@ function Tableau() {
           <BandeauChiffres colonnes={4} colonnesMobile={2} chiffres={chiffres} />
         </CartePro>
         <CarteAFaire taches={taches} />
-        <CarteCompletude {...etat} versProchaine={etat.prochaine ? VERS_ETAPE[etat.prochaine] : undefined} />
+        <CarteCompletude
+          texte={t('completude.texte')}
+          completude={etat.completude}
+          etapes={etat.ordreEtapes.map((e) => ({ id: e, nom: t(`completude.etapes.${e}`), faite: !!etat.etapes[e] }))}
+          prochaine={etat.prochaine ? t(`completude.etapes.${etat.prochaine}`) : undefined}
+          restantes={etat.restantes}
+          versProchaine={etat.prochaine ? VERS_ETAPE[etat.prochaine] : undefined}
+        />
         <CarteInfos ordre={etat.ordreInfos} infos={etat.infos} liens={VERS_INFO} />
       </div>
       <aside className="flex min-w-0 flex-col gap-2 lg:sticky lg:top-[84px]">
         <ApercuPagePublique ecole={ecole} pagePublique={pagePublique} autoEcole={autoEcole ? { agreee, prochaineSession } : undefined} />
-        <ActionsRapides items={rapides} sansReponse={sansReponse.length} />
+        <ActionsRapides items={rapides.map(({ id, to }) => ({ id, to, icone: ICONES_RAPIDES[id], libelle: t(`rapides.${id}`, { count: sansReponse.length }) }))} />
       </aside>
     </div>
   )

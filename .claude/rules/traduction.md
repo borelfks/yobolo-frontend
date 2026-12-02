@@ -25,6 +25,7 @@
 | `accueil` | `src/modules/communaute/accueil/locales/` | accueil connecté, publications, commentaires |
 | `pages` | `src/modules/pages/locales/` | Aide et contact, Conditions générales |
 | `pro` | `src/modules/ecole/espace-pro/locales/` | espace pro ; contenus, publication, paramètres, invitation sous la clé `content` |
+| `entreprise` | `src/modules/emploi/espace-entreprise/locales/` | espace entreprise (tableau de bord, profil, offres, candidatures) ; listes de l'emploi (contrats, tailles, niveaux…) : `common`, clé `emploi` |
 | `admin-…` | `src/app/layouts/admin/locales/`, `src/modules/admin/<partie>/locales/` | administration (`admin-cadre`, `admin-utilisateurs`, `admin-moderation`…), chargée à l'entrée dans `/admin` (`preparerAdmin`) |
 
 - Initialisation : `src/i18n/index.ts` (`CLE_STOCKAGE_LANGUE`, `Langue`, `LANGUES`, `langueActive()`, `currentLocale()`).

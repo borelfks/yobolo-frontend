@@ -1,82 +1,18 @@
 import { useState } from 'react'
 import { startOfDay } from 'date-fns'
-import { Trans, useTranslation } from 'react-i18next'
-import { ChevronRight, ShieldCheck, type LucideIcon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { ShieldCheck } from 'lucide-react'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import { Progress } from '@/shared/shadcn/progress'
 import { Lien } from '@/shared/ui/Lien'
-import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import type { Etablissement } from '@/shared/types'
-import { CartePro } from '@/modules/ecole/espace-pro/components/BlocsPro'
-import { ICONES_RAPIDES, type ActionRapide, type EtatProfil, type InfoAGerer } from '@/modules/ecole/espace-pro/proStats'
+import { CartePro } from '@/shared/blocs/BlocsPro'
+import type { InfoAGerer } from '@/modules/ecole/espace-pro/proStats'
 import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/usePrincipalesFilieres'
 import { prochaineRentree } from '@/modules/ecole/etablissements/schoolListing'
 import { useFormations } from '@/data/hooks'
 import { formaterDate } from '@/shared/utils/dates'
-import { Pastille, type TonPastille } from '@/shared/blocs/Rangees'
-
-/** Une tâche du bloc « À faire » : pastille, titre, texte, bouton. */
-export type Tache = { id: string; icone: LucideIcon; ton: TonPastille; titre: string; texte: string; action: string; to: string; principale?: boolean }
-
-/** « À faire » : les actions qui attendent l'établissement (calculées). */
-export function CarteAFaire({ taches }: { taches: Tache[] }) {
-  const { t } = useTranslation('pro', { keyPrefix: 'tableau.aFaire' })
-  return (
-    <CartePro titre={t('titre')} action={<span className="text-meta text-muted-foreground">{t('nombre', { count: taches.length })}</span>}>
-      {taches.length === 0 ? (
-        <p className="border-t border-border pt-3.5 text-sm text-muted-foreground">{t('vide')}</p>
-      ) : (
-        <ul>
-          {taches.map((x) => (
-            <li key={x.id} className="flex items-center gap-3 border-t border-border py-3.5">
-              <Pastille icone={x.icone} ton={x.ton} />
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <b className="text-ui text-foreground">{x.titre}</b>
-                <span className="text-meta text-muted-foreground">{x.texte}</span>
-              </span>
-              <Button asChild variant={x.principale ? 'default' : 'secondary'} size="sm" className="h-[34px] px-3.5">
-                <Lien to={x.to}>{x.action}</Lien>
-              </Button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </CartePro>
-  )
-}
-
-/** « Complétude de votre profil » : pourcentage, barre, étapes, prochaine étape. */
-export function CarteCompletude({ completude, ordreEtapes, etapes, restantes, prochaine, versProchaine }: Pick<EtatProfil, 'completude' | 'ordreEtapes' | 'etapes' | 'restantes' | 'prochaine'> & { versProchaine?: string }) {
-  const { t } = useTranslation('pro', { keyPrefix: 'tableau.completude' })
-  return (
-    <CartePro titre={t('titre')} description={t('texte')} action={<b className="text-titre-md font-extrabold text-success">{t('pourcent', { pct: completude })}</b>}>
-      <Progress value={completude} aria-label={t('aria')} className="bg-success-soft" />
-      <ol className="flex flex-wrap gap-x-4 gap-y-2.5 lg:gap-x-[22px]">
-        {ordreEtapes.map((e) => (
-          <li key={e} className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <span className={cn('grid size-[22px] shrink-0 place-items-center rounded-full text-xs font-extrabold', etapes[e] ? 'bg-success text-white' : 'border-2 border-border-strong bg-card')} aria-hidden>
-              {etapes[e] ? '✓' : ''}
-            </span>
-            {t(`etapes.${e}`)}
-            <span className="sr-only">{etapes[e] ? t('faite') : t('aFaire')}</span>
-          </li>
-        ))}
-      </ol>
-      <div className="flex flex-wrap items-center gap-2.5 rounded-md bg-success-soft px-3.5 py-3">
-        <span className="flex-[1_1_220px] text-sm text-foreground">
-          {prochaine ? <Trans t={t} i18nKey="reste" count={restantes} values={{ etape: t(`etapes.${prochaine}`) }} components={{ b: <b /> }} /> : t('complet')}
-        </span>
-        {versProchaine && (
-          <Button asChild variant="secondary" size="sm" className="h-[34px] px-3.5">
-            <Lien to={versProchaine}>{t('finaliser')}</Lien>
-          </Button>
-        )}
-      </div>
-    </CartePro>
-  )
-}
 
 /** « Informations à gérer » : chaque information, renseignée ou à compléter. */
 export function CarteInfos({ ordre, infos, liens }: { ordre: readonly InfoAGerer[]; infos: Partial<Record<InfoAGerer, boolean>>; liens: Record<InfoAGerer, string> }) {
@@ -148,29 +84,6 @@ export function ApercuPagePublique({ ecole, pagePublique, autoEcole }: { ecole: 
       <Button asChild variant="secondary" size="md">
         <Lien to={pagePublique}>{t('commun.voirPagePublique')}</Lien>
       </Button>
-    </CartePro>
-  )
-}
-
-/** « Actions rapides » : six liens vers les pages de l'espace, choisis par la page (établissement ou auto-école). */
-export function ActionsRapides({ items, sansReponse }: { items: { id: ActionRapide; to: string }[]; sansReponse: number }) {
-  const { t } = useTranslation('pro', { keyPrefix: 'tableau.rapides' })
-  return (
-    <CartePro titre={t('titre')} serree>
-      <ul>
-        {items.map(({ id, to }) => {
-          const Icone = ICONES_RAPIDES[id]
-          return (
-          <li key={id}>
-            <Lien to={to} className="flex items-center gap-2.5 border-t border-border py-[11px] text-sm font-bold text-foreground no-underline hover:text-primary">
-              <Icone className="size-[18px] shrink-0 text-primary" aria-hidden />
-              <span className="flex-1">{t(id, { count: sansReponse })}</span>
-              <ChevronRight className="size-4 shrink-0 text-input" aria-hidden />
-            </Lien>
-          </li>
-          )
-        })}
-      </ul>
     </CartePro>
   )
 }

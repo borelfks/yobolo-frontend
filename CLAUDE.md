@@ -38,11 +38,11 @@ npm run api:generate # Orval (quand yibolo-backend publiera son OpenAPI)
 ```
 Design system (développement seulement) : http://localhost:5199/design-system — tous les composants, variantes et états.
 
-Comptes de démo : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm` (École – IPES), `contact@cfp-btp.cm` (École – CFP), `contact@langues.cm` (École – Autre), `contact@conduiteplus.cm` (Auto-école), `m.atangana@yibolo.cm` (équipe YIBOLO, super administratrice ; aussi `p.essomba@yibolo.cm`, `c.fouda@yibolo.cm`), mot de passe `yibolo2026`.
+Comptes de démo : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm` (École – IPES), `contact@cfp-btp.cm` (École – CFP), `contact@langues.cm` (École – Autre), `contact@conduiteplus.cm` (Auto-école), `contact@scd.cm` (Entreprise validée), `contact@agrisud.cm` (Entreprise en attente de validation), `m.atangana@yibolo.cm` (équipe YIBOLO, super administratrice ; aussi `p.essomba@yibolo.cm`, `c.fouda@yibolo.cm`), mot de passe `yibolo2026`.
 
 ## Repères dans le code
 - `src/app/` : la coquille (routes, cadres `layouts/`, styles, `erreursGlobales.ts`).
-- `src/modules/<univers>/<partie>/` : `pages/`, `components/`, `hooks/`, `locales/` et la logique de la partie. `ecole/` (etablissements, auto-ecoles, avis, espace-pro), `compte/` (auth, mon-espace, favoris), `communaute/` (accueil), `admin/` (administration YIBOLO, `/admin`), `pages/` (aide, conditions), `landing/`, `design-system/` (développement).
+- `src/modules/<univers>/<partie>/` : `pages/`, `components/`, `hooks/`, `locales/` et la logique de la partie. `ecole/` (etablissements, auto-ecoles, avis, espace-pro), `compte/` (auth, mon-espace, favoris), `communaute/` (accueil), `emploi/` (espace-entreprise), `admin/` (administration YIBOLO, `/admin`), `pages/` (aide, conditions), `landing/`, `design-system/` (développement).
 - Pages **masquées** (2026-11-25, code gardé sans adresse) : préinscription, inscription en auto-école, Mon espace.
 - `src/shared/` : `shadcn/` (briques), `blocs/` (chargement, squelettes, états, formulaire, logo, cadres), `ui/` (liens `Lien`, `LienActif` ; le reste sert aux pages masquées), `forms/` (`ChampsLieu`, accords), `errors/`, `hooks/`, `locales/`, `utils/` (dont `dates.ts`, date-fns, et `telephone.ts`, libphonenumber-js), `types.ts`. **`shared/` n'importe jamais `app/` ni `modules/`.**
 - `src/api/` : `queryClient.ts` (erreurs globales), `client.ts` (axios), `generated/` (Orval, plus tard).

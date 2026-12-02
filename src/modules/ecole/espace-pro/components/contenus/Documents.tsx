@@ -13,7 +13,7 @@ import { Progress } from '@/shared/shadcn/progress'
 import { cn } from '@/shared/utils/cn'
 import { lireFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import type { DocumentPro } from '@/shared/types'
-import { CartePro, MenuPlus, VignetteFichier } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { CartePro, MenuPlus, VignetteFichier } from '@/shared/blocs/BlocsPro'
 import { dateDuJour, decoupeFichier } from '@/modules/ecole/espace-pro/proData'
 import { Pastille, type TonPastille } from '@/shared/blocs/Rangees'
 

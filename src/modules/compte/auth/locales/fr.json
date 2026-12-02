@@ -192,6 +192,32 @@
       "gerant": "Gérant / Gérante",
       "secretaire": "Secrétaire",
       "autre": "Autre"
+    },
+    "entreprise": {
+      "nom": "Raison sociale",
+      "nomExemple": "Ex. : Société Camerounaise de Distribution",
+      "sigleExemple": "Ex. : SCD",
+      "secteur": "Secteur d’activité",
+      "choisirSecteur": "Choisir un secteur",
+      "taille": "Taille de l’entreprise",
+      "choisirTaille": "Nombre d’employés",
+      "emailExemple": "contact@entreprise.cm",
+      "lieu": "Localisation du siège",
+      "documentsTitre": "Documents de votre entreprise",
+      "rccmTitre": "Registre du commerce",
+      "rccmAide": "L’immatriculation de votre entreprise au Registre du Commerce et du Crédit Mobilier (RCCM).",
+      "rccm": "Numéro RCCM",
+      "rccmExemple": "Ex. : RC/DLA/2024/B/1234",
+      "dateRccm": "Date d’immatriculation",
+      "extrait": "Extrait du RCCM",
+      "creee": "Votre compte est créé. YIBOLO vérifie vos documents avant que vous puissiez publier vos offres.",
+      "erreurs": {
+        "secteur": "Choisissez votre secteur d’activité.",
+        "taille": "Indiquez la taille de votre entreprise.",
+        "rccm": "Indiquez votre numéro RCCM.",
+        "dateRccm": "Indiquez la date d’immatriculation.",
+        "extrait": "Joignez l’extrait du RCCM."
+      }
     }
   },
   "otp": {

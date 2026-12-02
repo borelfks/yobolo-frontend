@@ -5,25 +5,26 @@ import { Trans, useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { ArrowLeft, ShieldCheck } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { CadreAuth, CarteAuth } from '@/app/layouts/AuthLayout'
 import { data } from '@/data'
-import { useComptes, useDecoupage } from '@/data/hooks'
+import { useComptes, useDecoupage, useSecteursActivite } from '@/data/hooks'
 import { ETAPES, FONCTIONS, PAR_TYPE, typeDuCompte, type Etape, type Profil, type TypeEtablissement } from '@/modules/compte/auth/authInscription'
 import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/telephone'
 import { ChoixProfil, ChoixTypeEtablissement, NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscription'
+import { DocumentsEcole } from '@/modules/compte/auth/components/DocumentsEcole'
+import { DocumentsEntreprise } from '@/modules/compte/auth/components/DocumentsEntreprise'
+import { creerEntreprise, creerEtablissement } from '@/modules/compte/auth/inscriptionOrganisation'
 import { TitreAuth } from '@/modules/compte/auth/components/TitreAuth'
 import { VerificationCode } from '@/modules/compte/auth/components/VerificationCode'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, Encadre, JaugeMotDePasse, ListeDeroulante, PieceAJoindre } from '@/shared/blocs/Formulaire'
-import { ListeAccords } from '@/shared/forms/Accords'
+import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, JaugeMotDePasse, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { Button } from '@/shared/shadcn/button'
 import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Lien } from '@/shared/ui/Lien'
-import type { Compte, Lieu } from '@/shared/types'
-import { accordVide, enregistrerAccord, erreursAccord, NATURES, schemaAccord, type AccordSaisi } from '@/shared/utils/accords'
-import { lireFichier, tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import type { Compte, Lieu, TailleEntreprise } from '@/shared/types'
+import { FONCTIONS_ENTREPRISE, TAILLES_ENTREPRISE } from '@/shared/utils/emploi'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { normaliserIdentifiant, protegerMotDePasse } from '@/shared/utils/motDePasse'
 import { CIVILITES, NATIONALITES } from '@/shared/utils/personne'
@@ -32,10 +33,11 @@ import { ROUTES } from '@/shared/utils/routes'
 const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 
 /**
- * Créer un compte (planches « Personne physique » 1 à 4 et « École » 2 à 4) :
- * Profil → Vous → Votre accès → Code, ou Profil → Infos → Code → Documents.
- * Le compte est enregistré dès l'envoi du code (numéro à confirmer) ; l'école
- * entre ensuite dans son espace sans validation par YIBOLO.
+ * Créer un compte (planches « Personne physique » 1 à 4, « École » 2 à 4 et
+ * « Entreprise ») : Profil → Vous → Votre accès → Code, ou Profil → Infos →
+ * Code → Documents. Le compte est enregistré dès l'envoi du code (numéro à
+ * confirmer) ; l'école entre ensuite dans son espace sans validation, une
+ * entreprise aussi, mais ne publie qu'une fois validée par YIBOLO.
  */
 export function Inscription() {
   const { t } = useTranslation('auth')
@@ -45,7 +47,9 @@ export function Inscription() {
   // Une école dont le numéro vient d'être confirmé à la connexion reprend ici, à l'étape des pièces.
   const reprise = (useLocation().state as { reprise?: string } | null)?.reprise
   const [brouillon, setBrouillon] = useState<Compte | null>(() => comptes.find((c) => c.id === reprise) ?? null)
-  const [profil, setProfil] = useState<Profil>(brouillon ? 'ecole' : 'personne')
+  const [profil, setProfil] = useState<Profil>(brouillon ? (brouillon.role === 'entreprise' ? 'entreprise' : 'ecole') : 'personne')
+  const entreprise = profil === 'entreprise'
+  const secteurs = useSecteursActivite()
   const [typeEtab, setTypeEtab] = useState<TypeEtablissement>(typeDuCompte(brouillon?.typeEtablissement))
   const [etape, setEtape] = useState<Etape>(brouillon ? 'verification' : 'profil')
   const { signIn } = useSession()
@@ -113,11 +117,15 @@ export function Inscription() {
           arrondissement: z.string().min(1, tc('geographie.erreurs.arrondissement')),
           quartier: z.string().trim().min(1, tc('geographie.erreurs.quartier')),
           adresse: z.string().trim(),
+          secteur: z.string(),
+          taille: z.string(),
           motDePasse: z.string().min(8, t('inscription.errors.passwordLength')),
           confirmation: z.string(),
         })
-        .refine((v) => v.motDePasse === v.confirmation, { path: ['confirmation'], message: t('inscription.errors.passwordMatch') }),
-    [t, tc],
+        .refine((v) => v.motDePasse === v.confirmation, { path: ['confirmation'], message: t('inscription.errors.passwordMatch') })
+        .refine((v) => !entreprise || !!v.secteur, { path: ['secteur'], message: t('inscription.entreprise.erreurs.secteur') })
+        .refine((v) => !entreprise || !!v.taille, { path: ['taille'], message: t('inscription.entreprise.erreurs.taille') }),
+    [t, tc, entreprise],
   )
   const { register: registerE, watch: watchE, getValues: getE, setError: errorE, handleSubmit: handleSubmitE, formState: etatE, setValue: setE } = useForm({
     resolver: zodResolver(schemaEcole),
@@ -136,30 +144,12 @@ export function Inscription() {
       arrondissement: brouillon?.arrondissement ?? '',
       quartier: brouillon?.quartier ?? '',
       adresse: brouillon?.adresse ?? '',
+      secteur: brouillon?.secteur ?? '',
+      taille: brouillon?.taille ?? '',
       motDePasse: '',
       confirmation: '',
     },
   })
-
-  /* --- École : « Documents » (au moins un accord de création et un d'ouverture, NIU et son certificat) --- */
-  const schemaDocuments = useMemo(
-    () =>
-      z.object({
-        creation: z.array(schemaAccord(tc)).min(1),
-        ouverture: z.array(schemaAccord(tc)).min(1),
-        niu: z.string().trim().min(1, t('inscription.verification.errors.niu')),
-        certificat: z
-          .custom<File | null>((v) => v instanceof File, t('inscription.verification.errors.certificat'))
-          .refine((f) => !f || f.size <= TAILLE_MAX_DOCUMENT, tc('accords.erreurs.tropLourd')),
-      }),
-    [t, tc],
-  )
-  const { register: registerD, watch: watchD, setValue: setD, handleSubmit: handleSubmitD, formState: etatD } = useForm({
-    resolver: zodResolver(schemaDocuments),
-    defaultValues: { creation: [accordVide(reglesType.autorite)], ouverture: [accordVide(reglesType.autorite)], niu: '', certificat: null as File | null },
-  })
-  const accordsSaisis = { creation: watchD('creation'), ouverture: watchD('ouverture') }
-  const certificat = watchD('certificat')
 
   // Le lieu (contrôlé) écrit dans le formulaire du profil choisi.
   const lieuPersonne: Lieu = { region: watchP('region'), departement: watchP('departement'), arrondissement: watchP('arrondissement'), quartier: watchP('quartier') }
@@ -208,7 +198,7 @@ export function Inscription() {
     }
   }
 
-  /** École, « Recevoir le code » : le compte est enregistré, numéro à confirmer. */
+  /** École ou entreprise, « Recevoir le code » : le compte est enregistré, numéro à confirmer. */
   const enregistrerEcole = async () => {
     const v = getE()
     setEnvoi(true)
@@ -216,12 +206,11 @@ export function Inscription() {
       await enregistrerBrouillon({
         identifiant: v.email.trim(),
         telephone: formaterNumero(v.telephone),
-        role: reglesType.role,
+        ...(entreprise
+          ? { role: 'entreprise' as const, subtitle: 'Entreprise', home: ROUTES.accueil, secteur: v.secteur, taille: v.taille as TailleEntreprise }
+          : { role: reglesType.role, subtitle: 'Administrateur', home: ROUTES.pro.root, typeEtablissement: reglesType.type }),
         name: v.nom.trim(),
-        subtitle: 'Administrateur',
         avatar: '',
-        home: ROUTES.pro.root,
-        typeEtablissement: reglesType.type,
         sigle: v.sigle,
         responsable: v.responsable,
         fonction: v.fonction,
@@ -236,8 +225,6 @@ export function Inscription() {
         statut: 'Validé',
         motDePasse: await protegerMotDePasse(v.motDePasse),
       })
-      // Les accords encore vides proposent l'autorité du type choisi.
-      for (const n of NATURES) setD(n, watchD(n).map((a) => (a.numero || a.fichier ? a : accordVide(reglesType.autorite))))
       setEtape('code')
     } catch {
       toast.error(t('inscription.errors.saveFailed'))
@@ -264,46 +251,19 @@ export function Inscription() {
     navigate({ href: ROUTES.accueil })
   }
 
-  /** École, « Créer mon compte » : l'établissement est enregistré et rattaché ; l'école entre dans son espace (pas de validation). */
-  const soumettreEcole = async (documents: { creation: AccordSaisi[]; ouverture: AccordSaisi[]; niu: string; certificat: File | null }) => {
+  /**
+   * « Créer mon compte » d'une organisation : l'école (sans validation) ou
+   * l'entreprise (« En attente » de validation par YIBOLO) est enregistrée,
+   * le compte y est rattaché et connecté.
+   */
+  const terminer = async (creer: (b: Compte) => Promise<Compte>, message: (c: Compte) => string, vers: string) => {
     if (!brouillon) return
     setEnvoi(true)
     try {
-      const etablissement = await data.create(
-        'etablissements',
-        {
-          nom: brouillon.name,
-          sigle: brouillon.sigle ?? '',
-          type: brouillon.typeEtablissement ?? 'IPES',
-          region: brouillon.region ?? '',
-          departement: brouillon.departement,
-          arrondissement: brouillon.arrondissement,
-          ville: brouillon.ville ?? '',
-          quartier: brouillon.quartier ?? '',
-          adresse: brouillon.adresse || undefined,
-          note: 0,
-          avis: 0,
-          image: '/images/maquette/ecoles-hero.jpg',
-          filieres: [],
-          formations: 0,
-          description: '',
-          telephone: brouillon.telephone,
-          email: brouillon.identifiant,
-          rentree: '',
-          niu: documents.niu.trim(),
-        },
-        'etablissement',
-      )
-      for (const nature of NATURES) for (const accord of documents[nature]) await enregistrerAccord(etablissement.id, nature, accord)
-      const c = documents.certificat
-      if (c) {
-        const fichier = await data.create('fichiers', { nom: c.name, type: c.type, taille: c.size, dataUrl: await lireFichier(c) }, 'fichier')
-        await data.create('piecesEtablissement', { etablissementId: etablissement.id, cle: 'niu', nom: c.name, taille: tailleFichier(c.size), statut: 'Validé', fichierId: fichier.id }, 'piece')
-      }
-      const rattache = (await data.update('comptes', brouillon.id, { ecoleId: etablissement.id })) ?? { ...brouillon, ecoleId: etablissement.id }
+      const rattache = await creer(brouillon)
       signIn(rattache)
-      toast.success(t('connexion.welcome', { name: rattache.name }))
-      navigate({ href: ROUTES.accueil })
+      toast.success(message(rattache))
+      navigate({ href: vers })
     } catch {
       toast.error(t('inscription.errors.saveFailed'))
     } finally {
@@ -314,7 +274,7 @@ export function Inscription() {
   const ep = etatP.errors
   const ee = etatE.errors
   const precedente = rang > 0 ? () => setEtape(etapes[rang - 1]!) : undefined
-  const textes = etape === 'verification' ? { titre: t('inscription.verification.title', { profile: t(`inscription.types.${typeEtab}.nom`) }), texte: t('inscription.verification.text') } : { titre: t(`inscription.titres.${etape}.titre`), texte: t(`inscription.titres.${etape}.texte`) }
+  const textes = etape === 'verification' ? { titre: entreprise ? t('inscription.entreprise.documentsTitre') : t('inscription.verification.title', { profile: t(`inscription.types.${typeEtab}.nom`) }), texte: t('inscription.verification.text') } : { titre: t(`inscription.titres.${etape}.titre`), texte: t(`inscription.titres.${etape}.texte`) }
 
   return (
     <CadreAuth texte={tl('authLayout.dejaCompte')}>
@@ -429,15 +389,41 @@ export function Inscription() {
               void enregistrerEcole()
             })}
           >
-            <ChoixTypeEtablissement valeur={typeEtab} onChange={setTypeEtab} />
+            {!entreprise && <ChoixTypeEtablissement valeur={typeEtab} onChange={setTypeEtab} />}
             <div className="grid gap-3.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-              <Champ id="insc-etab" label={t('inscription.infos.fields.nom')} erreur={ee.nom?.message}>
-                <ChampTexte id="insc-etab" placeholder={t(typeEtab === 'auto' ? 'inscription.infos.exemples.nomAuto' : 'inscription.infos.exemples.nom')} aria-invalid={!!ee.nom || undefined} {...registerE('nom')} />
+              <Champ id="insc-etab" label={entreprise ? t('inscription.entreprise.nom') : t('inscription.infos.fields.nom')} requis={entreprise} erreur={ee.nom?.message}>
+                <ChampTexte id="insc-etab" placeholder={entreprise ? t('inscription.entreprise.nomExemple') : t(typeEtab === 'auto' ? 'inscription.infos.exemples.nomAuto' : 'inscription.infos.exemples.nom')} aria-invalid={!!ee.nom || undefined} {...registerE('nom')} />
               </Champ>
               <Champ id="insc-sigle" label={t('inscription.infos.fields.sigle')}>
-                <ChampTexte id="insc-sigle" placeholder={t('inscription.infos.exemples.sigle')} {...registerE('sigle')} />
+                <ChampTexte id="insc-sigle" placeholder={entreprise ? t('inscription.entreprise.sigleExemple') : t('inscription.infos.exemples.sigle')} {...registerE('sigle')} />
               </Champ>
             </div>
+            {entreprise && (
+              <div className="grid items-start gap-3.5 sm:grid-cols-2">
+                <Champ id="insc-secteur" label={t('inscription.entreprise.secteur')} requis erreur={ee.secteur?.message}>
+                  <ListeDeroulante
+                    id="insc-secteur"
+                    grand
+                    valeur={watchE('secteur')}
+                    onChange={(v) => setE('secteur', v, { shouldValidate: etatE.isSubmitted })}
+                    placeholder={t('inscription.entreprise.choisirSecteur')}
+                    invalide={!!ee.secteur}
+                    options={secteurs.map((s) => ({ value: s.id, label: s.nom }))}
+                  />
+                </Champ>
+                <Champ id="insc-taille" label={t('inscription.entreprise.taille')} requis erreur={ee.taille?.message}>
+                  <ListeDeroulante
+                    id="insc-taille"
+                    grand
+                    valeur={watchE('taille')}
+                    onChange={(v) => setE('taille', v, { shouldValidate: etatE.isSubmitted })}
+                    placeholder={t('inscription.entreprise.choisirTaille')}
+                    invalide={!!ee.taille}
+                    options={TAILLES_ENTREPRISE.map((k) => ({ value: k, label: tc(`emploi.tailles.${k}`) }))}
+                  />
+                </Champ>
+              </div>
+            )}
             <div className="grid gap-3.5 sm:grid-cols-2">
               <Champ id="insc-responsable" label={t('inscription.infos.fields.responsable')}>
                 <ChampTexte id="insc-responsable" placeholder={t('inscription.infos.exemples.responsable')} {...registerE('responsable')} />
@@ -449,7 +435,7 @@ export function Inscription() {
                   valeur={watchE('fonction')}
                   onChange={(v) => setE('fonction', v)}
                   placeholder={t('inscription.infos.choisirFonction')}
-                  options={FONCTIONS.map((f) => ({ value: f, label: t(`inscription.fonctions.${f}`) }))}
+                  options={entreprise ? FONCTIONS_ENTREPRISE.map((f) => ({ value: f, label: tc(`emploi.fonctions.${f}`) })) : FONCTIONS.map((f) => ({ value: f, label: t(`inscription.fonctions.${f}`) }))}
                 />
               </Champ>
             </div>
@@ -459,11 +445,11 @@ export function Inscription() {
                 <CaseACocher className="mt-1" label={t('inscription.champs.whatsapp')} checked={watchE('whatsapp')} onCheckedChange={(v) => setE('whatsapp', v === true)} />
               </Champ>
               <Champ id="insc-etab-email" label={t('inscription.infos.fields.email')} erreur={ee.email?.message}>
-                <ChampTexte id="insc-etab-email" type="email" autoComplete="email" placeholder={t('inscription.infos.exemples.email')} aria-invalid={!!ee.email || undefined} {...registerE('email')} />
+                <ChampTexte id="insc-etab-email" type="email" autoComplete="email" placeholder={entreprise ? t('inscription.entreprise.emailExemple') : t('inscription.infos.exemples.email')} aria-invalid={!!ee.email || undefined} {...registerE('email')} />
               </Champ>
             </div>
             <div className="flex flex-col gap-2.5">
-              <ChampsLieu grand titre={t('inscription.champs.lieu')} valeur={lieuEcole} onChange={(l) => changerLieu('ecole', l)} erreurs={erreursLieu(ee)} />
+              <ChampsLieu grand titre={entreprise ? t('inscription.entreprise.lieu') : t('inscription.champs.lieu')} valeur={lieuEcole} onChange={(l) => changerLieu('ecole', l)} erreurs={erreursLieu(ee)} />
               <Champ id="insc-adresse" label={t('inscription.infos.fields.adresse')}>
                 <ChampTexte id="insc-adresse" placeholder={t('inscription.infos.exemples.adresse')} {...registerE('adresse')} />
               </Champ>
@@ -484,45 +470,13 @@ export function Inscription() {
         {/* --- Code reçu sur le téléphone (OTP) --- */}
         {etape === 'code' && <VerificationCode telephone={formaterNumero(profil === 'personne' ? getP('telephone') : getE('telephone'))} onVerifie={numeroConfirme} />}
 
-        {/* --- École : « Documents » --- */}
-        {etape === 'verification' && (
-          <form noValidate onSubmit={(ev) => void handleSubmitD(soumettreEcole)(ev)} className="flex flex-col gap-5">
-            <div className="flex flex-col gap-3.5">
-              {NATURES.map((n, k) => (
-                <ListeAccords
-                  key={n}
-                  nature={n}
-                  grand
-                  className={k ? 'border-t border-border pt-3.5' : undefined}
-                  autoriteParDefaut={reglesType.autorite}
-                  exempleNumero={t(`inscription.verification.exemples.${reglesType.exemple}`)}
-                  saisis={accordsSaisis[n]}
-                  onChange={(liste) => setD(n, liste, { shouldValidate: etatD.isSubmitted })}
-                  erreurs={(i) => erreursAccord(etatD.errors[n]?.[i])}
-                />
-              ))}
-              <section className="flex flex-col gap-2.5 border-t border-border pt-3.5" aria-labelledby="titre-niu">
-                <h3 id="titre-niu" className="text-base font-bold text-foreground">
-                  {t('inscription.verification.niuTitle')}
-                </h3>
-                <Champ id="insc-niu" label={t('inscription.verification.niu')} requis erreur={etatD.errors.niu?.message}>
-                  <ChampTexte id="insc-niu" placeholder={t('inscription.verification.niuExample')} aria-invalid={!!etatD.errors.niu || undefined} {...registerD('niu')} />
-                </Champ>
-                <PieceAJoindre
-                  titre={t('inscription.verification.certificat')}
-                  aide={tc('accords.champs.formats')}
-                  nomFichier={certificat ? `${certificat.name} · ${tailleFichier(certificat.size)}` : undefined}
-                  erreur={etatD.errors.certificat?.message}
-                  onFichier={(f) => setD('certificat', f, { shouldValidate: etatD.isSubmitted })}
-                />
-              </section>
-              <Encadre ton="succes" icone={ShieldCheck}>
-                {t('inscription.verification.confidential')}
-              </Encadre>
-            </div>
-            <NavigationEtapes onRetour={() => setEtape('infos')} suivant={t('inscription.verification.submit')} fleche={false} envoi={envoi} />
-          </form>
-        )}
+        {/* --- École ou entreprise : « Documents » --- */}
+        {etape === 'verification' &&
+          (entreprise ? (
+            <DocumentsEntreprise envoi={envoi} onRetour={() => setEtape('infos')} onValider={(d) => void terminer((b) => creerEntreprise(b, d), () => t('inscription.entreprise.creee'), ROUTES.entreprise.root)} />
+          ) : (
+            <DocumentsEcole typeEtab={typeEtab} envoi={envoi} onRetour={() => setEtape('infos')} onValider={(d) => void terminer((b) => creerEtablissement(b, d), (c) => t('connexion.welcome', { name: c.name }), ROUTES.accueil)} />
+          ))}
       </CarteAuth>
     </CadreAuth>
   )

@@ -1,0 +1,143 @@
+import { useTranslation } from 'react-i18next'
+import { Briefcase, Building2, ClockAlert, Plus, UserCheck, Users } from 'lucide-react'
+import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
+import { ActionsRapides, CarteAFaire, CarteCompletude, type Tache } from '@/shared/blocs/BlocsTableau'
+import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
+import { MessagePage } from '@/shared/blocs/Etats'
+import { Initiales, Rangee } from '@/shared/blocs/Rangees'
+import { Button } from '@/shared/shadcn/button'
+import { Lien } from '@/shared/ui/Lien'
+import { dateRelative, formaterDate } from '@/shared/utils/dates'
+import { etatOffre, joursRestants } from '@/shared/utils/emploi'
+import { initials, num } from '@/shared/utils/format'
+import { ROUTES } from '@/shared/utils/routes'
+import { parseISO } from 'date-fns'
+import { ApercuEntreprise, BadgeCandidature } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
+import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
+import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
+
+/**
+ * Tableau de bord de l'espace entreprise (canevas « Entreprise › Tableau de
+ * bord ») : statut de validation, chiffres, « À faire », dernières
+ * candidatures, complétude ; à droite, l'entreprise et les actions rapides.
+ */
+export function TableauEntreprise() {
+  return (
+    <ChargementDonnees fallback={<SquelettePro cartes={4} colonne />}>
+      <Tableau />
+    </ChargementDonnees>
+  )
+}
+
+function Tableau() {
+  const { t } = useTranslation('entreprise', { keyPrefix: 'tableau' })
+  const { t: tc } = useTranslation()
+  const { entreprise, offres, candidatures, secteur, aujourdhui, peutPublier } = useMonEntreprise()
+  if (!entreprise) return <MessagePage type="404" />
+
+  const etats = offres.map((o) => ({ o, etat: etatOffre(o, aujourdhui) }))
+  const enLigne = etats.filter((x) => x.etat !== 'fermee')
+  const bientot = etats.filter((x) => x.etat === 'bientot')
+  const nouvelles = candidatures.filter((c) => c.statut === 'nouvelle')
+  const retenues = candidatures.filter((c) => c.statut === 'retenue')
+  const titreOffre = (id: string) => offres.find((o) => o.id === id)?.titre ?? '—'
+
+  const chiffres: Chiffre[] = [
+    { nom: t('chiffres.enLigne'), valeur: num(enLigne.length), detail: bientot.length ? t('chiffres.bientot', { count: bientot.length }) : t('chiffres.aucuneBientot'), to: ROUTES.entreprise.offres },
+    { nom: t('chiffres.candidatures'), valeur: num(candidatures.length), detail: t('chiffres.nouvelles', { count: nouvelles.length }), to: ROUTES.entreprise.candidatures() },
+    { nom: t('chiffres.aExaminer'), valeur: num(nouvelles.length), detail: t('chiffres.aExaminerDetail'), to: ROUTES.entreprise.candidatures() },
+    { nom: t('chiffres.retenus'), valeur: num(retenues.length), detail: t('chiffres.retenusDetail', { count: new Set(retenues.map((c) => c.offreId)).size }), to: ROUTES.entreprise.candidatures() },
+  ]
+
+  // Ce qui attend l'entreprise, calculé à partir de la base.
+  const profilComplet = !!entreprise.logo && !!entreprise.presentation
+  const taches: Tache[] = []
+  if (nouvelles.length > 0) {
+    const titres = [...new Set(nouvelles.map((c) => titreOffre(c.offreId)))].map((x) => `« ${x} »`)
+    taches.push({ id: 'candidatures', icone: Users, ton: 'violet', titre: t('aFaire.candidatures.titre', { count: nouvelles.length }), texte: t('aFaire.candidatures.texte', { offres: titres.join(', ') }), action: t('aFaire.candidatures.action'), to: ROUTES.entreprise.candidatures(), principale: true })
+  }
+  for (const { o } of bientot) {
+    taches.push({ id: `bientot-${o.id}`, icone: ClockAlert, ton: 'ambre', titre: t('aFaire.bientot.titre', { offre: o.titre, count: joursRestants(o, aujourdhui) }), texte: t('aFaire.bientot.texte', { date: formaterDate(parseISO(o.dateLimite), 'abregee') }), action: t('aFaire.bientot.action'), to: ROUTES.entreprise.modifierOffre(o.id) })
+  }
+  if (peutPublier && offres.length === 0) {
+    taches.push({ id: 'premiere', icone: Briefcase, ton: 'bleu', titre: t('aFaire.premiere.titre'), texte: t('aFaire.premiere.texte'), action: t('aFaire.premiere.action'), to: ROUTES.entreprise.nouvelleOffre, principale: true })
+  }
+  if (!profilComplet) {
+    taches.push({ id: 'profil', icone: Building2, ton: 'bleu', titre: t('aFaire.profil.titre'), texte: t('aFaire.profil.texte'), action: t('aFaire.profil.action'), to: ROUTES.entreprise.profil() })
+  }
+
+  // La complétude du profil : chaque étape, dans l'ordre, et où la terminer.
+  const etapes = [
+    { id: 'profil', faite: !!entreprise.secteur && !!entreprise.taille, vers: ROUTES.entreprise.profil() },
+    { id: 'logo', faite: !!entreprise.logo, vers: ROUTES.entreprise.profil() },
+    { id: 'presentation', faite: !!entreprise.presentation, vers: ROUTES.entreprise.profil() },
+    { id: 'coordonnees', faite: !!entreprise.adresse && !!entreprise.responsable, vers: ROUTES.entreprise.profil('coordonnees') },
+    { id: 'offre', faite: offres.length > 0, vers: ROUTES.entreprise.nouvelleOffre },
+  ] as const
+  const restantes = etapes.filter((e) => !e.faite)
+  const prochaine = restantes[0]
+
+  return (
+    <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-6">
+      <div className="flex min-w-0 flex-col gap-2">
+        <BandeauValidation entreprise={entreprise} />
+        <CartePro>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-1">
+              <h1 className="text-titre-sm font-extrabold tracking-[-0.01em] text-foreground lg:text-2xl">{t('titre')}</h1>
+              <p className="text-sm text-muted-foreground">{t('sousTitre')}</p>
+            </div>
+            {peutPublier && (
+              <Button asChild className="max-lg:w-full">
+                <Lien to={ROUTES.entreprise.nouvelleOffre}>{t('publier')}</Lien>
+              </Button>
+            )}
+          </div>
+          <BandeauChiffres colonnes={4} colonnesMobile={2} chiffres={chiffres} />
+        </CartePro>
+        <CarteAFaire taches={taches} />
+        <CartePro
+          titre={t('dernieres.titre')}
+          action={
+            candidatures.length > 0 && (
+              <Button asChild variant="link">
+                <Lien to={ROUTES.entreprise.candidatures()}>{t('dernieres.toutVoir')}</Lien>
+              </Button>
+            )
+          }
+        >
+          {candidatures.length === 0 ? (
+            <p className="border-t border-border pt-3.5 text-sm text-muted-foreground">{t('dernieres.vide')}</p>
+          ) : (
+            <ul>
+              {candidatures.slice(0, 3).map((c) => (
+                <li key={c.id}>
+                  <Rangee debut={<Initiales texte={initials(c.nom)} taille="moyenne" />} titre={c.nom} detail={t('ilYA', { offre: titreOffre(c.offreId), quand: dateRelative(c.le) })} fin={<BadgeCandidature statut={c.statut} />} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </CartePro>
+        <CarteCompletude
+          texte={t('completude.texte')}
+          completude={Math.round(((etapes.length - restantes.length) / etapes.length) * 100)}
+          etapes={etapes.map((e) => ({ id: e.id, nom: t(`completude.etapes.${e.id}`), faite: e.faite }))}
+          prochaine={prochaine ? t(`completude.etapes.${prochaine.id}`) : undefined}
+          restantes={restantes.length}
+          versProchaine={prochaine && (prochaine.id !== 'offre' || peutPublier) ? prochaine.vers : undefined}
+        />
+      </div>
+      <aside className="flex min-w-0 flex-col gap-2 lg:sticky lg:top-[84px]">
+        <ApercuEntreprise entreprise={entreprise} secteur={secteur} taille={tc(`emploi.tailles.${entreprise.taille}`)} enLigne={enLigne.length} />
+        <ActionsRapides
+          items={[
+            ...(peutPublier ? [{ id: 'publier', icone: Plus, libelle: t('rapides.publier'), to: ROUTES.entreprise.nouvelleOffre }] : []),
+            { id: 'candidatures', icone: UserCheck, libelle: t('rapides.candidatures', { count: nouvelles.length }), to: ROUTES.entreprise.candidatures() },
+            { id: 'profil', icone: Building2, libelle: t('rapides.profil'), to: ROUTES.entreprise.profil() },
+            { id: 'offres', icone: Briefcase, libelle: t('rapides.offres'), to: ROUTES.entreprise.offres },
+          ]}
+        />
+      </aside>
+    </div>
+  )
+}

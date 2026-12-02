@@ -1,7 +1,5 @@
 {
   "commun": {
-    "espacePro": "Pro space",
-    "onglets": "Tabs",
     "conseil": "Tip",
     "verifie": "Verified institution",
     "note": "★ {{note}} ({{count}} reviews)",
@@ -74,10 +72,6 @@
       "sansSession": "No session planned"
     },
     "aFaire": {
-      "titre": "To do",
-      "nombre_one": "{{count}} action",
-      "nombre_other": "{{count}} actions",
-      "vide": "Everything is up to date: nothing to do for now.",
       "avis": {
         "titre_one": "{{count}} review awaits your reply",
         "titre_other": "{{count}} reviews await your reply",
@@ -104,10 +98,7 @@
       }
     },
     "completude": {
-      "titre": "Profile completeness",
       "texte": "Complete your page to make it appealing to applicants.",
-      "pourcent": "{{pct}}%",
-      "aria": "Profile completeness",
       "etapes": {
         "profile": "Profile",
         "trainings": "Programmes",
@@ -116,13 +107,7 @@
         "optimisation": "Optimisation",
         "permis": "Licences & prices",
         "planning": "Schedule"
-      },
-      "faite": "(done)",
-      "aFaire": "(to do)",
-      "reste_one": "<b>{{count}} step</b> left for a complete profile; next: {{etape}}.",
-      "reste_other": "<b>{{count}} steps</b> left for a complete profile; next: {{etape}}.",
-      "complet": "Your profile is complete.",
-      "finaliser": "Finish"
+      }
     },
     "infos": {
       "titre": "Information to manage",
@@ -179,7 +164,6 @@
       "session": "Next session on {{date}}"
     },
     "rapides": {
-      "titre": "Quick actions",
       "creer": "Create a programme",
       "medias": "Add photos / videos",
       "avis": "Reply to reviews ({{count}})",

@@ -1,0 +1,307 @@
+{
+  "validation": {
+    "attenteTitre": "Your account is being checked",
+    "attenteTexte": "The YIBOLO team is checking your documents. You can post offers as soon as your company is validated; you will be notified in the bell.",
+    "refuseeTitre": "Your registration was declined",
+    "refuseeTexte": "Reason: {{motif}}. Contact us from “Help and contact” to fix your file.",
+    "publicationBloquee": "You can post offers as soon as YIBOLO has validated your company."
+  },
+  "tableau": {
+    "titre": "Welcome to your company space",
+    "sousTitre": "Post your job offers and follow the applications received on YIBOLO.",
+    "publier": "+ Post an offer",
+    "chiffres": {
+      "enLigne": "Offers online",
+      "bientot_one": "{{count}} closing soon",
+      "bientot_other": "{{count}} closing soon",
+      "aucuneBientot": "None closing soon",
+      "candidatures": "Applications",
+      "nouvelles_one": "{{count}} new",
+      "nouvelles_other": "{{count}} new",
+      "aExaminer": "To review",
+      "aExaminerDetail": "New applications",
+      "retenus": "Shortlisted candidates",
+      "retenusDetail_one": "for {{count}} offer",
+      "retenusDetail_other": "for {{count}} offers"
+    },
+    "aFaire": {
+      "candidatures": {
+        "titre_one": "{{count}} application to review",
+        "titre_other": "{{count}} applications to review",
+        "texte": "Received for {{offres}}.",
+        "action": "Review"
+      },
+      "bientot": {
+        "titre_other": "“{{offre}}” closes in {{count}} days",
+        "titre_one": "“{{offre}}” closes tomorrow",
+        "titre_zero": "“{{offre}}” closes today",
+        "texte": "Deadline: {{date}}. Extend it if you are still looking.",
+        "action": "Extend"
+      },
+      "premiere": {
+        "titre": "Post your first offer",
+        "texte": "It will be visible straight away in the Jobs area.",
+        "action": "Post"
+      },
+      "profil": {
+        "titre": "Complete your company profile",
+        "texte": "A logo and a presentation build candidates’ trust.",
+        "action": "Complete"
+      }
+    },
+    "dernieres": {
+      "titre": "Latest applications",
+      "toutVoir": "See all",
+      "vide": "No applications yet."
+    },
+    "completude": {
+      "texte": "A complete profile builds candidates’ trust.",
+      "etapes": {
+        "profil": "Profile",
+        "logo": "Logo",
+        "presentation": "Presentation",
+        "coordonnees": "Contact details",
+        "offre": "First offer"
+      }
+    },
+    "apercu": {
+      "titre": "Your company",
+      "offres_one": "<b>{{count}} offer</b> online",
+      "offres_other": "<b>{{count}} offers</b> online"
+    },
+    "rapides": {
+      "publier": "Post an offer",
+      "candidatures": "See applications ({{count}})",
+      "profil": "Update the profile",
+      "offres": "Manage offers"
+    },
+    "ilYA": "{{offre}} · {{quand}}"
+  },
+  "profil": {
+    "titre": "Company profile",
+    "sousTitre": "This information is shown on each of your offers.",
+    "onglets": {
+      "infos": "General information",
+      "coordonnees": "Contact details",
+      "documents": "Documents"
+    },
+    "infos": {
+      "titre": "General information",
+      "changerLogo": "Change the logo",
+      "ajouterLogo": "Add a logo",
+      "logoAide": "Square JPG or PNG, 2 MB maximum.",
+      "logoTropLourd": "The logo is over 2 MB: choose a lighter image.",
+      "nom": "Company name",
+      "sigle": "Acronym",
+      "secteur": "Business sector",
+      "taille": "Company size",
+      "annee": "Year founded",
+      "anneeExemple": "E.g. 2008",
+      "site": "Website",
+      "siteExemple": "E.g. www.company.cm",
+      "presentation": "About the company",
+      "presentationExemple": "Your business, your teams, your locations…",
+      "presentationAide": "Shown on your offers. 1,000 characters maximum.",
+      "avantages": "Why join us",
+      "avantage": "Benefit {{n}}",
+      "retirerAvantage": "Remove benefit {{n}}",
+      "ajouterAvantage": "Add",
+      "avantageExemple": "E.g. Staff transport"
+    },
+    "coordonnees": {
+      "titre": "Contact details",
+      "responsable": "Manager’s name",
+      "fonction": "Position",
+      "choisirFonction": "Choose a position",
+      "telephone": "Phone",
+      "whatsapp": "This number is also our WhatsApp number",
+      "email": "Email",
+      "lieu": "Head office location",
+      "adresse": "Exact address",
+      "adresseExemple": "Street, building, floor, landmark"
+    },
+    "documents": {
+      "titre": "Company documents",
+      "texte": "The documents checked by YIBOLO. To change them, contact us from “Help and contact”.",
+      "rccm": "Trade register (RCCM)",
+      "rccmDetail": "No. {{numero}} · registered on {{date}}",
+      "niu": "Taxpayer number (NIU)",
+      "voir": "View the document",
+      "absent": "Document not attached"
+    },
+    "erreurs": {
+      "nom": "Enter the company name.",
+      "secteur": "Choose a sector.",
+      "annee": "Enter a 4-digit year.",
+      "presentation": "The presentation is 1,000 characters maximum.",
+      "email": "Enter a valid email.",
+      "telephone": "Enter a valid Cameroonian number (9 digits)."
+    },
+    "enregistre": "The company profile has been saved.",
+    "annuler": "Cancel",
+    "enregistrer": "Save changes"
+  },
+  "offres": {
+    "titre": "Manage job offers",
+    "sousTitre": "Post, edit, close or reopen your offers. An offer closes by itself on its deadline.",
+    "fil": "Job offers",
+    "publier": "+ Post an offer",
+    "liste": "Job offers",
+    "recherche": "Search an offer…",
+    "contrat": "Contract",
+    "tousContrats": "Contract: All",
+    "toutes": "All ({{count}})",
+    "enLigne": "Online ({{count}})",
+    "fermees": "Closed ({{count}})",
+    "colonnes": {
+      "offre": "Offer",
+      "contrat": "Contract",
+      "lieu": "Location",
+      "candidatures": "Applications",
+      "limite": "Deadline",
+      "statut": "Status"
+    },
+    "publiee": "Posted on {{date}}",
+    "postes_one": "{{count}} position",
+    "postes_other": "{{count}} positions",
+    "nouvelles_one": "({{count}} new)",
+    "nouvelles_other": "({{count}} new)",
+    "unite": "offers",
+    "videTitre": "No offers",
+    "videTexte": "Post your first offer: it will be visible straight away.",
+    "videRecherche": "No offer matches your search.",
+    "modifier": "Edit “{{offre}}”",
+    "plus": "More actions on “{{offre}}”",
+    "actions": {
+      "candidatures": "See applications",
+      "dupliquer": "Duplicate",
+      "fermer": "Close the offer",
+      "rouvrir": "Reopen the offer",
+      "supprimer": "Delete"
+    },
+    "fermee": "The offer “{{offre}}” is closed.",
+    "rouverte": "The offer “{{offre}}” is reopened.",
+    "rouvrirDateLimite": "The deadline has passed: extend it to reopen the offer.",
+    "supprimee": "The offer “{{offre}}” has been deleted.",
+    "confirmer": {
+      "titre": "Delete this offer?",
+      "texte": "“{{offre}}” and its {{count}} applications will be deleted. This cannot be undone.",
+      "annuler": "Cancel",
+      "supprimer": "Delete"
+    }
+  },
+  "edition": {
+    "titreNouvelle": "Post an offer",
+    "titreModifier": "Edit the offer",
+    "sousTitre": "Describe the position. The offer is posted straight away in the Jobs area.",
+    "introuvable": "This offer no longer exists.",
+    "poste": "The position",
+    "intitule": "Job title",
+    "intituleExemple": "E.g. Senior accountant",
+    "postes": "Number of positions",
+    "contrat": "Contract type",
+    "duree": "Duration (in months)",
+    "dureeExemple": "E.g. 6",
+    "mode": "Work mode",
+    "lieu": "Job location",
+    "lieuAide": "Suggested by default: the head office address.",
+    "salaire": "Monthly salary",
+    "salaireDe": "From",
+    "salaireA": "To",
+    "fcfa": "FCFA",
+    "salaireAide": "Leave blank to show “Salary negotiable”.",
+    "description": "Description",
+    "descriptionPoste": "Job description",
+    "descriptionExemple": "Present the position, the team and what you expect from the person hired.",
+    "missions": "Main duties",
+    "mission": "Duty {{n}}",
+    "retirerMission": "Remove duty {{n}}",
+    "missionExemple": "E.g. Prepare the annual financial statements",
+    "ajouter": "Add",
+    "profil": "Profile sought",
+    "niveau": "Education level",
+    "choisirNiveau": "Choose a level",
+    "experience": "Experience",
+    "choisirExperience": "Choose the experience",
+    "competences": "Skills",
+    "competence": "Skill {{n}}",
+    "retirerCompetence": "Remove skill {{n}}",
+    "competenceExemple": "E.g. SYSCOHADA",
+    "candidature": "Application",
+    "dateLimite": "Deadline",
+    "dateLimiteAide": "The offer closes by itself on this date.",
+    "pieces": "Documents requested from the candidate",
+    "cv": "CV",
+    "cvAide": "(always requested)",
+    "lettre": "Cover letter",
+    "diplomes": "Diplomas",
+    "conseilTitre": "Good to know",
+    "conseil": "Applications arrive in “Applications” and you are notified in the bell.",
+    "annuler": "Cancel",
+    "publier": "Post the offer",
+    "enregistrer": "Save changes",
+    "publiee": "Your offer “{{offre}}” is posted.",
+    "modifiee": "The offer “{{offre}}” has been saved.",
+    "erreurs": {
+      "titre": "Enter the job title.",
+      "postes": "Enter a number of positions (at least 1).",
+      "duree": "Enter a duration in months.",
+      "lieu": "Choose the region, division and subdivision.",
+      "salaire": "The maximum salary must be higher than the minimum.",
+      "description": "Describe the position (at least 30 characters).",
+      "niveau": "Choose an education level.",
+      "experience": "Choose the experience required.",
+      "dateLimite": "Choose a deadline in the future."
+    }
+  },
+  "candidatures": {
+    "titre": "Applications",
+    "sousTitre": "The applications received for your offers. The candidate is notified when you shortlist or decline their application.",
+    "liste": "Applications",
+    "recherche": "Search a candidate…",
+    "offre": "Offer",
+    "toutesOffres": "Offer: All",
+    "toutes": "All ({{count}})",
+    "nouvelles": "New ({{count}})",
+    "retenues": "Shortlisted ({{count}})",
+    "refusees": "Declined ({{count}})",
+    "colonnes": {
+      "candidat": "Candidate",
+      "offre": "Offer",
+      "recue": "Received",
+      "pieces": "Documents",
+      "statut": "Status"
+    },
+    "unite": "applications",
+    "videTitre": "No applications",
+    "videTexte": "Applications to your offers will arrive here.",
+    "videRecherche": "No application matches your search.",
+    "voir": "View the file",
+    "retenir": "Shortlist",
+    "refuser": "Decline",
+    "refuserAria": "Decline {{nom}}’s application",
+    "annuler": "Undo the decision",
+    "retenue": "{{nom}} is shortlisted: the candidate has been notified.",
+    "refusee": "{{nom}}’s application is declined: the candidate has been notified.",
+    "remise": "{{nom}}’s application is “New” again.",
+    "notification": {
+      "retenueTitre": "Your application is shortlisted",
+      "retenueTexte": "{{entreprise}} shortlisted your application for “{{offre}}”. The company will contact you.",
+      "refuseeTitre": "Reply to your application",
+      "refuseeTexte": "{{entreprise}} did not select your application for “{{offre}}”."
+    },
+    "dossier": {
+      "titre": "{{nom}}’s file",
+      "offre": "Offer",
+      "recue": "Received on",
+      "profil": "Profile",
+      "ville": "City",
+      "contact": "Contact",
+      "message": "Candidate’s message",
+      "pieces": "Attachments",
+      "ouvrir": "Open",
+      "nonJointe": "not attached",
+      "fermer": "Close"
+    }
+  }
+}

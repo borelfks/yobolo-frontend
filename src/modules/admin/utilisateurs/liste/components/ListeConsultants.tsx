@@ -58,27 +58,3 @@ export function ListeConsultants({ lignes, publient, publications }: { lignes: L
     />
   )
 }
-
-/** Utilisateurs › Entreprises : les comptes Entreprise ne sont pas encore ouverts. */
-export function ListeEntreprises() {
-  const { t } = useTranslation('admin-utilisateurs')
-  return (
-    <TableauDonnees
-      label={t('onglets.entreprises')}
-      donnees={[]}
-      colonnes={[{ id: 'entreprise', entete: t('entreprises.colonne'), largeur: '1fr', cellule: () => null }]}
-      getId={() => ''}
-      recherche={{ placeholder: t('entreprises.recherche'), texte: () => '' }}
-      vide={{
-        titre: t('entreprises.videTitre'),
-        texte: t('entreprises.videTexte'),
-        action: (
-          <Button asChild variant="secondary" size="md" className="mt-1">
-            <Link to="/admin/fonctionnalites">{t('entreprises.voirFonctionnalites')}</Link>
-          </Button>
-        ),
-      }}
-      unite={t('entreprises.unite')}
-    />
-  )
-}

@@ -58,3 +58,10 @@ export const InviterUtilisateur = page(() => import('@/modules/ecole/espace-pro/
  * ModifierInscription, DonnerAvis (remplacée par la fenêtre ModaleAvis),
  * MonEspace, DossierPreinscription, DossierInscription.
  */
+
+/* Espace entreprise (univers Emploi) */
+export const TableauEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/TableauEntreprise'), 'TableauEntreprise')
+export const ProfilEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/ProfilEntreprise'), 'ProfilEntreprise')
+export const OffresEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/OffresEntreprise'), 'OffresEntreprise')
+export const EditionOffre = page(() => import('@/modules/emploi/espace-entreprise/pages/EditionOffre'), 'EditionOffre')
+export const CandidaturesEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/CandidaturesEntreprise'), 'CandidaturesEntreprise')

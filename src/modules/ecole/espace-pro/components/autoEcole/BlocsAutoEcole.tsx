@@ -7,7 +7,7 @@ import type { PermisCode, SessionAutoEcole } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { demoDate } from '@/shared/utils/dates'
 import { sessionDays, sessionDuration, sessionHours } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
-import { MenuPlus, type ActionMenu } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { MenuPlus, type ActionMenu } from '@/shared/blocs/BlocsPro'
 
 /*
  * Les blocs de l'espace pro d'une auto-école : ses permis et ses prix

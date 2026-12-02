@@ -91,12 +91,31 @@
     "statistiques": "Statistiques",
     "deconnexion": "Se déconnecter",
     "rolePersonne": "Personne physique",
-    "roleEcole": "École – {{type}}"
+    "roleEcole": "École – {{type}}",
+    "roleEntreprise": "Entreprise",
+    "profilEntreprise": "Profil de l’entreprise",
+    "espaceEntreprise": "Mon espace entreprise",
+    "offres": "Offres d’emploi",
+    "candidatures": "Candidatures"
   },
   "pied": {
     "aideLegal": "Aide et légal",
     "aide": "Aide et contact",
     "conditions": "Conditions générales",
     "copyright": "© 2026 YIBOLO. Tous droits réservés."
+  },
+  "entreprise": {
+    "menuMobile": "Menu de l’espace entreprise",
+    "enAttente": "En attente de validation",
+    "validee": "Entreprise vérifiée",
+    "refusee": "Inscription refusée",
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "profilEntreprise": "Profil de l’entreprise",
+      "offres": "Offres d’emploi",
+      "gererOffres": "Gérer les offres",
+      "publierOffre": "Publier une offre",
+      "candidatures": "Candidatures"
+    }
   }
 }

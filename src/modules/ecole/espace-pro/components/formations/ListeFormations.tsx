@@ -7,7 +7,7 @@ import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import type { FormationPro } from '@/shared/types'
-import { MenuPlus, type ActionMenu } from '@/modules/ecole/espace-pro/components/BlocsPro'
+import { MenuPlus, type ActionMenu } from '@/shared/blocs/BlocsPro'
 
 /** Teinte de la pastille du diplôme. */
 const TONS: Record<string, string> = {

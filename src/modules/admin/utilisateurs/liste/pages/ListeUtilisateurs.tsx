@@ -11,7 +11,8 @@ import { AUJOURDHUI } from '@/shared/utils/periodes'
 import { useListeComptes } from '@/modules/admin/utilisateurs/hooks/useComptes'
 import { useMoment } from '@/modules/admin/utilisateurs/hooks/useMoment'
 import { CLE_TYPE, telechargerCsv, type OngletListe } from '@/modules/admin/utilisateurs/utilisateursRegles'
-import { ListeConsultants, ListeEntreprises } from '@/modules/admin/utilisateurs/liste/components/ListeConsultants'
+import { ListeConsultants } from '@/modules/admin/utilisateurs/liste/components/ListeConsultants'
+import { ListeEntreprises } from '@/modules/admin/utilisateurs/liste/components/ListeEntreprises'
 import { ListeAutoEcoles, ListeEcoles } from '@/modules/admin/utilisateurs/liste/components/ListeEtablissements'
 import { ListePersonnes } from '@/modules/admin/utilisateurs/liste/components/ListePersonnes'
 import { formaterDate } from '@/shared/utils/dates'
@@ -48,6 +49,8 @@ function Contenu() {
   const comptes = useListeComptes()
   const formations = useCollection('formations')
   const publications = useCollection('publications')
+  const entreprises = useCollection('entreprises')
+  const secteurs = useCollection('secteursActivite')
   const quand = useMoment()
   const moisEnCours = AUJOURDHUI.slice(0, 7)
   const ecoleIds = new Set(comptes.ecoles.map((e) => e.id))
@@ -59,7 +62,7 @@ function Contenu() {
     ecoles: comptes.ecoles.length,
     'auto-ecoles': comptes.autoEcoles.length,
     consultants: comptes.consultants.length,
-    entreprises: 0,
+    entreprises: entreprises.length,
   }
   const date = (d: string) => formaterDate(d, 'abregee')
 
@@ -83,7 +86,10 @@ function Contenu() {
         [t('consultants.colonnes.expert'), t('consultants.colonnes.domaine'), t('consultants.colonnes.ville'), t('consultants.colonnes.publications'), t('consultants.colonnes.statut')],
         ...comptes.consultants.map((x) => [x.nom, x.domaine, x.ville, String(x.publications), statut(x.statut)]),
       ],
-      entreprises: [[t('entreprises.colonne')]],
+      entreprises: [
+        [t('entreprises.colonne'), t('entreprises.colonnes.secteur'), t('entreprises.colonnes.ville'), t('csv.telephone'), t('entreprises.colonnes.inscrite'), t('entreprises.colonnes.statut')],
+        ...entreprises.map((e) => [e.nom, secteurs.find((s) => s.id === e.secteur)?.nom ?? '', e.ville, e.telephone, date(e.le), e.statut]),
+      ],
     }
     telechargerCsv(`yibolo-${actif}-${AUJOURDHUI}.csv`, lignes[actif])
   }

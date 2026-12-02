@@ -6,10 +6,10 @@ import type { Autorite } from '@/shared/utils/accords'
  * étapes, types d'établissement et ce qui en dépend.
  */
 
-/** Les profils, dans l'ordre du canevas ; Consultant et Entreprise sont « Bientôt disponible ». */
+/** Les profils, dans l'ordre du canevas ; Consultant est « Bientôt disponible ». */
 export const PROFILS = ['personne', 'ecole', 'consultant', 'entreprise'] as const
 export type Profil = (typeof PROFILS)[number]
-export const profilOuvert = (p: Profil) => p === 'personne' || p === 'ecole'
+export const profilOuvert = (p: Profil) => p !== 'consultant'
 
 export type Etape = 'profil' | 'vous' | 'acces' | 'infos' | 'code' | 'verification'
 export const ETAPES: Record<'personne' | 'ecole', Etape[]> = {
