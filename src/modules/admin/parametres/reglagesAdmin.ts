@@ -1,4 +1,4 @@
-import { data } from '@/modules/admin/donnees'
+import { majAdministrateur } from '@/modules/admin/equipe/equipeMembres'
 import type { ActiviteSecuriteAdmin, Administrateur, CanauxNotification, PreferencesAffichage } from '@/modules/admin/types'
 
 export type { CanauxNotification, PreferencesAffichage }
@@ -13,10 +13,12 @@ export const LIGNES_PAR_PAGE = [25, 10, 50, 100] as const
 export type ActiviteSecurite = ActiviteSecuriteAdmin
 
 /**
- * Les réglages propres à un administrateur, enregistrés sur sa ligne de la
- * table `administrateurs` (champs facultatifs, absents des données de départ).
+ * Les réglages propres à un administrateur, enregistrés sur son compte (champ
+ * `equipe` de la table `comptes`) (champs facultatifs, absents des données de départ).
  */
 export type ReglagesAdmin = {
+  motDePasse?: Administrateur['motDePasse']
+  doubleAuthentification?: boolean
   notifications?: Record<string, CanauxNotification>
   preferences?: PreferencesAffichage
   activiteSecurite?: ActiviteSecurite[]
@@ -48,7 +50,7 @@ export function canauxDe(a: Administrateur, sujet: string): CanauxNotification {
   return reglagesDe(a).notifications?.[sujet] ?? CANAUX_PAR_DEFAUT[sujet] ?? { email: false, sms: false }
 }
 
-/** Enregistre des réglages sur la ligne de l'administrateur. */
-export async function enregistrerReglages(id: string, reglages: ReglagesAdmin) {
-  await data.update('administrateurs', id, reglages)
+/** Enregistre des réglages sur le compte de l'administrateur. */
+export async function enregistrerReglages(a: Administrateur, reglages: ReglagesAdmin) {
+  await majAdministrateur(a, reglages)
 }

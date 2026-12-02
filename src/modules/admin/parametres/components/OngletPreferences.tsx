@@ -29,7 +29,7 @@ export function OngletPreferences({ moi }: { moi: Administrateur }) {
     e.preventDefault()
     setEnCours(true)
     try {
-      await enregistrerReglages(moi.id, { preferences: prefs })
+      await enregistrerReglages(moi, { preferences: prefs })
       toast.success(t('pied.succes'))
     } catch (err) {
       console.error(err)

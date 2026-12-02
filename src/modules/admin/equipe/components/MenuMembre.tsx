@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { MoreHorizontal } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { data } from '@/modules/admin/donnees'
+import { majAdministrateur, retirerAdministrateur } from '@/modules/admin/equipe/equipeMembres'
 import { ajouterAuJournal } from '@/modules/admin/journal'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Button } from '@/shared/shadcn/button'
@@ -38,19 +38,19 @@ export function MenuMembre({ membre: m, auteur }: { membre: Administrateur; aute
   const renvoyer = () => agir(async () => undefined, fr('journal.renvoi', { nom: m.nom }), 'amber', t('menu.renvoye', { nom: m.nom }))
   const changerRole = () => {
     const role = m.role === 'super' ? 'admin' : 'super'
-    return agir(() => data.update('administrateurs', m.id, { role }), fr('journal.role', { nom: m.nom, role: fr(`roles.${role}`).toLowerCase() }), 'blue', t('menu.roleChange', { nom: m.nom, role: t(`roles.${role}`).toLowerCase() }))
+    return agir(() => majAdministrateur(m, { role }), fr('journal.role', { nom: m.nom, role: fr(`roles.${role}`).toLowerCase() }), 'blue', t('menu.roleChange', { nom: m.nom, role: t(`roles.${role}`).toLowerCase() }))
   }
   const basculerStatut = () => {
     const actif = m.statut === 'Actif'
     return agir(
-      () => data.update('administrateurs', m.id, { statut: actif ? 'Désactivé' : 'Actif' }),
+      () => majAdministrateur(m, { statut: actif ? 'Désactivé' : 'Actif' }),
       fr(actif ? 'journal.desactive' : 'journal.reactive', { nom: m.nom }),
       actif ? 'red' : 'green',
       t(actif ? 'menu.desactive' : 'menu.reactive', { nom: m.nom }),
     )
   }
   const retirer = () =>
-    agir(() => data.remove('administrateurs', m.id), fr(invitation ? 'journal.annule' : 'journal.retire', { nom: m.nom }), 'red', t(invitation ? 'menu.annule' : 'menu.retire', { nom: m.nom }))
+    agir(() => retirerAdministrateur(m), fr(invitation ? 'journal.annule' : 'journal.retire', { nom: m.nom }), 'red', t(invitation ? 'menu.annule' : 'menu.retire', { nom: m.nom }))
 
   return (
     <>

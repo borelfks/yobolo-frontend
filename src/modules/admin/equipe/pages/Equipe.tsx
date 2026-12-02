@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useCollection } from '@/modules/admin/donnees'
-import { useAdministrateur } from '@/modules/admin/auth/hooks/useAdministrateur'
+import { useAdministrateur, useAdministrateurs } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { EntetePage, FilAriane } from '@/shared/blocs/EntetePage'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { ElementFil } from '@/shared/blocs/liensPage'
@@ -28,7 +27,7 @@ const statutConnu = (s: string): s is keyof typeof STATUTS => s in STATUTS
 export function Equipe() {
   const { t } = useTranslation('admin-equipe')
   const moi = useAdministrateur()
-  const membres = useCollection('administrateurs')
+  const membres = useAdministrateurs()
   const [ajout, setAjout] = useState(false)
   if (!moi?.estSuper) return <MessagePage type="acces" />
 
@@ -97,7 +96,7 @@ export function Equipe() {
         unite={t('unite', { count: membres.length })}
         getId={(m) => m.id}
       />
-      <FenetreAjout ouverte={ajout} onOpenChange={setAjout} membres={membres} auteur={moi.nom} />
+      <FenetreAjout ouverte={ajout} onOpenChange={setAjout} auteur={moi.nom} />
     </>
   )
 }

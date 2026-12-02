@@ -1,7 +1,6 @@
 import { useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { useCollection } from '@/modules/admin/donnees'
-import { useAdministrateur } from '@/modules/admin/auth/hooks/useAdministrateur'
+import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
 import { OngletCompte } from '../components/OngletCompte'
@@ -18,7 +17,6 @@ export function Parametres() {
   const { onglet: segment } = useParams({ strict: false })
   const onglet = estOngletParametres(segment) ? segment : 'compte'
   const moi = useAdministrateur()
-  const administrateurs = useCollection('administrateurs')
   if (!moi) return null
 
   return (
@@ -52,7 +50,7 @@ export function Parametres() {
         }
       />
       {/* `key` : un onglet repart des valeurs enregistrées quand l'administrateur change. */}
-      {onglet === 'compte' && <OngletCompte key={moi.id} moi={moi} administrateurs={administrateurs} />}
+      {onglet === 'compte' && <OngletCompte key={moi.id} moi={moi} />}
       {onglet === 'securite' && <OngletSecurite key={moi.id} moi={moi} />}
       {onglet === 'notifications' && <OngletNotifications key={moi.id} moi={moi} />}
       {onglet === 'preferences' && <OngletPreferences key={moi.id} moi={moi} />}

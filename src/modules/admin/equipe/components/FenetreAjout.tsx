@@ -4,13 +4,13 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { z } from 'zod'
-import { data } from '@/modules/admin/donnees'
+import { creerAdministrateur } from '@/modules/admin/equipe/equipeMembres'
+import { useEmailPris } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { ajouterAuJournal } from '@/modules/admin/journal'
 import { Button } from '@/shared/shadcn/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/shadcn/dialog'
 import { Input } from '@/shared/shadcn/input'
 import { Label } from '@/shared/shadcn/label'
-import type { Administrateur } from '@/modules/admin/types'
 import { normaliserIdentifiant, nouveauSel, protegerMotDePasse } from '@/shared/utils/motDePasse'
 import { numeroValide, formaterNumero } from '@/shared/utils/telephone'
 import { ChampTelephone } from '@/shared/blocs/Formulaire'
@@ -30,7 +30,8 @@ type CleErreur = 'ajout.erreurs.nom' | 'ajout.erreurs.email' | 'ajout.erreurs.te
  * Administrateur. Enregistre le membre (« Invitation envoyée ») et une ligne
  * au journal.
  */
-export function FenetreAjout({ ouverte, onOpenChange, membres, auteur }: { ouverte: boolean; onOpenChange: (o: boolean) => void; membres: Administrateur[]; auteur: string }) {
+export function FenetreAjout({ ouverte, onOpenChange, auteur }: { ouverte: boolean; onOpenChange: (o: boolean) => void; auteur: string }) {
+  const emailPris = useEmailPris()
   const { t, i18n } = useTranslation('admin-equipe')
   const [envoi, setEnvoi] = useState(false)
   const { register, handleSubmit, formState, setError, reset } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: { nom: '', email: '', telephone: '' } })
@@ -50,14 +51,14 @@ export function FenetreAjout({ ouverte, onOpenChange, membres, auteur }: { ouver
 
   const envoyer = handleSubmit(async (v) => {
     const email = normaliserIdentifiant(v.email)
-    if (membres.some((m) => normaliserIdentifiant(m.email) === email)) {
+    if (emailPris(email)) {
       setError('email', { message: 'ajout.erreurs.emailPris' })
       return
     }
     setEnvoi(true)
     try {
       // Le membre choisira son mot de passe en suivant le lien : en attendant, un mot de passe impossible à deviner.
-      await data.create('administrateurs', { nom: v.nom, role: 'admin', email, telephone: formaterNumero(v.telephone), statut: 'Invitation envoyée', derniereConnexion: '—', motDePasse: await protegerMotDePasse(nouveauSel()) }, 'm')
+      await creerAdministrateur({ nom: v.nom, role: 'admin', email, telephone: formaterNumero(v.telephone), statut: 'Invitation envoyée', derniereConnexion: '—', motDePasse: await protegerMotDePasse(nouveauSel()) })
       const fr = i18n.getFixedT('fr', 'admin-equipe')
       await ajouterAuJournal({ qui: auteur, action: fr('journal.action'), objet: fr('journal.invite', { nom: v.nom }), ton: 'amber' })
       toast.success(t('ajout.succes', { nom: v.nom }))

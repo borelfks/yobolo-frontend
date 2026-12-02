@@ -5,7 +5,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { z } from 'zod'
-import { data, newId } from '@/modules/admin/donnees'
+import { newId } from '@/modules/admin/donnees'
 import { masquerNumero } from '@/shared/utils/telephone'
 import { CarteSection } from '@/shared/blocs/Cartes'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
@@ -68,8 +68,7 @@ export function OngletSecurite({ moi }: { moi: Administrateur }) {
         setError('actuel', { message: 'securite.erreurs.incorrect' })
         return
       }
-      await data.update('administrateurs', moi.id, { motDePasse: await protegerMotDePasse(v.nouveau) })
-      await enregistrerReglages(moi.id, { activiteSecurite: ajouterActivite('motDePasse') })
+      await enregistrerReglages(moi, { motDePasse: await protegerMotDePasse(v.nouveau), activiteSecurite: ajouterActivite('motDePasse') })
       reset()
       toast.success(t('securite.succes'))
     } catch (e) {
@@ -83,8 +82,7 @@ export function OngletSecurite({ moi }: { moi: Administrateur }) {
   const basculerDeuxFacteurs = async (on: boolean) => {
     setBascule(true)
     try {
-      await data.update('administrateurs', moi.id, { doubleAuthentification: on })
-      await enregistrerReglages(moi.id, { activiteSecurite: ajouterActivite(on ? 'deuxFacteursActivee' : 'deuxFacteursDesactivee') })
+      await enregistrerReglages(moi, { doubleAuthentification: on, activiteSecurite: ajouterActivite(on ? 'deuxFacteursActivee' : 'deuxFacteursDesactivee') })
       toast.success(t(on ? 'securite.deuxFacteurs.activeeMessage' : 'securite.deuxFacteurs.desactiveeMessage'))
     } catch (e) {
       console.error(e)

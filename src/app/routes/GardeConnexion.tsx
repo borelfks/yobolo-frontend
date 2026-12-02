@@ -22,7 +22,12 @@ export function GardeConnexion({ children }: { children: ReactNode }) {
   const attente = !account && Boolean(compteId) && !pret
   // Pendant le départ vers la connexion, l'adresse est déjà « /connexion » : on ne relance rien.
   const enRoute = pathname.startsWith(ROUTES.signIn)
-  const vers = !account && !attente && !introuvable && !enRoute && !OUVERTES.includes(pathname) ? ROUTES.signInVers(pathname + searchStr) : null
+  const vers =
+    account?.role === 'administrateur'
+      ? ROUTES.admin
+      : !account && !attente && !introuvable && !enRoute && !OUVERTES.includes(pathname)
+        ? ROUTES.signInVers(pathname + searchStr)
+        : null
   // Une seule navigation par adresse (le composant <Navigate> la relancerait à chaque rendu, en boucle).
   useEffect(() => {
     if (vers) void navigate({ href: vers, replace: true })

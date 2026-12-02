@@ -1,23 +1,20 @@
 import { lazy } from 'react'
 import { createRoute, redirect } from '@tanstack/react-router'
 import { MessagePage } from '@/shared/blocs/Etats'
-import { idSession } from '@/modules/admin/auth/session'
+import { load, loadSession } from '@/shared/utils/storage'
+import { ROUTES } from '@/shared/utils/routes'
 import { racine } from './racine'
 import { RouteOutlet } from './RouteOutlet'
 
 /*
- * L'administration, sous /admin : sa connexion, puis son cadre (barre du haut et
- * menu latéral) réservé aux administrateurs connectés. Ses textes et ses données
+ * L'administration, sous /admin : son cadre (barre du haut et menu latéral),
+ * réservé aux comptes de l'équipe YIBOLO, qui se connectent par /connexion. Ses textes et ses données
  * se chargent à son ouverture (modules/admin/preparer.ts), ses pages à la demande.
  */
 
 type PagesAdmin = typeof import('@/modules/admin/pagesAdmin')
 const page = (nom: keyof PagesAdmin) => lazy(() => import('@/modules/admin/pagesAdmin').then((m) => ({ default: m[nom] })))
 const AdminLayout = lazy(() => import('@/app/layouts/admin/AdminLayout').then((m) => ({ default: m.AdminLayout })))
-const ConnexionAdmin = lazy(() => import('@/modules/admin/auth/pages/Connexion').then((m) => ({ default: m.Connexion })))
-
-/** L'adresse demandée avant la connexion, gardée dans `?retour=`. */
-type RechercheConnexion = { retour?: string }
 
 /** Le cadre commun : les règles d'affichage des cadres de l'application (`app-cadre`), fond et texte du canevas. */
 function CadreAdmin() {
@@ -36,22 +33,19 @@ const admin = createRoute({
   notFoundComponent: () => <MessagePage type="404" />,
 })
 
-const connexion = createRoute({
-  getParentRoute: () => admin,
-  path: 'connexion',
-  validateSearch: (s: Record<string, unknown>): RechercheConnexion => ({ retour: typeof s.retour === 'string' ? s.retour : undefined }),
-  beforeLoad: () => {
-    if (idSession()) throw redirect({ to: '/admin' })
-  },
-  component: ConnexionAdmin,
-})
+/** Le compte gardé dans le navigateur par la connexion du site (lu sans attendre les données). */
+const compteGarde = () => load<string | null>('compte', null) ?? loadSession<string | null>('compte', null)
 
-/** Le cadre de l'administration, réservé aux administrateurs connectés (sinon : la connexion, puis la page demandée). */
+/**
+ * Le cadre de l'administration, réservé à l'équipe YIBOLO : un visiteur va à la
+ * connexion du site, qui le ramène ensuite ici ; un compte qui n'est pas de
+ * l'équipe voit « Accès refusé » (AdminLayout).
+ */
 const cadre = createRoute({
   getParentRoute: () => admin,
   id: 'cadre',
   beforeLoad: ({ location }) => {
-    if (!idSession()) throw redirect({ to: '/admin/connexion', search: { retour: location.href } })
+    if (!compteGarde()) throw redirect({ href: ROUTES.signInVers(location.href) })
   },
   component: AdminLayout,
 })
@@ -59,7 +53,6 @@ const cadre = createRoute({
 const dans = (path: string, nom: keyof PagesAdmin) => createRoute({ getParentRoute: () => cadre, path, component: page(nom) })
 
 export const routesAdmin = admin.addChildren([
-  connexion,
   cadre.addChildren([
     dans('/', 'AdminVueEnsemble'),
     dans('statistiques/{-$onglet}', 'AdminStatistiques'),

@@ -4,7 +4,8 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { z } from 'zod'
-import { data } from '@/modules/admin/donnees'
+import { majAdministrateur } from '@/modules/admin/equipe/equipeMembres'
+import { useEmailPris } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { ChampTelephone } from '@/shared/blocs/Formulaire'
 import { numeroValide, formaterNumero, numeroLocal } from '@/shared/utils/telephone'
 import { CarteSection } from '@/shared/blocs/Cartes'
@@ -35,7 +36,8 @@ const lireFichier = (f: File) =>
   })
 
 /** Paramètres › Mon compte : photo, nom, téléphone, e-mail (enregistrés sur la ligne de l'administrateur), rôle en lecture seule. */
-export function OngletCompte({ moi, administrateurs }: { moi: Administrateur; administrateurs: Administrateur[] }) {
+export function OngletCompte({ moi }: { moi: Administrateur }) {
+  const emailPris = useEmailPris()
   const { t } = useTranslation('admin-parametres')
   const fichier = useRef<HTMLInputElement>(null)
   const [photo, setPhoto] = useState(moi.photo)
@@ -57,13 +59,13 @@ export function OngletCompte({ moi, administrateurs }: { moi: Administrateur; ad
 
   const enregistrer = handleSubmit(async (v) => {
     const email = normaliserIdentifiant(v.email)
-    if (administrateurs.some((a) => a.id !== moi.id && normaliserIdentifiant(a.email) === email)) {
+    if (emailPris(email, moi.id)) {
       setError('email', { message: 'compte.erreurs.emailPris' })
       return
     }
     setEnCours(true)
     try {
-      await data.update('administrateurs', moi.id, { nom: v.nom.trim(), telephone: formaterNumero(v.telephone), email, photo })
+      await majAdministrateur(moi, { nom: v.nom.trim(), telephone: formaterNumero(v.telephone), email, photo })
       reset({ nom: v.nom.trim(), telephone: numeroLocal(v.telephone), email })
       toast.success(t('pied.succes'))
     } catch (e) {

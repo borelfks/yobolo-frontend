@@ -1,6 +1,5 @@
 import type {
   Actualite,
-  Administrateur,
   ParametresPlateforme,
   Arrondissement,
   AutoEcole,
@@ -70,7 +69,6 @@ export type Collections = {
   comptes: Compte
   personnes: Personne
   statutsComptes: StatutDeCompte
-  administrateurs: Administrateur
   journal: EntreeJournal
   historiques: EntreeHistorique
   fonctionnalites: Fonctionnalite
@@ -113,7 +111,6 @@ export const COLLECTIONS = [
   'comptes',
   'personnes',
   'statutsComptes',
-  'administrateurs',
   'journal',
   'historiques',
   'fonctionnalites',

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { data } from '@/modules/admin/donnees'
-import { useAdministrateur } from '@/modules/admin/auth/hooks/useAdministrateur'
+import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { deciderSignalement, ecrireStatut, journaliser, rouvrirSignalement } from '@/modules/admin/moderation/moderationEcritures'
 import { journalFr } from '@/modules/admin/moderation/moderationRegles'
 import type { Personne } from '@/modules/admin/types'

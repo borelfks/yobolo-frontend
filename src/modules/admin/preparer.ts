@@ -2,8 +2,6 @@ import i18next from '@/i18n'
 import { startData } from '@/modules/admin/donnees'
 import adminCadreFr from '@/app/layouts/admin/locales/fr.json'
 import adminCadreEn from '@/app/layouts/admin/locales/en.json'
-import adminAuthFr from '@/modules/admin/auth/locales/fr.json'
-import adminAuthEn from '@/modules/admin/auth/locales/en.json'
 import adminVueEnsembleFr from '@/modules/admin/vue-d-ensemble/locales/fr.json'
 import adminVueEnsembleEn from '@/modules/admin/vue-d-ensemble/locales/en.json'
 import adminStatistiquesFr from '@/modules/admin/statistiques/locales/fr.json'
@@ -34,7 +32,6 @@ import adminParametresEn from '@/modules/admin/parametres/locales/en.json'
 const TEXTES = {
   fr: {
   'admin-cadre': adminCadreFr,
-  'admin-auth': adminAuthFr,
   'admin-vue-d-ensemble': adminVueEnsembleFr,
   'admin-statistiques': adminStatistiquesFr,
   'admin-utilisateurs': adminUtilisateursFr,
@@ -48,7 +45,6 @@ const TEXTES = {
   },
   en: {
   'admin-cadre': adminCadreEn,
-  'admin-auth': adminAuthEn,
   'admin-vue-d-ensemble': adminVueEnsembleEn,
   'admin-statistiques': adminStatistiquesEn,
   'admin-utilisateurs': adminUtilisateursEn,

@@ -4,7 +4,10 @@ import { Link } from '@tanstack/react-router'
 import { RouteOutlet } from '@/app/routes/RouteOutlet'
 import { useTranslation } from 'react-i18next'
 import { useCollection } from '@/modules/admin/donnees'
-import { useAdministrateur } from '@/modules/admin/auth/hooks/useAdministrateur'
+import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { PageSpinner } from '@/shared/blocs/Chargement'
+import { MessagePage } from '@/shared/blocs/Etats'
 import { ChoixLangue } from '@/shared/blocs/ChoixLangue'
 import { MarqueYibolo } from '@/shared/blocs/Marque'
 import { useEstMobile, useMenuEnTiroir } from '@/shared/hooks/useEstMobile'
@@ -25,7 +28,9 @@ export function AdminLayout() {
   const menuEnTiroir = useMenuEnTiroir()
   const [tiroir, setTiroir] = useState(false)
   const aTraiter = useCollection('signalements').filter((s) => s.statut === 'a-traiter').length
-  if (!moi) return null
+  const { pret } = useSession()
+  // Un compte qui n'est pas de l'équipe YIBOLO n'entre pas (on attend la base pour le savoir).
+  if (!moi) return pret ? <MessagePage type="acces" /> : <PageSpinner />
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">

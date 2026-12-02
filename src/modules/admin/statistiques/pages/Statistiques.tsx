@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { useAdministrateur } from '@/modules/admin/auth/hooks/useAdministrateur'
+import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { preferencesDe } from '@/modules/admin/parametres/reglagesAdmin'
 import { ChoixPeriode } from '@/shared/blocs/ChoixPeriode'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'

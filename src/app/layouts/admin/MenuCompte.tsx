@@ -2,7 +2,8 @@ import { ChevronDown, ExternalLink, List, LogOut, Shield } from 'lucide-react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { fermerSession } from '@/modules/admin/auth/session'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { ROUTES } from '@/shared/utils/routes'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { ADRESSE_SITE } from './navigation'
 
@@ -12,11 +13,13 @@ type Moi = { nom: string; prenom: string; initiales: string; role: 'super' | 'ad
 export function MenuCompte({ moi, mobile }: { moi: Moi; mobile: boolean }) {
   const { t } = useTranslation('admin-cadre')
   const navigate = useNavigate()
+  const { signOut } = useSession()
   const role = t(`roles.${moi.role}`)
+  // La déconnexion du site : retour à la connexion, commune à tous les comptes.
   const sortir = () => {
-    fermerSession()
+    signOut()
     toast(t('compte.deconnecte'))
-    void navigate({ to: '/admin/connexion' })
+    void navigate({ href: ROUTES.signIn })
   }
   return (
     <DropdownMenu>

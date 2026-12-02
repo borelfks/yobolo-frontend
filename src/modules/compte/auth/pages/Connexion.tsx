@@ -17,15 +17,21 @@ import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { normaliserIdentifiant, verifierMotDePasse } from '@/shared/utils/motDePasse'
-import { ROUTES } from '@/shared/utils/routes'
+import { ROUTES, accueilDuCompte } from '@/shared/utils/routes'
+import { horodatage } from '@/shared/utils/dates'
 import type { Compte } from '@/shared/types'
 import { decrireAppareil } from '@/shared/utils/appareil'
 
 /** L'instant présent, en texte ISO (appelé hors du rendu). */
 const maintenant = () => new Date().toISOString()
 
-/** L'école du compte a activé la double authentification (espace pro › Paramètres › Sécurité) : un code est demandé à la connexion. */
+/**
+ * La double authentification est activée : par l'école du compte (espace pro
+ * › Paramètres › Sécurité) ou par le membre de l'équipe YIBOLO (administration
+ * › Paramètres › Sécurité). Un code est alors demandé à la connexion.
+ */
 async function deuxFacteursActive(compte: Compte) {
+  if (compte.equipe) return compte.equipe.doubleAuthentification === true
   if (!compte.ecoleId) return false
   const reglages = (await data.list('parametres')).find((p) => p.id === compte.ecoleId)?.valeurs ?? {}
   return reglages['securite.deuxFacteurs'] === true
@@ -68,7 +74,8 @@ export function Connexion() {
   const connect = async ({ identifiant, motDePasse }: { identifiant: string; motDePasse: string }) => {
     const cle = normaliserIdentifiant(identifiant)
     const compte = comptes.find((c) => normaliserIdentifiant(c.identifiant) === cle || normaliserIdentifiant(c.telephone) === cle)
-    if (!compte || !(await verifierMotDePasse(compte.motDePasse, motDePasse))) {
+    // Un membre de l'équipe n'entre que s'il est actif (administration › Équipe) : ni invité, ni désactivé.
+    if (!compte || (compte.equipe && compte.equipe.statut !== 'Actif') || !(await verifierMotDePasse(compte.motDePasse, motDePasse))) {
       // Une tentative échouée sur un compte existant figure dans son activité de sécurité.
       if (compte) await data.create('activiteSecurite', { compteId: compte.id, evenement: 'echec', le: maintenant(), appareil: decrireAppareil(), ok: false }, 'activite')
       setError('root', { message: t('connexion.errors.invalid') })
@@ -87,15 +94,17 @@ export function Connexion() {
 
   /** Numéro confirmé : l'école sans établissement termine son inscription (pièces) ; les autres entrent. */
   const ouvrir = async (compte: Compte) => {
-    if (compte.role !== 'utilisateur' && !compte.ecoleId) {
+    if (compte.role !== 'utilisateur' && compte.role !== 'administrateur' && !compte.ecoleId) {
       toast.success(t('connexion.confirmer.reprise'))
       navigate({ href: ROUTES.signUp, state: { reprise: compte.id } })
       return
     }
     signIn(compte, retenir)
+    // L'équipe YIBOLO : la dernière connexion s'affiche dans l'administration (Équipe).
+    if (compte.equipe) await data.update('comptes', compte.id, { equipe: { ...compte.equipe, derniereConnexion: horodatage() } })
     await data.create('activiteSecurite', { compteId: compte.id, evenement: 'connexion', le: maintenant(), appareil: decrireAppareil(), ok: true }, 'activite')
     toast.success(t('connexion.welcome', { name: compte.name }))
-    navigate({ href: retourDemande() ?? ROUTES.accueil })
+    navigate({ href: retourDemande() ?? accueilDuCompte(compte) })
   }
 
   const codeBon = async () => {

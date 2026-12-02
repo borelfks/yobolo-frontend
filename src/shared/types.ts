@@ -210,7 +210,7 @@ export type Favorite = { id: string; kind: FavoriteKind; folder: string; /** Vig
 /* --- Comptes ---------------------------------------------------------------- */
 
 /** Le rôle d'un compte : un compte = un espace. */
-export type Role = 'utilisateur' | 'ipes' | 'cfp' | 'autre'
+export type Role = 'utilisateur' | 'ipes' | 'cfp' | 'autre' | 'administrateur'
 
 /** Ce que l'interface affiche du compte connecté. */
 export type Account = {
@@ -257,6 +257,8 @@ export type Compte = Account & {
   adresse?: string
   /** Comment être prévenu, par sujet (Mon espace › Paramètres). */
   preferencesNotifications?: Partial<Record<SujetNotification, PreferenceNotification>>
+  /** Un membre de l'équipe YIBOLO (rôle « administrateur ») : son rôle, son statut et ses réglages dans l'administration. */
+  equipe?: MembreEquipe
 }
 
 /* --- Données enregistrées dans la base de test (src/data) ----------------- */
@@ -575,3 +577,26 @@ export type Lecture = { id: string; compteId: string; publicationId: string; le:
 
 /** Un point sur la carte (degrés). */
 export type PositionCarte = { lat: number; lng: number }
+
+/* --- Administration ------------------------------------------------------- */
+
+/** Les canaux choisis pour un sujet de notification (Paramètres › Notifications). */
+export type CanauxNotification = { email: boolean; sms: boolean }
+
+/** Préférences d'affichage d'un administrateur (Paramètres › Préférences). */
+export type PreferencesAffichage = { periode: '7' | '30' | '182' | '365'; lignes: number; export: 'csv' | 'pdf' }
+
+/** Une ligne de l'activité de sécurité d'un administrateur. `quand` : « 27 nov. 2026, 14:48 ». */
+export type ActiviteSecuriteAdmin = { id: string; type: 'motDePasse' | 'deuxFacteursActivee' | 'deuxFacteursDesactivee'; quand: string }
+
+/** La place d'un compte dans l'équipe YIBOLO : super administrateur ou administrateur, statut (« Actif », « Invitation envoyée », « Désactivé ») et réglages. */
+export type MembreEquipe = {
+  role: 'super' | 'admin'
+  statut: string
+  derniereConnexion: string
+  doubleAuthentification?: boolean
+  /** Canaux par sujet de notification (clé : id de `preferencesNotifications`). */
+  notifications?: Record<string, CanauxNotification>
+  preferences?: PreferencesAffichage
+  activiteSecurite?: ActiviteSecuriteAdmin[]
+}

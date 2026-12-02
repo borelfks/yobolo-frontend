@@ -1,5 +1,5 @@
 import { data } from '@/modules/admin/donnees'
-import { useAdministrateur } from '@/modules/admin/auth/hooks/useAdministrateur'
+import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import type { EntreeJournal } from '@/modules/admin/types'
 import { journalFr, maintenantJournal } from '../referentiels'
 

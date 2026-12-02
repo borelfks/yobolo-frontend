@@ -26,7 +26,7 @@ export function OngletNotifications({ moi }: { moi: Administrateur }) {
     e.preventDefault()
     setEnCours(true)
     try {
-      await enregistrerReglages(moi.id, { notifications: choix })
+      await enregistrerReglages(moi, { notifications: choix })
       toast.success(t('pied.succes'))
     } catch (err) {
       console.error(err)

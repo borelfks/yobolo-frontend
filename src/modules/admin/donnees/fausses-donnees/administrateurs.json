@@ -1,6 +1,0 @@
-[
-  {"id":"m1","nom":"Mireille Atangana","role":"super","email":"m.atangana@yibolo.cm","telephone":"+237 677 20 14 08","statut":"Actif","derniereConnexion":"Aujourd’hui, 08:40","motDePasse":{"sel":"f70c077337d048fd820e0d47889cbc6f","hash":"e320a124569fcd157fbcb7e7b5382e84999c02a35999e42d1d61d565ce907037"}},
-  {"id":"m2","nom":"Patrick Essomba","role":"admin","email":"p.essomba@yibolo.cm","telephone":"+237 695 33 41 17","statut":"Actif","derniereConnexion":"Aujourd’hui, 10:15","motDePasse":{"sel":"dcf437c47912af2ed5f99ccdb678ac78","hash":"e41d246f759846fd6ab8c87fea4b37f3a63c970c31c8ec9bcb005e502dbd7636"}},
-  {"id":"m3","nom":"Carine Fouda","role":"admin","email":"c.fouda@yibolo.cm","telephone":"+237 699 51 27 64","statut":"Actif","derniereConnexion":"Hier, 18:32","motDePasse":{"sel":"8802804934d007b95fc80b64a767d590","hash":"4de03484fbafa57fc09c46ad80daf331a7169e22f9421264761c9ca8166bc778"}},
-  {"id":"m4","nom":"Yannick Tchoupo","role":"admin","email":"y.tchoupo@yibolo.cm","telephone":"+237 650 18 72 93","statut":"Invitation envoyée","derniereConnexion":"—","motDePasse":{"sel":"a4132f895898e71fc09508ebd3318552","hash":"bb9ab16b58f2260b055cfd75f037e2b560d24b290630f1a04ddb142eaa943d99"}}
-]

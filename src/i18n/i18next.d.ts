@@ -11,7 +11,6 @@ import type espaceFr from '@/modules/compte/mon-espace/locales/fr.json'
 import type pagesFr from '@/modules/pages/locales/fr.json'
 import type commonFr from '@/shared/locales/fr.json'
 import type adminCadreFr from '@/app/layouts/admin/locales/fr.json'
-import type adminAuthFr from '@/modules/admin/auth/locales/fr.json'
 import type adminVueEnsembleFr from '@/modules/admin/vue-d-ensemble/locales/fr.json'
 import type adminStatistiquesFr from '@/modules/admin/statistiques/locales/fr.json'
 import type adminUtilisateursFr from '@/modules/admin/utilisateurs/locales/fr.json'
@@ -40,7 +39,6 @@ declare module 'i18next' {
       espace: typeof espaceFr
       pages: typeof pagesFr
       'admin-cadre': typeof adminCadreFr
-      'admin-auth': typeof adminAuthFr
       'admin-vue-d-ensemble': typeof adminVueEnsembleFr
       'admin-statistiques': typeof adminStatistiquesFr
       'admin-utilisateurs': typeof adminUtilisateursFr

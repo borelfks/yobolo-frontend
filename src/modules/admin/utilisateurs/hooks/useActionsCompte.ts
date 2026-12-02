@@ -2,7 +2,7 @@ import i18next from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { data, type CollectionName } from '@/modules/admin/donnees'
-import { useAdministrateur } from '@/modules/admin/auth/hooks/useAdministrateur'
+import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import type { EntreeJournal } from '@/modules/admin/types'
 import { heureActuelle, type Duree, type Motif, type TypeCompte } from '../utilisateursRegles'
 

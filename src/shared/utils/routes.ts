@@ -71,6 +71,8 @@ export const ROUTES = {
 
   // -- Authentification -----------------------------------------------------
   signIn: '/connexion',
+  /** L'administration (équipe YIBOLO). */
+  admin: '/admin',
   /** La connexion, puis retour à la page demandée (un visiteur qui ouvre une page réservée aux comptes). */
   signInVers: (retour: string) => `/connexion?retour=${encodeURIComponent(retour)}`,
   /** Connexion qui présélectionne un compte école. */
@@ -100,6 +102,9 @@ export const ROUTES = {
 } as const
 
 /** Motifs de la table des routes (src/app/routes), syntaxe de TanStack Router : `$id` paramètre, `{-$tab}` segment facultatif. */
+/** La première page d'un compte : l'administration pour l'équipe YIBOLO, l'accueil connecté pour tous les autres. */
+export const accueilDuCompte = (c: { role: string }) => (c.role === 'administrateur' ? ROUTES.admin : ROUTES.accueil)
+
 export const ROUTE_PATTERNS = {
   accueil: 'accueil',
   publication: 'accueil/publications/$id',

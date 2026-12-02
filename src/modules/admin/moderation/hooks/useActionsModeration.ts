@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { useAdministrateur } from '@/modules/admin/auth/hooks/useAdministrateur'
+import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { deciderSignalement, ecrireStatut, journaliser, supprimerContenu } from '../moderationEcritures'
 import { journalFr, type MotifMasquage } from '../moderationRegles'
 import type { LigneModeration } from './useModeration'

@@ -518,6 +518,9 @@ export type Lecture = { id: string; compteId: string; publicationId: string; le:
 
 /* ===================== Administration (yibolo-admin) ===================== */
 
+import type { ActiviteSecuriteAdmin, CanauxNotification, PreferencesAffichage } from '@/shared/types'
+export type { ActiviteSecuriteAdmin, CanauxNotification, PreferencesAffichage }
+
 /** Statut d'un compte vu par l'administration. */
 export type StatutCompte = 'Actif' | 'Suspendu'
 
@@ -527,16 +530,10 @@ export type Personne = { id: string; nom: string; telephone: string; ville: stri
 /** Statut posé par l'administration sur un établissement, une auto-école, un consultant ou une entreprise. */
 export type StatutDeCompte = { id: string; statut: StatutCompte; motif?: string; duree?: string; le?: string; par?: string }
 
-/** Les canaux choisis pour un sujet de notification (Paramètres › Notifications). */
-export type CanauxNotification = { email: boolean; sms: boolean }
 
-/** Préférences d'affichage d'un administrateur (Paramètres › Préférences). */
-export type PreferencesAffichage = { periode: '7' | '30' | '182' | '365'; lignes: number; export: 'csv' | 'pdf' }
 
-/** Une ligne de l'activité de sécurité d'un administrateur. `quand` : « 27 nov. 2026, 14:48 ». */
-export type ActiviteSecuriteAdmin = { id: string; type: 'motDePasse' | 'deuxFacteursActivee' | 'deuxFacteursDesactivee'; quand: string }
 
-/** Un membre de l'équipe YIBOLO, avec ses réglages (facultatifs : absents des données de départ). */
+/** Un membre de l'équipe YIBOLO tel que l'administration l'affiche : un compte de rôle « administrateur » (table `comptes`), lu par `versAdministrateur`. */
 export type Administrateur = {
   id: string
   nom: string
