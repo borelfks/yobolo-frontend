@@ -25,6 +25,7 @@
 | `accueil` | `src/modules/communaute/accueil/locales/` | accueil connecté, publications, commentaires |
 | `pages` | `src/modules/pages/locales/` | Aide et contact, Conditions générales |
 | `pro` | `src/modules/ecole/espace-pro/locales/` | espace pro ; contenus, publication, paramètres, invitation sous la clé `content` |
+| `admin-…` | `src/app/layouts/admin/locales/`, `src/modules/admin/<partie>/locales/` | administration (`admin-cadre`, `admin-utilisateurs`, `admin-moderation`…), chargée à l'entrée dans `/admin` (`preparerAdmin`) |
 
 - Initialisation : `src/i18n/index.ts` (`CLE_STOCKAGE_LANGUE`, `Langue`, `LANGUES`, `langueActive()`, `currentLocale()`).
 - Typage : `src/i18n/i18next.d.ts`, à partir des fichiers **français** : une clé absente du français est une erreur TypeScript.

@@ -5,7 +5,7 @@ Consignes pour Claude Code sur ce dépôt. À lire en entier avant toute action.
 ## Le projet en bref
 YIBOLO est une plateforme de **formation, d'expertise et d'emploi en Afrique centrale** (Cameroun d'abord). Quatre univers : **École**, **Consultation**, **Métiers**, **Emploi**.
 
-Ce dépôt est **le front public et l'espace des comptes**. Sa référence visuelle est le **canevas YIBOLO** (https://claude.ai/artifact/NjiiJZFXZ9LH5jKMFLJU7a, sources dans le dossier temporaire `canvas/`), complété par la maquette Word du client (`C:\Users\USER\Documents\yibolo\NOUVEAU DESIGN YIBOLO.docx`). L'administration est un projet à part : **yibolo-admin** (même design, mêmes composants, mêmes règles).
+Ce dépôt est **le front public et l'espace des comptes**. Sa référence visuelle est le **canevas YIBOLO** (https://claude.ai/artifact/NjiiJZFXZ9LH5jKMFLJU7a, sources dans le dossier temporaire `canvas/`), complété par la maquette Word du client (`C:\Users\USER\Documents\yibolo\NOUVEAU DESIGN YIBOLO.docx`). **L'administration YIBOLO est dans ce dépôt** depuis le 2026-12-02 (`src/modules/admin/`, adresse `/admin`), avec la même connexion, la même base et les mêmes composants ; l'ancien dépôt yibolo-admin n'est plus qu'une archive. Voir [l'administration dans le projet](.claude/rules/front-et-admin.md).
 
 En attendant l'API de **yibolo-backend**, les écrans lisent de **fausses données** (`src/data/fausses-donnees/`, un JSON par table), gardées pour chaque testeur dans son navigateur. **Rien n'est écrit en dur dans le code.**
 
@@ -20,7 +20,8 @@ En attendant l'API de **yibolo-backend**, les écrans lisent de **fausses donné
 5. **États et erreurs toujours prévus** : chargement (squelette de la même forme), vide, erreur avec « Réessayer », accès refusé ; erreurs d'enregistrement en message éphémère. Détail : [erreurs-et-etats.md](.claude/rules/erreurs-et-etats.md).
 6. **Traduction** : tout texte visible passe par i18next (français = référence, anglais britannique). Les données ne se traduisent pas. Détail : [traduction.md](.claude/rules/traduction.md).
 7. **Adresses** : toutes de `ROUTES` (`src/shared/utils/routes.ts`) ; **types** du domaine : `src/shared/types.ts`.
-8. **TypeScript `strict`**, pas de `any`, **pas de nouvelle dépendance** sans accord (installées : TanStack Query, Router, Table ; Orval, axios ; shadcn/ui + Radix, cmdk ; recharts ; sonner ; **date-fns** pour toutes les dates, voir [dates-et-nombres.md](.claude/rules/dates-et-nombres.md) ; **libphonenumber-js** pour les numéros de téléphone, `src/shared/utils/telephone.ts`).
+8. **Un seul code** : jamais la même chose écrite à deux endroits (site, admin, deux parties) ; ce qui sert à plusieurs va dans `src/shared/` ou `src/data/` (décision du 2026-12-02).
+   **TypeScript `strict`**, pas de `any`, **pas de nouvelle dépendance** sans accord (installées : TanStack Query, Router, Table ; Orval, axios ; shadcn/ui + Radix, cmdk ; recharts ; sonner ; **date-fns** pour toutes les dates, voir [dates-et-nombres.md](.claude/rules/dates-et-nombres.md) ; **libphonenumber-js** pour les numéros de téléphone, `src/shared/utils/telephone.ts`).
 9. **Vérifier avant de dire « fait »** : `npm run typecheck`, `npm run lint`, `npm run i18n:check`, `npm run build`, puis le navigateur (`http://localhost:5199`, 1440 et 390 px, français et anglais) à côté de la planche du canevas.
 10. **Commiter seul après chaque étape importante** (lot d'écrans, migration, nouvelle brique), message en français ; **pousser seulement sur demande**.
 11. **La landing (`/`) est gelée** : copie de yibolo-client, sa mise en page, ses textes et ses images ne changent pas ; elle a la **police et les couleurs du canevas** depuis le 2026-11-30 (`.theme-client` ne garde que le fond blanc, les arrondis et l'espacement d'origine).
@@ -37,11 +38,11 @@ npm run api:generate # Orval (quand yibolo-backend publiera son OpenAPI)
 ```
 Design system (développement seulement) : http://localhost:5199/design-system — tous les composants, variantes et états.
 
-Comptes de démo : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm` (École – IPES), `contact@cfp-btp.cm` (École – CFP), `contact@langues.cm` (École – Autre), `contact@conduiteplus.cm` (Auto-école), mot de passe `yibolo2026`.
+Comptes de démo : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm` (École – IPES), `contact@cfp-btp.cm` (École – CFP), `contact@langues.cm` (École – Autre), `contact@conduiteplus.cm` (Auto-école), `m.atangana@yibolo.cm` (équipe YIBOLO, super administratrice ; aussi `p.essomba@yibolo.cm`, `c.fouda@yibolo.cm`), mot de passe `yibolo2026`.
 
 ## Repères dans le code
 - `src/app/` : la coquille (routes, cadres `layouts/`, styles, `erreursGlobales.ts`).
-- `src/modules/<univers>/<partie>/` : `pages/`, `components/`, `hooks/`, `locales/` et la logique de la partie. `ecole/` (etablissements, auto-ecoles, avis, espace-pro), `compte/` (auth, mon-espace, favoris), `communaute/` (accueil), `pages/` (aide, conditions), `landing/`, `design-system/` (développement).
+- `src/modules/<univers>/<partie>/` : `pages/`, `components/`, `hooks/`, `locales/` et la logique de la partie. `ecole/` (etablissements, auto-ecoles, avis, espace-pro), `compte/` (auth, mon-espace, favoris), `communaute/` (accueil), `admin/` (administration YIBOLO, `/admin`), `pages/` (aide, conditions), `landing/`, `design-system/` (développement).
 - Pages **masquées** (2026-11-25, code gardé sans adresse) : préinscription, inscription en auto-école, Mon espace.
 - `src/shared/` : `shadcn/` (briques), `blocs/` (chargement, squelettes, états, formulaire, logo, cadres), `ui/` (liens `Lien`, `LienActif` ; le reste sert aux pages masquées), `forms/` (`ChampsLieu`, accords), `errors/`, `hooks/`, `locales/`, `utils/` (dont `dates.ts`, date-fns, et `telephone.ts`, libphonenumber-js), `types.ts`. **`shared/` n'importe jamais `app/` ni `modules/`.**
 - `src/api/` : `queryClient.ts` (erreurs globales), `client.ts` (axios), `generated/` (Orval, plus tard).

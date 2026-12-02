@@ -1,6 +1,6 @@
 # Règles du projet YIBOLO (front-end)
 
-Règles **obligatoires** pour toute personne (ou agent IA) qui travaille sur le dépôt. Elles valent aussi pour **yibolo-admin** (même design, mêmes composants : voir [front-et-admin.md](front-et-admin.md)). Elles complètent le [cahier des charges](../../docs/SPECIFICATIONS.md), le [design](../../docs/DESIGN.md) et les [décisions](../../docs/DECISIONS.md). En cas de doute, la décision la plus récente de [DECISIONS.md](../../docs/DECISIONS.md) l'emporte, puis le **canevas YIBOLO**, puis la maquette Word du client, puis on demande.
+Règles **obligatoires** pour toute personne (ou agent IA) qui travaille sur le dépôt. Elles valent aussi pour **l'administration**, qui est dans ce dépôt (`/admin`, voir [front-et-admin.md](front-et-admin.md)). Elles complètent le [cahier des charges](../../docs/SPECIFICATIONS.md), le [design](../../docs/DESIGN.md) et les [décisions](../../docs/DECISIONS.md). En cas de doute, la décision la plus récente de [DECISIONS.md](../../docs/DECISIONS.md) l'emporte, puis le **canevas YIBOLO**, puis la maquette Word du client, puis on demande.
 
 | Fichier | Sujet |
 |---|---|
@@ -18,7 +18,7 @@ Règles **obligatoires** pour toute personne (ou agent IA) qui travaille sur le 
 | [accessibilite.md](accessibilite.md) | Clavier, étiquettes, contrastes |
 | [code-et-architecture.md](code-et-architecture.md) | Dossiers, où ranger quoi, TypeScript |
 | [performances.md](performances.md) | Pages à la demande, poids des fichiers, images, données |
-| [front-et-admin.md](front-et-admin.md) | Fichiers communs avec yibolo-admin, comment les modifier |
+| [front-et-admin.md](front-et-admin.md) | L'administration dans le projet : un seul code, une seule connexion, une seule base |
 | [donnees-et-backend.md](donnees-et-backend.md) | Fausses données, TanStack Query, API plus tard (Orval) |
 | [comptes-et-acces.md](comptes-et-acces.md) | Comptes de démo, connexion, inscription, espace pro |
 | [avis-et-favoris.md](avis-et-favoris.md) | Donner un avis, notes, favoris et dossiers |

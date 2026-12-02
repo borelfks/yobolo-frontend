@@ -3,7 +3,7 @@
 ## Stack
 Vite + React 19 (React Compiler) + TypeScript `strict` · **TanStack Router** (`src/app/routes/`) · **TanStack Query** (lectures de `src/data`) · **TanStack Table** (grands tableaux) · Tailwind CSS v4 · **shadcn/ui** (Radix, `components.json`, composants dans `src/shared/shadcn/`) · class-variance-authority + clsx + tailwind-merge (`cn`) · react-hook-form + zod · i18next + react-i18next · **date-fns** (dates, voir [dates-et-nombres.md](dates-et-nombres.md)) · lucide-react · sonner · recharts · oxlint · **Orval** + axios pour l'API de yibolo-backend (plus tard).
 
-## Organisation : par univers (même modèle que yibolo-admin et yibolo-client)
+## Organisation : par univers (même modèle que yibolo-client ; l'administration est un module, `modules/admin/`)
 ```
 src/
 ├── main.tsx            point d'entrée : traduction, QueryClientProvider, SessionProvider, FavoritesProvider
@@ -11,8 +11,8 @@ src/
 │   ├── App.tsx           routeur, écran de secours, messages éphémères
 │   ├── NotFound.tsx      404 · ErrorPage.tsx (erreur du routeur)
 │   ├── erreursGlobales.ts  erreurs que personne n'a attrapées (message éphémère)
-│   ├── routes/           un fichier par cadre (racine, auth, landing, public, pro, developpement), pages.ts (lazy), index.tsx, RouteOutlet, gardes (GardeAccueil, GardeListing)
-│   ├── layouts/          PublicLayout, ProLayout, AuthLayout, LandingLayout, Entete, PiedDePage, MenuPro, AccountMenu, navConfig.ts (menus)
+│   ├── routes/           un fichier par cadre (racine, auth, landing, public, pro, admin, developpement), pages.ts (lazy), index.tsx, RouteOutlet, gardes (GardeAccueil, GardeListing)
+│   ├── layouts/          PublicLayout, ProLayout, AuthLayout, LandingLayout, Entete, PiedDePage, MenuPro, AccountMenu, navConfig.ts (menus) ; admin/ (cadre de l'administration)
 │   └── styles/           globals.css (police, base), theme.css (jetons)
 ├── modules/            un dossier par univers, découpé en parties
 │   ├── ecole/            etablissements/ (page École, listes IPES · CFP · Autres, fiche, formation ; préinscription masquée)
@@ -21,6 +21,7 @@ src/
 │   ├── communaute/       accueil/ (accueil connecté, publications)
 │   ├── landing/          accueil des visiteurs, page « bientôt disponible »
 │   ├── pages/            Aide et contact, Conditions générales
+│   ├── admin/            administration YIBOLO (/admin) : vue-d-ensemble, statistiques, utilisateurs, moderation, signalements, assistance, referentiels, fonctionnalites, equipe, parametres
 │   └── design-system/    /design-system (développement seulement)
 │                         plus tard : consultation/, emploi/
 ├── shared/             ce qui sert à plusieurs parties
@@ -79,7 +80,7 @@ modules/ecole/etablissements/
 6. Pas de code mort : supprimer ce qui n'est plus utilisé.
 7. **Pas de nouvelle dépendance sans accord.** Jamais de client d'API.
 8. `vite.config.ts` liste les bibliothèques à pré-compiler (`optimizeDeps.include`) : une nouvelle bibliothèque importée par une page chargée à la demande doit y être ajoutée (sinon « Invalid hook call »). Voir aussi [performances.md](performances.md).
-9. Les fichiers communs avec l'admin (briques, blocs communs, `cn.ts`, `dates.ts`, `telephone.ts`) se modifient d'abord ici puis se recopient (voir [front-et-admin.md](front-et-admin.md)).
+9. **Un seul code** : rien n'est écrit deux fois (site, admin, deux parties) ; ce qui sert à plusieurs va dans `shared/` ou `data/`. Le site n'importe jamais `modules/admin` ; l'admin importe `shared/`, `data/` et `modules/compte/auth` (voir [front-et-admin.md](front-et-admin.md)).
 
 ## React Compiler et react-hook-form
 - **Toujours déstructurer** le résultat de `useForm` à l'appel (`const { register, formState, setError } = useForm(…)`), avec des alias s'il y a deux formulaires. Lire `form.formState.errors` sur l'objet entier laisse l'écran figé : le compilateur garde le rendu en cache (constaté le 2026-11-24 : les messages d'erreur ne s'affichaient pas).

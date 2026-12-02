@@ -8,6 +8,7 @@
 | `cfp` | CFP du BTP | `cfp-btp` | `/accueil` |
 | `autre` | Centre Linguistique | `langues` | `/accueil` |
 | `autre` | Conduite Plus (auto-école) | `conduite-plus` | `/accueil` |
+| `administrateur` | Mireille Atangana (super administratrice), Patrick Essomba, Carine Fouda (équipe YIBOLO) | — | `/admin` |
 
 - **Tous les comptes arrivent sur l'accueil connecté** (`account.home` = `/accueil`, `useSession`) ; une école ouvre son espace pro depuis le menu du compte ou « École ». « Mes favoris » est réservé à la personne physique.
 - **Un compte = un espace.** Pas de changement de rôle : on change de compte en se déconnectant puis en se reconnectant.
@@ -32,6 +33,9 @@
 | Compte sans établissement sur `/pro/ecole…` | → `/connexion?espace=ecole` |
 | Visiteur sur la landing, « Aide et contact », « Conditions générales », la connexion, l'inscription, le mot de passe oublié, une adresse inconnue | ouvertes, avec la navigation de la landing (en-tête et pied de page) |
 | Visiteur sur toute autre page (annuaires, fiches, formations, auto-écoles, accueil connecté, favoris, Consultation, Emploi…), y compris depuis une carte ou la recherche de la landing | → `/connexion?retour=<page>`, puis la page demandée une fois connecté (`GardeConnexion`, décision du 2026-11-30) |
+| Compte qui n'est pas de l'équipe YIBOLO sur `/admin` | « Accès refusé » |
+| Administrateur sur une page du site | → `/admin` |
+| Compte (ou établissement) suspendu par l'équipe YIBOLO | connexion refusée : « Ce compte est suspendu par YIBOLO… » |
 | « Se déconnecter » | → `/connexion` |
 
 - Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école). Personne : Mes favoris · Paramètres · Aide et contact · Se déconnecter. École : Profil de l'établissement · Statistiques · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter. On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).

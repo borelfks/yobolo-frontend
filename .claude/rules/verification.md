@@ -19,7 +19,7 @@
 11. **Tour des pages** : toutes les pages (visiteur, personne, école), à 1440 et 390 px : aucune erreur dans la console, aucun défilement horizontal (`scrollWidth` ≤ largeur).
 12. **Accessibilité** : audit **axe-core** (installé dans le dossier temporaire, pas dans le projet) sur les pages touchées : aucun défaut. Voir [accessibilite.md](accessibilite.md).
 13. **Poids** : après l'ajout d'une bibliothèque, taille des fichiers de `dist/assets` (voir [performances.md](performances.md)).
-14. **Front et admin** : un fichier commun modifié l'est dans les deux projets, vérifiés tous les deux (voir [front-et-admin.md](front-et-admin.md)).
+14. **Site et admin** : un bloc partagé modifié se vérifie sur les pages du site **et** de l'admin qui l'utilisent ; une décision de l'admin (masquer, suspendre) se vérifie sur le site (voir [front-et-admin.md](front-et-admin.md)).
 
 ## Après
 - Supprimer les fichiers temporaires (captures, scripts, extraits de la maquette). Ils vont dans le dossier temporaire, **jamais dans le projet**.

@@ -1,6 +1,6 @@
 # Git
 
-1. Branche de travail : **`implementation-maquettes`** (front) ; `main` reste la version d'avant la refonte. yibolo-admin : `main`.
+1. Branche de travail : **`implementation-maquettes`** (front) ; `main` reste la version d'avant la refonte. L'admin est dans ce dépôt (l'ancien yibolo-admin est une archive : on n'y commite plus).
 2. **Commiter seul après chaque étape importante** (un lot d'écrans fini et vérifié, une migration, une nouvelle brique) — décision du 2026-11-27. Les petites retouches attendent le commit suivant.
 3. **Pousser seulement sur demande** (« push »).
 4. Un commit par sujet. Message **en français** : titre court (`feat(…)`, `fix(…)`, `refactor(…)`), liste à puces si besoin, puis la ligne d'attribution :

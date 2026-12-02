@@ -81,7 +81,7 @@ Les comptes sont dans la base (table `comptes`). Mot de passe des comptes de dé
 
 ## Organisation du code
 
-Le code est rangé **par univers** (`src/modules/<univers>/<partie>/`), comme yibolo-admin.
+Le code est rangé **par univers** (`src/modules/<univers>/<partie>/`). L'administration YIBOLO en est un (`src/modules/admin/`, adresse `/admin`).
 
 ```
 src/

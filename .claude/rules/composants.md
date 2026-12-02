@@ -42,6 +42,8 @@
 | Langue | `ChoixLangue` (`auth` : écrans de connexion ; `compact` : globe seul) |
 | Champ de formulaire | `Champ` (libellé, astérisque, « (facultatif) », aide ou erreur), `ChampTexte` (48 px), `ChampTelephone` (case « +237 » qui ne s'ouvre pas, puis le numéro ; `taille` lg/md), `Indicatif` (la case seule), `ChampMotDePasse` (Afficher / Masquer), `JaugeMotDePasse`, `CaseACocher`, `ListeDeroulante` (`Formulaire.tsx`) |
 | Message dans un formulaire · étapes · pièce à joindre | `Encadre` (`info`, `succes`, `erreur`) · `BarreEtapes` · `PieceAJoindre` (`Formulaire.tsx`) |
+| Conseil (encadré bleu pâle, titre facultatif) · pied d'un formulaire (boutons à droite, bande blanche sur téléphone) | `Conseil` · `PiedFormulaire` (`Formulaire.tsx`) |
+| Pages de gestion (espace pro, admin) | `EntetePage`, `CarteSection` et chiffres (`Cartes.tsx`), `Barres`, `ChoixPeriode`, `GraphiqueBarres`, `Pastille` / `Rangee` / `Etape` / `Initiales` (`Rangees.tsx`, tons rouge, bleu, vert, gris, ambre, violet, orange ; `carree`), `TableauDonnees`, filtre en liste déroulante `FiltreDeroulant` |
 
 ## Métier partagé de l'univers École (`modules/ecole/etablissements/components/`)
 | Besoin | Composant |
@@ -78,6 +80,6 @@ Anciens composants (`src/shared/ui/`, `src/shared/forms/`) : tous les écrans vi
 1. Chercher dans ce fichier et sur /design-system.
 2. Une variante plutôt qu'une copie. **Dès qu'un élément revient une 2ᵉ fois**, il devient un composant (et la 1ʳᵉ copie est remplacée).
 3. Petit, typé, une phrase de documentation, textes traduits, états prévus.
-4. Brique ou bloc : l'ajouter au tableau ci-dessus **et** à /design-system ; le recopier à l'identique dans yibolo-admin.
+4. Brique ou bloc : l'ajouter au tableau ci-dessus **et** à /design-system. Il sert au site **et** à l'admin : jamais de copie.
 5. Un fichier de composant n'exporte que des composants (variantes `cva` dans `shadcn/variants.ts`, hooks dans `hooks/`).
 6. Nouveau composant shadcn : `npx shadcn add <nom>` écrit dans un dossier `@/` à la racine : déplacer le fichier dans `src/shared/shadcn/`, remplacer `from "cn"` par `@/shared/utils/cn`, retirer `next-themes` / `dark:` / le paquet `cn` ajouté, l'habiller comme le canevas.
