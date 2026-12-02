@@ -1,0 +1,93 @@
+import { useCollection } from '@/modules/admin/donnees'
+import type { PermisCode, StatutCompte, TypeEcole } from '@/modules/admin/types'
+import { moyenne, statutDe } from '../utilisateursRegles'
+
+export type LignePersonne = { id: string; nom: string; telephone: string; ville: string; region?: string; inscritLe: string; statut: StatutCompte; derniereActivite: string; email?: string }
+export type LigneEtablissement = { id: string; nom: string; sigle: string; type: TypeEcole; logo?: string; ville: string; quartier: string; region: string; formations: number; note?: number; avis: number; statut: StatutCompte }
+export type LigneAutoEcole = { id: string; nom: string; logo?: string; ville: string; quartier: string; region: string; permis: PermisCode[]; note?: number; avis: number; statut: StatutCompte }
+export type LigneConsultant = { id: string; nom: string; photo: string; domaine: string; ville: string; publications: number; statut: StatutCompte }
+
+/**
+ * Tous les comptes de l'admin, par type, avec ce que les listes en montrent
+ * (calculé à partir des données : statut, région, nombre de formations
+ * publiées, note moyenne et nombre d'avis, nombre de publications).
+ */
+export function useComptes() {
+  const personnes = useCollection('personnes')
+  const etablissements = useCollection('etablissements')
+  const autoEcoles = useCollection('autoEcoles')
+  const experts = useCollection('experts')
+  const statuts = useCollection('statutsComptes')
+  const formations = useCollection('formations')
+  const avisEtab = useCollection('avisEtablissements')
+  const avisAuto = useCollection('avisAutoEcoles')
+  const publications = useCollection('publications')
+  const domaines = useCollection('domainesExpertise')
+  const comptes = useCollection('comptes')
+  const regionDe = useRegionDeVille()
+
+  const lignesPersonnes: LignePersonne[] = personnes.map((p) => {
+    const compte = comptes.find((c) => c.role === 'utilisateur' && c.name === p.nom)
+    return { ...p, region: regionDe(p.ville), email: compte?.identifiant.includes('@') ? compte.identifiant : undefined }
+  })
+
+  const lignesEcoles: LigneEtablissement[] = etablissements.map((e) => {
+    const notes = avisEtab.filter((a) => a.etablissementId === e.id).map((a) => a.note)
+    return {
+      id: e.id,
+      nom: e.nom,
+      sigle: e.sigle,
+      type: e.type,
+      logo: e.logo ?? e.vignette ?? e.image,
+      ville: e.ville,
+      quartier: e.quartier,
+      region: e.region,
+      formations: formations.filter((f) => f.etablissementId === e.id && f.statut === 'Publiée').length,
+      note: moyenne(notes),
+      avis: notes.length,
+      statut: statutDe(statuts, e.id),
+    }
+  })
+
+  const lignesAutoEcoles: LigneAutoEcole[] = autoEcoles.map((a) => {
+    const notes = avisAuto.filter((x) => x.autoEcoleId === a.id).map((x) => x.note)
+    return {
+      id: a.id,
+      nom: a.nom,
+      logo: a.logo ?? a.image,
+      ville: a.ville,
+      quartier: a.quartier,
+      region: a.region,
+      permis: [...a.permis].sort(),
+      note: moyenne(notes),
+      avis: notes.length,
+      statut: statutDe(statuts, a.id),
+    }
+  })
+
+  const lignesConsultants: LigneConsultant[] = experts.map((x) => ({
+    id: x.id,
+    nom: x.nom,
+    photo: x.photo,
+    domaine: domaines.find((d) => d.id === x.domaineId)?.nom ?? '',
+    ville: x.ville,
+    publications: publications.filter((p) => p.auteurType === 'expert' && p.auteurId === x.id).length,
+    statut: statutDe(statuts, x.id),
+  }))
+
+  return { personnes: lignesPersonnes, ecoles: lignesEcoles, autoEcoles: lignesAutoEcoles, consultants: lignesConsultants }
+}
+
+/** La région d'une ville, d'après le découpage (arrondissement → département → région), sinon la table `villes`. */
+export function useRegionDeVille() {
+  const arrondissements = useCollection('arrondissements')
+  const departements = useCollection('departements')
+  const villes = useCollection('villes')
+  const parVille = new Map<string, string>()
+  for (const v of villes) parVille.set(v.nom, v.region)
+  for (const a of arrondissements) {
+    const region = departements.find((d) => d.id === a.departement)?.region
+    if (region && !parVille.has(a.ville)) parVille.set(a.ville, region)
+  }
+  return (ville: string) => parVille.get(ville)
+}

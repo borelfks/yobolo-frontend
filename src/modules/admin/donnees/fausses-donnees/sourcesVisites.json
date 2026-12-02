@@ -1,0 +1,7 @@
+[
+  {"id":"annuaire","nom":"Annuaire École","partSite":0.38,"partEcole":0.41},
+  {"id":"recherche","nom":"Recherche","partSite":0.27,"partEcole":0.29},
+  {"id":"accueil","nom":"Accueil (publications)","partSite":0.16,"partEcole":0.1},
+  {"id":"favoris","nom":"Favoris","partSite":0.11,"partEcole":0.12},
+  {"id":"direct","nom":"Lien direct","partSite":0.08,"partEcole":0.08}
+]

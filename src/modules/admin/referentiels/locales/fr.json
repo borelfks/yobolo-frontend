@@ -1,0 +1,302 @@
+{
+  "titre": "Référentiels",
+  "sousTitre": "Les listes utilisées partout sur YIBOLO : domaines, sujets, diplômes, permis, régions.",
+  "onglets": {
+    "expertise": "Domaines d’activité",
+    "sujets": "Sujets",
+    "domaines": "Domaines de formation",
+    "diplomes": "Diplômes",
+    "permis": "Permis",
+    "decoupage": "Découpage géographique"
+  },
+  "annuler": "Annuler",
+  "bonASavoir": "Bon à savoir",
+  "listes": {
+    "titres": {
+      "expertise": "Domaines d’activité (expertise)",
+      "sujets": "Sujets de publication",
+      "domaines": "Domaines de formation",
+      "diplomes": "Diplômes",
+      "permis": "Permis"
+    },
+    "ajouter": {
+      "expertise": "+ Ajouter un domaine",
+      "sujets": "+ Ajouter un sujet",
+      "domaines": "+ Ajouter un domaine",
+      "diplomes": "+ Ajouter un diplôme",
+      "permis": "+ Ajouter un permis"
+    },
+    "recherche": "Rechercher dans la liste…",
+    "conseil": "Un élément utilisé ne peut pas être supprimé : désactivez-le, il disparaît des choix proposés sans rien casser.",
+    "colonnes": {
+      "nom": "Nom",
+      "utilisePar": "Utilisé par",
+      "statut": "Statut"
+    },
+    "statut": {
+      "actif": "Actif",
+      "desactive": "Désactivé"
+    },
+    "usage": {
+      "experts_one": "{{count}} expert",
+      "experts_other": "{{count}} experts",
+      "publications_one": "{{count}} publication",
+      "publications_other": "{{count}} publications",
+      "formations_one": "{{count}} formation",
+      "formations_other": "{{count}} formations",
+      "autoEcoles_one": "{{count}} auto-école",
+      "autoEcoles_other": "{{count}} auto-écoles",
+      "aucun": "Pas encore utilisé"
+    },
+    "permis": "{{code}} — {{nom}}",
+    "renommer": "Renommer",
+    "actionsPour": "Actions pour {{nom}}",
+    "menu": {
+      "monter": "Monter",
+      "descendre": "Descendre",
+      "desactiver": "Désactiver",
+      "activer": "Activer",
+      "supprimer": "Supprimer"
+    },
+    "unite": "éléments",
+    "vide": {
+      "titre": "Aucun élément ne correspond à votre recherche",
+      "texte": "Vérifiez l’orthographe, ou ajoutez l’élément s’il manque."
+    },
+    "fenetreAjout": {
+      "titres": {
+        "expertise": "Ajouter un domaine d’activité",
+        "sujets": "Ajouter un sujet",
+        "domaines": "Ajouter un domaine de formation",
+        "diplomes": "Ajouter un diplôme",
+        "permis": "Ajouter un permis"
+      },
+      "nom": "Nom",
+      "exemples": {
+        "expertise": "Ex. : Fiscalité",
+        "sujets": "Ex. : Droit du travail",
+        "domaines": "Ex. : Gestion & Management",
+        "diplomes": "Ex. : Licence",
+        "permis": "Ex. : Remorque"
+      },
+      "types": "Proposé aux",
+      "typesNoms": {
+        "ipes": "IPES",
+        "cfp": "CFP",
+        "autres": "Autres"
+      },
+      "categorie": "Catégorie",
+      "categorieAucune": "Les catégories A à E existent toutes : renommez ou désactivez celle qui ne convient plus.",
+      "aide": "Il est proposé tout de suite dans les choix de YIBOLO.",
+      "valider": "Ajouter"
+    },
+    "fenetreRenommer": {
+      "titre": "Renommer « {{nom}} »",
+      "nom": "Nouveau nom",
+      "texte": "Le nouveau nom s’affiche partout où l’élément est proposé ou utilisé.",
+      "valider": "Enregistrer"
+    },
+    "fenetreSupprimer": {
+      "titre": "Supprimer « {{nom}} » ?",
+      "texte": "Il disparaît de la liste et n’est plus proposé. Il n’est utilisé nulle part : rien d’autre ne change.",
+      "valider": "Supprimer"
+    },
+    "erreurs": {
+      "nom": "Indiquez le nom.",
+      "nouveauNom": "Indiquez le nouveau nom.",
+      "existe": "Ce nom existe déjà dans la liste.",
+      "types": "Choisissez au moins un type d’établissement.",
+      "categorie": "Choisissez la catégorie du permis."
+    },
+    "toasts": {
+      "ajoute": "« {{nom}} » a été ajouté.",
+      "renomme": "« {{ancien}} » s’appelle maintenant « {{nom}} ».",
+      "desactive": "« {{nom}} » est désactivé : il n’est plus proposé.",
+      "active": "« {{nom}} » est de nouveau proposé.",
+      "supprime": "« {{nom}} » a été supprimé.",
+      "deplace": "« {{nom}} » a été déplacé."
+    }
+  },
+  "geo": {
+    "titre": "Découpage géographique",
+    "aide": "Ce qui est proposé à la création de compte et dans les filtres : région, puis département, puis arrondissement. Le quartier reste un champ libre.",
+    "recherche": "Rechercher une région, un département ou un arrondissement",
+    "ajouterLieu": "+ Ajouter un lieu",
+    "pays": "Cameroun",
+    "capitale": "Yaoundé",
+    "arbre": "Découpage du Cameroun",
+    "etablissementsPlaces": "Établissements placés",
+    "ouVousEtes": "Où vous êtes",
+    "retour": "‹ {{nom}}",
+    "niveaux": {
+      "pays": "Pays",
+      "reg": "Région",
+      "dep": "Département",
+      "arr": "Arrondissement"
+    },
+    "statut": {
+      "actif": "Actif",
+      "desactive": "Désactivé",
+      "desactiveAvec": "Désactivé avec {{nom}}",
+      "nouveau": "Nouveau"
+    },
+    "meta": {
+      "pays": "Capitale : {{capitale}} · Le découpage proposé à l’inscription et dans les recherches",
+      "reg": "Chef-lieu : {{chef}}",
+      "dep": "Chef-lieu : {{chef}} · Région : {{region}}",
+      "arr": "Département : {{departement}} · Région : {{region}}"
+    },
+    "actions": {
+      "ajouter": {
+        "reg": "+ Ajouter une région",
+        "dep": "+ Ajouter un département",
+        "arr": "+ Ajouter un arrondissement"
+      },
+      "renommer": "Renommer",
+      "desactiver": "Désactiver",
+      "reactiver": "Réactiver"
+    },
+    "herite": {
+      "titre": "Désactivé",
+      "texte": "Ce lieu n’est plus proposé parce que « {{nom}} » est désactivé. Réactivez d’abord « {{nom}} »."
+    },
+    "tuiles": {
+      "regions": "Régions",
+      "departements": "Départements",
+      "arrondissements": "Arrondissements",
+      "etablissements": "Établissements placés",
+      "quartiers": "Quartiers saisis",
+      "proposeeInscription": "Proposée à l’inscription",
+      "proposeInscription": "Proposé à l’inscription",
+      "oui": "Oui",
+      "non": "Non"
+    },
+    "enfants": {
+      "pays": "Régions du Cameroun",
+      "reg": "Départements de la région {{nom}}",
+      "dep": "Arrondissements du département {{nom}}"
+    },
+    "filtres": {
+      "aria": "Filtrer",
+      "tous": "Tous ({{count}})",
+      "avec": "Avec établissements ({{count}})",
+      "off": "Désactivés ({{count}})"
+    },
+    "colonnes": {
+      "nom": "Nom",
+      "lieu": "Lieu",
+      "sousDivisions": "Sous-divisions",
+      "quartiers": "Quartiers saisis",
+      "etablissements": "Établissements",
+      "statut": "Statut"
+    },
+    "compte": {
+      "reg_one": "{{count}} région",
+      "reg_other": "{{count}} régions",
+      "dep_one": "{{count}} département",
+      "dep_other": "{{count}} départements",
+      "arr_one": "{{count}} arrondissement",
+      "arr_other": "{{count}} arrondissements",
+      "etablissements_one": "{{count}} établissement",
+      "etablissements_other": "{{count}} établissements",
+      "aucunEtablissement": "Aucun établissement",
+      "chefLieu": "Chef-lieu : {{nom}}",
+      "nouveauLieu": "Nouveau lieu"
+    },
+    "unites": {
+      "reg": "régions",
+      "dep": "départements",
+      "arr": "arrondissements",
+      "lieux": "lieux"
+    },
+    "menu": {
+      "aria": "Actions pour {{nom}}",
+      "ouvrir": "Ouvrir",
+      "renommer": "Renommer",
+      "desactiver": "Désactiver",
+      "reactiver": "Réactiver"
+    },
+    "videFiltre": {
+      "titre": "Aucun lieu dans ce filtre",
+      "texte": "Choisissez « Tous » pour revoir la liste complète."
+    },
+    "resultats": {
+      "titre_one": "{{count}} résultat pour « {{q}} »",
+      "titre_other": "{{count}} résultats pour « {{q}} »",
+      "effacer": "Effacer la recherche",
+      "aucun": "Aucun lieu ne porte ce nom",
+      "aucunTexte": "Vérifiez l’orthographe, ou ajoutez le lieu s’il manque.",
+      "ouvrir": "Ouvrir {{nom}}"
+    },
+    "quartiers": {
+      "titre": "Quartiers saisis",
+      "aide": "Le quartier est écrit librement par chaque compte. Repérez ici les fautes d’orthographe : une adresse se corrige sur la fiche du compte.",
+      "badge": "{{nom}} ({{ville}}) · {{count}}",
+      "vide": "Aucun quartier saisi pour l’instant."
+    },
+    "fenetreAjout": {
+      "titres": {
+        "reg": "Ajouter une région",
+        "dep": "Ajouter un département",
+        "arr": "Ajouter un arrondissement"
+      },
+      "niveau": "Niveau",
+      "rattache": "Rattaché à",
+      "aideRattache": {
+        "dep": "Choisissez d’abord dans l’arbre la région où ajouter ce lieu.",
+        "arr": "Choisissez d’abord dans l’arbre le département où ajouter ce lieu."
+      },
+      "nom": "Nom",
+      "exempleNom": "Ex. : Yaoundé VIII",
+      "chefLieu": "Chef-lieu",
+      "exempleChef": "Ex. : Mfou",
+      "aide": "Il est proposé tout de suite à la création de compte et dans les filtres de recherche.",
+      "valider": "Ajouter",
+      "erreur": "Indiquez le nom.",
+      "existe": "Ce lieu existe déjà à cet endroit."
+    },
+    "fenetreRenommer": {
+      "titre": "Renommer « {{nom}} »",
+      "nom": "Nouveau nom",
+      "texte": "Le nouveau nom s’affiche partout : création de compte, recherches, fiches.",
+      "places_one": "L’établissement placé ici le prend aussi.",
+      "places_other": "Les {{count}} établissements placés ici le prennent aussi.",
+      "aucun": "Aucun établissement n’est placé ici pour l’instant.",
+      "valider": "Enregistrer",
+      "erreur": "Indiquez le nouveau nom."
+    },
+    "fenetreDesactiver": {
+      "titre": "Désactiver « {{nom}} » ?",
+      "texte": "« {{nom}} » ne sera plus proposé à la création de compte ni dans les filtres de recherche{{enfants}}.",
+      "enfants": ", pas plus que ses {{liste}}",
+      "places_one": "L’établissement déjà placé ici garde son adresse.",
+      "places_other": "Les {{count}} établissements déjà placés ici gardent leur adresse.",
+      "aucun": "Aucun établissement n’y est placé.",
+      "fin": "Vous pourrez le réactiver à tout moment.",
+      "valider": "Désactiver"
+    },
+    "toasts": {
+      "ajoute": "« {{nom}} » a été ajouté.",
+      "renomme": "« {{ancien}} » s’appelle maintenant « {{nom}} ».",
+      "desactive": "« {{nom}} » est désactivé : il n’est plus proposé.",
+      "reactive": "« {{nom}} » est de nouveau proposé."
+    }
+  },
+  "journal": {
+    "quand": "Aujourd’hui, {{heure}}",
+    "actions": {
+      "elementAjoute": "Élément ajouté",
+      "elementRenomme": "Élément renommé",
+      "elementDesactive": "Élément désactivé",
+      "elementActive": "Élément activé",
+      "elementSupprime": "Élément supprimé",
+      "elementDeplace": "Élément déplacé",
+      "lieuAjoute": "Lieu ajouté",
+      "lieuRenomme": "Lieu renommé",
+      "lieuDesactive": "Lieu désactivé",
+      "lieuReactive": "Lieu réactivé"
+    },
+    "objet": "« {{nom}} » · {{liste}}",
+    "objetRenomme": "« {{ancien}} » → « {{nom}} » · {{liste}}"
+  }
+}

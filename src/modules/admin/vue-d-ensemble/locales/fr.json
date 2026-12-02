@@ -1,0 +1,69 @@
+{
+  "titre": "Vue d’ensemble",
+  "sousTitre": "Comment va YIBOLO : comptes, établissements, contenus et signalements.",
+  "exporter": "Exporter (PDF)",
+  "chiffres": {
+    "aria": "Chiffres clés",
+    "comptes": "Comptes",
+    "etablissements": "Établissements",
+    "detailEtablissements": "{{ecoles}} écoles · {{auto}} auto-écoles",
+    "publications": "Publications",
+    "detailPublications_one": "{{count}} expert publie",
+    "detailPublications_other": "{{count}} experts publient",
+    "visites": "Visites",
+    "evolution": "{{signe}}{{valeur}} % sur la période",
+    "signalements": "Signalements à traiter",
+    "detailSignalements_one": "{{count}} aujourd’hui",
+    "detailSignalements_other": "{{count}} aujourd’hui"
+  },
+  "nouveauxComptes": {
+    "titre": "Nouveaux comptes",
+    "aide": "{{total}} sur la période · par {{unite}}",
+    "jour": "jour",
+    "semaine": "semaine",
+    "barre": "Nouveaux comptes"
+  },
+  "types": {
+    "titre": "Comptes par type",
+    "aide": "Bientôt : comptes Entreprise",
+    "personnes": "Personnes physiques",
+    "ecoles": "Écoles (IPES, CFP, Autres)",
+    "autoEcoles": "Auto-écoles",
+    "consultants": "Consultants (experts)",
+    "entreprises": "Entreprises",
+    "bientot": "Bientôt"
+  },
+  "regions": {
+    "titre": "Établissements par région",
+    "aide_one": "{{count}} établissement (écoles et auto-écoles)",
+    "aide_other": "{{count}} établissements (écoles et auto-écoles)"
+  },
+  "domaines": {
+    "titre": "Formations par domaine",
+    "aide_one": "{{count}} formation publiée",
+    "aide_other": "{{count}} formations publiées",
+    "autres": "Autres domaines"
+  },
+  "expertise": {
+    "titre": "Publications par domaine d’expertise",
+    "aide_one": "{{count}} publication des experts",
+    "aide_other": "{{count}} publications des experts"
+  },
+  "sources": {
+    "titre": "Sources des visites",
+    "aide": "{{total}} visites sur la période"
+  },
+  "aTraiter": {
+    "titre": "À traiter",
+    "tous": "Tous les signalements ({{count}}) →",
+    "detail": "{{auteur}} · motif : {{motif}} · {{quand}}",
+    "nombre_one": "{{count}} signalement",
+    "nombre_other": "{{count}} signalements",
+    "traiter": "Traiter",
+    "vide": "Rien à traiter pour l’instant."
+  },
+  "equipe": {
+    "titre": "Activité de l’équipe",
+    "journal": "Voir le journal d’activité →"
+  }
+}

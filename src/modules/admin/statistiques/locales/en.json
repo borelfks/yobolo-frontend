@@ -1,0 +1,187 @@
+{
+  "administration": "Administration",
+  "titre": "Statistics",
+  "sousTitre": "A detailed analysis of the platform over the chosen period.",
+  "exporter": "Export (PDF)",
+  "onglets": {
+    "audience": "Audience",
+    "ecole": "School",
+    "accueil": "Home",
+    "comptes": "Accounts"
+  },
+  "chiffres": {
+    "aria": "Figures for the period",
+    "evolution": "{{signe}}{{valeur}}%",
+    "evolutionPeriode": "{{signe}}{{valeur}}% over the period"
+  },
+  "courbe": {
+    "afficherTableau": "Show the data table",
+    "masquerTableau": "Hide the data table",
+    "jour": "Day",
+    "semaine": "Week"
+  },
+  "graphiques": {
+    "exporter": "Export (CSV)",
+    "colonneNom": "Label",
+    "colonneValeur": "Value",
+    "note": "{{note}} / 5",
+    "vide": "No data yet."
+  },
+  "audience": {
+    "tuiles": {
+      "visites": "Visits",
+      "moyenne": "Visits per day",
+      "enMoyenne": "On average",
+      "plusFrequente": "Busiest day",
+      "plusCalme": "Quietest day"
+    },
+    "courbe": "Platform visits",
+    "entete": "Visits",
+    "uniteJour": "Visits per day",
+    "uniteSemaine": "Visits per week",
+    "quoi_one": "visit",
+    "quoi_other": "visits",
+    "sources": {
+      "titre": "Visit sources",
+      "sous": "Where visitors come from"
+    },
+    "jours": {
+      "titre": "Visits by day of the week",
+      "sous": "Over the period"
+    }
+  },
+  "ecole": {
+    "tuiles": {
+      "etablissements": "Institutions",
+      "detailEtablissements": "{{ecoles}} · {{auto}}",
+      "ecoles_one": "{{count}} school",
+      "ecoles_other": "{{count}} schools",
+      "autoEcoles_one": "{{count}} driving school",
+      "autoEcoles_other": "{{count}} driving schools",
+      "formations": "Published programmes",
+      "nouvelles": "+{{valeur}} over the period",
+      "vues": "Profile views",
+      "note": "Average rating",
+      "avis_one": "{{count}} review",
+      "avis_other": "{{count}} reviews",
+      "sansAvis": "No reviews yet"
+    },
+    "courbe": "Institution profile views",
+    "entete": "Views",
+    "uniteJour": "Views per day",
+    "uniteSemaine": "Views per week",
+    "quoi_one": "view",
+    "quoi_other": "views",
+    "types": {
+      "ipes": "IPES",
+      "cfp": "CFP",
+      "autres": "Others",
+      "autoEcoles": "Driving schools"
+    },
+    "parType": {
+      "titre": "Institutions by type",
+      "sous_one": "{{count}} institution",
+      "sous_other": "{{count}} institutions"
+    },
+    "parRegion": {
+      "titre": "Institutions by region",
+      "sous": "Where the institutions are"
+    },
+    "parDomaine": {
+      "titre": "Programmes by field",
+      "sous_one": "{{count}} published programme",
+      "sous_other": "{{count}} published programmes",
+      "autres_one": "Other fields ({{count}})",
+      "autres_other": "Other fields ({{count}})"
+    },
+    "parDiplome": {
+      "titre": "Programmes by diploma",
+      "sous": "What the programmes lead to"
+    },
+    "notes": {
+      "titre": "Average rating by type",
+      "sous": "Institutions with reviews"
+    }
+  },
+  "accueil": {
+    "tuiles": {
+      "publications": "Posts",
+      "experts_one": "{{count}} expert",
+      "experts_other": "{{count}} experts",
+      "lectures": "Reads",
+      "jaimes": "Likes",
+      "toutes": "Across all posts",
+      "commentaires": "Comments",
+      "masques_one": "{{count}} hidden",
+      "masques_other": "{{count}} hidden"
+    },
+    "courbe": "Post reads",
+    "entete": "Reads",
+    "uniteJour": "Reads per day",
+    "uniteSemaine": "Reads per week",
+    "quoi_one": "read",
+    "quoi_other": "reads",
+    "publications_one": "post",
+    "publications_other": "posts",
+    "parDomaine": {
+      "titre": "Posts by area of expertise",
+      "sous_one": "{{count}} post",
+      "sous_other": "{{count}} posts"
+    },
+    "sujets": {
+      "titre": "Most used topics",
+      "sous_one": "Out of {{count}} topic",
+      "sous_other": "Out of {{count}} topics"
+    },
+    "experts": {
+      "titre": "Most read experts",
+      "sous": "Reads of their posts"
+    },
+    "plusLues": {
+      "titre": "Most read posts",
+      "sous": "Reads since publication"
+    }
+  },
+  "comptes": {
+    "tuiles": {
+      "comptes": "Accounts",
+      "nouveaux": "New accounts",
+      "actifs": "Active (30 days)",
+      "partActifs": "{{part}} of accounts",
+      "suspendus": "Suspended",
+      "personnes_one": "{{count}} person",
+      "personnes_other": "{{count}} people",
+      "ecoles_one": "{{count}} school",
+      "ecoles_other": "{{count}} schools",
+      "consultants_one": "{{count}} consultant",
+      "consultants_other": "{{count}} consultants",
+      "aucun": "No suspended accounts"
+    },
+    "courbe": "New accounts",
+    "entete": "Accounts",
+    "uniteJour": "New accounts per day",
+    "uniteSemaine": "New accounts per week",
+    "quoi_one": "new account",
+    "quoi_other": "new accounts",
+    "parType": {
+      "titre": "Accounts by type",
+      "sous": "{{total}} accounts",
+      "personnes": "Individuals",
+      "ecoles": "Schools",
+      "consultants": "Consultants",
+      "autoEcoles": "Driving schools",
+      "entreprises": "Companies (coming soon)"
+    },
+    "parRegion": {
+      "titre": "People by region",
+      "sous": "Location given at sign-up",
+      "autres": "Other regions"
+    },
+    "statuts": {
+      "titre": "Account status",
+      "sous": "All types combined",
+      "actifs": "Active",
+      "suspendus": "Suspended"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+[
+  {"id":"plateforme","assistance":{"nom":"Assistance YIBOLO","email":"assistance@yibolo.cm","telephone":"699 00 00 00","horaires":"Du lundi au samedi, de 8 h à 18 h"},"messages":{"suspension":"Bonjour {nom}, votre compte YIBOLO est suspendu {duree} : {motif}. Pour toute question, contactez l’Assistance YIBOLO.","masque":"Bonjour {nom}, un de vos contenus a été masqué : {motif}. Il n’est plus visible du public.","reactivation":"Bonjour {nom}, votre compte YIBOLO est de nouveau actif. Bon retour !"},"motifs":null}
+]

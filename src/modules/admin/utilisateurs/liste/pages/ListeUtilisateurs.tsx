@@ -1,0 +1,133 @@
+import { useParams } from '@tanstack/react-router'
+import { useTranslation } from 'react-i18next'
+import { useCollection } from '@/modules/admin/donnees'
+import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
+import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
+import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
+import { SkeletonPageHeader, SkeletonStats, SkeletonTable, SkeletonZone } from '@/shared/blocs/Squelettes'
+import { Button } from '@/shared/shadcn/button'
+import { num } from '@/shared/utils/format'
+import { AUJOURDHUI } from '@/shared/utils/periodes'
+import { useComptes } from '../../hooks/useComptes'
+import { useMoment } from '../../hooks/useMoment'
+import { CLE_TYPE, telechargerCsv, type OngletListe } from '../../utilisateursRegles'
+import { ListeConsultants, ListeEntreprises } from '../components/ListeConsultants'
+import { ListeAutoEcoles, ListeEcoles } from '../components/ListeEtablissements'
+import { ListePersonnes } from '../components/ListePersonnes'
+import { formaterDate } from '@/shared/utils/dates'
+
+/** 3. Utilisateurs (planches « AdminUtilisateurs… ») : tous les comptes, par type. */
+export function ListeUtilisateurs() {
+  return (
+    <ChargementDonnees
+      fallback={
+        <SkeletonZone className="flex flex-col gap-4">
+          <SkeletonPageHeader actions={1} />
+          <SkeletonStats count={4} />
+          <SkeletonTable rows={8} columns={5} />
+        </SkeletonZone>
+      }
+    >
+      <Contenu />
+    </ChargementDonnees>
+  )
+}
+
+const CLES_ONGLETS: Record<OngletListe, 'personnes' | 'ecoles' | 'autoEcoles' | 'consultants' | 'entreprises'> = {
+  personnes: 'personnes',
+  ecoles: 'ecoles',
+  'auto-ecoles': 'autoEcoles',
+  consultants: 'consultants',
+  entreprises: 'entreprises',
+}
+
+function Contenu() {
+  const { t } = useTranslation('admin-utilisateurs')
+  const { onglet } = useParams({ strict: false })
+  const actif: OngletListe = onglet === 'ecoles' || onglet === 'auto-ecoles' || onglet === 'consultants' || onglet === 'entreprises' ? onglet : 'personnes'
+  const comptes = useComptes()
+  const formations = useCollection('formations')
+  const publications = useCollection('publications')
+  const quand = useMoment()
+  const moisEnCours = AUJOURDHUI.slice(0, 7)
+  const ecoleIds = new Set(comptes.ecoles.map((e) => e.id))
+  const formationsPubliees = formations.filter((f) => f.statut === 'Publiée' && ecoleIds.has(f.etablissementId)).length
+  const pubsExperts = publications.filter((p) => p.auteurType === 'expert')
+  const publient = new Set(pubsExperts.filter((p) => p.statut === 'publiee' && p.publieeLe.startsWith(moisEnCours)).map((p) => p.auteurId)).size
+  const nombres: Record<OngletListe, number> = {
+    personnes: comptes.personnes.length,
+    ecoles: comptes.ecoles.length,
+    'auto-ecoles': comptes.autoEcoles.length,
+    consultants: comptes.consultants.length,
+    entreprises: 0,
+  }
+  const date = (d: string) => formaterDate(d, 'abregee')
+
+  /** Exporte la liste de l'onglet ouvert (toutes les lignes, sans les filtres). */
+  const exporter = () => {
+    const statut = (s: 'Actif' | 'Suspendu') => t(`statut.${s}`)
+    const lignes: Record<OngletListe, string[][]> = {
+      personnes: [
+        [t('personnes.colonnes.personne'), t('csv.telephone'), t('personnes.colonnes.ville'), t('filtres.region'), t('personnes.colonnes.inscrite'), t('personnes.colonnes.statut'), t('personnes.colonnes.connexion')],
+        ...comptes.personnes.map((p) => [p.nom, p.telephone, p.ville, p.region ?? '', date(p.inscritLe), statut(p.statut), quand(p.derniereActivite)]),
+      ],
+      ecoles: [
+        [t('etablissements.colonnes.etablissement'), t('etablissements.colonnes.type'), t('csv.ville'), t('filtres.region'), t('etablissements.colonnes.formations'), t('etablissements.colonnes.note'), t('csv.avis'), t('etablissements.colonnes.statut')],
+        ...comptes.ecoles.map((e) => [e.nom, t(`types.court.${CLE_TYPE[e.type]}`), e.ville, e.region, String(e.formations), e.note === undefined ? '' : String(e.note), String(e.avis), statut(e.statut)]),
+      ],
+      'auto-ecoles': [
+        [t('etablissements.colonnes.etablissement'), t('csv.ville'), t('filtres.region'), t('etablissements.colonnes.permis'), t('etablissements.colonnes.note'), t('csv.avis'), t('etablissements.colonnes.statut')],
+        ...comptes.autoEcoles.map((e) => [e.nom, e.ville, e.region, e.permis.join(', '), e.note === undefined ? '' : String(e.note), String(e.avis), statut(e.statut)]),
+      ],
+      consultants: [
+        [t('consultants.colonnes.expert'), t('consultants.colonnes.domaine'), t('consultants.colonnes.ville'), t('consultants.colonnes.publications'), t('consultants.colonnes.statut')],
+        ...comptes.consultants.map((x) => [x.nom, x.domaine, x.ville, String(x.publications), statut(x.statut)]),
+      ],
+      entreprises: [[t('entreprises.colonne')]],
+    }
+    telechargerCsv(`yibolo-${actif}-${AUJOURDHUI}.csv`, lignes[actif])
+  }
+
+  return (
+    <>
+      <EntetePage
+        fil={
+          <FilAriane>
+            <ElementFil to="/admin" activeOptions={{ exact: true }}>
+              {t('administration')}
+            </ElementFil>
+            <ElementFil to="/admin/utilisateurs/{-$onglet}" params={{ onglet: undefined }} activeOptions={{ exact: true }}>
+              {t('titre')}
+            </ElementFil>
+            {actif !== 'personnes' && (
+              <ElementFil to="/admin/utilisateurs/{-$onglet}" params={{ onglet: actif }} activeOptions={{ exact: true }}>
+                {t(`onglets.${CLES_ONGLETS[actif]}`)}
+              </ElementFil>
+            )}
+          </FilAriane>
+        }
+        titre={t('titre')}
+        sousTitre={t('sousTitre')}
+        actions={
+          <Button variant="outline" className="flex-[1_1_100%] md:flex-none" onClick={exporter}>
+            {t('exporter')}
+          </Button>
+        }
+        onglets={
+          <OngletsPage>
+            {(Object.keys(CLES_ONGLETS) as OngletListe[]).map((o) => (
+              <OngletLien key={o} to="/admin/utilisateurs/{-$onglet}" params={{ onglet: o === 'personnes' ? undefined : o }} activeOptions={{ exact: true }}>
+                {t('onglets.avecNombre', { nom: t(`onglets.${CLES_ONGLETS[o]}`), nombre: num(nombres[o]) })}
+              </OngletLien>
+            ))}
+          </OngletsPage>
+        }
+      />
+      {actif === 'personnes' && <ListePersonnes lignes={comptes.personnes} />}
+      {actif === 'ecoles' && <ListeEcoles lignes={comptes.ecoles} formationsPubliees={formationsPubliees} />}
+      {actif === 'auto-ecoles' && <ListeAutoEcoles lignes={comptes.autoEcoles} />}
+      {actif === 'consultants' && <ListeConsultants lignes={comptes.consultants} publient={publient} publications={pubsExperts.length} />}
+      {actif === 'entreprises' && <ListeEntreprises />}
+    </>
+  )
+}

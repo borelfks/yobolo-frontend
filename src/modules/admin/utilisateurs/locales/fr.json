@@ -1,0 +1,506 @@
+{
+  "administration": "Administration",
+  "titre": "Utilisateurs",
+  "sousTitre": "Tous les comptes YIBOLO, par type : voir, suspendre, réactiver ou supprimer.",
+  "exporter": "Exporter (CSV)",
+  "annuler": "Annuler",
+  "bonASavoir": "Bon à savoir",
+  "erreurAction": "L’action n’a pas pu être enregistrée. Réessayez.",
+  "onglets": {
+    "personnes": "Personnes physiques",
+    "ecoles": "Écoles",
+    "autoEcoles": "Auto-écoles",
+    "consultants": "Consultants",
+    "entreprises": "Entreprises",
+    "avecNombre": "{{nom}} ({{nombre}})"
+  },
+  "statut": {
+    "Actif": "Actif",
+    "Suspendu": "Suspendu"
+  },
+  "civilites": {
+    "Monsieur": "Monsieur",
+    "Madame": "Madame",
+    "Mademoiselle": "Mademoiselle"
+  },
+  "quand": {
+    "aujourdhui": "Aujourd’hui",
+    "hier": "Hier",
+    "aujourdhuiHeure": "Aujourd’hui, {{heure}}",
+    "hierHeure": "Hier, {{heure}}"
+  },
+  "actions": {
+    "voir": "Voir",
+    "voirNom": "Voir {{nom}}",
+    "plus": "Plus d’actions : {{nom}}",
+    "suspendre": "Suspendre le compte",
+    "reactiver": "Réactiver le compte",
+    "supprimer": "Supprimer le compte",
+    "pagePublique": "Voir la page publique"
+  },
+  "filtres": {
+    "statut": "Statut",
+    "tousStatuts": "Tous les statuts",
+    "region": "Région",
+    "toutesRegions": "Toutes les régions",
+    "inscription": "Inscription",
+    "toutesDates": "Toutes les dates",
+    "jours7": "7 derniers jours",
+    "jours30": "30 derniers jours",
+    "mois12": "12 derniers mois",
+    "tri": "Tri",
+    "triNote": "Trier par : note",
+    "triNom": "Trier par : nom",
+    "filtrer": "Filtrer",
+    "reinitialiser": "Réinitialiser les filtres",
+    "videTexte": "Modifiez la recherche ou les filtres.",
+    "videTexteRecherche": "Modifiez la recherche."
+  },
+  "csv": {
+    "telephone": "Téléphone",
+    "ville": "Ville",
+    "avis": "Avis"
+  },
+  "personnes": {
+    "recherche": "Rechercher un nom, un téléphone, un e-mail…",
+    "tuiles": {
+      "total": "Personnes physiques",
+      "actives": "Actives",
+      "suspendues": "Suspendues",
+      "nouvelles": "Nouvelles (30 jours)"
+    },
+    "colonnes": {
+      "personne": "Personne",
+      "ville": "Ville",
+      "inscrite": "Inscrite le",
+      "statut": "Statut",
+      "connexion": "Dernière connexion"
+    },
+    "vide": "Aucune personne ne correspond à ces critères.",
+    "unite": "personnes"
+  },
+  "etablissements": {
+    "recherche": "Rechercher un établissement, une ville…",
+    "lieu": "{{ville}}, {{quartier}} · {{region}}",
+    "tuiles": {
+      "ecoles": "Écoles",
+      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{autres}} Autres",
+      "formations": "Formations publiées",
+      "avis": "Avis reçus",
+      "suspendues": "Suspendues",
+      "autoEcoles": "Auto-écoles",
+      "actives": "Actives"
+    },
+    "colonnes": {
+      "etablissement": "Établissement",
+      "type": "Type",
+      "formations": "Formations",
+      "permis": "Permis",
+      "note": "Note",
+      "statut": "Statut"
+    },
+    "vide": "Aucun établissement ne correspond à ces critères.",
+    "unite": "établissements"
+  },
+  "types": {
+    "court": {
+      "ipes": "IPES",
+      "cfp": "CFP",
+      "autre": "Autre",
+      "autoEcole": "Auto-école"
+    },
+    "long": {
+      "ipes": "IPES (Institut Privé d’Enseignement Supérieur)",
+      "cfp": "CFP (Centre de Formation Professionnelle)",
+      "autre": "Autre établissement",
+      "autoEcole": "Auto-école"
+    },
+    "puce": {
+      "tous_one": "Toutes ({{count}})",
+      "tous_other": "Toutes ({{count}})",
+      "ipes_one": "IPES ({{count}})",
+      "ipes_other": "IPES ({{count}})",
+      "cfp_one": "CFP ({{count}})",
+      "cfp_other": "CFP ({{count}})",
+      "autre_one": "Autres ({{count}})",
+      "autre_other": "Autres ({{count}})",
+      "autoEcole_one": "Auto-écoles ({{count}})",
+      "autoEcole_other": "Auto-écoles ({{count}})"
+    }
+  },
+  "note": {
+    "aucune": "Pas encore d’avis",
+    "courte_one": "★ {{note}} ({{count}})",
+    "courte_other": "★ {{note}} ({{count}})",
+    "moyenne": "Note moyenne {{note}} / 5",
+    "sur5": "{{note}} / 5",
+    "etoile": "★ {{note}} / 5"
+  },
+  "consultants": {
+    "titre": "Consultants (experts)",
+    "recherche": "Rechercher un expert, un domaine…",
+    "tuiles": {
+      "total": "Consultants",
+      "publient": "Publient ce mois-ci",
+      "suspendus": "Suspendus",
+      "publications": "Publications"
+    },
+    "conseil": "Les consultants publient sur l’accueil sans validation préalable. En cas de problème, masquez la publication ou suspendez le compte.",
+    "colonnes": {
+      "expert": "Expert",
+      "domaine": "Domaine",
+      "ville": "Ville",
+      "publications": "Publications",
+      "statut": "Statut"
+    },
+    "vide": "Aucun consultant ne correspond à cette recherche.",
+    "unite": "consultants"
+  },
+  "entreprises": {
+    "colonne": "Entreprise",
+    "recherche": "Rechercher une entreprise…",
+    "videTitre": "Les comptes Entreprise ne sont pas encore ouverts.",
+    "videTexte": "Ils apparaîtront ici dès que l’inscription des entreprises sera activée.",
+    "voirFonctionnalites": "Voir les fonctionnalités à venir",
+    "unite": "entreprises"
+  },
+  "duree": {
+    "7": "7 jours",
+    "30": "30 jours",
+    "def": "Définitive"
+  },
+  "motifs": {
+    "trompeuses": "Informations trompeuses sur la page",
+    "repetes": "Contenus signalés à plusieurs reprises",
+    "usurpation": "Usurpation d’identité",
+    "autre": "Autre motif"
+  },
+  "suspension": {
+    "titre": {
+      "personne": "Suspendre le compte de {{nom}}",
+      "consultant": "Suspendre le compte de {{nom}}",
+      "ecole": "Suspendre le compte de l’établissement {{nom}}",
+      "auto-ecole": "Suspendre le compte de l’auto-école {{nom}}"
+    },
+    "texte": {
+      "personne": "Pendant la suspension, {{nom}} ne peut plus se connecter ; ses avis et commentaires restent visibles.",
+      "consultant": "Pendant la suspension, le consultant ne peut plus se connecter ni publier ; ses publications ne sont plus visibles.",
+      "ecole": "Pendant la suspension, l’établissement ne peut plus se connecter et sa page n’est plus visible du public.",
+      "auto-ecole": "Pendant la suspension, l’auto-école ne peut plus se connecter et sa page n’est plus visible du public."
+    },
+    "motif": "Motif",
+    "duree": "Durée",
+    "messageEnvoye": "Message envoyé",
+    "message": "Bonjour {{destinataire}},\n{{compte}} est suspendu {{duree}}.\nPour toute question, contactez l’Assistance YIBOLO.",
+    "votreCompte": "Votre compte YIBOLO",
+    "leCompte": "Le compte {{nom}}",
+    "pour": {
+      "7": "pour 7 jours",
+      "30": "pour 30 jours",
+      "def": "définitivement"
+    },
+    "faite": "Le compte de {{nom}} est suspendu."
+  },
+  "reactivation": {
+    "faite": "Le compte de {{nom}} est réactivé."
+  },
+  "suppression": {
+    "titre": "Supprimer le compte de {{nom}} ?",
+    "texte": "Le compte est supprimé de YIBOLO et ne peut plus se connecter. Cette action est définitive.",
+    "faite": "Le compte de {{nom}} est supprimé."
+  },
+  "journal": {
+    "quand": "Aujourd’hui, {{heure}}",
+    "suspension": "Suspension",
+    "reactivation": "Réactivation",
+    "suppression": "Suppression"
+  },
+  "sanction": {
+    "aucune": "Aucune",
+    "suspendu": "Suspendu le {{date}}"
+  },
+  "historique": {
+    "titre": "Historique du compte",
+    "vide": "Rien n’a encore été noté pour ce compte.",
+    "suspendu": "Compte suspendu",
+    "suspenduPour": {
+      "7": "Compte suspendu (7 jours)",
+      "30": "Compte suspendu (30 jours)",
+      "def": "Compte suspendu (définitivement)"
+    },
+    "par": "par {{qui}}"
+  },
+  "moderation": {
+    "Visible": "Visible",
+    "Masqué": "Masqué",
+    "Masquée": "Masquée",
+    "masquer": "Masquer",
+    "retablir": "Rétablir",
+    "masque": "Contenu masqué.",
+    "retabli": "Contenu rétabli."
+  },
+  "typesContenu": {
+    "actualite": "Actualité",
+    "photo": "Photo",
+    "document": "Document",
+    "video": "Vidéo",
+    "formation": "Formation",
+    "avis": "Avis",
+    "commentaire": "Commentaire",
+    "publication": "Publication",
+    "compte": "Compte"
+  },
+  "introuvable": {
+    "titre": "Ce compte est introuvable",
+    "texte": "Il a peut-être été supprimé. Retrouvez les comptes existants dans la liste des utilisateurs.",
+    "retour": "Retour aux utilisateurs"
+  },
+  "reglages": {
+    "titre": "Compte et réglages",
+    "sous": "L’état du compte aujourd’hui.",
+    "statut": "Statut",
+    "connexion": "Dernière connexion",
+    "compte": "Identifiant de connexion",
+    "sanctions": "Sanctions"
+  },
+  "personne": {
+    "badge": "Personne physique",
+    "ligne": "{{lieu}} · inscrit le {{date}}",
+    "sousTitre": "Personne physique · tout sur ce compte : ce qu’il a saisi à l’inscription, son activité et son historique.",
+    "nonRenseigne": "Non renseigné",
+    "onglets": {
+      "infos": "Informations",
+      "activite": "Activité",
+      "historique": "Historique"
+    },
+    "chiffres": {
+      "aria": "En chiffres",
+      "avis": "Avis donnés",
+      "detailAvis": "{{ecoles}} sur une école · {{auto}} sur une auto-école",
+      "commentaires": "Commentaires",
+      "detailCommentaires": "Sous les publications",
+      "signalements": "Signalements reçus",
+      "detailSignalements_one": "{{count}} à traiter",
+      "detailSignalements_other": "{{count}} à traiter"
+    },
+    "vous": {
+      "titre": "Création du compte : étape « Vous »",
+      "sous": "Ce que la personne a saisi en s’inscrivant, le {{date}}.",
+      "prenom": "Prénom",
+      "nom": "Nom",
+      "civilite": "Civilité",
+      "nationalite": "Nationalité",
+      "region": "Région",
+      "departement": "Département",
+      "arrondissement": "Arrondissement",
+      "ville": "Ville",
+      "quartier": "Quartier"
+    },
+    "acces": {
+      "titre": "Création du compte : étapes « Votre accès » et « Code »",
+      "sous": "Les moyens de connexion.",
+      "telephone": "Téléphone",
+      "verifie": "Vérifié par code le {{date}}",
+      "nonVerifie": "Pas encore vérifié par code",
+      "email": "E-mail (facultatif)",
+      "motDePasse": "Mot de passe",
+      "motDePasseDefini": "Défini à l’inscription"
+    },
+    "profil": {
+      "titre": "Profil complété ensuite",
+      "sous": "Mon profil.",
+      "photo": "Photo de profil",
+      "ajoutee": "Ajoutée",
+      "nonAjoutee": "Non ajoutée",
+      "naissance": "Date de naissance",
+      "nonRenseignee": "Non renseignée"
+    },
+    "activite": {
+      "titre": "Ses avis et commentaires",
+      "vide": "Cette personne n’a encore donné aucun avis ni écrit aucun commentaire.",
+      "avisTitre": "« {{texte}} » ({{note}}★)",
+      "avisDetail": "Sur {{cible}} · {{quand}}",
+      "commentaireTitre": "« {{texte}} »",
+      "commentaireDetail": "Sous « {{publication}} » · {{quand}}"
+    },
+    "historique": {
+      "connexion": "Connexion",
+      "verifie": "Numéro de téléphone vérifié",
+      "inscription": "Inscription"
+    }
+  },
+  "fiche": {
+    "sousTitreEtablissement": "Tout sur ce compte : ce qu’il a saisi et envoyé à l’inscription, ses chiffres, ses contenus et ses signalements.",
+    "ligne": "{{ville}}, {{quartier}} · {{region}}",
+    "logo": "Logo de {{nom}}",
+    "verifie": "Établissement vérifié",
+    "agreee": "Agréée",
+    "chiffres": "En chiffres",
+    "nonRenseigne": "Non renseigné",
+    "publiees_one": "{{count}} publiée",
+    "publiees_other": "{{count}} publiées",
+    "brouillons_one": "{{count}} brouillon",
+    "brouillons_other": "{{count}} brouillons",
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos",
+    "videos_one": "{{count}} vidéo",
+    "videos_other": "{{count}} vidéos",
+    "onglets": {
+      "infos": "Informations",
+      "statistiques": "Statistiques",
+      "contenus": "Contenus",
+      "signalements": "Signalements",
+      "historique": "Historique"
+    },
+    "tuiles": {
+      "formations": "Formations",
+      "actualites": "Actualités",
+      "medias": "Photos et vidéos",
+      "avis": "Avis",
+      "signalements": "Signalements",
+      "aTraiter_one": "{{count}} à traiter",
+      "aTraiter_other": "{{count}} à traiter",
+      "note": "Note",
+      "detailNote_one": "{{count}} avis · {{sans}} sans réponse",
+      "detailNote_other": "{{count}} avis · {{sans}} sans réponse",
+      "detailNoteAuto_one": "{{count}} avis",
+      "detailNoteAuto_other": "{{count}} avis",
+      "sansReponse": "Avis sans réponse",
+      "surAvis_one": "Sur {{count}} avis",
+      "surAvis_other": "Sur {{count}} avis",
+      "permis": "Permis proposés",
+      "tarifs": "Tarifs",
+      "unParPermis": "Un par permis"
+    }
+  },
+  "ecole": {
+    "infos": {
+      "titre": "Création du compte : étape « Infos »",
+      "sous": "Ce que l’établissement a saisi en s’inscrivant.",
+      "type": "Type d’établissement",
+      "nom": "Nom de l’établissement",
+      "sigle": "Sigle",
+      "telephone": "Téléphone",
+      "email": "E-mail",
+      "region": "Région",
+      "departement": "Département",
+      "arrondissement": "Arrondissement",
+      "ville": "Ville",
+      "quartier": "Quartier",
+      "adresse": "Adresse précise"
+    },
+    "documents": {
+      "titre": "Création du compte : étape « Documents »",
+      "sous": "Les numéros saisis avec les pièces officielles.",
+      "niu": "NIU"
+    },
+    "page": {
+      "titre": "Page publique",
+      "sous": "Complétée ensuite dans l’espace professionnel.",
+      "annee": "Année de création",
+      "presentation": "Présentation courte",
+      "lieuDit": "Lieu-dit",
+      "site": "Site web",
+      "rentree": "Rentrée",
+      "formations": "Formations",
+      "filieres_one": "{{count}} filière",
+      "filieres_other": "{{count}} filières",
+      "actualites": "Actualités",
+      "medias": "Photos et vidéos"
+    }
+  },
+  "autoEcole": {
+    "infos": {
+      "titre": "Création du compte : étape « Infos »",
+      "sous": "Ce que l’auto-école a saisi en s’inscrivant."
+    },
+    "page": {
+      "permis": "Permis proposés",
+      "tarifs": "Tarifs"
+    }
+  },
+  "visuels": {
+    "titre": "Visuels",
+    "detail": "Logo, bannière et galerie : {{medias}}.",
+    "logo": "Logo",
+    "banniere": "Bannière",
+    "couverture": "Bannière de couverture"
+  },
+  "statistiques": {
+    "aria": "Chiffres de la période",
+    "vues": "Vues de sa page",
+    "videTitre": "Pas encore de mesure des vues",
+    "videTexte": "Les vues de la page, les téléchargements et les ajouts en favoris de ce compte ne sont pas encore mesurés. Ils s’afficheront ici dès qu’ils le seront."
+  },
+  "contenus": {
+    "aria": "Contenus de l’établissement",
+    "titre": "Derniers contenus publiés",
+    "vide": "Aucun contenu publié à modérer pour le moment."
+  },
+  "signalements": {
+    "titre": "Signalements reçus",
+    "vide": "Aucun signalement pour ce compte.",
+    "aTraiter": "À traiter",
+    "traite": "Traité",
+    "nombre_one": "{{count}} signalement",
+    "nombre_other": "{{count}} signalements",
+    "motif": "motif : {{motif}}",
+    "masquePar": "contenu masqué par {{qui}}",
+    "ignorePar": "ignoré par {{qui}}",
+    "masquer": "Masquer le contenu",
+    "ignorer": "Ignorer",
+    "masque": "Contenu masqué : le signalement est traité.",
+    "ignore": "Signalement ignoré."
+  },
+  "consultant": {
+    "badge": "Consultant (expert)",
+    "ligne": "{{ville}} · compte créé par l’équipe YIBOLO",
+    "sousTitre": "Consultant (expert) · tout sur ce compte, ses publications et son historique.",
+    "onglets": {
+      "publications": "Publications"
+    },
+    "tuiles": {
+      "publications": "Publications",
+      "lectures": "Lectures",
+      "jaimes": "J’aime",
+      "signalements": "Signalements reçus",
+      "surPublications": "Sur ses publications"
+    },
+    "creation": {
+      "titre": "Création du compte",
+      "sous": "Compte créé par l’équipe YIBOLO : l’inscription des consultants n’est pas encore ouverte au public.",
+      "nom": "Nom affiché",
+      "domaine": "Domaine d’activité",
+      "ville": "Ville"
+    },
+    "profil": {
+      "titre": "Profil public",
+      "sous": "Ce que les lecteurs voient sur ses publications.",
+      "sujets": "Sujets",
+      "photo": "Photo",
+      "ajoutee": "Ajoutée",
+      "nonAjoutee": "Non ajoutée",
+      "derniere": "Dernière publication"
+    },
+    "publications": {
+      "titre": "Publications de {{nom}}",
+      "recherche": "Rechercher dans ses publications…",
+      "colonnes": {
+        "publication": "Publication",
+        "lectures": "Lectures",
+        "publiee": "Publiée",
+        "statut": "Statut"
+      },
+      "statut": {
+        "publiee": "Publiée",
+        "brouillon": "Brouillon"
+      },
+      "supprimer": "Supprimer",
+      "confirmerTitre": "Supprimer cette publication ?",
+      "confirmerTexte": "« {{titre}} » est supprimée de YIBOLO. Cette action est définitive.",
+      "supprimee": "Publication supprimée.",
+      "vide": "Aucune publication.",
+      "unite": "publications"
+    }
+  }
+}

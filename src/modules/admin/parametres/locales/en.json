@@ -1,0 +1,165 @@
+{
+  "administration": "Administration",
+  "titre": "Settings",
+  "sousTitre": "Your account, security and platform settings.",
+  "onglets": {
+    "compte": "My account",
+    "securite": "Security",
+    "notifications": "Notifications",
+    "preferences": "Preferences",
+    "plateforme": "Platform",
+    "journal": "Activity log"
+  },
+  "roles": {
+    "super": "Super administrator",
+    "admin": "Administrator"
+  },
+  "pied": {
+    "annuler": "Cancel",
+    "enregistrer": "Save changes",
+    "succes": "Changes saved.",
+    "erreur": "The changes were not saved. Please try again."
+  },
+  "compte": {
+    "titre": "My account",
+    "photoDe": "Photo of {{nom}}",
+    "changerPhoto": "Change photo",
+    "photoAide": "JPG or PNG, 2 MB maximum.",
+    "photoFormat": "Choose a JPG or PNG photo.",
+    "photoTaille": "The photo is over 2 MB. Choose a smaller one.",
+    "nom": "Full name",
+    "telephone": "Phone",
+    "email": "Email",
+    "role": "Role",
+    "erreurs": {
+      "nom": "Enter your full name.",
+      "telephone": "Enter a 9-digit number starting with 6.",
+      "email": "Enter a valid email address.",
+      "emailPris": "This email address already belongs to another team member."
+    }
+  },
+  "securite": {
+    "motDePasse": "Change password",
+    "actuel": "Current password",
+    "nouveau": "New password",
+    "confirmation": "Confirm password",
+    "reglesAria": "Password rules",
+    "regles": {
+      "longueur": "At least 8 characters",
+      "majuscule": "One capital letter",
+      "chiffre": "One number",
+      "special": "One special character"
+    },
+    "respectee": "(met)",
+    "nonRespectee": "(not met yet)",
+    "mettreAJour": "Update",
+    "succes": "Your password has been changed.",
+    "erreurs": {
+      "actuel": "Enter your current password.",
+      "incorrect": "The current password is incorrect.",
+      "regles": "The password must follow the 4 rules below.",
+      "confirmation": "The two passwords do not match."
+    },
+    "deuxFacteurs": {
+      "titre": "Two-factor authentication (2FA)",
+      "code": "Code by phone",
+      "aide": "A code is sent to {{telephone}} each time you sign in.",
+      "activee": "On",
+      "desactivee": "Off",
+      "aria": "Two-factor authentication",
+      "activeeMessage": "Two-factor authentication turned on.",
+      "desactiveeMessage": "Two-factor authentication turned off."
+    },
+    "sessions": "Active sessions",
+    "appareil": "{{navigateur}} on {{systeme}}",
+    "appareilInconnu": "This browser",
+    "derniereConnexion": "Signed in: {{quand}}",
+    "sessionActuelle": "Current session",
+    "activite": "Recent security activity",
+    "types": {
+      "connexion": "Successful sign-in",
+      "motDePasse": "Password changed",
+      "deuxFacteursActivee": "Two-factor authentication turned on",
+      "deuxFacteursDesactivee": "Two-factor authentication turned off"
+    }
+  },
+  "notifications": {
+    "titre": "What you are notified about",
+    "aide": "For each topic, choose how you are notified.",
+    "sujet": "Topic",
+    "canaux": {
+      "email": "Email",
+      "sms": "SMS"
+    },
+    "aria": "{{sujet}}: {{canal}}"
+  },
+  "preferences": {
+    "langue": "Interface language",
+    "affichage": "Data display",
+    "periode": "Default statistics period",
+    "lignes": "Rows per page in lists",
+    "export": "Export format",
+    "periodes": {
+      "7": "Last 7 days",
+      "30": "Last 30 days",
+      "182": "Last 6 months",
+      "365": "Last 12 months"
+    },
+    "formats": {
+      "csv": "CSV (spreadsheet)",
+      "pdf": "PDF"
+    }
+  },
+  "plateforme": {
+    "assistance": {
+      "titre": "YIBOLO Support",
+      "aide": "These contact details appear in the help pages and in messages sent to users.",
+      "nom": "Display name",
+      "email": "Email",
+      "telephone": "Phone and WhatsApp",
+      "horaires": "Opening hours"
+    },
+    "messages": {
+      "titre": "Automatic messages",
+      "aide": "Sent to the person concerned. {nom}, {motif} and {duree} are replaced automatically.",
+      "suspension": "Account suspended",
+      "masque": "Content hidden",
+      "reactivation": "Account reactivated"
+    },
+    "motifs": {
+      "titre": "Reasons for reporting",
+      "aide": "Offered to the public when they report content with the “…” menu.",
+      "retirer": "Remove the reason {{motif}}",
+      "nouveau": "New reason",
+      "exemple": "E.g. Identity theft",
+      "ajouter": "Add"
+    },
+    "motifExiste": "This reason already exists.",
+    "journal": {
+      "action": "Platform",
+      "objet": "Platform settings changed"
+    }
+  },
+  "journal": {
+    "titre": "Activity log",
+    "aide": "Everything the team has done on the platform. The log cannot be edited.",
+    "colonnes": {
+      "date": "Date",
+      "membre": "Member",
+      "action": "Action",
+      "sur": "On"
+    },
+    "filtres": {
+      "membre": "Member",
+      "tousMembres": "All members",
+      "action": "Action",
+      "toutesActions": "All actions",
+      "periode": "Period"
+    },
+    "vide": "No actions over this period.",
+    "videTexte": "Change the member, action or period.",
+    "reinitialiser": "Reset filters",
+    "unite_one": "action",
+    "unite_other": "actions"
+  }
+}

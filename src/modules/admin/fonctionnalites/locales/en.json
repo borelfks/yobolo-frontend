@@ -1,0 +1,24 @@
+{
+  "administration": "Administration",
+  "titre": "Upcoming features",
+  "sousTitre": "Open new areas and new account types when they are ready.",
+  "conseil": {
+    "titre": "How it works",
+    "texte": "“In testing”: only the YIBOLO team can see the feature. “Open”: everyone can see it. Nothing is deleted when you switch it off."
+  },
+  "etats": {
+    "prep": "In preparation",
+    "test": "In testing",
+    "ouvert": "Open"
+  },
+  "activer": "Turn on: {{nom}}",
+  "etatDe": "Status of {{nom}}",
+  "maj": "Last change: {{quand}}",
+  "succes": "{{nom}}: “{{etat}}”.",
+  "erreur": "The change was not saved. Please try again.",
+  "vide": "No upcoming features.",
+  "journal": {
+    "action": "Feature",
+    "objet": "{{nom}} set to “{{etat}}”"
+  }
+}

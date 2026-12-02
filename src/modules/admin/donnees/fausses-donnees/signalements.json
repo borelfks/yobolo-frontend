@@ -1,0 +1,20 @@
+[
+  {"id":"g1","type":"Publication","contenu":"« Recouvrement de créances : avant de saisir le tribunal… »","auteur":"Cabinet Nkoulou & Associés","motif":"Publicité ou spam","nombre":3,"quand":"Il y a 2 h","statut":"a-traiter"},
+  {"id":"g2","type":"Avis","contenu":"« Moniteur incompétent, … » (1★) sur Auto-École Conduite Plus","auteur":"Brice T.","motif":"Propos injurieux","nombre":2,"quand":"Il y a 5 h","statut":"a-traiter"},
+  {"id":"g3","type":"Actualité","contenu":"« Résultats du BTS session 2026 : 87 % de réussite »","auteur":"Institut Professionnel du Centre (IPC)","motif":"Information fausse","nombre":2,"quand":"Hier","statut":"a-traiter"},
+  {"id":"g4","type":"Commentaire","contenu":"« Formation SARL en 48 h, contactez le… »","auteur":"Junior K.","motif":"Publicité ou spam","nombre":1,"quand":"Hier","statut":"a-traiter"},
+  {"id":"g5","type":"Publication","contenu":"« Créer sa SARL au Cameroun en 2026… »","auteur":"Mbarga Conseil","motif":"Information fausse","nombre":1,"quand":"25 nov. 2026","statut":"a-traiter"},
+  {"id":"g6","type":"Compte","contenu":"Profil « Cabinet Fotso Expertise » (copie d’un nom existant)","auteur":"Inconnu","motif":"Usurpation d’identité","nombre":1,"quand":"24 nov. 2026","statut":"a-traiter"},
+  {"id":"t1","type":"Avis","contenu":"Avis de Arnaud M. (4★) sur l’IPC","auteur":"Arnaud M.","motif":"Faux avis","nombre":1,"quand":"14 nov. 2026","statut":"Ignoré","traitePar":"Patrick Essomba"},
+  {"id":"t2","type":"Commentaire","contenu":"« Vous êtes nuls… » sous « Le contrat à durée déterminée… »","auteur":"Utilisateur supprimé","motif":"Propos injurieux","nombre":4,"quand":"12 nov. 2026","statut":"Masqué","traitePar":"Carine Fouda"},
+  {"id":"t3","type":"Photo","contenu":"Photo « Défilé de fin d’année »","auteur":"Atelier-École Mode & Couture","motif":"Contenu choquant","nombre":2,"quand":"07 nov. 2026","statut":"Masqué","traitePar":"Mireille Atangana"},
+  {"id":"t4","type":"Publication","contenu":"« Rappel : la déclaration statistique et fiscale (DSF)… »","auteur":"Mbarga Conseil","motif":"Information fausse","nombre":3,"quand":"20 nov. 2026","statut":"Masqué","traitePar":"Carine Fouda"},
+  {"id":"t5","type":"Commentaire","contenu":"« Contactez-moi pour un emploi garanti… »","auteur":"Junior K.","motif":"Publicité ou spam","nombre":5,"quand":"26 nov. 2026","statut":"Masqué","traitePar":"Patrick Essomba"},
+  {"id":"t6","type":"Avis","contenu":"Avis de Pauline Mbong (5★) sur Conduite Plus","auteur":"Pauline Mbong","motif":"Faux avis","nombre":1,"quand":"04 nov. 2026","statut":"Ignoré","traitePar":"Carine Fouda"},
+  {"id":"t7","type":"Photo","contenu":"Photo « Véhicule école (permis B) »","auteur":"Auto-École Conduite Plus","motif":"Contenu trompeur","nombre":1,"quand":"03 nov. 2026","statut":"Ignoré","traitePar":"Carine Fouda"},
+  {"id":"t8","type":"Compte","contenu":"Profil « YIBOLO Officiel » (faux compte)","auteur":"Inconnu","motif":"Usurpation d’identité","nombre":6,"quand":"30 oct. 2026","statut":"Masqué","traitePar":"Mireille Atangana"},
+  {"id":"t9","type":"Commentaire","contenu":"« … » sous « Kribi se développe vite… »","auteur":"Steve Nana","motif":"Propos injurieux","nombre":1,"quand":"28 oct. 2026","statut":"Ignoré","traitePar":"Patrick Essomba"},
+  {"id":"t10","type":"Publication","contenu":"« Bafoussam, Dschang, Mbouda : nous recevons… »","auteur":"Fotso Expertise","motif":"Publicité ou spam","nombre":1,"quand":"25 oct. 2026","statut":"Ignoré","traitePar":"Patrick Essomba"},
+  {"id":"t11","type":"Actualité","contenu":"« Hackathon étudiant : 48 heures… »","auteur":"Institut Supérieur TechnoPro (ISTP)","motif":"Information fausse","nombre":1,"quand":"20 oct. 2026","statut":"Ignoré","traitePar":"Carine Fouda"},
+  {"id":"t12","type":"Avis","contenu":"Avis de Clarisse B. (5★) sur l’IPC","auteur":"Clarisse B.","motif":"Faux avis","nombre":1,"quand":"15 oct. 2026","statut":"Ignoré","traitePar":"Patrick Essomba"}
+]

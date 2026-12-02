@@ -1,0 +1,8 @@
+[
+  {"id":"sig","nom":"Nouveau signalement","aide":"Un contenu ou un compte vient d’être signalé."},
+  {"id":"assist","nom":"Nouvelle demande d’assistance","aide":"Une question arrive du formulaire d’aide du site."},
+  {"id":"multi","nom":"Contenu signalé plusieurs fois","aide":"Au moins 3 signalements sur le même contenu."},
+  {"id":"pic","nom":"Pic d’inscriptions","aide":"Deux fois plus de nouveaux comptes que d’habitude."},
+  {"id":"etab","nom":"Nouvel établissement inscrit","aide":"Une école ou une auto-école crée son compte."},
+  {"id":"rapport","nom":"Rapport de la semaine","aide":"Les chiffres de la semaine, chaque lundi matin."}
+]

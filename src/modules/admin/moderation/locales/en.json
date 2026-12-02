@@ -1,0 +1,168 @@
+{
+  "fil": "Administration",
+  "titre": "Moderation",
+  "sousTitre": "All content published on YIBOLO: hide, restore or delete.",
+  "onglets": {
+    "publications": "Posts",
+    "avis": "Reviews",
+    "commentaires": "Comments",
+    "contenus-ecoles": "School content"
+  },
+  "filtres": {
+    "statut": "Status",
+    "tousStatuts": "All statuses",
+    "reinitialiser": "Reset filters"
+  },
+  "vide": "No results.",
+  "publications": {
+    "titre": "Posts",
+    "recherche": "Search posts…",
+    "tuiles": {
+      "total": "Posts",
+      "visibles": "Visible",
+      "masquees": "Hidden",
+      "signalees": "Reported"
+    },
+    "domaine": "Field",
+    "tousDomaines": "All fields",
+    "colonnes": {
+      "publication": "Post",
+      "domaine": "Field",
+      "lectures": "Reads",
+      "signalements": "Reports",
+      "statut": "Status"
+    },
+    "unite": "posts"
+  },
+  "avis": {
+    "titre": "Reviews",
+    "recherche": "Search a review, an author, an institution…",
+    "tuiles": {
+      "total": "Reviews",
+      "visibles": "Visible",
+      "masques": "Hidden",
+      "signales": "Reported"
+    },
+    "note": "Rating",
+    "toutesNotes": "All ratings",
+    "etoiles_one": "{{count}} star",
+    "etoiles_other": "{{count}} stars",
+    "surCinq": "{{note}} out of 5",
+    "colonnes": {
+      "avis": "Review",
+      "sur": "On",
+      "note": "Rating",
+      "date": "Date",
+      "statut": "Status"
+    },
+    "unite": "reviews"
+  },
+  "commentaires": {
+    "titre": "Comments",
+    "recherche": "Search a comment, an author…",
+    "tuiles": {
+      "total": "Comments",
+      "visibles": "Visible",
+      "masques": "Hidden",
+      "signales": "Reported"
+    },
+    "colonnes": {
+      "commentaire": "Comment",
+      "publication": "Under the post",
+      "date": "Date",
+      "statut": "Status"
+    },
+    "unite": "comments"
+  },
+  "contenus": {
+    "titre": "School content",
+    "recherche": "Search content, an institution…",
+    "tuiles": {
+      "actualites": "News",
+      "medias": "Photos and videos",
+      "documents": "Documents",
+      "masques": "Hidden"
+    },
+    "type": "Type",
+    "tousTypes": "All types",
+    "colonnes": {
+      "contenu": "Content",
+      "type": "Type",
+      "etablissement": "Institution",
+      "date": "Date",
+      "statut": "Status"
+    },
+    "unite": "items"
+  },
+  "statuts": {
+    "visible": "Visible",
+    "masque": "Hidden",
+    "masquee": "Hidden"
+  },
+  "types": {
+    "publication": "Post",
+    "avis": "Review",
+    "commentaire": "Comment",
+    "actualite": "News",
+    "photo": "Photo",
+    "document": "Document",
+    "video": "Video",
+    "compte": "Account"
+  },
+  "motifs": {
+    "spam": "Advertising or spam",
+    "fausse": "False information",
+    "choquant": "Shocking content",
+    "injurieux": "Abusive language",
+    "fauxAvis": "Fake review",
+    "trompeur": "Misleading content",
+    "usurpation": "Identity theft"
+  },
+  "actions": {
+    "masquer": "Hide",
+    "retablir": "Restore",
+    "supprimer": "Delete",
+    "voirPublication": "View the post",
+    "voirSurLaPage": "View on the page",
+    "annuler": "Cancel"
+  },
+  "masquer": {
+    "titre": "Hide the content",
+    "citation": "“{{texte}}”",
+    "motif": "Reason",
+    "message": "Message sent to the author",
+    "messageAuteur": "Hello, one of your posts has been hidden: {{motif}}. It is no longer visible to the public.",
+    "traiterSignalements": "Also mark its reports as handled"
+  },
+  "supprimer": {
+    "titre": "Delete this content?",
+    "texte": "It will be removed from YIBOLO for everyone. This cannot be undone."
+  },
+  "apercu": {
+    "publication": "Post",
+    "contenu": "School content"
+  },
+  "toasts": {
+    "masque": "Content hidden: it is no longer visible to the public.",
+    "retabli": "Content restored: it is visible again.",
+    "supprime": "Content deleted."
+  },
+  "journal": {
+    "quand": "Today, {{heure}}",
+    "avecMotif": "{{objet}} · {{motif}}",
+    "actions": {
+      "masque": "Content hidden",
+      "retabli": "Content restored",
+      "supprime": "Content deleted",
+      "ignore": "Report dismissed",
+      "suspension": "Suspension",
+      "rouvert": "Report reopened"
+    },
+    "objet": {
+      "publication": "Post “{{titre}}”",
+      "avis": "Review of {{cible}}",
+      "commentaire": "Comment on “{{publication}}”",
+      "contenu": "{{type}} “{{titre}}”"
+    }
+  }
+}

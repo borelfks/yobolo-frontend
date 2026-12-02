@@ -1,0 +1,168 @@
+{
+  "fil": "Administration",
+  "titre": "Modération",
+  "sousTitre": "Tous les contenus publiés sur YIBOLO : masquer, rétablir ou supprimer.",
+  "onglets": {
+    "publications": "Publications",
+    "avis": "Avis",
+    "commentaires": "Commentaires",
+    "contenus-ecoles": "Contenus des écoles"
+  },
+  "filtres": {
+    "statut": "Statut",
+    "tousStatuts": "Tous les statuts",
+    "reinitialiser": "Réinitialiser les filtres"
+  },
+  "vide": "Aucun résultat.",
+  "publications": {
+    "titre": "Publications",
+    "recherche": "Rechercher dans les publications…",
+    "tuiles": {
+      "total": "Publications",
+      "visibles": "Visibles",
+      "masquees": "Masquées",
+      "signalees": "Signalées"
+    },
+    "domaine": "Domaine",
+    "tousDomaines": "Tous les domaines",
+    "colonnes": {
+      "publication": "Publication",
+      "domaine": "Domaine",
+      "lectures": "Lectures",
+      "signalements": "Signalements",
+      "statut": "Statut"
+    },
+    "unite": "publications"
+  },
+  "avis": {
+    "titre": "Avis",
+    "recherche": "Rechercher un avis, un auteur, un établissement…",
+    "tuiles": {
+      "total": "Avis",
+      "visibles": "Visibles",
+      "masques": "Masqués",
+      "signales": "Signalés"
+    },
+    "note": "Note",
+    "toutesNotes": "Toutes les notes",
+    "etoiles_one": "{{count}} étoile",
+    "etoiles_other": "{{count}} étoiles",
+    "surCinq": "{{note}} sur 5",
+    "colonnes": {
+      "avis": "Avis",
+      "sur": "Sur",
+      "note": "Note",
+      "date": "Date",
+      "statut": "Statut"
+    },
+    "unite": "avis"
+  },
+  "commentaires": {
+    "titre": "Commentaires",
+    "recherche": "Rechercher un commentaire, un auteur…",
+    "tuiles": {
+      "total": "Commentaires",
+      "visibles": "Visibles",
+      "masques": "Masqués",
+      "signales": "Signalés"
+    },
+    "colonnes": {
+      "commentaire": "Commentaire",
+      "publication": "Sous la publication",
+      "date": "Date",
+      "statut": "Statut"
+    },
+    "unite": "commentaires"
+  },
+  "contenus": {
+    "titre": "Contenus des écoles",
+    "recherche": "Rechercher un contenu, un établissement…",
+    "tuiles": {
+      "actualites": "Actualités",
+      "medias": "Photos et vidéos",
+      "documents": "Documents",
+      "masques": "Masqués"
+    },
+    "type": "Type",
+    "tousTypes": "Tous les types",
+    "colonnes": {
+      "contenu": "Contenu",
+      "type": "Type",
+      "etablissement": "Établissement",
+      "date": "Date",
+      "statut": "Statut"
+    },
+    "unite": "contenus"
+  },
+  "statuts": {
+    "visible": "Visible",
+    "masque": "Masqué",
+    "masquee": "Masquée"
+  },
+  "types": {
+    "publication": "Publication",
+    "avis": "Avis",
+    "commentaire": "Commentaire",
+    "actualite": "Actualité",
+    "photo": "Photo",
+    "document": "Document",
+    "video": "Vidéo",
+    "compte": "Compte"
+  },
+  "motifs": {
+    "spam": "Publicité ou spam",
+    "fausse": "Information fausse",
+    "choquant": "Contenu choquant",
+    "injurieux": "Propos injurieux",
+    "fauxAvis": "Faux avis",
+    "trompeur": "Contenu trompeur",
+    "usurpation": "Usurpation d’identité"
+  },
+  "actions": {
+    "masquer": "Masquer",
+    "retablir": "Rétablir",
+    "supprimer": "Supprimer",
+    "voirPublication": "Voir la publication",
+    "voirSurLaPage": "Voir sur la page",
+    "annuler": "Annuler"
+  },
+  "masquer": {
+    "titre": "Masquer le contenu",
+    "citation": "« {{texte}} »",
+    "motif": "Motif",
+    "message": "Message envoyé à l’auteur",
+    "messageAuteur": "Bonjour, un de vos contenus a été masqué : {{motif}}. Il n’est plus visible du public.",
+    "traiterSignalements": "Marquer aussi ses signalements comme traités"
+  },
+  "supprimer": {
+    "titre": "Supprimer ce contenu ?",
+    "texte": "Il sera retiré de YIBOLO pour tout le monde. Cette action est définitive."
+  },
+  "apercu": {
+    "publication": "Publication",
+    "contenu": "Contenu de l’école"
+  },
+  "toasts": {
+    "masque": "Contenu masqué : il n’est plus visible du public.",
+    "retabli": "Contenu rétabli : il est de nouveau visible.",
+    "supprime": "Contenu supprimé."
+  },
+  "journal": {
+    "quand": "Aujourd’hui, {{heure}}",
+    "avecMotif": "{{objet}} · {{motif}}",
+    "actions": {
+      "masque": "Contenu masqué",
+      "retabli": "Contenu rétabli",
+      "supprime": "Contenu supprimé",
+      "ignore": "Signalement ignoré",
+      "suspension": "Suspension",
+      "rouvert": "Signalement rouvert"
+    },
+    "objet": {
+      "publication": "Publication « {{titre}} »",
+      "avis": "Avis sur {{cible}}",
+      "commentaire": "Commentaire sur « {{publication}} »",
+      "contenu": "{{type}} « {{titre}} »"
+    }
+  }
+}

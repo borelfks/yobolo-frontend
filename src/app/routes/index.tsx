@@ -1,6 +1,7 @@
 import { createRouter } from '@tanstack/react-router'
 import { PageSpinner } from '@/shared/blocs/Chargement'
 import { ecrireRecherche, lireRecherche } from '@/shared/utils/cible'
+import { routesAdmin } from './admin'
 import { routesAuth } from './auth'
 import { routesDeveloppement } from './developpement'
 import { routesLanding } from './landing'
@@ -11,7 +12,8 @@ import { racine } from './racine'
 /**
  * La table des routes (TanStack Router), un fichier par cadre :
  * racine.tsx · auth.tsx (connexion, inscription) · landing.tsx · public.tsx
- * (pages publiques) · pro.tsx (espace pro) · developpement.tsx (design system).
+ * (pages publiques) · pro.tsx (espace pro) · admin.tsx (administration, /admin) ·
+ * developpement.tsx (design system).
  * Les pages sont dans pages.ts ; les adresses viennent de ROUTES / ROUTE_PATTERNS
  * (src/shared/utils/routes.ts).
  *
@@ -19,7 +21,7 @@ import { racine } from './racine'
  * les liens utilisent les adresses calculées par ROUTES (« /ecoles/ipes/… »),
  * qui ne sont pas typées route par route.
  */
-const arbre = racine.addChildren([...routesDeveloppement, ...routesAuth, routesLanding, routesPubliques, routesPro])
+const arbre = racine.addChildren([...routesDeveloppement, ...routesAuth, routesLanding, routesPubliques, routesPro, routesAdmin])
 
 export const router = createRouter({
   routeTree: arbre,

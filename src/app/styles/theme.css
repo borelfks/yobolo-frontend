@@ -168,6 +168,7 @@
   --font-client: 'Geist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --text-caption3: 0.6875rem;
   --text-caption3--line-height: 1.3;
+  --container-admin: 1360px; /* administration (menu latéral + contenu) */
   --color-survol: #eef1f6;
   --color-survol-appuye: #e0e4ec;
   --color-orange: #e06c00;

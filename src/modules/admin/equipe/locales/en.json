@@ -1,0 +1,91 @@
+{
+  "administration": "Administration",
+  "titre": "Team",
+  "sousTitre": "The members of the YIBOLO team who run the platform.",
+  "liste": "Team members",
+  "membres_one": "{{count}} member",
+  "membres_other": "{{count}} members",
+  "unite_one": "member",
+  "unite_other": "members",
+  "ajouter": "Add an administrator",
+  "vous": "You",
+  "vide": "No members in the team.",
+  "erreur": "The change was not saved. Please try again.",
+  "conseil": {
+    "titre": "Good to know",
+    "texte": "An administrator can do everything on YIBOLO except manage the team. Only the super administrator adds or removes members."
+  },
+  "colonnes": {
+    "membre": "Member",
+    "role": "Role",
+    "contact": "Contact",
+    "statut": "Status",
+    "connexion": "Last sign-in"
+  },
+  "roles": {
+    "super": "Super administrator",
+    "admin": "Administrator"
+  },
+  "statuts": {
+    "actif": "Active",
+    "invitation": "Invitation sent",
+    "desactive": "Deactivated",
+    "suspendu": "Suspended"
+  },
+  "menu": {
+    "aria": "Actions for {{nom}}",
+    "renvoyer": "Resend the invitation",
+    "annuler": "Cancel the invitation",
+    "nommerSuper": "Make super administrator",
+    "nommerAdmin": "Make administrator",
+    "desactiver": "Deactivate",
+    "reactiver": "Reactivate",
+    "retirer": "Remove from the team",
+    "renvoye": "Invitation resent to {{nom}}.",
+    "annule": "{{nom}}’s invitation has been cancelled.",
+    "roleChange": "{{nom}} is now {{role}}.",
+    "desactive": "{{nom}}’s account has been deactivated.",
+    "reactive": "{{nom}}’s account has been reactivated.",
+    "retire": "{{nom}} has been removed from the team."
+  },
+  "confirmer": {
+    "retirerTitre": "Remove {{nom}} from the team?",
+    "retirerTexte": "{{nom}} will no longer be able to sign in to the administration. The activity log keeps a record of their actions.",
+    "annulerTitre": "Cancel {{nom}}’s invitation?",
+    "annulerTexte": "The link received by email and text message will no longer work.",
+    "garder": "Cancel"
+  },
+  "ajout": {
+    "titre": "Add an administrator",
+    "description": "Name, email and phone number of the new administrator.",
+    "nom": "Full name",
+    "nomExemple": "E.g. Carine Fouda",
+    "email": "Email",
+    "emailExemple": "firstname.lastname@yibolo.cm",
+    "telephone": "Phone",
+    "telephoneExemple": "6XX XX XX XX",
+    "conseil": {
+      "titre": "Role: Administrator",
+      "texte": "They will be able to do everything on YIBOLO except manage the team. The invitation is sent by email and text message; they choose their password by following the link."
+    },
+    "annuler": "Cancel",
+    "envoyer": "Send the invitation",
+    "succes": "Invitation sent to {{nom}}.",
+    "erreurs": {
+      "nom": "Enter the full name.",
+      "email": "Enter a valid email address.",
+      "emailPris": "This email address already belongs to a team member.",
+      "telephone": "Enter a 9-digit number starting with 6."
+    }
+  },
+  "journal": {
+    "action": "Team",
+    "invite": "{{nom}} invited as administrator",
+    "renvoi": "Invitation resent to {{nom}}",
+    "annule": "{{nom}}’s invitation cancelled",
+    "role": "{{nom}} made {{role}}",
+    "desactive": "{{nom}}’s account deactivated",
+    "reactive": "{{nom}}’s account reactivated",
+    "retire": "{{nom}} removed from the team"
+  }
+}

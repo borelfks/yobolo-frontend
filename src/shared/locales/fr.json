@@ -339,5 +339,30 @@
   "carte": {
     "titre": "Carte : {{lieu}}",
     "ouvrir": "Ouvrir dans Google Maps →"
+  },
+  "app": {
+    "titre": "YIBOLO Admin"
+  },
+  "onglets": "Onglets",
+  "periode": {
+    "libelle": "Période :",
+    "aria": "Période",
+    "7": "7 jours",
+    "30": "30 jours",
+    "182": "6 mois",
+    "365": "12 mois",
+    "semaineDu": "Semaine du {{date}}"
+  },
+  "graphique": {
+    "resume": "{{nom}} : {{total}} sur la période"
+  },
+  "tableau": {
+    "actions": "Actions",
+    "resultats": "{{debut}} – {{fin}} sur {{total}} {{unite}}",
+    "aucun": "Aucun résultat",
+    "precedent": "Précédent",
+    "suivant": "Suivant",
+    "page": "Page {{n}}",
+    "plusActions": "Plus d’actions"
   }
 }

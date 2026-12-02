@@ -1,0 +1,87 @@
+{
+  "fil": "Administration",
+  "titre": "Assistance",
+  "sousTitre": "Les questions envoyées par le formulaire « Vous ne trouvez pas votre réponse ? » du site. « Nouvelle » : personne ne l’a encore ouverte ; « Lue » : en attente de réponse.",
+  "onglets": {
+    "aTraiter_one": "À traiter ({{count}})",
+    "aTraiter_other": "À traiter ({{count}})",
+    "traitees": "Traitées"
+  },
+  "recherche": "Rechercher une demande…",
+  "anonyme": "Visiteur",
+  "colonnes": {
+    "qui": "Demandeur",
+    "message": "Message",
+    "sujet": "Sujet",
+    "recueLe": "Reçue le",
+    "statut": "Statut",
+    "reponduLe": "Répondu le",
+    "par": "Par"
+  },
+  "aTraiter": {
+    "titre": "Demandes à traiter",
+    "unite": "demandes à traiter",
+    "vide": "Aucune demande en attente."
+  },
+  "traitees": {
+    "titre": "Demandes traitées",
+    "unite": "demandes traitées",
+    "vide": "Aucune demande traitée pour le moment."
+  },
+  "filtres": {
+    "sujet": "Sujet",
+    "tousSujets": "Tous les sujets",
+    "aucun": "Aucune demande ne correspond à ces critères.",
+    "reinitialiser": "Réinitialiser les filtres"
+  },
+  "sujets": {
+    "compte": "Mon compte",
+    "ecoles": "Écoles et formations",
+    "auto": "Auto-écoles",
+    "avis": "Avis",
+    "favoris": "Favoris",
+    "pro": "Espace professionnel",
+    "autre": "Autre"
+  },
+  "statuts": {
+    "nouvelle": "Nouvelle",
+    "lue": "Lue",
+    "luePar": "Lue par {{nom}}",
+    "par": "par {{nom}}",
+    "traitee": "Traitée",
+    "traiteePar": "Traitée par {{nom}}"
+  },
+  "actions": {
+    "repondre": "Répondre",
+    "voir": "Voir",
+    "rouvrir": "Rouvrir",
+    "annuler": "Annuler",
+    "envoyerReponse": "Envoyer la réponse",
+    "fermer": "Fermer"
+  },
+  "fenetre": {
+    "titre": "Demande d’assistance",
+    "details": "{{sujet}} · reçue le {{le}}",
+    "reponseDe": "Réponse de {{par}} · {{le}}",
+    "votreReponse": "Votre réponse",
+    "aide": "Elle sera envoyée à {{contact}}.",
+    "exemple": "Bonjour, …"
+  },
+  "erreurs": {
+    "reponseCourte": "La réponse compte au moins 10 caractères."
+  },
+  "toasts": {
+    "repondu": "Réponse envoyée à {{contact}}. La demande passe dans « Traitées ».",
+    "rouvert": "La demande est de nouveau à traiter."
+  },
+  "journal": {
+    "lue": "Demande d’assistance lue",
+    "repondu": "Réponse à une demande d’assistance",
+    "rouvert": "Demande d’assistance rouverte",
+    "objet": "{{nom}} · {{sujet}}"
+  },
+  "historique": {
+    "repondu": "Réponse de l’assistance YIBOLO : {{sujet}}",
+    "detail": "{{le}} · par {{qui}}"
+  }
+}

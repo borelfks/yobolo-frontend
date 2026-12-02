@@ -1,0 +1,9 @@
+[
+  {"id":"a1","auteur":"Vanessa T.","cible":"Institut Professionnel du Centre (IPC)","note":5,"texte":"Formation de qualité, enseignants disponibles et très professionnels.","quand":"Il y a 3 jours","statut":"Visible"},
+  {"id":"a2","auteur":"Arnaud M.","cible":"Institut Professionnel du Centre (IPC)","note":4,"texte":"Une formation pratique qui m’a permis de décrocher un emploi rapidement.","quand":"Il y a 1 semaine","statut":"Visible"},
+  {"id":"a3","auteur":"Clarisse B.","cible":"Institut Professionnel du Centre (IPC)","note":5,"texte":"Très bonne organisation et suivi des étudiants.","quand":"Il y a 2 semaines","statut":"Visible"},
+  {"id":"a4","auteur":"Pauline Mbong","cible":"Auto-École Conduite Plus","note":5,"texte":"Excellente auto-école ! Moniteurs patients et très professionnels.","quand":"2 nov. 2026","statut":"Visible"},
+  {"id":"a5","auteur":"Brice T.","cible":"Auto-École Conduite Plus","note":1,"texte":"Propos injurieux envers un moniteur (masqué en attente de décision).","quand":"Hier","statut":"Masqué"},
+  {"id":"a6","auteur":"Franck Essomba","cible":"Auto-École Conduite Plus","note":4,"texte":"Bonne formation, cours bien structurés et véhicules en bon état.","quand":"28 oct. 2026","statut":"Visible"},
+  {"id":"a7","auteur":"Samuel Tchoupo","cible":"Auto-École Conduite Plus","note":4,"texte":"Auto-école fiable et bien équipée. Les horaires sont flexibles.","quand":"25 oct. 2026","statut":"Visible"}
+]

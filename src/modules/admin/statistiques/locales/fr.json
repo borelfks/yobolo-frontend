@@ -1,0 +1,187 @@
+{
+  "administration": "Administration",
+  "titre": "Statistiques",
+  "sousTitre": "L’analyse détaillée de la plateforme, sur la période choisie.",
+  "exporter": "Exporter (PDF)",
+  "onglets": {
+    "audience": "Audience",
+    "ecole": "École",
+    "accueil": "Accueil",
+    "comptes": "Comptes"
+  },
+  "chiffres": {
+    "aria": "Chiffres de la période",
+    "evolution": "{{signe}}{{valeur}} %",
+    "evolutionPeriode": "{{signe}}{{valeur}} % sur la période"
+  },
+  "courbe": {
+    "afficherTableau": "Afficher le tableau des données",
+    "masquerTableau": "Masquer le tableau des données",
+    "jour": "Jour",
+    "semaine": "Semaine"
+  },
+  "graphiques": {
+    "exporter": "Exporter (CSV)",
+    "colonneNom": "Libellé",
+    "colonneValeur": "Valeur",
+    "note": "{{note}} / 5",
+    "vide": "Pas encore de données."
+  },
+  "audience": {
+    "tuiles": {
+      "visites": "Visites",
+      "moyenne": "Visites par jour",
+      "enMoyenne": "En moyenne",
+      "plusFrequente": "Jour le plus fréquenté",
+      "plusCalme": "Jour le plus calme"
+    },
+    "courbe": "Visites de la plateforme",
+    "entete": "Visites",
+    "uniteJour": "Visites par jour",
+    "uniteSemaine": "Visites par semaine",
+    "quoi_one": "visite",
+    "quoi_other": "visites",
+    "sources": {
+      "titre": "Sources des visites",
+      "sous": "D’où viennent les visiteurs"
+    },
+    "jours": {
+      "titre": "Visites par jour de la semaine",
+      "sous": "Sur la période"
+    }
+  },
+  "ecole": {
+    "tuiles": {
+      "etablissements": "Établissements",
+      "detailEtablissements": "{{ecoles}} · {{auto}}",
+      "ecoles_one": "{{count}} école",
+      "ecoles_other": "{{count}} écoles",
+      "autoEcoles_one": "{{count}} auto-école",
+      "autoEcoles_other": "{{count}} auto-écoles",
+      "formations": "Formations publiées",
+      "nouvelles": "+{{valeur}} sur la période",
+      "vues": "Vues des fiches",
+      "note": "Note moyenne",
+      "avis_one": "{{count}} avis",
+      "avis_other": "{{count}} avis",
+      "sansAvis": "Pas encore d’avis"
+    },
+    "courbe": "Vues des fiches d’établissement",
+    "entete": "Vues",
+    "uniteJour": "Vues par jour",
+    "uniteSemaine": "Vues par semaine",
+    "quoi_one": "vue",
+    "quoi_other": "vues",
+    "types": {
+      "ipes": "IPES",
+      "cfp": "CFP",
+      "autres": "Autres",
+      "autoEcoles": "Auto-écoles"
+    },
+    "parType": {
+      "titre": "Établissements par type",
+      "sous_one": "{{count}} établissement",
+      "sous_other": "{{count}} établissements"
+    },
+    "parRegion": {
+      "titre": "Établissements par région",
+      "sous": "Où sont les établissements"
+    },
+    "parDomaine": {
+      "titre": "Formations par domaine",
+      "sous_one": "{{count}} formation publiée",
+      "sous_other": "{{count}} formations publiées",
+      "autres_one": "Autres domaines ({{count}})",
+      "autres_other": "Autres domaines ({{count}})"
+    },
+    "parDiplome": {
+      "titre": "Formations par diplôme",
+      "sous": "Ce que préparent les formations"
+    },
+    "notes": {
+      "titre": "Note moyenne par type",
+      "sous": "Établissements qui ont des avis"
+    }
+  },
+  "accueil": {
+    "tuiles": {
+      "publications": "Publications",
+      "experts_one": "{{count}} expert",
+      "experts_other": "{{count}} experts",
+      "lectures": "Lectures",
+      "jaimes": "J’aime",
+      "toutes": "Sur toutes les publications",
+      "commentaires": "Commentaires",
+      "masques_one": "{{count}} masqué",
+      "masques_other": "{{count}} masqués"
+    },
+    "courbe": "Lectures des publications",
+    "entete": "Lectures",
+    "uniteJour": "Lectures par jour",
+    "uniteSemaine": "Lectures par semaine",
+    "quoi_one": "lecture",
+    "quoi_other": "lectures",
+    "publications_one": "publication",
+    "publications_other": "publications",
+    "parDomaine": {
+      "titre": "Publications par domaine d’expertise",
+      "sous_one": "{{count}} publication",
+      "sous_other": "{{count}} publications"
+    },
+    "sujets": {
+      "titre": "Sujets les plus utilisés",
+      "sous_one": "Sur le {{count}} sujet",
+      "sous_other": "Sur les {{count}} sujets"
+    },
+    "experts": {
+      "titre": "Experts les plus lus",
+      "sous": "Lectures de leurs publications"
+    },
+    "plusLues": {
+      "titre": "Publications les plus lues",
+      "sous": "Lectures depuis leur publication"
+    }
+  },
+  "comptes": {
+    "tuiles": {
+      "comptes": "Comptes",
+      "nouveaux": "Nouveaux comptes",
+      "actifs": "Actifs (30 jours)",
+      "partActifs": "{{part}} des comptes",
+      "suspendus": "Suspendus",
+      "personnes_one": "{{count}} personne",
+      "personnes_other": "{{count}} personnes",
+      "ecoles_one": "{{count}} école",
+      "ecoles_other": "{{count}} écoles",
+      "consultants_one": "{{count}} consultant",
+      "consultants_other": "{{count}} consultants",
+      "aucun": "Aucun compte suspendu"
+    },
+    "courbe": "Nouveaux comptes",
+    "entete": "Comptes",
+    "uniteJour": "Nouveaux comptes par jour",
+    "uniteSemaine": "Nouveaux comptes par semaine",
+    "quoi_one": "nouveau compte",
+    "quoi_other": "nouveaux comptes",
+    "parType": {
+      "titre": "Comptes par type",
+      "sous": "{{total}} comptes",
+      "personnes": "Personnes physiques",
+      "ecoles": "Écoles",
+      "consultants": "Consultants",
+      "autoEcoles": "Auto-écoles",
+      "entreprises": "Entreprises (bientôt)"
+    },
+    "parRegion": {
+      "titre": "Personnes par région",
+      "sous": "Lieu indiqué à l’inscription",
+      "autres": "Autres régions"
+    },
+    "statuts": {
+      "titre": "Statut des comptes",
+      "sous": "Tous types confondus",
+      "actifs": "Actifs",
+      "suspendus": "Suspendus"
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "titre": "Reference lists",
+  "sousTitre": "The lists used everywhere on YIBOLO: fields, topics, diplomas, licences, regions.",
+  "onglets": {
+    "expertise": "Fields of expertise",
+    "sujets": "Topics",
+    "domaines": "Fields of study",
+    "diplomes": "Diplomas",
+    "permis": "Licences",
+    "decoupage": "Administrative divisions"
+  },
+  "annuler": "Cancel",
+  "bonASavoir": "Good to know",
+  "listes": {
+    "titres": {
+      "expertise": "Fields of expertise",
+      "sujets": "Post topics",
+      "domaines": "Fields of study",
+      "diplomes": "Diplomas",
+      "permis": "Licences"
+    },
+    "ajouter": {
+      "expertise": "+ Add a field",
+      "sujets": "+ Add a topic",
+      "domaines": "+ Add a field",
+      "diplomes": "+ Add a diploma",
+      "permis": "+ Add a licence"
+    },
+    "recherche": "Search the list…",
+    "conseil": "An item in use cannot be deleted: deactivate it instead, it disappears from the choices without breaking anything.",
+    "colonnes": {
+      "nom": "Name",
+      "utilisePar": "Used by",
+      "statut": "Status"
+    },
+    "statut": {
+      "actif": "Active",
+      "desactive": "Deactivated"
+    },
+    "usage": {
+      "experts_one": "{{count}} expert",
+      "experts_other": "{{count}} experts",
+      "publications_one": "{{count}} post",
+      "publications_other": "{{count}} posts",
+      "formations_one": "{{count}} programme",
+      "formations_other": "{{count}} programmes",
+      "autoEcoles_one": "{{count}} driving school",
+      "autoEcoles_other": "{{count}} driving schools",
+      "aucun": "Not used yet"
+    },
+    "permis": "{{code}} — {{nom}}",
+    "renommer": "Rename",
+    "actionsPour": "Actions for {{nom}}",
+    "menu": {
+      "monter": "Move up",
+      "descendre": "Move down",
+      "desactiver": "Deactivate",
+      "activer": "Activate",
+      "supprimer": "Delete"
+    },
+    "unite": "items",
+    "vide": {
+      "titre": "No item matches your search",
+      "texte": "Check the spelling, or add the item if it is missing."
+    },
+    "fenetreAjout": {
+      "titres": {
+        "expertise": "Add a field of expertise",
+        "sujets": "Add a topic",
+        "domaines": "Add a field of study",
+        "diplomes": "Add a diploma",
+        "permis": "Add a licence"
+      },
+      "nom": "Name",
+      "exemples": {
+        "expertise": "E.g. Taxation",
+        "sujets": "E.g. Labour law",
+        "domaines": "E.g. Business & Management",
+        "diplomes": "E.g. Bachelor's degree",
+        "permis": "E.g. Trailer"
+      },
+      "types": "Offered to",
+      "typesNoms": {
+        "ipes": "IPES",
+        "cfp": "CFP",
+        "autres": "Others"
+      },
+      "categorie": "Category",
+      "categorieAucune": "Categories A to E all exist: rename or deactivate the one that no longer fits.",
+      "aide": "It is offered straight away in the choices on YIBOLO.",
+      "valider": "Add"
+    },
+    "fenetreRenommer": {
+      "titre": "Rename “{{nom}}”",
+      "nom": "New name",
+      "texte": "The new name appears everywhere the item is offered or used.",
+      "valider": "Save"
+    },
+    "fenetreSupprimer": {
+      "titre": "Delete “{{nom}}”?",
+      "texte": "It disappears from the list and is no longer offered. It is not used anywhere: nothing else changes.",
+      "valider": "Delete"
+    },
+    "erreurs": {
+      "nom": "Enter the name.",
+      "nouveauNom": "Enter the new name.",
+      "existe": "This name is already in the list.",
+      "types": "Choose at least one type of institution.",
+      "categorie": "Choose the licence category."
+    },
+    "toasts": {
+      "ajoute": "“{{nom}}” has been added.",
+      "renomme": "“{{ancien}}” is now called “{{nom}}”.",
+      "desactive": "“{{nom}}” is deactivated: it is no longer offered.",
+      "active": "“{{nom}}” is offered again.",
+      "supprime": "“{{nom}}” has been deleted.",
+      "deplace": "“{{nom}}” has been moved."
+    }
+  },
+  "geo": {
+    "titre": "Administrative divisions",
+    "aide": "What is offered when creating an account and in the filters: region, then division, then subdivision. The neighbourhood stays a free field.",
+    "recherche": "Search for a region, a division or a subdivision",
+    "ajouterLieu": "+ Add a place",
+    "pays": "Cameroon",
+    "capitale": "Yaoundé",
+    "arbre": "Divisions of Cameroon",
+    "etablissementsPlaces": "Institutions located",
+    "ouVousEtes": "Where you are",
+    "retour": "‹ {{nom}}",
+    "niveaux": {
+      "pays": "Country",
+      "reg": "Region",
+      "dep": "Division",
+      "arr": "Subdivision"
+    },
+    "statut": {
+      "actif": "Active",
+      "desactive": "Deactivated",
+      "desactiveAvec": "Deactivated with {{nom}}",
+      "nouveau": "New"
+    },
+    "meta": {
+      "pays": "Capital: {{capitale}} · The divisions offered at sign-up and in searches",
+      "reg": "Capital: {{chef}}",
+      "dep": "Capital: {{chef}} · Region: {{region}}",
+      "arr": "Division: {{departement}} · Region: {{region}}"
+    },
+    "actions": {
+      "ajouter": {
+        "reg": "+ Add a region",
+        "dep": "+ Add a division",
+        "arr": "+ Add a subdivision"
+      },
+      "renommer": "Rename",
+      "desactiver": "Deactivate",
+      "reactiver": "Reactivate"
+    },
+    "herite": {
+      "titre": "Deactivated",
+      "texte": "This place is no longer offered because “{{nom}}” is deactivated. Reactivate “{{nom}}” first."
+    },
+    "tuiles": {
+      "regions": "Regions",
+      "departements": "Divisions",
+      "arrondissements": "Subdivisions",
+      "etablissements": "Institutions located",
+      "quartiers": "Neighbourhoods entered",
+      "proposeeInscription": "Offered at sign-up",
+      "proposeInscription": "Offered at sign-up",
+      "oui": "Yes",
+      "non": "No"
+    },
+    "enfants": {
+      "pays": "Regions of Cameroon",
+      "reg": "Divisions of the {{nom}} region",
+      "dep": "Subdivisions of the {{nom}} division"
+    },
+    "filtres": {
+      "aria": "Filter",
+      "tous": "All ({{count}})",
+      "avec": "With institutions ({{count}})",
+      "off": "Deactivated ({{count}})"
+    },
+    "colonnes": {
+      "nom": "Name",
+      "lieu": "Place",
+      "sousDivisions": "Subdivisions",
+      "quartiers": "Neighbourhoods entered",
+      "etablissements": "Institutions",
+      "statut": "Status"
+    },
+    "compte": {
+      "reg_one": "{{count}} region",
+      "reg_other": "{{count}} regions",
+      "dep_one": "{{count}} division",
+      "dep_other": "{{count}} divisions",
+      "arr_one": "{{count}} subdivision",
+      "arr_other": "{{count}} subdivisions",
+      "etablissements_one": "{{count}} institution",
+      "etablissements_other": "{{count}} institutions",
+      "aucunEtablissement": "No institution",
+      "chefLieu": "Capital: {{nom}}",
+      "nouveauLieu": "New place"
+    },
+    "unites": {
+      "reg": "regions",
+      "dep": "divisions",
+      "arr": "subdivisions",
+      "lieux": "places"
+    },
+    "menu": {
+      "aria": "Actions for {{nom}}",
+      "ouvrir": "Open",
+      "renommer": "Rename",
+      "desactiver": "Deactivate",
+      "reactiver": "Reactivate"
+    },
+    "videFiltre": {
+      "titre": "No place in this filter",
+      "texte": "Choose “All” to see the full list again."
+    },
+    "resultats": {
+      "titre_one": "{{count}} result for “{{q}}”",
+      "titre_other": "{{count}} results for “{{q}}”",
+      "effacer": "Clear the search",
+      "aucun": "No place has this name",
+      "aucunTexte": "Check the spelling, or add the place if it is missing.",
+      "ouvrir": "Open {{nom}}"
+    },
+    "quartiers": {
+      "titre": "Neighbourhoods entered",
+      "aide": "Each account types its neighbourhood freely. Spot spelling mistakes here: an address is corrected on the account's page.",
+      "badge": "{{nom}} ({{ville}}) · {{count}}",
+      "vide": "No neighbourhood entered yet."
+    },
+    "fenetreAjout": {
+      "titres": {
+        "reg": "Add a region",
+        "dep": "Add a division",
+        "arr": "Add a subdivision"
+      },
+      "niveau": "Level",
+      "rattache": "Part of",
+      "aideRattache": {
+        "dep": "First choose in the tree the region where this place goes.",
+        "arr": "First choose in the tree the division where this place goes."
+      },
+      "nom": "Name",
+      "exempleNom": "E.g. Yaoundé VIII",
+      "chefLieu": "Capital",
+      "exempleChef": "E.g. Mfou",
+      "aide": "It is offered straight away when creating an account and in the search filters.",
+      "valider": "Add",
+      "erreur": "Enter the name.",
+      "existe": "This place already exists here."
+    },
+    "fenetreRenommer": {
+      "titre": "Rename “{{nom}}”",
+      "nom": "New name",
+      "texte": "The new name appears everywhere: account creation, searches, pages.",
+      "places_one": "The institution located here takes it too.",
+      "places_other": "The {{count}} institutions located here take it too.",
+      "aucun": "No institution is located here yet.",
+      "valider": "Save",
+      "erreur": "Enter the new name."
+    },
+    "fenetreDesactiver": {
+      "titre": "Deactivate “{{nom}}”?",
+      "texte": "“{{nom}}” will no longer be offered when creating an account or in the search filters{{enfants}}.",
+      "enfants": ", nor will its {{liste}}",
+      "places_one": "The institution already located here keeps its address.",
+      "places_other": "The {{count}} institutions already located here keep their address.",
+      "aucun": "No institution is located there.",
+      "fin": "You can reactivate it at any time.",
+      "valider": "Deactivate"
+    },
+    "toasts": {
+      "ajoute": "“{{nom}}” has been added.",
+      "renomme": "“{{ancien}}” is now called “{{nom}}”.",
+      "desactive": "“{{nom}}” is deactivated: it is no longer offered.",
+      "reactive": "“{{nom}}” is offered again."
+    }
+  },
+  "journal": {
+    "quand": "Today, {{heure}}",
+    "actions": {
+      "elementAjoute": "Item added",
+      "elementRenomme": "Item renamed",
+      "elementDesactive": "Item deactivated",
+      "elementActive": "Item activated",
+      "elementSupprime": "Item deleted",
+      "elementDeplace": "Item moved",
+      "lieuAjoute": "Place added",
+      "lieuRenomme": "Place renamed",
+      "lieuDesactive": "Place deactivated",
+      "lieuReactive": "Place reactivated"
+    },
+    "objet": "“{{nom}}” · {{liste}}",
+    "objetRenomme": "“{{ancien}}” → “{{nom}}” · {{liste}}"
+  }
+}

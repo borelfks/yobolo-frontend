@@ -1,0 +1,84 @@
+{
+  "fil": "Administration",
+  "titre": "Reports",
+  "sousTitre": "What the public reported with the “…” menu, to handle from most urgent to oldest.",
+  "onglets": {
+    "a-traiter": "To handle ({{count}})",
+    "traites": "Handled",
+    "fil": {
+      "a-traiter": "To handle",
+      "traites": "Handled"
+    }
+  },
+  "recherche": "Search a report…",
+  "colonnes": {
+    "contenu": "Reported content",
+    "motif": "Reason",
+    "fois": "Times",
+    "depuis": "Since",
+    "decision": "Decision",
+    "le": "On",
+    "par": "By"
+  },
+  "aTraiter": {
+    "titre": "Reports to handle",
+    "unite": "reports to handle",
+    "vide": "Everything has been handled.",
+    "videTexte": "No pending reports for now.",
+    "videFiltre": "No report matches these criteria."
+  },
+  "traites": {
+    "titre": "Handled reports",
+    "unite": "handled reports",
+    "sous_one": "{{type}} · {{auteur}} · {{count}} report",
+    "sous_other": "{{type}} · {{auteur}} · {{count}} reports",
+    "vide": "No handled reports yet."
+  },
+  "filtres": {
+    "type": "Type",
+    "tousTypes": "All types",
+    "motif": "Reason",
+    "tousMotifs": "All reasons",
+    "reinitialiser": "Reset filters"
+  },
+  "typesPluriel": {
+    "publication": "Posts",
+    "avis": "Reviews",
+    "commentaire": "Comments",
+    "actualite": "News",
+    "photo": "Photos",
+    "document": "Documents",
+    "video": "Videos",
+    "compte": "Accounts"
+  },
+  "decisions": {
+    "masque": "Hidden",
+    "ignore": "Dismissed",
+    "suspendu": "Author suspended",
+    "supprime": "Deleted"
+  },
+  "actions": {
+    "masquer": "Hide",
+    "ignorer": "Dismiss",
+    "voirContenu": "View the content",
+    "suspendreAuteur": "Suspend the author",
+    "revoir": "Review the decision"
+  },
+  "apercu": {
+    "titre": "Reported content",
+    "details_one": "Reason: {{motif}} · {{count}} report · {{quand}}",
+    "details_other": "Reason: {{motif}} · {{count}} reports · {{quand}}",
+    "supprime": "This content no longer exists on YIBOLO."
+  },
+  "suspendre": {
+    "titre": "Suspend the author?",
+    "texte": "{{auteur}}’s account will be suspended: they will no longer be able to post on YIBOLO. The report will move to “Handled”.",
+    "introuvable": "No YIBOLO account matches this author."
+  },
+  "toasts": {
+    "masque": "Content hidden. The report moves to “Handled”.",
+    "ignore": "Report dismissed. It moves to “Handled”.",
+    "suspendu": "{{auteur}} is suspended. The report moves to “Handled”.",
+    "rouvert": "The report is to be handled again."
+  }
+}

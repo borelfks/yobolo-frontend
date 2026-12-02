@@ -1,0 +1,91 @@
+{
+  "administration": "Administration",
+  "titre": "Équipe",
+  "sousTitre": "Les membres de l’équipe YIBOLO qui administrent la plateforme.",
+  "liste": "Membres de l’équipe",
+  "membres_one": "{{count}} membre",
+  "membres_other": "{{count}} membres",
+  "unite_one": "membre",
+  "unite_other": "membres",
+  "ajouter": "Ajouter un administrateur",
+  "vous": "Vous",
+  "vide": "Aucun membre dans l’équipe.",
+  "erreur": "L’enregistrement n’a pas abouti. Réessayez.",
+  "conseil": {
+    "titre": "Bon à savoir",
+    "texte": "Un administrateur peut tout faire sur YIBOLO, sauf gérer l’équipe. Seul le super administrateur ajoute ou retire des membres."
+  },
+  "colonnes": {
+    "membre": "Membre",
+    "role": "Rôle",
+    "contact": "Contact",
+    "statut": "Statut",
+    "connexion": "Dernière connexion"
+  },
+  "roles": {
+    "super": "Super administrateur",
+    "admin": "Administrateur"
+  },
+  "statuts": {
+    "actif": "Actif",
+    "invitation": "Invitation envoyée",
+    "desactive": "Désactivé",
+    "suspendu": "Suspendu"
+  },
+  "menu": {
+    "aria": "Actions pour {{nom}}",
+    "renvoyer": "Renvoyer l’invitation",
+    "annuler": "Annuler l’invitation",
+    "nommerSuper": "Nommer super administrateur",
+    "nommerAdmin": "Nommer administrateur",
+    "desactiver": "Désactiver",
+    "reactiver": "Réactiver",
+    "retirer": "Retirer de l’équipe",
+    "renvoye": "Invitation renvoyée à {{nom}}.",
+    "annule": "L’invitation de {{nom}} est annulée.",
+    "roleChange": "{{nom}} est maintenant {{role}}.",
+    "desactive": "Le compte de {{nom}} est désactivé.",
+    "reactive": "Le compte de {{nom}} est réactivé.",
+    "retire": "{{nom}} a été retiré de l’équipe."
+  },
+  "confirmer": {
+    "retirerTitre": "Retirer {{nom}} de l’équipe ?",
+    "retirerTexte": "{{nom}} ne pourra plus se connecter à l’administration. Le journal d’activité garde la trace de ses actions.",
+    "annulerTitre": "Annuler l’invitation de {{nom}} ?",
+    "annulerTexte": "Le lien reçu par e-mail et par SMS ne fonctionnera plus.",
+    "garder": "Annuler"
+  },
+  "ajout": {
+    "titre": "Ajouter un administrateur",
+    "description": "Nom, e-mail et téléphone du nouvel administrateur.",
+    "nom": "Nom et prénom",
+    "nomExemple": "Ex. : Carine Fouda",
+    "email": "E-mail",
+    "emailExemple": "prenom.nom@yibolo.cm",
+    "telephone": "Téléphone",
+    "telephoneExemple": "6XX XX XX XX",
+    "conseil": {
+      "titre": "Rôle : Administrateur",
+      "texte": "Il pourra tout faire sur YIBOLO, sauf gérer l’équipe. L’invitation part par e-mail et par SMS ; il choisit son mot de passe en suivant le lien."
+    },
+    "annuler": "Annuler",
+    "envoyer": "Envoyer l’invitation",
+    "succes": "Invitation envoyée à {{nom}}.",
+    "erreurs": {
+      "nom": "Saisissez le nom et le prénom.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "emailPris": "Cette adresse e-mail est déjà celle d’un membre de l’équipe.",
+      "telephone": "Saisissez un numéro de 9 chiffres commençant par 6."
+    }
+  },
+  "journal": {
+    "action": "Équipe",
+    "invite": "{{nom}} invité comme administrateur",
+    "renvoi": "Invitation renvoyée à {{nom}}",
+    "annule": "Invitation de {{nom}} annulée",
+    "role": "{{nom}} nommé {{role}}",
+    "desactive": "Compte de {{nom}} désactivé",
+    "reactive": "Compte de {{nom}} réactivé",
+    "retire": "{{nom}} retiré de l’équipe"
+  }
+}

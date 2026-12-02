@@ -1,0 +1,24 @@
+{
+  "administration": "Administration",
+  "titre": "Fonctionnalités à venir",
+  "sousTitre": "Ouvrir de nouveaux univers et de nouveaux types de comptes, quand ils sont prêts.",
+  "conseil": {
+    "titre": "Comment ça marche",
+    "texte": "« En test » : seule l’équipe YIBOLO voit la fonctionnalité. « Ouvert » : tout le monde la voit. Rien n’est supprimé quand on désactive."
+  },
+  "etats": {
+    "prep": "En préparation",
+    "test": "En test",
+    "ouvert": "Ouvert"
+  },
+  "activer": "Activer : {{nom}}",
+  "etatDe": "État de {{nom}}",
+  "maj": "Dernière modification : {{quand}}",
+  "succes": "{{nom}} : « {{etat}} ».",
+  "erreur": "Le changement n’a pas été enregistré. Réessayez.",
+  "vide": "Aucune fonctionnalité à venir.",
+  "journal": {
+    "action": "Fonctionnalité",
+    "objet": "{{nom}} passée « {{etat}} »"
+  }
+}

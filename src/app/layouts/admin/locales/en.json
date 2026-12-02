@@ -1,0 +1,51 @@
+{
+  "marque": {
+    "accueil": "YIBOLO administration, overview",
+    "admin": "Admin",
+    "devise": "Learn · Grow · Succeed"
+  },
+  "recherche": {
+    "aria": "Search YIBOLO",
+    "placeholder": "Search for an account, an institution, a post…",
+    "ouvrir": "Search"
+  },
+  "notifications_one": "Notifications ({{count}} unread)",
+  "notifications_other": "Notifications ({{count}} unread)",
+  "menu": {
+    "ouvrir": "Menu",
+    "fermer": "Close the menu",
+    "aria": "Administration",
+    "groupes": {
+      "pilotage": "Monitoring",
+      "comptes": "Accounts",
+      "contenus": "Content",
+      "plateforme": "Platform"
+    },
+    "items": {
+      "apercu": "Overview",
+      "statistiques": "Statistics",
+      "utilisateurs": "Users",
+      "moderation": "Moderation",
+      "signalements": "Reports",
+      "assistance": "Support",
+      "referentiels": "Reference lists",
+      "fonctionnalites": "Upcoming features",
+      "equipe": "Team",
+      "parametres": "Settings"
+    }
+  },
+  "compte": {
+    "aria": "My account: {{nom}}, {{role}}",
+    "menu": "Account menu",
+    "voir": "View my account",
+    "securite": "Security",
+    "journal": "Activity log",
+    "site": "View the YIBOLO site",
+    "deconnexion": "Sign out",
+    "deconnecte": "You are signed out."
+  },
+  "roles": {
+    "super": "Super administrator",
+    "admin": "Administrator"
+  }
+}

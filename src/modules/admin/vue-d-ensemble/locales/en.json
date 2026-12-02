@@ -1,0 +1,69 @@
+{
+  "titre": "Overview",
+  "sousTitre": "How YIBOLO is doing: accounts, institutions, content and reports.",
+  "exporter": "Export (PDF)",
+  "chiffres": {
+    "aria": "Key figures",
+    "comptes": "Accounts",
+    "etablissements": "Institutions",
+    "detailEtablissements": "{{ecoles}} schools · {{auto}} driving schools",
+    "publications": "Posts",
+    "detailPublications_one": "{{count}} expert posts",
+    "detailPublications_other": "{{count}} experts post",
+    "visites": "Visits",
+    "evolution": "{{signe}}{{valeur}}% over the period",
+    "signalements": "Reports to handle",
+    "detailSignalements_one": "{{count}} today",
+    "detailSignalements_other": "{{count}} today"
+  },
+  "nouveauxComptes": {
+    "titre": "New accounts",
+    "aide": "{{total}} over the period · per {{unite}}",
+    "jour": "day",
+    "semaine": "week",
+    "barre": "New accounts"
+  },
+  "types": {
+    "titre": "Accounts by type",
+    "aide": "Coming soon: Company accounts",
+    "personnes": "Individuals",
+    "ecoles": "Schools (IPES, CFP, Others)",
+    "autoEcoles": "Driving schools",
+    "consultants": "Consultants (experts)",
+    "entreprises": "Companies",
+    "bientot": "Coming soon"
+  },
+  "regions": {
+    "titre": "Institutions by region",
+    "aide_one": "{{count}} institution (schools and driving schools)",
+    "aide_other": "{{count}} institutions (schools and driving schools)"
+  },
+  "domaines": {
+    "titre": "Programmes by field",
+    "aide_one": "{{count}} published programme",
+    "aide_other": "{{count}} published programmes",
+    "autres": "Other fields"
+  },
+  "expertise": {
+    "titre": "Posts by area of expertise",
+    "aide_one": "{{count}} expert post",
+    "aide_other": "{{count}} expert posts"
+  },
+  "sources": {
+    "titre": "Visit sources",
+    "aide": "{{total}} visits over the period"
+  },
+  "aTraiter": {
+    "titre": "To handle",
+    "tous": "All reports ({{count}}) →",
+    "detail": "{{auteur}} · reason: {{motif}} · {{quand}}",
+    "nombre_one": "{{count}} report",
+    "nombre_other": "{{count}} reports",
+    "traiter": "Handle",
+    "vide": "Nothing to handle for now."
+  },
+  "equipe": {
+    "titre": "Team activity",
+    "journal": "View the activity log →"
+  }
+}

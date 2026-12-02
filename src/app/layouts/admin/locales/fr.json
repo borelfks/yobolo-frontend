@@ -1,0 +1,51 @@
+{
+  "marque": {
+    "accueil": "Administration YIBOLO, vue d’ensemble",
+    "admin": "Admin",
+    "devise": "Apprendre · Évoluer · Réussir"
+  },
+  "recherche": {
+    "aria": "Rechercher dans YIBOLO",
+    "placeholder": "Rechercher un compte, un établissement, une publication…",
+    "ouvrir": "Rechercher"
+  },
+  "notifications_one": "Notifications ({{count}} non lue)",
+  "notifications_other": "Notifications ({{count}} non lues)",
+  "menu": {
+    "ouvrir": "Menu",
+    "fermer": "Fermer le menu",
+    "aria": "Administration",
+    "groupes": {
+      "pilotage": "Pilotage",
+      "comptes": "Comptes",
+      "contenus": "Contenus",
+      "plateforme": "Plateforme"
+    },
+    "items": {
+      "apercu": "Vue d’ensemble",
+      "statistiques": "Statistiques",
+      "utilisateurs": "Utilisateurs",
+      "moderation": "Modération",
+      "signalements": "Signalements",
+      "assistance": "Assistance",
+      "referentiels": "Référentiels",
+      "fonctionnalites": "Fonctionnalités à venir",
+      "equipe": "Équipe",
+      "parametres": "Paramètres"
+    }
+  },
+  "compte": {
+    "aria": "Mon compte : {{nom}}, {{role}}",
+    "menu": "Menu du compte",
+    "voir": "Voir mon compte",
+    "securite": "Sécurité",
+    "journal": "Journal d’activité",
+    "site": "Voir le site YIBOLO",
+    "deconnexion": "Se déconnecter",
+    "deconnecte": "Vous êtes déconnecté."
+  },
+  "roles": {
+    "super": "Super administrateur",
+    "admin": "Administrateur"
+  }
+}

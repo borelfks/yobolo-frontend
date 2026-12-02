@@ -1,0 +1,165 @@
+{
+  "administration": "Administration",
+  "titre": "Paramètres",
+  "sousTitre": "Votre compte, la sécurité et les réglages de la plateforme.",
+  "onglets": {
+    "compte": "Mon compte",
+    "securite": "Sécurité",
+    "notifications": "Notifications",
+    "preferences": "Préférences",
+    "plateforme": "Plateforme",
+    "journal": "Journal d’activité"
+  },
+  "roles": {
+    "super": "Super administrateur",
+    "admin": "Administrateur"
+  },
+  "pied": {
+    "annuler": "Annuler",
+    "enregistrer": "Enregistrer les modifications",
+    "succes": "Modifications enregistrées.",
+    "erreur": "L’enregistrement n’a pas abouti. Réessayez."
+  },
+  "compte": {
+    "titre": "Mon compte",
+    "photoDe": "Photo de {{nom}}",
+    "changerPhoto": "Changer la photo",
+    "photoAide": "JPG ou PNG, 2 Mo au maximum.",
+    "photoFormat": "Choisissez une photo JPG ou PNG.",
+    "photoTaille": "La photo dépasse 2 Mo. Choisissez une photo plus légère.",
+    "nom": "Nom et prénom",
+    "telephone": "Téléphone",
+    "email": "E-mail",
+    "role": "Rôle",
+    "erreurs": {
+      "nom": "Saisissez votre nom et votre prénom.",
+      "telephone": "Saisissez un numéro de 9 chiffres commençant par 6.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "emailPris": "Cette adresse e-mail est déjà celle d’un autre membre de l’équipe."
+    }
+  },
+  "securite": {
+    "motDePasse": "Modifier le mot de passe",
+    "actuel": "Mot de passe actuel",
+    "nouveau": "Nouveau mot de passe",
+    "confirmation": "Confirmer le mot de passe",
+    "reglesAria": "Règles du mot de passe",
+    "regles": {
+      "longueur": "8 caractères minimum",
+      "majuscule": "Une majuscule",
+      "chiffre": "Un chiffre",
+      "special": "Un caractère spécial"
+    },
+    "respectee": "(respectée)",
+    "nonRespectee": "(pas encore respectée)",
+    "mettreAJour": "Mettre à jour",
+    "succes": "Votre mot de passe a été modifié.",
+    "erreurs": {
+      "actuel": "Saisissez votre mot de passe actuel.",
+      "incorrect": "Le mot de passe actuel est incorrect.",
+      "regles": "Le mot de passe doit respecter les 4 règles ci-dessous.",
+      "confirmation": "Les deux mots de passe ne sont pas identiques."
+    },
+    "deuxFacteurs": {
+      "titre": "Double authentification (2FA)",
+      "code": "Code par téléphone",
+      "aide": "Un code est envoyé au {{telephone}} à chaque connexion.",
+      "activee": "Activée",
+      "desactivee": "Désactivée",
+      "aria": "Double authentification",
+      "activeeMessage": "Double authentification activée.",
+      "desactiveeMessage": "Double authentification désactivée."
+    },
+    "sessions": "Sessions actives",
+    "appareil": "{{navigateur}} sur {{systeme}}",
+    "appareilInconnu": "Ce navigateur",
+    "derniereConnexion": "Connexion : {{quand}}",
+    "sessionActuelle": "Session actuelle",
+    "activite": "Activité de sécurité récente",
+    "types": {
+      "connexion": "Connexion réussie",
+      "motDePasse": "Mot de passe modifié",
+      "deuxFacteursActivee": "Double authentification activée",
+      "deuxFacteursDesactivee": "Double authentification désactivée"
+    }
+  },
+  "notifications": {
+    "titre": "Ce qui vous prévient",
+    "aide": "Choisissez, pour chaque sujet, comment vous êtes prévenu.",
+    "sujet": "Sujet",
+    "canaux": {
+      "email": "E-mail",
+      "sms": "SMS"
+    },
+    "aria": "{{sujet}} : {{canal}}"
+  },
+  "preferences": {
+    "langue": "Langue de l’interface",
+    "affichage": "Affichage des données",
+    "periode": "Période des statistiques par défaut",
+    "lignes": "Lignes par page dans les listes",
+    "export": "Format des exports",
+    "periodes": {
+      "7": "7 derniers jours",
+      "30": "30 derniers jours",
+      "182": "6 derniers mois",
+      "365": "12 derniers mois"
+    },
+    "formats": {
+      "csv": "CSV (tableur)",
+      "pdf": "PDF"
+    }
+  },
+  "plateforme": {
+    "assistance": {
+      "titre": "Assistance YIBOLO",
+      "aide": "Ces coordonnées s’affichent dans l’aide et dans les messages envoyés aux utilisateurs.",
+      "nom": "Nom affiché",
+      "email": "E-mail",
+      "telephone": "Téléphone et WhatsApp",
+      "horaires": "Horaires"
+    },
+    "messages": {
+      "titre": "Messages automatiques",
+      "aide": "Envoyés à la personne concernée. {nom}, {motif} et {duree} sont remplacés automatiquement.",
+      "suspension": "Compte suspendu",
+      "masque": "Contenu masqué",
+      "reactivation": "Compte réactivé"
+    },
+    "motifs": {
+      "titre": "Motifs de signalement",
+      "aide": "Proposés au public quand il signale un contenu avec le menu « … ».",
+      "retirer": "Retirer le motif {{motif}}",
+      "nouveau": "Nouveau motif",
+      "exemple": "Ex. : Usurpation d’identité",
+      "ajouter": "Ajouter"
+    },
+    "motifExiste": "Ce motif existe déjà.",
+    "journal": {
+      "action": "Plateforme",
+      "objet": "Réglages de la plateforme modifiés"
+    }
+  },
+  "journal": {
+    "titre": "Journal d’activité",
+    "aide": "Tout ce que l’équipe a fait sur la plateforme. Le journal ne peut pas être modifié.",
+    "colonnes": {
+      "date": "Date",
+      "membre": "Membre",
+      "action": "Action",
+      "sur": "Sur"
+    },
+    "filtres": {
+      "membre": "Membre",
+      "tousMembres": "Tous les membres",
+      "action": "Action",
+      "toutesActions": "Toutes les actions",
+      "periode": "Période"
+    },
+    "vide": "Aucune action sur cette période.",
+    "videTexte": "Changez de membre, d’action ou de période.",
+    "reinitialiser": "Réinitialiser les filtres",
+    "unite_one": "action",
+    "unite_other": "actions"
+  }
+}

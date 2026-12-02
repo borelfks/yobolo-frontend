@@ -33,3 +33,8 @@ export function initials(name: string) {
     .map((p) => p[0]?.toUpperCase() ?? '')
     .join('')
 }
+
+/** Une part (0,38) en pourcentage, selon la langue : « 38 % » en français, « 38% » en anglais. */
+export function pct(part: number) {
+  return new Intl.NumberFormat(currentLocale(), { style: 'percent', maximumFractionDigits: 0 }).format(part)
+}

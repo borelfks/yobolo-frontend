@@ -1,0 +1,87 @@
+{
+  "fil": "Administration",
+  "titre": "Support",
+  "sousTitre": "Questions sent with the site’s “Can’t find your answer?” form. “New”: nobody has opened it yet; “Read”: waiting for a reply.",
+  "onglets": {
+    "aTraiter_one": "To handle ({{count}})",
+    "aTraiter_other": "To handle ({{count}})",
+    "traitees": "Handled"
+  },
+  "recherche": "Search a request…",
+  "anonyme": "Visitor",
+  "colonnes": {
+    "qui": "From",
+    "message": "Message",
+    "sujet": "Subject",
+    "recueLe": "Received",
+    "statut": "Status",
+    "reponduLe": "Answered",
+    "par": "By"
+  },
+  "aTraiter": {
+    "titre": "Requests to handle",
+    "unite": "requests to handle",
+    "vide": "No pending request."
+  },
+  "traitees": {
+    "titre": "Handled requests",
+    "unite": "handled requests",
+    "vide": "No handled request yet."
+  },
+  "filtres": {
+    "sujet": "Subject",
+    "tousSujets": "All subjects",
+    "aucun": "No request matches these criteria.",
+    "reinitialiser": "Reset filters"
+  },
+  "sujets": {
+    "compte": "My account",
+    "ecoles": "Schools and programmes",
+    "auto": "Driving schools",
+    "avis": "Reviews",
+    "favoris": "Favourites",
+    "pro": "Professional space",
+    "autre": "Other"
+  },
+  "statuts": {
+    "nouvelle": "New",
+    "lue": "Read",
+    "luePar": "Read by {{nom}}",
+    "par": "by {{nom}}",
+    "traitee": "Handled",
+    "traiteePar": "Handled by {{nom}}"
+  },
+  "actions": {
+    "repondre": "Reply",
+    "voir": "View",
+    "rouvrir": "Reopen",
+    "annuler": "Cancel",
+    "envoyerReponse": "Send the reply",
+    "fermer": "Close"
+  },
+  "fenetre": {
+    "titre": "Support request",
+    "details": "{{sujet}} · received {{le}}",
+    "reponseDe": "Reply from {{par}} · {{le}}",
+    "votreReponse": "Your reply",
+    "aide": "It will be sent to {{contact}}.",
+    "exemple": "Hello, …"
+  },
+  "erreurs": {
+    "reponseCourte": "The reply must be at least 10 characters long."
+  },
+  "toasts": {
+    "repondu": "Reply sent to {{contact}}. The request moves to “Handled”.",
+    "rouvert": "The request is to handle again."
+  },
+  "journal": {
+    "lue": "Support request read",
+    "repondu": "Reply to a support request",
+    "rouvert": "Support request reopened",
+    "objet": "{{nom}} · {{sujet}}"
+  },
+  "historique": {
+    "repondu": "Reply from YIBOLO support: {{sujet}}",
+    "detail": "{{le}} · by {{qui}}"
+  }
+}

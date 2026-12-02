@@ -1,0 +1,145 @@
+import { useParams } from '@tanstack/react-router'
+import { useTranslation } from 'react-i18next'
+import { ADRESSE_SITE } from '@/app/layouts/admin/navigation'
+import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
+import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
+import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
+import { Badge } from '@/shared/shadcn/badge'
+import { Button } from '@/shared/shadcn/button'
+import { num } from '@/shared/utils/format'
+import { BoutonStatutCompte } from '../../components/ActionsCompte'
+import { BadgeStatut, CarteHistorique, HautEtablissement } from '../../components/Blocs'
+import { CompteIntrouvable, SqueletteFiche } from '../../components/Etats'
+import { ContenusEtablissement, SignalementsEtablissement, StatistiquesEtablissement, type Tuile } from '../../components/OngletsEtablissement'
+import { useSanction } from '../../hooks/useSanction'
+import { useDetailPubliees, useMedias } from '../../hooks/useTypeContenu'
+import { CLE_TYPE, lienPublic } from '../../utilisateursRegles'
+import { InfosEcole } from '../components/InfosEcole'
+import { useFicheEcole } from '../hooks/useFicheEcole'
+
+/** 5. Fiche d'une école (planches « AdminEcole… ») : informations, statistiques, contenus, signalements, historique. */
+export function FicheEcole() {
+  return (
+    <ChargementDonnees fallback={<SqueletteFiche />}>
+      <Contenu />
+    </ChargementDonnees>
+  )
+}
+
+function Contenu() {
+  const { t } = useTranslation('admin-utilisateurs')
+  const { id, onglet } = useParams({ strict: false })
+  const f = useFicheEcole(id)
+  const sanction = useSanction()
+  const medias = useMedias()
+  const brouillons = useDetailPubliees()
+  if (!f) return <CompteIntrouvable />
+  const { e, suivi } = f
+  const nomCourt = e.sigle || e.nom
+  const aTraiter = suivi.signalements.filter((s) => s.statut === 'a-traiter').length
+  const nbContenus = f.formations.total + f.actualites.total + f.photos.length + f.videos.length
+  const lien = lienPublic(ADRESSE_SITE, e)
+  const note = f.avis.note === undefined ? t('note.aucune') : t('note.sur5', { note: num(f.avis.note) })
+  const nomsOnglets = { statistiques: t('fiche.onglets.statistiques'), contenus: t('fiche.onglets.contenus'), signalements: t('fiche.onglets.signalements'), historique: t('fiche.onglets.historique') }
+
+  const tuilesInfos: Tuile[] = [
+    { cle: 'formations', nom: t('fiche.tuiles.formations'), valeur: num(f.formations.total), detail: brouillons(f.formations.total, f.formations.publiees) },
+    { cle: 'avis', nom: t('fiche.tuiles.avis'), valeur: num(f.avis.total), detail: f.avis.note === undefined ? t('note.aucune') : t('note.etoile', { note: num(f.avis.note) }) },
+    { cle: 'signalements', nom: t('fiche.tuiles.signalements'), valeur: num(suivi.signalements.length), detail: t('fiche.tuiles.aTraiter', { count: aTraiter }) },
+  ]
+  const tuilesStats: Tuile[] = [
+    { cle: 'note', nom: t('fiche.tuiles.note'), valeur: note, detail: f.avis.total ? t('fiche.tuiles.detailNote', { count: f.avis.total, sans: f.avis.sansReponse }) : undefined },
+    { cle: 'sansReponse', nom: t('fiche.tuiles.sansReponse'), valeur: num(f.avis.sansReponse), detail: t('fiche.tuiles.surAvis', { count: f.avis.total }) },
+  ]
+  const tuilesContenus: Tuile[] = [
+    { cle: 'formations', nom: t('fiche.tuiles.formations'), valeur: num(f.formations.total), detail: brouillons(f.formations.total, f.formations.publiees) },
+    { cle: 'actualites', nom: t('fiche.tuiles.actualites'), valeur: num(f.actualites.total), detail: brouillons(f.actualites.total, f.actualites.publiees) },
+    { cle: 'medias', nom: t('fiche.tuiles.medias'), valeur: num(f.photos.length + f.videos.length), detail: medias(f.photos.length, f.videos.length) },
+  ]
+  const voir = (
+    <Button asChild variant="secondary" size="sm" className="text-meta">
+      <a href={lien} target="_blank" rel="noreferrer">
+        {t('actions.voir')}
+      </a>
+    </Button>
+  )
+
+  return (
+    <>
+      <EntetePage
+        haut={
+          <HautEtablissement
+            nom={e.nom}
+            couverture={e.couverture ?? e.photoFiche ?? e.image}
+            logo={e.logo ?? e.vignette}
+            badges={
+              <>
+                <Badge variant="blue">{t(`types.court.${CLE_TYPE[e.type]}`)}</Badge>
+                <Badge variant="green">{t('fiche.verifie')}</Badge>
+                <BadgeStatut statut={suivi.statut} />
+              </>
+            }
+            ligne={t('fiche.ligne', { ville: e.ville, quartier: e.quartier, region: e.region })}
+          />
+        }
+        fil={
+          <FilAriane>
+            <ElementFil to="/admin" activeOptions={{ exact: true }}>
+              {t('administration')}
+            </ElementFil>
+            <ElementFil to="/admin/utilisateurs/{-$onglet}" params={{ onglet: undefined }} activeOptions={{ exact: true }}>
+              {t('titre')}
+            </ElementFil>
+            <ElementFil to="/admin/utilisateurs/{-$onglet}" params={{ onglet: 'ecoles' }} activeOptions={{ exact: true }}>
+              {t('onglets.ecoles')}
+            </ElementFil>
+            <ElementFil to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: undefined }} activeOptions={{ exact: true }}>
+              {nomCourt}
+            </ElementFil>
+            {onglet && (
+              <ElementFil to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet }} activeOptions={{ exact: true }}>
+                {nomsOnglets[onglet as keyof typeof nomsOnglets]}
+              </ElementFil>
+            )}
+          </FilAriane>
+        }
+        titre={e.nom}
+        sousTitre={t('fiche.sousTitreEtablissement')}
+        actions={
+          <>
+            <Button asChild variant="secondary" className="flex-[1_1_100%] md:flex-none">
+              <a href={lien} target="_blank" rel="noreferrer">
+                {t('actions.pagePublique')}
+              </a>
+            </Button>
+            <BoutonStatutCompte cible={{ type: 'ecole', id: e.id, nom: e.nom, nomCourt }} statut={suivi.statut} />
+          </>
+        }
+        onglets={
+          <OngletsPage>
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: undefined }} activeOptions={{ exact: true }}>
+              {t('fiche.onglets.infos')}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'statistiques' }} activeOptions={{ exact: true }}>
+              {nomsOnglets.statistiques}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'contenus' }} activeOptions={{ exact: true }}>
+              {t('onglets.avecNombre', { nom: nomsOnglets.contenus, nombre: num(nbContenus) })}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'signalements' }} activeOptions={{ exact: true }}>
+              {t('onglets.avecNombre', { nom: nomsOnglets.signalements, nombre: num(suivi.signalements.length) })}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'historique' }} activeOptions={{ exact: true }}>
+              {nomsOnglets.historique}
+            </OngletLien>
+          </OngletsPage>
+        }
+      />
+      {onglet === undefined && <InfosEcole f={f} tuiles={tuilesInfos} />}
+      {onglet === 'statistiques' && <StatistiquesEtablissement tuiles={tuilesStats} />}
+      {onglet === 'contenus' && <ContenusEtablissement tuiles={tuilesContenus} contenus={suivi.contenus} voir={voir} />}
+      {onglet === 'signalements' && <SignalementsEtablissement signalements={suivi.signalements} />}
+      {onglet === 'historique' && <CarteHistorique evenements={sanction.historique(suivi.sanction, suivi.historique)} />}
+    </>
+  )
+}

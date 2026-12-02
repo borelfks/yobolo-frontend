@@ -1,0 +1,10 @@
+[
+  {"id":"j1","quand":"Aujourd’hui, 10:42","qui":"Carine Fouda","action":"Contenu masqué","objet":"Commentaire sur « Créer sa SARL… »","ton":"gray"},
+  {"id":"j2","quand":"Aujourd’hui, 09:30","qui":"Patrick Essomba","action":"Signalement ignoré","objet":"Actualité de l’IPC","ton":"blue"},
+  {"id":"j3","quand":"Hier, 16:20","qui":"Mireille Atangana","action":"Référentiel","objet":"Domaine « Agriculture & Agroalimentaire » ajouté","ton":"blue"},
+  {"id":"j4","quand":"Hier, 11:05","qui":"Patrick Essomba","action":"Suspension","objet":"Junior K. · 30 jours · spam","ton":"red"},
+  {"id":"j5","quand":"25 nov. 2026, 14:48","qui":"Mireille Atangana","action":"Équipe","objet":"Yannick Tchoupo invité comme administrateur","ton":"amber"},
+  {"id":"j6","quand":"24 nov. 2026, 18:02","qui":"Carine Fouda","action":"Contenu masqué","objet":"Avis sur Auto-École Union Conduite","ton":"gray"},
+  {"id":"j7","quand":"23 nov. 2026, 09:15","qui":"Patrick Essomba","action":"Réactivation","objet":"Atelier-École Mode & Couture","ton":"green"},
+  {"id":"j8","quand":"22 nov. 2026, 17:40","qui":"Mireille Atangana","action":"Fonctionnalité","objet":"Consultation passée « En test »","ton":"blue"}
+]

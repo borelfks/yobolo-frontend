@@ -1,0 +1,506 @@
+{
+  "administration": "Administration",
+  "titre": "Users",
+  "sousTitre": "Every YIBOLO account, by type: view, suspend, reactivate or delete.",
+  "exporter": "Export (CSV)",
+  "annuler": "Cancel",
+  "bonASavoir": "Good to know",
+  "erreurAction": "The action could not be saved. Please try again.",
+  "onglets": {
+    "personnes": "Individuals",
+    "ecoles": "Schools",
+    "autoEcoles": "Driving schools",
+    "consultants": "Consultants",
+    "entreprises": "Companies",
+    "avecNombre": "{{nom}} ({{nombre}})"
+  },
+  "statut": {
+    "Actif": "Active",
+    "Suspendu": "Suspended"
+  },
+  "civilites": {
+    "Monsieur": "Mr",
+    "Madame": "Mrs",
+    "Mademoiselle": "Miss"
+  },
+  "quand": {
+    "aujourdhui": "Today",
+    "hier": "Yesterday",
+    "aujourdhuiHeure": "Today, {{heure}}",
+    "hierHeure": "Yesterday, {{heure}}"
+  },
+  "actions": {
+    "voir": "View",
+    "voirNom": "View {{nom}}",
+    "plus": "More actions: {{nom}}",
+    "suspendre": "Suspend account",
+    "reactiver": "Reactivate account",
+    "supprimer": "Delete account",
+    "pagePublique": "View public page"
+  },
+  "filtres": {
+    "statut": "Status",
+    "tousStatuts": "All statuses",
+    "region": "Region",
+    "toutesRegions": "All regions",
+    "inscription": "Sign-up",
+    "toutesDates": "All dates",
+    "jours7": "Last 7 days",
+    "jours30": "Last 30 days",
+    "mois12": "Last 12 months",
+    "tri": "Sort",
+    "triNote": "Sort by: rating",
+    "triNom": "Sort by: name",
+    "filtrer": "Filter",
+    "reinitialiser": "Reset filters",
+    "videTexte": "Change the search or the filters.",
+    "videTexteRecherche": "Change the search."
+  },
+  "csv": {
+    "telephone": "Phone",
+    "ville": "City",
+    "avis": "Reviews"
+  },
+  "personnes": {
+    "recherche": "Search a name, a phone number, an email…",
+    "tuiles": {
+      "total": "Individuals",
+      "actives": "Active",
+      "suspendues": "Suspended",
+      "nouvelles": "New (30 days)"
+    },
+    "colonnes": {
+      "personne": "Person",
+      "ville": "City",
+      "inscrite": "Signed up",
+      "statut": "Status",
+      "connexion": "Last sign-in"
+    },
+    "vide": "No one matches these criteria.",
+    "unite": "people"
+  },
+  "etablissements": {
+    "recherche": "Search an institution, a city…",
+    "lieu": "{{ville}}, {{quartier}} · {{region}}",
+    "tuiles": {
+      "ecoles": "Schools",
+      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{autres}} Others",
+      "formations": "Published programmes",
+      "avis": "Reviews received",
+      "suspendues": "Suspended",
+      "autoEcoles": "Driving schools",
+      "actives": "Active"
+    },
+    "colonnes": {
+      "etablissement": "Institution",
+      "type": "Type",
+      "formations": "Programmes",
+      "permis": "Licences",
+      "note": "Rating",
+      "statut": "Status"
+    },
+    "vide": "No institution matches these criteria.",
+    "unite": "institutions"
+  },
+  "types": {
+    "court": {
+      "ipes": "IPES",
+      "cfp": "CFP",
+      "autre": "Other",
+      "autoEcole": "Driving school"
+    },
+    "long": {
+      "ipes": "IPES (Private Higher Education Institute)",
+      "cfp": "CFP (Vocational Training Centre)",
+      "autre": "Other institution",
+      "autoEcole": "Driving school"
+    },
+    "puce": {
+      "tous_one": "All ({{count}})",
+      "tous_other": "All ({{count}})",
+      "ipes_one": "IPES ({{count}})",
+      "ipes_other": "IPES ({{count}})",
+      "cfp_one": "CFP ({{count}})",
+      "cfp_other": "CFP ({{count}})",
+      "autre_one": "Others ({{count}})",
+      "autre_other": "Others ({{count}})",
+      "autoEcole_one": "Driving schools ({{count}})",
+      "autoEcole_other": "Driving schools ({{count}})"
+    }
+  },
+  "note": {
+    "aucune": "No reviews yet",
+    "courte_one": "★ {{note}} ({{count}})",
+    "courte_other": "★ {{note}} ({{count}})",
+    "moyenne": "Average rating {{note}} / 5",
+    "sur5": "{{note}} / 5",
+    "etoile": "★ {{note}} / 5"
+  },
+  "consultants": {
+    "titre": "Consultants (experts)",
+    "recherche": "Search an expert, an area…",
+    "tuiles": {
+      "total": "Consultants",
+      "publient": "Posting this month",
+      "suspendus": "Suspended",
+      "publications": "Posts"
+    },
+    "conseil": "Consultants post on the home feed without prior approval. If there is a problem, hide the post or suspend the account.",
+    "colonnes": {
+      "expert": "Expert",
+      "domaine": "Area",
+      "ville": "City",
+      "publications": "Posts",
+      "statut": "Status"
+    },
+    "vide": "No consultant matches this search.",
+    "unite": "consultants"
+  },
+  "entreprises": {
+    "colonne": "Company",
+    "recherche": "Search a company…",
+    "videTitre": "Company accounts are not open yet.",
+    "videTexte": "They will appear here as soon as company sign-up is switched on.",
+    "voirFonctionnalites": "See upcoming features",
+    "unite": "companies"
+  },
+  "duree": {
+    "7": "7 days",
+    "30": "30 days",
+    "def": "Permanent"
+  },
+  "motifs": {
+    "trompeuses": "Misleading information on the page",
+    "repetes": "Content reported several times",
+    "usurpation": "Identity theft",
+    "autre": "Other reason"
+  },
+  "suspension": {
+    "titre": {
+      "personne": "Suspend {{nom}}’s account",
+      "consultant": "Suspend {{nom}}’s account",
+      "ecole": "Suspend the account of the institution {{nom}}",
+      "auto-ecole": "Suspend the account of the driving school {{nom}}"
+    },
+    "texte": {
+      "personne": "While suspended, {{nom}} can no longer sign in; their reviews and comments stay visible.",
+      "consultant": "While suspended, the consultant can no longer sign in or post; their posts are no longer visible.",
+      "ecole": "While suspended, the institution can no longer sign in and its page is no longer visible to the public.",
+      "auto-ecole": "While suspended, the driving school can no longer sign in and its page is no longer visible to the public."
+    },
+    "motif": "Reason",
+    "duree": "Duration",
+    "messageEnvoye": "Message sent",
+    "message": "Hello {{destinataire}},\n{{compte}} is suspended {{duree}}.\nFor any question, contact YIBOLO Support.",
+    "votreCompte": "Your YIBOLO account",
+    "leCompte": "The account {{nom}}",
+    "pour": {
+      "7": "for 7 days",
+      "30": "for 30 days",
+      "def": "permanently"
+    },
+    "faite": "{{nom}}’s account is suspended."
+  },
+  "reactivation": {
+    "faite": "{{nom}}’s account is reactivated."
+  },
+  "suppression": {
+    "titre": "Delete {{nom}}’s account?",
+    "texte": "The account is removed from YIBOLO and can no longer sign in. This cannot be undone.",
+    "faite": "{{nom}}’s account is deleted."
+  },
+  "journal": {
+    "quand": "Today, {{heure}}",
+    "suspension": "Suspension",
+    "reactivation": "Reactivation",
+    "suppression": "Deletion"
+  },
+  "sanction": {
+    "aucune": "None",
+    "suspendu": "Suspended on {{date}}"
+  },
+  "historique": {
+    "titre": "Account history",
+    "vide": "Nothing has been recorded for this account yet.",
+    "suspendu": "Account suspended",
+    "suspenduPour": {
+      "7": "Account suspended (7 days)",
+      "30": "Account suspended (30 days)",
+      "def": "Account suspended (permanently)"
+    },
+    "par": "by {{qui}}"
+  },
+  "moderation": {
+    "Visible": "Visible",
+    "Masqué": "Hidden",
+    "Masquée": "Hidden",
+    "masquer": "Hide",
+    "retablir": "Restore",
+    "masque": "Content hidden.",
+    "retabli": "Content restored."
+  },
+  "typesContenu": {
+    "actualite": "News",
+    "photo": "Photo",
+    "document": "Document",
+    "video": "Video",
+    "formation": "Programme",
+    "avis": "Review",
+    "commentaire": "Comment",
+    "publication": "Post",
+    "compte": "Account"
+  },
+  "introuvable": {
+    "titre": "This account cannot be found",
+    "texte": "It may have been deleted. Find existing accounts in the list of users.",
+    "retour": "Back to users"
+  },
+  "reglages": {
+    "titre": "Account and settings",
+    "sous": "The state of the account today.",
+    "statut": "Status",
+    "connexion": "Last sign-in",
+    "compte": "Sign-in ID",
+    "sanctions": "Sanctions"
+  },
+  "personne": {
+    "badge": "Individual",
+    "ligne": "{{lieu}} · signed up on {{date}}",
+    "sousTitre": "Individual · everything about this account: what they entered at sign-up, their activity and their history.",
+    "nonRenseigne": "Not provided",
+    "onglets": {
+      "infos": "Information",
+      "activite": "Activity",
+      "historique": "History"
+    },
+    "chiffres": {
+      "aria": "In figures",
+      "avis": "Reviews given",
+      "detailAvis": "{{ecoles}} on a school · {{auto}} on a driving school",
+      "commentaires": "Comments",
+      "detailCommentaires": "Under posts",
+      "signalements": "Reports received",
+      "detailSignalements_one": "{{count}} to handle",
+      "detailSignalements_other": "{{count}} to handle"
+    },
+    "vous": {
+      "titre": "Account creation: “You” step",
+      "sous": "What the person entered when signing up, on {{date}}.",
+      "prenom": "First name",
+      "nom": "Last name",
+      "civilite": "Title",
+      "nationalite": "Nationality",
+      "region": "Region",
+      "departement": "Division",
+      "arrondissement": "Subdivision",
+      "ville": "City",
+      "quartier": "Neighbourhood"
+    },
+    "acces": {
+      "titre": "Account creation: “Your access” and “Code” steps",
+      "sous": "The ways to sign in.",
+      "telephone": "Phone",
+      "verifie": "Verified by code on {{date}}",
+      "nonVerifie": "Not yet verified by code",
+      "email": "Email (optional)",
+      "motDePasse": "Password",
+      "motDePasseDefini": "Set at sign-up"
+    },
+    "profil": {
+      "titre": "Profile completed later",
+      "sous": "My profile.",
+      "photo": "Profile photo",
+      "ajoutee": "Added",
+      "nonAjoutee": "Not added",
+      "naissance": "Date of birth",
+      "nonRenseignee": "Not provided"
+    },
+    "activite": {
+      "titre": "Their reviews and comments",
+      "vide": "This person has not given any review or written any comment yet.",
+      "avisTitre": "“{{texte}}” ({{note}}★)",
+      "avisDetail": "On {{cible}} · {{quand}}",
+      "commentaireTitre": "“{{texte}}”",
+      "commentaireDetail": "Under “{{publication}}” · {{quand}}"
+    },
+    "historique": {
+      "connexion": "Sign-in",
+      "verifie": "Phone number verified",
+      "inscription": "Sign-up"
+    }
+  },
+  "fiche": {
+    "sousTitreEtablissement": "Everything about this account: what it entered and sent at sign-up, its figures, its content and its reports.",
+    "ligne": "{{ville}}, {{quartier}} · {{region}}",
+    "logo": "{{nom}} logo",
+    "verifie": "Verified institution",
+    "agreee": "Approved",
+    "chiffres": "In figures",
+    "nonRenseigne": "Not provided",
+    "publiees_one": "{{count}} published",
+    "publiees_other": "{{count}} published",
+    "brouillons_one": "{{count}} draft",
+    "brouillons_other": "{{count}} drafts",
+    "photos_one": "{{count}} photo",
+    "photos_other": "{{count}} photos",
+    "videos_one": "{{count}} video",
+    "videos_other": "{{count}} videos",
+    "onglets": {
+      "infos": "Information",
+      "statistiques": "Statistics",
+      "contenus": "Content",
+      "signalements": "Reports",
+      "historique": "History"
+    },
+    "tuiles": {
+      "formations": "Programmes",
+      "actualites": "News",
+      "medias": "Photos and videos",
+      "avis": "Reviews",
+      "signalements": "Reports",
+      "aTraiter_one": "{{count}} to handle",
+      "aTraiter_other": "{{count}} to handle",
+      "note": "Rating",
+      "detailNote_one": "{{count}} review · {{sans}} unanswered",
+      "detailNote_other": "{{count}} reviews · {{sans}} unanswered",
+      "detailNoteAuto_one": "{{count}} review",
+      "detailNoteAuto_other": "{{count}} reviews",
+      "sansReponse": "Unanswered reviews",
+      "surAvis_one": "Out of {{count}} review",
+      "surAvis_other": "Out of {{count}} reviews",
+      "permis": "Licences offered",
+      "tarifs": "Prices",
+      "unParPermis": "One per licence"
+    }
+  },
+  "ecole": {
+    "infos": {
+      "titre": "Account creation: “Details” step",
+      "sous": "What the institution entered when signing up.",
+      "type": "Type of institution",
+      "nom": "Institution name",
+      "sigle": "Acronym",
+      "telephone": "Phone",
+      "email": "Email",
+      "region": "Region",
+      "departement": "Division",
+      "arrondissement": "Subdivision",
+      "ville": "City",
+      "quartier": "Neighbourhood",
+      "adresse": "Exact address"
+    },
+    "documents": {
+      "titre": "Account creation: “Documents” step",
+      "sous": "The numbers entered with the official documents.",
+      "niu": "NIU (tax ID)"
+    },
+    "page": {
+      "titre": "Public page",
+      "sous": "Completed later in the professional space.",
+      "annee": "Year founded",
+      "presentation": "Short description",
+      "lieuDit": "Landmark",
+      "site": "Website",
+      "rentree": "Intake",
+      "formations": "Programmes",
+      "filieres_one": "{{count}} field of study",
+      "filieres_other": "{{count}} fields of study",
+      "actualites": "News",
+      "medias": "Photos and videos"
+    }
+  },
+  "autoEcole": {
+    "infos": {
+      "titre": "Account creation: “Details” step",
+      "sous": "What the driving school entered when signing up."
+    },
+    "page": {
+      "permis": "Licences offered",
+      "tarifs": "Prices"
+    }
+  },
+  "visuels": {
+    "titre": "Visuals",
+    "detail": "Logo, banner and gallery: {{medias}}.",
+    "logo": "Logo",
+    "banniere": "Banner",
+    "couverture": "Cover banner"
+  },
+  "statistiques": {
+    "aria": "Figures for the period",
+    "vues": "Page views",
+    "videTitre": "Views are not measured yet",
+    "videTexte": "Page views, downloads and favourites for this account are not measured yet. They will appear here as soon as they are."
+  },
+  "contenus": {
+    "aria": "Institution content",
+    "titre": "Latest published content",
+    "vide": "No published content to moderate for now."
+  },
+  "signalements": {
+    "titre": "Reports received",
+    "vide": "No reports for this account.",
+    "aTraiter": "To handle",
+    "traite": "Handled",
+    "nombre_one": "{{count}} report",
+    "nombre_other": "{{count}} reports",
+    "motif": "reason: {{motif}}",
+    "masquePar": "content hidden by {{qui}}",
+    "ignorePar": "ignored by {{qui}}",
+    "masquer": "Hide content",
+    "ignorer": "Ignore",
+    "masque": "Content hidden: the report is handled.",
+    "ignore": "Report ignored."
+  },
+  "consultant": {
+    "badge": "Consultant (expert)",
+    "ligne": "{{ville}} · account created by the YIBOLO team",
+    "sousTitre": "Consultant (expert) · everything about this account, their posts and their history.",
+    "onglets": {
+      "publications": "Posts"
+    },
+    "tuiles": {
+      "publications": "Posts",
+      "lectures": "Reads",
+      "jaimes": "Likes",
+      "signalements": "Reports received",
+      "surPublications": "On their posts"
+    },
+    "creation": {
+      "titre": "Account creation",
+      "sous": "Account created by the YIBOLO team: consultant sign-up is not open to the public yet.",
+      "nom": "Display name",
+      "domaine": "Area of expertise",
+      "ville": "City"
+    },
+    "profil": {
+      "titre": "Public profile",
+      "sous": "What readers see on their posts.",
+      "sujets": "Topics",
+      "photo": "Photo",
+      "ajoutee": "Added",
+      "nonAjoutee": "Not added",
+      "derniere": "Latest post"
+    },
+    "publications": {
+      "titre": "Posts by {{nom}}",
+      "recherche": "Search their posts…",
+      "colonnes": {
+        "publication": "Post",
+        "lectures": "Reads",
+        "publiee": "Published",
+        "statut": "Status"
+      },
+      "statut": {
+        "publiee": "Published",
+        "brouillon": "Draft"
+      },
+      "supprimer": "Delete",
+      "confirmerTitre": "Delete this post?",
+      "confirmerTexte": "“{{titre}}” is removed from YIBOLO. This cannot be undone.",
+      "supprimee": "Post deleted.",
+      "vide": "No posts.",
+      "unite": "posts"
+    }
+  }
+}

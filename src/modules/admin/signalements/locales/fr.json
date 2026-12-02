@@ -1,0 +1,84 @@
+{
+  "fil": "Administration",
+  "titre": "Signalements",
+  "sousTitre": "Ce que le public a signalé avec le menu « … », à traiter du plus urgent au plus ancien.",
+  "onglets": {
+    "a-traiter": "À traiter ({{count}})",
+    "traites": "Traités",
+    "fil": {
+      "a-traiter": "À traiter",
+      "traites": "Traités"
+    }
+  },
+  "recherche": "Rechercher un signalement…",
+  "colonnes": {
+    "contenu": "Contenu signalé",
+    "motif": "Motif",
+    "fois": "Fois",
+    "depuis": "Depuis",
+    "decision": "Décision",
+    "le": "Le",
+    "par": "Par"
+  },
+  "aTraiter": {
+    "titre": "Signalements à traiter",
+    "unite": "signalements à traiter",
+    "vide": "Tout est traité.",
+    "videTexte": "Aucun signalement en attente pour le moment.",
+    "videFiltre": "Aucun signalement ne correspond à ces critères."
+  },
+  "traites": {
+    "titre": "Signalements traités",
+    "unite": "signalements traités",
+    "sous_one": "{{type}} · {{auteur}} · {{count}} signalement",
+    "sous_other": "{{type}} · {{auteur}} · {{count}} signalements",
+    "vide": "Aucun signalement traité pour le moment."
+  },
+  "filtres": {
+    "type": "Type",
+    "tousTypes": "Tous les types",
+    "motif": "Motif",
+    "tousMotifs": "Tous les motifs",
+    "reinitialiser": "Réinitialiser les filtres"
+  },
+  "typesPluriel": {
+    "publication": "Publications",
+    "avis": "Avis",
+    "commentaire": "Commentaires",
+    "actualite": "Actualités",
+    "photo": "Photos",
+    "document": "Documents",
+    "video": "Vidéos",
+    "compte": "Comptes"
+  },
+  "decisions": {
+    "masque": "Masqué",
+    "ignore": "Ignoré",
+    "suspendu": "Auteur suspendu",
+    "supprime": "Supprimé"
+  },
+  "actions": {
+    "masquer": "Masquer",
+    "ignorer": "Ignorer",
+    "voirContenu": "Voir le contenu",
+    "suspendreAuteur": "Suspendre l’auteur",
+    "revoir": "Revoir la décision"
+  },
+  "apercu": {
+    "titre": "Contenu signalé",
+    "details_one": "Motif : {{motif}} · {{count}} signalement · {{quand}}",
+    "details_other": "Motif : {{motif}} · {{count}} signalements · {{quand}}",
+    "supprime": "Ce contenu n’existe plus sur YIBOLO."
+  },
+  "suspendre": {
+    "titre": "Suspendre l’auteur ?",
+    "texte": "Le compte de {{auteur}} sera suspendu : il ne pourra plus publier sur YIBOLO. Le signalement passera dans « Traités ».",
+    "introuvable": "Aucun compte YIBOLO ne correspond à cet auteur."
+  },
+  "toasts": {
+    "masque": "Contenu masqué. Le signalement passe dans « Traités ».",
+    "ignore": "Signalement ignoré. Il passe dans « Traités ».",
+    "suspendu": "{{auteur}} est suspendu. Le signalement passe dans « Traités ».",
+    "rouvert": "Le signalement est de nouveau à traiter."
+  }
+}

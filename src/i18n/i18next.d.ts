@@ -10,6 +10,18 @@ import type accueilFr from '@/modules/communaute/accueil/locales/fr.json'
 import type espaceFr from '@/modules/compte/mon-espace/locales/fr.json'
 import type pagesFr from '@/modules/pages/locales/fr.json'
 import type commonFr from '@/shared/locales/fr.json'
+import type adminCadreFr from '@/app/layouts/admin/locales/fr.json'
+import type adminAuthFr from '@/modules/admin/auth/locales/fr.json'
+import type adminVueEnsembleFr from '@/modules/admin/vue-d-ensemble/locales/fr.json'
+import type adminStatistiquesFr from '@/modules/admin/statistiques/locales/fr.json'
+import type adminUtilisateursFr from '@/modules/admin/utilisateurs/locales/fr.json'
+import type adminModerationFr from '@/modules/admin/moderation/locales/fr.json'
+import type adminSignalementsFr from '@/modules/admin/signalements/locales/fr.json'
+import type adminAssistanceFr from '@/modules/admin/assistance/locales/fr.json'
+import type adminReferentielsFr from '@/modules/admin/referentiels/locales/fr.json'
+import type adminFonctionnalitesFr from '@/modules/admin/fonctionnalites/locales/fr.json'
+import type adminEquipeFr from '@/modules/admin/equipe/locales/fr.json'
+import type adminParametresFr from '@/modules/admin/parametres/locales/fr.json'
 
 declare module 'i18next' {
   interface CustomTypeOptions {
@@ -27,6 +39,18 @@ declare module 'i18next' {
       accueil: typeof accueilFr
       espace: typeof espaceFr
       pages: typeof pagesFr
+      'admin-cadre': typeof adminCadreFr
+      'admin-auth': typeof adminAuthFr
+      'admin-vue-d-ensemble': typeof adminVueEnsembleFr
+      'admin-statistiques': typeof adminStatistiquesFr
+      'admin-utilisateurs': typeof adminUtilisateursFr
+      'admin-moderation': typeof adminModerationFr
+      'admin-signalements': typeof adminSignalementsFr
+      'admin-assistance': typeof adminAssistanceFr
+      'admin-referentiels': typeof adminReferentielsFr
+      'admin-fonctionnalites': typeof adminFonctionnalitesFr
+      'admin-equipe': typeof adminEquipeFr
+      'admin-parametres': typeof adminParametresFr
     }
   }
 }

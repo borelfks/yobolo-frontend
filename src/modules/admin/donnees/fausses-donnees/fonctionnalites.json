@@ -1,0 +1,8 @@
+[
+  {"id":"consultation","nom":"Consultation","texte":"Prendre rendez-vous avec un expert, recevoir des conseils payants.","etat":"test","misAJour":"22 nov. 2026 · Mireille Atangana"},
+  {"id":"emploi","nom":"Emploi","texte":"Offres d’emploi et de stage, candidatures en ligne.","etat":"prep","misAJour":"10 nov. 2026 · Mireille Atangana"},
+  {"id":"metiers","nom":"Métiers","texte":"Fiches métiers : ce qu’on y fait, comment s’y former, ce qu’on y gagne.","etat":"prep","misAJour":"10 nov. 2026 · Mireille Atangana"},
+  {"id":"consultants","nom":"Inscription des consultants","texte":"Les experts créent eux-mêmes leur compte et publient sur l’accueil.","etat":"test","misAJour":"18 nov. 2026 · Patrick Essomba"},
+  {"id":"entreprises","nom":"Inscription des entreprises","texte":"Les entreprises créent leur compte pour recruter et suivre des formations.","etat":"prep","misAJour":"05 nov. 2026 · Mireille Atangana"},
+  {"id":"preinscription","nom":"Préinscription et inscription en auto-école","texte":"Le candidat envoie son dossier à une école ou à une auto-école depuis sa fiche.","etat":"prep","misAJour":"25 nov. 2026 · Mireille Atangana"}
+]
