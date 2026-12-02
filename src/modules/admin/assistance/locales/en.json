@@ -83,5 +83,9 @@
   "historique": {
     "repondu": "Reply from YIBOLO support: {{sujet}}",
     "detail": "{{le}} · by {{qui}}"
+  },
+  "notification": {
+    "titre": "Reply from YIBOLO support",
+    "texte": "“{{sujet}}”: {{reponse}}"
   }
 }

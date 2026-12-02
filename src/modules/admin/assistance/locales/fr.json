@@ -83,5 +83,9 @@
   "historique": {
     "repondu": "Réponse de l’assistance YIBOLO : {{sujet}}",
     "detail": "{{le}} · par {{qui}}"
+  },
+  "notification": {
+    "titre": "Réponse de l’assistance YIBOLO",
+    "texte": "« {{sujet}} » : {{reponse}}"
   }
 }

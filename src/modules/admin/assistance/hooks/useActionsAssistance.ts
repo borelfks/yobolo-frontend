@@ -5,6 +5,9 @@ import { data } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import type { DemandeAssistance } from '@/shared/types'
 import { ajouterAuJournal, dateDuJour } from '@/modules/admin/journal'
+import { horodatage } from '@/shared/utils/dates'
+import { notifier, notifierEcole } from '@/shared/utils/notifications'
+import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * Les actions de l'équipe sur une demande d'assistance : la marquer lue à
@@ -55,6 +58,12 @@ export function useActionsAssistance() {
         if (d.compteId) {
           const fr = i18n.getFixedT('fr', 'admin-assistance')
           await data.create('historiques', { compteId: d.compteId, icone: 'ok', texte: fr('historique.repondu', { sujet: d.sujet }), detail: fr('historique.detail', { le: dateDuJour(), qui }) }, 'h')
+          // La réponse arrive à qui a écrit : dans la cloche de son espace pro (école), sinon dans ses notifications.
+          const titre = fr('notification.titre')
+          const message = fr('notification.texte', { sujet: d.sujet, reponse: texte.length > 160 ? `${texte.slice(0, 157)}…` : texte })
+          const compte = (await data.list('comptes')).find((c) => c.id === d.compteId)
+          if (compte?.ecoleId) await notifierEcole(compte.ecoleId, { type: 'assistance', titre, texte: message, date: horodatage() })
+          else await notifier(d.compteId, { type: 'message', titre, texte: message, quand: horodatage(), vers: ROUTES.help })
         }
       }, t('toasts.repondu', { contact: d.contact ?? '' })),
 
