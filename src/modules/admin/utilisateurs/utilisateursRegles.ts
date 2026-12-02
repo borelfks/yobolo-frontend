@@ -1,4 +1,4 @@
-import type { StatutCompte, StatutDeCompte, TypeEcole } from '@/modules/admin/types'
+import type { StatutCompte, StatutDeCompte, TypeEcole } from '@/shared/types'
 import { AUJOURDHUI } from '@/shared/utils/periodes'
 import { addDays, format, parseISO } from 'date-fns'
 import { jourISO } from '@/shared/utils/dates'

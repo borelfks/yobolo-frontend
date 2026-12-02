@@ -1,6 +1,8 @@
-import { useCollection } from '@/modules/admin/donnees'
-import type { PermisCode, StatutCompte, TypeEcole } from '@/modules/admin/types'
+import { useCollection } from '@/data'
+import type { PermisCode, StatutCompte, TypeEcole } from '@/shared/types'
 import { moyenne, statutDe } from '../utilisateursRegles'
+import { useAutoEcoles, useEtablissements } from '@/data/hooks'
+import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 
 export type LignePersonne = { id: string; nom: string; telephone: string; ville: string; region?: string; inscritLe: string; statut: StatutCompte; derniereActivite: string; email?: string }
 export type LigneEtablissement = { id: string; nom: string; sigle: string; type: TypeEcole; logo?: string; ville: string; quartier: string; region: string; formations: number; note?: number; avis: number; statut: StatutCompte }
@@ -13,9 +15,9 @@ export type LigneConsultant = { id: string; nom: string; photo: string; domaine:
  * publiées, note moyenne et nombre d'avis, nombre de publications).
  */
 export function useComptes() {
-  const personnes = useCollection('personnes')
-  const etablissements = useCollection('etablissements')
-  const autoEcoles = useCollection('autoEcoles')
+  const personnes = usePersonnes()
+  const etablissements = useEtablissements()
+  const autoEcoles = useAutoEcoles()
   const experts = useCollection('experts')
   const statuts = useCollection('statutsComptes')
   const formations = useCollection('formations')
@@ -42,7 +44,7 @@ export function useComptes() {
       ville: e.ville,
       quartier: e.quartier,
       region: e.region,
-      formations: formations.filter((f) => f.etablissementId === e.id && f.statut === 'Publiée').length,
+      formations: formations.filter((f) => f.etablissementId === e.id).length,
       note: moyenne(notes),
       avis: notes.length,
       statut: statutDe(statuts, e.id),

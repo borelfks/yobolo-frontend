@@ -5,7 +5,7 @@ import { FiltreListe } from '@/modules/admin/moderation/components/FiltreListe'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import type { DemandeAssistance } from '@/modules/admin/types'
+import type { DemandeAssistance } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
 import { CLES_STATUT, cleSujet, VARIANTES_STATUT } from '../assistanceRegles'
 

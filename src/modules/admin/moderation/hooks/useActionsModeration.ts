@@ -32,7 +32,7 @@ export function useActionsModeration() {
     masquer: (l: LigneModeration, motif: MotifMasquage, traiterSignalements: boolean) =>
       executer(async () => {
         const fr = journalFr()
-        await ecrireStatut(l.cible, true)
+        await ecrireStatut(l.cible, true, motif, qui)
         if (traiterSignalements) for (const s of l.aTraiter) await deciderSignalement(s, 'Masqué', qui)
         await journaliser(qui, fr('journal.actions.masque'), fr('journal.avecMotif', { objet: l.objet, motif: motif.toLowerCase() }), 'gray')
       }, t('toasts.masque')),

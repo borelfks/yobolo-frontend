@@ -1,25 +1,25 @@
 import i18next from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { data, type CollectionName } from '@/modules/admin/donnees'
+import { data, type CollectionName } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
-import type { EntreeJournal } from '@/modules/admin/types'
+import type { EntreeJournal } from '@/shared/types'
 import { heureActuelle, type Duree, type Motif, type TypeCompte } from '../utilisateursRegles'
 
 /** Le compte visé par une action : son type, son identifiant, son nom (et un nom court pour les titres). */
 export type CibleCompte = { type: TypeCompte; id: string; nom: string; nomCourt?: string }
 
-const TABLES: Record<TypeCompte, Extract<CollectionName, 'personnes' | 'etablissements' | 'autoEcoles' | 'experts'>> = {
-  personne: 'personnes',
+const TABLES: Record<TypeCompte, Extract<CollectionName, 'comptes' | 'etablissements' | 'experts'>> = {
+  personne: 'comptes',
   ecole: 'etablissements',
-  'auto-ecole': 'autoEcoles',
+  'auto-ecole': 'etablissements',
   consultant: 'experts',
 }
 
 /**
  * Suspendre, réactiver et supprimer un compte, pour de vrai : le statut est
- * enregistré (`personnes.statut` et la ligne de `statutsComptes`, qui garde
- * motif, durée, date et auteur), l'action est notée au journal de l'équipe,
+ * enregistré (la ligne de `statutsComptes`, qui garde motif, durée, date et
+ * auteur ; la connexion du site la lit), l'action est notée au journal de l'équipe,
  * puis un message éphémère le confirme.
  */
 export function useActionsCompte() {
@@ -45,7 +45,6 @@ export function useActionsCompte() {
   return {
     suspendre: (cible: CibleCompte, choix: { motif: Motif; duree: Duree }) =>
       essayer(async () => {
-        if (cible.type === 'personne') await data.update('personnes', cible.id, { statut: 'Suspendu' })
         await data.put('statutsComptes', { id: cible.id, statut: 'Suspendu', motif: choix.motif, duree: choix.duree, le: new Date().toISOString(), par: moi?.nom })
         await journaliser(fr('journal.suspension'), `${cible.nom} · ${fr(`duree.${choix.duree}`)} · ${fr(`motifs.${choix.motif}`).toLowerCase()}`, 'red')
         toast.success(t('suspension.faite', { nom: cible.nom }))
@@ -53,7 +52,6 @@ export function useActionsCompte() {
 
     reactiver: (cible: CibleCompte) =>
       essayer(async () => {
-        if (cible.type === 'personne') await data.update('personnes', cible.id, { statut: 'Actif' })
         await data.remove('statutsComptes', cible.id)
         await journaliser(fr('journal.reactivation'), cible.nom, 'green')
         toast.success(t('reactivation.faite', { nom: cible.nom }))

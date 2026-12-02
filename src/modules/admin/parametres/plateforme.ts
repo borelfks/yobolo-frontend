@@ -1,5 +1,5 @@
-import { data, useCollection } from '@/modules/admin/donnees'
-import type { MessageAutomatique, ParametresPlateforme } from '@/modules/admin/types'
+import { data, useCollection } from '@/data'
+import type { MessageAutomatique, ParametresPlateforme } from '@/shared/types'
 
 /** Les réglages de la plateforme (Paramètres › Plateforme) : table `parametresPlateforme`, une seule ligne. */
 export const MESSAGES: MessageAutomatique[] = ['suspension', 'masque', 'reactivation']

@@ -1,4 +1,4 @@
-import { useCollection } from '@/modules/admin/donnees'
+import { useCollection } from '@/data'
 
 /** Les demandes d'assistance : à traiter (la plus ancienne d'abord) et traitées (la dernière réponse d'abord). */
 export function useAssistance() {

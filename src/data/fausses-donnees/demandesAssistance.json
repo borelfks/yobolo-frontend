@@ -1,3 +1,7 @@
 [
-
+  {"id": "demande-1", "compteId": "compte-p2", "nom": "Vanessa Tchakounté", "contact": "+237 690 44 21 08", "sujet": "Écoles et formations", "message": "Est-ce que l’IPC propose des cours du soir pour le BTS Comptabilité ? Je ne trouve pas l’information sur sa fiche.", "envoyeeLe": "2026-11-27T08:41:00.000Z", "statut": "Envoyée"},
+  {"id": "demande-2", "compteId": "", "nom": "Paul Nkeng", "contact": "+237 677 45 12 90", "sujet": "Auto-écoles", "message": "Peut-on payer le permis B en plusieurs fois à l’Auto-École Conduite Plus ?", "envoyeeLe": "2026-11-27T07:15:00.000Z", "statut": "Envoyée"},
+  {"id": "demande-3", "compteId": "ipc", "nom": "Institut Professionnel du Centre (IPC)", "contact": "contact@ipc.cm", "sujet": "Espace professionnel", "message": "Comment ajouter une deuxième rentrée à une formation déjà publiée ?", "envoyeeLe": "2026-11-26T14:02:00.000Z", "statut": "En cours", "luePar": "Carine Fouda"},
+  {"id": "demande-4", "compteId": "", "nom": "Brigitte Owona", "contact": "brigitte.owona@exemple.cm", "sujet": "Mon compte", "message": "Je ne reçois pas le code de confirmation par SMS. Mon numéro est le 699 87 65 43.", "envoyeeLe": "2026-11-25T18:20:00.000Z", "statut": "Envoyée"},
+  {"id": "demande-5", "compteId": "compte-jean-dupont", "nom": "Jean Dupont", "contact": "+237 677 12 45 90", "sujet": "Autre", "message": "Comment savoir si un établissement est reconnu par l’État avant de m’y inscrire ?", "envoyeeLe": "2026-11-24T09:12:00.000Z", "statut": "Traitée", "reponse": {"texte": "Bonjour Jean, un établissement « vérifié » a enregistré sur YIBOLO ses accords de création et d’ouverture. Vous les retrouvez dans l’onglet Informations de sa fiche.", "le": "2026-11-24T15:40:00.000Z", "par": "Carine Fouda"}}
 ]

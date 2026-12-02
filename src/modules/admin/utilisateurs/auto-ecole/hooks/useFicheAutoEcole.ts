@@ -1,18 +1,18 @@
-import { useCollection } from '@/modules/admin/donnees'
+import { useCollection } from '@/data'
 import { useSuiviEtablissement } from '../../hooks/useSuiviEtablissement'
 import { moyenne, nomCourtAutoEcole } from '../../utilisateursRegles'
+import { useAutoEcoles } from '@/data/hooks'
 
 /**
- * Tout ce que l'admin sait d'une auto-école : sa fiche (`autoEcoles`), ses
- * permis et leurs tarifs (`permis`), ses avis, photos et vidéos, puis son suivi
+ * Tout ce que l'admin sait d'une auto-école : sa fiche (auto-écoles du site), ses
+ * permis et leurs tarifs, ses avis, ses photos et vidéos (`medias`), puis son suivi
  * (statut, signalements, contenus, historique). `null` si elle n'existe pas.
  */
 export function useFicheAutoEcole(id: string) {
-  const autoEcoles = useCollection('autoEcoles')
+  const autoEcoles = useAutoEcoles()
   const permis = useCollection('permis')
   const avis = useCollection('avisAutoEcoles')
-  const photos = useCollection('photosAutoEcole')
-  const videos = useCollection('videos')
+  const medias = useCollection('medias').filter((m) => m.etablissementId === id)
   const a = autoEcoles.find((x) => x.id === id)
   const suivi = useSuiviEtablissement({ id, nom: a?.nom ?? '', sigle: a ? nomCourtAutoEcole(a.nom) : undefined, departement: a?.departement })
   if (!a) return null
@@ -23,8 +23,8 @@ export function useFicheAutoEcole(id: string) {
     nomCourt: nomCourtAutoEcole(a.nom),
     permis: [...a.permis].sort().flatMap((code) => permis.filter((p) => p.id === code)),
     avis: { total: notes.length, note: moyenne(notes) },
-    photos: photos.filter((p) => p.autoEcoleId === id).map((p) => p.image),
-    videos: videos.filter((v) => v.cible === 'auto-ecole' && v.cibleId === id),
+    photos: medias.filter((m) => !m.video).map((m) => m.src),
+    videos: medias.filter((m) => m.video),
   }
 }
 

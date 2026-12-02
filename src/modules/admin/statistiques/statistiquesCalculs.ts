@@ -1,4 +1,4 @@
-import type { StatistiqueJournaliere } from '@/modules/admin/types'
+import type { StatistiqueJournaliere } from '@/shared/types'
 import { evolution, fenetre, points, type Periode } from '@/shared/utils/periodes'
 
 /** Les onglets des statistiques (segment de l'adresse ; Audience n'en a pas). */

@@ -7,7 +7,7 @@ import { ajouterAuJournal } from '@/modules/admin/journal'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Button } from '@/shared/shadcn/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
-import type { Administrateur, EntreeJournal } from '@/modules/admin/types'
+import type { Administrateur, EntreeJournal } from '@/shared/types'
 
 type Confirmation = 'retirer' | 'annuler' | null
 

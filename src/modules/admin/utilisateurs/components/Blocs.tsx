@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { CarteSection } from '@/shared/blocs/Cartes'
 import { Etape, Initiales, Pastille, type TonPastille } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
-import type { StatutCompte } from '@/modules/admin/types'
+import type { StatutCompte } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { initials } from '@/shared/utils/format'
 

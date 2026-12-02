@@ -1,9 +1,9 @@
 import i18n from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { data } from '@/modules/admin/donnees'
+import { data } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
-import type { DemandeAssistance } from '@/modules/admin/types'
+import type { DemandeAssistance } from '@/shared/types'
 import { ajouterAuJournal, dateDuJour } from '@/modules/admin/journal'
 
 /**

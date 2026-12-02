@@ -259,6 +259,9 @@ export type Compte = Account & {
   preferencesNotifications?: Partial<Record<SujetNotification, PreferenceNotification>>
   /** Un membre de l'équipe YIBOLO (rôle « administrateur ») : son rôle, son statut et ses réglages dans l'administration. */
   equipe?: MembreEquipe
+  /** Inscription (AAAA-MM-JJ) et dernière activité, vues par l'administration. */
+  inscritLe?: string
+  derniereActivite?: string
 }
 
 /* --- Données enregistrées dans la base de test (src/data) ----------------- */
@@ -492,7 +495,7 @@ export type Jaime = { id: string; compteId: string; publicationId: string }
 export type MotifDeSignalement = 'spam' | 'proposHaineux' | 'contenuTrompeur' | 'horsSujet'
 
 /** Un signalement envoyé à la modération. */
-export type Signalement = { id: string; compteId: string; publicationId: string; /** Un commentaire signalé (sinon : la publication). */ commentaireId?: string; motif: MotifDeSignalement; precision: string; le: string }
+export type Signalement = { id: string; compteId: string; publicationId: string; /** Un commentaire signalé (sinon : la publication). */ commentaireId?: string; motif: MotifDeSignalement; precision: string; le: string; traitement?: TraitementSignalement }
 
 /* --- Fichiers, vidéos, notifications, assistance, signalements, commentaires -- */
 
@@ -553,7 +556,7 @@ export type DemandeAssistance = {
  */
 export type MessageAssistance = { id: string; conversation: string; auteur: 'moi' | 'assistant'; texte: string; le: string; question?: string }
 /** Le signalement d'un avis. */
-export type SignalementAvis = { id: string; avisId: string; cible: 'etablissement' | 'auto-ecole'; compteId?: string; motif: string; le: string }
+export type SignalementAvis = { id: string; avisId: string; cible: 'etablissement' | 'auto-ecole'; compteId?: string; motif: string; le: string; traitement?: TraitementSignalement }
 /** Un commentaire sous une publication de l'accueil. */
 export type Commentaire = {
   id: string
@@ -600,3 +603,84 @@ export type MembreEquipe = {
   preferences?: PreferencesAffichage
   activiteSecurite?: ActiviteSecuriteAdmin[]
 }
+
+/* --- Administration : les vues et les tables de l'équipe YIBOLO ----------- */
+
+
+/** Statut d'un compte vu par l'administration. */
+export type StatutCompte = 'Actif' | 'Suspendu'
+
+/** Une personne physique inscrite sur YIBOLO. Dates : AAAA-MM-JJ, ou texte de la maquette pour les 10 premières. */
+export type Personne = { id: string; nom: string; telephone: string; ville: string; inscritLe: string; statut: StatutCompte; derniereActivite: string }
+
+/** Statut posé par l'administration sur un établissement, une auto-école, un consultant ou une entreprise. */
+export type StatutDeCompte = { id: string; statut: StatutCompte; motif?: string; duree?: string; le?: string; par?: string }
+
+
+
+
+/** Un membre de l'équipe YIBOLO tel que l'administration l'affiche : un compte de rôle « administrateur » (table `comptes`), lu par `versAdministrateur`. */
+export type Administrateur = {
+  id: string
+  nom: string
+  role: 'super' | 'admin'
+  email: string
+  telephone: string
+  statut: string
+  derniereConnexion: string
+  motDePasse: { sel: string; hash: string }
+  doubleAuthentification?: boolean
+  photo?: string
+  /** Canaux par sujet de notification (clé : id de `preferencesNotifications`). */
+  notifications?: Record<string, CanauxNotification>
+  preferences?: PreferencesAffichage
+  activiteSecurite?: ActiviteSecuriteAdmin[]
+}
+
+/** Un message envoyé automatiquement par la plateforme. */
+export type MessageAutomatique = 'suspension' | 'masque' | 'reactivation'
+
+/** Les réglages de la plateforme (Paramètres › Plateforme) : une seule ligne, `id: 'plateforme'`. */
+export type ParametresPlateforme = {
+  id: string
+  assistance: { nom: string; email: string; telephone: string; horaires: string }
+  messages: Record<MessageAutomatique, string>
+  /** `null` : les motifs des signalements reçus. */
+  motifs: string[] | null
+}
+
+/** Une ligne du journal d'activité de l'équipe. */
+export type EntreeJournal = { id: string; quand: string; qui: string; action: string; objet: string; ton: 'gray' | 'blue' | 'green' | 'red' | 'amber' }
+
+/** Une ligne de l'historique d'un compte (connexion, modification, sanction…). */
+export type EntreeHistorique = { id: string; compteId: string; icone: string; texte: string; detail: string }
+
+/** Un univers ou un type de compte qu'on ouvre quand il est prêt. */
+export type Fonctionnalite = { id: string; nom: string; texte: string; etat: 'prep' | 'test' | 'ouvert'; misAJour: string }
+
+/** Un sujet de notification de l'administrateur. */
+export type PreferenceNotificationAdmin = { id: string; nom: string; aide: string }
+
+/** Un chiffre du jour (statistiques). */
+export type StatistiqueJournaliere = { id: string; date: string; visites: number; vuesEcole: number; lectures: number; visitesFil: number }
+
+/** D'où viennent les visites (part du site, part de la fiche d'une école). */
+export type SourceVisites = { id: string; nom: string; partSite: number; partEcole: number }
+
+export type StatutModeration = 'Visible' | 'Masqué' | 'Masquée'
+export type AvisAModerer = { id: string; auteur: string; cible: string; note: number; texte: string; quand: string; statut: StatutModeration }
+export type CommentaireAModerer = { id: string; auteur: string; publication: string; texte: string; quand: string; statut: StatutModeration }
+export type ContenuEcole = { id: string; type: string; titre: string; etablissement: string; quand: string; statut: StatutModeration }
+
+/** Un signalement fait par le public (menu « … »). `statut` : à traiter, ou la décision prise. */
+export type SignalementAdmin = { id: string; type: string; contenu: string; auteur: string; motif: string; nombre: number; quand: string; statut: string; traitePar?: string }
+
+/**
+ * La modération d'un contenu par l'équipe YIBOLO : un avis, un commentaire, une
+ * publication ou un contenu d'école masqué. `id` : « <table>:<id du contenu> »
+ * (« avisEtablissements:avis-ipc-1 »). Un contenu sans ligne ici est visible.
+ */
+export type Moderation = { id: string; statut: 'Masqué'; motif: string; le: string; par: string }
+
+/** La décision de l'équipe sur un signalement : traité (masqué, sans suite…), par qui et quand. */
+export type TraitementSignalement = { statut: string; par: string; le: string }

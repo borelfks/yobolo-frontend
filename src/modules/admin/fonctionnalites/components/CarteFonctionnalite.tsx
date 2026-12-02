@@ -4,7 +4,7 @@ import { CarteSection } from '@/shared/blocs/Cartes'
 import { Pastille, type TonPastille } from '@/shared/blocs/Rangees'
 import { Switch } from '@/shared/shadcn/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
-import type { Fonctionnalite } from '@/modules/admin/types'
+import type { Fonctionnalite } from '@/shared/types'
 
 export type EtatFonctionnalite = Fonctionnalite['etat']
 const ETATS: EtatFonctionnalite[] = ['prep', 'test', 'ouvert']

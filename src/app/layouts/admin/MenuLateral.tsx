@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { useCollection } from '@/modules/admin/donnees'
+import { useCollection } from '@/data'
 import { cn } from '@/shared/utils/cn'
 import { GROUPES_MENU } from './navigation'
+import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 
 /**
  * Le menu de l'administration (planche « Vue d'ensemble ») : groupes en
@@ -12,7 +13,7 @@ import { GROUPES_MENU } from './navigation'
 export function MenuLateral({ estSuper, surClic }: { estSuper: boolean; surClic?: () => void }) {
   const { t } = useTranslation('admin-cadre')
   const compteurs = {
-    signalements: useCollection('signalements').filter((s) => s.statut === 'a-traiter').length,
+    signalements: useContenusDuSite().signalements.filter((s) => s.statut === 'a-traiter').length,
     assistance: useCollection('demandesAssistance').filter((d) => d.statut === 'Envoyée').length,
   }
   return (

@@ -1,5 +1,5 @@
 import { majAdministrateur } from '@/modules/admin/equipe/equipeMembres'
-import type { ActiviteSecuriteAdmin, Administrateur, CanauxNotification, PreferencesAffichage } from '@/modules/admin/types'
+import type { ActiviteSecuriteAdmin, Administrateur, CanauxNotification, PreferencesAffichage } from '@/shared/types'
 
 export type { CanauxNotification, PreferencesAffichage }
 

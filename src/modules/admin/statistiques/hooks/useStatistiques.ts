@@ -1,6 +1,9 @@
-import { useCollection } from '@/modules/admin/donnees'
+import { useCollection } from '@/data'
+import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 import { evolution, fenetre, points, type Periode } from '@/shared/utils/periodes'
 import { compter, jour, premiers, serieJournaliere, sommer } from '../statistiquesCalculs'
+import { useAutoEcoles, useEtablissements } from '@/data/hooks'
+import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 
 /**
  * Les chiffres des quatre onglets des statistiques, calculés à partir des
@@ -31,13 +34,14 @@ export function useStatsAudience(periode: Periode) {
 /** École : établissements, formations, vues des fiches, notes. */
 export function useStatsEcole(periode: Periode) {
   const stats = useCollection('statistiquesJournalieres')
-  const ecoles = useCollection('etablissements')
-  const autoEcoles = useCollection('autoEcoles')
+  const ecoles = useEtablissements()
+  const autoEcoles = useAutoEcoles()
   const formations = useCollection('formations')
   const avisEcoles = useCollection('avisEtablissements')
   const avisAuto = useCollection('avisAutoEcoles')
   const f = fenetre(periode)
-  const publiees = formations.filter((x) => x.statut === 'Publiée')
+  // Une formation enregistrée est publiée (pas de brouillon).
+  const publiees = formations
   const notes = [...avisEcoles.map((a) => a.note), ...avisAuto.map((a) => a.note)]
   const typeDe = new Map(ecoles.map((e) => [e.id, e.type]))
   const moyenne = (liste: number[]) => (liste.length ? Math.round((liste.reduce((s, n) => s + n, 0) / liste.length) * 10) / 10 : 0)
@@ -70,7 +74,7 @@ export function useStatsAccueil(periode: Periode) {
   const experts = useCollection('experts')
   const domaines = useCollection('domainesExpertise')
   const sujets = useCollection('sujetsPublication')
-  const commentaires = useCollection('moderationCommentaires')
+  const commentaires = useContenusDuSite().commentaires.map((c) => c.vue)
   const publiees = publications.filter((p) => p.statut === 'publiee')
   const expertDe = new Map(experts.map((e) => [e.id, e]))
   const domaineDe = new Map(domaines.map((d) => [d.id, d.nom]))
@@ -96,9 +100,9 @@ export function useStatsAccueil(periode: Periode) {
 
 /** Comptes : total, nouveaux, actifs, suspendus, répartitions. */
 export function useStatsComptes(periode: Periode) {
-  const personnes = useCollection('personnes')
-  const ecoles = useCollection('etablissements')
-  const autoEcoles = useCollection('autoEcoles')
+  const personnes = usePersonnes()
+  const ecoles = useEtablissements()
+  const autoEcoles = useAutoEcoles()
   const experts = useCollection('experts')
   const statuts = useCollection('statutsComptes')
   const villes = useCollection('villes')

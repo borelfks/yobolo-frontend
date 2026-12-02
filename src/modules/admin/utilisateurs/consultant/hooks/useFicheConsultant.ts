@@ -1,5 +1,6 @@
-import { useCollection } from '@/modules/admin/donnees'
+import { useCollection } from '@/data'
 import { statutDe } from '../../utilisateursRegles'
+import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 
 /**
  * Tout ce que l'admin sait d'un consultant (expert) : sa fiche (`experts`),
@@ -11,7 +12,7 @@ export function useFicheConsultant(id: string) {
   const domaines = useCollection('domainesExpertise')
   const publications = useCollection('publications')
   const sujets = useCollection('sujetsPublication')
-  const signalements = useCollection('signalements')
+  const signalements = useContenusDuSite().signalements
   const statuts = useCollection('statutsComptes')
   const historiques = useCollection('historiques')
   const x = experts.find((e) => e.id === id)

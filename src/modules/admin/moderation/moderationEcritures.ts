@@ -1,57 +1,39 @@
-import { data } from '@/modules/admin/donnees'
-import type { AvisAModerer, CommentaireAModerer, ContenuEcole, EntreeJournal, SignalementAdmin, StatutModeration } from '@/modules/admin/types'
-import { quandJournal, type Cible, type PublicationModeree, type SignalementTraite } from './moderationRegles'
+import { data } from '@/data'
+import type { EntreeJournal } from '@/shared/types'
+import { cleCible, quandJournal, type Cible, type SignalementTraite } from './moderationRegles'
 
 /**
- * Les écritures de la modération, partagées avec les signalements : statut
- * d'un contenu, décision sur un signalement, ligne du journal d'activité.
+ * Les écritures de la modération, partagées avec les signalements : masquer
+ * ou rétablir un contenu du site (table `moderations`), décision sur un
+ * signalement (sur les signalements du site eux-mêmes), journal d'activité.
  */
 
-/** Masque (ou rétablit) un contenu dans sa table. Une publication est « Masquée », les autres contenus « Masqué ». */
-export async function ecrireStatut(cible: Cible, masquer: boolean) {
-  const statut: StatutModeration = masquer ? 'Masqué' : 'Visible'
-  switch (cible.table) {
-    case 'publications': {
-      const patch: Partial<PublicationModeree> = { statutModeration: masquer ? 'Masquée' : 'Visible' }
-      await data.update('publications', cible.id, patch)
-      return
-    }
-    case 'moderationAvis': {
-      const patch: Partial<AvisAModerer> = { statut }
-      await data.update('moderationAvis', cible.id, patch)
-      return
-    }
-    case 'moderationCommentaires': {
-      const patch: Partial<CommentaireAModerer> = { statut }
-      await data.update('moderationCommentaires', cible.id, patch)
-      return
-    }
-    case 'contenusEcoles': {
-      const patch: Partial<ContenuEcole> = { statut }
-      await data.update('contenusEcoles', cible.id, patch)
-    }
-  }
+/** Masque (ou rétablit) un contenu du site : une ligne de `moderations`, que le site lit pour ne plus l'afficher. */
+export async function ecrireStatut(cible: Cible, masquer: boolean, motif = '', par = '') {
+  const id = cleCible(cible)
+  if (masquer) await data.put('moderations', { id, statut: 'Masqué', motif, le: new Date().toISOString(), par })
+  else await data.remove('moderations', id)
 }
 
-/** Supprime un contenu de sa table. */
+/** Supprime un contenu du site. */
 export async function supprimerContenu(cible: Cible) {
   await data.remove(cible.table, cible.id)
+  await data.remove('moderations', cleCible(cible))
 }
 
 /**
  * Décision sur un signalement : il passe dans « Traités » avec la décision
  * (« Masqué », « Ignoré », « Auteur suspendu », « Supprimé »), l'administrateur
- * qui l'a prise et l'heure.
+ * qui l'a prise et l'heure. Elle est notée sur chaque signalement reçu pour ce contenu.
  */
-export async function deciderSignalement(s: SignalementAdmin, decision: string, par: string) {
-  const patch: Partial<SignalementTraite> = { statut: decision, traitePar: par, traiteLe: new Date().toISOString() }
-  await data.update('signalements', s.id, patch)
+export async function deciderSignalement(s: SignalementTraite, decision: string, par: string) {
+  const traitement = { statut: decision, par, le: new Date().toISOString() }
+  for (const source of s.sources) await data.update(source.table, source.id, { traitement })
 }
 
 /** Remet un signalement « À traiter ». */
-export async function rouvrirSignalement(s: SignalementAdmin) {
-  const patch: Partial<SignalementTraite> = { statut: 'a-traiter', traitePar: undefined, traiteLe: undefined }
-  await data.update('signalements', s.id, patch)
+export async function rouvrirSignalement(s: SignalementTraite) {
+  for (const source of s.sources) await data.update(source.table, source.id, { traitement: undefined })
 }
 
 /** Ajoute une ligne en tête du journal d'activité de l'équipe. */

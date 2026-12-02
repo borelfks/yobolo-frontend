@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import type { StatutModeration } from '@/modules/admin/types'
+import type { StatutModeration } from '@/shared/types'
 
 /**
  * Un contenu d'un compte (avis, commentaire, actualité, photo…) : son type,

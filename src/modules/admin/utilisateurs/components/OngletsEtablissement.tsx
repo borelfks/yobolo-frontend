@@ -2,14 +2,15 @@ import { useState, type ReactNode } from 'react'
 import { BarChart3, Flag } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { data } from '@/modules/admin/donnees'
+import { deciderSignalement, ecrireStatut } from '@/modules/admin/moderation/moderationEcritures'
+import { cibleDeCle, type SignalementTraite } from '@/modules/admin/moderation/moderationRegles'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { CarteSection, Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import type { ContenuEcole, SignalementAdmin } from '@/modules/admin/types'
+import type { ContenuEcole } from '@/shared/types'
 import { useTypeContenu } from '../hooks/useTypeContenu'
 import { RangeeContenu } from './RangeeContenu'
 
@@ -76,9 +77,10 @@ export function StatistiquesEtablissement({ tuiles }: { tuiles: Tuile[] }) {
 export function ContenusEtablissement({ tuiles, contenus, voir }: { tuiles: Tuile[]; contenus: ContenuEcole[]; voir?: ReactNode }) {
   const { t } = useTranslation('admin-utilisateurs')
   const type = useTypeContenu()
+  const moi = useAdministrateur()
   const basculer = async (c: ContenuEcole) => {
     try {
-      await data.update('contenusEcoles', c.id, { statut: c.statut === 'Visible' ? 'Masqué' : 'Visible' })
+      await ecrireStatut(cibleDeCle(c.id), c.statut === 'Visible', '', moi?.nom)
       toast.success(c.statut === 'Visible' ? t('moderation.masque') : t('moderation.retabli'))
     } catch (e) {
       console.error(e)
@@ -104,7 +106,7 @@ export function ContenusEtablissement({ tuiles, contenus, voir }: { tuiles: Tuil
 }
 
 /** Établissement › Signalements : ceux qui le visent ; ceux à traiter se masquent ou s'ignorent. */
-export function SignalementsEtablissement({ signalements }: { signalements: SignalementAdmin[] }) {
+export function SignalementsEtablissement({ signalements }: { signalements: SignalementTraite[] }) {
   const { t } = useTranslation('admin-utilisateurs')
   return (
     <CarteSection id="signalements" titre={t('signalements.titre')}>
@@ -113,7 +115,7 @@ export function SignalementsEtablissement({ signalements }: { signalements: Sign
   )
 }
 
-function LigneSignalement({ s }: { s: SignalementAdmin }) {
+function LigneSignalement({ s }: { s: SignalementTraite }) {
   const { t } = useTranslation('admin-utilisateurs')
   const moi = useAdministrateur()
   const type = useTypeContenu()
@@ -122,7 +124,8 @@ function LigneSignalement({ s }: { s: SignalementAdmin }) {
   const traiter = async (statut: 'Masqué' | 'Ignoré') => {
     setEnvoi(statut)
     try {
-      await data.update('signalements', s.id, { statut, traitePar: moi?.nom })
+      if (statut === 'Masqué' && s.cible) await ecrireStatut(s.cible, true, s.motif, moi?.nom)
+      await deciderSignalement(s, statut, moi?.nom ?? '')
       toast.success(statut === 'Masqué' ? t('signalements.masque') : t('signalements.ignore'))
     } catch (e) {
       console.error(e)

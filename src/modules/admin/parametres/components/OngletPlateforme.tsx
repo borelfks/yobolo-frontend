@@ -2,19 +2,19 @@ import { useState, type FormEvent } from 'react'
 import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { useCollection } from '@/modules/admin/donnees'
 import { ChampTelephone } from '@/shared/blocs/Formulaire'
 import { CarteSection } from '@/shared/blocs/Cartes'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { Administrateur } from '@/modules/admin/types'
+import type { Administrateur } from '@/shared/types'
 import { ajouterAuJournal } from '@/modules/admin/journal'
-import type { ParametresPlateforme } from '@/modules/admin/types'
+import type { ParametresPlateforme } from '@/shared/types'
 import { enregistrerReglagesPlateforme, MESSAGES, useReglagesPlateforme } from '../plateforme'
 
 type ReglagesPlateforme = Omit<ParametresPlateforme, 'id'>
 import { Champ, GrilleChamps, PiedFormulaire } from './Formulaire'
+import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 
 /** Titre et aide d'une carte (« Messages automatiques », « Motifs de signalement »). */
 function EnteteCarte({ id, titre, aide }: { id: string; titre: string; aide: string }) {
@@ -35,7 +35,7 @@ function EnteteCarte({ id, titre, aide }: { id: string; titre: string; aide: str
  */
 export function OngletPlateforme({ moi }: { moi: Administrateur }) {
   const { t, i18n } = useTranslation('admin-parametres')
-  const signalements = useCollection('signalements')
+  const signalements = useContenusDuSite().signalements
   // Motifs de départ : ceux des signalements reçus.
   const motifsRecus = [...new Set(signalements.map((s) => s.motif))]
   const enregistres = useReglagesPlateforme()

@@ -11,7 +11,7 @@ import { numeroValide, formaterNumero, numeroLocal } from '@/shared/utils/teleph
 import { CarteSection } from '@/shared/blocs/Cartes'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
-import type { Administrateur } from '@/modules/admin/types'
+import type { Administrateur } from '@/shared/types'
 import { initials } from '@/shared/utils/format'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
 import { Champ, GrilleChamps, PiedFormulaire } from './Formulaire'

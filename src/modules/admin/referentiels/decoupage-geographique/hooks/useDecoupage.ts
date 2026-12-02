@@ -1,4 +1,4 @@
-import { data, dateDeCreation, newId, useCollection } from '@/modules/admin/donnees'
+import { data, dateDeCreation, newId, useCollection } from '@/data'
 import { useJournal } from '../../hooks/useJournal'
 import { enSlug, estActif, journalFr, mettreAJour } from '../../referentiels'
 
@@ -48,10 +48,10 @@ export function useDecoupage(nomPays: string) {
   const regions = useCollection('regions')
   const departements = useCollection('departements')
   const arrondissements = useCollection('arrondissements')
+  // Tous les établissements du site, auto-écoles comprises (une seule table).
   const etablissements = useCollection('etablissements')
-  const autoEcoles = useCollection('autoEcoles')
 
-  const places = [...etablissements, ...autoEcoles].map((e) => ({
+  const places = etablissements.map((e) => ({
     place: { nom: e.nom, ville: e.ville, quartier: e.quartier },
     region: e.region,
     departement: e.departement,
@@ -162,7 +162,6 @@ export function useActionsLieu() {
         for (const d of await data.list('departements')) if (d.region === lieu.nom) await data.update('departements', d.id, { region: nom })
         for (const v of await data.list('villes')) if (v.region === lieu.nom) await data.update('villes', v.id, { region: nom })
         for (const e of await data.list('etablissements')) if (e.region === lieu.nom) await data.update('etablissements', e.id, { region: nom })
-        for (const a of await data.list('autoEcoles')) if (a.region === lieu.nom) await data.update('autoEcoles', a.id, { region: nom })
       }
       await noter('lieuRenomme', fr('journal.objetRenomme', { ancien: lieu.nom, nom, liste: fr(`geo.niveaux.${lieu.niveau}`) }), 'blue')
     },

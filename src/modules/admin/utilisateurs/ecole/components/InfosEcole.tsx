@@ -68,7 +68,7 @@ export function InfosEcole({ f, tuiles }: { f: FicheEcoleDonnees; tuiles: Tuile[
           nom={e.nom}
           logo={e.logo}
           couverture={e.couverture}
-          galerie={[...f.photos, ...f.videos.map((v) => v.poster)]}
+          galerie={f.photos}
           detail={t('visuels.detail', { medias: medias(f.photos.length, f.videos.length) })}
         />
       </Grille>

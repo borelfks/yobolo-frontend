@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { data } from '@/modules/admin/donnees'
+import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
+import { ecrireStatut } from '@/modules/admin/moderation/moderationEcritures'
+import { cibleDeCle } from '@/modules/admin/moderation/moderationRegles'
 import { CarteSection, Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { num } from '@/shared/utils/format'
 import { CarteHistorique, SectionInfos, type LigneInfo } from '../../components/Blocs'
@@ -89,9 +91,10 @@ export function ActivitePersonne({ f }: { f: FichePersonneDonnees }) {
   const { t } = useTranslation('admin-utilisateurs', { keyPrefix: 'personne' })
   const { t: tu } = useTranslation('admin-utilisateurs')
   const type = useTypeContenu()
-  const basculer = async (table: 'moderationAvis' | 'moderationCommentaires', id: string, visible: boolean) => {
+  const moi = useAdministrateur()
+  const basculer = async (cle: string, visible: boolean) => {
     try {
-      await data.update(table, id, { statut: visible ? 'Masqué' : 'Visible' })
+      await ecrireStatut(cibleDeCle(cle), visible, '', moi?.nom)
       toast.success(visible ? tu('moderation.masque') : tu('moderation.retabli'))
     } catch (e) {
       console.error(e)
@@ -113,7 +116,7 @@ export function ActivitePersonne({ f }: { f: FichePersonneDonnees }) {
               titre={t('activite.avisTitre', { texte: a.texte, note: a.note })}
               detail={t('activite.avisDetail', { cible: a.cible, quand: a.quand })}
               statut={a.statut}
-              surBascule={() => basculer('moderationAvis', a.id, a.statut === 'Visible')}
+              surBascule={() => basculer(a.id, a.statut === 'Visible')}
             />
           ))}
           {f.commentaires.map((c) => (
@@ -123,7 +126,7 @@ export function ActivitePersonne({ f }: { f: FichePersonneDonnees }) {
               titre={t('activite.commentaireTitre', { texte: c.texte })}
               detail={t('activite.commentaireDetail', { publication: c.publication, quand: c.quand })}
               statut={c.statut}
-              surBascule={() => basculer('moderationCommentaires', c.id, c.statut === 'Visible')}
+              surBascule={() => basculer(c.id, c.statut === 'Visible')}
             />
           ))}
         </div>

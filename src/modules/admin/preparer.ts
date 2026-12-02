@@ -1,5 +1,4 @@
 import i18next from '@/i18n'
-import { startData } from '@/modules/admin/donnees'
 import adminCadreFr from '@/app/layouts/admin/locales/fr.json'
 import adminCadreEn from '@/app/layouts/admin/locales/en.json'
 import adminVueEnsembleFr from '@/modules/admin/vue-d-ensemble/locales/fr.json'
@@ -25,8 +24,8 @@ import adminParametresEn from '@/modules/admin/parametres/locales/en.json'
 
 /*
  * La préparation de l'administration (/admin) : ses textes (espaces « admin-… »)
- * et ses données ne sont chargés qu'à son ouverture, pour que le site public ne
- * les télécharge jamais.
+ * ne sont chargés qu'à son ouverture, pour que le site public ne les télécharge
+ * jamais. Ses données sont celles du site (@/data).
  */
 
 const TEXTES = {
@@ -58,12 +57,11 @@ const TEXTES = {
   },
 } as const
 
-/** Ajoute les textes de l'admin (une seule fois) et lance le chargement de ses données. */
+/** Ajoute les textes de l'admin (une seule fois). */
 export function preparerAdmin() {
   for (const langue of ['fr', 'en'] as const) {
     for (const [espace, textes] of Object.entries(TEXTES[langue])) {
       if (!i18next.hasResourceBundle(langue, espace)) i18next.addResourceBundle(langue, espace, textes)
     }
   }
-  void startData()
 }

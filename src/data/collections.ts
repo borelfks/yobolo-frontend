@@ -1,4 +1,13 @@
 import type {
+  EntreeJournal,
+  EntreeHistorique,
+  Fonctionnalite,
+  ParametresPlateforme,
+  PreferenceNotificationAdmin,
+  StatistiqueJournaliere,
+  SourceVisites,
+  StatutDeCompte,
+  Moderation,
   MessageAssistance,
   SujetPublication,
   Lecture,
@@ -110,6 +119,16 @@ export type Collections = {
   sujetsPublication: SujetPublication
   // Accueil connecté : carrousel
   bandeauxAccueil: BandeauAccueil
+  // Administration (équipe YIBOLO)
+  journal: EntreeJournal
+  historiques: EntreeHistorique
+  fonctionnalites: Fonctionnalite
+  parametresPlateforme: ParametresPlateforme
+  preferencesNotifications: PreferenceNotificationAdmin
+  statistiquesJournalieres: StatistiqueJournaliere
+  sourcesVisites: SourceVisites
+  statutsComptes: StatutDeCompte
+  moderations: Moderation
 }
 
 export type CollectionName = keyof Collections
@@ -165,6 +184,15 @@ export const COLLECTIONS = [
   'lectures',
   'sujetsPublication',
   'bandeauxAccueil',
+  'journal',
+  'historiques',
+  'fonctionnalites',
+  'parametresPlateforme',
+  'preferencesNotifications',
+  'statistiquesJournalieres',
+  'sourcesVisites',
+  'statutsComptes',
+  'moderations',
 ] as const satisfies readonly CollectionName[]
 
 /** Identifiant des enregistrements de la maquette, visibles pour tous les établissements. */

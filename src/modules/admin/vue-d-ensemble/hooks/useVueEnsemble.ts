@@ -1,5 +1,8 @@
-import { useCollection } from '@/modules/admin/donnees'
+import { useCollection } from '@/data'
 import { evolution, fenetre, points, type Periode } from '@/shared/utils/periodes'
+import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
+import { useAutoEcoles, useEtablissements } from '@/data/hooks'
+import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 
 /** Compte des éléments d'une liste par clé, triés du plus grand au plus petit. */
 function compter<T>(liste: T[], cle: (x: T) => string | undefined) {
@@ -22,16 +25,16 @@ function premiers(lignes: { nom: string; valeur: number }[], n: number) {
  * période choisie (rien n'est recopié du canevas).
  */
 export function useVueEnsemble(periode: Periode) {
-  const personnes = useCollection('personnes')
-  const ecoles = useCollection('etablissements')
-  const autoEcoles = useCollection('autoEcoles')
+  const personnes = usePersonnes()
+  const ecoles = useEtablissements()
+  const autoEcoles = useAutoEcoles()
   const experts = useCollection('experts')
   const publications = useCollection('publications')
   const formations = useCollection('formations')
   const domainesExpertise = useCollection('domainesExpertise')
   const stats = useCollection('statistiquesJournalieres')
   const sources = useCollection('sourcesVisites')
-  const signalements = useCollection('signalements')
+  const signalements = useContenusDuSite().signalements
   const journal = useCollection('journal')
 
   const f = fenetre(periode)
@@ -46,7 +49,8 @@ export function useVueEnsemble(periode: Periode) {
 
   const aTraiter = signalements.filter((s) => s.statut === 'a-traiter')
   const domaineDe = new Map(experts.map((e) => [e.id, domainesExpertise.find((d) => d.id === e.domaineId)?.nom]))
-  const publiees = formations.filter((x) => x.statut === 'Publiée')
+  // Une formation enregistrée est publiée (pas de brouillon).
+  const publiees = formations
 
   return {
     comptes: {

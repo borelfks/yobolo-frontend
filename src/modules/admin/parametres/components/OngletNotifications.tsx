@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { useCollection } from '@/modules/admin/donnees'
+import { useCollection } from '@/data'
 import { CarteSection } from '@/shared/blocs/Cartes'
 import { useEstMobile } from '@/shared/hooks/useEstMobile'
 import { Switch } from '@/shared/shadcn/switch'
-import type { Administrateur } from '@/modules/admin/types'
+import type { Administrateur } from '@/shared/types'
 import { CANAUX, canauxDe, enregistrerReglages, type Canal, type CanauxNotification } from '../reglagesAdmin'
 import { PiedFormulaire } from './Formulaire'
 

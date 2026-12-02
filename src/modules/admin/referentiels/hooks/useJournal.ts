@@ -1,6 +1,6 @@
-import { data } from '@/modules/admin/donnees'
+import { data } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
-import type { EntreeJournal } from '@/modules/admin/types'
+import type { EntreeJournal } from '@/shared/types'
 import { journalFr, maintenantJournal } from '../referentiels'
 
 export type ActionJournal =

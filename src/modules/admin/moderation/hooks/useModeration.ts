@@ -1,15 +1,14 @@
-import { useCollection } from '@/modules/admin/donnees'
-import type { AvisAModerer, CommentaireAModerer, ContenuEcole, SignalementAdmin, StatutModeration } from '@/modules/admin/types'
+import { useCollection } from '@/data'
+import { useContenusDuSite } from './useContenusDuSite'
+import type { AvisAModerer, CommentaireAModerer, ContenuEcole, StatutModeration } from '@/shared/types'
 import {
   cleCible,
   couper,
   ilYA,
   journalFr,
-  signalementsParCible,
-  statutPublication,
   titrePublication,
   type Cible,
-  type PublicationModeree,
+  type SignalementTraite,
 } from '../moderationRegles'
 
 /** Ce que toutes les lignes de la modération ont en commun (actions, fenêtres, journal). */
@@ -23,7 +22,7 @@ export type LigneModeration = {
   /** Objet de la ligne du journal (en français, comme les données). */
   objet: string
   /** Les signalements encore à traiter sur ce contenu. */
-  aTraiter: SignalementAdmin[]
+  aTraiter: SignalementTraite[]
 }
 
 export type LignePublication = LigneModeration & {
@@ -44,18 +43,15 @@ export type LigneContenu = LigneModeration & { contenu: ContenuEcole }
  * contenus de chaque onglet, leur statut et les signalements qui les visent.
  */
 export function useModeration() {
-  const publications = useCollection('publications') as PublicationModeree[]
+  const site = useContenusDuSite()
+  const publications = useCollection('publications')
   const experts = useCollection('experts')
   const domaines = useCollection('domainesExpertise')
-  const avis = useCollection('moderationAvis')
-  const commentaires = useCollection('moderationCommentaires')
-  const contenus = useCollection('contenusEcoles')
-  const signalements = useCollection('signalements')
 
   const fr = journalFr()
-  const parCible = signalementsParCible(signalements, { publications, avis, commentaires, contenus })
-  const de = (cible: Cible) => parCible.get(cleCible(cible)) ?? []
-  const aTraiter = (cible: Cible) => de(cible).filter((s) => s.statut === 'a-traiter')
+  const parCible = new Map<string, SignalementTraite[]>()
+  for (const s of site.signalements) if (s.cible) parCible.set(cleCible(s.cible), [...(parCible.get(cleCible(s.cible)) ?? []), s])
+  const aTraiter = (cible: Cible) => (parCible.get(cleCible(cible)) ?? []).filter((s) => s.statut === 'a-traiter')
 
   const lignesPublications: LignePublication[] = publications.map((p) => {
     const cible: Cible = { table: 'publications', id: p.id }
@@ -67,7 +63,7 @@ export function useModeration() {
     return {
       id: p.id,
       cible,
-      statut: statutPublication(p, de(cible)),
+      statut: site.statut(cible, true),
       qui: `${auteur} · ${ilYA(p.publieeLe)}`,
       texte: p.texte,
       objet: fr('journal.objet.publication', { titre: couper(titre, 40) }),
@@ -82,20 +78,11 @@ export function useModeration() {
     }
   })
 
-  const lignesAvis: LigneAvis[] = avis.map((a) => {
-    const cible: Cible = { table: 'moderationAvis', id: a.id }
-    return { id: a.id, cible, statut: a.statut, qui: `${a.auteur} · ${a.quand}`, texte: a.texte, objet: fr('journal.objet.avis', { cible: a.cible }), aTraiter: aTraiter(cible), avis: a }
-  })
+  const lignesAvis: LigneAvis[] = site.avis.map(({ cible, vue: a }) => ({ id: a.id, cible, statut: a.statut, qui: `${a.auteur} · ${a.quand}`, texte: a.texte, objet: fr('journal.objet.avis', { cible: a.cible }), aTraiter: aTraiter(cible), avis: a }))
 
-  const lignesCommentaires: LigneCommentaire[] = commentaires.map((c) => {
-    const cible: Cible = { table: 'moderationCommentaires', id: c.id }
-    return { id: c.id, cible, statut: c.statut, qui: `${c.auteur} · ${c.quand}`, texte: c.texte, objet: fr('journal.objet.commentaire', { publication: c.publication }), aTraiter: aTraiter(cible), commentaire: c }
-  })
+  const lignesCommentaires: LigneCommentaire[] = site.commentaires.map(({ cible, vue: c }) => ({ id: c.id, cible, statut: c.statut, qui: `${c.auteur} · ${c.quand}`, texte: c.texte, objet: fr('journal.objet.commentaire', { publication: c.publication }), aTraiter: aTraiter(cible), commentaire: c }))
 
-  const lignesContenus: LigneContenu[] = contenus.map((k) => {
-    const cible: Cible = { table: 'contenusEcoles', id: k.id }
-    return { id: k.id, cible, statut: k.statut, qui: `${k.etablissement} · ${k.quand}`, texte: `${k.type} : ${k.titre}`, objet: fr('journal.objet.contenu', { type: k.type, titre: k.titre }), aTraiter: aTraiter(cible), contenu: k }
-  })
+  const lignesContenus: LigneContenu[] = site.contenus.map(({ cible, vue: k }) => ({ id: k.id, cible, statut: k.statut, qui: `${k.etablissement} · ${k.quand}`, texte: `${k.type} : ${k.titre}`, objet: fr('journal.objet.contenu', { type: k.type, titre: k.titre }), aTraiter: aTraiter(cible), contenu: k }))
 
   return { publications: lignesPublications, avis: lignesAvis, commentaires: lignesCommentaires, contenus: lignesContenus }
 }

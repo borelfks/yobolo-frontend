@@ -1,5 +1,5 @@
 import i18next from 'i18next'
-import type { AvisAModerer, CommentaireAModerer, ContenuEcole, Publication, SignalementAdmin, StatutModeration } from '@/modules/admin/types'
+import type { Publication, SignalementAdmin, StatutModeration } from '@/shared/types'
 import { format } from 'date-fns'
 import { dateRelative } from '@/shared/utils/dates'
 
@@ -8,87 +8,32 @@ export const ONGLETS_MODERATION = ['publications', 'avis', 'commentaires', 'cont
 export type OngletModeration = (typeof ONGLETS_MODERATION)[number]
 
 /**
- * Une publication vue par la modération : le statut posé par l'administration
- * est gardé sur l'élément de `publications` (champ facultatif, sans toucher au
- * type partagé avec le front).
+ * Les contenus du site que l'équipe peut masquer : leur table et leur
+ * identifiant. Un contenu masqué a sa ligne dans `moderations` (clé
+ * « table:id »), et le site ne l'affiche plus.
  */
-export type PublicationModeree = Publication & { statutModeration?: StatutModeration }
-
-/** Un signalement avec la date à laquelle il a été traité (pour ranger « Traités » du plus récent au plus ancien). */
-export type SignalementTraite = SignalementAdmin & { traiteLe?: string }
-
-/** Le contenu visé par une action de modération : sa table et son identifiant. */
-export type Cible = { table: 'publications' | 'moderationAvis' | 'moderationCommentaires' | 'contenusEcoles'; id: string }
+export type TableModeree = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias'
+export type Cible = { table: TableModeree; id: string }
 
 export const cleCible = (c: Cible) => `${c.table}:${c.id}`
 
-/** Texte comparable : apostrophes droites, sans « … », espaces simples, minuscules. */
-const normaliser = (s: string) =>
-  s
-    .replace(/[’‘]/g, "'")
-    .replace(/…/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase()
-
-/** Le texte cité entre « » dans un signalement (« Créer sa SARL au Cameroun en 2026… » → « créer sa sarl au cameroun en 2026 »). */
-function citation(contenu: string) {
-  const m = /«\s*([^»]+?)\s*»/.exec(contenu)
-  return m?.[1] ? normaliser(m[1]).replace(/[\s,]+$/, '') : null
+/** La clé « table:id » d'une ligne de la modération → le contenu visé. */
+export const cibleDeCle = (cle: string): Cible => {
+  const i = cle.indexOf(':')
+  return { table: cle.slice(0, i) as TableModeree, id: cle.slice(i + 1) }
 }
 
-type Tables = { publications: Publication[]; avis: AvisAModerer[]; commentaires: CommentaireAModerer[]; contenus: ContenuEcole[] }
-
-const TYPES_CONTENU_ECOLE = ['Actualité', 'Photo', 'Document', 'Vidéo']
+/** D'où vient un signalement : un signalement de publication ou de commentaire, ou un signalement d'avis. */
+export type SourceSignalement = { table: 'signalements' | 'signalementsAvis'; id: string }
 
 /**
- * Le contenu qu'un signalement vise, retrouvé dans les tables de la modération
- * (texte cité ou auteur de l'avis). `null` pour un compte, ou un contenu qui
- * n'existe plus.
+ * Un signalement vu par l'équipe : tous les signalements reçus pour un même
+ * contenu, regroupés (`nombre`), avec le contenu visé (`cible`), le compte de
+ * son auteur (`auteurId`), la décision prise et sa date.
  */
-export function cibleDuSignalement(s: SignalementAdmin, t: Tables): Cible | null {
-  const cite = citation(s.contenu)
-  if (s.type === 'Publication' && cite) {
-    const p = t.publications.find((x) => normaliser(x.titre ?? x.texte).startsWith(cite) || normaliser(x.texte).startsWith(cite))
-    return p ? { table: 'publications', id: p.id } : null
-  }
-  if (s.type === 'Avis') {
-    const a = t.avis.find((x) => x.auteur === s.auteur)
-    return a ? { table: 'moderationAvis', id: a.id } : null
-  }
-  if (s.type === 'Commentaire' && cite) {
-    const c = t.commentaires.find((x) => normaliser(x.texte).startsWith(cite))
-    return c ? { table: 'moderationCommentaires', id: c.id } : null
-  }
-  if (TYPES_CONTENU_ECOLE.includes(s.type) && cite) {
-    const k = t.contenus.find((x) => normaliser(x.titre).startsWith(cite))
-    return k ? { table: 'contenusEcoles', id: k.id } : null
-  }
-  return null
-}
-
-/** Les signalements rangés par contenu visé (clé `table:id`). */
-export function signalementsParCible(signalements: SignalementAdmin[], t: Tables) {
-  const parCible = new Map<string, SignalementAdmin[]>()
-  for (const s of signalements) {
-    const c = cibleDuSignalement(s, t)
-    if (!c) continue
-    const k = cleCible(c)
-    parCible.set(k, [...(parCible.get(k) ?? []), s])
-  }
-  return parCible
-}
+export type SignalementTraite = SignalementAdmin & { traiteLe?: string; cible: Cible | null; auteurId?: string; sources: SourceSignalement[] }
 
 export const estMasque = (statut: StatutModeration) => statut !== 'Visible'
-
-/**
- * Le statut d'une publication : celui posé par l'administration, sinon
- * « Masquée » si un signalement traité l'a masquée.
- */
-export function statutPublication(p: PublicationModeree, signalements: SignalementAdmin[]): StatutModeration {
-  if (p.statutModeration) return p.statutModeration
-  return signalements.some((s) => s.statut === 'Masqué') ? 'Masquée' : 'Visible'
-}
 
 /** Clé de traduction d'un statut de modération (« Visible », « Masqué », « Masquée »). */
 export const CLES_STATUT = { Visible: 'visible', Masqué: 'masque', Masquée: 'masquee' } as const satisfies Record<StatutModeration, string>
@@ -145,3 +90,19 @@ export const journalFr = () => i18next.getFixedT('fr', 'admin-moderation')
 export function quandJournal(d = new Date()) {
   return journalFr()('journal.quand', { heure: format(d, 'HH:mm') })
 }
+
+/**
+ * Le motif d'un signalement du site, tel que l'équipe le lit (en français,
+ * comme les données) : les motifs des publications et commentaires
+ * (`MotifDeSignalement`) et ceux des avis (fenêtre « Signaler cet avis »).
+ */
+const LIBELLES_MOTIF: Record<string, string> = {
+  spam: 'Publicité ou spam',
+  proposHaineux: 'Propos injurieux',
+  contenuTrompeur: 'Contenu trompeur',
+  horsSujet: 'Hors sujet',
+  inappropriate: 'Contenu choquant',
+  false: 'Faux avis',
+  other: 'Autre',
+}
+export const libelleMotif = (motif: string) => LIBELLES_MOTIF[motif] ?? motif

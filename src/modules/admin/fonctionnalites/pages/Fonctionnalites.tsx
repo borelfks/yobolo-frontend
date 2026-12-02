@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { data, useCollection } from '@/modules/admin/donnees'
+import { data, useCollection } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { Conseil } from '@/modules/admin/equipe/components/Conseil'
 import { ajouterAuJournal, dateDuJour } from '@/modules/admin/journal'
@@ -9,7 +9,7 @@ import { Grille } from '@/shared/blocs/Cartes'
 import { EntetePage, FilAriane } from '@/shared/blocs/EntetePage'
 import { ElementFil } from '@/shared/blocs/liensPage'
 import { EmptyState } from '@/shared/blocs/Etats'
-import type { Fonctionnalite } from '@/modules/admin/types'
+import type { Fonctionnalite } from '@/shared/types'
 import { CarteFonctionnalite, type EtatFonctionnalite } from '../components/CarteFonctionnalite'
 
 /** 11. Fonctionnalités à venir : ouvrir un univers ou un type de compte quand il est prêt (état enregistré, ligne au journal). */

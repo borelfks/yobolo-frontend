@@ -1,6 +1,6 @@
 import { data } from '@/data'
 import type { Compte } from '@/shared/types'
-import type { Administrateur } from '@/modules/admin/types'
+import type { Administrateur } from '@/shared/types'
 
 /*
  * L'équipe YIBOLO : des comptes de la table `comptes` (rôle « administrateur »),

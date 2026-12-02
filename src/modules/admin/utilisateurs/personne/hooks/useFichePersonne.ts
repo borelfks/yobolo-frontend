@@ -1,6 +1,8 @@
-import { useCollection } from '@/modules/admin/donnees'
+import { useCollection } from '@/data'
 import { useRegionDeVille } from '../../hooks/useComptes'
 import { memeAuteur } from '../../utilisateursRegles'
+import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
+import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 
 /**
  * Tout ce que l'admin sait d'une personne physique : sa ligne (`personnes`),
@@ -10,22 +12,20 @@ import { memeAuteur } from '../../utilisateursRegles'
  * historique. `null` si elle n'existe pas.
  */
 export function useFichePersonne(id: string) {
-  const personnes = useCollection('personnes')
+  const personnes = usePersonnes()
   const comptes = useCollection('comptes')
   const statuts = useCollection('statutsComptes')
-  const avis = useCollection('moderationAvis')
-  const commentaires = useCollection('moderationCommentaires')
-  const signalements = useCollection('signalements')
+  const site = useContenusDuSite()
   const historiques = useCollection('historiques')
-  const etablissements = useCollection('etablissements')
   const departements = useCollection('departements')
   const arrondissements = useCollection('arrondissements')
   const regionDe = useRegionDeVille()
 
   const personne = personnes.find((p) => p.id === id)
   if (!personne) return null
-  const compte = comptes.find((c) => c.role === 'utilisateur' && c.name === personne.nom)
-  const sesAvis = avis.filter((a) => memeAuteur(personne.nom, a.auteur))
+  const compte = comptes.find((c) => c.id === id)
+  // Ses avis et commentaires : écrits depuis son compte, ou signés de son nom (avis de départ).
+  const deLui = (x: { auteurId?: string; vue: { auteur: string } }) => x.auteurId === id || memeAuteur(personne.nom, x.vue.auteur)
   return {
     personne,
     compte,
@@ -33,9 +33,9 @@ export function useFichePersonne(id: string) {
     departement: departements.find((d) => d.id === compte?.departement)?.nom,
     arrondissement: arrondissements.find((a) => a.id === compte?.arrondissement)?.nom,
     sanction: statuts.find((s) => s.id === id && s.statut === 'Suspendu'),
-    avis: sesAvis.map((a) => ({ ...a, surEcole: etablissements.some((e) => e.nom === a.cible) })),
-    commentaires: commentaires.filter((c) => memeAuteur(personne.nom, c.auteur)),
-    signalements: signalements.filter((s) => memeAuteur(personne.nom, s.auteur)),
+    avis: site.avis.filter(deLui).map((a) => ({ ...a.vue, surEcole: a.cible.table === 'avisEtablissements' })),
+    commentaires: site.commentaires.filter(deLui).map((c) => c.vue),
+    signalements: site.signalements.filter((s) => s.auteurId === id || memeAuteur(personne.nom, s.auteur)),
     historique: historiques.filter((h) => h.compteId === id),
   }
 }

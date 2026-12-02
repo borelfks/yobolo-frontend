@@ -3,7 +3,6 @@ import { Bell, Menu, Search, X } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { RouteOutlet } from '@/app/routes/RouteOutlet'
 import { useTranslation } from 'react-i18next'
-import { useCollection } from '@/modules/admin/donnees'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { PageSpinner } from '@/shared/blocs/Chargement'
@@ -14,6 +13,7 @@ import { useEstMobile, useMenuEnTiroir } from '@/shared/hooks/useEstMobile'
 import { Sheet, SheetContent, SheetTitle } from '@/shared/shadcn/sheet'
 import { MenuCompte } from './MenuCompte'
 import { MenuLateral } from './MenuLateral'
+import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
 
 /**
  * Le cadre de l'administration (planche « Vue d'ensemble ») : barre du haut
@@ -27,7 +27,7 @@ export function AdminLayout() {
   const mobile = useEstMobile()
   const menuEnTiroir = useMenuEnTiroir()
   const [tiroir, setTiroir] = useState(false)
-  const aTraiter = useCollection('signalements').filter((s) => s.statut === 'a-traiter').length
+  const aTraiter = useContenusDuSite().signalements.filter((s) => s.statut === 'a-traiter').length
   const { pret } = useSession()
   // Un compte qui n'est pas de l'équipe YIBOLO n'entre pas (on attend la base pour le savoir).
   if (!moi) return pret ? <MessagePage type="acces" /> : <PageSpinner />

@@ -1,7 +1,8 @@
-import { data, newId, useCollection } from '@/modules/admin/donnees'
-import type { DiplomeType, Domaine, PermisCode, PermisInfo, TypeSlug } from '@/modules/admin/types'
+import { data, newId, useCollection } from '@/data'
+import type { DiplomeType, Domaine, PermisCode, PermisInfo, TypeSlug } from '@/shared/types'
 import { useJournal } from '../../hooks/useJournal'
 import { COLLECTION_LISTE, enSlug, estActif, journalFr, mettreAJour, rangDe, sansAccent, type OngletListe, type Supplement } from '../../referentiels'
+import { useAutoEcoles } from '@/data/hooks'
 
 export type Usage = { experts: number; publications: number; formations: number; autoEcoles: number }
 
@@ -54,7 +55,7 @@ export function useReferentiel(onglet: OngletListe): ElementReferentiel[] {
   const experts = useCollection('experts')
   const publications = useCollection('publications')
   const formations = useCollection('formations')
-  const autoEcoles = useCollection('autoEcoles')
+  const autoEcoles = useAutoEcoles()
 
   switch (onglet) {
     case 'expertise':

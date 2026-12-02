@@ -1,5 +1,5 @@
 import i18next from '@/i18n'
-import { data, type CollectionName, type Collections } from '@/modules/admin/donnees'
+import { data, type CollectionName, type Collections } from '@/data'
 import { format } from 'date-fns'
 
 /**

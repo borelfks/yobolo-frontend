@@ -1,6 +1,6 @@
 import { useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { useCollection } from '@/modules/admin/donnees'
+import { useCollection } from '@/data'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
@@ -51,7 +51,7 @@ function Contenu() {
   const quand = useMoment()
   const moisEnCours = AUJOURDHUI.slice(0, 7)
   const ecoleIds = new Set(comptes.ecoles.map((e) => e.id))
-  const formationsPubliees = formations.filter((f) => f.statut === 'Publiée' && ecoleIds.has(f.etablissementId)).length
+  const formationsPubliees = formations.filter((f) => ecoleIds.has(f.etablissementId)).length
   const pubsExperts = publications.filter((p) => p.auteurType === 'expert')
   const publient = new Set(pubsExperts.filter((p) => p.statut === 'publiee' && p.publieeLe.startsWith(moisEnCours)).map((p) => p.auteurId)).size
   const nombres: Record<OngletListe, number> = {

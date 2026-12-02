@@ -1,10 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { data } from '@/modules/admin/donnees'
+import { data } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { deciderSignalement, ecrireStatut, journaliser, rouvrirSignalement } from '@/modules/admin/moderation/moderationEcritures'
 import { journalFr } from '@/modules/admin/moderation/moderationRegles'
-import type { Personne } from '@/modules/admin/types'
 import type { LigneSignalement } from './useSignalements'
 import { jourISO } from '@/shared/utils/dates'
 
@@ -36,7 +35,7 @@ export function useActionsSignalements() {
   return {
     masquer: (l: LigneSignalement) =>
       executer(async () => {
-        if (l.cible) await ecrireStatut(l.cible, true)
+        if (l.cible) await ecrireStatut(l.cible, true, l.s.motif, qui)
         await deciderSignalement(l.s, 'Masqué', qui)
         const fr = journalFr()
         await journaliser(qui, fr('journal.actions.masque'), fr('journal.avecMotif', { objet: objet(l), motif: l.s.motif.toLowerCase() }), 'gray')
@@ -52,12 +51,7 @@ export function useActionsSignalements() {
       executer(async () => {
         const compte = l.compte
         if (!compte) throw new Error(`Auteur introuvable : ${l.s.auteur}`)
-        if (compte.table === 'personnes') {
-          const patch: Partial<Personne> = { statut: 'Suspendu' }
-          await data.update('personnes', compte.id, patch)
-        } else {
-          await data.put('statutsComptes', { id: compte.id, statut: 'Suspendu', motif: l.s.motif, le: jourISO(new Date()), par: qui })
-        }
+        await data.put('statutsComptes', { id: compte.id, statut: 'Suspendu', motif: l.s.motif, le: jourISO(new Date()), par: qui })
         await deciderSignalement(l.s, 'Auteur suspendu', qui)
         const fr = journalFr()
         await journaliser(qui, fr('journal.actions.suspension'), fr('journal.avecMotif', { objet: l.s.auteur, motif: l.s.motif.toLowerCase() }), 'red')

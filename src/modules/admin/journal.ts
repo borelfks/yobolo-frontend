@@ -1,5 +1,5 @@
-import { data } from '@/modules/admin/donnees'
-import type { EntreeJournal } from '@/modules/admin/types'
+import { data } from '@/data'
+import type { EntreeJournal } from '@/shared/types'
 import { AUJOURDHUI } from '@/shared/utils/periodes'
 import { parseISO, subDays } from 'date-fns'
 import { dateDesDonnees, horodatage, jourISO, lireDateFrancaise } from '@/shared/utils/dates'

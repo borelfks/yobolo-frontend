@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import type { EntreeHistorique, StatutDeCompte } from '@/modules/admin/types'
+import type { EntreeHistorique, StatutDeCompte } from '@/shared/types'
 import type { EvenementHistorique } from '../components/Blocs'
 import { estDuree, estMotif } from '../utilisateursRegles'
 import { formaterDate } from '@/shared/utils/dates'
