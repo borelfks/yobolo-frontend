@@ -16,8 +16,8 @@ export type LigneConsultant = { id: string; nom: string; photo: string; domaine:
  */
 export function useComptes() {
   const personnes = usePersonnes()
-  const etablissements = useEtablissements()
-  const autoEcoles = useAutoEcoles()
+  const etablissements = useEtablissements({ avecSuspendus: true })
+  const autoEcoles = useAutoEcoles({ avecSuspendus: true })
   const experts = useCollection('experts')
   const statuts = useCollection('statutsComptes')
   const formations = useCollection('formations')

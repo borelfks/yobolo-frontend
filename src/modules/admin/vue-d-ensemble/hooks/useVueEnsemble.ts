@@ -26,8 +26,8 @@ function premiers(lignes: { nom: string; valeur: number }[], n: number) {
  */
 export function useVueEnsemble(periode: Periode) {
   const personnes = usePersonnes()
-  const ecoles = useEtablissements()
-  const autoEcoles = useAutoEcoles()
+  const ecoles = useEtablissements({ avecSuspendus: true })
+  const autoEcoles = useAutoEcoles({ avecSuspendus: true })
   const experts = useCollection('experts')
   const publications = useCollection('publications')
   const formations = useCollection('formations')

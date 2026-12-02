@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { useCollection } from '@/data'
-import { useEnregistrements, useExperts, usePublications } from '@/data/hooks'
+import { useEnregistrements, useExperts, usePublications, useVisibles } from '@/data/hooks'
 import { contient, instant, TAILLE_DU_FIL } from '@/modules/communaute/accueil/accueilFil'
 import type { FiltresDuFil } from '@/modules/communaute/accueil/hooks/useFiltresDuFil'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -13,7 +12,7 @@ import type { Publication } from '@/shared/types'
  */
 export function usePublicationsDuFil() {
   const publications = usePublications().filter((p) => p.auteurType === 'expert')
-  const commentaires = useCollection('commentaires')
+  const commentaires = useVisibles('commentaires')
   const nombreDeCommentaires = (p: Publication) => p.commentaires + commentaires.filter((c) => c.publicationId === p.id && !c.supprime).length
   return { publications, nombreDeCommentaires }
 }

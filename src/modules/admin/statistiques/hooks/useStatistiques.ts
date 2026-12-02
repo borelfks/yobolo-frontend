@@ -34,8 +34,8 @@ export function useStatsAudience(periode: Periode) {
 /** École : établissements, formations, vues des fiches, notes. */
 export function useStatsEcole(periode: Periode) {
   const stats = useCollection('statistiquesJournalieres')
-  const ecoles = useEtablissements()
-  const autoEcoles = useAutoEcoles()
+  const ecoles = useEtablissements({ avecSuspendus: true })
+  const autoEcoles = useAutoEcoles({ avecSuspendus: true })
   const formations = useCollection('formations')
   const avisEcoles = useCollection('avisEtablissements')
   const avisAuto = useCollection('avisAutoEcoles')
@@ -101,8 +101,8 @@ export function useStatsAccueil(periode: Periode) {
 /** Comptes : total, nouveaux, actifs, suspendus, répartitions. */
 export function useStatsComptes(periode: Periode) {
   const personnes = usePersonnes()
-  const ecoles = useEtablissements()
-  const autoEcoles = useAutoEcoles()
+  const ecoles = useEtablissements({ avecSuspendus: true })
+  const autoEcoles = useAutoEcoles({ avecSuspendus: true })
   const experts = useCollection('experts')
   const statuts = useCollection('statutsComptes')
   const villes = useCollection('villes')

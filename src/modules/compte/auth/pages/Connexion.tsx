@@ -81,6 +81,12 @@ export function Connexion() {
       setError('root', { message: t('connexion.errors.invalid') })
       return
     }
+    // Suspendu par l'équipe YIBOLO (le compte, ou l'établissement qu'il gère) : la connexion est refusée.
+    const suspensions = await data.list('statutsComptes')
+    if (suspensions.some((s) => s.statut === 'Suspendu' && (s.id === compte.id || s.id === compte.ecoleId))) {
+      setError('root', { message: t('connexion.errors.suspendu') })
+      return
+    }
     if (compte.telephoneVerifie === false) {
       setCode({ compte, raison: 'confirmer' })
       return

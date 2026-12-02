@@ -9,7 +9,7 @@ import { useAutoEcoles } from '@/data/hooks'
  * (statut, signalements, contenus, historique). `null` si elle n'existe pas.
  */
 export function useFicheAutoEcole(id: string) {
-  const autoEcoles = useAutoEcoles()
+  const autoEcoles = useAutoEcoles({ avecSuspendus: true })
   const permis = useCollection('permis')
   const avis = useCollection('avisAutoEcoles')
   const medias = useCollection('medias').filter((m) => m.etablissementId === id)

@@ -17,7 +17,8 @@
     "errors": {
       "invalid": "Identifiant ou mot de passe incorrect.",
       "identifier": "Saisissez votre e-mail ou votre téléphone.",
-      "password": "Le mot de passe compte au moins 6 caractères."
+      "password": "Le mot de passe compte au moins 6 caractères.",
+      "suspendu": "Ce compte est suspendu par YIBOLO. Écrivez-nous depuis « Aide et contact »."
     },
     "confirmer": {
       "titre": "Confirmez votre numéro",

@@ -17,7 +17,8 @@
     "errors": {
       "invalid": "Incorrect username or password.",
       "identifier": "Enter your email or phone number.",
-      "password": "The password must have at least 6 characters."
+      "password": "The password must have at least 6 characters.",
+      "suspendu": "This account has been suspended by YIBOLO. Contact us from “Help and contact”."
     },
     "confirmer": {
       "titre": "Confirm your number",

@@ -1,6 +1,6 @@
 import { addDays, format, isSameDay, startOfDay, subDays } from 'date-fns'
 import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Etablissement, Evenement, Formation, InscriptionAutoEcole, PermisCode, ProvenanceVisite, TypeSlug } from '@/shared/types'
-import { POUR_TOUS, useCollection } from './index'
+import { POUR_TOUS, useCollection, type Collections } from './index'
 
 /**
  * Lectures par sujet, pour les écrans : toutes les données viennent de la
@@ -75,20 +75,42 @@ function repartition(notes: number[]) {
 
 const pourCet = (cible: string) => (x: { etablissementId: string }) => x.etablissementId === cible || x.etablissementId === POUR_TOUS
 
+/* --- Ce que l'équipe YIBOLO masque ou suspend ----------------------------- */
+
+/** Les tables dont l'équipe YIBOLO peut masquer une ligne (administration › Modération). */
+type TableModerable = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias'
+
+/** Les lignes d'une table que le site affiche : sans celles masquées par l'équipe YIBOLO (table `moderations`, clé « table:id »). */
+export function useVisibles<K extends TableModerable>(table: K): Collections[K][] {
+  const masques = new Set(useCollection('moderations').map((m) => m.id))
+  const lignes = useCollection(table)
+  return masques.size ? lignes.filter((l) => !masques.has(`${table}:${l.id}`)) : lignes
+}
+
+/** Les comptes, établissements et consultants suspendus par l'équipe YIBOLO (table `statutsComptes`). */
+export function useSuspendus() {
+  return new Set(useCollection('statutsComptes').filter((s) => s.statut === 'Suspendu').map((s) => s.id))
+}
+
 /* --- Écoles --------------------------------------------------------------- */
 
-/** Les établissements (IPES, CFP, Autres) ; les auto-écoles, rangées dans la même table, se lisent avec `useAutoEcoles`. */
-export function useEtablissements() {
-  const avis = useCollection('avisEtablissements')
+/**
+ * Les établissements (IPES, CFP, Autres) ; les auto-écoles, rangées dans la
+ * même table, se lisent avec `useAutoEcoles`. Un établissement suspendu par
+ * l'équipe YIBOLO n'est plus montré au public (`avecSuspendus` : l'administration).
+ */
+export function useEtablissements({ avecSuspendus = false } = {}) {
+  const avis = useVisibles('avisEtablissements')
   const formations = useCollection('formations')
+  const suspendus = useSuspendus()
   return useCollection('etablissements')
-    .filter((e) => !estAutoEcole(e))
+    .filter((e) => !estAutoEcole(e) && (avecSuspendus || !suspendus.has(e.id)))
     .map((e) => avecChiffres(e, avis, formations))
 }
 
 export function useEtablissement(id?: string) {
-  const avis = useCollection('avisEtablissements')
-  const avisAE = useCollection('avisAutoEcoles')
+  const avis = useVisibles('avisEtablissements')
+  const avisAE = useVisibles('avisAutoEcoles')
   const formations = useCollection('formations')
   const all = useCollection('etablissements')
   const e = avecChiffres(all.find((x) => x.id === id) ?? all[0]!, avis, formations)
@@ -113,7 +135,7 @@ export function useFormationsOf(etablissementId: string) {
 
 /** Les avis d'un établissement (les siens seulement : ses chiffres en sont tirés). */
 export function useAvisEtablissement(etablissementId: string) {
-  return useCollection('avisEtablissements').filter((a) => a.etablissementId === etablissementId)
+  return useVisibles('avisEtablissements').filter((a) => a.etablissementId === etablissementId)
 }
 
 /**
@@ -121,8 +143,8 @@ export function useAvisEtablissement(etablissementId: string) {
  * (tableau de bord, statistiques) : l'essentiel de chacun.
  */
 export function useAvisRecus(etablissementId: string) {
-  const etab = useCollection('avisEtablissements').filter((a) => a.etablissementId === etablissementId)
-  const ae = useCollection('avisAutoEcoles').filter((a) => a.autoEcoleId === etablissementId)
+  const etab = useVisibles('avisEtablissements').filter((a) => a.etablissementId === etablissementId)
+  const ae = useVisibles('avisAutoEcoles').filter((a) => a.autoEcoleId === etablissementId)
   return [...etab, ...ae].map((a) => ({ id: a.id, nom: a.nom, note: a.note, le: a.le, reponse: a.reponse }))
 }
 
@@ -133,14 +155,15 @@ export function useRepartitionEtablissement(etablissementId: string) {
 
 /* --- Auto-écoles ---------------------------------------------------------- */
 
-/** Les auto-écoles (lignes « Auto-école » de `etablissements`), sous la forme des pages publiques. */
-export function useAutoEcoles() {
-  const avis = useCollection('avisAutoEcoles')
+/** Les auto-écoles (lignes « Auto-école » de `etablissements`), sous la forme des pages publiques ; suspendues : seulement pour l'administration (`avecSuspendus`). */
+export function useAutoEcoles({ avecSuspendus = false } = {}) {
+  const suspendus = useSuspendus()
+  const avis = useVisibles('avisAutoEcoles')
   const inscriptions = useCollection('inscriptionsAutoEcole')
   // « Agréée » : au moins un accord enregistré (agrément du ministère des Transports, Profil › Agrément & documents).
   const agreees = new Set(useCollection('accordsEtablissement').map((a) => a.etablissementId))
   return useCollection('etablissements')
-    .filter(estAutoEcole)
+    .filter((e) => estAutoEcole(e) && (avecSuspendus || !suspendus.has(e.id)))
     .map((e) => versAutoEcole(e, avis, inscriptions, agreees))
 }
 
@@ -156,7 +179,7 @@ export function useSessions(autoEcoleId?: string) {
 
 /** Les avis d'une auto-école (les siens seulement : ses chiffres en sont tirés). */
 export function useAvisAutoEcole(autoEcoleId: string) {
-  return useCollection('avisAutoEcoles').filter((a) => a.autoEcoleId === autoEcoleId)
+  return useVisibles('avisAutoEcoles').filter((a) => a.autoEcoleId === autoEcoleId)
 }
 
 /** Répartition des notes d'une auto-école, tirée de ses avis. */
@@ -167,16 +190,16 @@ export function useRepartitionAutoEcole(autoEcoleId: string) {
 /* --- Espace pro ------------------------------------------------------------ */
 
 export function useActualites(etablissementId: string) {
-  return useCollection('actualites').filter(pourCet(etablissementId))
+  return useVisibles('actualites').filter(pourCet(etablissementId))
 }
 
 export function useActualite(id?: string) {
-  const all = useCollection('actualites')
+  const all = useVisibles('actualites')
   return all.find((a) => a.id === id) ?? all[0]!
 }
 
 export function useDocuments(etablissementId: string) {
-  return useCollection('documents').filter(pourCet(etablissementId))
+  return useVisibles('documents').filter(pourCet(etablissementId))
 }
 
 export function useFaq(etablissementId: string) {
@@ -398,7 +421,7 @@ export function useStatistiques(etablissementId: string, jours: number, maintena
 }
 
 export function useMedias(etablissementId: string) {
-  return useCollection('medias').filter(pourCet(etablissementId))
+  return useVisibles('medias').filter(pourCet(etablissementId))
 }
 
 /** Les titres proposés pour les photos et vidéos d'une galerie (Profil › Médias) : ceux des établissements ou ceux des auto-écoles. */
@@ -423,7 +446,7 @@ export function useExperts() {
 
 /** Les publications du fil (sans les brouillons). */
 export function usePublications() {
-  return useCollection('publications').filter((p) => p.statut === 'publiee')
+  return useVisibles('publications').filter((p) => p.statut === 'publiee')
 }
 
 /** Ce qu'un compte a mis de côté, du plus récemment enregistré au plus ancien. */
@@ -477,7 +500,7 @@ export function useLectures() {
 }
 
 export function useCommentaires(publicationId: string) {
-  return useCollection('commentaires').filter((c) => c.publicationId === publicationId)
+  return useVisibles('commentaires').filter((c) => c.publicationId === publicationId)
 }
 
 /* --- Accueil connecté : carrousel ------------------------------------------- */
@@ -490,8 +513,8 @@ export function useBandeauxAccueil() {
 /** Les avis écrits par un compte (Mon espace › Mes avis). */
 export function useMesAvis(compteId?: string) {
   return {
-    etablissements: useCollection('avisEtablissements').filter((a) => !!compteId && a.compteId === compteId),
-    autoEcoles: useCollection('avisAutoEcoles').filter((a) => !!compteId && a.compteId === compteId),
+    etablissements: useVisibles('avisEtablissements').filter((a) => !!compteId && a.compteId === compteId),
+    autoEcoles: useVisibles('avisAutoEcoles').filter((a) => !!compteId && a.compteId === compteId),
   }
 }
 
