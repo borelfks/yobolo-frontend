@@ -2,7 +2,6 @@ import type {
   Entreprise,
   Offre,
   Candidature,
-  SecteurActivite,
   EntreeJournal,
   EntreeHistorique,
   Fonctionnalite,
@@ -136,7 +135,6 @@ export type Collections = {
   entreprises: Entreprise
   offres: Offre
   candidatures: Candidature
-  secteursActivite: SecteurActivite
 }
 
 export type CollectionName = keyof Collections
@@ -204,7 +202,6 @@ export const COLLECTIONS = [
   'entreprises',
   'offres',
   'candidatures',
-  'secteursActivite',
 ] as const satisfies readonly CollectionName[]
 
 /** Identifiant des enregistrements de la maquette, visibles pour tous les établissements. */

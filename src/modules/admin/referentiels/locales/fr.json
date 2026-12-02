@@ -13,7 +13,7 @@
   "bonASavoir": "Bon à savoir",
   "listes": {
     "titres": {
-      "expertise": "Domaines d’activité (expertise)",
+      "expertise": "Domaines d’activité",
       "sujets": "Sujets de publication",
       "domaines": "Domaines de formation",
       "diplomes": "Diplômes",
@@ -40,6 +40,8 @@
     "usage": {
       "experts_one": "{{count}} expert",
       "experts_other": "{{count}} experts",
+      "entreprises_one": "{{count}} entreprise",
+      "entreprises_other": "{{count}} entreprises",
       "publications_one": "{{count}} publication",
       "publications_other": "{{count}} publications",
       "formations_one": "{{count}} formation",

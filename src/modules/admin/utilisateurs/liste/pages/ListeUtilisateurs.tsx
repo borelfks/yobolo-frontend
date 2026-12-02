@@ -50,7 +50,7 @@ function Contenu() {
   const formations = useCollection('formations')
   const publications = useCollection('publications')
   const entreprises = useCollection('entreprises')
-  const secteurs = useCollection('secteursActivite')
+  const domaines = useCollection('domainesExpertise')
   const quand = useMoment()
   const moisEnCours = AUJOURDHUI.slice(0, 7)
   const ecoleIds = new Set(comptes.ecoles.map((e) => e.id))
@@ -87,8 +87,8 @@ function Contenu() {
         ...comptes.consultants.map((x) => [x.nom, x.domaine, x.ville, String(x.publications), statut(x.statut)]),
       ],
       entreprises: [
-        [t('entreprises.colonne'), t('entreprises.colonnes.secteur'), t('entreprises.colonnes.ville'), t('csv.telephone'), t('entreprises.colonnes.inscrite'), t('entreprises.colonnes.statut')],
-        ...entreprises.map((e) => [e.nom, secteurs.find((s) => s.id === e.secteur)?.nom ?? '', e.ville, e.telephone, date(e.le), e.statut]),
+        [t('entreprises.colonne'), t('entreprises.colonnes.domaine'), t('entreprises.colonnes.ville'), t('csv.telephone'), t('entreprises.colonnes.inscrite'), t('entreprises.colonnes.statut')],
+        ...entreprises.map((e) => [e.nom, domaines.find((d) => d.id === e.domaine)?.nom ?? '', e.ville, e.telephone, date(e.le), e.statut]),
       ],
     }
     telechargerCsv(`yibolo-${actif}-${AUJOURDHUI}.csv`, lignes[actif])

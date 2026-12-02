@@ -14,12 +14,12 @@ import { entrepriseNav, rubriqueOuverte } from './navConfig'
 const ICONES_STATUT = { enAttente: Clock, validee: BadgeCheck, refusee: OctagonX } as const
 const COULEURS_STATUT = { enAttente: 'text-warning-strong', validee: 'text-success', refusee: 'text-destructive-hover' } as const
 
-/** Le menu de l'espace entreprise : l'entreprise (logo, nom, secteur et ville, statut de validation), puis les rubriques. */
+/** Le menu de l'espace entreprise : l'entreprise (logo, nom, domaine et ville, statut de validation), puis les rubriques. */
 function MenuEntreprise({ onNavigate, enTete }: { onNavigate?: () => void; enTete?: ReactNode }) {
   const { t } = useTranslation('layout')
   const { account } = useSession()
   const entreprise = useCollectionWhenReady('entreprises')?.find((e) => e.id === account?.entrepriseId)
-  const secteur = useCollectionWhenReady('secteursActivite')?.find((s) => s.id === entreprise?.secteur)?.nom
+  const domaine = useCollectionWhenReady('domainesExpertise')?.find((d) => d.id === entreprise?.domaine)?.nom
   const nouvelles = useCollectionWhenReady('candidatures')?.filter((c) => c.entrepriseId === entreprise?.id && c.statut === 'nouvelle').length ?? 0
   if (!entreprise) return null
   const cle = CLE_STATUT_ENTREPRISE[entreprise.statut]
@@ -30,7 +30,7 @@ function MenuEntreprise({ onNavigate, enTete }: { onNavigate?: () => void; enTet
         image={entreprise.logo}
         initiales={(entreprise.sigle || entreprise.nom.slice(0, 2)).slice(0, 4).toUpperCase()}
         nom={entreprise.sigle ? `${entreprise.nom} (${entreprise.sigle})` : entreprise.nom}
-        detail={[t('compte.roleEntreprise'), secteur, entreprise.ville].filter(Boolean).join(' · ')}
+        detail={[t('compte.roleEntreprise'), domaine, entreprise.ville].filter(Boolean).join(' · ')}
         badge={
           <span className={`inline-flex items-center gap-1 text-xs font-bold ${COULEURS_STATUT[cle]}`}>
             <Icone className="size-3.5" strokeWidth={2.4} aria-hidden />

@@ -93,7 +93,7 @@
       "logoTropLourd": "Le logo dépasse 2 Mo : choisissez une image plus légère.",
       "nom": "Raison sociale",
       "sigle": "Sigle",
-      "secteur": "Secteur d’activité",
+      "domaine": "Domaine d’activité",
       "taille": "Taille de l’entreprise",
       "annee": "Année de création",
       "anneeExemple": "Ex. : 2008",
@@ -131,7 +131,7 @@
     },
     "erreurs": {
       "nom": "Indiquez la raison sociale.",
-      "secteur": "Choisissez un secteur.",
+      "domaine": "Choisissez un domaine.",
       "annee": "Indiquez une année à 4 chiffres.",
       "presentation": "La présentation compte 1 000 caractères au maximum.",
       "email": "Saisissez un e-mail valide.",

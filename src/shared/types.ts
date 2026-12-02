@@ -253,8 +253,8 @@ export type Compte = Account & {
   motDePasse: { sel: string; hash: string }
   /** École en cours d'inscription (canevas « Infos ») : type, sigle, responsable, fonction, adresse précise. */
   typeEtablissement?: TypeEcole
-  /** Entreprise en cours d'inscription : son secteur d'activité et sa taille. */
-  secteur?: string
+  /** Entreprise en cours d'inscription : son domaine d'activité et sa taille. */
+  domaine?: string
   taille?: TailleEntreprise
   sigle?: string
   responsable?: string
@@ -696,15 +696,14 @@ export type TraitementSignalement = { statut: string; par: string; le: string }
 export type StatutEntreprise = 'En attente' | 'Validée' | 'Refusée'
 /** Le nombre d'employés (libellés : emploi, tailles.<clé>). */
 export type TailleEntreprise = '1-10' | '11-50' | '51-200' | '201-500' | '500+'
-/** Un secteur d'activité (table de référence `secteursActivite`). */
-export type SecteurActivite = { id: string; nom: string }
 
 /** Une entreprise (table `entreprises`), gérée par un compte de rôle « entreprise ». */
 export type Entreprise = {
   id: string
   nom: string
   sigle?: string
-  secteur: string
+  /** Son domaine d'activité (liste « Domaines d'activité » tenue par l'admin, table `domainesExpertise`). */
+  domaine: string
   taille: TailleEntreprise
   responsable?: string
   fonction?: string

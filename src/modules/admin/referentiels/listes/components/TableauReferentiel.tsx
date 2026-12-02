@@ -30,6 +30,7 @@ export function TableauReferentiel({ onglet }: { onglet: OngletListe }) {
   const usage = (u: Usage) => {
     const parts = [
       u.experts && t('listes.usage.experts', { count: u.experts }),
+      u.entreprises && t('listes.usage.entreprises', { count: u.entreprises }),
       u.publications && t('listes.usage.publications', { count: u.publications }),
       u.formations && t('listes.usage.formations', { count: u.formations }),
       u.autoEcoles && t('listes.usage.autoEcoles', { count: u.autoEcoles }),

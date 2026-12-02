@@ -1,5 +1,6 @@
 import { addDays, format, isSameDay, startOfDay, subDays } from 'date-fns'
 import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Etablissement, Evenement, Formation, InscriptionAutoEcole, PermisCode, ProvenanceVisite, TypeSlug } from '@/shared/types'
+import { actifsDansLOrdre } from '@/shared/utils/referentiels'
 import { POUR_TOUS, useCollection, type Collections } from './index'
 
 /**
@@ -538,9 +539,9 @@ export function useEntreprise(id?: string) {
   return useCollection('entreprises').find((e) => e.id === id)
 }
 
-/** Les secteurs d'activité proposés (inscription, profil de l'entreprise). */
-export function useSecteursActivite() {
-  return useCollection('secteursActivite')
+/** Les domaines d'activité proposés à une entreprise : ceux que l'admin garde actifs, dans son ordre (Référentiels). */
+export function useDomainesActivite() {
+  return actifsDansLOrdre(useCollection('domainesExpertise'))
 }
 
 /** Les offres d'une entreprise, de la plus récente à la plus ancienne. */

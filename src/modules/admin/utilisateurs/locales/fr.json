@@ -162,7 +162,7 @@
     "unite": "entreprises",
     "vide": "Aucune entreprise ne correspond à votre recherche.",
     "colonnes": {
-      "secteur": "Secteur",
+      "domaine": "Domaine",
       "ville": "Ville",
       "offres": "Offres en ligne",
       "inscrite": "Inscrite le",

@@ -32,7 +32,7 @@ export function TableauEntreprise() {
 function Tableau() {
   const { t } = useTranslation('entreprise', { keyPrefix: 'tableau' })
   const { t: tc } = useTranslation()
-  const { entreprise, offres, candidatures, secteur, aujourdhui, peutPublier } = useMonEntreprise()
+  const { entreprise, offres, candidatures, domaine, aujourdhui, peutPublier } = useMonEntreprise()
   if (!entreprise) return <MessagePage type="404" />
 
   const etats = offres.map((o) => ({ o, etat: etatOffre(o, aujourdhui) }))
@@ -68,7 +68,7 @@ function Tableau() {
 
   // La complétude du profil : chaque étape, dans l'ordre, et où la terminer.
   const etapes = [
-    { id: 'profil', faite: !!entreprise.secteur && !!entreprise.taille, vers: ROUTES.entreprise.profil() },
+    { id: 'profil', faite: !!entreprise.domaine && !!entreprise.taille, vers: ROUTES.entreprise.profil() },
     { id: 'logo', faite: !!entreprise.logo, vers: ROUTES.entreprise.profil() },
     { id: 'presentation', faite: !!entreprise.presentation, vers: ROUTES.entreprise.profil() },
     { id: 'coordonnees', faite: !!entreprise.adresse && !!entreprise.responsable, vers: ROUTES.entreprise.profil('coordonnees') },
@@ -128,7 +128,7 @@ function Tableau() {
         />
       </div>
       <aside className="flex min-w-0 flex-col gap-2 lg:sticky lg:top-[84px]">
-        <ApercuEntreprise entreprise={entreprise} secteur={secteur} taille={tc(`emploi.tailles.${entreprise.taille}`)} enLigne={enLigne.length} />
+        <ApercuEntreprise entreprise={entreprise} domaine={domaine} taille={tc(`emploi.tailles.${entreprise.taille}`)} enLigne={enLigne.length} />
         <ActionsRapides
           items={[
             ...(peutPublier ? [{ id: 'publier', icone: Plus, libelle: t('rapides.publier'), to: ROUTES.entreprise.nouvelleOffre }] : []),

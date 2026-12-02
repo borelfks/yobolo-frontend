@@ -93,7 +93,7 @@
       "logoTropLourd": "The logo is over 2 MB: choose a lighter image.",
       "nom": "Company name",
       "sigle": "Acronym",
-      "secteur": "Business sector",
+      "domaine": "Field of activity",
       "taille": "Company size",
       "annee": "Year founded",
       "anneeExemple": "E.g. 2008",
@@ -131,7 +131,7 @@
     },
     "erreurs": {
       "nom": "Enter the company name.",
-      "secteur": "Choose a sector.",
+      "domaine": "Choose a field.",
       "annee": "Enter a 4-digit year.",
       "presentation": "The presentation is 1,000 characters maximum.",
       "email": "Enter a valid email.",

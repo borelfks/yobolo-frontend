@@ -1,6 +1,7 @@
 import { data, dateDeCreation, newId, useCollection } from '@/data'
 import { useJournal } from '@/modules/admin/referentiels/hooks/useJournal'
-import { enSlug, estActif, journalFr, mettreAJour } from '@/modules/admin/referentiels/referentiels'
+import { enSlug, journalFr, mettreAJour } from '@/modules/admin/referentiels/referentiels'
+import { estActif } from '@/shared/utils/referentiels'
 import { useDecoupage } from '@/data/hooks'
 
 export type Niveau = 'pays' | 'reg' | 'dep' | 'arr'

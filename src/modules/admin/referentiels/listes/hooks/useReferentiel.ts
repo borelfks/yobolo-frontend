@@ -1,10 +1,11 @@
 import { data, newId, useCollection } from '@/data'
 import type { DiplomeType, Domaine, PermisCode, PermisInfo, TypeSlug } from '@/shared/types'
 import { useJournal } from '@/modules/admin/referentiels/hooks/useJournal'
-import { COLLECTION_LISTE, enSlug, estActif, journalFr, mettreAJour, rangDe, sansAccent, type OngletListe, type Supplement } from '@/modules/admin/referentiels/referentiels'
+import { COLLECTION_LISTE, enSlug, journalFr, mettreAJour, sansAccent, type OngletListe, type Supplement } from '@/modules/admin/referentiels/referentiels'
+import { estActif, rangDe } from '@/shared/utils/referentiels'
 import { useAutoEcoles } from '@/data/hooks'
 
-export type Usage = { experts: number; publications: number; formations: number; autoEcoles: number }
+export type Usage = { experts: number; entreprises: number; publications: number; formations: number; autoEcoles: number }
 
 /**
  * Un élément d'une liste. Les domaines de formation et les diplômes existent
@@ -23,7 +24,7 @@ export type ElementReferentiel = {
   rang: number
 }
 
-const VIDE: Usage = { experts: 0, publications: 0, formations: 0, autoEcoles: 0 }
+const VIDE: Usage = { experts: 0, entreprises: 0, publications: 0, formations: 0, autoEcoles: 0 }
 export const CODES_PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 
 /** Regroupe les lignes (par nom pour les domaines de formation et les diplômes), dans l'ordre choisi. */
@@ -40,7 +41,7 @@ function construire<T extends { id: string; nom: string }>(lignes: T[], parNom: 
       return
     }
     const u = usage(x)
-    groupes.set(cle, { cle, nom: x.nom, code: code?.(x), ids: [x.id], actif: estActif(x), usage: u, total: u.experts + u.publications + u.formations + u.autoEcoles, rang })
+    groupes.set(cle, { cle, nom: x.nom, code: code?.(x), ids: [x.id], actif: estActif(x), usage: u, total: u.experts + u.entreprises + u.publications + u.formations + u.autoEcoles, rang })
   })
   return [...groupes.values()].sort((a, b) => a.rang - b.rang)
 }
@@ -53,6 +54,7 @@ export function useReferentiel(onglet: OngletListe): ElementReferentiel[] {
   const diplomes = useCollection('diplomes')
   const permis = useCollection('permis')
   const experts = useCollection('experts')
+  const entreprises = useCollection('entreprises')
   const publications = useCollection('publications')
   const formations = useCollection('formations')
   const autoEcoles = useAutoEcoles()
@@ -62,6 +64,7 @@ export function useReferentiel(onglet: OngletListe): ElementReferentiel[] {
       return construire(expertise, false, (d) => ({
         ...VIDE,
         experts: experts.filter((e) => e.domaineId === d.id).length,
+        entreprises: entreprises.filter((e) => e.domaine === d.id).length,
         publications: publications.filter((p) => p.domaines.includes(d.id)).length,
       }))
     case 'sujets':

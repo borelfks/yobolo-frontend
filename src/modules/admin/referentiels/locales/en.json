@@ -2,7 +2,7 @@
   "titre": "Reference lists",
   "sousTitre": "The lists used everywhere on YIBOLO: fields, topics, diplomas, licences, regions.",
   "onglets": {
-    "expertise": "Fields of expertise",
+    "expertise": "Fields of activity",
     "sujets": "Topics",
     "domaines": "Fields of study",
     "diplomes": "Diplomas",
@@ -13,7 +13,7 @@
   "bonASavoir": "Good to know",
   "listes": {
     "titres": {
-      "expertise": "Fields of expertise",
+      "expertise": "Fields of activity",
       "sujets": "Post topics",
       "domaines": "Fields of study",
       "diplomes": "Diplomas",
@@ -40,6 +40,8 @@
     "usage": {
       "experts_one": "{{count}} expert",
       "experts_other": "{{count}} experts",
+      "entreprises_one": "{{count}} company",
+      "entreprises_other": "{{count}} companies",
       "publications_one": "{{count}} post",
       "publications_other": "{{count}} posts",
       "formations_one": "{{count}} programme",

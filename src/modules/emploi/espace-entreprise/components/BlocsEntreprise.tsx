@@ -19,8 +19,8 @@ export function LogoEntreprise({ entreprise, className }: { entreprise: Pick<Ent
   )
 }
 
-/** « Votre entreprise » (tableau de bord) : logo, nom, lieu, secteur et taille, offres en ligne. */
-export function ApercuEntreprise({ entreprise, secteur, taille, enLigne }: { entreprise: Entreprise; secteur?: string; taille: string; enLigne: number }) {
+/** « Votre entreprise » (tableau de bord) : logo, nom, lieu, domaine et taille, offres en ligne. */
+export function ApercuEntreprise({ entreprise, domaine, taille, enLigne }: { entreprise: Entreprise; domaine?: string; taille: string; enLigne: number }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'tableau.apercu' })
   return (
     <CartePro titre={t('titre')} serree>
@@ -31,7 +31,7 @@ export function ApercuEntreprise({ entreprise, secteur, taille, enLigne }: { ent
         <div className="flex flex-col gap-1 px-3.5 pt-8 pb-3.5">
           <b className="text-ui text-foreground">{entreprise.nom}</b>
           <span className="text-meta text-muted-foreground">{[entreprise.ville, entreprise.quartier].filter(Boolean).join(', ')}</span>
-          <span className="text-meta text-muted-foreground">{[secteur, taille].filter(Boolean).join(' · ')}</span>
+          <span className="text-meta text-muted-foreground">{[domaine, taille].filter(Boolean).join(' · ')}</span>
           <span className="mt-1.5 border-t border-border pt-2 text-meta text-foreground">
             <Trans t={t} i18nKey="offres" count={enLigne} components={{ b: <b /> }} />
           </span>

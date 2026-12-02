@@ -19,7 +19,7 @@ import { CelluleIdentite } from '@/modules/admin/utilisateurs/components/Blocs'
 import { useValidationEntreprise } from '@/modules/admin/utilisateurs/hooks/useValidationEntreprise'
 
 type Filtre = 'toutes' | StatutEntreprise
-export type LigneEntreprise = Entreprise & { secteurNom: string; offresEnLigne: number }
+export type LigneEntreprise = Entreprise & { domaineNom: string; offresEnLigne: number }
 
 /** Le statut d'une entreprise : « En attente de validation » (ambre), « Validée » (vert), « Refusée » (rouge). */
 function BadgeEntreprise({ statut }: { statut: StatutEntreprise }) {
@@ -79,7 +79,7 @@ function FenetreEntreprise({ entreprise, onFermer }: { entreprise: LigneEntrepri
               </DialogDescription>
             </DialogHeader>
             <dl className="max-h-[50vh] overflow-y-auto">
-              <Info nom={t('colonnes.secteur')}>{e.secteurNom}</Info>
+              <Info nom={t('colonnes.domaine')}>{e.domaineNom}</Info>
               <Info nom={t('taille')}>{tc(`emploi.tailles.${e.taille}`)}</Info>
               <Info nom={t('colonnes.ville')}>{[e.adresse, e.quartier, e.ville].filter(Boolean).join(', ')}</Info>
               <Info nom={t('contact')}>{[e.responsable, e.telephone, e.email].filter(Boolean).join(' · ')}</Info>
@@ -143,18 +143,18 @@ function FenetreEntreprise({ entreprise, onFermer }: { entreprise: LigneEntrepri
 export function ListeEntreprises() {
   const { t } = useTranslation('admin-utilisateurs')
   const entreprises = useCollection('entreprises')
-  const secteurs = useCollection('secteursActivite')
+  const domaines = useCollection('domainesExpertise')
   const offres = useCollection('offres')
   const [aujourdhui] = useState(() => new Date())
   const [filtre, setFiltre] = useState<Filtre>('toutes')
   const [ouverte, setOuverte] = useState<string | null>(null)
   const lignes: LigneEntreprise[] = [...entreprises]
     .sort((a, b) => b.le.localeCompare(a.le))
-    .map((e) => ({ ...e, secteurNom: secteurs.find((s) => s.id === e.secteur)?.nom ?? '—', offresEnLigne: offres.filter((o) => o.entrepriseId === e.id && etatOffre(o, aujourdhui) !== 'fermee').length }))
+    .map((e) => ({ ...e, domaineNom: domaines.find((d) => d.id === e.domaine)?.nom ?? '—', offresEnLigne: offres.filter((o) => o.entrepriseId === e.id && etatOffre(o, aujourdhui) !== 'fermee').length }))
   const nombre = (s: StatutEntreprise) => lignes.filter((l) => l.statut === s).length
   const visibles = lignes.filter((l) => filtre === 'toutes' || l.statut === filtre)
   const colonnes: Colonne<LigneEntreprise>[] = [
-    { id: 'entreprise', entete: t('entreprises.colonne'), largeur: 'minmax(0, 1.8fr)', cellule: (l) => <CelluleIdentite nom={l.nom} sous={l.secteurNom} image={l.logo} /> },
+    { id: 'entreprise', entete: t('entreprises.colonne'), largeur: 'minmax(0, 1.8fr)', cellule: (l) => <CelluleIdentite nom={l.nom} sous={l.domaineNom} image={l.logo} /> },
     { id: 'ville', entete: t('entreprises.colonnes.ville'), largeur: '0.8fr', cellule: (l) => l.ville },
     { id: 'offres', entete: t('entreprises.colonnes.offres'), largeur: '0.7fr', cellule: (l) => num(l.offresEnLigne) },
     { id: 'inscrite', entete: t('entreprises.colonnes.inscrite'), largeur: '0.8fr', cellule: (l) => formaterDate(parseISO(l.le), 'abregee') },
@@ -167,7 +167,7 @@ export function ListeEntreprises() {
         donnees={visibles}
         colonnes={colonnes}
         getId={(l) => l.id}
-        recherche={{ placeholder: t('entreprises.recherche'), texte: (l) => `${l.nom} ${l.sigle ?? ''} ${l.secteurNom} ${l.ville}` }}
+        recherche={{ placeholder: t('entreprises.recherche'), texte: (l) => `${l.nom} ${l.sigle ?? ''} ${l.domaineNom} ${l.ville}` }}
         tuiles={
           <Grille colonnes="quatre">
             <TuileChiffre nom={t('entreprises.tuiles.total')} valeur={num(lignes.length)} />

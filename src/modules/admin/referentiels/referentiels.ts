@@ -26,20 +26,6 @@ export const COLLECTION_LISTE = {
   permis: 'permis',
 } as const satisfies Record<OngletListe, CollectionName>
 
-/** Vrai sauf si l'élément porte `actif: false`. */
-export function estActif(x: object) {
-  return !('actif' in x && x.actif === false)
-}
-
-/**
- * Rang d'un élément dans sa liste : `ordre` s'il a été déplacé, sinon sa
- * place dans les données comptée depuis la fin (négative). Ce rang ne bouge
- * pas quand un élément est ajouté en tête de la table.
- */
-export function rangDe(x: object, index: number, total: number) {
-  return 'ordre' in x && typeof x.ordre === 'number' ? x.ordre : index - total
-}
-
 /** `data.update` qui accepte aussi `actif` et `ordre`. */
 export function mettreAJour<K extends CollectionName>(collection: K, id: string, patch: Partial<Collections[K]> & Supplement) {
   return data.update(collection, id, patch)

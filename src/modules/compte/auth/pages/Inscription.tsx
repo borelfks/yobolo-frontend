@@ -8,7 +8,7 @@ import { toast } from 'sonner'
 import { ArrowLeft } from 'lucide-react'
 import { CadreAuth, CarteAuth } from '@/app/layouts/AuthLayout'
 import { data } from '@/data'
-import { useComptes, useDecoupage, useSecteursActivite } from '@/data/hooks'
+import { useComptes, useDecoupage, useDomainesActivite } from '@/data/hooks'
 import { ETAPES, FONCTIONS, PAR_TYPE, typeDuCompte, type Etape, type Profil, type TypeEtablissement } from '@/modules/compte/auth/authInscription'
 import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/telephone'
 import { ChoixProfil, ChoixTypeEtablissement, NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscription'
@@ -49,7 +49,7 @@ export function Inscription() {
   const [brouillon, setBrouillon] = useState<Compte | null>(() => comptes.find((c) => c.id === reprise) ?? null)
   const [profil, setProfil] = useState<Profil>(brouillon ? (brouillon.role === 'entreprise' ? 'entreprise' : 'ecole') : 'personne')
   const entreprise = profil === 'entreprise'
-  const secteurs = useSecteursActivite()
+  const domaines = useDomainesActivite()
   const [typeEtab, setTypeEtab] = useState<TypeEtablissement>(typeDuCompte(brouillon?.typeEtablissement))
   const [etape, setEtape] = useState<Etape>(brouillon ? 'verification' : 'profil')
   const { signIn } = useSession()
@@ -117,13 +117,13 @@ export function Inscription() {
           arrondissement: z.string().min(1, tc('geographie.erreurs.arrondissement')),
           quartier: z.string().trim().min(1, tc('geographie.erreurs.quartier')),
           adresse: z.string().trim(),
-          secteur: z.string(),
+          domaine: z.string(),
           taille: z.string(),
           motDePasse: z.string().min(8, t('inscription.errors.passwordLength')),
           confirmation: z.string(),
         })
         .refine((v) => v.motDePasse === v.confirmation, { path: ['confirmation'], message: t('inscription.errors.passwordMatch') })
-        .refine((v) => !entreprise || !!v.secteur, { path: ['secteur'], message: t('inscription.entreprise.erreurs.secteur') })
+        .refine((v) => !entreprise || !!v.domaine, { path: ['domaine'], message: t('inscription.entreprise.erreurs.domaine') })
         .refine((v) => !entreprise || !!v.taille, { path: ['taille'], message: t('inscription.entreprise.erreurs.taille') }),
     [t, tc, entreprise],
   )
@@ -144,7 +144,7 @@ export function Inscription() {
       arrondissement: brouillon?.arrondissement ?? '',
       quartier: brouillon?.quartier ?? '',
       adresse: brouillon?.adresse ?? '',
-      secteur: brouillon?.secteur ?? '',
+      domaine: brouillon?.domaine ?? '',
       taille: brouillon?.taille ?? '',
       motDePasse: '',
       confirmation: '',
@@ -207,7 +207,7 @@ export function Inscription() {
         identifiant: v.email.trim(),
         telephone: formaterNumero(v.telephone),
         ...(entreprise
-          ? { role: 'entreprise' as const, subtitle: 'Entreprise', home: ROUTES.accueil, secteur: v.secteur, taille: v.taille as TailleEntreprise }
+          ? { role: 'entreprise' as const, subtitle: 'Entreprise', home: ROUTES.accueil, domaine: v.domaine, taille: v.taille as TailleEntreprise }
           : { role: reglesType.role, subtitle: 'Administrateur', home: ROUTES.pro.root, typeEtablissement: reglesType.type }),
         name: v.nom.trim(),
         avatar: '',
@@ -400,15 +400,15 @@ export function Inscription() {
             </div>
             {entreprise && (
               <div className="grid items-start gap-3.5 sm:grid-cols-2">
-                <Champ id="insc-secteur" label={t('inscription.entreprise.secteur')} requis erreur={ee.secteur?.message}>
+                <Champ id="insc-domaine" label={t('inscription.entreprise.domaine')} requis erreur={ee.domaine?.message}>
                   <ListeDeroulante
-                    id="insc-secteur"
+                    id="insc-domaine"
                     grand
-                    valeur={watchE('secteur')}
-                    onChange={(v) => setE('secteur', v, { shouldValidate: etatE.isSubmitted })}
-                    placeholder={t('inscription.entreprise.choisirSecteur')}
-                    invalide={!!ee.secteur}
-                    options={secteurs.map((s) => ({ value: s.id, label: s.nom }))}
+                    valeur={watchE('domaine')}
+                    onChange={(v) => setE('domaine', v, { shouldValidate: etatE.isSubmitted })}
+                    placeholder={t('inscription.entreprise.choisirDomaine')}
+                    invalide={!!ee.domaine}
+                    options={domaines.map((d) => ({ value: d.id, label: d.nom }))}
                   />
                 </Champ>
                 <Champ id="insc-taille" label={t('inscription.entreprise.taille')} requis erreur={ee.taille?.message}>
