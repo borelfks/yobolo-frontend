@@ -10,7 +10,8 @@
     "favoris": "My favourites",
     "nonLues": "Unread notifications",
     "espacePro": "My professional space",
-    "mesDomaines": "My fields"
+    "mesDomaines": "My fields",
+    "espaceEntreprise": "My company space"
   },
   "experts": {
     "titre": "Experts",
@@ -30,7 +31,8 @@
     "personne": "Individual",
     "ecole": "School",
     "roleEcole": "School – {{type}}",
-    "inconnu": "A member"
+    "inconnu": "A member",
+    "entreprise": "Company"
   },
   "recherche": {
     "libelle": "Search posts",

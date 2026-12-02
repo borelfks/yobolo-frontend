@@ -16,9 +16,10 @@ import { estOngletStatistiques } from '@/modules/admin/statistiques/statistiques
 import { FicheAutoEcole } from '@/modules/admin/utilisateurs/auto-ecole/pages/FicheAutoEcole'
 import { FicheConsultant } from '@/modules/admin/utilisateurs/consultant/pages/FicheConsultant'
 import { FicheEcole } from '@/modules/admin/utilisateurs/ecole/pages/FicheEcole'
+import { FicheEntreprise } from '@/modules/admin/utilisateurs/entreprise/pages/FicheEntreprise'
 import { ListeUtilisateurs } from '@/modules/admin/utilisateurs/liste/pages/ListeUtilisateurs'
 import { FichePersonne } from '@/modules/admin/utilisateurs/personne/pages/FichePersonne'
-import { ONGLETS_CONSULTANT, ONGLETS_ETABLISSEMENT, ONGLETS_LISTE, ONGLETS_PERSONNE, ongletValide } from '@/modules/admin/utilisateurs/utilisateursRegles'
+import { ONGLETS_CONSULTANT, ONGLETS_ENTREPRISE, ONGLETS_ETABLISSEMENT, ONGLETS_LISTE, ONGLETS_PERSONNE, ongletValide } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { VueEnsemble } from '@/modules/admin/vue-d-ensemble/pages/VueEnsemble'
 
 /*
@@ -69,6 +70,11 @@ export function AdminFicheAutoEcole() {
 /** 7. Fiche d'un consultant. */
 export function AdminFicheConsultant() {
   return ongletValide(useOnglet(), ONGLETS_CONSULTANT) ? <FicheConsultant /> : <Introuvable />
+}
+
+/** 7 bis. Fiche d'une entreprise. */
+export function AdminFicheEntreprise() {
+  return ongletValide(useOnglet(), ONGLETS_ENTREPRISE) ? <FicheEntreprise /> : <Introuvable />
 }
 
 // « publications » est le premier onglet : il n'a pas de segment dans l'adresse.

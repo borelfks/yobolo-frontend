@@ -6,8 +6,8 @@ export type RubriqueMenu = {
   icone: LucideIcon
   /** Réservée au super administrateur (Équipe). */
   superSeulement?: boolean
-  /** Affiche en rouge le nombre de signalements à traiter, ou de demandes d'assistance nouvelles. */
-  compteur?: 'signalements' | 'assistance'
+  /** Affiche en rouge le nombre de signalements à traiter, de demandes d'assistance nouvelles ou d'entreprises à valider. */
+  compteur?: 'signalements' | 'assistance' | 'entreprises'
 }
 
 /** Le menu de l'administration, dans l'ordre du canevas (libellés : layout › menu). */
@@ -19,7 +19,7 @@ export const GROUPES_MENU: { id: 'pilotage' | 'comptes' | 'contenus' | 'platefor
       { id: 'statistiques', to: '/admin/statistiques/{-$onglet}', icone: ChartColumn },
     ],
   },
-  { id: 'comptes', rubriques: [{ id: 'utilisateurs', to: '/admin/utilisateurs/{-$onglet}', icone: Users }] },
+  { id: 'comptes', rubriques: [{ id: 'utilisateurs', to: '/admin/utilisateurs/{-$onglet}', icone: Users, compteur: 'entreprises' }] },
   {
     id: 'contenus',
     rubriques: [

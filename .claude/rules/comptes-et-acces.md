@@ -45,7 +45,7 @@
 
 ## Entreprise (univers Emploi, décision du 2026-12-02)
 - Inscription : Profil « Entreprise » → Infos (raison sociale, sigle, domaine d'activité, taille, responsable, téléphone, e-mail, siège, mot de passe) → Code → Documents (RCCM : numéro, date, extrait ; NIU et son certificat). L'entreprise est enregistrée **« En attente »** (table `entreprises`) et entre dans son espace (`/pro/entreprise`).
-- **Validée par l'admin** (Utilisateurs › Entreprises › Examiner : Valider, ou Refuser avec un motif) ; l'entreprise en est prévenue (cloche). Tant qu'elle n'est pas validée, elle complète son profil mais **ne publie pas d'offre** (bandeau, bouton désactivé).
+- **Validée par l'admin** (Utilisateurs › Entreprises › fiche de l'entreprise : Valider, ou Refuser avec un motif ; les entreprises à valider sont signalées dans le menu et dans « À traiter » de la Vue d'ensemble) ; l'entreprise en est prévenue (cloche). Tant qu'elle n'est pas validée, elle complète son profil mais **ne publie pas d'offre** (bandeau, bouton désactivé).
 - Espace : Tableau de bord · Profil de l'entreprise (Informations générales, Coordonnées, Documents en lecture) · Offres d'emploi (Gérer, Publier : publiée tout de suite, fermée par l'entreprise ou à sa date limite, dupliquer, supprimer) · Candidatures (Retenir / Refuser : le candidat est prévenu ; « Annuler la décision »).
 - Barre du haut : « Emploi » ouvre son espace ; « École » reste l'annuaire (une entreprise voit les écoles et les publications). Notifications : la page `/notifications` (comme une personne).
 - Pas encore : postuler côté personne, pages publiques des offres et des entreprises, Statistiques et Paramètres de l'espace entreprise.

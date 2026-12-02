@@ -19,7 +19,7 @@ import type { Offre, TypeContrat } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
 import { CONTRATS, etatOffre, type EtatOffre } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
-import { BadgeEtatOffre } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
+import { BadgeEtatOffre } from '@/shared/blocs/BadgesEmploi'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 

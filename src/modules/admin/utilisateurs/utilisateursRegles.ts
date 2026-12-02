@@ -12,6 +12,7 @@ export type OngletListe = 'personnes' | (typeof ONGLETS_LISTE)[number]
 export const ONGLETS_PERSONNE = ['activite', 'historique'] as const
 export const ONGLETS_ETABLISSEMENT = ['statistiques', 'contenus', 'signalements', 'historique'] as const
 export const ONGLETS_CONSULTANT = ['publications', 'historique'] as const
+export const ONGLETS_ENTREPRISE = ['offres', 'candidatures', 'historique'] as const
 
 /** Vrai si `valeur` (segment d'adresse) est absent ou fait partie des onglets donnés. */
 export function ongletValide(valeur: string | undefined, onglets: readonly string[]) {
@@ -21,7 +22,7 @@ export function ongletValide(valeur: string | undefined, onglets: readonly strin
 /* --- Statut des comptes ---------------------------------------------------- */
 
 /** Les types de comptes : la table où ils vivent et la fiche qui les montre. */
-export type TypeCompte = 'personne' | 'ecole' | 'auto-ecole' | 'consultant'
+export type TypeCompte = 'personne' | 'ecole' | 'auto-ecole' | 'consultant' | 'entreprise'
 
 export const DUREES = ['7', '30', 'def'] as const
 export type Duree = (typeof DUREES)[number]

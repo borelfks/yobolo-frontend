@@ -182,12 +182,7 @@
     },
     "conseil": "A company posts its offers once validated: check its RCCM and NIU before validating it.",
     "examiner": "Review",
-    "examinerNom": "Review {{nom}}",
-    "taille": "Size",
-    "contact": "Contact",
-    "rccm": "RCCM",
     "rccmDetail": "No. {{numero}} · registered on {{date}}",
-    "niu": "NIU",
     "voirDocument": "View the document",
     "sansDocument": "Document not attached",
     "motif": "Reason for declining",
@@ -208,7 +203,9 @@
     "journal": {
       "validee": "Company validated",
       "refusee": "Company declined"
-    }
+    },
+    "refusTitre": "Decline {{nom}}?",
+    "refusTexte": "The company is notified with this reason. It will not be able to post offers."
   },
   "duree": {
     "7": "7 days",
@@ -226,13 +223,15 @@
       "personne": "Suspend {{nom}}’s account",
       "consultant": "Suspend {{nom}}’s account",
       "ecole": "Suspend the account of the institution {{nom}}",
-      "auto-ecole": "Suspend the account of the driving school {{nom}}"
+      "auto-ecole": "Suspend the account of the driving school {{nom}}",
+      "entreprise": "Suspend the account of the company {{nom}}"
     },
     "texte": {
       "personne": "While suspended, {{nom}} can no longer sign in; their reviews and comments stay visible.",
       "consultant": "While suspended, the consultant can no longer sign in or post; their posts are no longer visible.",
       "ecole": "While suspended, the institution can no longer sign in and its page is no longer visible to the public.",
-      "auto-ecole": "While suspended, the driving school can no longer sign in and its page is no longer visible to the public."
+      "auto-ecole": "While suspended, the driving school can no longer sign in and its page is no longer visible to the public.",
+      "entreprise": "While suspended, the company can no longer sign in or post offers."
     },
     "motif": "Reason",
     "duree": "Duration",
@@ -546,6 +545,92 @@
       "supprimee": "Post deleted.",
       "vide": "No posts.",
       "unite": "posts"
+    }
+  },
+  "entreprise": {
+    "type": "Company",
+    "sousTitre": "Everything about this company: what it entered and sent when registering, its validation, its offers and its applications.",
+    "onglets": {
+      "offres": "Offers",
+      "candidatures": "Applications"
+    },
+    "tuiles": {
+      "offres": "Offers posted",
+      "enLigne_one": "{{count}} online",
+      "enLigne_other": "{{count}} online",
+      "candidatures": "Applications received",
+      "nouvelles_one": "{{count}} new",
+      "nouvelles_other": "{{count}} new",
+      "retenues": "Shortlisted candidates",
+      "surCandidatures_one": "out of {{count}} application",
+      "surCandidatures_other": "out of {{count}} applications"
+    },
+    "infos": {
+      "titre": "The company",
+      "sous": "What it entered when registering and in its profile.",
+      "nom": "Company name",
+      "sigle": "Acronym",
+      "domaine": "Field of activity",
+      "taille": "Size",
+      "annee": "Year founded",
+      "site": "Website",
+      "presentation": "About",
+      "avantages": "Why join"
+    },
+    "coordonnees": {
+      "titre": "Contact details",
+      "sous": "The manager and the head office address.",
+      "responsable": "Manager",
+      "fonction": "Position",
+      "whatsapp": "{{numero}} (also WhatsApp)"
+    },
+    "documents": {
+      "titre": "Documents",
+      "sous": "The documents sent when registering, to check before validating.",
+      "rccm": "Trade register (RCCM)",
+      "niu": "Taxpayer number (NIU)"
+    },
+    "validation": {
+      "titre": "Validation by YIBOLO",
+      "attente": "Awaiting validation",
+      "validee": "Validated on {{date}} by {{qui}}",
+      "refusee": "Declined on {{date}} by {{qui}}",
+      "inscrite": "Registered on"
+    },
+    "offres": {
+      "titre": "The company’s offers",
+      "unite": "offers",
+      "recherche": "Search an offer…",
+      "vide": "No offer posted.",
+      "publiee": "Posted on {{date}}",
+      "recues_one": "{{count}} ({{nouvelles}} new)",
+      "recues_other": "{{count}} ({{nouvelles}} new)",
+      "colonnes": {
+        "offre": "Offer",
+        "contrat": "Contract",
+        "lieu": "Location",
+        "candidatures": "Applications",
+        "limite": "Deadline",
+        "etat": "Status"
+      }
+    },
+    "candidatures": {
+      "titre": "Applications received",
+      "unite": "applications",
+      "recherche": "Search a candidate…",
+      "vide": "No application received.",
+      "colonnes": {
+        "candidat": "Candidate",
+        "offre": "Offer",
+        "recue": "Received",
+        "pieces": "Documents",
+        "statut": "Status"
+      }
+    },
+    "historique": {
+      "inscrite": "Registration: documents sent",
+      "validee": "Company validated by YIBOLO",
+      "refusee": "Registration declined by YIBOLO"
     }
   }
 }

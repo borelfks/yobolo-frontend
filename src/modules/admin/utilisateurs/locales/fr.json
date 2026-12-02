@@ -182,12 +182,7 @@
     },
     "conseil": "Une entreprise publie ses offres une fois validée : vérifiez son RCCM et son NIU avant de la valider.",
     "examiner": "Examiner",
-    "examinerNom": "Examiner {{nom}}",
-    "taille": "Taille",
-    "contact": "Contact",
-    "rccm": "RCCM",
     "rccmDetail": "N° {{numero}} · immatriculée le {{date}}",
-    "niu": "NIU",
     "voirDocument": "Voir le document",
     "sansDocument": "Document non joint",
     "motif": "Motif du refus",
@@ -208,7 +203,9 @@
     "journal": {
       "validee": "Entreprise validée",
       "refusee": "Entreprise refusée"
-    }
+    },
+    "refusTitre": "Refuser {{nom}} ?",
+    "refusTexte": "L’entreprise est prévenue avec ce motif. Elle ne pourra pas publier d’offre."
   },
   "duree": {
     "7": "7 jours",
@@ -226,13 +223,15 @@
       "personne": "Suspendre le compte de {{nom}}",
       "consultant": "Suspendre le compte de {{nom}}",
       "ecole": "Suspendre le compte de l’établissement {{nom}}",
-      "auto-ecole": "Suspendre le compte de l’auto-école {{nom}}"
+      "auto-ecole": "Suspendre le compte de l’auto-école {{nom}}",
+      "entreprise": "Suspendre le compte de l’entreprise {{nom}}"
     },
     "texte": {
       "personne": "Pendant la suspension, {{nom}} ne peut plus se connecter ; ses avis et commentaires restent visibles.",
       "consultant": "Pendant la suspension, le consultant ne peut plus se connecter ni publier ; ses publications ne sont plus visibles.",
       "ecole": "Pendant la suspension, l’établissement ne peut plus se connecter et sa page n’est plus visible du public.",
-      "auto-ecole": "Pendant la suspension, l’auto-école ne peut plus se connecter et sa page n’est plus visible du public."
+      "auto-ecole": "Pendant la suspension, l’auto-école ne peut plus se connecter et sa page n’est plus visible du public.",
+      "entreprise": "Pendant la suspension, l’entreprise ne peut plus se connecter ni publier d’offre."
     },
     "motif": "Motif",
     "duree": "Durée",
@@ -546,6 +545,92 @@
       "supprimee": "Publication supprimée.",
       "vide": "Aucune publication.",
       "unite": "publications"
+    }
+  },
+  "entreprise": {
+    "type": "Entreprise",
+    "sousTitre": "Tout sur cette entreprise : ce qu’elle a saisi et envoyé à l’inscription, sa validation, ses offres et ses candidatures.",
+    "onglets": {
+      "offres": "Offres",
+      "candidatures": "Candidatures"
+    },
+    "tuiles": {
+      "offres": "Offres publiées",
+      "enLigne_one": "{{count}} en ligne",
+      "enLigne_other": "{{count}} en ligne",
+      "candidatures": "Candidatures reçues",
+      "nouvelles_one": "{{count}} nouvelle",
+      "nouvelles_other": "{{count}} nouvelles",
+      "retenues": "Candidats retenus",
+      "surCandidatures_one": "sur {{count}} candidature",
+      "surCandidatures_other": "sur {{count}} candidatures"
+    },
+    "infos": {
+      "titre": "L’entreprise",
+      "sous": "Ce qu’elle a saisi à l’inscription et dans son profil.",
+      "nom": "Raison sociale",
+      "sigle": "Sigle",
+      "domaine": "Domaine d’activité",
+      "taille": "Taille",
+      "annee": "Année de création",
+      "site": "Site web",
+      "presentation": "Présentation",
+      "avantages": "Pourquoi la rejoindre"
+    },
+    "coordonnees": {
+      "titre": "Coordonnées",
+      "sous": "Le responsable et l’adresse du siège.",
+      "responsable": "Responsable",
+      "fonction": "Fonction",
+      "whatsapp": "{{numero}} (aussi WhatsApp)"
+    },
+    "documents": {
+      "titre": "Documents",
+      "sous": "Les pièces envoyées à l’inscription, à vérifier avant de valider.",
+      "rccm": "Registre du commerce (RCCM)",
+      "niu": "Numéro de contribuable (NIU)"
+    },
+    "validation": {
+      "titre": "Validation par YIBOLO",
+      "attente": "En attente de validation",
+      "validee": "Validée le {{date}} par {{qui}}",
+      "refusee": "Refusée le {{date}} par {{qui}}",
+      "inscrite": "Inscrite le"
+    },
+    "offres": {
+      "titre": "Offres de l’entreprise",
+      "unite": "offres",
+      "recherche": "Rechercher une offre…",
+      "vide": "Aucune offre publiée.",
+      "publiee": "Publiée le {{date}}",
+      "recues_one": "{{count}} ({{nouvelles}} nouvelle)",
+      "recues_other": "{{count}} ({{nouvelles}} nouvelles)",
+      "colonnes": {
+        "offre": "Offre",
+        "contrat": "Contrat",
+        "lieu": "Lieu",
+        "candidatures": "Candidatures",
+        "limite": "Date limite",
+        "etat": "État"
+      }
+    },
+    "candidatures": {
+      "titre": "Candidatures reçues",
+      "unite": "candidatures",
+      "recherche": "Rechercher un candidat…",
+      "vide": "Aucune candidature reçue.",
+      "colonnes": {
+        "candidat": "Candidat",
+        "offre": "Offre",
+        "recue": "Reçue",
+        "pieces": "Pièces",
+        "statut": "Statut"
+      }
+    },
+    "historique": {
+      "inscrite": "Inscription : documents envoyés",
+      "validee": "Entreprise validée par YIBOLO",
+      "refusee": "Inscription refusée par YIBOLO"
     }
   }
 }

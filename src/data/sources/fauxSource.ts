@@ -18,7 +18,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  */
 
 /** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
-export const VERSION_DONNEES = '65'
+export const VERSION_DONNEES = '67'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -32,7 +32,7 @@ const FICHIERS = import.meta.glob<unknown[]>('../fausses-donnees/*.json', { impo
  * Dates relatives des fausses données, pour que la démonstration reste juste
  * quel que soit le jour : elles deviennent de vraies dates au moment où le
  * navigateur copie les données.
- * - `le` (horodatage) : « J-3 10:15 » = il y a 3 jours à 10 h 15 (ISO) ; une heure d'aujourd'hui pas encore passée devient « maintenant ».
+ * - `le`, `decideeLe` (horodatages) : « J-3 10:15 » = il y a 3 jours à 10 h 15 (ISO) ; une heure d'aujourd'hui pas encore passée devient « maintenant ».
  * - `dateLimite` : « J+6 » = dans 6 jours (« 2026-12-07 »).
  * - `rentree`, `debut` (session d'auto-école) : « J+40 » = dans 40 jours, au format des données (« 10 janv. 2027 »).
  */
@@ -57,6 +57,8 @@ function datesDeLaCopie(ligne: unknown, maintenant: Date): unknown {
   if (!ligne || typeof ligne !== 'object') return ligne
   const l = { ...(ligne as Record<string, unknown>) }
   if ('le' in l) l.le = horodatage(l.le, maintenant)
+  // La validation d'une entreprise par l'équipe YIBOLO (entreprises de départ).
+  if ('decideeLe' in l) l.decideeLe = horodatage(l.decideeLe, maintenant)
   if ('dateLimite' in l) l.dateLimite = jour(l.dateLimite, maintenant, false)
   if ('rentree' in l) l.rentree = jour(l.rentree, maintenant, true)
   if ('debut' in l) l.debut = jour(l.debut, maintenant, true)

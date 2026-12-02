@@ -17,7 +17,7 @@ import { dateRelative, horodatage } from '@/shared/utils/dates'
 import { initials } from '@/shared/utils/format'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
-import { BadgeCandidature } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
+import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
 import { FenetreDossier } from '@/modules/emploi/espace-entreprise/components/FenetreDossier'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 

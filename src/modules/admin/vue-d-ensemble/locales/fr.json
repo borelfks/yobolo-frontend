@@ -60,7 +60,10 @@
     "nombre_one": "{{count}} signalement",
     "nombre_other": "{{count}} signalements",
     "traiter": "Traiter",
-    "vide": "Rien à traiter pour l’instant."
+    "vide": "Rien à traiter pour l’instant.",
+    "entreprise": "Entreprise à valider : {{nom}}",
+    "entrepriseDetail": "{{ville}} · inscrite {{quand}} · RCCM et NIU à vérifier",
+    "examiner": "Examiner"
   },
   "equipe": {
     "titre": "Activité de l’équipe",

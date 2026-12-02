@@ -48,7 +48,7 @@ export function CarteMoi() {
     <Carte className="overflow-hidden">
       <div className="h-14 bg-linear-[120deg] from-primary to-foreground" />
       <Lien to={moi.profil} className="-mt-9 flex flex-col items-center gap-1 px-3 pb-3.5 text-center text-foreground no-underline">
-        <PhotoRonde src={moi.photo} nom={moi.nom} className={cn('size-[72px] border-2 border-card bg-card', moi.estEcole && 'rounded-xl')} />
+        <PhotoRonde src={moi.photo} nom={moi.nom} className={cn('size-[72px] border-2 border-card bg-card', moi.espace && 'rounded-xl')} />
         <b className="mt-2 text-base">{moi.nom}</b>
         <span className="text-xs text-muted-foreground">{moi.role}</span>
       </Lien>
@@ -56,9 +56,9 @@ export function CarteMoi() {
         <LigneRaccourci onClick={() => changer({ enregistrees: !filtres.enregistrees })} actif={filtres.enregistrees} chiffre={moi.nbEnregistrees}>
           {t('moi.enregistrees')}
         </LigneRaccourci>
-        {moi.estEcole ? (
-          <LigneRaccourci vers={ROUTES.pro.root} chiffre="→">
-            {t('moi.espacePro')}
+        {moi.espace ? (
+          <LigneRaccourci vers={moi.espace} chiffre="→">
+            {moi.estEcole ? t('moi.espacePro') : t('moi.espaceEntreprise')}
           </LigneRaccourci>
         ) : (
           <>

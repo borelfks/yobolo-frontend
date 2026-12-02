@@ -1,9 +1,7 @@
 import { Trans, useTranslation } from 'react-i18next'
 import { CartePro } from '@/shared/blocs/BlocsPro'
-import { Badge } from '@/shared/shadcn/badge'
-import type { Entreprise, StatutCandidature } from '@/shared/types'
+import type { Entreprise } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
-import { TON_CANDIDATURE, TON_ETAT_OFFRE, type EtatOffre } from '@/shared/utils/emploi'
 
 /** Les initiales d'une entreprise (sigle, sinon les deux premières lettres). */
 const initiales = (e: Pick<Entreprise, 'nom' | 'sigle'>) => (e.sigle || e.nom.slice(0, 2)).slice(0, 4).toUpperCase()
@@ -39,16 +37,4 @@ export function ApercuEntreprise({ entreprise, domaine, taille, enLigne }: { ent
       </div>
     </CartePro>
   )
-}
-
-/** L'état d'une offre (« En ligne », « Se termine bientôt », « Fermée »). */
-export function BadgeEtatOffre({ etat }: { etat: EtatOffre }) {
-  const { t } = useTranslation()
-  return <Badge variant={TON_ETAT_OFFRE[etat]}>{t(`emploi.etats.${etat}`)}</Badge>
-}
-
-/** Le statut d'une candidature (« Nouvelle », « Retenue », « Refusée »). */
-export function BadgeCandidature({ statut }: { statut: StatutCandidature }) {
-  const { t } = useTranslation()
-  return <Badge variant={TON_CANDIDATURE[statut]}>{t(`emploi.candidatures.${statut}`)}</Badge>
 }

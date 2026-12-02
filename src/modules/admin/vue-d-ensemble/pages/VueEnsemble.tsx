@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Flag } from 'lucide-react'
+import { Building2, Flag } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { BarresHorizontales } from '@/shared/blocs/Barres'
@@ -13,6 +13,8 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { initials, num } from '@/shared/utils/format'
 import type { Periode } from '@/shared/utils/periodes'
+import { useCollection } from '@/data'
+import { dateRelative } from '@/shared/utils/dates'
 import { useVueEnsemble } from '@/modules/admin/vue-d-ensemble/hooks/useVueEnsemble'
 
 const tendance = (v: number): Tendance => (v > 0 ? 'hausse' : v < 0 ? 'baisse' : 'neutre')
@@ -22,8 +24,11 @@ export function VueEnsemble() {
   const { t } = useTranslation('admin-vue-d-ensemble')
   const [periode, setPeriode] = useState<Periode>('30')
   const v = useVueEnsemble(periode)
+  const entreprises = useCollection('entreprises')
   const evo = (valeur: number) => t('chiffres.evolution', { signe: valeur > 0 ? '+' : '', valeur: num(valeur) })
 
+  // Les entreprises inscrites qui attendent la validation de l'équipe (elles ne publient pas avant).
+  const aValider = entreprises.filter((e) => e.statut === 'En attente').sort((a, b) => a.le.localeCompare(b.le))
   return (
     <>
       <EntetePage
@@ -117,7 +122,22 @@ export function VueEnsemble() {
           }
         >
           <div>
-            {v.signalements.liste.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t('aTraiter.vide')}</p>}
+            {v.signalements.liste.length === 0 && aValider.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t('aTraiter.vide')}</p>}
+            {aValider.map((e) => (
+              <Rangee
+                key={e.id}
+                debut={<Pastille icone={Building2} ton="ambre" />}
+                titre={t('aTraiter.entreprise', { nom: e.nom })}
+                detail={t('aTraiter.entrepriseDetail', { ville: e.ville, quand: dateRelative(e.le) })}
+                fin={
+                  <Button asChild size="sm" className="text-meta">
+                    <Link to="/admin/utilisateurs/entreprises/$id/{-$onglet}" params={{ id: e.id, onglet: undefined }}>
+                      {t('aTraiter.examiner')}
+                    </Link>
+                  </Button>
+                }
+              />
+            ))}
             {v.signalements.liste.map((s) => (
               <Rangee
                 key={s.id}

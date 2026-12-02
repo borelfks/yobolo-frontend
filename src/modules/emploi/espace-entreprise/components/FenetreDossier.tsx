@@ -7,7 +7,7 @@ import { Button } from '@/shared/shadcn/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/shadcn/dialog'
 import type { Candidature, StatutCandidature } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
-import { BadgeCandidature } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
+import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
 
 /** Une ligne du dossier : intitulé à gauche, valeur à droite. */
 function Info({ nom, children }: { nom: string; children: ReactNode }) {

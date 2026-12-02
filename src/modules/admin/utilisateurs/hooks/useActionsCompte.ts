@@ -9,11 +9,12 @@ import { ajouterAuJournal } from '@/modules/admin/journal'
 /** Le compte visé par une action : son type, son identifiant, son nom (et un nom court pour les titres). */
 export type CibleCompte = { type: TypeCompte; id: string; nom: string; nomCourt?: string }
 
-const TABLES: Record<TypeCompte, Extract<CollectionName, 'comptes' | 'etablissements' | 'experts'>> = {
+const TABLES: Record<TypeCompte, Extract<CollectionName, 'comptes' | 'etablissements' | 'experts' | 'entreprises'>> = {
   personne: 'comptes',
   ecole: 'etablissements',
   'auto-ecole': 'etablissements',
   consultant: 'experts',
+  entreprise: 'entreprises',
 }
 
 /**
@@ -59,6 +60,12 @@ export function useActionsCompte() {
       essayer(async () => {
         await data.remove(TABLES[cible.type], cible.id)
         await data.remove('statutsComptes', cible.id)
+        // Une entreprise supprimée emporte ses offres, ses candidatures et ses comptes.
+        if (cible.type === 'entreprise') {
+          for (const o of (await data.list('offres')).filter((x) => x.entrepriseId === cible.id)) await data.remove('offres', o.id)
+          for (const c of (await data.list('candidatures')).filter((x) => x.entrepriseId === cible.id)) await data.remove('candidatures', c.id)
+          for (const c of (await data.list('comptes')).filter((x) => x.entrepriseId === cible.id)) await data.remove('comptes', c.id)
+        }
         await ajouterAuJournal({ qui: moi?.nom ?? '', action: fr('journal.suppression'), objet: cible.nom, ton: 'red' })
         toast.success(t('suppression.faite', { nom: cible.nom }))
       }),

@@ -132,7 +132,7 @@ export function ListeEcoles({ lignes, formationsPubliees }: { lignes: LigneEtabl
           statut={l.statut}
           voir={
             <Button asChild variant="secondary" size="sm" className="text-meta">
-              <Link to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id: l.id }} aria-label={t('actions.voirNom', { nom: l.nom })}>
+              <Link to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id: l.id, onglet: undefined }} aria-label={t('actions.voirNom', { nom: l.nom })}>
                 {t('actions.voir')}
               </Link>
             </Button>
@@ -184,7 +184,7 @@ export function ListeAutoEcoles({ lignes }: { lignes: LigneAutoEcole[] }) {
           statut={l.statut}
           voir={
             <Button asChild variant="secondary" size="sm" className="text-meta">
-              <Link to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id: l.id }} aria-label={t('actions.voirNom', { nom: l.nom })}>
+              <Link to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id: l.id, onglet: undefined }} aria-label={t('actions.voirNom', { nom: l.nom })}>
                 {t('actions.voir')}
               </Link>
             </Button>

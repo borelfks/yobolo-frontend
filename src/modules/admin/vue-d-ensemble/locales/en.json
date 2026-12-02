@@ -60,7 +60,10 @@
     "nombre_one": "{{count}} report",
     "nombre_other": "{{count}} reports",
     "traiter": "Handle",
-    "vide": "Nothing to handle for now."
+    "vide": "Nothing to handle for now.",
+    "entreprise": "Company to validate: {{nom}}",
+    "entrepriseDetail": "{{ville}} · registered {{quand}} · RCCM and NIU to check",
+    "examiner": "Review"
   },
   "equipe": {
     "titre": "Team activity",

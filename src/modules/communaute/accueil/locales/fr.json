@@ -10,7 +10,8 @@
     "favoris": "Mes favoris",
     "nonLues": "Notifications non lues",
     "espacePro": "Mon espace professionnel",
-    "mesDomaines": "Mes domaines"
+    "mesDomaines": "Mes domaines",
+    "espaceEntreprise": "Mon espace entreprise"
   },
   "experts": {
     "titre": "Experts",
@@ -30,7 +31,8 @@
     "personne": "Personne physique",
     "ecole": "École",
     "roleEcole": "École – {{type}}",
-    "inconnu": "Un membre"
+    "inconnu": "Un membre",
+    "entreprise": "Entreprise"
   },
   "recherche": {
     "libelle": "Rechercher dans les publications",
