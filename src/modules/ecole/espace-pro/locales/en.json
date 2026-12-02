@@ -504,7 +504,8 @@
     },
     "publiee": "The programme is saved and published.",
     "actions": {
-      "continuer": "Save and continue"
+      "continuer": "Save and continue",
+      "publier": "Publish the programme"
     },
     "progression": {
       "titre": "Creation progress",
@@ -741,6 +742,7 @@
   "statistiques": {
     "titre": "Statistics",
     "sousTitre": "Track your institution’s performance on YIBOLO.",
+    "sousTitreAutoEcole": "Track how your driving school performs on YIBOLO.",
     "exporter": "Export (PDF)",
     "periodeAria": "Period",
     "periodes": {

@@ -209,7 +209,7 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
     await data.put('parametres', { id: ecole.id, valeurs: { ...reglages, ...prefixer(`formation.${fid}`, { niveau, modes: modes.join(','), dateLimite, description }) } })
   }
 
-  // Enregistrer publie la formation tout de suite : tout le formulaire est vérifié.
+  // « Enregistrer et continuer » mène d'onglet en onglet ; au dernier, la formation est publiée tout de suite.
   const envoyer = async () => {
     const e: Record<string, string> = {}
     if (!diplome) e.diplome = t('erreurs.diplome')
@@ -219,6 +219,15 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
     if (!rentree) e.rentree = t('erreurs.rentree')
     if (modes.length === 0) e.modes = t('erreurs.modes')
     if (description.trim().length < 10) e.description = t('erreurs.description')
+    // Avant le dernier onglet : on vérifie celui-ci, puis on passe au suivant (« Enregistrer et continuer »).
+    const suivant = ONGLETS[ONGLETS.indexOf(onglet) + 1]
+    if (suivant !== undefined) {
+      const ici = Object.fromEntries(Object.entries(e).filter(([c]) => (ONGLET_DU_CHAMP[c] ?? '') === onglet))
+      setErreurs(ici)
+      if (Object.keys(ici).length > 0) return void toast.error(t('erreurs.corriger'))
+      return void navigate({ href: adresse(suivant) })
+    }
+    // Au dernier onglet : tout le formulaire est vérifié, puis la formation est publiée.
     setErreurs(e)
     if (Object.keys(e).length > 0) {
       // Les erreurs sont peut-être dans un autre onglet : on ouvre celui de la première.
@@ -356,7 +365,7 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
             <Lien to={ROUTES.pro.trainings}>{tp('commun.annuler')}</Lien>
           </Button>
           <Button loading={enCours} onClick={() => void envoyer()}>
-            {t('actions.continuer')}
+            {onglet !== ONGLETS[ONGLETS.length - 1] ? t('actions.continuer') : id ? tp('commun.enregistrerModifications') : t('actions.publier')}
           </Button>
         </PiedFormulaire>
       </div>

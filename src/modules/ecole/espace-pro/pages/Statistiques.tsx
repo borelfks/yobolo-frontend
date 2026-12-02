@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Download, MessageCircle } from 'lucide-react'
-import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
+import { useMonEcole, useSession } from '@/modules/compte/auth/hooks/useSession'
+import { useCollectionWhenReady } from '@/data'
 import { formationUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { permisDe } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 import { useAvisRecus, useStatistiques } from '@/data/hooks'
@@ -29,12 +30,15 @@ const PERIODES = [
  */
 export function Statistiques() {
   const { t } = useTranslation('pro', { keyPrefix: 'statistiques' })
+  // Le type de l'école gérée, sans attendre les données (le sous-titre parle d'une auto-école ou d'un établissement).
+  const { account } = useSession()
+  const autoEcole = useCollectionWhenReady('etablissements')?.find((e) => e.id === account?.ecoleId)?.type === 'Auto-école'
   return (
     <div className="flex flex-col gap-2">
       <EntetePro
         miettes={[{ label: t('titre') }]}
         titre={t('titre')}
-        sousTitre={t('sousTitre')}
+        sousTitre={autoEcole ? t('sousTitreAutoEcole') : t('sousTitre')}
         actions={
           <Button data-imprimer="non" variant="outline" onClick={() => window.print()}>
             {t('exporter')}

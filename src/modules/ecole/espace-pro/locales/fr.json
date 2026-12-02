@@ -504,7 +504,8 @@
     },
     "publiee": "La formation est enregistrée et publiée.",
     "actions": {
-      "continuer": "Enregistrer et continuer"
+      "continuer": "Enregistrer et continuer",
+      "publier": "Publier la formation"
     },
     "progression": {
       "titre": "Progression de création",
@@ -741,6 +742,7 @@
   "statistiques": {
     "titre": "Statistiques",
     "sousTitre": "Suivez la performance de votre établissement sur YIBOLO.",
+    "sousTitreAutoEcole": "Suivez la performance de votre auto-école sur YIBOLO.",
     "exporter": "Exporter (PDF)",
     "periodeAria": "Période",
     "periodes": {
