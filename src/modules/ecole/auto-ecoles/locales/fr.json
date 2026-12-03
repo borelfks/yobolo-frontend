@@ -93,7 +93,9 @@
       "anciennes": "Les plus anciennes"
     },
     "vide": "Aucune auto-école ne correspond à ces critères.",
-    "reinitialiser": "Réinitialiser les filtres"
+    "reinitialiser": "Réinitialiser les filtres",
+    "recherche": "Rechercher une auto-école : nom, quartier, permis…",
+    "rechercher": "Rechercher"
   },
   "profile": {
     "tabs": {

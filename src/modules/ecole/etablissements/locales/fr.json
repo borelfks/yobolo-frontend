@@ -591,7 +591,9 @@
     "etablissements_other": "{{count}} établissements",
     "unite_one": "établissement",
     "unite_other": "établissements",
-    "vide": "Aucun établissement ne correspond à ces critères."
+    "vide": "Aucun établissement ne correspond à ces critères.",
+    "recherche": "Rechercher un établissement : nom, formation, quartier…",
+    "rechercher": "Rechercher"
   },
   "fiche": {
     "ongletsAria": "Rubriques de la fiche",

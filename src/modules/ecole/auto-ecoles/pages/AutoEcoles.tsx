@@ -9,6 +9,7 @@ import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { EnteteListe, RangeePilules } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
+import { RechercheListe } from '@/modules/ecole/etablissements/components/liste/RechercheListe'
 import { FiltreListe } from '@/modules/ecole/etablissements/components/liste/FiltreListe'
 import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { GrilleVignettes, SquelettePageListe, VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
@@ -52,9 +53,12 @@ function ListeAutoEcoles() {
   const [params, setParams] = useParametresRecherche()
   const selection = lireSelection(params, FILTRES_AUTO_ECOLES)
   const tri = parmi(params.get('tri'), TRIS_AUTO_ECOLES)
+  const qBrut = params.get('q') ?? ''
+  const q = qBrut.trim().toLowerCase()
   const tous = ecoles.filter((e) => e.genre === 'auto')
   const nombres = Object.fromEntries((['ipes', 'cfp', 'autres', 'auto'] as GenreEcole[]).map((g) => [g, ecoles.filter((e) => e.genre === g).length])) as Record<GenreEcole, number>
-  const passe = (e: (typeof tous)[number], sauf?: FiltreAutoEcole) => passeFiltres((f) => valeursAutoEcole(e, f), selection, FILTRES_AUTO_ECOLES, sauf)
+  const passe = (e: (typeof tous)[number], sauf?: FiltreAutoEcole) =>
+    passeFiltres((f) => valeursAutoEcole(e, f), selection, FILTRES_AUTO_ECOLES, sauf) && (!q || [e.nom, e.quartier, e.ville, ...e.permis.map((c) => `permis ${c}`)].join(' ').toLowerCase().includes(q))
   const liste = trierAutoEcoles(tous.filter((e) => passe(e)), tri)
   const { page, pages, elements } = pageDe(liste, Number(params.get('page') ?? 1), PAR_PAGE)
   const resultats = t('liste.resultats', { count: liste.length })
@@ -70,8 +74,8 @@ function ListeAutoEcoles() {
       p.delete(f)
       valeurs.forEach((v) => p.append(f, v))
     })
-  const toutEffacer = () => modifier((p) => FILTRES_AUTO_ECOLES.forEach((k) => p.delete(k)))
-  const aFiltres = FILTRES_AUTO_ECOLES.some((f) => selection[f].length > 0)
+  const toutEffacer = () => modifier((p) => [...FILTRES_AUTO_ECOLES, 'q'].forEach((k) => p.delete(k)))
+  const aFiltres = FILTRES_AUTO_ECOLES.some((f) => selection[f].length > 0) || !!q
 
   const libelleOption = (f: FiltreAutoEcole, v: string) => (f === 'permis' ? t('liste.optionPermis', { code: v, nom: t(`permis.${v as PermisCode}.name`) }) : v)
   const options = (f: FiltreAutoEcole) =>
@@ -90,6 +94,7 @@ function ListeAutoEcoles() {
         intro={t('liste.intro')}
         genre="auto"
         nombres={nombres}
+        recherche={<RechercheListe key={qBrut} valeur={qBrut} placeholder={t('liste.recherche')} bouton={t('liste.rechercher')} onRecherche={(v) => modifier((p) => (v ? p.set('q', v) : p.delete('q')))} />}
         filtres={
           <RangeePilules>
             {FILTRES_AUTO_ECOLES.map((f) => (

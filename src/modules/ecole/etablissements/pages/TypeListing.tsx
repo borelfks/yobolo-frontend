@@ -9,6 +9,7 @@ import { ROUTES } from '@/shared/utils/routes'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { EnteteListe, RangeePilules } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
 import { FiltreBascule, FiltreListe } from '@/modules/ecole/etablissements/components/liste/FiltreListe'
+import { RechercheListe } from '@/modules/ecole/etablissements/components/liste/RechercheListe'
 import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { GrilleVignettes, SquelettePageListe, VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
@@ -54,7 +55,8 @@ function ListeType({ type }: { type: TypeSlug }) {
   const [params, setParams] = useParametresRecherche()
   const selection = lireSelection(params, FILTRES_ETABLISSEMENTS)
   const verifie = params.get('verifie') === '1'
-  const q = (params.get('q') ?? '').trim().toLowerCase()
+  const qBrut = params.get('q') ?? ''
+  const q = qBrut.trim().toLowerCase()
   const tri = parmi(params.get('tri'), TRIS_ETABLISSEMENTS)
   const tous = ecoles.filter((e) => e.genre === type)
   const nombres = Object.fromEntries((['ipes', 'cfp', 'autres', 'auto'] as GenreEcole[]).map((g) => [g, ecoles.filter((e) => e.genre === g).length])) as Record<GenreEcole, number>
@@ -94,6 +96,7 @@ function ListeType({ type }: { type: TypeSlug }) {
         intro={t(`liste.intros.${type}`)}
         genre={type}
         nombres={nombres}
+        recherche={<RechercheListe key={qBrut} valeur={qBrut} placeholder={t('liste.recherche')} bouton={t('liste.rechercher')} onRecherche={(v) => modifier((p) => (v ? p.set('q', v) : p.delete('q')))} />}
         filtres={
           <RangeePilules>
             {FILTRES_ETABLISSEMENTS.map((f) => (

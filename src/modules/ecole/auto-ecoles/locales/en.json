@@ -93,7 +93,9 @@
       "anciennes": "Oldest first"
     },
     "vide": "No driving school matches these criteria.",
-    "reinitialiser": "Reset filters"
+    "reinitialiser": "Reset filters",
+    "recherche": "Search for a driving school: name, neighbourhood, licence…",
+    "rechercher": "Search"
   },
   "profile": {
     "tabs": {
