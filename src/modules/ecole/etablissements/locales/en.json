@@ -520,8 +520,6 @@
   },
   "ecole": {
     "recherche": "Institution or programme",
-    "ville": "City",
-    "toutesVilles": "All cities",
     "rechercher": "Search",
     "titres": {
       "ipes": "IPES",
@@ -546,7 +544,33 @@
       "auto_other": "See the {{count}} driving schools"
     },
     "vide": "No institution matches “{{q}}”.",
-    "effacer": "Clear the search"
+    "effacer": "Clear the search",
+    "titreRecherche": "What are you looking for?",
+    "sousRecherche": "A programme, an institution or a driving school, anywhere in Cameroon.",
+    "rechercheExemple": "Programme, job, institution… (e.g. BTS accounting, Licence B)",
+    "listes": {
+      "type": "Type",
+      "domaine": "Field",
+      "diplome": "Diploma",
+      "ville": "City"
+    },
+    "tous": {
+      "type": "All types",
+      "domaine": "All fields",
+      "diplome": "All diplomas",
+      "ville": "All cities"
+    },
+    "frequentes": "Popular searches:",
+    "frequentesListe": {
+      "bts": "BTS",
+      "licence": "Bachelor",
+      "soir": "Evening classes",
+      "informatique": "Computing",
+      "comptabilite": "Accounting",
+      "permisB": "Licence B"
+    },
+    "coursDuSoir": "evening classes",
+    "permisCode": "driving licence {{code}}"
   },
   "liste": {
     "typesAria": "Type of institution",

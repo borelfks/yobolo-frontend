@@ -1,72 +1,107 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, MapPin, Search } from 'lucide-react'
+import { ArrowRight, FileText, GraduationCap, Layers, MapPin, Search, type LucideIcon } from 'lucide-react'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/shadcn/select'
+import { toggleVariants } from '@/shared/shadcn/variants'
 import { Lien } from '@/shared/ui/Lien'
+import { cn } from '@/shared/utils/cn'
 import { GrilleVignettes, VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import type { EcoleResumee, GenreEcole } from '@/modules/ecole/etablissements/schoolListing'
 
-/** Valeur de « Toutes les villes » dans la liste (une valeur vide n'est pas permise). */
-const TOUTES = '*'
+/** Valeur de « Tous » dans une liste (une valeur vide n'est pas permise). */
+const TOUS = '*'
+
+/** Les choix de la recherche de la page École (tous dans l'adresse). */
+export type ChoixEcole = { q: string; type: string; domaine: string; diplome: string; ville: string }
+type CleChoix = Exclude<keyof ChoixEcole, 'q'>
+
+/** Une liste de la recherche (type, domaine, diplôme, ville) : son icône, « Tous … », puis ses valeurs. */
+function ListeRecherche({ libelle, tous, icone: Icone, valeur, options, onChange }: { libelle: string; tous: string; icone: LucideIcon; valeur: string; options: { valeur: string; libelle: string }[]; onChange: (v: string) => void }) {
+  return (
+    <Select value={valeur || TOUS} onValueChange={(v) => onChange(v === TOUS ? '' : v)}>
+      <SelectTrigger aria-label={libelle} className="min-w-0 flex-[1_1_100%] sm:flex-[1_1_0]">
+        <span className="flex min-w-0 items-center gap-2">
+          <Icone className="size-[18px] text-muted-foreground" aria-hidden />
+          <SelectValue />
+        </span>
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value={TOUS}>{tous}</SelectItem>
+        {options.map((o) => (
+          <SelectItem key={o.valeur} value={o.valeur}>
+            {o.libelle}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  )
+}
 
 /**
- * La recherche de la page École : « Établissement ou formation », la ville,
- * « Rechercher ». Le texte filtre en direct ; la ville aussi.
+ * La recherche de la page École (canevas « École ») : « Que cherchez-vous ? »,
+ * le texte (formation, métier, établissement), le type, le domaine, le
+ * diplôme, la ville, « Rechercher », puis les recherches fréquentes. Le texte
+ * filtre en direct ; les listes aussi.
  */
-export function RechercheEcole({ q, ville, villes, onQ, onVille }: { q: string; ville: string; villes: string[]; onQ: (q: string) => void; onVille: (v: string) => void }) {
+export function RechercheEcole({ choix, options, frequentes, onChange }: { choix: ChoixEcole; options: Record<CleChoix, { valeur: string; libelle: string }[]>; frequentes: { libelle: string; valeur: string }[]; onChange: (cle: keyof ChoixEcole, valeur: string) => void }) {
   const { t } = useTranslation('schools')
-  const [texte, setTexte] = useState(q)
-  const [qPrecedent, setQPrecedent] = useState(q)
-  // La recherche a changé ailleurs (« Effacer la recherche », retour arrière) : le champ suit.
-  if (q !== qPrecedent) {
-    setQPrecedent(q)
-    if (q !== texte) setTexte(q)
+  const [texte, setTexte] = useState(choix.q)
+  const [qPrecedent, setQPrecedent] = useState(choix.q)
+  // La recherche a changé ailleurs (« Effacer la recherche », recherche fréquente, retour arrière) : le champ suit.
+  if (choix.q !== qPrecedent) {
+    setQPrecedent(choix.q)
+    if (choix.q !== texte) setTexte(choix.q)
   }
+  const listes: { cle: CleChoix; icone: LucideIcon }[] = [
+    { cle: 'type', icone: GraduationCap },
+    { cle: 'domaine', icone: Layers },
+    { cle: 'diplome', icone: FileText },
+    { cle: 'ville', icone: MapPin },
+  ]
   return (
     <form
       role="search"
       onSubmit={(e) => {
         e.preventDefault()
-        onQ(texte.trim())
+        onChange('q', texte.trim())
       }}
       className="flex flex-wrap gap-2.5 border-b border-border bg-card px-4 py-3.5 sm:rounded-lg sm:border sm:p-4"
     >
-      <label className="flex h-11 min-w-0 flex-[1_1_220px] items-center gap-2 rounded-sm border border-input bg-card px-3.5 text-muted-foreground focus-within:border-ring focus-within:outline-2 focus-within:outline-ring">
+      <div className="flex flex-[1_1_100%] flex-col gap-0.5">
+        <b className="text-xl font-bold text-foreground">{t('ecole.titreRecherche')}</b>
+        <span className="text-sm text-muted-foreground">{t('ecole.sousRecherche')}</span>
+      </div>
+      <label className="flex h-11 min-w-0 flex-[1_1_100%] items-center gap-2 rounded-sm border border-input bg-card px-3.5 text-muted-foreground focus-within:border-ring focus-within:outline-2 focus-within:outline-ring">
         <Search className="size-[18px] shrink-0" strokeWidth={2.2} aria-hidden />
         <Input
           type="search"
           value={texte}
           onChange={(e) => {
             setTexte(e.target.value)
-            onQ(e.target.value)
+            onChange('q', e.target.value)
           }}
           aria-label={t('ecole.recherche')}
-          placeholder={t('ecole.recherche')}
+          placeholder={t('ecole.rechercheExemple')}
           className="h-auto border-0 bg-transparent px-0 focus-visible:outline-none"
         />
       </label>
-      <Select value={ville || TOUTES} onValueChange={(v) => onVille(v === TOUTES ? '' : v)}>
-        <SelectTrigger aria-label={t('ecole.ville')} className="min-w-0 flex-[1_1_180px]">
-          <span className="flex min-w-0 items-center gap-2">
-            <MapPin className="size-[18px] text-muted-foreground" aria-hidden />
-            <SelectValue />
-          </span>
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value={TOUTES}>{t('ecole.toutesVilles')}</SelectItem>
-          {villes.map((v) => (
-            <SelectItem key={v} value={v}>
-              {v}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      {listes.map((l) => (
+        <ListeRecherche key={l.cle} libelle={t(`ecole.listes.${l.cle}`)} tous={t(`ecole.tous.${l.cle}`)} icone={l.icone} valeur={choix[l.cle]} options={options[l.cle]} onChange={(v) => onChange(l.cle, v)} />
+      ))}
       <Button type="submit" size="lg" className="max-sm:w-full">
         {t('ecole.rechercher')}
       </Button>
+      <div className="flex flex-[1_1_100%] flex-wrap items-center gap-2">
+        <span className="mr-1 text-sm text-muted-foreground">{t('ecole.frequentes')}</span>
+        {frequentes.map((f) => (
+          <Button key={f.valeur} type="button" variant="outline" size="sm" aria-pressed={choix.q === f.valeur} className={cn(toggleVariants({ variant: 'outline' }), 'h-8 px-3 text-sm')} data-state={choix.q === f.valeur ? 'on' : 'off'} onClick={() => onChange('q', choix.q === f.valeur ? '' : f.valeur)}>
+            {f.libelle}
+          </Button>
+        ))}
+      </div>
     </form>
   )
 }
