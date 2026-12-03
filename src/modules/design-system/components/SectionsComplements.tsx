@@ -9,7 +9,8 @@ import { Separator } from '@/shared/shadcn/separator'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/shared/shadcn/sheet'
 import { Skeleton } from '@/shared/shadcn/skeleton'
 import { Toggle } from '@/shared/shadcn/toggle'
-import { CarteCompte, EnTeteCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
+import { AstuceCompte, CarteCompte, EnTeteCompte, LigneCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
+import { Badge } from '@/shared/shadcn/badge'
 import { SymboleYibolo } from '@/shared/blocs/Marque'
 import { SkeletonText } from '@/shared/blocs/Squelettes'
 import { VisionneuseMedias } from '@/shared/blocs/Visionneuse'
@@ -120,6 +121,8 @@ export function SectionCadres() {
           <CarteCompte>
             <EnTeteCompte titre="Mon profil" texte="Vos informations personnelles." action={<Button size="sm">Enregistrer</Button>} />
             <SkeletonText lines={2} />
+            <LigneCompte badges={<Badge variant="blue">Envoyée</Badge>} titre="Comptable confirmé (LigneCompte)" sous="Société Camerounaise de Distribution · Douala" details="Envoyée hier · en cours d’examen" actions={<Button size="md" variant="secondary">Voir l’offre</Button>} />
+            <AstuceCompte titre="Astuce" texte="Un profil professionnel complet augmente vos chances (AstuceCompte)." />
           </CarteCompte>
           <CarteCompte danger>
             <EnTeteCompte titre="Supprimer mon compte" texte="Carte « danger » : bordure rouge." />

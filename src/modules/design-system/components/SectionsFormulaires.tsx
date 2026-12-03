@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { MessageCircle, ShieldCheck } from 'lucide-react'
 import { ChoixLangue } from '@/shared/blocs/ChoixLangue'
-import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, Encadre, JaugeMotDePasse, ListeDeroulante, PieceAJoindre } from '@/shared/blocs/Formulaire'
+import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, Encadre, JaugeMotDePasse, ListeDeroulante, ListeMultiple, PieceAJoindre } from '@/shared/blocs/Formulaire'
+import { Fenetre } from '@/shared/blocs/Fenetre'
+import { Button } from '@/shared/shadcn/button'
 import { MarqueYibolo } from '@/shared/blocs/Marque'
 import { RadioGroup, RadioGroupCard, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Rangee, Section } from './Vitrine'
@@ -13,6 +15,8 @@ export function SectionFormulaires() {
   const [profil, setProfil] = useState('personne')
   const [fonction, setFonction] = useState('')
   const [fichier, setFichier] = useState<string>()
+  const [villes, setVilles] = useState<string[]>(['Douala'])
+  const [fenetre, setFenetre] = useState(false)
   return (
     <Section id="formulaires" titre="Marque et formulaires" texte="Logo, langue, champs de 48 px, jauge, étapes, encadrés et pièces à joindre (connexion, inscription).">
       <Rangee nom="Marque · langue">
@@ -38,6 +42,9 @@ export function SectionFormulaires() {
         </Champ>
         <Champ id="ds-fonction" label="Fonction">
           <ListeDeroulante id="ds-fonction" grand valeur={fonction} onChange={setFonction} placeholder="Choisir votre fonction" options={['Directeur / Directrice', 'Secrétaire'].map((v) => ({ value: v, label: v }))} />
+        </Champ>
+        <Champ id="ds-villes" label="Villes souhaitées (ListeMultiple)">
+          <ListeMultiple id="ds-villes" valeurs={villes} onChange={setVilles} placeholder="Choisir des villes" options={['Douala', 'Yaoundé', 'Bafoussam'].map((v) => ({ value: v, label: v }))} />
         </Champ>
         <Champ id="ds-mdp" label="Mot de passe">
           <ChampMotDePasse id="ds-mdp" value={mdp} onChange={(e) => setMdp(e.target.value)} />
@@ -66,6 +73,13 @@ export function SectionFormulaires() {
       <Encadre ton="succes" icone={ShieldCheck}>
         Vos documents sont confidentiels : seule l’équipe YIBOLO peut les consulter.
       </Encadre>
+      <Encadre ton="attention">En attente de validation par YIBOLO.</Encadre>
+      <Button variant="outline" className="self-start" onClick={() => setFenetre(true)}>
+        Ouvrir une fenêtre (Fenetre)
+      </Button>
+      <Fenetre ouverte={fenetre} onFermer={() => setFenetre(false)} titre="Postuler" sousTitre="Comptable confirmé · Société Camerounaise de Distribution" pied={<Button onClick={() => setFenetre(false)}>Fermer</Button>}>
+        <p className="text-sm text-foreground-soft">Le contenu de la fenêtre.</p>
+      </Fenetre>
       <PieceAJoindre titre="Certificat du NIU" aide="PDF, JPG ou PNG (max. 3 Mo)" nomFichier={fichier} onFichier={(f) => setFichier(f.name)} />
     </Section>
   )

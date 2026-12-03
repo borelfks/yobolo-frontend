@@ -1,6 +1,6 @@
 import { Navigate } from '@tanstack/react-router'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { CadreMonCompte } from '@/modules/compte/mon-espace/components/CadreMonCompte'
+import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { ProfilCompte } from '@/modules/compte/mon-espace/components/ProfilCompte'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { SkeletonCard, SkeletonZone } from '@/shared/blocs/Squelettes'

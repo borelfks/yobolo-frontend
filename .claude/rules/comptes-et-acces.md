@@ -56,6 +56,11 @@
 - « Assistance YIBOLO » et « Contacter le support » : demande enregistrée (`demandesAssistance`).
 
 ## Compte de la personne physique
+- **Emploi** (décisions du 2026-12-03) : menu du compte Mon profil · Profil professionnel · Mes candidatures · Mes favoris · Notifications · Paramètres (`CadreMonCompte`).
+  - **Profil professionnel** (`/profil-professionnel`, deux onglets) : poste recherché ; parcours, diplômes / certifications (chacun avec son document, vu seulement par YIBOLO), expériences, compétences, langues, CV. Envoyé à YIBOLO (« En attente »), validé ou refusé par l'admin ; un changement de métier, de diplôme ou de CV le renvoie en vérification. Table `profilsPro`.
+  - **Postuler** : sans profil validé, une fenêtre d'abord (« Compléter mon profil » ou « Continuer ma candidature ») ; avec un profil validé, la candidature porte la mention « Profil vérifié ». Petite mention : une candidature envoyée ne se modifie plus. L'entreprise est prévenue (cloche). Pas d'alertes emploi.
+  - **Mes candidatures** (`/candidatures`) : Envoyée, Retenue, Non retenue (avec le motif) ; une candidature en cours d'examen peut être retirée.
+  - **Paramètres › Emploi** : profil visible, salaire, âge et nationalité, WhatsApp (`visibilite` du profil).
 - **Mon espace** (`/mon-espace` : Aperçu · Mes préinscriptions · Mes permis · Mes avis) est **masqué** depuis le 2026-11-25 (code gardé, sans adresse), comme la préinscription et l'inscription en auto-école. Pages ouvertes, depuis le menu du compte ou la cloche : `/profil` (photo enregistrée dès qu'elle est choisie, nouveau numéro confirmé par code), `/parametres` (notifications par sujet et par canal, mot de passe, langue, suppression), `/notifications` (à la manière de Facebook : Toutes / Non lues, Nouvelles / Plus tôt).
 - Réservé au rôle `utilisateur` : un visiteur va à `/connexion`, un compte école à son espace pro.
 - Annuler un dossier, modifier ou supprimer un avis tient les compteurs à jour (`modules/compte/mon-espace/espaceActions.ts`).

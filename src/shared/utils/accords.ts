@@ -4,7 +4,7 @@ import type { TFunction } from 'i18next'
 import { data } from '@/data'
 import type { AccordEtablissement, NatureAccord } from '@/shared/types'
 import { jourISO } from '@/shared/utils/dates'
-import { lireFichier, tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { joindreFichier, tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
 /**
  * Accords d'un établissement, de création et d'ouverture : il peut en avoir plusieurs
@@ -80,7 +80,7 @@ export async function enregistrerAccord(etablissementId: string, nature: NatureA
   let document: Pick<AccordEtablissement, 'fichierId' | 'nomFichier' | 'taille'> = {}
   if (saisie.fichier) {
     const f = saisie.fichier
-    const fichier = await data.create('fichiers', { nom: f.name, type: f.type, taille: f.size, dataUrl: await lireFichier(f) }, 'fichier')
+    const fichier = await joindreFichier(f)
     document = { fichierId: fichier.id, nomFichier: f.name, taille: tailleFichier(f.size) }
     if (existant?.fichierId) await data.remove('fichiers', existant.fichierId)
   }

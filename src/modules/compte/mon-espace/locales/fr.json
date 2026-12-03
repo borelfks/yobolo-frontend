@@ -284,22 +284,39 @@
     "ancres": {
       "titre": "Rubriques des paramètres",
       "notifications": "Notifications",
+      "emploi": "Emploi",
       "motDePasse": "Mot de passe",
       "langue": "Langue",
       "suppression": "Supprimer mon compte"
+    },
+    "emploi": {
+      "titre": "Emploi",
+      "texte": "Ce que les entreprises voient de vous.",
+      "enregistre": "Réglage enregistré",
+      "sansProfil": "Ces réglages s’appliquent à votre profil professionnel.",
+      "remplir": "Remplir mon profil professionnel",
+      "reglages": {
+        "profil": {
+          "titre": "Profil visible par les entreprises",
+          "texte": "Votre profil professionnel validé apparaît dans leur recherche de talents."
+        },
+        "salaire": {
+          "titre": "Afficher mon salaire souhaité",
+          "texte": "Sinon, il reste caché sur votre fiche de talent."
+        },
+        "ageNationalite": {
+          "titre": "Afficher mon âge et ma nationalité",
+          "texte": "Repris de Mon profil."
+        },
+        "whatsapp": {
+          "titre": "Être contacté sur WhatsApp",
+          "texte": "Le bouton WhatsApp apparaît sur votre fiche de talent."
+        }
+      }
     }
   },
   "pages": {
     "profil": "Mon profil",
     "parametres": "Paramètres"
-  },
-  "compte": {
-    "menu": "Mon compte",
-    "role": "Personne physique",
-    "profil": "Mon profil",
-    "favoris": "Mes favoris",
-    "notifications": "Notifications",
-    "parametres": "Paramètres",
-    "deconnexion": "Se déconnecter"
   }
 }

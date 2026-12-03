@@ -22,6 +22,7 @@ const folderKeys = {
   'Mes formations': 'favorites.folders.trainings',
   'Mes établissements': 'favorites.folders.institutions',
   'À comparer': 'favorites.folders.compare',
+  'Mes offres': 'favorites.folders.offres',
 } as const
 
 const FavoritesContext = createContext<FavoritesValue | null>(null)
@@ -43,7 +44,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
   }
   const value: FavoritesValue = {
     favorites,
-    folders: ['Mes formations', 'Mes établissements', 'À comparer'],
+    folders: ['Mes formations', 'Mes établissements', 'Mes offres', 'À comparer'],
     isFavorite,
     add,
     remove,

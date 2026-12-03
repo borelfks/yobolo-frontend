@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogFooter, DialogTitle } from '@/shared/shadc
 import { Input } from '@/shared/shadcn/input'
 import { Progress } from '@/shared/shadcn/progress'
 import { cn } from '@/shared/utils/cn'
-import { lireFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { joindreFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import type { DocumentPro } from '@/shared/types'
 import { CartePro, MenuPlus, VignetteFichier } from '@/shared/blocs/BlocsPro'
 import { dateDuJour, decoupeFichier } from '@/modules/ecole/espace-pro/proData'
@@ -65,7 +65,7 @@ export function Documents() {
   const importer = async (categorie: string, fichier: File, remplace?: DocumentPro) => {
     if (fichier.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('tropLourd'))
     const { nom, type } = decoupeFichier(fichier.name)
-    const f = await data.create('fichiers', { nom: fichier.name, type: fichier.type, taille: fichier.size, dataUrl: await lireFichier(fichier) }, 'fichier')
+    const f = await joindreFichier(fichier)
     const champs = { nom, type, taille: tailleFichier(fichier.size), date: dateDuJour(), fichierId: f.id }
     if (remplace) {
       await data.update('documents', remplace.id, champs)

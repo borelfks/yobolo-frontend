@@ -96,7 +96,9 @@
     "profilEntreprise": "Company profile",
     "espaceEntreprise": "My company space",
     "offres": "Job offers",
-    "candidatures": "Applications"
+    "candidatures": "Applications",
+    "profilPro": "Professional profile",
+    "mesCandidatures": "My applications"
   },
   "pied": {
     "aideLegal": "Help and legal",

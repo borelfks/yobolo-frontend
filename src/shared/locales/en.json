@@ -121,7 +121,8 @@
     "folders": {
       "trainings": "My programmes",
       "institutions": "My institutions",
-      "compare": "To compare"
+      "compare": "To compare",
+      "offres": "My job offers"
     }
   },
   "status": {
@@ -334,7 +335,8 @@
       "importer": "Upload",
       "remplacer": "Replace",
       "voir": "View the document"
-    }
+    },
+    "choisir": "Choose"
   },
   "carte": {
     "titre": "Map: {{lieu}}",

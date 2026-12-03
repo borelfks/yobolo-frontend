@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, Heart, LayoutDashboard, LogOut, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
+import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, FileText, Heart, IdCard, LayoutDashboard, LogOut, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
 import { POUR_TOUS, useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
@@ -95,7 +95,7 @@ export function ClocheNotifications({ className }: { className?: string }) {
   )
 }
 
-type Entree = { icone: LucideIcon; cle: 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures'; vers: string }
+type Entree = { icone: LucideIcon; cle: 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures'; vers: string }
 
 /**
  * Le menu du compte du canevas (clic sur la photo) : photo, nom, rôle,
@@ -123,6 +123,8 @@ export function MenuCompte() {
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
       ]
     : [
+        { icone: IdCard, cle: 'profilPro', vers: ROUTES.profilPro() },
+        { icone: FileText, cle: 'mesCandidatures', vers: ROUTES.candidatures },
         { icone: Heart, cle: 'favoris', vers: ROUTES.favorites },
         { icone: SlidersVertical, cle: 'parametres', vers: ROUTES.parametres() },
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },

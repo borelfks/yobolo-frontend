@@ -18,6 +18,8 @@ import proFr from '@/modules/ecole/espace-pro/locales/fr.json'
 import proEn from '@/modules/ecole/espace-pro/locales/en.json'
 import entrepriseFr from '@/modules/emploi/espace-entreprise/locales/fr.json'
 import entrepriseEn from '@/modules/emploi/espace-entreprise/locales/en.json'
+import candidatFr from '@/modules/emploi/candidat/locales/fr.json'
+import candidatEn from '@/modules/emploi/candidat/locales/en.json'
 import accueilFr from '@/modules/communaute/accueil/locales/fr.json'
 import accueilEn from '@/modules/communaute/accueil/locales/en.json'
 import espaceFr from '@/modules/compte/mon-espace/locales/fr.json'
@@ -49,7 +51,7 @@ void i18next.use(initReactI18next).init({
   lng: langueInitiale(),
   fallbackLng: 'fr',
   defaultNS: 'common',
-  ns: ['common', 'layout', 'landing', 'auth', 'schools', 'driving-schools', 'reviews', 'favorites', 'pro', 'entreprise', 'accueil', 'espace', 'pages'],
+  ns: ['common', 'layout', 'landing', 'auth', 'schools', 'driving-schools', 'reviews', 'favorites', 'pro', 'entreprise', 'candidat', 'accueil', 'espace', 'pages'],
   resources: {
     fr: {
       common: commonFr,
@@ -62,6 +64,7 @@ void i18next.use(initReactI18next).init({
       favorites: favoritesFr,
       pro: proFr,
       entreprise: entrepriseFr,
+      candidat: candidatFr,
       accueil: accueilFr,
       espace: espaceFr,
       pages: pagesFr,
@@ -77,6 +80,7 @@ void i18next.use(initReactI18next).init({
       favorites: favoritesEn,
       pro: proEn,
       entreprise: entrepriseEn,
+      candidat: candidatEn,
       accueil: accueilEn,
       espace: espaceEn,
       pages: pagesEn,

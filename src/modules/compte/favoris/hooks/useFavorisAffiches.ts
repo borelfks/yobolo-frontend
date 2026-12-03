@@ -1,18 +1,19 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { data } from '@/data'
-import { useAutoEcoles, useDomainesExpertise, useEnregistrements, useEtablissements, useExperts, useFormations, usePermisCatalogue, usePublications } from '@/data/hooks'
+import { useAutoEcoles, useDomainesExpertise, useEnregistrements, useEtablissements, useExperts, useFormations, useOffresResumees, usePermisCatalogue, usePublications } from '@/data/hooks'
 import { ecoleUrl, formationUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useFavorites } from '@/shared/hooks/useFavorites'
 import type { ModeCours, PermisCode } from '@/shared/types'
 import { fcfa, num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
-import { dateRelative } from '@/shared/utils/dates'
+import { dateRelative, formaterDate } from '@/shared/utils/dates'
+import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 
-/** Les filtres de « Mes favoris » (canevas : 1. Tous les favoris, 2. Formations, 3. Établissements, 4. Publications). */
-export type FiltreFavoris = 'tous' | 'formations' | 'etablissements' | 'publications'
-export const FILTRES_FAVORIS: FiltreFavoris[] = ['tous', 'formations', 'etablissements', 'publications']
+/** Les filtres de « Mes favoris » (canevas : Tous les favoris, Formations, Établissements, Offres, Publications). */
+export type FiltreFavoris = 'tous' | 'formations' | 'etablissements' | 'offres' | 'publications'
+export const FILTRES_FAVORIS: FiltreFavoris[] = ['tous', 'formations', 'etablissements', 'offres', 'publications']
 
 type Genre = Exclude<FiltreFavoris, 'tous'>
 
@@ -24,6 +25,8 @@ export type FavoriAffiche = {
   dossier: string
   verifie: boolean
   image?: string
+  /** Sans photo : le nom dont les initiales font la vignette (une entreprise). */
+  logo?: string
   titre: string
   sous: string
   details: string
@@ -58,6 +61,8 @@ export function useFavorisAffiches() {
   const publications = usePublications()
   const experts = useExperts()
   const domaines = useDomainesExpertise()
+  const offres = useOffresResumees({ fermees: true })
+  const { contrat } = useLibellesEmploi()
 
   const dossier = (folder: string) => (folder === 'Mes formations' ? t('dossiers.formations') : folder === 'Mes établissements' ? t('dossiers.etablissements') : folder === 'À comparer' ? t('dossiers.comparer') : folder)
   const note = (n: number, avis: number) => (avis > 0 ? t('ligne.note', { note: num(n), count: avis }) : t('ligne.sansAvis'))
@@ -113,6 +118,22 @@ export function useFavorisAffiches() {
         action: t('ligne.voirEtablissement'),
         vers: ecoleUrl(e),
       })
+    } else if (fav.kind === 'offre') {
+      const o = offres.find((x) => x.id === fav.id)
+      if (!o) continue
+      lignes.push({
+        ...commun,
+        genre: 'offres',
+        badge: t('badges.offre'),
+        dossier: contrat(o),
+        verifie: false,
+        logo: o.entreprise.nom,
+        titre: o.titre,
+        sous: `${o.entreprise.nom} · ${o.ville}`,
+        details: o.etat === 'fermee' ? t('ligne.fermee') : t('ligne.jusquau', { date: formaterDate(o.dateLimite, 'moyenne') }),
+        action: t('ligne.voirOffre'),
+        vers: ROUTES.offre(o.id),
+      })
     } else {
       const a = autoEcoles.find((x) => x.id === fav.id)
       if (!a) continue
@@ -130,8 +151,9 @@ export function useFavorisAffiches() {
       })
     }
   }
-  // Les formations d'abord, puis les établissements (ordre du canevas).
-  lignes.sort((a, b) => Number(a.genre === 'etablissements') - Number(b.genre === 'etablissements'))
+  // Les formations d'abord, puis les établissements, puis les offres (ordre du canevas).
+  const rang = { formations: 0, etablissements: 1, offres: 2, publications: 3 } as const
+  lignes.sort((a, b) => rang[a.genre] - rang[b.genre])
 
   const retirerPublication = async (id: string) => {
     try {

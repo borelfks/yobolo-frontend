@@ -1,10 +1,11 @@
 import { useState, type ComponentProps, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CircleAlert, Eye, FileText, Upload, type LucideIcon } from 'lucide-react'
+import { ChevronDown, CircleAlert, Eye, FileText, Upload, type LucideIcon } from 'lucide-react'
 import { Button } from '@/shared/shadcn/button'
 import { Checkbox } from '@/shared/shadcn/checkbox'
 import { Input } from '@/shared/shadcn/input'
 import { Label } from '@/shared/shadcn/label'
+import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/shadcn/select'
 import { cn } from '@/shared/utils/cn'
 import { INDICATIF } from '@/shared/utils/telephone'
@@ -136,10 +137,11 @@ export function CaseACocher({ label, className, ...props }: ComponentProps<typeo
 const TONS = {
   info: 'border-primary-line bg-primary-soft text-primary-strong',
   succes: 'border-success-soft bg-success-soft text-success',
+  attention: 'border-warning-soft bg-warning-soft text-warning-strong',
   erreur: 'border-destructive-line bg-destructive-soft text-destructive-hover',
 } as const
 
-/** Un encadré de message : information (bleu), réussite (vert) ou erreur (rouge, annoncée). */
+/** Un encadré de message : information (bleu), réussite (vert), attention (ambre) ou erreur (rouge, annoncée). */
 export function Encadre({ ton, icone: Icone = CircleAlert, children, className }: { ton: keyof typeof TONS; icone?: LucideIcon; children: ReactNode; className?: string }) {
   return (
     <div role={ton === 'erreur' ? 'alert' : undefined} className={cn('flex items-start gap-2.5 rounded-sm border px-3.5 py-3 text-sm leading-normal', TONS[ton], className)}>
@@ -212,6 +214,59 @@ export function ListeDeroulante({
         ))}
       </SelectContent>
     </Select>
+  )
+}
+
+/**
+ * Une liste à choix multiples (canevas : « Villes souhaitées », « Mode de
+ * travail », « Langues ») : un champ comme une liste déroulante, qui montre les
+ * choix séparés par une virgule et ouvre des cases à cocher.
+ */
+export function ListeMultiple({
+  id,
+  valeurs,
+  onChange,
+  options,
+  placeholder,
+  invalide,
+}: {
+  id?: string
+  valeurs: string[]
+  onChange: (valeurs: string[]) => void
+  options: { value: string; label: string }[]
+  placeholder: string
+  invalide?: boolean
+}) {
+  const choisies = options.filter((o) => valeurs.includes(o.value))
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <button
+          id={id}
+          type="button"
+          aria-invalid={invalide || undefined}
+          aria-describedby={invalide && id ? `${id}-erreur` : undefined}
+          className={cn(
+            'flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-sm border border-input bg-card px-3 text-left text-ui font-medium text-foreground transition-colors outline-none focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive',
+            !choisies.length && 'font-normal text-subtle-foreground',
+          )}
+        >
+          <span className="truncate">{choisies.length ? choisies.map((o) => o.label).join(', ') : placeholder}</span>
+          <ChevronDown className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="max-h-72 w-(--radix-popover-trigger-width) overflow-y-auto p-1.5">
+        {options.map((o) => {
+          const coche = valeurs.includes(o.value)
+          return (
+            <label key={o.value} className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-sm px-2 py-1.5 text-sm text-foreground hover:bg-accent">
+              <Checkbox checked={coche} onCheckedChange={() => onChange(coche ? valeurs.filter((v) => v !== o.value) : [...valeurs, o.value])} />
+              {o.label}
+            </label>
+          )
+        })}
+      </PopoverContent>
+    </Popover>
   )
 }
 

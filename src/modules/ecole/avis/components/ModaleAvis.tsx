@@ -7,7 +7,7 @@ import { notifierEcole } from '@/shared/utils/notifications'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Champ } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/shadcn/dialog'
+import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { cn } from '@/shared/utils/cn'
 
@@ -77,47 +77,48 @@ export function ModaleAvis({ genre, id, nom, open, onClose }: { genre: 'etabliss
   }
 
   return (
-    <Dialog open={open} onOpenChange={(o) => !o && fermer()}>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto sm:max-w-[560px]">
-        <DialogHeader className="text-left">
-          <DialogTitle className="text-xl font-extrabold text-foreground">{t('donnerAvis.title')}</DialogTitle>
-          <DialogDescription>{nom}</DialogDescription>
-        </DialogHeader>
-        <p className="text-sm text-foreground-soft">{t('donnerAvis.intro')}</p>
-        <Champ id="avis-note" label={t('donnerAvis.noteGlobale')} requis erreur={erreurs.note}>
-          <SaisieEtoiles
-            grande
-            libelle={t('donnerAvis.noteGlobale')}
-            valeur={note}
-            onChange={(v) => {
-              setNote(v)
-              setErreurs((x) => ({ ...x, note: undefined }))
-            }}
-          />
-        </Champ>
-        <Champ id="avis-commentaire" label={t('donnerAvis.commentaire')} requis erreur={erreurs.texte} aide={t('donnerAvis.compteur', { n: texte.length })}>
-          <Textarea
-            id="avis-commentaire"
-            rows={4}
-            maxLength={500}
-            value={texte}
-            aria-invalid={Boolean(erreurs.texte)}
-            onChange={(ev) => {
-              setTexte(ev.target.value)
-              setErreurs((x) => ({ ...x, texte: undefined }))
-            }}
-            placeholder={ae ? t('donnerAvis.placeholder.autoEcole') : t('donnerAvis.placeholder.ecole')}
-          />
-        </Champ>
-        <DialogFooter className="gap-2">
+    <Fenetre
+      ouverte={open}
+      onFermer={fermer}
+      titre={t('donnerAvis.title')}
+      sousTitre={nom}
+      pied={
+        <>
           <Button variant="outline" onClick={fermer}>
             {t('donnerAvis.annuler')}
           </Button>
           <Button loading={envoi} onClick={() => void publier()}>
             {t('donnerAvis.publier')}
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </>
+      }
+    >
+      <p className="text-sm text-foreground-soft">{t('donnerAvis.intro')}</p>
+      <Champ id="avis-note" label={t('donnerAvis.noteGlobale')} requis erreur={erreurs.note}>
+        <SaisieEtoiles
+          grande
+          libelle={t('donnerAvis.noteGlobale')}
+          valeur={note}
+          onChange={(v) => {
+            setNote(v)
+            setErreurs((x) => ({ ...x, note: undefined }))
+          }}
+        />
+      </Champ>
+      <Champ id="avis-commentaire" label={t('donnerAvis.commentaire')} requis erreur={erreurs.texte} aide={t('donnerAvis.compteur', { n: texte.length })}>
+        <Textarea
+          id="avis-commentaire"
+          rows={4}
+          maxLength={500}
+          value={texte}
+          aria-invalid={Boolean(erreurs.texte)}
+          onChange={(ev) => {
+            setTexte(ev.target.value)
+            setErreurs((x) => ({ ...x, texte: undefined }))
+          }}
+          placeholder={ae ? t('donnerAvis.placeholder.autoEcole') : t('donnerAvis.placeholder.ecole')}
+        />
+      </Champ>
+    </Fenetre>
   )
 }

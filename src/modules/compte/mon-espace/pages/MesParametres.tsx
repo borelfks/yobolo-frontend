@@ -1,8 +1,8 @@
 import { Navigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { CadreMonCompte } from '@/modules/compte/mon-espace/components/CadreMonCompte'
-import { ChangerMotDePasse, ChoixLangueCompte, ReglagesNotifications, SuppressionCompte } from '@/modules/compte/mon-espace/components/ParametresCompte'
+import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
+import { ChangerMotDePasse, ChoixLangueCompte, ReglagesEmploi, ReglagesNotifications, SuppressionCompte } from '@/modules/compte/mon-espace/components/ParametresCompte'
 import { RUBRIQUES_PARAMETRES } from '@/modules/compte/mon-espace/espaceParametres'
 import { useAncre } from '@/modules/compte/mon-espace/hooks/useAncre'
 import { CarteCompte, EnTeteCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
@@ -10,7 +10,7 @@ import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * « Paramètres » d'une personne physique (canevas : 1. Toutes les rubriques,
- * 2. Confirmer la suppression du compte) : notifications, mot de passe,
+ * 2. Confirmer la suppression du compte) : notifications, emploi, mot de passe,
  * langue, suppression du compte, sur une seule page avec ses ancres.
  */
 export function MesParametres() {
@@ -29,6 +29,7 @@ export function MesParametres() {
         />
       </CarteCompte>
       <ReglagesNotifications />
+      <ReglagesEmploi />
       <ChangerMotDePasse />
       <ChoixLangueCompte />
       <SuppressionCompte />

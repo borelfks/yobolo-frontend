@@ -1,31 +1,24 @@
 {
   "titre": "Mes favoris",
-  "texte": "Retrouvez ici les formations et établissements que vous avez enregistrés.",
+  "texte": "Retrouvez ici les formations, établissements, offres et publications que vous avez enregistrés.",
   "toutSupprimer": "Tout supprimer",
   "retirer": "Retirer des favoris",
   "publicationRetiree": "Retirée de vos favoris",
   "echec": "Le changement n’a pas pu être enregistré. Réessayez.",
-  "compte": {
-    "menu": "Mon compte",
-    "role": "Personne physique",
-    "profil": "Mon profil",
-    "favoris": "Mes favoris",
-    "notifications": "Notifications",
-    "parametres": "Paramètres",
-    "deconnexion": "Se déconnecter"
-  },
   "filtres": {
     "titre": "Filtrer les favoris",
     "tous": "Tous les favoris ({{count}})",
     "formations": "Formations ({{count}})",
     "etablissements": "Établissements ({{count}})",
+    "offres": "Offres ({{count}})",
     "publications": "Publications ({{count}})"
   },
   "badges": {
     "formation": "Formation",
     "etablissement": "Établissement",
     "publication": "Publication",
-    "verifie": "Établissement vérifié"
+    "verifie": "Établissement vérifié",
+    "offre": "Offre d’emploi"
   },
   "dossiers": {
     "formations": "Mes formations",
@@ -51,7 +44,10 @@
     "publiee": "Publiée {{quand}}",
     "voirDetails": "Voir les détails",
     "voirEtablissement": "Voir l’établissement",
-    "lire": "Lire"
+    "lire": "Lire",
+    "voirOffre": "Voir l’offre",
+    "jusquau": "Jusqu’au {{date}}",
+    "fermee": "Offre fermée"
   },
   "vide": {
     "titre": "Aucun favori pour le moment",

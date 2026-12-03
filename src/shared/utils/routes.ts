@@ -25,7 +25,14 @@ export const ROUTES = {
   /** La recherche de la barre du haut : le fil de l'accueil connecté filtré sur « q ». */
   accueilRecherche: (q: string) => `/accueil?q=${encodeURIComponent(q)}`,
   consultation: '/consultation',
+  /** L'univers Emploi : la liste des offres pour une personne (l'espace entreprise pour une entreprise). */
   emploi: '/emploi',
+  /** La fiche d'une offre d'emploi, avec son onglet (« profil » : Profil recherché). */
+  offre: (id: string, tab?: string) => withTab(`/emploi/offres/${encodeURIComponent(id)}`, tab),
+  /** Les candidatures envoyées par une personne (menu du compte). */
+  candidatures: '/candidatures',
+  /** Le profil professionnel d'une personne, en deux onglets (« parcours » : Parcours, diplômes et CV). */
+  profilPro: (tab?: string) => withTab('/profil-professionnel', tab),
   /** Formations en ligne et bibliothèque (cartes de la landing) : pas encore réalisées. */
   courses: '/formations',
   library: '/bibliotheque',
@@ -120,6 +127,9 @@ export const ROUTE_PATTERNS = {
   espace: 'mon-espace/{-$tab}',
   notifications: 'notifications',
   profil: 'profil',
+  offre: 'emploi/offres/$id/{-$tab}',
+  candidatures: 'candidatures',
+  profilPro: 'profil-professionnel/{-$tab}',
   parametres: 'parametres',
   espacePreinscription: 'mon-espace/preinscriptions/$id',
   espaceInscription: 'mon-espace/auto-ecole/$id',

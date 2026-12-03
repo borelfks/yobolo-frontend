@@ -1,0 +1,150 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { BriefcaseBusiness } from 'lucide-react'
+import { toast } from 'sonner'
+import { data } from '@/data'
+import { useCandidaturesCompte, useOffresResumees } from '@/data/hooks'
+import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
+import { AstuceCompte, CarteCompte, EnTeteCompte, LigneCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
+import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
+import { EmptyState } from '@/shared/blocs/Etats'
+import { SkeletonList, SkeletonZone } from '@/shared/blocs/Squelettes'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
+import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
+import { Badge } from '@/shared/shadcn/badge'
+import { Button } from '@/shared/shadcn/button'
+import type { Candidature, StatutCandidature } from '@/shared/types'
+import { Lien } from '@/shared/ui/Lien'
+import { dateRelative } from '@/shared/utils/dates'
+import { STATUTS_CANDIDATURE } from '@/shared/utils/emploi'
+import { ROUTES } from '@/shared/utils/routes'
+
+type Filtre = 'toutes' | StatutCandidature
+const FILTRES: Filtre[] = ['toutes', ...STATUTS_CANDIDATURE]
+/** Le badge d'une candidature, vue par la personne : Envoyée (bleu), Retenue (vert), Non retenue (gris). */
+const TON = { nouvelle: 'blue', retenue: 'green', refusee: 'gray' } as const satisfies Record<StatutCandidature, string>
+
+/**
+ * « Mes candidatures » (canevas, menu du compte) : la page « Mes favoris »,
+ * avec les candidatures envoyées. Le filtre est dans l'adresse
+ * (`/candidatures?statut=retenue`). Une candidature en cours d'examen peut être retirée.
+ */
+export function MesCandidatures() {
+  return (
+    <CadreMonCompte page="candidatures">
+      <ChargementDonnees
+        fallback={
+          <SkeletonZone>
+            <SkeletonList rows={3} />
+          </SkeletonZone>
+        }
+      >
+        <ListeCandidatures />
+      </ChargementDonnees>
+    </CadreMonCompte>
+  )
+}
+
+function ListeCandidatures() {
+  const { t } = useTranslation('candidat')
+  const { t: tc } = useTranslation()
+  const { account } = useSession()
+  const [parametres] = useParametresRecherche()
+  const { contrat } = useLibellesEmploi()
+  const candidatures = useCandidaturesCompte(account?.id)
+  const offres = useOffresResumees({ fermees: true })
+  const [aRetirer, setARetirer] = useState<Candidature | null>(null)
+  const filtre: Filtre = FILTRES.find((f) => f === parametres.get('statut')) ?? 'toutes'
+  const nombre = (f: Filtre) => candidatures.filter((c) => f === 'toutes' || c.statut === f).length
+  const affichees = candidatures.filter((c) => filtre === 'toutes' || c.statut === filtre)
+  const offreDe = (c: Candidature) => offres.find((o) => o.id === c.offreId)
+
+  const retirer = async () => {
+    if (!aRetirer) return
+    try {
+      await data.remove('candidatures', aRetirer.id)
+      toast(t('candidatures.retiree'))
+    } catch (e) {
+      console.error(e)
+      toast.error(t('echec'))
+    }
+    setARetirer(null)
+  }
+
+  const etat = (c: Candidature) => (c.statut === 'refusee' ? (c.motif ? t('candidatures.etat.refusee', { motif: c.motif }) : t('candidatures.etat.refuseeSansMotif')) : t(`candidatures.etat.${c.statut}`))
+
+  return (
+    <CarteCompte>
+      <EnTeteCompte titre={t('candidatures.titre')} texte={t('candidatures.texte')} />
+      <PucesCompte
+        titre={t('candidatures.filtresAria')}
+        puces={FILTRES.map((f) => ({ cle: f, vers: f === 'toutes' ? ROUTES.candidatures : `${ROUTES.candidatures}?statut=${f}`, libelle: t(`candidatures.filtres.${f}`, { count: nombre(f) }), actif: f === filtre }))}
+      />
+      {affichees.length > 0 ? (
+        <div>
+          {affichees.map((c) => {
+            const o = offreDe(c)
+            const envoyee = c.profilVerifie ? t('candidatures.envoyeeVerifie', { quand: dateRelative(c.le) }) : t('candidatures.envoyee', { quand: dateRelative(c.le) })
+            return (
+              <LigneCompte
+                key={c.id}
+                image={o && <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} className="size-full text-2xl" />}
+                badges={
+                  <>
+                    <Badge variant={TON[c.statut]}>{tc(`emploi.candidaturesCandidat.${c.statut}`)}</Badge>
+                    {o && <Badge variant="gray">{contrat(o)}</Badge>}
+                  </>
+                }
+                titre={o?.titre ?? '—'}
+                sous={o ? `${o.entreprise.nom} · ${o.ville}` : undefined}
+                details={`${envoyee} · ${etat(c)}`}
+                actions={
+                  <>
+                    {o && (
+                      <Button asChild variant="secondary" size="md">
+                        <Lien to={ROUTES.offre(o.id)}>{t('candidatures.voirOffre')}</Lien>
+                      </Button>
+                    )}
+                    {c.statut === 'nouvelle' && (
+                      <Button variant="outline" size="md" onClick={() => setARetirer(c)}>
+                        {t('candidatures.retirer')}
+                      </Button>
+                    )}
+                  </>
+                }
+              />
+            )
+          })}
+        </div>
+      ) : (
+        <EmptyState
+          icone={BriefcaseBusiness}
+          titre={t('candidatures.vide.titre')}
+          texte={t('candidatures.vide.texte')}
+          action={
+            <Button asChild>
+              <Lien to={ROUTES.emploi}>{t('candidatures.vide.action')}</Lien>
+            </Button>
+          }
+          className="rounded-none border-x-0 border-b-0 bg-transparent px-4 py-8"
+        />
+      )}
+      <AstuceCompte titre={t('candidatures.astuce.titre')} texte={t('candidatures.astuce.texte')} />
+      <AlertDialog open={!!aRetirer} onOpenChange={(o) => !o && setARetirer(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('candidatures.confirmer.titre')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('candidatures.confirmer.texte', { offre: aRetirer ? (offreDe(aRetirer)?.titre ?? '') : '' })}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('candidatures.confirmer.annuler')}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => void retirer()}>{t('candidatures.confirmer.retirer')}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </CarteCompte>
+  )
+}

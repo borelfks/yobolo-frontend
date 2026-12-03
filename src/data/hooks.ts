@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { addDays, format, isSameDay, startOfDay, subDays } from 'date-fns'
-import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Etablissement, Evenement, Formation, InscriptionAutoEcole, PermisCode, ProvenanceVisite, TypeSlug } from '@/shared/types'
+import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Entreprise, Etablissement, Evenement, Formation, InscriptionAutoEcole, Offre, PermisCode, ProvenanceVisite, TypeSlug } from '@/shared/types'
+import { etatOffre, type EtatOffre } from '@/shared/utils/emploi'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
 import { POUR_TOUS, useCollection, type Collections } from './index'
 
@@ -571,6 +573,28 @@ export function useOffresPubliees() {
   return useVisibles('offres')
     .filter((o) => ouvertes.has(o.entrepriseId))
     .sort((a, b) => b.le.localeCompare(a.le))
+}
+
+/** Une offre prête à afficher : l'offre, son entreprise, le nom de son domaine et son état du jour. */
+export type OffreResumee = Offre & { entreprise: Entreprise; domaineNom: string; etat: EtatOffre }
+
+/**
+ * Les offres que voit une personne (liste, fiche, favoris, candidatures),
+ * avec leur entreprise et leur état du jour (`fermees` : aussi celles dont la
+ * date limite est passée ou que l'entreprise a fermées).
+ */
+export function useOffresResumees({ fermees = false } = {}): OffreResumee[] {
+  const offres = useOffresPubliees()
+  const entreprises = useCollection('entreprises')
+  const domaines = useCollection('domainesExpertise')
+  const [aujourdhui] = useState(() => new Date())
+  return offres.flatMap((o) => {
+    const entreprise = entreprises.find((e) => e.id === o.entrepriseId)
+    if (!entreprise) return []
+    const etat = etatOffre(o, aujourdhui)
+    if (!fermees && etat === 'fermee') return []
+    return [{ ...o, entreprise, domaineNom: domaines.find((d) => d.id === entreprise.domaine)?.nom ?? '', etat }]
+  })
 }
 
 /** Le profil professionnel d'un compte (table `profilsPro`), s'il en a un. */

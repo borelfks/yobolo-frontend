@@ -114,8 +114,8 @@ export function passeFiltres<F extends string>(valeurs: (filtre: F) => string[],
   return filtres.every((f) => f === sauf || selection[f].length === 0 || selection[f].some((v) => valeurs(f).includes(v)))
 }
 
-/** Les options d'un filtre : toutes ses valeurs, avec le nombre d'écoles qui passent les autres filtres. */
-export function optionsDuFiltre<F extends string>(liste: EcoleResumee[], filtre: F, valeurs: (e: EcoleResumee, f: F) => string[], passe: (e: EcoleResumee) => boolean) {
+/** Les options d'un filtre : toutes ses valeurs, avec le nombre d'éléments (écoles, offres) qui passent les autres filtres. */
+export function optionsDuFiltre<T, F extends string>(liste: T[], filtre: F, valeurs: (e: T, f: F) => string[], passe: (e: T) => boolean) {
   const nombres = new Map<string, number>()
   for (const e of liste.filter(passe)) for (const v of new Set(valeurs(e, filtre))) nombres.set(v, (nombres.get(v) ?? 0) + 1)
   const toutes = [...new Set(liste.flatMap((e) => valeurs(e, filtre)))]

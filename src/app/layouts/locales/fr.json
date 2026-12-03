@@ -96,7 +96,9 @@
     "profilEntreprise": "Profil de l’entreprise",
     "espaceEntreprise": "Mon espace entreprise",
     "offres": "Offres d’emploi",
-    "candidatures": "Candidatures"
+    "candidatures": "Candidatures",
+    "profilPro": "Profil professionnel",
+    "mesCandidatures": "Mes candidatures"
   },
   "pied": {
     "aideLegal": "Aide et légal",

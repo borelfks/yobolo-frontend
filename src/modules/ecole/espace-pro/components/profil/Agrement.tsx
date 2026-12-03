@@ -13,7 +13,7 @@ import { Input } from '@/shared/shadcn/input'
 import { Champ, PieceAJoindre } from '@/shared/blocs/Formulaire'
 import { ListeAccords } from '@/shared/forms/Accords'
 import { accordEnSaisie, accordVide, accordVierge, enregistrerAccord, erreursAccord, etatAccord, NATURES, schemaAccord, supprimerAccord, type AccordSaisi } from '@/shared/utils/accords'
-import { lireFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { joindreFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import type { AccordEtablissement, NatureAccord } from '@/shared/types'
 import { CartePro } from '@/shared/blocs/BlocsPro'
 
@@ -85,7 +85,7 @@ export function Agrement({ niu, changerNiu, erreurNiu, ref }: { niu: string; cha
   // Certificat du NIU : enregistré tout de suite, il remplace le précédent.
   const documentNiu = async (f: File) => {
     if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('tropLourd'))
-    const fichier = await data.create('fichiers', { nom: f.name, type: f.type, taille: f.size, dataUrl: await lireFichier(f) }, 'fichier')
+    const fichier = await joindreFichier(f)
     const champs = { nom: f.name, taille: tailleFichier(f.size), fichierId: fichier.id }
     if (certificat) {
       await data.update('piecesEtablissement', certificat.id, champs)

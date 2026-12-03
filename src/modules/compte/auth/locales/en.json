@@ -255,5 +255,16 @@
       "motDePasse": "The password must have at least 8 characters.",
       "different": "The passwords do not match."
     }
+  },
+  "compte": {
+    "menu": "My account",
+    "role": "Individual",
+    "profil": "My profile",
+    "profilPro": "Professional profile",
+    "candidatures": "My applications",
+    "favoris": "My favourites",
+    "notifications": "Notifications",
+    "parametres": "Settings",
+    "deconnexion": "Sign out"
   }
 }

@@ -2,6 +2,7 @@ import { createRoute, type RouteComponent } from '@tanstack/react-router'
 import { PublicLayout } from '@/app/layouts/PublicLayout'
 import { ROUTES, ROUTE_PATTERNS as P } from '@/shared/utils/routes'
 import { GardeConnexion } from './GardeConnexion'
+import { GardeEmploi } from './GardeEmploi'
 import { GardeListing } from './GardeListing'
 import {
   Accueil,
@@ -14,11 +15,15 @@ import {
   Favoris,
   FormationDetail,
   HorsPerimetre,
+  MesCandidatures,
   MesNotifications,
   MesParametres,
   MonProfil,
   NotFound,
+  OffreEmploi,
+  OffresEmploi,
   PermisDetail,
+  ProfilProfessionnel,
   PublicationLue,
   TypeListing,
 } from './pages'
@@ -35,18 +40,28 @@ const cadre = createRoute({
   ),
 })
 
-/** Une page du cadre public ; `garde` : une école connectée est renvoyée vers son espace (GardeListing). */
-const page = (path: string, Page: RouteComponent, garde = false) =>
+/**
+ * Une page du cadre public ; `garde` : une école connectée est renvoyée vers son espace (GardeListing) ;
+ * `emploi` : une page de l'Emploi d'une personne (GardeEmploi).
+ */
+const page = (path: string, Page: RouteComponent, garde: boolean | 'emploi' = false) =>
   createRoute({
     getParentRoute: () => cadre,
     path,
-    component: garde
-      ? () => (
-          <GardeListing>
-            <Page />
-          </GardeListing>
-        )
-      : Page,
+    component:
+      garde === 'emploi'
+        ? () => (
+            <GardeEmploi>
+              <Page />
+            </GardeEmploi>
+          )
+        : garde
+          ? () => (
+              <GardeListing>
+                <Page />
+              </GardeListing>
+            )
+          : Page,
   })
 
 export const routesPubliques = cadre.addChildren([
@@ -64,7 +79,10 @@ export const routesPubliques = cadre.addChildren([
   page(P.school, EcoleProfil),
   page(P.schoolType, TypeListing, true),
   page(ROUTES.consultation, HorsPerimetre),
-  page(ROUTES.emploi, HorsPerimetre),
+  page(ROUTES.emploi, OffresEmploi, 'emploi'),
+  page(P.offre, OffreEmploi, 'emploi'),
+  page(P.candidatures, MesCandidatures, 'emploi'),
+  page(P.profilPro, ProfilProfessionnel, 'emploi'),
   page(ROUTES.courses, HorsPerimetre),
   page(ROUTES.library, HorsPerimetre),
   page(ROUTES.help, Aide),

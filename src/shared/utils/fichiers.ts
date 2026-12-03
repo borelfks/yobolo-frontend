@@ -1,3 +1,5 @@
+import { data } from '@/data'
+
 /**
  * Fichiers choisis par l'utilisateur (photos, logos, documents) : sans serveur,
  * ils sont enregistrés dans la base sous forme de « data URL » (le fichier
@@ -33,4 +35,9 @@ export function telecharger(dataUrl: string, nom: string) {
 export function tailleFichier(octets: number) {
   if (octets < 1024 * 1024) return `${Math.max(1, Math.round(octets / 1024))} Ko`
   return `${(octets / 1024 / 1024).toFixed(1).replace('.', ',')} Mo`
+}
+
+/** Enregistre un fichier choisi dans la base (table `fichiers`) et renvoie sa ligne. */
+export async function joindreFichier(f: File) {
+  return data.create('fichiers', { nom: f.name, type: f.type, taille: f.size, dataUrl: await lireFichier(f) }, 'fichier')
 }

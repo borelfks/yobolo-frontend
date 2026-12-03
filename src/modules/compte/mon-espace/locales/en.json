@@ -284,22 +284,39 @@
     "ancres": {
       "titre": "Settings sections",
       "notifications": "Notifications",
+      "emploi": "Jobs",
       "motDePasse": "Password",
       "langue": "Language",
       "suppression": "Delete my account"
+    },
+    "emploi": {
+      "titre": "Jobs",
+      "texte": "What companies see about you.",
+      "enregistre": "Setting saved",
+      "sansProfil": "These settings apply to your professional profile.",
+      "remplir": "Fill in my professional profile",
+      "reglages": {
+        "profil": {
+          "titre": "Profile visible to companies",
+          "texte": "Your validated professional profile appears in their talent search."
+        },
+        "salaire": {
+          "titre": "Show my expected salary",
+          "texte": "Otherwise it stays hidden on your talent page."
+        },
+        "ageNationalite": {
+          "titre": "Show my age and nationality",
+          "texte": "Taken from My profile."
+        },
+        "whatsapp": {
+          "titre": "Be contacted on WhatsApp",
+          "texte": "The WhatsApp button appears on your talent page."
+        }
+      }
     }
   },
   "pages": {
     "profil": "My profile",
     "parametres": "Settings"
-  },
-  "compte": {
-    "menu": "My account",
-    "role": "Individual",
-    "profil": "My profile",
-    "favoris": "My favourites",
-    "notifications": "Notifications",
-    "parametres": "Settings",
-    "deconnexion": "Sign out"
   }
 }

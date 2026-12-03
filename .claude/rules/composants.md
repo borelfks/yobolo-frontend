@@ -36,12 +36,13 @@
 | Bandeau hors connexion | `BandeauHorsLigne` (déjà posé) |
 | Logo | `MarqueYibolo` : **exactement le logo de la landing** (carré bleu 24 px, « Yibolo » en Geist, devise « Apprendre · Évoluer · Réussir » dessous à partir de `sm` ; `surFonce` sur fond sombre, `suffixe` pour un badge), `SymboleYibolo` (`Marque.tsx`, jetons `marque`). Le même dans yibolo-admin ; seule la landing gelée garde sa copie `LandingLogo` |
 | Cadre de connexion (formulaire à gauche, photo à droite ; front et admin) | `CadreConnexion` (`logo`, `retour` facultatif, `photo`, `titre`, `points`) |
-| Pages de compte (menu de 240 px, puces sur téléphone) | `CadreCompte`, `CarteCompte` (`danger`), `EnTeteCompte`, `PucesCompte` (`CadreCompte.tsx`) |
+| Pages de compte (menu de 240 px, puces sur téléphone) | `CadreCompte`, `CarteCompte` (`danger`), `EnTeteCompte`, `PucesCompte`, ligne d'une liste `LigneCompte` (favori, candidature), astuce `AstuceCompte` (`CadreCompte.tsx`) ; le menu « Mon compte » d'une personne : `CadreMonCompte` (`modules/compte/auth/components/`) |
 | Photos et vidéos en grand | `VisionneuseMedias` (`Visionneuse.tsx`) |
 | Carte d'un quartier (Google Maps intégré, sans clé) | `CarteLieu` (`CarteLieu.tsx`, propre au front) : profil › Coordonnées et page publique (Contact & localisation) |
 | Langue | `ChoixLangue` (`auth` : écrans de connexion ; `compact` : globe seul) |
 | Champ de formulaire | `Champ` (libellé, astérisque, « (facultatif) », aide ou erreur), `ChampTexte` (48 px), `ChampTelephone` (case « +237 » qui ne s'ouvre pas, puis le numéro ; `taille` lg/md), `Indicatif` (la case seule), `ChampMotDePasse` (Afficher / Masquer), `JaugeMotDePasse`, `CaseACocher`, `ListeDeroulante` (`Formulaire.tsx`) |
-| Message dans un formulaire · étapes · pièce à joindre | `Encadre` (`info`, `succes`, `erreur`) · `BarreEtapes` · `PieceAJoindre` (`Formulaire.tsx`) |
+| Message dans un formulaire · étapes · pièce à joindre | `Encadre` (`info`, `succes`, `attention`, `erreur`) · `BarreEtapes` · `PieceAJoindre` (`Formulaire.tsx`) ; liste à choix multiples : `ListeMultiple` |
+| Fenêtre d'un formulaire court (560 px, titre, sous-titre, boutons en pied) | `Fenetre` (`Fenetre.tsx`) : « Donner mon avis », « Postuler », diplôme, expérience |
 | Conseil (encadré bleu pâle, titre facultatif) · pied d'un formulaire (boutons à droite, bande blanche sur téléphone) | `Conseil` · `PiedFormulaire` (`Formulaire.tsx`) |
 | Cadre d'un espace de gestion (école, entreprise) · haut et rubriques de son menu | `CadrePro` (`app/layouts/CadrePro.tsx`) · `EnteteMenuPro`, `NavPro` (`MenuPro.tsx`) |
 | Cartes et en-tête de l'espace pro et de l'espace entreprise | `CartePro`, `EntetePro` (`racine` : début du fil), `BandeauChiffres`, `MenuPlus`, `ListeLibre`, `SquelettePro`, `BoutonFichier` (`shared/blocs/BlocsPro.tsx`) ; tableau de bord : `CarteAFaire`, `CarteCompletude`, `ActionsRapides` (`shared/blocs/BlocsTableau.tsx`) |
@@ -54,7 +55,7 @@
 | Favoris · note courte · « Établissement vérifié » · puces à choix unique | `CoeurFavori`, `BoutonFavori` · `NoteCourte` · `MentionVerifie` · `RangeePuces` (`Bases.tsx`) |
 | En-tête de fiche (couverture, logo, onglets) · grille fiche + colonne · partager | `EnteteFiche` · `GrilleFiche` · `BoutonPartager` (`fiche/Fiche.tsx`) |
 | Galerie | `TuileAlbum` (un album : couverture, nom, nombre), `TuilePhoto`, `TuileVideo` (`fiche/Fiche.tsx`) |
-| Listes (IPES, CFP, Autres, auto-écoles) | `EnteteListe`, `RangeePilules`, `FiltreListe`, `FiltreBascule`, `BarreResultats`, `MenuTri`, `PaginationListe` (`liste/`), `VignetteEcole`, `GrilleVignettes` (`Vignette.tsx`) |
+| Listes (IPES, CFP, Autres, auto-écoles, offres d'emploi) | `EnteteListe` (`pilules` : celles d'une autre liste), `RangeePilules`, `RechercheListe`, `FiltreListe`, `FiltreBascule`, `BarreResultats`, `MenuTri`, `PaginationListe` (`liste/`), `VignetteEcole`, `GrilleVignettes` (`Vignette.tsx`) |
 | Avis (`modules/ecole/avis/components/`) | `ResumeAvis`, `ArticleAvis`, `ActionAvis`, `ReponseAvis`, `AucunAvis`, `Etoiles`, fenêtre `ModaleAvis` ; Utile · Partager · Signaler : `ActionsAvis` et la fenêtre `FenetreSignalement` (`ActionsAvis.tsx`) |
 
 Une auto-école ou un permis réutilise ces composants (`EnteteFiche`, `GrilleFiche`, `RangeePuces`…) plutôt que d'en recopier.

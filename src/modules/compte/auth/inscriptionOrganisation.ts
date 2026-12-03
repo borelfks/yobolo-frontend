@@ -1,7 +1,7 @@
 import { data } from '@/data'
 import type { Compte } from '@/shared/types'
 import { enregistrerAccord, NATURES, type AccordSaisi } from '@/shared/utils/accords'
-import { lireFichier, tailleFichier } from '@/shared/utils/fichiers'
+import { joindreFichier, tailleFichier } from '@/shared/utils/fichiers'
 
 /*
  * La dernière étape de l'inscription d'une organisation (« Documents ») :
@@ -15,7 +15,7 @@ export type DocumentsEcoleSaisis = { creation: AccordSaisi[]; ouverture: AccordS
 export type DocumentsEntrepriseSaisis = { rccm: string; dateRccm: string; extrait: File; niu: string; certificat: File }
 
 /** Un fichier joint, enregistré dans la table `fichiers` : son identifiant. */
-const joindre = async (f: File) => (await data.create('fichiers', { nom: f.name, type: f.type, taille: f.size, dataUrl: await lireFichier(f) }, 'fichier')).id
+const joindre = async (f: File) => (await joindreFichier(f)).id
 
 /** L'école est enregistrée (sans validation) avec ses accords et son certificat du NIU. */
 export async function creerEtablissement(brouillon: Compte, documents: DocumentsEcoleSaisis): Promise<Compte> {

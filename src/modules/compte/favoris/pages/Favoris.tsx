@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Navigate } from '@tanstack/react-router'
 import { Heart } from 'lucide-react'
-import { CadreFavoris } from '@/modules/compte/favoris/components/CadreFavoris'
+import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { AstuceFavoris, LigneFavori } from '@/modules/compte/favoris/components/LigneFavori'
 import { FILTRES_FAVORIS, useFavorisAffiches, type FiltreFavoris } from '@/modules/compte/favoris/hooks/useFavorisAffiches'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -25,7 +25,7 @@ export function Favoris() {
   // Pas de favoris pour un compte école (décision du 2026-11-25) : il retourne à l'accueil.
   if (account.role !== 'utilisateur') return <Navigate to={ROUTES.accueil} replace />
   return (
-    <CadreFavoris>
+    <CadreMonCompte page="favoris">
       <ChargementDonnees
         fallback={
           <SkeletonZone>
@@ -35,7 +35,7 @@ export function Favoris() {
       >
         <ListeFavoris />
       </ChargementDonnees>
-    </CadreFavoris>
+    </CadreMonCompte>
   )
 }
 

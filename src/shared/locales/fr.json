@@ -121,7 +121,8 @@
     "folders": {
       "trainings": "Mes formations",
       "institutions": "Mes établissements",
-      "compare": "À comparer"
+      "compare": "À comparer",
+      "offres": "Mes offres"
     }
   },
   "status": {
@@ -334,7 +335,8 @@
       "importer": "Importer",
       "remplacer": "Remplacer",
       "voir": "Voir le document"
-    }
+    },
+    "choisir": "Choisir"
   },
   "carte": {
     "titre": "Carte : {{lieu}}",

@@ -38,7 +38,7 @@ import { ROUTES } from '@/shared/utils/routes'
 import { notifier } from '@/shared/utils/notifications'
 import { lienWhatsApp, ouvrir } from '@/shared/utils/liens'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { lireFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import { dateDesDonnees } from '@/shared/utils/dates'
 
 const card = 'rounded-2xl border border-line bg-white shadow-[0_2px_10px_rgba(15,29,61,0.06)]'
@@ -80,7 +80,7 @@ export function Preinscription() {
   const [fichierIds, setFichierIds] = useState<Record<string, string>>({})
   const joindre = async (piece: string, fichier: File) => {
     if (fichier.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('preinscription.step3.tooBig'))
-    const f = await data.create('fichiers', { nom: fichier.name, type: fichier.type, taille: fichier.size, dataUrl: await lireFichier(fichier) }, 'fichier')
+    const f = await joindreFichier(fichier)
     setFiles((x) => ({ ...x, [piece]: fichier.name }))
     setFichierIds((x) => ({ ...x, [piece]: f.id }))
   }

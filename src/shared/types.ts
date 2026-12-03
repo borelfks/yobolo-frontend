@@ -203,7 +203,7 @@ export type InscriptionDraft = {
 /* --- Favoris --------------------------------------------------------------- */
 
 /** Un favori : une formation, un établissement, une auto-école ou un permis. */
-export type FavoriteKind = 'formation' | 'etablissement' | 'auto-ecole' | 'permis'
+export type FavoriteKind = 'formation' | 'etablissement' | 'auto-ecole' | 'permis' | 'offre'
 
 export type Favorite = { id: string; kind: FavoriteKind; folder: string; /** Vignette propre au favori (sinon l'image de l'élément). */ vignette?: string }
 

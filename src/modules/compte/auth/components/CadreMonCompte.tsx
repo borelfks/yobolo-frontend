@@ -1,0 +1,49 @@
+import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from '@tanstack/react-router'
+import { useNotificationsCompte } from '@/data/hooks'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { CadreCompte } from '@/shared/blocs/CadreCompte'
+import { ROUTES } from '@/shared/utils/routes'
+
+/** Les pages du menu « Mon compte » d'une personne, dans l'ordre du canevas. */
+export type PageMonCompte = 'profil' | 'profilPro' | 'candidatures' | 'favoris' | 'notifications' | 'parametres'
+
+/**
+ * Le cadre « Mon compte » d'une personne physique (canevas : Mon profil,
+ * Profil professionnel, Mes candidatures, Mes favoris, Notifications,
+ * Paramètres) : le bloc `CadreCompte`, rempli avec le compte connecté, son
+ * menu (le nombre de notifications non lues sur « Notifications ») et
+ * « Se déconnecter ». Un seul cadre pour toutes ces pages.
+ */
+export function CadreMonCompte({ page, children }: { page: PageMonCompte; children: ReactNode }) {
+  const { t } = useTranslation('auth', { keyPrefix: 'compte' })
+  const { account, signOut } = useSession()
+  const navigate = useNavigate()
+  const nonLues = useNotificationsCompte(account?.id).filter((n) => !n.lu).length
+  if (!account) return null
+  const liens: { cle: PageMonCompte; vers: string }[] = [
+    { cle: 'profil', vers: ROUTES.profil },
+    { cle: 'profilPro', vers: ROUTES.profilPro() },
+    { cle: 'candidatures', vers: ROUTES.candidatures },
+    { cle: 'favoris', vers: ROUTES.favorites },
+    { cle: 'notifications', vers: ROUTES.notifications },
+    { cle: 'parametres', vers: ROUTES.parametres() },
+  ]
+  return (
+    <CadreCompte
+      compte={{ nom: account.name, photo: account.avatar || undefined, role: account.ville ? `${t('role')} · ${account.ville}` : t('role') }}
+      titreMenu={t('menu')}
+      liens={liens.map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
+      sortie={{
+        libelle: t('deconnexion'),
+        onClick: () => {
+          signOut()
+          void navigate({ href: ROUTES.signIn })
+        },
+      }}
+    >
+      {children}
+    </CadreCompte>
+  )
+}

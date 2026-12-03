@@ -128,3 +128,34 @@ export function PucesCompte({ puces, titre }: { puces: { cle: string; vers: stri
     </nav>
   )
 }
+
+/**
+ * Une ligne d'une page « Mon compte » (canevas : Mes favoris, Mes candidatures) :
+ * vignette (photo, ou un bloc donné comme un logo), badges, titre, deux lignes
+ * d'appoint, puis ses boutons.
+ */
+export function LigneCompte({ image, badges, titre, sous, details, actions }: { image?: string | ReactNode; badges: ReactNode; titre: string; sous?: string; details?: ReactNode; actions: ReactNode }) {
+  const vignette = 'h-[150px] w-full rounded-md lg:h-[100px] lg:w-[140px] lg:flex-none'
+  return (
+    <article className="flex flex-wrap gap-3.5 border-t border-border py-4">
+      {typeof image === 'string' ? <img src={image} alt="" className={cn(vignette, 'object-cover')} /> : image ? <span className={cn(vignette, 'overflow-hidden')}>{image}</span> : <span className={cn(vignette, 'bg-secondary')} aria-hidden />}
+      <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-1">
+        <span className="flex flex-wrap gap-1.5">{badges}</span>
+        <b className="text-base leading-snug">{titre}</b>
+        {sous && <span className="text-meta text-muted-foreground">{sous}</span>}
+        {details && <span className="text-meta text-foreground-soft">{details}</span>}
+        <span className="mt-1.5 flex flex-wrap gap-2">{actions}</span>
+      </div>
+    </article>
+  )
+}
+
+/** L'astuce sous une liste « Mon compte », sur fond bleu pâle : un mot en gras, puis le conseil. */
+export function AstuceCompte({ titre, texte }: { titre: string; texte: string }) {
+  return (
+    <p className="flex gap-2.5 rounded-md bg-primary-soft px-3.5 py-3 text-sm text-primary-strong">
+      <b>{titre}</b>
+      <span>{texte}</span>
+    </p>
+  )
+}

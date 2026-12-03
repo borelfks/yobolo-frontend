@@ -73,3 +73,8 @@ export function correspondance(o: Offre, p: ProfilPro) {
     competences: { trouvees: o.competences.length - manquantes.length, total: o.competences.length, manquantes },
   }
 }
+
+/** Une pièce qu'une offre demande au candidat. */
+export type PieceDemandee = 'cv' | 'lettre' | 'diplomes'
+/** Les pièces demandées par une offre, dans l'ordre : le CV toujours, puis la lettre de motivation et les diplômes / certifications si l'entreprise les demande. */
+export const piecesDemandees = (o: Pick<Offre, 'lettre' | 'diplomes'>): PieceDemandee[] => ['cv', ...(o.lettre ? (['lettre'] as const) : []), ...(o.diplomes ? (['diplomes'] as const) : [])]

@@ -26,8 +26,8 @@ export function Fait({ libelle, valeur, icone, className }: { libelle?: string; 
   )
 }
 
-/** L'établissement d'une formation : logo, nom, type et lieu. */
-export function EtablissementDeFormation({ e, infos, taille = 'sm' }: { e: Etablissement; infos: string; taille?: 'sm' | 'md' }) {
+/** L'établissement d'une formation (ou l'entreprise d'une offre) : logo, nom, type et lieu. */
+export function EtablissementDeFormation({ e, infos, taille = 'sm' }: { e: Pick<Etablissement, 'nom' | 'logo' | 'vignette'>; infos: string; taille?: 'sm' | 'md' }) {
   return (
     <span className="flex items-center gap-2.5">
       <LogoEcole src={e.logo ?? e.vignette} nom={e.nom} className={cn('flex-none rounded-md border border-border text-xs', taille === 'sm' ? 'size-10' : 'size-12')} />

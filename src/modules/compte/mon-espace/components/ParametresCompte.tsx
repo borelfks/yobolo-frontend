@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { data } from '@/data'
+import { useProfilPro } from '@/data/hooks'
 import { LANGUES, langueActive } from '@/i18n'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CarteCompte } from '@/shared/blocs/CadreCompte'
@@ -14,6 +15,7 @@ import { Button } from '@/shared/shadcn/button'
 import { Switch } from '@/shared/shadcn/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { SujetNotification } from '@/shared/types'
+import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { protegerMotDePasse, verifierMotDePasse } from '@/shared/utils/motDePasse'
 import { CANAUX_NOTIFICATION, preferenceDe, SUJETS_NOTIFICATION, type CanalNotification } from '@/shared/utils/notifications'
@@ -92,6 +94,61 @@ export function ReglagesNotifications() {
         <span>{t('parametres.notifications.smsA', { numero: account.telephone })}</span>
         <span>{aUnEmail ? t('parametres.notifications.emailA', { email: account.identifiant }) : t('parametres.notifications.sansEmail')}</span>
       </div>
+    </CarteCompte>
+  )
+}
+
+/** Les réglages de l'Emploi : ce que les entreprises voient du profil professionnel. */
+const REGLAGES_EMPLOI = ['profil', 'salaire', 'ageNationalite', 'whatsapp'] as const
+
+/**
+ * Emploi (canevas) : ce que les entreprises voient de vous (profil dans leur
+ * recherche de talents, salaire souhaité, âge et nationalité, WhatsApp).
+ * Chaque bascule s'enregistre aussitôt dans le profil professionnel.
+ */
+export function ReglagesEmploi() {
+  const { t } = useTranslation('espace')
+  const { account } = useSession()
+  const profil = useProfilPro(account?.id)
+  const changer = async (cle: (typeof REGLAGES_EMPLOI)[number], valeur: boolean) => {
+    if (!profil) return
+    try {
+      await data.update('profilsPro', profil.id, { visibilite: { ...profil.visibilite, [cle]: valeur } })
+      toast.success(t('parametres.emploi.enregistre'), { id: 'reglages-emploi' })
+    } catch {
+      toast.error(t('parametres.notifications.echec'))
+    }
+  }
+  return (
+    <CarteCompte id="emploi" aria-labelledby="titre-emploi">
+      <h2 id="titre-emploi" className="text-lg font-bold">
+        {t('parametres.emploi.titre')}
+      </h2>
+      <p className="text-sm text-muted-foreground">{t('parametres.emploi.texte')}</p>
+      <div role="table" aria-labelledby="titre-emploi">
+        {REGLAGES_EMPLOI.map((cle) => {
+          const titre = t(`parametres.emploi.reglages.${cle}.titre`)
+          return (
+            <div key={cle} role="row" className="flex items-center gap-3 border-t border-border py-3">
+              <span role="rowheader" className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <b className="text-sm">{titre}</b>
+                <span className="text-xs text-muted-foreground">{t(`parametres.emploi.reglages.${cle}.texte`)}</span>
+              </span>
+              <span role="cell" className="grid w-14 place-items-center sm:w-[72px]">
+                <Switch checked={!!profil?.visibilite[cle]} disabled={!profil} aria-label={titre} onCheckedChange={(v) => void changer(cle, v)} />
+              </span>
+            </div>
+          )
+        })}
+      </div>
+      {!profil && (
+        <p className="border-t border-border pt-2 text-meta text-muted-foreground">
+          {t('parametres.emploi.sansProfil')}{' '}
+          <Lien to={ROUTES.profilPro()} className="font-bold">
+            {t('parametres.emploi.remplir')}
+          </Lien>
+        </p>
+      )}
     </CarteCompte>
   )
 }
