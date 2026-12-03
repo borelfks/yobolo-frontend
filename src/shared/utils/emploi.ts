@@ -1,5 +1,5 @@
 import { differenceInCalendarDays, parseISO } from 'date-fns'
-import type { ExperienceDemandee, ModeTravail, NiveauEtudes, Offre, StatutCandidature, StatutEntreprise, TailleEntreprise, TypeContrat } from '@/shared/types'
+import type { DisponibiliteEmploi, ExperienceDemandee, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutCandidature, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat } from '@/shared/types'
 
 /*
  * L'univers Emploi : les listes de choix (libellés : common, emploi.<liste>.<clé>)
@@ -16,6 +16,10 @@ export const MODES_TRAVAIL: readonly ModeTravail[] = ['site', 'hybride', 'teletr
 export const NIVEAUX_ETUDES: readonly NiveauEtudes[] = ['aucun', 'bepc', 'bac', 'bac2', 'licence', 'master', 'doctorat']
 export const EXPERIENCES: readonly ExperienceDemandee[] = ['debutant', '1-2', '3-5', '5+']
 export const STATUTS_CANDIDATURE: readonly StatutCandidature[] = ['nouvelle', 'retenue', 'refusee']
+export const DISPONIBILITES: readonly DisponibiliteEmploi[] = ['immediate', 'unMois', 'troisMois', 'enPoste']
+export const NIVEAUX_LANGUE: readonly NiveauLangue[] = ['debutant', 'intermediaire', 'courant', 'maternelle']
+/** Les langues proposées (offres et profil professionnel). Valeurs des données, en français. */
+export const LANGUES = ['Français', 'Anglais', 'Allemand', 'Espagnol', 'Arabe', 'Chinois', 'Pidgin', 'Fulfulde', 'Ewondo', 'Duala'] as const
 
 /** Une offre se termine « bientôt » dans les 7 jours qui précèdent sa date limite. */
 const JOURS_BIENTOT = 7
@@ -38,3 +42,34 @@ export const TON_CANDIDATURE = { nouvelle: 'blue', retenue: 'green', refusee: 'r
 export const TON_ENTREPRISE = { 'En attente': 'amber', Validée: 'green', Refusée: 'red' } as const satisfies Record<StatutEntreprise, string>
 /** La clé de traduction d'un statut d'entreprise (common, emploi.statuts.<clé>). */
 export const CLE_STATUT_ENTREPRISE = { 'En attente': 'enAttente', Validée: 'validee', Refusée: 'refusee' } as const satisfies Record<StatutEntreprise, string>
+
+/** La couleur du badge d'un profil professionnel, et la clé de son libellé (common, emploi.profilPro.<clé>). */
+export const TON_PROFIL_PRO = { 'En attente': 'amber', Validé: 'green', Refusé: 'red' } as const satisfies Record<StatutProfilPro, string>
+export const CLE_STATUT_PROFIL_PRO = { 'En attente': 'enAttente', Validé: 'valide', Refusé: 'refuse' } as const satisfies Record<StatutProfilPro, string>
+
+/** Un profil professionnel est vérifié (mention « Profil vérifié ») quand YIBOLO l'a validé. */
+export const profilVerifie = (p?: Pick<ProfilPro, 'statut'>) => p?.statut === 'Validé'
+
+/** Ce qui manque à un profil pour être envoyé à YIBOLO : le poste, le niveau, l'expérience et le CV. */
+export const profilComplet = (p?: ProfilPro) => !!p && !!p.metier.trim() && !!p.domaine && !!p.niveau && !!p.experience && !!p.cvFichierId
+
+const RANG_NIVEAU: Record<NiveauEtudes, number> = { aucun: 0, bepc: 1, bac: 2, bac2: 3, licence: 4, master: 5, doctorat: 6 }
+const RANG_EXPERIENCE: Record<ExperienceDemandee, number> = { debutant: 0, '1-2': 1, '3-5': 2, '5+': 3 }
+const normaliser = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+
+/**
+ * Le profil d'une personne et une offre (colonne « Votre profil et cette offre ») :
+ * niveau, expérience, ville, langues, compétences. Calculé, jamais enregistré.
+ */
+export function correspondance(o: Offre, p: ProfilPro) {
+  const competences = p.competences.map(normaliser)
+  const manquantes = o.competences.filter((c) => !competences.includes(normaliser(c)))
+  const langues = p.langues.map((l) => normaliser(l.langue))
+  return {
+    niveau: !!p.niveau && RANG_NIVEAU[p.niveau] >= RANG_NIVEAU[o.niveau],
+    experience: !!p.experience && RANG_EXPERIENCE[p.experience] >= RANG_EXPERIENCE[o.experience],
+    ville: o.mode === 'teletravail' || p.villes.some((v) => normaliser(v) === normaliser(o.ville)),
+    langues: (o.langues ?? []).every((l) => langues.includes(normaliser(l))),
+    competences: { trouvees: o.competences.length - manquantes.length, total: o.competences.length, manquantes },
+  }
+}

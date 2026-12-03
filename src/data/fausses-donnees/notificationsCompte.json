@@ -1,4 +1,7 @@
 [
+  {"id":"notif-jean-emploi-1","compteId":"compte-jean-dupont","type":"candidature","titre":"Candidature retenue","texte":"Cabinet Ekwalla Conseil a retenu votre candidature « Assistant juridique ».","quand":"Il y a 3 heures","lu":false,"vers":"/candidatures"},
+  {"id":"notif-jean-emploi-2","compteId":"compte-jean-dupont","type":"profilPro","titre":"Profil professionnel validé","texte":"YIBOLO a validé votre profil : vos candidatures portent la mention « Profil vérifié ».","quand":"Hier","lu":true,"vers":"/profil-professionnel"},
+  {"id":"notif-jean-emploi-3","compteId":"compte-jean-dupont","type":"candidature","titre":"Candidature envoyée","texte":"« Comptable confirmé » · Société Camerounaise de Distribution · Douala","quand":"Hier","lu":true,"vers":"/candidatures"},
   {"id":"notif-jean-1","compteId":"compte-jean-dupont","type":"preRegistration","titre":"Préinscription reçue","texte":"L’IPC a bien reçu votre dossier BTS Comptabilité.","quand":"Il y a 2 h","lu":false},
   {"id":"notif-jean-2","compteId":"compte-jean-dupont","type":"session","titre":"Session confirmée","texte":"Permis B – début le 15 nov. 2026.","quand":"Hier","lu":false},
   {"id":"notif-jean-3","compteId":"compte-jean-dupont","type":"message","titre":"Nouvelle réponse","texte":"Aline Ngono Orientation a répondu à votre commentaire.","quand":"Il y a 2 jours","lu":false,"vers":"/accueil/publications/pub-orientation-bac#commentaires"}

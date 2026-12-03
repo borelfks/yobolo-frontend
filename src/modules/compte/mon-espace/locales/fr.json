@@ -264,6 +264,14 @@
         "info": {
           "titre": "Nouveautés YIBOLO",
           "texte": "Nouvelles fonctions et informations importantes."
+        },
+        "candidature": {
+          "titre": "Réponses à mes candidatures",
+          "texte": "Une entreprise retient ou refuse votre candidature."
+        },
+        "profilPro": {
+          "titre": "Profil professionnel",
+          "texte": "YIBOLO valide ou refuse votre profil professionnel."
         }
       },
       "smsA": "Les SMS sont envoyés au {{numero}}.",

@@ -264,6 +264,14 @@
         "info": {
           "titre": "YIBOLO news",
           "texte": "New features and important information."
+        },
+        "candidature": {
+          "titre": "Replies to my applications",
+          "texte": "A company shortlists or declines your application."
+        },
+        "profilPro": {
+          "titre": "Professional profile",
+          "texte": "YIBOLO validates or declines your professional profile."
         }
       },
       "smsA": "Text messages are sent to {{numero}}.",

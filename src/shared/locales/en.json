@@ -448,6 +448,37 @@
       "enAttente": "Awaiting validation",
       "validee": "Validated",
       "refusee": "Declined"
-    }
+    },
+    "disponibilites": {
+      "immediate": "Available now",
+      "unMois": "Available in one month",
+      "troisMois": "Available in three months",
+      "enPoste": "Employed, open to offers"
+    },
+    "niveauxLangue": {
+      "debutant": "Beginner",
+      "intermediaire": "Intermediate",
+      "courant": "Fluent",
+      "maternelle": "Native"
+    },
+    "profilPro": {
+      "enAttente": "Awaiting validation",
+      "valide": "Verified profile",
+      "refuse": "Not validated",
+      "brouillon": "Not sent yet"
+    },
+    "typesDiplome": {
+      "diplome": "Diploma",
+      "certification": "Certification"
+    },
+    "candidaturesCandidat": {
+      "nouvelle": "Sent",
+      "retenue": "Shortlisted",
+      "refusee": "Not shortlisted"
+    },
+    "verifie": "Verified profile",
+    "salaireNegocier": "Salary negotiable",
+    "salaireMois": "{{montant}} / month",
+    "salaireEntre": "{{min}} – {{max}} / month"
   }
 }

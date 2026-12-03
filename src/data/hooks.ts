@@ -79,7 +79,7 @@ const pourCet = (cible: string) => (x: { etablissementId: string }) => x.etablis
 /* --- Ce que l'équipe YIBOLO masque ou suspend ----------------------------- */
 
 /** Les tables dont l'équipe YIBOLO peut masquer une ligne (administration › Modération). */
-type TableModerable = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias'
+type TableModerable = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias' | 'offres'
 
 /** Les lignes d'une table que le site affiche : sans celles masquées par l'équipe YIBOLO (table `moderations`, clé « table:id »). */
 export function useVisibles<K extends TableModerable>(table: K): Collections[K][] {
@@ -555,5 +555,37 @@ export function useOffresEntreprise(entrepriseId?: string) {
 export function useCandidaturesEntreprise(entrepriseId?: string) {
   return useCollection('candidatures')
     .filter((c) => c.entrepriseId === entrepriseId)
+    .sort((a, b) => b.le.localeCompare(a.le))
+}
+
+/**
+ * Les offres que voit une personne (univers Emploi) : celles des entreprises
+ * validées et non suspendues, sans celles masquées par l'équipe YIBOLO ni les
+ * fermées, de la plus récente à la plus ancienne. L'état (date limite) se
+ * calcule à l'affichage (`etatOffre`).
+ */
+export function useOffresPubliees() {
+  const entreprises = useCollection('entreprises')
+  const suspendus = useSuspendus()
+  const ouvertes = new Set(entreprises.filter((e) => e.statut === 'Validée' && !suspendus.has(e.id)).map((e) => e.id))
+  return useVisibles('offres')
+    .filter((o) => ouvertes.has(o.entrepriseId))
+    .sort((a, b) => b.le.localeCompare(a.le))
+}
+
+/** Le profil professionnel d'un compte (table `profilsPro`), s'il en a un. */
+export function useProfilPro(compteId?: string) {
+  return useCollection('profilsPro').find((p) => p.compteId === compteId)
+}
+
+/** Les profils professionnels (administration : à valider ; entreprises : talents). */
+export function useProfilsPro() {
+  return useCollection('profilsPro')
+}
+
+/** Les candidatures envoyées par un compte, de la plus récente à la plus ancienne (« Mes candidatures »). */
+export function useCandidaturesCompte(compteId?: string) {
+  return useCollection('candidatures')
+    .filter((c) => c.compteId === compteId)
     .sort((a, b) => b.le.localeCompare(a.le))
 }

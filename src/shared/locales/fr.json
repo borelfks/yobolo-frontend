@@ -448,6 +448,37 @@
       "enAttente": "En attente de validation",
       "validee": "Validée",
       "refusee": "Refusée"
-    }
+    },
+    "disponibilites": {
+      "immediate": "Disponible tout de suite",
+      "unMois": "Disponible dans un mois",
+      "troisMois": "Disponible dans trois mois",
+      "enPoste": "En poste, à l’écoute"
+    },
+    "niveauxLangue": {
+      "debutant": "Débutant",
+      "intermediaire": "Intermédiaire",
+      "courant": "Courant",
+      "maternelle": "Langue maternelle"
+    },
+    "profilPro": {
+      "enAttente": "En attente de validation",
+      "valide": "Profil vérifié",
+      "refuse": "Non validé",
+      "brouillon": "Pas encore envoyé"
+    },
+    "typesDiplome": {
+      "diplome": "Diplôme",
+      "certification": "Certification"
+    },
+    "candidaturesCandidat": {
+      "nouvelle": "Envoyée",
+      "retenue": "Retenue",
+      "refusee": "Non retenue"
+    },
+    "verifie": "Profil vérifié",
+    "salaireNegocier": "Salaire à négocier",
+    "salaireMois": "{{montant}} / mois",
+    "salaireEntre": "{{min}} – {{max}} / mois"
   }
 }

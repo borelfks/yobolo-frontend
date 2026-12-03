@@ -1,10 +1,10 @@
 import { data } from '@/data'
 import type { Compte, NotificationCompte, NotificationPro, PreferenceNotification, SujetNotification, SujetNotificationEcole } from '@/shared/types'
 
-/** Les sujets dont un compte est prévenu (Paramètres › Notifications). Rien sur l'emploi ni la Consultation. */
+/** Les sujets dont un compte est prévenu (Paramètres › Notifications), dans l'ordre du canevas. Rien sur la Consultation. */
 // Préinscription masquée (demande du porteur du projet, 2026-11-25) : 'preRegistration' retiré de la liste.
 // Inscription en auto-école masquée (demande du porteur du projet, 2026-11-25) : 'session' retiré de la liste.
-export const SUJETS_NOTIFICATION: SujetNotification[] = ['review', 'message', 'info']
+export const SUJETS_NOTIFICATION: SujetNotification[] = ['review', 'message', 'candidature', 'profilPro', 'info']
 
 /**
  * Les canaux réglables : SMS et e-mail. Une notification arrive toujours dans

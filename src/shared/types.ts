@@ -525,8 +525,8 @@ export type AccordEtablissement = { id: string; etablissementId: string; nature:
 /** Une notification de la cloche pour un compte. */
 export type NotificationCompte = { id: string; compteId: string; type: SujetNotification; titre: string; texte: string; quand: string; lu: boolean; /** La page qu'elle ouvre (sinon : celle de son sujet). */ vers?: string }
 
-/** Le sujet d'une notification : préinscription, permis, réponse à un avis, réponse à un commentaire, nouveauté YIBOLO. */
-export type SujetNotification = 'preRegistration' | 'session' | 'review' | 'message' | 'info'
+/** Le sujet d'une notification : préinscription, permis, réponse à un avis, réponse à un commentaire, nouveauté YIBOLO, réponse à une candidature, profil professionnel. */
+export type SujetNotification = 'preRegistration' | 'session' | 'review' | 'message' | 'info' | 'candidature' | 'profilPro'
 
 /** Les canaux choisis pour un sujet (Paramètres › Notifications). */
 /** Ce qu'un compte reçoit en plus de l'application (une notification arrive toujours dans l'application). */
@@ -767,6 +767,12 @@ export type Offre = {
   competences: string[]
   /** Date limite (AAAA-MM-JJ) : l'offre se ferme seule ce jour-là. */
   dateLimite: string
+  /** Diplômes / certifications souhaités (texte libre, un par ligne). */
+  diplomesSouhaites?: string[]
+  /** Langues demandées (libellés de LANGUES, `shared/utils/emploi.ts`). */
+  langues?: string[]
+  /** Permis de conduire demandés (vide : non demandé). */
+  permis?: PermisCode[]
   /** Pièces demandées en plus du CV. */
   lettre: boolean
   diplomes: boolean
@@ -774,6 +780,78 @@ export type Offre = {
   fermee?: boolean
   /** Publication (horodatage ISO). */
   le: string
+}
+
+/* --- Profil professionnel d'une personne (Emploi, décisions du 2026-12-03) --- */
+
+/** Le profil professionnel est vérifié par l'équipe YIBOLO avant d'être montré aux entreprises. */
+export type StatutProfilPro = 'En attente' | 'Validé' | 'Refusé'
+export type DisponibiliteEmploi = 'immediate' | 'unMois' | 'troisMois' | 'enPoste'
+export type NiveauLangue = 'debutant' | 'intermediaire' | 'courant' | 'maternelle'
+
+/** Un diplôme ou une certification : l'entreprise en voit le nom, jamais le document (vu seulement par YIBOLO). */
+export type DiplomePro = {
+  id: string
+  type: 'diplome' | 'certification'
+  intitule: string
+  etablissement: string
+  niveau?: NiveauEtudes
+  annee: string
+  fichierId?: string
+  /** Nom du fichier joint (affiché). */
+  fichierNom?: string
+}
+
+/** Une expérience : emploi, stage, alternance ou mission. Dates au format AAAA-MM. */
+export type ExperiencePro = {
+  id: string
+  poste: string
+  entreprise: string
+  ville: string
+  contrat?: TypeContrat
+  debut: string
+  /** Sans fin : poste occupé aujourd'hui. */
+  fin?: string
+  description?: string
+}
+
+/** Ce que la personne montre aux entreprises (Paramètres › Emploi). */
+export type VisibiliteProfilPro = { profil: boolean; salaire: boolean; ageNationalite: boolean; whatsapp: boolean }
+
+/** Le profil professionnel d'une personne (table `profilsPro`, un par compte, `id` = identifiant du compte). */
+export type ProfilPro = {
+  id: string
+  compteId: string
+  // 1. Poste recherché
+  metier: string
+  /** Un domaine de la liste « Domaines d'activité » (table `domainesExpertise`). */
+  domaine: string
+  specialite?: string
+  disponibilite: DisponibiliteEmploi
+  contrats: TypeContrat[]
+  villes: string[]
+  modes: ModeTravail[]
+  salaireMin?: number
+  salaireMax?: number
+  permis: PermisCode[]
+  apropos: string
+  // 2. Parcours, diplômes et CV
+  niveau?: NiveauEtudes
+  experience?: ExperienceDemandee
+  diplomes: DiplomePro[]
+  experiences: ExperiencePro[]
+  competences: string[]
+  langues: { langue: string; niveau: NiveauLangue }[]
+  cvFichierId?: string
+  cvNom?: string
+  visibilite: VisibiliteProfilPro
+  /** Sans statut : pas encore envoyé à YIBOLO (brouillon). */
+  statut?: StatutProfilPro
+  /** Dernier envoi à YIBOLO (horodatage ISO). */
+  le?: string
+  decideeLe?: string
+  decideePar?: string
+  motifRefus?: string
 }
 
 export type StatutCandidature = 'nouvelle' | 'retenue' | 'refusee'
@@ -789,7 +867,11 @@ export type Candidature = {
   profil?: string
   message?: string
   pieces: { nom: string; fichierId?: string }[]
+  /** Envoyée avec un profil professionnel validé par YIBOLO : mention « Profil vérifié » chez le recruteur. */
+  profilVerifie?: boolean
   statut: StatutCandidature
+  /** Motif d'un refus, montré au candidat. */
+  motif?: string
   /** Envoi (horodatage ISO). */
   le: string
 }
