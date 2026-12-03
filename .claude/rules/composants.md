@@ -42,7 +42,9 @@
 | Langue | `ChoixLangue` (`auth` : écrans de connexion ; `compact` : globe seul) |
 | Champ de formulaire | `Champ` (libellé, astérisque, « (facultatif) », aide ou erreur), `ChampTexte` (48 px), `ChampTelephone` (case « +237 » qui ne s'ouvre pas, puis le numéro ; `taille` lg/md), `Indicatif` (la case seule), `ChampMotDePasse` (Afficher / Masquer), `JaugeMotDePasse`, `CaseACocher`, `ListeDeroulante` (`Formulaire.tsx`) |
 | Message dans un formulaire · étapes · pièce à joindre | `Encadre` (`info`, `succes`, `attention`, `erreur`) · `BarreEtapes` · `PieceAJoindre` (`Formulaire.tsx`) ; liste à choix multiples : `ListeMultiple` |
-| Fenêtre d'un formulaire court (560 px, titre, sous-titre, boutons en pied) | `Fenetre` (`Fenetre.tsx`) : « Donner mon avis », « Postuler », diplôme, expérience |
+| Fenêtre d'un formulaire court (560 px, titre, sous-titre, boutons en pied) | `Fenetre` (`Fenetre.tsx`) : « Donner mon avis », « Postuler », diplôme, expérience, refus d'une candidature |
+| « Vous n’avez pas encore de site web ? » (école, entreprise) | `ModaleSiteWeb` (`ModaleSiteWeb.tsx`) et `useProposerSiteWeb` (`shared/hooks/`) |
+| Statuts de l'Emploi | `BadgeEtatOffre`, `BadgeCandidature`, `BadgeEntreprise`, « ✓ Profil vérifié » `BadgeVerifie` (`BadgesEmploi.tsx`) |
 | Conseil (encadré bleu pâle, titre facultatif) · pied d'un formulaire (boutons à droite, bande blanche sur téléphone) | `Conseil` · `PiedFormulaire` (`Formulaire.tsx`) |
 | Cadre d'un espace de gestion (école, entreprise) · haut et rubriques de son menu | `CadrePro` (`app/layouts/CadrePro.tsx`) · `EnteteMenuPro`, `NavPro` (`MenuPro.tsx`) |
 | Cartes et en-tête de l'espace pro et de l'espace entreprise | `CartePro`, `EntetePro` (`racine` : début du fil), `BandeauChiffres`, `MenuPlus`, `ListeLibre`, `SquelettePro`, `BoutonFichier` (`shared/blocs/BlocsPro.tsx`) ; tableau de bord : `CarteAFaire`, `CarteCompletude`, `ActionsRapides` (`shared/blocs/BlocsTableau.tsx`) |

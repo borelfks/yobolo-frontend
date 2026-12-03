@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { useMonEcole, useSession } from '@/modules/compte/auth/hooks/useSession'
 import { numeroPropre, numeroValide } from '@/shared/utils/telephone'
 import { ecoleUrl } from '@/modules/ecole/etablissements/schoolLinks'
-import { data, useCollection } from '@/data'
+import { data } from '@/data'
 import { useParametres } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Button } from '@/shared/shadcn/button'
@@ -17,7 +17,8 @@ import { BanniereProfil } from '@/modules/ecole/espace-pro/components/profil/Ban
 import { Coordonnees } from '@/modules/ecole/espace-pro/components/profil/Coordonnees'
 import { InfosGenerales } from '@/modules/ecole/espace-pro/components/profil/InfosGenerales'
 import { Medias } from '@/modules/ecole/espace-pro/components/profil/Medias'
-import { ModaleSiteWeb } from '@/modules/ecole/espace-pro/components/profil/ModaleSiteWeb'
+import { ModaleSiteWeb } from '@/shared/blocs/ModaleSiteWeb'
+import { useProposerSiteWeb } from '@/shared/hooks/useProposerSiteWeb'
 import { useFormationsEcole } from '@/modules/ecole/espace-pro/hooks/useFormationsEcole'
 import { patchEtablissement, prefixer, sousCles, type ProfilForm, type Valeurs } from '@/modules/ecole/espace-pro/proData'
 import { PiedFormulaire } from '@/shared/blocs/Formulaire'
@@ -45,12 +46,10 @@ function ProfilEcole() {
   const { account } = useSession()
   const { lignes } = useFormationsEcole()
   const reglages = useParametres(ecole.id)
-  const demandes = useCollection('demandesAssistance')
+  const site = useProposerSiteWeb(account?.id)
   const enregistres = sousCles('profil', reglages)
   const [saisie, setSaisie] = useState<Valeurs>({})
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
-  const [proposerSite, setProposerSite] = useState(false)
-  const [sitePropose, setSitePropose] = useState(false)
   const [enCours, setEnCours] = useState(false)
   const accordsRef = useRef<ControleAccords>(null)
 
@@ -100,12 +99,7 @@ function ProfilEcole() {
       setSaisie({})
       toast.success(tp('commun.enregistre'))
       // Sans site web : « Vous n’avez pas encore de site web ? », une fois par visite, jamais après une demande.
-      const site = typeof valeurs.siteWeb === 'string' ? valeurs.siteWeb : (ecole.siteWeb ?? '')
-      const dejaDemande = !!account && demandes.some((d) => d.compteId === account.id && d.sujet === t('siteWeb.sujet', { lng: 'fr' }))
-      if (!site.trim() && !dejaDemande && !sitePropose) {
-        setProposerSite(true)
-        setSitePropose(true)
-      }
+      site.proposer(typeof valeurs.siteWeb === 'string' ? valeurs.siteWeb : ecole.siteWeb)
     } finally {
       setEnCours(false)
     }
@@ -149,7 +143,7 @@ function ProfilEcole() {
           </Button>
         </PiedFormulaire>
       )}
-      <ModaleSiteWeb open={proposerSite} onClose={() => setProposerSite(false)} />
+      <ModaleSiteWeb compteId={account?.id} open={site.ouverte} onClose={site.fermer} />
     </div>
   )
 }

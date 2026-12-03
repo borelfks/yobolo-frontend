@@ -20,7 +20,8 @@
     "commentaire": "Your comment",
     "placeholder": {
       "autoEcole": "Briefly describe your experience (e.g. quality of training, instructors, organisation, vehicles, etc.).",
-      "ecole": "Briefly describe your experience (e.g. quality of training, teachers, organisation, equipment, etc.)."
+      "ecole": "Briefly describe your experience (e.g. quality of training, teachers, organisation, equipment, etc.).",
+      "talent": "Briefly describe your experience (e.g. reliability, skills, punctuality, teamwork, etc.)."
     },
     "annuler": "Cancel",
     "publier": "Publish my review",
@@ -42,7 +43,8 @@
       "titre": "New review",
       "texte": "{{name}} left a {{note}}★ review on your institution."
     },
-    "compteur": "{{n}} / 500"
+    "compteur": "{{n}} / 500",
+    "introTalent": "Share your experience with this talent to help other companies."
   },
   "blocs": {
     "noteGlobale": "Overall rating",

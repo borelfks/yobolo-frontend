@@ -425,7 +425,8 @@ export type Lieu = { region: string; departement: string; arrondissement: string
 /** Un semestre du programme d'une formation. */
 export type SemestreProgramme = { id: string; formationId: string; annee: string; semestre: string; ue: string[]; heures: number }
 export type PermisInfo = Permis & { id: PermisCode }
-export type RolePro = { id: string; nom: string; description: string }
+/** Un rôle dans l'équipe d'une organisation ; `pour` : réservé à une école ou à une entreprise (sinon : les deux). */
+export type RolePro = { id: string; nom: string; description: string; pour?: 'ecole' | 'entreprise' }
 export type NotificationPro = { id: string; /** L'établissement destinataire (absent : tous, comme celles de la maquette). */ etablissementId?: string; type: string; titre: string; texte: string; date: string; lu: boolean }
 /** Un événement de sécurité d'un compte (connexion, tentative échouée, mot de passe changé). */
 export type ActiviteSecurite = { id: string; compteId: string; evenement: 'connexion' | 'echec' | 'motDePasse'; le: string; appareil: string; ok: boolean }
@@ -441,8 +442,10 @@ export type ProvenanceVisite = 'annuaire' | 'recherche' | 'favoris' | 'accueil' 
 export type Evenement = {
   id: string
   etablissementId: string
-  type: 'vue' | 'vueFormation' | 'telechargement'
+  type: 'vue' | 'vueFormation' | 'telechargement' | 'vueOffre'
   formationId?: string
+  /** Une vue d'offre d'emploi : `etablissementId` porte alors l'identifiant de l'entreprise. */
+  offreId?: string
   documentId?: string
   provenance?: ProvenanceVisite
   /** Quand (ISO). */
@@ -526,7 +529,7 @@ export type AccordEtablissement = { id: string; etablissementId: string; nature:
 export type NotificationCompte = { id: string; compteId: string; type: SujetNotification; titre: string; texte: string; quand: string; lu: boolean; /** La page qu'elle ouvre (sinon : celle de son sujet). */ vers?: string }
 
 /** Le sujet d'une notification : préinscription, permis, réponse à un avis, réponse à un commentaire, nouveauté YIBOLO, réponse à une candidature, profil professionnel. */
-export type SujetNotification = 'preRegistration' | 'session' | 'review' | 'message' | 'info' | 'candidature' | 'profilPro'
+export type SujetNotification = 'preRegistration' | 'session' | 'review' | 'message' | 'info' | 'candidature' | 'profilPro' | 'offre'
 
 /** Les canaux choisis pour un sujet (Paramètres › Notifications). */
 /** Ce qu'un compte reçoit en plus de l'application (une notification arrive toujours dans l'application). */
@@ -561,7 +564,7 @@ export type DemandeAssistance = {
  */
 export type MessageAssistance = { id: string; conversation: string; auteur: 'moi' | 'assistant'; texte: string; le: string; question?: string }
 /** Le signalement d'un avis. */
-export type SignalementAvis = { id: string; avisId: string; cible: 'etablissement' | 'auto-ecole'; compteId?: string; motif: string; le: string; traitement?: TraitementSignalement }
+export type SignalementAvis = { id: string; avisId: string; cible: 'etablissement' | 'auto-ecole' | 'talent'; compteId?: string; motif: string; le: string; traitement?: TraitementSignalement }
 /** Un commentaire sous une publication de l'accueil. */
 export type Commentaire = {
   id: string
@@ -773,6 +776,8 @@ export type Offre = {
   langues?: string[]
   /** Permis de conduire demandés (vide : non demandé). */
   permis?: PermisCode[]
+  /** Avantages de l'offre (repris du profil de l'entreprise, modifiables pour l'offre). */
+  avantages?: string[]
   /** Pièces demandées en plus du CV. */
   lettre: boolean
   diplomes: boolean
@@ -852,6 +857,25 @@ export type ProfilPro = {
   decideeLe?: string
   decideePar?: string
   motifRefus?: string
+}
+
+/** L'avis d'une entreprise sur un talent (table `avisTalents`, onglet « Avis » de la fiche d'un talent). */
+export type AvisTalent = {
+  id: string
+  /** Le compte du talent. */
+  talentId: string
+  entrepriseId: string
+  /** Le compte qui l'a écrit. */
+  compteId?: string
+  /** Le nom de l'entreprise (au moment de l'avis). */
+  nom: string
+  avatar: string
+  /** Sa date (ISO). */
+  le: string
+  note: number
+  texte: string
+  /** Nombre de « Utile » reçus. */
+  utile: number
 }
 
 export type StatutCandidature = 'nouvelle' | 'retenue' | 'refusee'

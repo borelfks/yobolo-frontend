@@ -69,3 +69,7 @@ export const ProfilEntreprise = page(() => import('@/modules/emploi/espace-entre
 export const OffresEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/OffresEntreprise'), 'OffresEntreprise')
 export const EditionOffre = page(() => import('@/modules/emploi/espace-entreprise/pages/EditionOffre'), 'EditionOffre')
 export const CandidaturesEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/CandidaturesEntreprise'), 'CandidaturesEntreprise')
+export const Talents = page(() => import('@/modules/emploi/espace-entreprise/pages/Talents'), 'Talents')
+export const FicheTalent = page(() => import('@/modules/emploi/espace-entreprise/pages/FicheTalent'), 'FicheTalent')
+export const StatistiquesEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/StatistiquesEntreprise'), 'StatistiquesEntreprise')
+export const ParametresEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/ParametresEntreprise'), 'ParametresEntreprise')

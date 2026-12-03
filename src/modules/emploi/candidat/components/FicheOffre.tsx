@@ -61,7 +61,8 @@ export function DetailsOffre({ offre: o }: { offre: OffreResumee }) {
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
   const { lieu } = useLibellesEmploi()
-  const avantages = o.entreprise.avantages ?? []
+  // Les avantages de l'offre ; une offre qui n'en a pas reprend ceux de l'entreprise.
+  const avantages = o.avantages ?? o.entreprise.avantages ?? []
   return (
     <>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

@@ -236,7 +236,7 @@
     "lettre": "Lettre de motivation",
     "diplomes": "Diplômes",
     "conseilTitre": "Bon à savoir",
-    "conseil": "Les candidatures arrivent dans « Candidatures » et vous êtes prévenu dans la cloche.",
+    "conseil": "Le candidat envoie son profil professionnel (vérifié par YIBOLO s’il l’est), ses coordonnées et les pièces cochées. Les candidatures arrivent dans « Candidatures » et vous êtes prévenu dans la cloche.",
     "annuler": "Annuler",
     "publier": "Publier l’offre",
     "enregistrer": "Enregistrer les modifications",
@@ -251,12 +251,29 @@
       "description": "Décrivez le poste (30 caractères au moins).",
       "niveau": "Choisissez un niveau d’études.",
       "experience": "Choisissez l’expérience demandée.",
-      "dateLimite": "Choisissez une date limite à venir."
-    }
+      "dateLimite": "Choisissez une date limite à venir.",
+      "langues": "Choisissez au moins une langue."
+    },
+    "avantages": "Avantages",
+    "avantagesAide": "Repris de votre profil d’entreprise ; modifiables pour cette offre. Affichés sur l’offre, dans « Avantages ».",
+    "avantage": "Avantage {{n}}",
+    "retirerAvantage": "Retirer l’avantage {{n}}",
+    "avantageExemple": "Ex. : Assurance santé",
+    "langues": "Langues demandées",
+    "languesAide": "Les mêmes langues que celles du profil professionnel des candidats.",
+    "diplomesSouhaites": "Diplômes / certifications souhaités",
+    "diplomesSouhaitesAide": "Autant que vous voulez. Le candidat voit si les siens correspondent.",
+    "diplomeSouhaite": "Diplôme / certification {{n}}",
+    "retirerDiplome": "Retirer le diplôme / la certification {{n}}",
+    "diplomeExemple": "Ex. : BTS Comptabilité et gestion",
+    "permis": "Permis de conduire",
+    "nonDemande": "Non demandé",
+    "permisCode": "Permis {{code}}",
+    "diplomesPiece": "Diplômes / certifications"
   },
   "candidatures": {
     "titre": "Candidatures",
-    "sousTitre": "Les dossiers reçus pour vos offres. Le candidat est prévenu quand vous le retenez ou refusez sa candidature.",
+    "sousTitre": "Les dossiers reçus pour vos offres. Le candidat est prévenu quand vous le retenez ou refusez sa candidature. « Profil vérifié » : son profil professionnel est validé par YIBOLO.",
     "liste": "Candidatures",
     "recherche": "Rechercher un candidat…",
     "offre": "Offre",
@@ -288,7 +305,8 @@
       "retenueTitre": "Votre candidature est retenue",
       "retenueTexte": "{{entreprise}} a retenu votre candidature pour « {{offre}} ». L’entreprise va vous contacter.",
       "refuseeTitre": "Réponse à votre candidature",
-      "refuseeTexte": "{{entreprise}} n’a pas retenu votre candidature pour « {{offre}} »."
+      "refuseeTexte": "{{entreprise}} n’a pas retenu votre candidature pour « {{offre}} ».",
+      "motif": "Motif : {{motif}}."
     },
     "dossier": {
       "titre": "Dossier de {{nom}}",
@@ -301,7 +319,180 @@
       "pieces": "Pièces jointes",
       "ouvrir": "Ouvrir",
       "nonJointe": "non jointe",
-      "fermer": "Fermer"
+      "fermer": "Fermer",
+      "whatsapp": "WhatsApp",
+      "voirProfil": "Voir le profil professionnel →",
+      "valide": "profil validé par YIBOLO",
+      "correspondance": "Correspondance",
+      "niveau": "Niveau",
+      "experience": "Expérience",
+      "competences": "compétences {{n}} sur {{total}}",
+      "manquant": "manquant : {{liste}}",
+      "diplomes": "Diplômes / certifications",
+      "telephone": "Téléphone",
+      "email": "E-mail"
+    },
+    "verifies": "Profils vérifiés ({{count}})",
+    "tri": "Trier",
+    "tris": {
+      "verifies": "Trier : Vérifiés d’abord",
+      "recentes": "Trier : Plus récentes"
+    },
+    "refus": {
+      "titre": "Refuser la candidature",
+      "motif": "Motif",
+      "motifs": {
+        "profil": "Le profil ne correspond pas au poste",
+        "pourvu": "Le poste est déjà pourvu",
+        "autre": "Autre motif"
+      },
+      "autre": "Précisez le motif",
+      "message": "Message au candidat",
+      "messageExemple": "Ex. : Merci pour votre candidature. Nous gardons votre profil pour une prochaine offre.",
+      "aide": "Le candidat est prévenu dans ses notifications, avec le motif et votre message.",
+      "annuler": "Annuler",
+      "confirmer": "Refuser la candidature",
+      "erreurMotif": "Choisissez un motif.",
+      "erreurAutre": "Précisez le motif."
     }
+  },
+  "talents": {
+    "titre": "Talents",
+    "intro": "Trouvez les meilleurs talents pour vos besoins en emploi et stage.",
+    "fil": "Talents",
+    "pilulesAria": "Disponibilité des talents",
+    "tous": "Tous ({{n}})",
+    "disponibles": "Disponibles ({{n}})",
+    "ecoute": "À l’écoute ({{n}})",
+    "recherche": "Rechercher un talent : nom, métier, compétence…",
+    "rechercher": "Rechercher",
+    "filtres": {
+      "domaine": "Domaine",
+      "niveau": "Niveau d’études",
+      "experience": "Expérience",
+      "contrat": "Contrat",
+      "region": "Région",
+      "ville": "Ville"
+    },
+    "chercher": {
+      "domaine": "Chercher un domaine",
+      "region": "Chercher une région",
+      "ville": "Chercher une ville"
+    },
+    "permis": "Avec permis de conduire",
+    "toutEffacer": "Tout effacer",
+    "resultats_one": "{{count}} talent",
+    "resultats_other": "{{count}} talents",
+    "unite_one": "talent",
+    "unite_other": "talents",
+    "tris": {
+      "notes": "Les mieux notés",
+      "recents": "Profils mis à jour",
+      "nom": "Nom (A à Z)"
+    },
+    "vide": "Aucun talent ne correspond à votre recherche.",
+    "reinitialiser": "Réinitialiser les filtres",
+    "disponible": "Disponible",
+    "aLEcoute": "À l’écoute",
+    "recherche_": "Recherche : {{contrats}}",
+    "resume": "{{niveau}} · {{experience}}",
+    "plus": "+{{n}}",
+    "fiche": {
+      "onglets": {
+        "apercu": "Aperçu",
+        "parcours": "Parcours",
+        "avis": "Avis ({{n}})"
+      },
+      "sous": "{{metier}} · {{domaine}} · {{lieu}}",
+      "misAJour": "Profil mis à jour {{quand}}",
+      "contacter": "Contacter",
+      "cv": "Télécharger le CV",
+      "presentation": "Présentation",
+      "cles": "Informations clés",
+      "domaine": "Domaine",
+      "specialite": "Spécialité",
+      "niveau": "Niveau d’études",
+      "experience": "Expérience",
+      "dernierPoste": "Dernier poste",
+      "recherche": "Ce que recherche {{prenom}}",
+      "contrats": "Contrats",
+      "disponibilite": "Disponibilité",
+      "villes": "Villes souhaitées",
+      "modes": "Mode de travail",
+      "salaire": "Salaire souhaité",
+      "perso": "Informations personnelles",
+      "age": "Âge",
+      "ans": "{{n}} ans",
+      "nationalite": "Nationalité",
+      "residence": "Résidence",
+      "permis": "Permis de conduire",
+      "depuis": "Sur YIBOLO depuis",
+      "aucun": "Aucun",
+      "competencesLangues": "Compétences et langues",
+      "cvTitre": "CV",
+      "cvInfos": "{{taille}} · PDF",
+      "telecharger": "Télécharger",
+      "experiences": "Expérience professionnelle",
+      "diplomes": "Diplômes / certifications",
+      "diplomesAide": "Vérifiés par YIBOLO avec leurs documents ; les documents ne sont pas transmis aux entreprises.",
+      "langues": "Langues",
+      "aucuneExperience": "Aucune expérience renseignée.",
+      "aucunDiplome": "Aucun diplôme ni certification renseigné.",
+      "periode": "{{debut}} – {{fin}}",
+      "aujourdhui": "aujourd’hui",
+      "contact": "Contacter le talent",
+      "appeler": "Appeler",
+      "whatsapp": "WhatsApp",
+      "contactAide": "Visible seulement par les entreprises validées par YIBOLO.",
+      "contactBloque": "Les coordonnées des talents sont visibles dès que YIBOLO a validé votre entreprise.",
+      "autres": "Autres talents en {{domaine}}",
+      "tousLesTalents_one": "Voir le talent →",
+      "tousLesTalents_other": "Voir les {{count}} talents →",
+      "avisTitre": "Avis des entreprises ({{n}})",
+      "avisNombre_one": "{{count}} avis",
+      "avisNombre_other": "{{count}} avis",
+      "aucunAvis": "Aucune entreprise n’a encore donné son avis sur ce talent.",
+      "introuvable": "Ce talent n’est plus visible."
+    }
+  },
+  "statistiques": {
+    "titre": "Statistiques",
+    "sousTitre": "Suivez les vues et les candidatures de vos offres sur YIBOLO.",
+    "kpis": {
+      "vues": "Vues de vos offres",
+      "candidatures": "Candidatures reçues",
+      "ecart": "{{n}} par rapport à la période précédente",
+      "taux": "Taux de candidature",
+      "tauxAide": "candidatures pour 100 vues"
+    },
+    "courbe": "Évolution des vues de vos offres",
+    "sources": {
+      "annuaire": "Liste des offres",
+      "recherche": "Recherche",
+      "favoris": "Offres enregistrées",
+      "accueil": "Accueil",
+      "direct": "Lien direct"
+    },
+    "top": "Offres les plus consultées",
+    "topDetail_one": "{{vues}} · {{count}} candidature",
+    "topDetail_other": "{{vues}} · {{count}} candidatures",
+    "toutes": "Voir toutes les offres →",
+    "activites": {
+      "candidatures_one": "{{count}} nouvelle candidature",
+      "candidatures_other": "{{count}} nouvelles candidatures",
+      "vues_one": "{{count}} vue de vos offres",
+      "vues_other": "{{count}} vues de vos offres",
+      "today": "aujourd’hui",
+      "yesterday": "hier"
+    },
+    "vides": {
+      "vues": "Aucune vue de vos offres sur cette période.",
+      "sources": "Pas encore de visites à analyser.",
+      "top": "Aucune offre consultée sur cette période.",
+      "activites": "Aucune activité aujourd’hui ni hier."
+    }
+  },
+  "parametres": {
+    "sousTitre": "Gérez votre compte, la sécurité, vos notifications et votre équipe."
   }
 }

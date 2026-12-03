@@ -4,5 +4,12 @@
   {"id":"notif-jean-emploi-3","compteId":"compte-jean-dupont","type":"candidature","titre":"Candidature envoyée","texte":"« Comptable confirmé » · Société Camerounaise de Distribution · Douala","quand":"Hier","lu":true,"vers":"/candidatures"},
   {"id":"notif-jean-1","compteId":"compte-jean-dupont","type":"preRegistration","titre":"Préinscription reçue","texte":"L’IPC a bien reçu votre dossier BTS Comptabilité.","quand":"Il y a 2 h","lu":false},
   {"id":"notif-jean-2","compteId":"compte-jean-dupont","type":"session","titre":"Session confirmée","texte":"Permis B – début le 15 nov. 2026.","quand":"Hier","lu":false},
-  {"id":"notif-jean-3","compteId":"compte-jean-dupont","type":"message","titre":"Nouvelle réponse","texte":"Aline Ngono Orientation a répondu à votre commentaire.","quand":"Il y a 2 jours","lu":false,"vers":"/accueil/publications/pub-orientation-bac#commentaires"}
+  {"id":"notif-jean-3","compteId":"compte-jean-dupont","type":"message","titre":"Nouvelle réponse","texte":"Aline Ngono Orientation a répondu à votre commentaire.","quand":"Il y a 2 jours","lu":false,"vers":"/accueil/publications/pub-orientation-bac#commentaires"},
+  {"id":"notif-scd-1","compteId":"compte-scd","type":"candidature","titre":"Nouvelle candidature","texte":"Vanessa Tchakounté · ✓ Profil vérifié · « Comptable confirmé »","quand":"Il y a 3 heures","lu":false,"vers":"/pro/entreprise/candidatures?offre=scd-comptable"},
+  {"id":"notif-scd-2","compteId":"compte-scd","type":"candidature","titre":"Nouvelle candidature","texte":"Junior Kamga · ✓ Profil vérifié · « Commercial terrain »","quand":"Hier","lu":false,"vers":"/pro/entreprise/candidatures?offre=scd-commercial"},
+  {"id":"notif-scd-3","compteId":"compte-scd","type":"candidature","titre":"Nouvelle candidature","texte":"Arnaud Mbida · « Comptable confirmé »","quand":"Hier","lu":false,"vers":"/pro/entreprise/candidatures?offre=scd-comptable"},
+  {"id":"notif-scd-4","compteId":"compte-scd","type":"offre","titre":"Offre bientôt fermée","texte":"« Commercial terrain » se ferme bientôt.","quand":"Hier","lu":false,"vers":"/pro/entreprise/offres"},
+  {"id":"notif-scd-5","compteId":"compte-scd","type":"candidature","titre":"Nouvelle candidature","texte":"Ruth Ekane · « Stagiaire marketing digital »","quand":"Il y a 2 jours","lu":false,"vers":"/pro/entreprise/candidatures?offre=scd-stage-marketing"},
+  {"id":"notif-scd-6","compteId":"compte-scd","type":"info","titre":"Entreprise validée","texte":"YIBOLO a validé votre entreprise : vous pouvez publier des offres.","quand":"Il y a 3 semaines","lu":true},
+  {"id":"notif-scd-7","compteId":"compte-scd","type":"message","titre":"Réponse de l’assistance YIBOLO","texte":"L’assistance YIBOLO a répondu à votre demande.","quand":"Il y a 1 mois","lu":true}
 ]

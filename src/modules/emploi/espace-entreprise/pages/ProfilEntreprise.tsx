@@ -8,6 +8,9 @@ import { toast } from 'sonner'
 import { FileText } from 'lucide-react'
 import { parseISO } from 'date-fns'
 import { data, useCollection } from '@/data'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { ModaleSiteWeb } from '@/shared/blocs/ModaleSiteWeb'
+import { useProposerSiteWeb } from '@/shared/hooks/useProposerSiteWeb'
 import { useDecoupage, useDomainesActivite } from '@/data/hooks'
 import { BoutonFichier, CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -73,14 +76,16 @@ function Profil() {
   )
 }
 
-/** Enregistre des champs de l'entreprise, avec le message habituel. */
+/** Enregistre des champs de l'entreprise, avec le message habituel ; renvoie vrai si c'est enregistré. */
 async function enregistrer(id: string, champs: Partial<Entreprise>, succes: string, echec: string) {
   try {
     await data.update('entreprises', id, champs)
     toast.success(succes)
+    return true
   } catch (e) {
     console.error(e)
     toast.error(echec)
+    return false
   }
 }
 
@@ -92,6 +97,9 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
   const sien = useCollection('domainesExpertise').find((d) => d.id === entreprise.domaine)
   const domaines = sien && !actifs.some((d) => d.id === sien.id) ? [sien, ...actifs] : actifs
   const [avantages, setAvantages] = useState<string[]>(entreprise.avantages ?? [])
+  const { account } = useSession()
+  // Sans site web : « Vous n’avez pas encore de site web ? » (comme pour une école).
+  const site = useProposerSiteWeb(account?.id)
   const schema = useMemo(
     () =>
       z.object({
@@ -123,7 +131,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
             { nom: v.nom.trim(), sigle: v.sigle || undefined, domaine: v.domaine, taille: v.taille as TailleEntreprise, anneeCreation: v.anneeCreation || undefined, siteWeb: v.siteWeb || undefined, presentation: v.presentation || undefined, avantages: avantages.length ? avantages : undefined },
             t('enregistre'),
             tc('errors.save'),
-          ),
+          ).then((ok) => ok && site.proposer(v.siteWeb)),
         )(ev)
       }
       className="flex flex-col gap-2"
@@ -180,6 +188,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
           {t('enregistrer')}
         </Button>
       </PiedFormulaire>
+      <ModaleSiteWeb compteId={account?.id} open={site.ouverte} onClose={site.fermer} />
     </form>
   )
 }

@@ -70,8 +70,8 @@ export function ClocheNotifications({ className }: { className?: string }) {
   const { account } = useSession()
   const count = useNonLues()
   if (!account) return null
-  // Une personne et une entreprise lisent leurs notifications sur la même page ; une école, dans ses paramètres.
-  const vers = account.ecoleId ? ROUTES.pro.settings('notifications') : ROUTES.notifications
+  // Une personne lit ses notifications sur leur page ; une école et une entreprise, dans leurs paramètres.
+  const vers = account.ecoleId ? ROUTES.pro.settings('notifications') : account.role === 'entreprise' ? ROUTES.entreprise.parametres('notifications') : ROUTES.notifications
   return (
     <LienActif
       to={vers}

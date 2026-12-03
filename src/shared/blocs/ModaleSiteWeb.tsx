@@ -1,23 +1,22 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Globe } from 'lucide-react'
-import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { data } from '@/data'
 import { Button } from '@/shared/shadcn/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/shadcn/dialog'
+import { SUJET_SITE_WEB } from '@/shared/hooks/useProposerSiteWeb'
 
 /**
- * « Vous n’avez pas encore de site web ? » : ouverte après un enregistrement du
- * profil sans site web. « Être contacté » enregistre une demande à
- * l'assistance (table `demandesAssistance`).
+ * « Vous n’avez pas encore de site web ? » (canevas : école et entreprise) :
+ * ouverte après un enregistrement du profil sans site web. « Être contacté »
+ * enregistre une demande à l'assistance (table `demandesAssistance`).
  */
-export function ModaleSiteWeb({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { t } = useTranslation('pro', { keyPrefix: 'profil.siteWeb' })
-  const { account } = useSession()
+export function ModaleSiteWeb({ compteId, open, onClose }: { compteId?: string; open: boolean; onClose: () => void }) {
+  const { t } = useTranslation('common', { keyPrefix: 'siteWeb' })
   const demander = async () => {
-    if (account) {
+    if (compteId) {
       // Sujet et message gardés en français (les données ne se traduisent pas), pour retrouver la demande dans les deux langues.
-      await data.create('demandesAssistance', { compteId: account.id, sujet: t('sujet', { lng: 'fr' }), message: t('message', { lng: 'fr' }), envoyeeLe: new Date().toISOString(), statut: 'Envoyée' }, 'demande')
+      await data.create('demandesAssistance', { compteId, sujet: SUJET_SITE_WEB, message: t('message', { lng: 'fr' }), envoyeeLe: new Date().toISOString(), statut: 'Envoyée' }, 'demande')
     }
     toast.success(t('envoyee'))
     onClose()

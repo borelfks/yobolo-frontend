@@ -1,0 +1,5 @@
+[
+  {"id": "avis-talent-1", "talentId": "compte-p2", "entrepriseId": "ndjock", "nom": "Groupe Ndjock Distribution", "avatar": "", "le": "J-21 10:00", "note": 5, "texte": "Très rigoureuse sur les clôtures mensuelles, toujours dans les délais. Nous la recommandons.", "utile": 2},
+  {"id": "avis-talent-2", "talentId": "compte-p2", "entrepriseId": "ekwalla", "nom": "Cabinet Ekwalla Conseil", "avatar": "", "le": "J-60 15:30", "note": 4, "texte": "Mission de six mois menée avec sérieux ; bonne maîtrise de la fiscalité camerounaise.", "utile": 1},
+  {"id": "avis-talent-3", "talentId": "compte-jean-dupont", "entrepriseId": "mbeng", "nom": "Transports Mbeng", "avatar": "", "le": "J-150 09:00", "note": 4, "texte": "Bon travail, autonome. Quelques retards au démarrage, vite rattrapés.", "utile": 0}
+]

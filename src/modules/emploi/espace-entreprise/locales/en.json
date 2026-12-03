@@ -236,7 +236,7 @@
     "lettre": "Cover letter",
     "diplomes": "Diplomas",
     "conseilTitre": "Good to know",
-    "conseil": "Applications arrive in “Applications” and you are notified in the bell.",
+    "conseil": "The candidate sends their professional profile (verified by YIBOLO if it is), their contact details and the documents ticked. Applications arrive in “Applications” and you are told in the bell.",
     "annuler": "Cancel",
     "publier": "Post the offer",
     "enregistrer": "Save changes",
@@ -251,12 +251,29 @@
       "description": "Describe the position (at least 30 characters).",
       "niveau": "Choose an education level.",
       "experience": "Choose the experience required.",
-      "dateLimite": "Choose a deadline in the future."
-    }
+      "dateLimite": "Choose a deadline in the future.",
+      "langues": "Choose at least one language."
+    },
+    "avantages": "Benefits",
+    "avantagesAide": "Taken from your company profile; can be changed for this offer. Shown on the offer, under “Benefits”.",
+    "avantage": "Benefit {{n}}",
+    "retirerAvantage": "Remove benefit {{n}}",
+    "avantageExemple": "E.g. Health insurance",
+    "langues": "Languages required",
+    "languesAide": "The same languages as in the candidates’ professional profile.",
+    "diplomesSouhaites": "Diplomas / certifications sought",
+    "diplomesSouhaitesAide": "As many as you like. Candidates see whether theirs match.",
+    "diplomeSouhaite": "Diploma / certification {{n}}",
+    "retirerDiplome": "Remove diploma / certification {{n}}",
+    "diplomeExemple": "E.g. BTS in Accounting and Management",
+    "permis": "Driving licence",
+    "nonDemande": "Not required",
+    "permisCode": "Licence {{code}}",
+    "diplomesPiece": "Diplomas / certifications"
   },
   "candidatures": {
     "titre": "Applications",
-    "sousTitre": "The applications received for your offers. The candidate is notified when you shortlist or decline their application.",
+    "sousTitre": "The applications received for your offers. The candidate is told when you shortlist or decline their application. “Verified profile”: their professional profile is validated by YIBOLO.",
     "liste": "Applications",
     "recherche": "Search a candidate…",
     "offre": "Offer",
@@ -288,7 +305,8 @@
       "retenueTitre": "Your application is shortlisted",
       "retenueTexte": "{{entreprise}} shortlisted your application for “{{offre}}”. The company will contact you.",
       "refuseeTitre": "Reply to your application",
-      "refuseeTexte": "{{entreprise}} did not select your application for “{{offre}}”."
+      "refuseeTexte": "{{entreprise}} did not select your application for “{{offre}}”.",
+      "motif": "Reason: {{motif}}."
     },
     "dossier": {
       "titre": "{{nom}}’s file",
@@ -301,7 +319,180 @@
       "pieces": "Attachments",
       "ouvrir": "Open",
       "nonJointe": "not attached",
-      "fermer": "Close"
+      "fermer": "Close",
+      "whatsapp": "WhatsApp",
+      "voirProfil": "See the professional profile →",
+      "valide": "profile validated by YIBOLO",
+      "correspondance": "Match",
+      "niveau": "Level",
+      "experience": "Experience",
+      "competences": "skills {{n}} of {{total}}",
+      "manquant": "missing: {{liste}}",
+      "diplomes": "Diplomas / certifications",
+      "telephone": "Phone",
+      "email": "Email"
+    },
+    "verifies": "Verified profiles ({{count}})",
+    "tri": "Sort",
+    "tris": {
+      "verifies": "Sort: Verified first",
+      "recentes": "Sort: Most recent"
+    },
+    "refus": {
+      "titre": "Decline the application",
+      "motif": "Reason",
+      "motifs": {
+        "profil": "The profile does not match the job",
+        "pourvu": "The position has already been filled",
+        "autre": "Other reason"
+      },
+      "autre": "Specify the reason",
+      "message": "Message to the candidate",
+      "messageExemple": "E.g. Thank you for applying. We will keep your profile for a future offer.",
+      "aide": "The candidate is told in their notifications, with the reason and your message.",
+      "annuler": "Cancel",
+      "confirmer": "Decline the application",
+      "erreurMotif": "Choose a reason.",
+      "erreurAutre": "Specify the reason."
     }
+  },
+  "talents": {
+    "titre": "Talents",
+    "intro": "Find the best talents for your jobs and internships.",
+    "fil": "Talents",
+    "pilulesAria": "Talent availability",
+    "tous": "All ({{n}})",
+    "disponibles": "Available ({{n}})",
+    "ecoute": "Open to offers ({{n}})",
+    "recherche": "Search for a talent: name, job, skill…",
+    "rechercher": "Search",
+    "filtres": {
+      "domaine": "Field",
+      "niveau": "Education level",
+      "experience": "Experience",
+      "contrat": "Contract",
+      "region": "Region",
+      "ville": "City"
+    },
+    "chercher": {
+      "domaine": "Find a field",
+      "region": "Find a region",
+      "ville": "Find a city"
+    },
+    "permis": "With a driving licence",
+    "toutEffacer": "Clear all",
+    "resultats_one": "{{count}} talent",
+    "resultats_other": "{{count}} talents",
+    "unite_one": "talent",
+    "unite_other": "talents",
+    "tris": {
+      "notes": "Best rated",
+      "recents": "Recently updated",
+      "nom": "Name (A to Z)"
+    },
+    "vide": "No talent matches your search.",
+    "reinitialiser": "Reset filters",
+    "disponible": "Available",
+    "aLEcoute": "Open to offers",
+    "recherche_": "Looking for: {{contrats}}",
+    "resume": "{{niveau}} · {{experience}}",
+    "plus": "+{{n}}",
+    "fiche": {
+      "onglets": {
+        "apercu": "Overview",
+        "parcours": "Background",
+        "avis": "Reviews ({{n}})"
+      },
+      "sous": "{{metier}} · {{domaine}} · {{lieu}}",
+      "misAJour": "Profile updated {{quand}}",
+      "contacter": "Contact",
+      "cv": "Download the CV",
+      "presentation": "About",
+      "cles": "Key information",
+      "domaine": "Field",
+      "specialite": "Speciality",
+      "niveau": "Education level",
+      "experience": "Experience",
+      "dernierPoste": "Latest position",
+      "recherche": "What {{prenom}} is looking for",
+      "contrats": "Contracts",
+      "disponibilite": "Availability",
+      "villes": "Preferred cities",
+      "modes": "Work mode",
+      "salaire": "Expected salary",
+      "perso": "Personal information",
+      "age": "Age",
+      "ans": "{{n}} years",
+      "nationalite": "Nationality",
+      "residence": "Residence",
+      "permis": "Driving licence",
+      "depuis": "On YIBOLO since",
+      "aucun": "None",
+      "competencesLangues": "Skills and languages",
+      "cvTitre": "CV",
+      "cvInfos": "{{taille}} · PDF",
+      "telecharger": "Download",
+      "experiences": "Work experience",
+      "diplomes": "Diplomas / certifications",
+      "diplomesAide": "Checked by YIBOLO with their documents; the documents are not passed on to companies.",
+      "langues": "Languages",
+      "aucuneExperience": "No experience entered.",
+      "aucunDiplome": "No diploma or certification entered.",
+      "periode": "{{debut}} – {{fin}}",
+      "aujourdhui": "today",
+      "contact": "Contact the talent",
+      "appeler": "Call",
+      "whatsapp": "WhatsApp",
+      "contactAide": "Visible only to companies validated by YIBOLO.",
+      "contactBloque": "Talents’ contact details are visible once YIBOLO has validated your company.",
+      "autres": "Other talents in {{domaine}}",
+      "tousLesTalents_one": "See the talent →",
+      "tousLesTalents_other": "See the {{count}} talents →",
+      "avisTitre": "Reviews from companies ({{n}})",
+      "avisNombre_one": "{{count}} review",
+      "avisNombre_other": "{{count}} reviews",
+      "aucunAvis": "No company has reviewed this talent yet.",
+      "introuvable": "This talent is no longer visible."
+    }
+  },
+  "statistiques": {
+    "titre": "Statistics",
+    "sousTitre": "Follow the views and applications of your offers on YIBOLO.",
+    "kpis": {
+      "vues": "Views of your offers",
+      "candidatures": "Applications received",
+      "ecart": "{{n}} compared with the previous period",
+      "taux": "Application rate",
+      "tauxAide": "applications per 100 views"
+    },
+    "courbe": "Views of your offers over time",
+    "sources": {
+      "annuaire": "Offer list",
+      "recherche": "Search",
+      "favoris": "Saved offers",
+      "accueil": "Home",
+      "direct": "Direct link"
+    },
+    "top": "Most viewed offers",
+    "topDetail_one": "{{vues}} · {{count}} application",
+    "topDetail_other": "{{vues}} · {{count}} applications",
+    "toutes": "See all offers →",
+    "activites": {
+      "candidatures_one": "{{count}} new application",
+      "candidatures_other": "{{count}} new applications",
+      "vues_one": "{{count}} view of your offers",
+      "vues_other": "{{count}} views of your offers",
+      "today": "today",
+      "yesterday": "yesterday"
+    },
+    "vides": {
+      "vues": "No views of your offers in this period.",
+      "sources": "No visits to analyse yet.",
+      "top": "No offer viewed in this period.",
+      "activites": "No activity today or yesterday."
+    }
+  },
+  "parametres": {
+    "sousTitre": "Manage your account, security, notifications and team."
   }
 }

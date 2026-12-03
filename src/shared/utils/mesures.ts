@@ -31,6 +31,9 @@ export function provenance(ici: string): ProvenanceVisite {
   if (p.startsWith(ROUTES.accueil)) return 'accueil'
   if (p.startsWith(ROUTES.schools) && /[?&](q|ville|region|filiere|niveau)=/.test(p)) return 'recherche'
   if (p.startsWith(ROUTES.schools)) return 'annuaire'
+  // La liste des offres d'emploi : une recherche quand des filtres sont choisis, sinon la liste.
+  if (p.startsWith(ROUTES.emploi) && /[?&](q|ville|domaine|niveau|experience|mode|contrat|salaire)=/.test(p)) return 'recherche'
+  if (p === ROUTES.emploi || p.startsWith(`${ROUTES.emploi}?`)) return 'annuaire'
   return 'direct'
 }
 

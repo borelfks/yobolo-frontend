@@ -17,11 +17,13 @@ import { dateRelative, horodatage } from '@/shared/utils/dates'
 import { initials } from '@/shared/utils/format'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
-import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
+import { BadgeCandidature, BadgeVerifie } from '@/shared/blocs/BadgesEmploi'
+import { FenetreRefus } from '@/modules/emploi/espace-entreprise/components/FenetreRefus'
 import { FenetreDossier } from '@/modules/emploi/espace-entreprise/components/FenetreDossier'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 
-type Filtre = 'toutes' | StatutCandidature
+type Filtre = 'toutes' | 'verifies' | StatutCandidature
+type Tri = 'verifies' | 'recentes'
 
 /**
  * « Candidatures » (canevas « Entreprise › Candidatures ») : recherche, offre
@@ -42,26 +44,32 @@ function Candidatures() {
   const { entreprise, offres, candidatures } = useMonEntreprise()
   const [recherche, setRecherche] = useParametresRecherche()
   const [filtre, setFiltre] = useState<Filtre>('toutes')
+  const [tri, setTri] = useState<Tri>('verifies')
   const [ouverte, setOuverte] = useState<string | null>(null)
+  const [aRefuser, setARefuser] = useState<Candidature | null>(null)
   if (!entreprise) return <MessagePage type="404" />
 
   const offre = recherche.get('offre') ?? 'toutes'
   const titreOffre = (id: string) => offres.find((o) => o.id === id)?.titre ?? '—'
   const deLOffre = candidatures.filter((c) => offre === 'toutes' || c.offreId === offre)
   const nombre = (s: StatutCandidature) => deLOffre.filter((c) => c.statut === s).length
-  const visibles = deLOffre.filter((c) => filtre === 'toutes' || c.statut === filtre)
+  // « Profils vérifiés d’abord » (canevas) : à date égale, les plus récentes en premier.
+  const visibles = deLOffre
+    .filter((c) => filtre === 'toutes' || (filtre === 'verifies' ? c.profilVerifie : c.statut === filtre))
+    .sort((a, b) => (tri === 'verifies' ? Number(!!b.profilVerifie) - Number(!!a.profilVerifie) : 0) || b.le.localeCompare(a.le))
   const choisirOffre = (v: string) => setRecherche(v === 'toutes' ? new URLSearchParams() : new URLSearchParams({ offre: v }), { replace: true })
 
-  const decider = async (c: Candidature, statut: StatutCandidature) => {
+  const decider = async (c: Candidature, statut: StatutCandidature, motif?: string, message?: string) => {
     try {
-      await data.update('candidatures', c.id, { statut })
+      await data.update('candidatures', c.id, { statut, motif: statut === 'refusee' ? motif : undefined })
       // Le candidat est prévenu d'une décision (pas d'un retour à « Nouvelle »).
       if (c.compteId && statut !== 'nouvelle') {
         const valeurs = { entreprise: entreprise.nom, offre: titreOffre(c.offreId) }
         await notifier(c.compteId, {
-          type: 'message',
+          type: 'candidature',
+          vers: ROUTES.candidatures,
           titre: statut === 'retenue' ? t('notification.retenueTitre') : t('notification.refuseeTitre'),
-          texte: statut === 'retenue' ? t('notification.retenueTexte', valeurs) : t('notification.refuseeTexte', valeurs),
+          texte: statut === 'retenue' ? t('notification.retenueTexte', valeurs) : [t('notification.refuseeTexte', valeurs), motif && t('notification.motif', { motif }), message].filter(Boolean).join(' '),
           quand: horodatage(),
         })
       }
@@ -83,10 +91,16 @@ function Candidatures() {
         getId={(c) => c.id}
         unite={t('unite')}
         recherche={{ placeholder: t('recherche'), texte: (c) => `${c.nom} ${c.ville ?? ''} ${c.profil ?? ''}` }}
-        filtres={<FiltreDeroulant label={t('offre')} valeur={offre} surChoix={choisirOffre} tous={{ valeur: 'toutes', libelle: t('toutesOffres') }} options={offres.map((o) => ({ valeur: o.id, libelle: o.titre }))} />}
+        filtres={
+          <>
+            <FiltreDeroulant label={t('offre')} valeur={offre} surChoix={choisirOffre} tous={{ valeur: 'toutes', libelle: t('toutesOffres') }} options={offres.map((o) => ({ valeur: o.id, libelle: o.titre }))} />
+            <FiltreDeroulant<Tri> label={t('tri')} valeur={tri} surChoix={setTri} options={[{ valeur: 'verifies', libelle: t('tris.verifies') }, { valeur: 'recentes', libelle: t('tris.recentes') }]} />
+          </>
+        }
         puces={
           <ToggleGroup type="single" variant="outline" value={filtre} onValueChange={(v) => v && setFiltre(v as Filtre)} aria-label={t('colonnes.statut')} className="flex-wrap">
             <ToggleGroupItem value="toutes">{t('toutes', { count: deLOffre.length })}</ToggleGroupItem>
+            <ToggleGroupItem value="verifies">{t('verifies', { count: deLOffre.filter((c) => c.profilVerifie).length })}</ToggleGroupItem>
             <ToggleGroupItem value="nouvelle">{t('nouvelles', { count: nombre('nouvelle') })}</ToggleGroupItem>
             <ToggleGroupItem value="retenue">{t('retenues', { count: nombre('retenue') })}</ToggleGroupItem>
             <ToggleGroupItem value="refusee">{t('refusees', { count: nombre('refusee') })}</ToggleGroupItem>
@@ -101,7 +115,10 @@ function Candidatures() {
               <>
                 <Initiales texte={initials(c.nom)} taille="moyenne" />
                 <span className="flex min-w-0 flex-col gap-0.5">
-                  <b className="text-ui text-foreground">{c.nom}</b>
+                  <span className="flex flex-wrap items-center gap-1.5">
+                    <b className="text-ui text-foreground">{c.nom}</b>
+                    {c.profilVerifie && <BadgeVerifie />}
+                  </span>
                   <span className="text-meta text-muted-foreground">{[c.ville, c.profil].filter(Boolean).join(' · ')}</span>
                 </span>
               </>
@@ -123,7 +140,7 @@ function Candidatures() {
                 <Button variant="outline" size="sm" className="border-success text-success" onClick={() => void decider(c, 'retenue')}>
                   {t('retenir')}
                 </Button>
-                <Button variant="outline" size="icon-sm" className="border-destructive text-destructive-hover" aria-label={t('refuserAria', { nom: c.nom })} onClick={() => void decider(c, 'refusee')}>
+                <Button variant="outline" size="icon-sm" className="border-destructive text-destructive-hover" aria-label={t('refuserAria', { nom: c.nom })} onClick={() => setARefuser(c)}>
                   <X aria-hidden />
                 </Button>
               </>
@@ -136,7 +153,18 @@ function Candidatures() {
         )}
         vide={{ titre: t('videTitre'), texte: candidatures.length ? t('videRecherche') : t('videTexte') }}
       />
-      <FenetreDossier candidature={dossier} offre={dossier ? titreOffre(dossier.offreId) : undefined} onFermer={() => setOuverte(null)} onDecider={(c, s) => void decider(c, s)} />
+      <FenetreDossier
+        candidature={dossier}
+        offre={dossier ? offres.find((o) => o.id === dossier.offreId) : undefined}
+        onFermer={() => setOuverte(null)}
+        onDecider={(c, s) => {
+          if (s === 'refusee') {
+            setOuverte(null)
+            setARefuser(c)
+          } else void decider(c, s)
+        }}
+      />
+      <FenetreRefus candidature={aRefuser} offre={aRefuser ? titreOffre(aRefuser.offreId) : undefined} onFermer={() => setARefuser(null)} onRefuser={(c, motif, message) => decider(c, 'refusee', motif, message)} />
     </div>
   )
 }

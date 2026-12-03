@@ -114,6 +114,12 @@ export const ROUTES = {
     modifierOffre: (id: string) => `/pro/entreprise/offres/${encodeURIComponent(id)}/modifier`,
     /** Les candidatures, filtrées sur une offre si `offre` est donnée. */
     candidatures: (offre?: string) => (offre ? `/pro/entreprise/candidatures?offre=${encodeURIComponent(offre)}` : '/pro/entreprise/candidatures'),
+    /** Les talents : profils professionnels validés et visibles ; la fiche d'un talent (onglets « parcours », « avis »). */
+    talents: '/pro/entreprise/talents',
+    talent: (id: string, tab?: string) => withTab(`/pro/entreprise/talents/${encodeURIComponent(id)}`, tab),
+    statistiques: '/pro/entreprise/statistiques',
+    parametres: (section?: string) => withTab('/pro/entreprise/parametres', section),
+    inviter: '/pro/entreprise/parametres/utilisateurs/inviter',
   },
 } as const
 
@@ -165,5 +171,10 @@ export const ROUTE_PATTERNS = {
     nouvelleOffre: 'offres/nouvelle',
     modifierOffre: 'offres/$id/modifier',
     candidatures: 'candidatures',
+    talents: 'talents',
+    talent: 'talents/$id/{-$tab}',
+    statistiques: 'statistiques',
+    inviter: 'parametres/utilisateurs/inviter',
+    parametres: 'parametres/{-$section}',
   },
 } as const

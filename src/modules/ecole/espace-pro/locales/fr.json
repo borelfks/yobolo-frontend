@@ -201,15 +201,6 @@
       "devise": "Formations professionnelles et diplômes reconnus",
       "note": "★ {{note}}/5 ({{count}} avis)"
     },
-    "siteWeb": {
-      "titre": "Vous n’avez pas encore de site web ?",
-      "texte": "YIBOLO peut le créer pour vous.",
-      "action": "Être contacté",
-      "plusTard": "Plus tard",
-      "envoyee": "Demande envoyée : l’équipe YIBOLO vous contactera.",
-      "sujet": "Création d’un site web",
-      "message": "Nous n’avons pas de site web et souhaitons que YIBOLO le crée pour nous."
-    },
     "general": {
       "titre": "Informations générales",
       "nom": "Nom de l’établissement",

@@ -14,6 +14,7 @@ import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { Encadre } from '@/shared/blocs/Formulaire'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
+import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { tabTriggerClasses } from '@/shared/shadcn/tabs'
@@ -62,6 +63,8 @@ function FicheOffre({ offre: o, onglet, autres }: { offre: OffreResumee; onglet:
   const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === o.id)
   const { lieu } = useLibellesEmploi()
   const [postuler, setPostuler] = useState(false)
+  // Une vue de l'offre, pour les statistiques de l'entreprise.
+  useMesureALaVue({ type: 'vueOffre', etablissementId: o.entrepriseId, offreId: o.id }, `offre-${o.id}`)
   const ouverte = o.etat !== 'fermee'
   const infos = [o.domaineNom, lieu(o.entreprise)].filter(Boolean).join(' · ')
   return (

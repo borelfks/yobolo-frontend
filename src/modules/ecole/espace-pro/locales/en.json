@@ -201,15 +201,6 @@
       "devise": "Professional training and recognised diplomas",
       "note": "★ {{note}}/5 ({{count}} reviews)"
     },
-    "siteWeb": {
-      "titre": "You don’t have a website yet?",
-      "texte": "YIBOLO can build it for you.",
-      "action": "Get in touch",
-      "plusTard": "Later",
-      "envoyee": "Request sent: the YIBOLO team will contact you.",
-      "sujet": "Website creation",
-      "message": "We don’t have a website and would like YIBOLO to build one for us."
-    },
     "general": {
       "titre": "General information",
       "nom": "Institution name",

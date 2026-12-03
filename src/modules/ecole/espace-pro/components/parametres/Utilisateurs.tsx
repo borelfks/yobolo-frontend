@@ -3,7 +3,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Search } from 'lucide-react'
-import { useMonEcole, useSession } from '@/modules/compte/auth/hooks/useSession'
+import { useOrganisation, useSession } from '@/modules/compte/auth/hooks/useSession'
 import { data } from '@/data'
 import { useActiviteSecurite, useRoles, useUtilisateurs } from '@/data/hooks'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
@@ -14,7 +14,6 @@ import { Input } from '@/shared/shadcn/input'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { initials, num } from '@/shared/utils/format'
-import { ROUTES } from '@/shared/utils/routes'
 import type { UtilisateurPro } from '@/shared/types'
 import { BandeauChiffres, CartePro, MenuPlus, type ActionMenu } from '@/shared/blocs/BlocsPro'
 import { StatutBadge } from '@/modules/ecole/espace-pro/components/StatutBadge'
@@ -31,10 +30,10 @@ export function Utilisateurs() {
   const { t: tp } = useTranslation('pro')
   const id = useId()
   const navigate = useNavigate()
-  const { ecole } = useMonEcole()
+  const organisation = useOrganisation()
   const { account } = useSession()
-  const roles = useRoles()
-  const invites = useUtilisateurs(ecole.id)
+  const roles = useRoles(organisation.genre)
+  const invites = useUtilisateurs(organisation.id)
   const derniere = useActiviteSecurite(account?.id).find((a) => a.evenement === 'connexion' && a.ok)
   const [q, setQ] = useState('')
   const [role, setRole] = useState('tous')
@@ -47,7 +46,7 @@ export function Utilisateurs() {
   }
   // Le compte connecté est l'administrateur de l'espace (« Vous ») ; puis les personnes invitées.
   const moi: UtilisateurPro | null = account
-    ? { id: MOI, etablissementId: ecole.id, nom: account.name, role: 'Administrateur', telephone: account.telephone, email: account.identifiant, statut: 'Actif', connexion: derniere ? formaterDate(derniere.le, 'dateHeure') : '—', avatar: account.avatar, vous: true }
+    ? { id: MOI, etablissementId: organisation.id, nom: account.name, role: 'Administrateur', telephone: account.telephone, email: account.identifiant, statut: 'Actif', connexion: derniere ? formaterDate(derniere.le, 'dateHeure') : '—', avatar: account.avatar, vous: true }
     : null
   const tous = [...(moi ? [moi] : []), ...invites]
   const actifs = tous.filter((u) => u.statut === 'Actif').length
@@ -60,7 +59,7 @@ export function Utilisateurs() {
   }
   const actions = (u: UtilisateurPro): ActionMenu[] =>
     u.vous
-      ? [{ label: t('menu.monCompte'), onSelect: () => void navigate({ href: ROUTES.pro.settings() }) }]
+      ? [{ label: t('menu.monCompte'), onSelect: () => void navigate({ href: organisation.parametres() }) }]
       : [
           { label: t('menu.changerRole'), onSelect: () => setChangement({ u, role: u.role }) },
           u.statut === 'Actif' ? { label: t('menu.desactiver'), onSelect: () => void modifier(u, { statut: 'Inactif' }, t('menu.desactive', { nom: u.nom })) } : { label: t('menu.activer'), onSelect: () => void modifier(u, { statut: 'Actif' }, t('menu.active', { nom: u.nom })) },
@@ -91,7 +90,7 @@ export function Utilisateurs() {
           <ListeDeroulante ariaLabel={t('statut')} valeur={statut} onChange={setStatut} options={[{ value: 'tous', label: t('tousStatuts') }, { value: 'Actif', label: tp('commun.statuts.actif') }, { value: 'Inactif', label: tp('commun.statuts.inactif') }]} />
         </div>
         <Button asChild className="max-lg:w-full">
-          <Lien to={ROUTES.pro.inviteUser}>{t('inviter')}</Lien>
+          <Lien to={organisation.inviter}>{t('inviter')}</Lien>
         </Button>
       </div>
       <div role="table" aria-label={t('titre')}>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { addDays, format, isSameDay, startOfDay, subDays } from 'date-fns'
-import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Entreprise, Etablissement, Evenement, Formation, InscriptionAutoEcole, Offre, PermisCode, ProvenanceVisite, TypeSlug } from '@/shared/types'
+import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Compte, Entreprise, Etablissement, Evenement, Formation, InscriptionAutoEcole, Offre, PermisCode, ProfilPro, ProvenanceVisite, TypeSlug } from '@/shared/types'
 import { etatOffre, type EtatOffre } from '@/shared/utils/emploi'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
 import { POUR_TOUS, useCollection, type Collections } from './index'
@@ -332,8 +332,9 @@ export function usePermisCatalogue() {
   return Object.fromEntries(usePermisListe().map((p) => [p.code, p])) as Record<PermisCode, (ReturnType<typeof usePermisListe>)[number]>
 }
 
-export function useRoles() {
-  return useCollection('roles')
+/** Les rôles d'une équipe ; `pour` : ceux d'une école ou d'une entreprise. */
+export function useRoles(pour?: 'ecole' | 'entreprise') {
+  return useCollection('roles').filter((r) => !pour || !r.pour || r.pour === pour)
 }
 
 export function useNotifications() {
@@ -379,7 +380,8 @@ export function useStatistiques(etablissementId: string, jours: number, maintena
   const evenements = useEvenements(etablissementId)
   const avis = useAvisRecus(etablissementId)
   const debut = subDays(maintenant, jours).getTime()
-  const vues = evenements.filter((e) => e.type === 'vue')
+  // Une école : les vues de sa fiche ; une entreprise : les vues de ses offres.
+  const vues = evenements.filter((e) => e.type === 'vue' || e.type === 'vueOffre')
   const telechargements = evenements.filter((e) => e.type === 'telechargement')
   const dansLaPeriode = (e: Evenement) => instantDe(e) >= debut
 
@@ -398,6 +400,8 @@ export function useStatistiques(etablissementId: string, jours: number, maintena
   const sources = PROVENANCES.map((p) => ({ id: p, value: vuesPeriode.filter((v) => (v.provenance ?? 'direct') === p).length })).filter((x) => x.value > 0)
   const vuesFormations: Record<string, number> = {}
   for (const e of evenements.filter((x) => x.type === 'vueFormation' && dansLaPeriode(x) && x.formationId)) vuesFormations[e.formationId!] = (vuesFormations[e.formationId!] ?? 0) + 1
+  // Les vues de chaque offre d'une entreprise.
+  for (const e of evenements.filter((x) => x.type === 'vueOffre' && dansLaPeriode(x) && x.offreId)) vuesFormations[e.offreId!] = (vuesFormations[e.offreId!] ?? 0) + 1
 
   // Activité d'aujourd'hui et d'hier : avis reçus et téléchargements réels.
   const jourDe = (x: number) => (isSameDay(x, maintenant) ? 'today' : isSameDay(x, subDays(maintenant, 1)) ? 'yesterday' : null)
@@ -612,4 +616,37 @@ export function useCandidaturesCompte(compteId?: string) {
   return useCollection('candidatures')
     .filter((c) => c.compteId === compteId)
     .sort((a, b) => b.le.localeCompare(a.le))
+}
+
+/** Un talent : un profil professionnel validé par YIBOLO et visible des entreprises, avec son compte et sa note (moyenne des avis des entreprises). */
+export type Talent = { profil: ProfilPro; compte: Compte; note: number; avis: number }
+
+/**
+ * Les talents (espace entreprise › Talents) : les profils professionnels
+ * validés, que la personne montre aux entreprises (Paramètres › Emploi), sans
+ * les comptes suspendus. La note et le nombre d'avis sont calculés.
+ */
+export function useTalents(): Talent[] {
+  const comptes = useCollection('comptes')
+  const avis = useCollection('avisTalents')
+  const suspendus = useSuspendus()
+  return useCollection('profilsPro').flatMap((profil) => {
+    const compte = comptes.find((c) => c.id === profil.compteId)
+    if (!compte || profil.statut !== 'Validé' || !profil.visibilite.profil || suspendus.has(compte.id)) return []
+    const siens = avis.filter((a) => a.talentId === compte.id)
+    const note = siens.length ? Math.round((siens.reduce((s, a) => s + a.note, 0) / siens.length) * 10) / 10 : 0
+    return [{ profil, compte, note, avis: siens.length }]
+  })
+}
+
+/** Les avis des entreprises sur un talent, du plus récent au plus ancien. */
+export function useAvisTalent(talentId?: string) {
+  return useCollection('avisTalents')
+    .filter((a) => a.talentId === talentId)
+    .sort((a, b) => b.le.localeCompare(a.le))
+}
+
+/** La répartition des étoiles des avis sur un talent (5 à 1, en %). */
+export function useRepartitionTalent(talentId?: string) {
+  return repartition(useAvisTalent(talentId).map((a) => a.note))
 }

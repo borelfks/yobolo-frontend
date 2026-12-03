@@ -80,6 +80,9 @@ export const entrepriseNav: ProNavItem[] = [
     ],
   },
   { labelKey: 'entreprise.nav.candidatures', to: ROUTES.entreprise.candidatures(), icon: UserCheck },
+  { labelKey: 'entreprise.nav.talents', to: ROUTES.entreprise.talents, icon: Users },
+  { labelKey: 'entreprise.nav.statistiques', to: ROUTES.entreprise.statistiques, icon: ChartColumn },
+  { labelKey: 'entreprise.nav.parametres', to: ROUTES.entreprise.parametres(), icon: SlidersVertical },
 ]
 
 /** Le menu de l'espace pro selon l'établissement géré. */

@@ -25,3 +25,9 @@ export function BadgeEntreprise({ statut }: { statut: StatutEntreprise }) {
   const { t } = useTranslation()
   return <Badge variant={TON_ENTREPRISE[statut]}>{t(`emploi.statuts.${CLE_STATUT_ENTREPRISE[statut]}`)}</Badge>
 }
+
+/** « ✓ Profil vérifié » : le profil professionnel du candidat est validé par YIBOLO (`long` : « … par YIBOLO »). */
+export function BadgeVerifie({ long = false }: { long?: boolean }) {
+  const { t } = useTranslation()
+  return <Badge variant="green">✓ {long ? t('emploi.verifieLong') : t('emploi.verifie')}</Badge>
+}

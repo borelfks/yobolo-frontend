@@ -29,12 +29,13 @@ function SaisieEtoiles({ valeur, onChange, grande, libelle }: { valeur: number; 
 }
 
 /**
- * « Donner mon avis », dans une fenêtre, sur la fiche d'un établissement ou
- * d'une auto-école : note globale (obligatoire) et commentaire de 10
- * caractères au moins. L'avis est enregistré : la note et le nombre d'avis,
- * calculés, suivent ; l'établissement est prévenu.
+ * « Donner mon avis », dans une fenêtre, sur la fiche d'un établissement,
+ * d'une auto-école ou d'un talent (une entreprise donne son avis sur un
+ * talent) : note globale (obligatoire) et commentaire de 10 caractères au
+ * moins. L'avis est enregistré : la note et le nombre d'avis, calculés,
+ * suivent ; l'établissement est prévenu.
  */
-export function ModaleAvis({ genre, id, nom, open, onClose }: { genre: 'etablissement' | 'auto-ecole'; id: string; nom: string; open: boolean; onClose: () => void }) {
+export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId }: { genre: 'etablissement' | 'auto-ecole' | 'talent'; id: string; nom: string; open: boolean; onClose: () => void; /** L'entreprise qui donne son avis sur un talent. */ entrepriseId?: string }) {
   const { t } = useTranslation('reviews')
   const { account } = useSession()
   const ae = genre === 'auto-ecole'
@@ -61,7 +62,9 @@ export function ModaleAvis({ genre, id, nom, open, onClose }: { genre: 'etabliss
     try {
       // Auteur : le compte connecté, sinon « Visiteur ». Sa date (ISO) s'affiche « à l'instant », « il y a 3 jours »…
       const auteur = { compteId: account?.id, nom: account?.name ?? t('donnerAvis.visiteur'), avatar: account?.avatar ?? '', le: new Date().toISOString(), note, texte: texte.trim() }
-      if (ae) {
+      if (genre === 'talent') {
+        await data.create('avisTalents', { ...auteur, talentId: id, entrepriseId: entrepriseId ?? '', utile: 0 }, 'avis')
+      } else if (ae) {
         await data.create('avisAutoEcoles', { ...auteur, autoEcoleId: id }, 'avis')
       } else {
         await data.create('avisEtablissements', { ...auteur, etablissementId: id, role: 'Étudiant', utile: 0 }, 'avis')
@@ -93,7 +96,7 @@ export function ModaleAvis({ genre, id, nom, open, onClose }: { genre: 'etabliss
         </>
       }
     >
-      <p className="text-sm text-foreground-soft">{t('donnerAvis.intro')}</p>
+      <p className="text-sm text-foreground-soft">{genre === 'talent' ? t('donnerAvis.introTalent') : t('donnerAvis.intro')}</p>
       <Champ id="avis-note" label={t('donnerAvis.noteGlobale')} requis erreur={erreurs.note}>
         <SaisieEtoiles
           grande
@@ -116,7 +119,7 @@ export function ModaleAvis({ genre, id, nom, open, onClose }: { genre: 'etabliss
             setTexte(ev.target.value)
             setErreurs((x) => ({ ...x, texte: undefined }))
           }}
-          placeholder={ae ? t('donnerAvis.placeholder.autoEcole') : t('donnerAvis.placeholder.ecole')}
+          placeholder={genre === 'talent' ? t('donnerAvis.placeholder.talent') : ae ? t('donnerAvis.placeholder.autoEcole') : t('donnerAvis.placeholder.ecole')}
         />
       </Champ>
     </Fenetre>

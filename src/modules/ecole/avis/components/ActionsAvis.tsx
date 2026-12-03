@@ -16,11 +16,11 @@ const MOTIFS = ['inappropriate', 'false', 'spam', 'other'] as const
 type Motif = (typeof MOTIFS)[number]
 
 /**
- * Sous un avis (établissement ou auto-école) : Utile (compté dans la base ;
+ * Sous un avis (établissement, auto-école ou talent) : Utile (compté dans la base ;
  * ce navigateur retient son vote), Partager (lien copié), Signaler (ouvre la
  * fenêtre de signalement).
  */
-export function ActionsAvis({ avisId, table, utile, titrePartage, signale, onSignaler }: { avisId: string; table: 'avisEtablissements' | 'avisAutoEcoles'; utile: number; titrePartage: string; signale: boolean; onSignaler: () => void }) {
+export function ActionsAvis({ avisId, table, utile, titrePartage, signale, onSignaler }: { avisId: string; table: 'avisEtablissements' | 'avisAutoEcoles' | 'avisTalents'; utile: number; titrePartage: string; signale: boolean; onSignaler: () => void }) {
   const { t } = useTranslation('reviews', { keyPrefix: 'actions' })
   const [vote, setVote] = useState(() => load<string[]>('avis-utiles', []).includes(avisId))
   const [copie, setCopie] = useState(false)
@@ -59,7 +59,7 @@ export function ActionsAvis({ avisId, table, utile, titrePartage, signale, onSig
 }
 
 /** « Signaler cet avis » : le motif, puis le signalement est enregistré pour YIBOLO (`signalementsAvis`). */
-export function FenetreSignalement({ avisId, cible, onClose, onSignale }: { avisId: string | null; cible: 'etablissement' | 'auto-ecole'; onClose: () => void; onSignale: (id: string) => void }) {
+export function FenetreSignalement({ avisId, cible, onClose, onSignale }: { avisId: string | null; cible: 'etablissement' | 'auto-ecole' | 'talent'; onClose: () => void; onSignale: (id: string) => void }) {
   const { t } = useTranslation('reviews', { keyPrefix: 'actions' })
   const { account } = useSession()
   const [motif, setMotif] = useState<Motif>('inappropriate')

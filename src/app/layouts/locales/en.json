@@ -117,7 +117,10 @@
       "offres": "Job offers",
       "gererOffres": "Manage offers",
       "publierOffre": "Post an offer",
-      "candidatures": "Applications"
+      "candidatures": "Applications",
+      "talents": "Talents",
+      "statistiques": "Statistics",
+      "parametres": "Settings"
     }
   }
 }

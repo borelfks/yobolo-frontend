@@ -18,7 +18,7 @@ import type { SujetNotification } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { protegerMotDePasse, verifierMotDePasse } from '@/shared/utils/motDePasse'
-import { CANAUX_NOTIFICATION, preferenceDe, SUJETS_NOTIFICATION, type CanalNotification } from '@/shared/utils/notifications'
+import { CANAUX_NOTIFICATION, preferenceDe, SUJETS_NOTIFICATION, SUJETS_NOTIFICATION_ENTREPRISE, type CanalNotification } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Les règles d'un nouveau mot de passe (les mêmes que dans l'espace pro). */
@@ -33,9 +33,10 @@ const COLONNES = 'grid grid-cols-[minmax(0,1fr)_repeat(2,56px)] items-center gap
 
 /**
  * Notifications (canevas) : pour chaque sujet, l'application, le SMS, l'e-mail.
- * Chaque bascule s'enregistre aussitôt dans `comptes`.
+ * Chaque bascule s'enregistre aussitôt dans `comptes`. `entreprise` : les sujets
+ * d'une entreprise (Paramètres › Notifications de son espace).
  */
-export function ReglagesNotifications() {
+export function ReglagesNotifications({ entreprise = false }: { entreprise?: boolean }) {
   const { t } = useTranslation('espace')
   const { account } = useSession()
   if (!account) return null
@@ -64,14 +65,14 @@ export function ReglagesNotifications() {
             </span>
           ))}
         </div>
-        {SUJETS_NOTIFICATION.map((sujet) => {
+        {(entreprise ? SUJETS_NOTIFICATION_ENTREPRISE : SUJETS_NOTIFICATION).map((sujet) => {
           const pref = preferenceDe(account, sujet)
-          const titre = t(`parametres.notifications.sujets.${sujet}.titre`)
+          const titre = entreprise ? t(`parametres.notifications.sujetsEntreprise.${sujet as (typeof SUJETS_NOTIFICATION_ENTREPRISE)[number]}.titre`) : t(`parametres.notifications.sujets.${sujet}.titre`)
           return (
             <div key={sujet} role="row" className={cn(COLONNES, 'border-t border-border py-3')}>
               <span role="rowheader" className="flex min-w-0 flex-col gap-0.5">
                 <b className="text-sm">{titre}</b>
-                <span className="text-xs text-muted-foreground">{t(`parametres.notifications.sujets.${sujet}.texte`)}</span>
+                <span className="text-xs text-muted-foreground">{entreprise ? t(`parametres.notifications.sujetsEntreprise.${sujet as (typeof SUJETS_NOTIFICATION_ENTREPRISE)[number]}.texte`) : t(`parametres.notifications.sujets.${sujet}.texte`)}</span>
               </span>
               {CANAUX_NOTIFICATION.map((canal) => {
                 const indisponible = canal === 'email' && !aUnEmail

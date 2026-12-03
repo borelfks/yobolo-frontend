@@ -481,6 +481,15 @@
     "verifie": "Profil vérifié",
     "salaireNegocier": "Salaire à négocier",
     "salaireMois": "{{montant}} / mois",
-    "salaireEntre": "{{min}} – {{max}} / mois"
+    "salaireEntre": "{{min}} – {{max}} / mois",
+    "verifieLong": "Profil vérifié par YIBOLO"
+  },
+  "siteWeb": {
+    "titre": "Vous n’avez pas encore de site web ?",
+    "texte": "YIBOLO peut le créer pour vous.",
+    "action": "Être contacté",
+    "plusTard": "Plus tard",
+    "envoyee": "Demande envoyée : l’équipe YIBOLO vous contactera.",
+    "message": "Nous n’avons pas de site web et souhaitons que YIBOLO le crée pour nous."
   }
 }

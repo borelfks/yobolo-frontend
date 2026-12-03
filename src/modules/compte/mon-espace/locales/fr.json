@@ -272,13 +272,35 @@
         "profilPro": {
           "titre": "Profil professionnel",
           "texte": "YIBOLO valide ou refuse votre profil professionnel."
+        },
+        "offre": {
+          "titre": "Offre bientôt fermée",
+          "texte": "Trois jours avant la date limite d’une offre."
         }
       },
       "smsA": "Les SMS sont envoyés au {{numero}}.",
       "emailA": "Les e-mails sont envoyés à {{email}}.",
       "sansEmail": "Ajoutez un e-mail dans « Mon profil » pour recevoir les notifications par e-mail.",
       "enregistrees": "Préférences enregistrées",
-      "echec": "Vos préférences n’ont pas pu être enregistrées. Réessayez."
+      "echec": "Vos préférences n’ont pas pu être enregistrées. Réessayez.",
+      "sujetsEntreprise": {
+        "candidature": {
+          "titre": "Nouvelles candidatures",
+          "texte": "Quand un candidat postule à une de vos offres."
+        },
+        "offre": {
+          "titre": "Offre bientôt fermée",
+          "texte": "Trois jours avant la date limite d’une offre."
+        },
+        "info": {
+          "titre": "Décisions de YIBOLO",
+          "texte": "Validation de l’entreprise et des documents."
+        },
+        "message": {
+          "titre": "Réponses de l’assistance YIBOLO",
+          "texte": "Quand l’équipe YIBOLO répond à vos demandes."
+        }
+      }
     },
     "titre": "Paramètres",
     "ancres": {

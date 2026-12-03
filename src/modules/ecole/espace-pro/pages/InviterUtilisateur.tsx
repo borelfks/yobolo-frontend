@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
+import { useOrganisation } from '@/modules/compte/auth/hooks/useSession'
 import { numeroPropre, numeroValide } from '@/shared/utils/telephone'
 import { data } from '@/data'
 import { useRoles } from '@/data/hooks'
@@ -15,19 +15,21 @@ import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Lien } from '@/shared/ui/Lien'
-import { ROUTES } from '@/shared/utils/routes'
 import { CartePro, EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { cleRole } from '@/modules/ecole/espace-pro/proRoles'
 
 /** 7.6 Inviter un utilisateur : la personne (nom, téléphone, e-mail facultatif) et son rôle ; l'invitation est enregistrée « En attente ». */
 export function InviterUtilisateur() {
   const { t } = useTranslation('pro', { keyPrefix: 'inviter' })
+  const { t: tc } = useTranslation()
+  const organisation = useOrganisation()
   return (
     <div className="flex flex-col gap-2">
       <EntetePro
+        racine={organisation.genre === 'entreprise' ? { label: tc('espacePro.filEntreprise'), to: organisation.racine } : undefined}
         miettes={[
-          { label: t('miettes.parametres'), to: ROUTES.pro.settings() },
-          { label: t('miettes.utilisateurs'), to: ROUTES.pro.settings('utilisateurs') },
+          { label: t('miettes.parametres'), to: organisation.parametres() },
+          { label: t('miettes.utilisateurs'), to: organisation.parametres('utilisateurs') },
           { label: t('titre') },
         ]}
         titre={t('titre')}
@@ -45,8 +47,8 @@ function FormulaireInvitation() {
   const { t: tp } = useTranslation('pro')
   const id = useId()
   const navigate = useNavigate()
-  const { ecole } = useMonEcole()
-  const roles = useRoles()
+  const organisation = useOrganisation()
+  const roles = useRoles(organisation.genre)
   const [role, setRole] = useState('Responsable pédagogique')
   const schema = useMemo(
     () =>
@@ -65,9 +67,9 @@ function FormulaireInvitation() {
   }
   const envoyer = handleSubmit(async (v) => {
     // Invitation pas encore acceptée : « En attente », pas encore de connexion.
-    await data.create('utilisateurs', { etablissementId: ecole.id, nom: v.nom.trim(), role, telephone: numeroPropre(v.telephone), email: v.email.trim(), statut: 'En attente', connexion: '—', avatar: '' }, 'utilisateur')
+    await data.create('utilisateurs', { etablissementId: organisation.id, nom: v.nom.trim(), role, telephone: numeroPropre(v.telephone), email: v.email.trim(), statut: 'En attente', connexion: '—', avatar: '' }, 'utilisateur')
     toast.success(t('envoyee', { nom: v.nom.trim(), role: nomRole(role, role, 'nom') }))
-    void navigate({ href: ROUTES.pro.settings('utilisateurs') })
+    void navigate({ href: organisation.parametres('utilisateurs') })
   })
   return (
     <form onSubmit={(e) => void envoyer(e)} noValidate className="flex flex-col gap-2">
@@ -100,7 +102,7 @@ function FormulaireInvitation() {
       </CartePro>
       <PiedFormulaire>
         <Button asChild variant="outline">
-          <Lien to={ROUTES.pro.settings('utilisateurs')}>{tp('commun.annuler')}</Lien>
+          <Lien to={organisation.parametres('utilisateurs')}>{tp('commun.annuler')}</Lien>
         </Button>
         <Button type="submit" loading={isSubmitting}>
           {t('envoyer')}

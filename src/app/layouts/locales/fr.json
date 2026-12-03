@@ -117,7 +117,10 @@
       "offres": "Offres d’emploi",
       "gererOffres": "Gérer les offres",
       "publierOffre": "Publier une offre",
-      "candidatures": "Candidatures"
+      "candidatures": "Candidatures",
+      "talents": "Talents",
+      "statistiques": "Statistiques",
+      "parametres": "Paramètres"
     }
   }
 }

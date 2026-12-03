@@ -272,13 +272,35 @@
         "profilPro": {
           "titre": "Professional profile",
           "texte": "YIBOLO validates or declines your professional profile."
+        },
+        "offre": {
+          "titre": "Offer closing soon",
+          "texte": "Three days before an offer’s deadline."
         }
       },
       "smsA": "Text messages are sent to {{numero}}.",
       "emailA": "Emails are sent to {{email}}.",
       "sansEmail": "Add an email in “My profile” to receive notifications by email.",
       "enregistrees": "Preferences saved",
-      "echec": "Your preferences could not be saved. Try again."
+      "echec": "Your preferences could not be saved. Try again.",
+      "sujetsEntreprise": {
+        "candidature": {
+          "titre": "New applications",
+          "texte": "When a candidate applies for one of your offers."
+        },
+        "offre": {
+          "titre": "Offer closing soon",
+          "texte": "Three days before an offer’s deadline."
+        },
+        "info": {
+          "titre": "YIBOLO decisions",
+          "texte": "Validation of the company and its documents."
+        },
+        "message": {
+          "titre": "Replies from YIBOLO support",
+          "texte": "When the YIBOLO team answers your requests."
+        }
+      }
     },
     "titre": "Settings",
     "ancres": {

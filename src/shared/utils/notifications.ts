@@ -5,6 +5,8 @@ import type { Compte, NotificationCompte, NotificationPro, PreferenceNotificatio
 // Préinscription masquée (demande du porteur du projet, 2026-11-25) : 'preRegistration' retiré de la liste.
 // Inscription en auto-école masquée (demande du porteur du projet, 2026-11-25) : 'session' retiré de la liste.
 export const SUJETS_NOTIFICATION: SujetNotification[] = ['review', 'message', 'candidature', 'profilPro', 'info']
+/** Les sujets dont une entreprise est prévenue (Paramètres › Notifications de l'espace entreprise). */
+export const SUJETS_NOTIFICATION_ENTREPRISE = ['candidature', 'offre', 'info', 'message'] as const satisfies readonly SujetNotification[]
 
 /**
  * Les canaux réglables : SMS et e-mail. Une notification arrive toujours dans

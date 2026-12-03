@@ -11,7 +11,7 @@ import { useDecoupage } from '@/data/hooks'
 import { CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
-import { CaseACocher, Champ, Conseil, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { CaseACocher, Champ, Conseil, ListeDeroulante, ListeMultiple, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
@@ -19,9 +19,9 @@ import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
-import type { ExperienceDemandee, Lieu, ModeTravail, NiveauEtudes, Offre, TypeContrat } from '@/shared/types'
+import type { ExperienceDemandee, Lieu, ModeTravail, NiveauEtudes, Offre, PermisCode, TypeContrat } from '@/shared/types'
 import { jourISO } from '@/shared/utils/dates'
-import { CONTRATS, CONTRATS_A_DUREE, EXPERIENCES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import { CONTRATS, CONTRATS_A_DUREE, EXPERIENCES, LANGUES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { ROUTES } from '@/shared/utils/routes'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
@@ -31,6 +31,7 @@ const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 /** Une nouvelle offre reste ouverte 30 jours par défaut. */
 const JOURS_PAR_DEFAUT = 30
 const chiffres = (v: string) => v.replace(/\D/g, '')
+const PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 
 /**
  * « Publier une offre » (canevas « Entreprise › Publier une offre ») : le
@@ -53,10 +54,10 @@ function Edition() {
   const modele = existante ?? offres.find((o) => o.id === recherche.get('copie'))
   if (!entreprise) return <MessagePage type="404" />
   if (id && !existante) return <MessagePage type="404" />
-  return <Formulaire key={id ?? 'nouvelle'} entrepriseId={entreprise.id} lieuSiege={entreprise} offre={existante} modele={modele} aujourdhui={aujourdhui} peutPublier={peutPublier || !!existante} bandeau={<BandeauValidation entreprise={entreprise} />} />
+  return <Formulaire key={id ?? 'nouvelle'} entrepriseId={entreprise.id} lieuSiege={entreprise} avantagesEntreprise={entreprise.avantages ?? []} offre={existante} modele={modele} aujourdhui={aujourdhui} peutPublier={peutPublier || !!existante} bandeau={<BandeauValidation entreprise={entreprise} />} />
 }
 
-function Formulaire({ entrepriseId, lieuSiege, offre, modele, aujourdhui, peutPublier, bandeau }: { entrepriseId: string; lieuSiege: Partial<Lieu>; offre?: Offre; modele?: Offre; aujourdhui: Date; peutPublier: boolean; bandeau: ReactNode }) {
+function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, offre, modele, aujourdhui, peutPublier, bandeau }: { entrepriseId: string; lieuSiege: Partial<Lieu>; avantagesEntreprise: string[]; offre?: Offre; modele?: Offre; aujourdhui: Date; peutPublier: boolean; bandeau: ReactNode }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'edition' })
   const { t: tc } = useTranslation()
   const { t: te } = useTranslation('entreprise')
@@ -64,6 +65,11 @@ function Formulaire({ entrepriseId, lieuSiege, offre, modele, aujourdhui, peutPu
   const { arrondissements } = useDecoupage()
   const [missions, setMissions] = useState<string[]>(modele?.missions ?? [])
   const [competences, setCompetences] = useState<string[]>(modele?.competences ?? [])
+  const [diplomesSouhaites, setDiplomesSouhaites] = useState<string[]>(modele?.diplomesSouhaites ?? [])
+  const [avantages, setAvantages] = useState<string[]>(modele?.avantages ?? avantagesEntreprise)
+  const [langues, setLangues] = useState<string[]>(modele?.langues ?? ['Français'])
+  const [permis, setPermis] = useState<PermisCode[]>(modele?.permis ?? [])
+  const [erreurLangues, setErreurLangues] = useState(false)
   const aujourdhuiISO = jourISO(aujourdhui)
 
   const schema = useMemo(
@@ -124,6 +130,7 @@ function Formulaire({ entrepriseId, lieuSiege, offre, modele, aujourdhui, peutPu
 
   const enregistrer = handleSubmit(async (v) => {
     if (!peutPublier) return void toast.warning(te('validation.publicationBloquee'))
+    if (!langues.length) return setErreurLangues(true)
     const champs: Omit<Offre, 'id' | 'le'> = {
       entrepriseId,
       titre: v.titre.trim(),
@@ -143,6 +150,10 @@ function Formulaire({ entrepriseId, lieuSiege, offre, modele, aujourdhui, peutPu
       niveau: v.niveau as NiveauEtudes,
       experience: v.experience as ExperienceDemandee,
       competences,
+      diplomesSouhaites,
+      langues,
+      permis,
+      avantages,
       dateLimite: v.dateLimite,
       lettre: v.lettre,
       diplomes: v.diplomes,
@@ -227,6 +238,9 @@ function Formulaire({ entrepriseId, lieuSiege, offre, modele, aujourdhui, peutPu
           <Champ id="o-missions" label={t('missions')}>
             <ListeLibre id="o-missions" valeurs={missions} onChange={setMissions} textes={{ aria: (n) => t('mission', { n }), retirer: (n) => t('retirerMission', { n }), ajouter: t('ajouter'), exemple: t('missionExemple') }} />
           </Champ>
+          <Champ id="o-avantages" label={t('avantages')} facultatif aide={t('avantagesAide')}>
+            <ListeLibre id="o-avantages" valeurs={avantages} onChange={setAvantages} maxLength={80} textes={{ aria: (n) => t('avantage', { n }), retirer: (n) => t('retirerAvantage', { n }), ajouter: t('ajouter'), exemple: t('avantageExemple') }} />
+          </Champ>
         </CartePro>
         <CartePro titre={t('profil')}>
           <div className="grid items-start gap-3.5 lg:grid-cols-2">
@@ -240,6 +254,32 @@ function Formulaire({ entrepriseId, lieuSiege, offre, modele, aujourdhui, peutPu
           <Champ id="o-competences" label={t('competences')}>
             <ListeLibre id="o-competences" valeurs={competences} onChange={setCompetences} maxLength={60} textes={{ aria: (n) => t('competence', { n }), retirer: (n) => t('retirerCompetence', { n }), ajouter: t('ajouter'), exemple: t('competenceExemple') }} />
           </Champ>
+          <Champ id="o-langues" label={t('langues')} requis aide={t('languesAide')} erreur={erreurLangues ? t('erreurs.langues') : undefined}>
+            <ToggleGroup
+              id="o-langues"
+              type="multiple"
+              variant="outline"
+              value={langues}
+              onValueChange={(v) => {
+                setLangues(LANGUES.filter((l) => v.includes(l)))
+                setErreurLangues(false)
+              }}
+              aria-label={t('langues')}
+              className="flex-wrap"
+            >
+              {LANGUES.map((l) => (
+                <ToggleGroupItem key={l} value={l}>
+                  {l}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </Champ>
+          <Champ id="o-diplomes-souhaites" label={t('diplomesSouhaites')} facultatif aide={t('diplomesSouhaitesAide')}>
+            <ListeLibre id="o-diplomes-souhaites" valeurs={diplomesSouhaites} onChange={setDiplomesSouhaites} maxLength={120} textes={{ aria: (n) => t('diplomeSouhaite', { n }), retirer: (n) => t('retirerDiplome', { n }), ajouter: t('ajouter'), exemple: t('diplomeExemple') }} />
+          </Champ>
+          <Champ id="o-permis" label={t('permis')} facultatif className="lg:max-w-[50%]">
+            <ListeMultiple id="o-permis" valeurs={permis} onChange={(v) => setPermis(PERMIS.filter((x) => v.includes(x)))} placeholder={t('nonDemande')} options={PERMIS.map((x) => ({ value: x, label: t('permisCode', { code: x }) }))} />
+          </Champ>
         </CartePro>
         <CartePro titre={t('candidature')}>
           <Champ id="o-limite" label={t('dateLimite')} requis aide={t('dateLimiteAide')} erreur={e.dateLimite?.message} className="max-w-[320px]">
@@ -249,7 +289,7 @@ function Formulaire({ entrepriseId, lieuSiege, offre, modele, aujourdhui, peutPu
             <legend className="mb-2.5 text-sm font-bold text-foreground">{t('pieces')}</legend>
             <CaseACocher label={`${t('cv')} ${t('cvAide')}`} checked disabled />
             <CaseACocher label={t('lettre')} checked={watch('lettre')} onCheckedChange={(v) => setValue('lettre', v === true)} />
-            <CaseACocher label={t('diplomes')} checked={watch('diplomes')} onCheckedChange={(v) => setValue('diplomes', v === true)} />
+            <CaseACocher label={t('diplomesPiece')} checked={watch('diplomes')} onCheckedChange={(v) => setValue('diplomes', v === true)} />
           </fieldset>
           <Conseil titre={t('conseilTitre')}>{t('conseil')}</Conseil>
         </CartePro>

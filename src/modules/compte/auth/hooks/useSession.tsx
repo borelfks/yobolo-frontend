@@ -3,7 +3,7 @@ import { load, loadSession, save, saveSession } from '@/shared/utils/storage'
 import { useCollectionWhenReady, useDataReady } from '@/data'
 import type { Compte } from '@/shared/types'
 import { useEtablissement, useFormationsOf } from '@/data/hooks'
-import { accueilDuCompte } from '@/shared/utils/routes'
+import { accueilDuCompte, ROUTES } from '@/shared/utils/routes'
 
 type SessionValue = {
   /** Le compte connecté (table `comptes`), ou null pour un visiteur. */
@@ -60,4 +60,22 @@ export function useMonEcole() {
   const { account } = useSession()
   const ecole = useEtablissement(account?.ecoleId)
   return { ecole, formations: useFormationsOf(ecole.id) }
+}
+
+/**
+ * L'organisation dont le compte gère l'espace : son école ou son entreprise.
+ * Les paramètres de l'espace (réglages, utilisateurs, invitation) sont les
+ * mêmes pour les deux ; seuls l'identifiant, les adresses et les rôles changent.
+ */
+export function useOrganisation() {
+  const { account } = useSession()
+  const { ecole } = useMonEcole()
+  const entreprise = account?.role === 'entreprise'
+  return {
+    id: entreprise ? (account?.entrepriseId ?? '') : ecole.id,
+    genre: entreprise ? ('entreprise' as const) : ('ecole' as const),
+    parametres: (section?: string) => (entreprise ? ROUTES.entreprise.parametres(section) : ROUTES.pro.settings(section)),
+    inviter: entreprise ? ROUTES.entreprise.inviter : ROUTES.pro.inviteUser,
+    racine: entreprise ? ROUTES.entreprise.root : ROUTES.pro.root,
+  }
 }
