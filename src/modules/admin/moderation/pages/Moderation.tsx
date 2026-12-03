@@ -3,6 +3,7 @@ import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
 import { ListeAvis } from '@/modules/admin/moderation/components/ListeAvis'
 import { ListeCommentaires } from '@/modules/admin/moderation/components/ListeCommentaires'
+import { ListeOffres } from '@/modules/admin/moderation/components/ListeOffres'
 import { ListeContenusEcoles } from '@/modules/admin/moderation/components/ListeContenusEcoles'
 import { ListePublications } from '@/modules/admin/moderation/components/ListePublications'
 import { useModeration } from '@/modules/admin/moderation/hooks/useModeration'
@@ -51,6 +52,7 @@ export function Moderation({ onglet }: { onglet: OngletModeration }) {
       {onglet === 'avis' && <ListeAvis lignes={m.avis} />}
       {onglet === 'commentaires' && <ListeCommentaires lignes={m.commentaires} />}
       {onglet === 'contenus-ecoles' && <ListeContenusEcoles lignes={m.contenus} />}
+      {onglet === 'offres' && <ListeOffres lignes={m.offres} />}
     </>
   )
 }

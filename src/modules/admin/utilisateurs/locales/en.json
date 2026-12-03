@@ -84,12 +84,14 @@
     "lieu": "{{ville}}, {{quartier}} · {{region}}",
     "tuiles": {
       "ecoles": "Schools",
-      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{autres}} Others",
+      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{autres}} Others · {{auto}} driving schools",
       "formations": "Published programmes",
       "avis": "Reviews received",
       "suspendues": "Suspended",
       "autoEcoles": "Driving schools",
-      "actives": "Active"
+      "actives": "Active",
+      "formationsPermis": "Programmes and licences",
+      "detailFormations": "{{formations}} programmes · {{permis}} licences"
     },
     "colonnes": {
       "etablissement": "Institution",
@@ -97,10 +99,12 @@
       "formations": "Programmes",
       "permis": "Licences",
       "note": "Rating",
-      "statut": "Status"
+      "statut": "Status",
+      "formationsPermis": "Programmes or licences"
     },
     "vide": "No institution matches these criteria.",
-    "unite": "institutions"
+    "unite": "institutions",
+    "permisListe": "Licence {{codes}}"
   },
   "types": {
     "court": {
@@ -315,7 +319,9 @@
     "onglets": {
       "infos": "Information",
       "activite": "Activity",
-      "historique": "History"
+      "historique": "History",
+      "profilPro": "Professional profile",
+      "candidatures": "Applications"
     },
     "chiffres": {
       "aria": "In figures",
@@ -631,6 +637,48 @@
       "inscrite": "Registration: documents sent",
       "validee": "Company validated by YIBOLO",
       "refusee": "Registration declined by YIBOLO"
+    }
+  },
+  "profilPro": {
+    "titre": "Professional profile",
+    "aucun": "This person has not filled in a professional profile yet.",
+    "valider": "Validate the profile",
+    "refuser": "Decline",
+    "refusTitre": "Decline {{nom}}’s professional profile",
+    "refusTexte": "The reason is sent to the person: they correct their profile and send it again.",
+    "envoye": "Sent {{quand}}",
+    "motifActuel": "Reason for declining: {{motif}}",
+    "metier": "Job sought",
+    "niveau": "Education level",
+    "experience": "Experience",
+    "contrats": "Contracts sought",
+    "villes": "Preferred cities",
+    "diplomes": "Diplomas / certifications",
+    "experiences": "Experience",
+    "competences": "Skills",
+    "langues": "Languages",
+    "apropos": "About",
+    "documents": "Documents to check",
+    "documentsAide": "The CV and the document of each diploma / certification, to open before validating. Companies only see their names.",
+    "cv": "CV",
+    "voir": "View",
+    "sansDocument": "No document",
+    "candidatures_one": "Applications ({{count}})",
+    "candidatures_other": "Applications ({{count}})",
+    "aucuneCandidature": "No application sent.",
+    "motif": "reason: {{motif}}",
+    "valide": "{{nom}}’s profile is validated: the person has been told.",
+    "refuse": "{{nom}}’s profile is declined: the person has been told.",
+    "erreur": "The action could not be saved. Try again.",
+    "notification": {
+      "valideTitre": "Professional profile validated",
+      "valideTexte": "YIBOLO has validated your profile: your applications carry the “Verified profile” label.",
+      "refuseTitre": "Professional profile not validated",
+      "refuseTexte": "YIBOLO’s reason: “{{motif}}”. Correct your profile, then send it again."
+    },
+    "journal": {
+      "valide": "validated the professional profile of",
+      "refuse": "declined the professional profile of"
     }
   }
 }

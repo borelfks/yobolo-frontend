@@ -7,7 +7,8 @@
     "audience": "Audience",
     "ecole": "École",
     "accueil": "Accueil",
-    "comptes": "Comptes"
+    "comptes": "Comptes",
+    "emploi": "Emploi"
   },
   "chiffres": {
     "aria": "Chiffres de la période",
@@ -182,6 +183,47 @@
       "sous": "Tous types confondus",
       "actifs": "Actifs",
       "suspendus": "Suspendus"
+    }
+  },
+  "emploi": {
+    "titre": "Emploi",
+    "tuiles": {
+      "offres": "Offres en ligne",
+      "offresDetail": "{{publiees}} publiées · {{fermees}} fermées",
+      "candidatures": "Candidatures",
+      "candidaturesDetail": "{{n}} sur {{jours}} jours",
+      "verifies": "Profils professionnels vérifiés",
+      "aVerifier_one": "{{count}} à vérifier",
+      "aVerifier_other": "{{count}} à vérifier",
+      "retenus": "Candidats retenus",
+      "retenusDetail": "{{part}} des réponses"
+    },
+    "suivies": {
+      "titre": "Offres les plus suivies",
+      "offre": "Offre",
+      "vues": "Vues",
+      "enregistree": "Enregistrée",
+      "candidatures": "Candidatures",
+      "verifiees": "Avec « Profil vérifié »",
+      "vide": "Aucune offre publiée.",
+      "unite": "offres"
+    },
+    "profils": {
+      "titre": "Profils professionnels",
+      "sous": "Des personnes physiques.",
+      "remplis": "Remplis",
+      "verifies": "Vérifiés par YIBOLO",
+      "aVerifier": "À vérifier",
+      "refuses": "Refusés",
+      "visibles": "Visibles dans la recherche de talents"
+    },
+    "entreprises": {
+      "titre": "Entreprises",
+      "sous": "Inscriptions et validations.",
+      "inscrites": "Inscrites",
+      "validees": "Validées",
+      "attente": "En attente",
+      "refusees": "Refusées"
     }
   }
 }

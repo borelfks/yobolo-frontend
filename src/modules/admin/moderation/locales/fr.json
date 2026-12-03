@@ -6,7 +6,8 @@
     "publications": "Publications",
     "avis": "Avis",
     "commentaires": "Commentaires",
-    "contenus-ecoles": "Contenus des écoles"
+    "contenus-ecoles": "Contenus des écoles",
+    "offres": "Offres d’emploi"
   },
   "filtres": {
     "statut": "Statut",
@@ -161,7 +162,25 @@
       "publication": "Publication « {{titre}} »",
       "avis": "Avis sur {{cible}}",
       "commentaire": "Commentaire sur « {{publication}} »",
-      "contenu": "{{type}} « {{titre}} »"
+      "contenu": "{{type}} « {{titre}} »",
+      "offre": "l’offre « {{titre}} »"
     }
+  },
+  "offres": {
+    "titre": "Offres d’emploi",
+    "tuiles": {
+      "total": "Offres publiées",
+      "candidatures": "Candidatures reçues",
+      "masquees": "Offres masquées"
+    },
+    "recherche": "Rechercher une offre ou une entreprise…",
+    "colonnes": {
+      "offre": "Offre",
+      "entreprise": "Entreprise",
+      "date": "Publiée",
+      "candidatures": "Candidatures",
+      "statut": "Statut"
+    },
+    "unite": "offres"
   }
 }

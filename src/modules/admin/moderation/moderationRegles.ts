@@ -3,7 +3,7 @@ import type { Publication, SignalementAdmin, StatutModeration } from '@/shared/t
 import { dateRelative } from '@/shared/utils/dates'
 
 /** Les onglets de la modération (segment de l'adresse ; le premier n'en a pas). */
-export const ONGLETS_MODERATION = ['publications', 'avis', 'commentaires', 'contenus-ecoles'] as const
+export const ONGLETS_MODERATION = ['publications', 'avis', 'commentaires', 'contenus-ecoles', 'offres'] as const
 export type OngletModeration = (typeof ONGLETS_MODERATION)[number]
 
 /**
@@ -11,7 +11,7 @@ export type OngletModeration = (typeof ONGLETS_MODERATION)[number]
  * identifiant. Un contenu masqué a sa ligne dans `moderations` (clé
  * « table:id »), et le site ne l'affiche plus.
  */
-export type TableModeree = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias'
+export type TableModeree = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias' | 'offres'
 export type Cible = { table: TableModeree; id: string }
 
 export const cleCible = (c: Cible) => `${c.table}:${c.id}`

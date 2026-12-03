@@ -13,7 +13,7 @@ import { useMoment } from '@/modules/admin/utilisateurs/hooks/useMoment'
 import { CLE_TYPE, telechargerCsv, type OngletListe } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { ListeConsultants } from '@/modules/admin/utilisateurs/liste/components/ListeConsultants'
 import { ListeEntreprises } from '@/modules/admin/utilisateurs/liste/components/ListeEntreprises'
-import { ListeAutoEcoles, ListeEcoles } from '@/modules/admin/utilisateurs/liste/components/ListeEtablissements'
+import { ListeEcoles } from '@/modules/admin/utilisateurs/liste/components/ListeEtablissements'
 import { ListePersonnes } from '@/modules/admin/utilisateurs/liste/components/ListePersonnes'
 import { formaterDate } from '@/shared/utils/dates'
 
@@ -34,10 +34,10 @@ export function ListeUtilisateurs() {
   )
 }
 
-const CLES_ONGLETS: Record<OngletListe, 'personnes' | 'ecoles' | 'autoEcoles' | 'consultants' | 'entreprises'> = {
+/** Les onglets montrés (une auto-école est une école : « auto-ecoles » ouvre l'onglet Écoles sur la puce Auto-écoles). */
+const CLES_ONGLETS: Record<Exclude<OngletListe, 'auto-ecoles'>, 'personnes' | 'ecoles' | 'consultants' | 'entreprises'> = {
   personnes: 'personnes',
   ecoles: 'ecoles',
-  'auto-ecoles': 'autoEcoles',
   consultants: 'consultants',
   entreprises: 'entreprises',
 }
@@ -45,7 +45,8 @@ const CLES_ONGLETS: Record<OngletListe, 'personnes' | 'ecoles' | 'autoEcoles' | 
 function Contenu() {
   const { t } = useTranslation('admin-utilisateurs')
   const { onglet } = useParams({ strict: false })
-  const actif: OngletListe = onglet === 'ecoles' || onglet === 'auto-ecoles' || onglet === 'consultants' || onglet === 'entreprises' ? onglet : 'personnes'
+  const autoEcoles = onglet === 'auto-ecoles'
+  const actif: Exclude<OngletListe, 'auto-ecoles'> = onglet === 'ecoles' || autoEcoles ? 'ecoles' : onglet === 'consultants' || onglet === 'entreprises' ? onglet : 'personnes'
   const comptes = useListeComptes()
   const formations = useCollection('formations')
   const publications = useCollection('publications')
@@ -57,10 +58,9 @@ function Contenu() {
   const formationsPubliees = formations.filter((f) => ecoleIds.has(f.etablissementId)).length
   const pubsExperts = publications.filter((p) => p.auteurType === 'expert')
   const publient = new Set(pubsExperts.filter((p) => p.statut === 'publiee' && p.publieeLe.startsWith(moisEnCours)).map((p) => p.auteurId)).size
-  const nombres: Record<OngletListe, number> = {
+  const nombres: Record<Exclude<OngletListe, 'auto-ecoles'>, number> = {
     personnes: comptes.personnes.length,
-    ecoles: comptes.ecoles.length,
-    'auto-ecoles': comptes.autoEcoles.length,
+    ecoles: comptes.ecoles.length + comptes.autoEcoles.length,
     consultants: comptes.consultants.length,
     entreprises: entreprises.length,
   }
@@ -69,7 +69,7 @@ function Contenu() {
   /** Exporte la liste de l'onglet ouvert (toutes les lignes, sans les filtres). */
   const exporter = () => {
     const statut = (s: 'Actif' | 'Suspendu') => t(`statut.${s}`)
-    const lignes: Record<OngletListe, string[][]> = {
+    const lignes: Record<Exclude<OngletListe, 'auto-ecoles'>, string[][]> = {
       personnes: [
         [t('personnes.colonnes.personne'), t('csv.telephone'), t('personnes.colonnes.ville'), t('filtres.region'), t('personnes.colonnes.inscrite'), t('personnes.colonnes.statut'), t('personnes.colonnes.connexion')],
         ...comptes.personnes.map((p) => [p.nom, p.telephone, p.ville, p.region ?? '', date(p.inscritLe), statut(p.statut), quand(p.derniereActivite)]),
@@ -77,10 +77,7 @@ function Contenu() {
       ecoles: [
         [t('etablissements.colonnes.etablissement'), t('etablissements.colonnes.type'), t('csv.ville'), t('filtres.region'), t('etablissements.colonnes.formations'), t('etablissements.colonnes.note'), t('csv.avis'), t('etablissements.colonnes.statut')],
         ...comptes.ecoles.map((e) => [e.nom, t(`types.court.${CLE_TYPE[e.type]}`), e.ville, e.region, String(e.formations), e.note === undefined ? '' : String(e.note), String(e.avis), statut(e.statut)]),
-      ],
-      'auto-ecoles': [
-        [t('etablissements.colonnes.etablissement'), t('csv.ville'), t('filtres.region'), t('etablissements.colonnes.permis'), t('etablissements.colonnes.note'), t('csv.avis'), t('etablissements.colonnes.statut')],
-        ...comptes.autoEcoles.map((e) => [e.nom, e.ville, e.region, e.permis.join(', '), e.note === undefined ? '' : String(e.note), String(e.avis), statut(e.statut)]),
+        ...comptes.autoEcoles.map((e) => [e.nom, t('types.court.autoEcole'), e.ville, e.region, e.permis.join(', '), e.note === undefined ? '' : String(e.note), String(e.avis), statut(e.statut)]),
       ],
       consultants: [
         [t('consultants.colonnes.expert'), t('consultants.colonnes.domaine'), t('consultants.colonnes.ville'), t('consultants.colonnes.publications'), t('consultants.colonnes.statut')],
@@ -121,7 +118,7 @@ function Contenu() {
         }
         onglets={
           <OngletsPage>
-            {(Object.keys(CLES_ONGLETS) as OngletListe[]).map((o) => (
+            {(Object.keys(CLES_ONGLETS) as Exclude<OngletListe, 'auto-ecoles'>[]).map((o) => (
               <OngletLien key={o} to="/admin/utilisateurs/{-$onglet}" params={{ onglet: o === 'personnes' ? undefined : o }} activeOptions={{ exact: true }}>
                 {t('onglets.avecNombre', { nom: t(`onglets.${CLES_ONGLETS[o]}`), nombre: num(nombres[o]) })}
               </OngletLien>
@@ -130,8 +127,7 @@ function Contenu() {
         }
       />
       {actif === 'personnes' && <ListePersonnes lignes={comptes.personnes} />}
-      {actif === 'ecoles' && <ListeEcoles lignes={comptes.ecoles} formationsPubliees={formationsPubliees} />}
-      {actif === 'auto-ecoles' && <ListeAutoEcoles lignes={comptes.autoEcoles} />}
+      {actif === 'ecoles' && <ListeEcoles key={String(autoEcoles)} ecoles={comptes.ecoles} autoEcoles={comptes.autoEcoles} formationsPubliees={formationsPubliees} puceDeDepart={autoEcoles ? 'Auto-école' : 'tous'} />}
       {actif === 'consultants' && <ListeConsultants lignes={comptes.consultants} publient={publient} publications={pubsExperts.length} />}
       {actif === 'entreprises' && <ListeEntreprises />}
     </>

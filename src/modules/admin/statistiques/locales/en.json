@@ -7,7 +7,8 @@
     "audience": "Audience",
     "ecole": "School",
     "accueil": "Home",
-    "comptes": "Accounts"
+    "comptes": "Accounts",
+    "emploi": "Jobs"
   },
   "chiffres": {
     "aria": "Figures for the period",
@@ -182,6 +183,47 @@
       "sous": "All types combined",
       "actifs": "Active",
       "suspendus": "Suspended"
+    }
+  },
+  "emploi": {
+    "titre": "Jobs",
+    "tuiles": {
+      "offres": "Offers online",
+      "offresDetail": "{{publiees}} published · {{fermees}} closed",
+      "candidatures": "Applications",
+      "candidaturesDetail": "{{n}} over {{jours}} days",
+      "verifies": "Verified professional profiles",
+      "aVerifier_one": "{{count}} to check",
+      "aVerifier_other": "{{count}} to check",
+      "retenus": "Candidates shortlisted",
+      "retenusDetail": "{{part}} of answers"
+    },
+    "suivies": {
+      "titre": "Most followed offers",
+      "offre": "Offer",
+      "vues": "Views",
+      "enregistree": "Saved",
+      "candidatures": "Applications",
+      "verifiees": "With “Verified profile”",
+      "vide": "No offer published.",
+      "unite": "offers"
+    },
+    "profils": {
+      "titre": "Professional profiles",
+      "sous": "Of individuals.",
+      "remplis": "Filled in",
+      "verifies": "Verified by YIBOLO",
+      "aVerifier": "To check",
+      "refuses": "Declined",
+      "visibles": "Visible in the talent search"
+    },
+    "entreprises": {
+      "titre": "Companies",
+      "sous": "Sign-ups and validations.",
+      "inscrites": "Signed up",
+      "validees": "Validated",
+      "attente": "Pending",
+      "refusees": "Declined"
     }
   }
 }

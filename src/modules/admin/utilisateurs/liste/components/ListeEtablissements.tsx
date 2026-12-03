@@ -15,8 +15,8 @@ import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 
 type FiltreStatut = 'tous' | StatutCompte
 type Tri = 'note' | 'nom'
-type Puce = 'tous' | 'IPES' | 'CFP' | 'Autre'
-const PUCES: Puce[] = ['tous', 'IPES', 'CFP', 'Autre']
+export type Puce = 'tous' | 'IPES' | 'CFP' | 'Autre' | 'Auto-école'
+const PUCES: Puce[] = ['tous', 'IPES', 'CFP', 'Autre', 'Auto-école']
 
 /** Ce que les deux listes partagent : filtres statut, région et tri, puis l'ordre. */
 function useFiltres<T extends { statut: StatutCompte; region: string; nom: string; note?: number; avis: number }>(lignes: T[]) {
@@ -83,19 +83,29 @@ function useNoteMoyenne(lignes: { note?: number; avis: number }[]) {
   return { avis: lignes.reduce((s, l) => s + l.avis, 0), detail: m === undefined ? t('note.aucune') : t('note.moyenne', { note: num(m) }) }
 }
 
-/** Utilisateurs › Écoles : chiffres, recherche, filtres, puces par type et la liste des IPES, CFP et Autres. */
-export function ListeEcoles({ lignes, formationsPubliees }: { lignes: LigneEtablissement[]; formationsPubliees: number }) {
+
+/** Une ligne de la liste des écoles : une école (IPES, CFP, Autre) ou une auto-école, avec ses formations ou ses permis. */
+type LigneEcole = LigneEtablissement & { permis?: LigneAutoEcole['permis'] }
+
+/**
+ * Utilisateurs › Écoles (décision du 2026-12-03 : une auto-école est une
+ * école) : chiffres, recherche, filtres, puces par type (auto-écoles
+ * comprises) et la liste ; chaque ligne mène à sa fiche.
+ */
+export function ListeEcoles({ ecoles, autoEcoles, formationsPubliees, puceDeDepart = 'tous' }: { ecoles: LigneEtablissement[]; autoEcoles: LigneAutoEcole[]; formationsPubliees: number; puceDeDepart?: Puce }) {
   const { t } = useTranslation('admin-utilisateurs')
+  const lignes: LigneEcole[] = [...ecoles, ...autoEcoles.map((a) => ({ ...a, sigle: '', type: 'Auto-école' as const, formations: 0 }))]
   const f = useFiltres(lignes)
-  const [puce, setPuce] = useState<Puce>('tous')
+  const [puce, setPuce] = useState<Puce>(puceDeDepart)
   const nb = (type: TypeEcole) => lignes.filter((l) => l.type === type).length
   const notes = useNoteMoyenne(lignes)
   const filtrees = f.filtrer(lignes.filter((l) => puce === 'tous' || l.type === puce))
+  const permisTotal = autoEcoles.reduce((n, a) => n + a.permis.length, 0)
 
-  const colonnes: Colonne<LigneEtablissement>[] = [
+  const colonnes: Colonne<LigneEcole>[] = [
     { id: 'etab', entete: t('etablissements.colonnes.etablissement'), largeur: 'minmax(0, 1.9fr)', cellule: (l) => <CelluleIdentite nom={l.nom} image={l.logo} sous={t('etablissements.lieu', { ville: l.ville, quartier: l.quartier, region: l.region })} /> },
     { id: 'type', entete: t('etablissements.colonnes.type'), largeur: '0.6fr', cellule: (l) => t(`types.court.${CLE_TYPE[l.type]}`) },
-    { id: 'formations', entete: t('etablissements.colonnes.formations'), largeur: '0.7fr', cellule: (l) => num(l.formations) },
+    { id: 'formations', entete: t('etablissements.colonnes.formationsPermis'), largeur: '0.8fr', cellule: (l) => (l.permis ? t('etablissements.permisListe', { codes: l.permis.join(', ') }) : num(l.formations)) },
     { id: 'note', entete: t('etablissements.colonnes.note'), largeur: '0.9fr', cellule: (l) => <Note note={l.note} avis={l.avis} /> },
     { id: 'statut', entete: t('etablissements.colonnes.statut'), largeur: '0.8fr', cellule: (l) => <BadgeStatut statut={l.statut} /> },
   ]
@@ -110,8 +120,8 @@ export function ListeEcoles({ lignes, formationsPubliees }: { lignes: LigneEtabl
       recherche={{ placeholder: t('etablissements.recherche'), texte: (l) => `${l.nom} ${l.sigle} ${l.ville} ${l.quartier}` }}
       tuiles={
         <Grille colonnes="quatre">
-          <TuileChiffre nom={t('etablissements.tuiles.ecoles')} valeur={num(lignes.length)} detail={t('etablissements.tuiles.detailTypes', { ipes: nb('IPES'), cfp: nb('CFP'), autres: nb('Autre') })} />
-          <TuileChiffre nom={t('etablissements.tuiles.formations')} valeur={num(formationsPubliees)} />
+          <TuileChiffre nom={t('etablissements.tuiles.ecoles')} valeur={num(lignes.length)} detail={t('etablissements.tuiles.detailTypes', { ipes: nb('IPES'), cfp: nb('CFP'), autres: nb('Autre'), auto: nb('Auto-école') })} />
+          <TuileChiffre nom={t('etablissements.tuiles.formationsPermis')} valeur={num(formationsPubliees + permisTotal)} detail={t('etablissements.tuiles.detailFormations', { formations: formationsPubliees, permis: permisTotal })} />
           <TuileChiffre nom={t('etablissements.tuiles.avis')} valeur={num(notes.avis)} detail={notes.detail} />
           <TuileChiffre nom={t('etablissements.tuiles.suspendues')} valeur={num(lignes.filter((l) => l.statut === 'Suspendu').length)} />
         </Grille>
@@ -128,13 +138,19 @@ export function ListeEcoles({ lignes, formationsPubliees }: { lignes: LigneEtabl
       }
       actions={(l) => (
         <ActionsCompte
-          cible={{ type: 'ecole', id: l.id, nom: l.nom, nomCourt: l.sigle || l.nom }}
+          cible={l.type === 'Auto-école' ? { type: 'auto-ecole', id: l.id, nom: l.nom, nomCourt: nomCourtAutoEcole(l.nom) } : { type: 'ecole', id: l.id, nom: l.nom, nomCourt: l.sigle || l.nom }}
           statut={l.statut}
           voir={
             <Button asChild variant="secondary" size="sm" className="text-meta">
-              <Link to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id: l.id, onglet: undefined }} aria-label={t('actions.voirNom', { nom: l.nom })}>
-                {t('actions.voir')}
-              </Link>
+              {l.type === 'Auto-école' ? (
+                <Link to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id: l.id, onglet: undefined }} aria-label={t('actions.voirNom', { nom: l.nom })}>
+                  {t('actions.voir')}
+                </Link>
+              ) : (
+                <Link to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id: l.id, onglet: undefined }} aria-label={t('actions.voirNom', { nom: l.nom })}>
+                  {t('actions.voir')}
+                </Link>
+              )}
             </Button>
           }
         />
@@ -146,58 +162,7 @@ export function ListeEcoles({ lignes, formationsPubliees }: { lignes: LigneEtabl
   )
 }
 
-/** Utilisateurs › Auto-écoles : chiffres, recherche, filtres et la liste. */
-export function ListeAutoEcoles({ lignes }: { lignes: LigneAutoEcole[] }) {
-  const { t } = useTranslation('admin-utilisateurs')
-  const f = useFiltres(lignes)
-  const notes = useNoteMoyenne(lignes)
-  const filtrees = f.filtrer(lignes)
-
-  const colonnes: Colonne<LigneAutoEcole>[] = [
-    { id: 'etab', entete: t('etablissements.colonnes.etablissement'), largeur: 'minmax(0, 1.9fr)', cellule: (l) => <CelluleIdentite nom={l.nom} image={l.logo} sous={t('etablissements.lieu', { ville: l.ville, quartier: l.quartier, region: l.region })} /> },
-    { id: 'type', entete: t('etablissements.colonnes.type'), largeur: '0.6fr', cellule: () => t('types.court.autoEcole') },
-    { id: 'permis', entete: t('etablissements.colonnes.permis'), largeur: '0.7fr', cellule: (l) => l.permis.join(', ') },
-    { id: 'note', entete: t('etablissements.colonnes.note'), largeur: '0.9fr', cellule: (l) => <Note note={l.note} avis={l.avis} /> },
-    { id: 'statut', entete: t('etablissements.colonnes.statut'), largeur: '0.8fr', cellule: (l) => <BadgeStatut statut={l.statut} /> },
-  ]
-
-  return (
-    <TableauDonnees
-      key={f.remise}
-      label={t('onglets.autoEcoles')}
-      donnees={filtrees}
-      colonnes={colonnes}
-      getId={(l) => l.id}
-      recherche={{ placeholder: t('etablissements.recherche'), texte: (l) => `${l.nom} ${l.ville} ${l.quartier}` }}
-      tuiles={
-        <Grille colonnes="quatre">
-          <TuileChiffre nom={t('etablissements.tuiles.autoEcoles')} valeur={num(lignes.length)} />
-          <TuileChiffre nom={t('etablissements.tuiles.actives')} valeur={num(lignes.filter((l) => l.statut === 'Actif').length)} />
-          <TuileChiffre nom={t('etablissements.tuiles.avis')} valeur={num(notes.avis)} detail={notes.detail} />
-          <TuileChiffre nom={t('etablissements.tuiles.suspendues')} valeur={num(lignes.filter((l) => l.statut === 'Suspendu').length)} />
-        </Grille>
-      }
-      filtres={<Filtres f={f} />}
-      actions={(l) => (
-        <ActionsCompte
-          cible={{ type: 'auto-ecole', id: l.id, nom: l.nom, nomCourt: nomCourtAutoEcole(l.nom) }}
-          statut={l.statut}
-          voir={
-            <Button asChild variant="secondary" size="sm" className="text-meta">
-              <Link to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id: l.id, onglet: undefined }} aria-label={t('actions.voirNom', { nom: l.nom })}>
-                {t('actions.voir')}
-              </Link>
-            </Button>
-          }
-        />
-      )}
-      largeurActions="130px"
-      vide={{ titre: t('etablissements.vide'), texte: t('filtres.videTexte'), action: <BoutonReinitialiser surClic={f.reinitialiser} /> }}
-      unite={t('etablissements.unite')}
-    />
-  )
-}
-
+/** « Réinitialiser les filtres » d'une liste vide. */
 function BoutonReinitialiser({ surClic }: { surClic: () => void }) {
   const { t } = useTranslation('admin-utilisateurs')
   return (

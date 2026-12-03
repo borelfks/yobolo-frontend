@@ -15,7 +15,8 @@ export function MenuLateral({ estSuper, surClic }: { estSuper: boolean; surClic?
   const compteurs = {
     signalements: useContenusDuSite().signalements.filter((s) => s.statut === 'a-traiter').length,
     assistance: useCollection('demandesAssistance').filter((d) => d.statut === 'Envoyée').length,
-    entreprises: useCollection('entreprises').filter((e) => e.statut === 'En attente').length,
+    // Utilisateurs : les entreprises et les profils professionnels qui attendent une décision.
+    entreprises: useCollection('entreprises').filter((e) => e.statut === 'En attente').length + useCollection('profilsPro').filter((p) => p.statut === 'En attente').length,
   }
   return (
     <nav aria-label={t('menu.aria')} className="flex flex-col pt-1 pb-2.5">

@@ -37,6 +37,8 @@ export type LignePublication = LigneModeration & {
 export type LigneAvis = LigneModeration & { avis: AvisAModerer }
 export type LigneCommentaire = LigneModeration & { commentaire: CommentaireAModerer }
 export type LigneContenu = LigneModeration & { contenu: ContenuEcole }
+/** Une offre d'emploi à modérer : son titre, son entreprise, sa date et le nombre de candidatures. */
+export type LigneOffre = LigneModeration & { titre: string; entreprise: string; publiee: string; candidatures: number }
 
 /**
  * Tout ce que la modération affiche, calculé à partir des données : les
@@ -47,6 +49,9 @@ export function useModeration() {
   const publications = useCollection('publications')
   const experts = useCollection('experts')
   const domaines = useCollection('domainesExpertise')
+  const offres = useCollection('offres')
+  const entreprises = useCollection('entreprises')
+  const candidatures = useCollection('candidatures')
 
   const fr = journalFr()
   const parCible = new Map<string, SignalementTraite[]>()
@@ -84,5 +89,13 @@ export function useModeration() {
 
   const lignesContenus: LigneContenu[] = site.contenus.map(({ cible, vue: k }) => ({ id: k.id, cible, statut: k.statut, qui: `${k.etablissement} · ${k.quand}`, texte: `${k.type} : ${k.titre}`, objet: fr('journal.objet.contenu', { type: k.type, titre: k.titre }), aTraiter: aTraiter(cible), contenu: k }))
 
-  return { publications: lignesPublications, avis: lignesAvis, commentaires: lignesCommentaires, contenus: lignesContenus }
+  const lignesOffres: LigneOffre[] = [...offres]
+    .sort((a, b) => b.le.localeCompare(a.le))
+    .map((o) => {
+      const cible: Cible = { table: 'offres', id: o.id }
+      const entreprise = entreprises.find((e) => e.id === o.entrepriseId)?.nom ?? '—'
+      return { id: o.id, cible, statut: site.statut(cible, true), qui: `${entreprise} · ${ilYA(o.le)}`, texte: `${o.titre}\n\n${o.description}`, objet: fr('journal.objet.offre', { titre: o.titre }), aTraiter: [], titre: o.titre, entreprise, publiee: ilYA(o.le), candidatures: candidatures.filter((c) => c.offreId === o.id).length }
+    })
+
+  return { publications: lignesPublications, avis: lignesAvis, commentaires: lignesCommentaires, contenus: lignesContenus, offres: lignesOffres }
 }

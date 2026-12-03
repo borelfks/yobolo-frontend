@@ -5,8 +5,8 @@
   "chiffres": {
     "aria": "Key figures",
     "comptes": "Accounts",
-    "etablissements": "Institutions",
-    "detailEtablissements": "{{ecoles}} schools · {{auto}} driving schools",
+    "etablissements": "Schools",
+    "detailEtablissements": "including {{auto}} driving schools",
     "publications": "Posts",
     "detailPublications_one": "{{count}} expert posts",
     "detailPublications_other": "{{count}} experts post",
@@ -25,13 +25,11 @@
   },
   "types": {
     "titre": "Accounts by type",
-    "aide": "Coming soon: Company accounts",
+    "aide": "Individuals, schools, consultants and companies",
     "personnes": "Individuals",
-    "ecoles": "Schools (IPES, CFP, Others)",
-    "autoEcoles": "Driving schools",
+    "ecoles": "Schools (IPES, CFP, Others, driving schools)",
     "consultants": "Consultants (experts)",
-    "entreprises": "Companies",
-    "bientot": "Coming soon"
+    "entreprises": "Companies"
   },
   "regions": {
     "titre": "Institutions by region",
@@ -63,7 +61,9 @@
     "vide": "Nothing to handle for now.",
     "entreprise": "Company to validate: {{nom}}",
     "entrepriseDetail": "{{ville}} · registered {{quand}} · RCCM and NIU to check",
-    "examiner": "Review"
+    "examiner": "Review",
+    "profilPro": "Professional profile to validate: {{nom}}",
+    "profilProDetail": "{{metier}} · sent {{quand}} · diplomas and CV to check"
   },
   "equipe": {
     "titre": "Team activity",

@@ -9,9 +9,10 @@ import { BadgeStatut, HautCompte } from '@/modules/admin/utilisateurs/components
 import { CompteIntrouvable, SqueletteFiche } from '@/modules/admin/utilisateurs/components/Etats'
 import { ActivitePersonne, HistoriquePersonne, InfosPersonne } from '@/modules/admin/utilisateurs/personne/components/OngletsPersonne'
 import { useFichePersonne } from '@/modules/admin/utilisateurs/personne/hooks/useFichePersonne'
+import { CandidaturesPersonne, ProfilProPersonne } from '@/modules/admin/utilisateurs/personne/components/EmploiPersonne'
 import { formaterDate } from '@/shared/utils/dates'
 
-/** 4. Fiche d'une personne physique (planches « AdminPersonne… ») : informations, activité, historique. */
+/** 4. Fiche d'une personne physique (planches « AdminPersonne… ») : informations, activité, profil professionnel (à valider), candidatures, historique. */
 export function FichePersonne() {
   return (
     <ChargementDonnees fallback={<SqueletteFiche />}>
@@ -27,7 +28,8 @@ function Contenu() {
   if (!f) return <CompteIntrouvable />
   const p = f.personne
   const lieu = [p.ville, f.compte?.quartier].filter(Boolean).join(', ')
-  const nomOnglet = onglet === 'activite' ? t('personne.onglets.activite') : onglet === 'historique' ? t('personne.onglets.historique') : undefined
+  const noms = { activite: t('personne.onglets.activite'), 'profil-pro': t('personne.onglets.profilPro'), candidatures: t('personne.onglets.candidatures'), historique: t('personne.onglets.historique') } as Record<string, string>
+  const nomOnglet = onglet ? noms[onglet] : undefined
 
   return (
     <>
@@ -77,6 +79,12 @@ function Contenu() {
             <OngletLien to="/admin/utilisateurs/personnes/$id/{-$onglet}" params={{ id, onglet: 'activite' }} activeOptions={{ exact: true }}>
               {t('personne.onglets.activite')}
             </OngletLien>
+            <OngletLien to="/admin/utilisateurs/personnes/$id/{-$onglet}" params={{ id, onglet: 'profil-pro' }} activeOptions={{ exact: true }}>
+              {t('personne.onglets.profilPro')}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/personnes/$id/{-$onglet}" params={{ id, onglet: 'candidatures' }} activeOptions={{ exact: true }}>
+              {t('personne.onglets.candidatures')}
+            </OngletLien>
             <OngletLien to="/admin/utilisateurs/personnes/$id/{-$onglet}" params={{ id, onglet: 'historique' }} activeOptions={{ exact: true }}>
               {t('personne.onglets.historique')}
             </OngletLien>
@@ -85,6 +93,8 @@ function Contenu() {
       />
       {onglet === undefined && <InfosPersonne f={f} />}
       {onglet === 'activite' && <ActivitePersonne f={f} />}
+      {onglet === 'profil-pro' && <ProfilProPersonne compteId={p.id} nom={p.nom} />}
+      {onglet === 'candidatures' && <CandidaturesPersonne compteId={p.id} />}
       {onglet === 'historique' && <HistoriquePersonne f={f} />}
     </>
   )

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Building2, Flag } from 'lucide-react'
+import { BadgeCheck, Building2, Flag } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { BarresHorizontales } from '@/shared/blocs/Barres'
@@ -29,6 +29,12 @@ export function VueEnsemble() {
 
   // Les entreprises inscrites qui attendent la validation de l'équipe (elles ne publient pas avant).
   const aValider = entreprises.filter((e) => e.statut === 'En attente').sort((a, b) => a.le.localeCompare(b.le))
+  // Les profils professionnels envoyés, à vérifier (mention « Profil vérifié » une fois validés).
+  const comptes = useCollection('comptes')
+  const profilsAValider = useCollection('profilsPro')
+    .filter((p) => p.statut === 'En attente')
+    .sort((a, b) => (a.le ?? '').localeCompare(b.le ?? ''))
+    .map((p) => ({ p, nom: comptes.find((c) => c.id === p.compteId)?.name ?? '' }))
   return (
     <>
       <EntetePage
@@ -95,10 +101,9 @@ export function VueEnsemble() {
           total={v.comptes.total}
           lignes={[
             { nom: t('types.personnes'), valeur: v.types.personnes },
-            { nom: t('types.ecoles'), valeur: v.types.ecoles },
-            { nom: t('types.autoEcoles'), valeur: v.types.autoEcoles },
+            { nom: t('types.ecoles'), valeur: v.types.ecoles + v.types.autoEcoles },
             { nom: t('types.consultants'), valeur: v.types.consultants },
-            { nom: t('types.entreprises'), valeur: 0, note: t('types.bientot') },
+            { nom: t('types.entreprises'), valeur: entreprises.length },
           ]}
         />
       </Grille>
@@ -122,7 +127,7 @@ export function VueEnsemble() {
           }
         >
           <div>
-            {v.signalements.liste.length === 0 && aValider.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t('aTraiter.vide')}</p>}
+            {v.signalements.liste.length === 0 && aValider.length === 0 && profilsAValider.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t('aTraiter.vide')}</p>}
             {aValider.map((e) => (
               <Rangee
                 key={e.id}
@@ -132,6 +137,21 @@ export function VueEnsemble() {
                 fin={
                   <Button asChild size="sm" className="text-meta">
                     <Link to="/admin/utilisateurs/entreprises/$id/{-$onglet}" params={{ id: e.id, onglet: undefined }}>
+                      {t('aTraiter.examiner')}
+                    </Link>
+                  </Button>
+                }
+              />
+            ))}
+            {profilsAValider.map(({ p, nom }) => (
+              <Rangee
+                key={p.id}
+                debut={<Pastille icone={BadgeCheck} ton="ambre" />}
+                titre={t('aTraiter.profilPro', { nom })}
+                detail={t('aTraiter.profilProDetail', { metier: p.metier, quand: p.le ? dateRelative(p.le) : '' })}
+                fin={
+                  <Button asChild size="sm" className="text-meta">
+                    <Link to="/admin/utilisateurs/personnes/$id/{-$onglet}" params={{ id: p.compteId, onglet: 'profil-pro' }}>
                       {t('aTraiter.examiner')}
                     </Link>
                   </Button>

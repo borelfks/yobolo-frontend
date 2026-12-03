@@ -6,7 +6,8 @@
     "publications": "Posts",
     "avis": "Reviews",
     "commentaires": "Comments",
-    "contenus-ecoles": "School content"
+    "contenus-ecoles": "School content",
+    "offres": "Job offers"
   },
   "filtres": {
     "statut": "Status",
@@ -161,7 +162,25 @@
       "publication": "Post “{{titre}}”",
       "avis": "Review of {{cible}}",
       "commentaire": "Comment on “{{publication}}”",
-      "contenu": "{{type}} “{{titre}}”"
+      "contenu": "{{type}} “{{titre}}”",
+      "offre": "the offer “{{titre}}”"
     }
+  },
+  "offres": {
+    "titre": "Job offers",
+    "tuiles": {
+      "total": "Published offers",
+      "candidatures": "Applications received",
+      "masquees": "Hidden offers"
+    },
+    "recherche": "Search for an offer or a company…",
+    "colonnes": {
+      "offre": "Offer",
+      "entreprise": "Company",
+      "date": "Published",
+      "candidatures": "Applications",
+      "statut": "Status"
+    },
+    "unite": "offers"
   }
 }

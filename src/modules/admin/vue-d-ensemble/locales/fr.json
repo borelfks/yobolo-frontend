@@ -5,8 +5,8 @@
   "chiffres": {
     "aria": "Chiffres clés",
     "comptes": "Comptes",
-    "etablissements": "Établissements",
-    "detailEtablissements": "{{ecoles}} écoles · {{auto}} auto-écoles",
+    "etablissements": "Écoles",
+    "detailEtablissements": "dont {{auto}} auto-écoles",
     "publications": "Publications",
     "detailPublications_one": "{{count}} expert publie",
     "detailPublications_other": "{{count}} experts publient",
@@ -25,13 +25,11 @@
   },
   "types": {
     "titre": "Comptes par type",
-    "aide": "Bientôt : comptes Entreprise",
+    "aide": "Personnes physiques, écoles, consultants et entreprises",
     "personnes": "Personnes physiques",
-    "ecoles": "Écoles (IPES, CFP, Autres)",
-    "autoEcoles": "Auto-écoles",
+    "ecoles": "Écoles (IPES, CFP, Autres, auto-écoles)",
     "consultants": "Consultants (experts)",
-    "entreprises": "Entreprises",
-    "bientot": "Bientôt"
+    "entreprises": "Entreprises"
   },
   "regions": {
     "titre": "Établissements par région",
@@ -63,7 +61,9 @@
     "vide": "Rien à traiter pour l’instant.",
     "entreprise": "Entreprise à valider : {{nom}}",
     "entrepriseDetail": "{{ville}} · inscrite {{quand}} · RCCM et NIU à vérifier",
-    "examiner": "Examiner"
+    "examiner": "Examiner",
+    "profilPro": "Profil professionnel à valider : {{nom}}",
+    "profilProDetail": "{{metier}} · envoyé {{quand}} · diplômes et CV à vérifier"
   },
   "equipe": {
     "titre": "Activité de l’équipe",

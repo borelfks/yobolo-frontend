@@ -169,9 +169,9 @@ export function OngletComptes({ periode }: { periode: Periode }) {
     .join(' · ')
   const types = [
     { nom: t('comptes.parType.personnes'), valeur: s.parType.personnes },
-    { nom: t('comptes.parType.ecoles'), valeur: s.parType.ecoles },
+    // Une auto-école est une école (décision du 2026-12-03) : un seul total.
+    { nom: t('comptes.parType.ecoles'), valeur: s.parType.ecoles + s.parType.autoEcoles },
     { nom: t('comptes.parType.consultants'), valeur: s.parType.consultants },
-    { nom: t('comptes.parType.autoEcoles'), valeur: s.parType.autoEcoles },
   ].sort((a, b) => b.valeur - a.valeur)
   return (
     <>

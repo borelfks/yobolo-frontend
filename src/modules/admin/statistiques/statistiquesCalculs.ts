@@ -2,7 +2,7 @@ import type { StatistiqueJournaliere } from '@/shared/types'
 import { evolution, fenetre, points, type Periode } from '@/shared/utils/periodes'
 
 /** Les onglets des statistiques (segment de l'adresse ; Audience n'en a pas). */
-export const ONGLETS_STATISTIQUES = ['audience', 'ecole', 'accueil', 'comptes'] as const
+export const ONGLETS_STATISTIQUES = ['audience', 'ecole', 'emploi', 'accueil', 'comptes'] as const
 export type OngletStatistiques = (typeof ONGLETS_STATISTIQUES)[number]
 
 export function estOngletStatistiques(v: string | undefined): v is OngletStatistiques {

@@ -9,7 +9,7 @@ import { jourISO } from '@/shared/utils/dates'
 export const ONGLETS_LISTE = ['ecoles', 'auto-ecoles', 'consultants', 'entreprises'] as const
 export type OngletListe = 'personnes' | (typeof ONGLETS_LISTE)[number]
 
-export const ONGLETS_PERSONNE = ['activite', 'historique'] as const
+export const ONGLETS_PERSONNE = ['activite', 'profil-pro', 'candidatures', 'historique'] as const
 export const ONGLETS_ETABLISSEMENT = ['statistiques', 'contenus', 'signalements', 'historique'] as const
 export const ONGLETS_CONSULTANT = ['publications', 'historique'] as const
 export const ONGLETS_ENTREPRISE = ['offres', 'candidatures', 'historique'] as const

@@ -84,12 +84,14 @@
     "lieu": "{{ville}}, {{quartier}} · {{region}}",
     "tuiles": {
       "ecoles": "Écoles",
-      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{autres}} Autres",
+      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{autres}} Autres · {{auto}} auto-écoles",
       "formations": "Formations publiées",
       "avis": "Avis reçus",
       "suspendues": "Suspendues",
       "autoEcoles": "Auto-écoles",
-      "actives": "Actives"
+      "actives": "Actives",
+      "formationsPermis": "Formations et permis",
+      "detailFormations": "{{formations}} formations · {{permis}} permis"
     },
     "colonnes": {
       "etablissement": "Établissement",
@@ -97,10 +99,12 @@
       "formations": "Formations",
       "permis": "Permis",
       "note": "Note",
-      "statut": "Statut"
+      "statut": "Statut",
+      "formationsPermis": "Formations ou permis"
     },
     "vide": "Aucun établissement ne correspond à ces critères.",
-    "unite": "établissements"
+    "unite": "établissements",
+    "permisListe": "Permis {{codes}}"
   },
   "types": {
     "court": {
@@ -315,7 +319,9 @@
     "onglets": {
       "infos": "Informations",
       "activite": "Activité",
-      "historique": "Historique"
+      "historique": "Historique",
+      "profilPro": "Profil professionnel",
+      "candidatures": "Candidatures"
     },
     "chiffres": {
       "aria": "En chiffres",
@@ -631,6 +637,48 @@
       "inscrite": "Inscription : documents envoyés",
       "validee": "Entreprise validée par YIBOLO",
       "refusee": "Inscription refusée par YIBOLO"
+    }
+  },
+  "profilPro": {
+    "titre": "Profil professionnel",
+    "aucun": "Cette personne n’a pas encore rempli de profil professionnel.",
+    "valider": "Valider le profil",
+    "refuser": "Refuser",
+    "refusTitre": "Refuser le profil professionnel de {{nom}}",
+    "refusTexte": "Le motif est envoyé à la personne : elle corrige son profil puis le renvoie.",
+    "envoye": "Envoyé {{quand}}",
+    "motifActuel": "Motif du refus : {{motif}}",
+    "metier": "Métier recherché",
+    "niveau": "Niveau d’études",
+    "experience": "Expérience",
+    "contrats": "Contrats recherchés",
+    "villes": "Villes souhaitées",
+    "diplomes": "Diplômes / certifications",
+    "experiences": "Expériences",
+    "competences": "Compétences",
+    "langues": "Langues",
+    "apropos": "À propos",
+    "documents": "Documents à vérifier",
+    "documentsAide": "Le CV et le document de chaque diplôme / certification, à ouvrir avant de valider. Les entreprises n’en voient que les noms.",
+    "cv": "CV",
+    "voir": "Voir",
+    "sansDocument": "Pas de document",
+    "candidatures_one": "Candidatures ({{count}})",
+    "candidatures_other": "Candidatures ({{count}})",
+    "aucuneCandidature": "Aucune candidature envoyée.",
+    "motif": "motif : {{motif}}",
+    "valide": "Le profil de {{nom}} est validé : la personne est prévenue.",
+    "refuse": "Le profil de {{nom}} est refusé : la personne est prévenue.",
+    "erreur": "L’action n’a pas pu être enregistrée. Réessayez.",
+    "notification": {
+      "valideTitre": "Profil professionnel validé",
+      "valideTexte": "YIBOLO a validé votre profil : vos candidatures portent la mention « Profil vérifié ».",
+      "refuseTitre": "Profil professionnel non validé",
+      "refuseTexte": "Motif de YIBOLO : « {{motif}} ». Corrigez votre profil, puis renvoyez-le."
+    },
+    "journal": {
+      "valide": "a validé le profil professionnel de",
+      "refuse": "a refusé le profil professionnel de"
     }
   }
 }

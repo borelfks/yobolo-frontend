@@ -10,6 +10,7 @@ import { Button } from '@/shared/shadcn/button'
 import type { Periode } from '@/shared/utils/periodes'
 import { OngletAccueil, OngletAudience, OngletComptes, OngletEcole } from '@/modules/admin/statistiques/components/OngletsStatistiques'
 import { estOngletStatistiques, ONGLETS_STATISTIQUES } from '@/modules/admin/statistiques/statistiquesCalculs'
+import { OngletEmploi } from '@/modules/admin/statistiques/components/OngletEmploi'
 
 /** 2. Statistiques (planches « Statistiques ») : Audience, École, Accueil, Comptes, sur la période choisie. */
 export function Statistiques() {
@@ -58,6 +59,7 @@ export function Statistiques() {
       <ChoixPeriode valeur={periode} onChange={setPeriode} />
       {onglet === 'audience' && <OngletAudience periode={periode} />}
       {onglet === 'ecole' && <OngletEcole periode={periode} />}
+      {onglet === 'emploi' && <OngletEmploi periode={periode} />}
       {onglet === 'accueil' && <OngletAccueil periode={periode} />}
       {onglet === 'comptes' && <OngletComptes periode={periode} />}
     </>

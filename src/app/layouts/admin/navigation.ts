@@ -6,7 +6,7 @@ export type RubriqueMenu = {
   icone: LucideIcon
   /** Réservée au super administrateur (Équipe). */
   superSeulement?: boolean
-  /** Affiche en rouge le nombre de signalements à traiter, de demandes d'assistance nouvelles ou d'entreprises à valider. */
+  /** Affiche en rouge le nombre de signalements à traiter, de demandes d'assistance nouvelles, ou d'entreprises et de profils professionnels à valider. */
   compteur?: 'signalements' | 'assistance' | 'entreprises'
 }
 

@@ -20,6 +20,9 @@ Depuis le 2026-12-02, **l'administration YIBOLO fait partie de ce dépôt** : `s
   - compte, établissement ou auto-école suspendu : une ligne dans `statutsComptes` ; la connexion est refusée et l'établissement disparaît des annuaires et de sa fiche (`useEtablissements` / `useAutoEcoles` ; l'admin les voit avec `{ avecSuspendus: true }`) ;
   - signalement traité : `traitement` écrit sur chaque signalement reçu (`signalements`, `signalementsAvis`) ;
   - chaque action est notée au journal de l'équipe par **une seule fonction**, `ajouterAuJournal` (`modules/admin/journal.ts`).
+  - profil professionnel validé ou refusé (fiche d'une personne › Profil professionnel, `useValidationProfilPro`) : la personne est prévenue ; validé, ses candidatures portent « Profil vérifié » ; les profils et les entreprises en attente sont dans « À traiter » et sur le compteur « Utilisateurs » ;
+  - offre d'emploi masquée (Modération › Offres d'emploi) : elle n'est plus montrée aux personnes (`useVisibles('offres')`).
+- Une auto-école est une école (décision du 2026-12-03) : Utilisateurs › Écoles les réunit (puce « Auto-écoles » ; `/admin/utilisateurs/auto-ecoles` ouvre cette puce), un seul total « Écoles » dans la Vue d'ensemble et les Statistiques.
 
 ## Où est quoi
 | Quoi | Où |
