@@ -178,7 +178,9 @@
   },
   "profil": {
     "titre": "Profil de l’établissement",
+    "titreAutoEcole": "Profil de l’auto-école",
     "sousTitre": "Renseignez et mettez à jour les informations de votre établissement.",
+    "sousTitreAutoEcole": "Renseignez et mettez à jour les informations de votre auto-école.",
     "onglets": {
       "general": "Informations générales",
       "coordonnees": "Coordonnées",

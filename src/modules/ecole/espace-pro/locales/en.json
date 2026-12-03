@@ -178,7 +178,9 @@
   },
   "profil": {
     "titre": "Institution profile",
+    "titreAutoEcole": "Driving school profile",
     "sousTitre": "Fill in and update your institution’s information.",
+    "sousTitreAutoEcole": "Fill in and update your driving school’s information.",
     "onglets": {
       "general": "General information",
       "coordonnees": "Contact details",

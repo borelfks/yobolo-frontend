@@ -118,13 +118,16 @@ function ProfilEcole() {
   }
 
   const cle = CLES_ONGLETS[onglet]
+  // Une auto-école a le titre de son menu : « Profil de l’auto-école ».
+  const autoEcole = ecole.type === 'Auto-école'
+  const titre = t(autoEcole ? 'titreAutoEcole' : 'titre')
   return (
     <div className="flex flex-col gap-2">
       <EntetePro
         haut={<BanniereProfil ecole={ecole} />}
-        miettes={[{ label: t('titre'), to: ROUTES.pro.profile() }, ...(onglet ? [{ label: t(`onglets.${cle}`) }] : [])]}
-        titre={t('titre')}
-        sousTitre={t('sousTitre')}
+        miettes={[{ label: titre, to: ROUTES.pro.profile() }, ...(onglet ? [{ label: t(`onglets.${cle}`) }] : [])]}
+        titre={titre}
+        sousTitre={t(autoEcole ? 'sousTitreAutoEcole' : 'sousTitre')}
         actions={
           <Button asChild variant="secondary">
             <Lien to={ecoleUrl(ecole)}>{tp('commun.voirPagePublique')}</Lien>
