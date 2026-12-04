@@ -33,7 +33,7 @@ export function ListeEntreprises() {
   const [filtre, setFiltre] = useState<Filtre>('toutes')
   const lignes: LigneEntreprise[] = [...entreprises]
     .sort((a, b) => b.le.localeCompare(a.le))
-    .map((e) => ({ ...e, domaineNom: domaines.find((d) => d.id === e.domaine)?.nom ?? '—', offresEnLigne: offres.filter((o) => o.entrepriseId === e.id && etatOffre(o, aujourdhui) !== 'fermee').length }))
+    .map((e) => ({ ...e, domaineNom: e.domaines.flatMap((id) => domaines.find((d) => d.id === id)?.nom ?? []).join(', ') || '—', offresEnLigne: offres.filter((o) => o.entrepriseId === e.id && etatOffre(o, aujourdhui) !== 'fermee').length }))
   const nombre = (s: StatutEntreprise) => lignes.filter((l) => l.statut === s).length
   const visibles = lignes.filter((l) => filtre === 'toutes' || l.statut === filtre)
   const colonnes: Colonne<LigneEntreprise>[] = [

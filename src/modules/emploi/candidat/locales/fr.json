@@ -99,7 +99,10 @@
       "calcule": "Calculé avec votre profil professionnel.",
       "sansProfil": "Remplissez votre profil professionnel pour voir s’il correspond à cette offre.",
       "remplir": "Remplir mon profil professionnel",
-      "teletravail": "Télétravail"
+      "teletravail": "Télétravail",
+      "poste": "Poste recherché",
+      "autrePoste": "Autre poste",
+      "domaine": "Domaine"
     },
     "entreprise": {
       "titre": "À propos de l’entreprise",
@@ -214,13 +217,10 @@
     },
     "poste": {
       "titre": "Le poste recherché",
-      "metier": "Métier ou poste recherché",
-      "metierExemple": "Ex. : Comptable",
-      "domaine": "Domaine",
+      "metierExemple": "Ajouter un métier (ex. : Comptable)",
       "domaineAide": "La liste des domaines d’activité de YIBOLO, celle des entreprises.",
-      "domaineChoisir": "Choisir un domaine",
-      "specialite": "Spécialité",
-      "specialiteExemple": "Ex. : Comptabilité générale",
+      "domaineChoisir": "Choisir un ou plusieurs domaines",
+      "specialiteExemple": "Ajouter une spécialité (ex. : Comptabilité générale)",
       "disponibilite": "Disponibilité",
       "contrats": "Contrats recherchés",
       "villes": "Villes souhaitées",
@@ -237,7 +237,11 @@
       "aproposExemple": "Ex. : Comptable avec quatre ans d’expérience en cabinet…",
       "visibilite": "Visibilité",
       "visibiliteTexte": "Une fois validé, votre profil apparaît dans la recherche de talents des entreprises ; vous pouvez le cacher dans Paramètres › Emploi. Vos coordonnées (téléphone, e-mail, ville) viennent de Mon profil.",
-      "continuer": "Enregistrer et continuer"
+      "continuer": "Enregistrer et continuer",
+      "metiers": "Métiers ou postes recherchés",
+      "metiersAide": "Un ou plusieurs : les entreprises vous trouvent par chacun d’eux.",
+      "domaines": "Domaines",
+      "specialites": "Spécialités"
     },
     "parcours": {
       "avant": "Remplissez d’abord le poste recherché.",
@@ -259,7 +263,6 @@
       "competences": "Compétences",
       "competenceExemple": "Ajouter une compétence (ex. : SYSCOHADA)",
       "ajouter": "Ajouter",
-      "retirerCompetence": "Retirer « {{nom}} »",
       "langues": "Langues",
       "ajouterLangue": "Ajouter une langue",
       "choisirLangue": "Choisir une langue",
@@ -294,15 +297,21 @@
     "envoyeTexte": "Vous serez prévenu dès qu’il sera vérifié.",
     "revalider": "Ce changement sera vérifié par YIBOLO.",
     "erreurs": {
-      "metier": "Indiquez le métier ou le poste recherché.",
-      "domaine": "Choisissez un domaine.",
+      "metier": "Ajoutez au moins un métier ou poste recherché.",
+      "domaine": "Choisissez au moins un domaine.",
       "contrats": "Choisissez au moins un contrat.",
       "villes": "Choisissez au moins une ville.",
       "salaire": "Le salaire maximum doit être supérieur au minimum.",
       "tropLourd": "Ce fichier dépasse 3 Mo. Choisissez un fichier plus léger.",
-      "competenceDeja": "Cette compétence est déjà dans la liste.",
       "langueDeja": "Cette langue est déjà dans la liste.",
       "langue": "Choisissez une langue et son niveau."
+    },
+    "visible": {
+      "titre": "Votre profil est vu par les entreprises",
+      "texte": "Une fois validé par YIBOLO, votre profil professionnel apparaît dans la recherche de talents des entreprises inscrites sur YIBOLO. Elles peuvent le consulter, laisser un avis et vous contacter pour vous proposer un poste, même sans candidature de votre part.",
+      "cacheTitre": "Votre profil est caché aux entreprises",
+      "cacheTexte": "Il n’apparaît pas dans leur recherche de talents ; seules les entreprises à qui vous envoyez une candidature le voient.",
+      "action": "Gérer la visibilité"
     }
   },
   "diplome": {

@@ -85,7 +85,7 @@ function Contenu() {
       ],
       entreprises: [
         [t('entreprises.colonne'), t('entreprises.colonnes.domaine'), t('entreprises.colonnes.ville'), t('csv.telephone'), t('entreprises.colonnes.inscrite'), t('entreprises.colonnes.statut')],
-        ...entreprises.map((e) => [e.nom, domaines.find((d) => d.id === e.domaine)?.nom ?? '', e.ville, e.telephone, date(e.le), e.statut]),
+        ...entreprises.map((e) => [e.nom, e.domaines.flatMap((id) => domaines.find((d) => d.id === id)?.nom ?? []).join(', '), e.ville, e.telephone, date(e.le), e.statut]),
       ],
     }
     telechargerCsv(`yibolo-${actif}-${AUJOURDHUI}.csv`, lignes[actif])

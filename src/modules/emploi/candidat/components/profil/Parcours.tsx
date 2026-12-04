@@ -1,17 +1,16 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap, X } from 'lucide-react'
+import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useLanguesEmploi } from '@/data/hooks'
 import { enregistrerProfil, manquesProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { BoutonJoindre } from '@/modules/emploi/candidat/components/BoutonJoindre'
 import { FenetreDiplome } from '@/modules/emploi/candidat/components/profil/FenetreDiplome'
 import { FenetreExperience } from '@/modules/emploi/candidat/components/profil/FenetreExperience'
-import { Champ, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { Champ, ListeDeroulante, ListeEtiquettes, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Button } from '@/shared/shadcn/button'
-import { Input } from '@/shared/shadcn/input'
 import type { DiplomePro, ExperienceDemandee, ExperiencePro, NiveauEtudes, NiveauLangue, ProfilPro } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
 import { EXPERIENCES, NIVEAUX_ETUDES, NIVEAUX_LANGUE } from '@/shared/utils/emploi'
@@ -43,7 +42,6 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
   const [experience, setExperience] = useState<ExperienceDemandee | ''>(profil.experience ?? '')
   const [diplome, setDiplome] = useState<DiplomePro | 'nouveau' | null>(null)
   const [poste, setPoste] = useState<ExperiencePro | 'nouveau' | null>(null)
-  const [competence, setCompetence] = useState('')
   const [langue, setLangue] = useState('')
   const [niveauLangue, setNiveauLangue] = useState('')
   const [envoi, setEnvoi] = useState(false)
@@ -56,13 +54,6 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
   const voir = (fichierId?: string) => {
     const f = fichiers.find((x) => x.id === fichierId)
     if (f) telecharger(f.dataUrl, f.nom)
-  }
-  const ajouterCompetence = async () => {
-    const c = competence.trim()
-    if (!c) return
-    if (profil.competences.some((x) => x.toLowerCase() === c.toLowerCase())) return void toast.error(t('erreurs.competenceDeja'))
-    await changer({ competences: [...profil.competences, c] })
-    setCompetence('')
   }
   const ajouterLangue = async () => {
     const n = NIVEAUX_LANGUE.find((x) => x === niveauLangue)
@@ -171,26 +162,7 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
       <Titre titre={t('parcours.competencesLangues')} />
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-bold">{t('parcours.competences')}</legend>
-        <div className="flex flex-wrap gap-2">
-          {profil.competences.map((c) => (
-            <Button key={c} variant="outline" size="sm" aria-label={t('parcours.retirerCompetence', { nom: c })} onClick={() => void changer({ competences: profil.competences.filter((x) => x !== c) })}>
-              {c}
-              <X aria-hidden />
-            </Button>
-          ))}
-        </div>
-        <form
-          className="mt-2 flex items-center gap-2"
-          onSubmit={(e) => {
-            e.preventDefault()
-            void ajouterCompetence()
-          }}
-        >
-          <Input value={competence} onChange={(e) => setCompetence(e.target.value)} aria-label={t('parcours.competenceExemple')} placeholder={t('parcours.competenceExemple')} className="min-w-0 flex-1" />
-          <Button type="submit" variant="outline">
-            {t('parcours.ajouter')}
-          </Button>
-        </form>
+        <ListeEtiquettes valeurs={profil.competences} onChange={(v) => void changer({ competences: v })} placeholder={t('parcours.competenceExemple')} />
       </fieldset>
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-bold">{t('parcours.langues')}</legend>

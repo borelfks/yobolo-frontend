@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { startOfDay } from 'date-fns'
-import { useCollection } from '@/data'
-import { useCandidaturesEntreprise, useEntreprise, useOffresEntreprise } from '@/data/hooks'
+import { useCandidaturesEntreprise, useEntreprise, useNomsDomaines, useOffresEntreprise } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 
 /**
@@ -14,8 +13,8 @@ export function useMonEntreprise() {
   const entreprise = useEntreprise(account?.entrepriseId)
   const offres = useOffresEntreprise(entreprise?.id)
   const candidatures = useCandidaturesEntreprise(entreprise?.id)
-  // Le nom du domaine, même si l'admin l'a désactivé depuis.
-  const domaine = useCollection('domainesExpertise').find((d) => d.id === entreprise?.domaine)?.nom
+  // Les noms de ses domaines, même ceux que l'admin a désactivés depuis.
+  const domaine = useNomsDomaines()(entreprise?.domaines).join(', ')
   const [aujourdhui] = useState(() => startOfDay(new Date()))
   return { entreprise, offres, candidatures, domaine, aujourdhui, peutPublier: entreprise?.statut === 'Validée' }
 }

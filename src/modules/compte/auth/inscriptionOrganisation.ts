@@ -57,7 +57,7 @@ export async function creerEntreprise(brouillon: Compte, d: DocumentsEntrepriseS
     {
       nom: brouillon.name,
       sigle: brouillon.sigle || undefined,
-      domaine: brouillon.domaine ?? '',
+      domaines: brouillon.domaines ?? [],
       taille: brouillon.taille ?? '1-10',
       responsable: brouillon.responsable || undefined,
       fonction: brouillon.fonction || undefined,

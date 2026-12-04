@@ -1,6 +1,6 @@
 import { useState, type ComponentProps, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, CircleAlert, Eye, FileText, Upload, type LucideIcon } from 'lucide-react'
+import { ChevronDown, CircleAlert, Eye, FileText, Upload, X, type LucideIcon } from 'lucide-react'
 import { Button } from '@/shared/shadcn/button'
 import { Checkbox } from '@/shared/shadcn/checkbox'
 import { Input } from '@/shared/shadcn/input'
@@ -230,6 +230,7 @@ export function ListeMultiple({
   options,
   placeholder,
   invalide,
+  grand = false,
 }: {
   id?: string
   valeurs: string[]
@@ -237,6 +238,8 @@ export function ListeMultiple({
   options: { value: string; label: string }[]
   placeholder: string
   invalide?: boolean
+  /** 48 px, comme les champs des écrans de connexion et d'inscription. */
+  grand?: boolean
 }) {
   const choisies = options.filter((o) => valeurs.includes(o.value))
   return (
@@ -249,6 +252,7 @@ export function ListeMultiple({
           aria-describedby={invalide && id ? `${id}-erreur` : undefined}
           className={cn(
             'flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-sm border border-input bg-card px-3 text-left text-ui font-medium text-foreground transition-colors outline-none focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive',
+            grand && 'h-12',
             !choisies.length && 'font-normal text-subtle-foreground',
           )}
         >
@@ -268,6 +272,59 @@ export function ListeMultiple({
         })}
       </PopoverContent>
     </Popover>
+  )
+}
+
+/**
+ * Plusieurs valeurs libres en étiquettes (métiers recherchés, spécialités,
+ * compétences) : chacune est une puce qu'une croix retire ; le champ et
+ * « Ajouter » (ou Entrée) en ajoutent une. Une valeur déjà là n'est pas reprise ;
+ * ce qui reste écrit dans le champ est ajouté quand on le quitte.
+ */
+export function ListeEtiquettes({ id, valeurs, onChange, placeholder, invalide, maxLength = 80 }: { id?: string; valeurs: string[]; onChange: (valeurs: string[]) => void; placeholder: string; invalide?: boolean; maxLength?: number }) {
+  const { t } = useTranslation()
+  const [texte, setTexte] = useState('')
+  const ajouter = () => {
+    const v = texte.trim()
+    setTexte('')
+    if (v && !valeurs.some((x) => x.toLowerCase() === v.toLowerCase())) onChange([...valeurs, v])
+  }
+  return (
+    <div className="flex flex-col gap-2">
+      {valeurs.length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {valeurs.map((v) => (
+            <li key={v}>
+              <Button type="button" variant="outline" size="sm" aria-label={t('formulaire.retirerEtiquette', { nom: v })} onClick={() => onChange(valeurs.filter((x) => x !== v))}>
+                {v}
+                <X aria-hidden />
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="flex items-center gap-2">
+        <Input
+          id={id}
+          value={texte}
+          maxLength={maxLength}
+          placeholder={placeholder}
+          aria-invalid={invalide || undefined}
+          aria-describedby={invalide && id ? `${id}-erreur` : undefined}
+          onChange={(e) => setTexte(e.target.value)}
+          onBlur={ajouter}
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter') return
+            e.preventDefault()
+            ajouter()
+          }}
+          className="min-w-0 flex-1"
+        />
+        <Button type="button" variant="outline" onClick={ajouter}>
+          {t('formulaire.ajouter')}
+        </Button>
+      </div>
+    </div>
   )
 }
 

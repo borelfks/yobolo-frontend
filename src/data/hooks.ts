@@ -580,8 +580,18 @@ export function useOffresPubliees() {
     .sort((a, b) => b.le.localeCompare(a.le))
 }
 
-/** Une offre prête à afficher : l'offre, son entreprise, le nom de son domaine et son état du jour. */
-export type OffreResumee = Offre & { entreprise: Entreprise; domaineNom: string; etat: EtatOffre }
+/** Une offre prête à afficher : l'offre, son entreprise, les noms de ses domaines et son état du jour. */
+export type OffreResumee = Offre & { entreprise: Entreprise; domainesNoms: string[]; etat: EtatOffre }
+
+/**
+ * Les noms des domaines d'activité (table `domainesExpertise`) pour une liste
+ * d'identifiants, dans leur ordre : une entreprise ou un profil professionnel
+ * en a plusieurs. Un domaine retiré depuis ne s'affiche pas.
+ */
+export function useNomsDomaines() {
+  const domaines = useCollection('domainesExpertise')
+  return (ids: string[] = []) => ids.flatMap((id) => domaines.find((d) => d.id === id)?.nom ?? [])
+}
 
 /**
  * Les offres que voit une personne (liste, fiche, favoris, candidatures),
@@ -591,14 +601,14 @@ export type OffreResumee = Offre & { entreprise: Entreprise; domaineNom: string;
 export function useOffresResumees({ fermees = false } = {}): OffreResumee[] {
   const offres = useOffresPubliees()
   const entreprises = useCollection('entreprises')
-  const domaines = useCollection('domainesExpertise')
+  const noms = useNomsDomaines()
   const [aujourdhui] = useState(() => new Date())
   return offres.flatMap((o) => {
     const entreprise = entreprises.find((e) => e.id === o.entrepriseId)
     if (!entreprise) return []
     const etat = etatOffre(o, aujourdhui)
     if (!fermees && etat === 'fermee') return []
-    return [{ ...o, entreprise, domaineNom: domaines.find((d) => d.id === entreprise.domaine)?.nom ?? '', etat }]
+    return [{ ...o, entreprise, domainesNoms: noms(entreprise.domaines), etat }]
   })
 }
 

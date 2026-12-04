@@ -6,6 +6,7 @@ import { dispoDe } from '@/modules/emploi/espace-entreprise/entrepriseTalents'
 import { Badge } from '@/shared/shadcn/badge'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
+import { postesRecherches } from '@/shared/utils/emploi'
 
 /** Trois compétences au plus, puis « +2 ». */
 const MAX_COMPETENCES = 3
@@ -35,7 +36,7 @@ export function VignetteTalent({ talent }: { talent: Talent }) {
             {c.name}
           </Lien>
         </h3>
-        <span className="text-meta text-muted-foreground">{[p.metier, [c.ville, c.region].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</span>
+        <span className="text-meta text-muted-foreground">{[postesRecherches(p), [c.ville, c.region].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}</span>
         <NoteCourte note={talent.note} nbAvis={talent.avis} className="text-meta" />
         {p.niveau && p.experience && <span className="text-meta text-foreground-soft">{t('resume', { niveau: tc(`emploi.niveaux.${p.niveau}`), experience: tc(`emploi.experiences.${p.experience}`) })}</span>}
         {competences.length > 0 && <span className="text-meta text-muted-foreground">{[...competences, ...(reste > 0 ? [t('plus', { n: reste })] : [])].join(' · ')}</span>}

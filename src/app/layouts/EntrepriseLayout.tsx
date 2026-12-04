@@ -19,7 +19,8 @@ function MenuEntreprise({ onNavigate, enTete }: { onNavigate?: () => void; enTet
   const { t } = useTranslation('layout')
   const { account } = useSession()
   const entreprise = useCollectionWhenReady('entreprises')?.find((e) => e.id === account?.entrepriseId)
-  const domaine = useCollectionWhenReady('domainesExpertise')?.find((d) => d.id === entreprise?.domaine)?.nom
+  const domainesExpertise = useCollectionWhenReady('domainesExpertise')
+  const domaine = entreprise?.domaines.flatMap((id) => domainesExpertise?.find((d) => d.id === id)?.nom ?? []).join(', ')
   const nouvelles = useCollectionWhenReady('candidatures')?.filter((c) => c.entrepriseId === entreprise?.id && c.statut === 'nouvelle').length ?? 0
   if (!entreprise) return null
   const cle = CLE_STATUT_ENTREPRISE[entreprise.statut]

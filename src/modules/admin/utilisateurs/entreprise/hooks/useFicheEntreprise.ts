@@ -35,7 +35,7 @@ export function useFicheEntreprise(id?: string) {
   const ids = new Set([e.id, ...sesComptes.map((c) => c.id)])
   return {
     e,
-    domaine: domaines.find((d) => d.id === e.domaine)?.nom,
+    domaine: e.domaines.flatMap((id) => domaines.find((d) => d.id === id)?.nom ?? []).join(', ') || undefined,
     departement: departements.find((d) => d.id === e.departement)?.nom,
     arrondissement: arrondissements.find((a) => a.id === e.arrondissement)?.nom,
     comptes: sesComptes,

@@ -49,7 +49,10 @@ export const CLE_STATUT_PROFIL_PRO = { 'En attente': 'enAttente', Validé: 'vali
 export const profilVerifie = (p?: Pick<ProfilPro, 'statut'>) => p?.statut === 'Validé'
 
 /** Ce qui manque à un profil pour être envoyé à YIBOLO : le poste, le niveau, l'expérience et le CV. */
-export const profilComplet = (p?: ProfilPro) => !!p && !!p.metier.trim() && !!p.domaine && !!p.niveau && !!p.experience && !!p.cvFichierId
+export const profilComplet = (p?: ProfilPro) => !!p && p.metiers.some((m) => m.trim()) && p.domaines.length > 0 && !!p.niveau && !!p.experience && !!p.cvFichierId
+
+/** Les métiers recherchés d'un profil, à la suite (« Comptable, Contrôleur de gestion »). */
+export const postesRecherches = (p?: Pick<ProfilPro, 'metiers'>) => (p?.metiers ?? []).join(', ')
 
 const RANG_NIVEAU: Record<NiveauEtudes, number> = { aucun: 0, bepc: 1, bac: 2, bac2: 3, licence: 4, master: 5, doctorat: 6 }
 const RANG_EXPERIENCE: Record<ExperienceDemandee, number> = { debutant: 0, '1-2': 1, '3-5': 2, '5+': 3 }
@@ -57,13 +60,19 @@ const normaliser = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 
 /**
  * Le profil d'une personne et une offre (colonne « Votre profil et cette offre ») :
- * niveau, expérience, ville, langues, compétences. Calculé, jamais enregistré.
+ * poste (un des métiers recherchés dans l'intitulé), domaine (un des siens parmi
+ * ceux de l'entreprise), niveau, expérience, ville, langues, compétences
+ * (toutes celles du profil). Calculé, jamais enregistré.
  */
-export function correspondance(o: Offre, p: ProfilPro) {
+export function correspondance(o: Offre, p: ProfilPro, domainesEntreprise: string[] = []) {
+  const titre = normaliser(o.titre)
+  const poste = p.metiers.find((m) => normaliser(m) && (titre.includes(normaliser(m)) || normaliser(m).includes(titre)))
   const competences = p.competences.map(normaliser)
   const manquantes = o.competences.filter((c) => !competences.includes(normaliser(c)))
   const langues = p.langues.map((l) => normaliser(l.langue))
   return {
+    poste,
+    domaine: p.domaines.some((d) => domainesEntreprise.includes(d)),
     niveau: !!p.niveau && RANG_NIVEAU[p.niveau] >= RANG_NIVEAU[o.niveau],
     experience: !!p.experience && RANG_EXPERIENCE[p.experience] >= RANG_EXPERIENCE[o.experience],
     ville: o.mode === 'teletravail' || p.villes.some((v) => normaliser(v) === normaliser(o.ville)),

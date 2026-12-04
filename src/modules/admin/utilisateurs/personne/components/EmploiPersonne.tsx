@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap } from 'lucide-react'
 import { useCollection } from '@/data'
-import { useCandidaturesCompte, useProfilPro } from '@/data/hooks'
+import { useCandidaturesCompte, useNomsDomaines, useProfilPro } from '@/data/hooks'
 import { BoutonsDecision } from '@/modules/admin/utilisateurs/components/BoutonsDecision'
 import { useValidationProfilPro } from '@/modules/admin/utilisateurs/hooks/useValidationProfilPro'
 import { BadgeCandidature, BadgeVerifie } from '@/shared/blocs/BadgesEmploi'
@@ -11,7 +11,7 @@ import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
-import { CLE_STATUT_PROFIL_PRO, TON_PROFIL_PRO } from '@/shared/utils/emploi'
+import { CLE_STATUT_PROFIL_PRO, postesRecherches, TON_PROFIL_PRO } from '@/shared/utils/emploi'
 import { tailleFichier, telecharger } from '@/shared/utils/fichiers'
 
 /** Une ligne « intitulé : valeur ». */
@@ -36,9 +36,9 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
   const { t: tc } = useTranslation()
   const profil = useProfilPro(compteId)
   const fichiers = useCollection('fichiers')
-  const domaine = useCollection('domainesExpertise').find((d) => d.id === profil?.domaine)?.nom
+  const domaines = useNomsDomaines()(profil?.domaines).join(', ')
   const { valider, refuser } = useValidationProfilPro()
-  if (!profil?.metier) return <p className="rounded-lg border border-border bg-card p-5 text-sm text-muted-foreground">{t('aucun')}</p>
+  if (!profil?.metiers.length) return <p className="rounded-lg border border-border bg-card p-5 text-sm text-muted-foreground">{t('aucun')}</p>
   const doc = (id: string | undefined, titre: string, detail: string, icone = FileText) => {
     const f = fichiers.find((x) => x.id === id)
     return (
@@ -83,7 +83,9 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
         </div>
         {profil.statut === 'Refusé' && profil.motifRefus && <Encadre ton="erreur">{t('motifActuel', { motif: profil.motifRefus })}</Encadre>}
         <dl>
-          <Ligne cle={t('metier')} valeur={[profil.metier, domaine].filter(Boolean).join(' · ')} />
+          <Ligne cle={t('metier')} valeur={postesRecherches(profil)} />
+          <Ligne cle={t('domaines')} valeur={domaines} />
+          <Ligne cle={t('specialites')} valeur={profil.specialites.join(', ')} />
           <Ligne cle={t('niveau')} valeur={profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)} />
           <Ligne cle={t('experience')} valeur={profil.experience && tc(`emploi.experiences.${profil.experience}`)} />
           <Ligne cle={t('contrats')} valeur={profil.contrats.map((c) => tc(`emploi.contrats.${c}`)).join(', ')} />

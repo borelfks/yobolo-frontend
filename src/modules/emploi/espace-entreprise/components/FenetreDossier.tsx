@@ -10,7 +10,7 @@ import { Button } from '@/shared/shadcn/button'
 import type { Candidature, Offre, StatutCandidature } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
-import { correspondance, profilVerifie } from '@/shared/utils/emploi'
+import { correspondance, postesRecherches, profilVerifie } from '@/shared/utils/emploi'
 import { tailleFichier } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -79,9 +79,9 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
           <dl>
             <Info nom={t('dossier.offre')}>{offre?.titre ?? '—'}</Info>
             <Info nom={t('dossier.recue')}>{formaterDate(parseISO(c.le), 'dateHeure')}</Info>
-            {profil?.metier ? (
+            {profil?.metiers.length ? (
               <Info nom={t('dossier.profil')}>
-                {[profil.metier, profil.niveau && tc(`emploi.niveaux.${profil.niveau}`), profil.experience && tc(`emploi.experiences.${profil.experience}`), profilVerifie(profil) && t('dossier.valide')].filter(Boolean).join(' · ')}
+                {[postesRecherches(profil), profil.niveau && tc(`emploi.niveaux.${profil.niveau}`), profil.experience && tc(`emploi.experiences.${profil.experience}`), profilVerifie(profil) && t('dossier.valide')].filter(Boolean).join(' · ')}
               </Info>
             ) : (
               c.profil && <Info nom={t('dossier.profil')}>{c.profil}</Info>

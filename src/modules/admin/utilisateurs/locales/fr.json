@@ -166,7 +166,7 @@
     "unite": "entreprises",
     "vide": "Aucune entreprise ne correspond à votre recherche.",
     "colonnes": {
-      "domaine": "Domaine",
+      "domaine": "Domaines",
       "ville": "Ville",
       "offres": "Offres en ligne",
       "inscrite": "Inscrite le",
@@ -582,7 +582,7 @@
       "sous": "Ce qu’elle a saisi à l’inscription et dans son profil.",
       "nom": "Raison sociale",
       "sigle": "Sigle",
-      "domaine": "Domaine d’activité",
+      "domaine": "Domaines d’activité",
       "taille": "Taille",
       "annee": "Année de création",
       "site": "Site web",
@@ -664,7 +664,7 @@
     "refusTexte": "Le motif est envoyé à la personne : elle corrige son profil puis le renvoie.",
     "envoye": "Envoyé {{quand}}",
     "motifActuel": "Motif du refus : {{motif}}",
-    "metier": "Métier recherché",
+    "metier": "Métiers recherchés",
     "niveau": "Niveau d’études",
     "experience": "Expérience",
     "contrats": "Contrats recherchés",
@@ -695,7 +695,9 @@
     "journal": {
       "valide": "a validé le profil professionnel de",
       "refuse": "a refusé le profil professionnel de"
-    }
+    },
+    "domaines": "Domaines",
+    "specialites": "Spécialités"
   },
   "ecoleAdmin": {
     "documents": "Documents",

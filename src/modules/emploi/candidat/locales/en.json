@@ -99,7 +99,10 @@
       "calcule": "Worked out from your professional profile.",
       "sansProfil": "Fill in your professional profile to see whether it matches this offer.",
       "remplir": "Fill in my professional profile",
-      "teletravail": "Remote"
+      "teletravail": "Remote",
+      "poste": "Position sought",
+      "autrePoste": "Another position",
+      "domaine": "Field"
     },
     "entreprise": {
       "titre": "About the company",
@@ -214,13 +217,10 @@
     },
     "poste": {
       "titre": "The job sought",
-      "metier": "Job or position sought",
-      "metierExemple": "E.g. Accountant",
-      "domaine": "Field",
+      "metierExemple": "Add a job (e.g. Accountant)",
       "domaineAide": "YIBOLO’s list of business fields, the same as the companies’.",
-      "domaineChoisir": "Choose a field",
-      "specialite": "Speciality",
-      "specialiteExemple": "E.g. General accounting",
+      "domaineChoisir": "Choose one or more fields",
+      "specialiteExemple": "Add a speciality (e.g. General accounting)",
       "disponibilite": "Availability",
       "contrats": "Contracts sought",
       "villes": "Preferred cities",
@@ -237,7 +237,11 @@
       "aproposExemple": "E.g. Accountant with four years’ experience in a firm…",
       "visibilite": "Visibility",
       "visibiliteTexte": "Once validated, your profile appears in the companies’ talent search; you can hide it in Settings › Jobs. Your contact details (phone, email, city) come from My profile.",
-      "continuer": "Save and continue"
+      "continuer": "Save and continue",
+      "metiers": "Jobs or positions sought",
+      "metiersAide": "One or more: companies find you by each of them.",
+      "domaines": "Fields",
+      "specialites": "Specialities"
     },
     "parcours": {
       "avant": "First fill in the job sought.",
@@ -259,7 +263,6 @@
       "competences": "Skills",
       "competenceExemple": "Add a skill (e.g. SYSCOHADA)",
       "ajouter": "Add",
-      "retirerCompetence": "Remove “{{nom}}”",
       "langues": "Languages",
       "ajouterLangue": "Add a language",
       "choisirLangue": "Choose a language",
@@ -294,15 +297,21 @@
     "envoyeTexte": "You will be told as soon as it has been checked.",
     "revalider": "This change will be checked by YIBOLO.",
     "erreurs": {
-      "metier": "Enter the job or position sought.",
-      "domaine": "Choose a field.",
+      "metier": "Add at least one job or position sought.",
+      "domaine": "Choose at least one field.",
       "contrats": "Choose at least one contract.",
       "villes": "Choose at least one city.",
       "salaire": "The maximum salary must be higher than the minimum.",
       "tropLourd": "This file is larger than 3 MB. Choose a lighter file.",
-      "competenceDeja": "This skill is already in the list.",
       "langueDeja": "This language is already in the list.",
       "langue": "Choose a language and its level."
+    },
+    "visible": {
+      "titre": "Companies can see your profile",
+      "texte": "Once approved by YIBOLO, your professional profile appears in the talent search of companies registered on YIBOLO. They can view it, leave a review and contact you to offer you a job, even if you have not applied.",
+      "cacheTitre": "Your profile is hidden from companies",
+      "cacheTexte": "It does not appear in their talent search; only the companies you apply to can see it.",
+      "action": "Manage visibility"
     }
   },
   "diplome": {

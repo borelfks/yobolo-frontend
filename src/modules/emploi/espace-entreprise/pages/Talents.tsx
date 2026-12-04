@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { useCollection } from '@/data'
-import { useTalents } from '@/data/hooks'
+import { useNomsDomaines, useTalents } from '@/data/hooks'
 import { EnteteListe, RangeePilules } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
 import { FiltreBascule, FiltreListe } from '@/modules/ecole/etablissements/components/liste/FiltreListe'
 import { RechercheListe } from '@/modules/ecole/etablissements/components/liste/RechercheListe'
@@ -36,8 +35,8 @@ const ORDRES: Partial<Record<FiltreTalent, readonly string[]>> = { niveau: NIVEA
 function ListeTalents() {
   const { t } = useTranslation('entreprise', { keyPrefix: 'talents' })
   const { t: tc } = useTranslation()
-  const domaines = useCollection('domainesExpertise')
-  const tous = useTalents().map((x) => ({ ...x, domaineNom: domaines.find((d) => d.id === x.profil.domaine)?.nom ?? '' }))
+  const noms = useNomsDomaines()
+  const tous = useTalents().map((x) => ({ ...x, domainesNoms: noms(x.profil.domaines) }))
   const [params, setParams] = useParametresRecherche()
   const selection = lireSelection(params, FILTRES_TALENTS)
   const dispo = DISPOS.find((d) => d === params.get('dispo'))

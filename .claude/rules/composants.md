@@ -41,7 +41,7 @@
 | Carte d'un quartier (Google Maps intégré, sans clé) | `CarteLieu` (`CarteLieu.tsx`, propre au front) : profil › Coordonnées et page publique (Contact & localisation) |
 | Langue | `ChoixLangue` (`auth` : écrans de connexion ; `compact` : globe seul) |
 | Champ de formulaire | `Champ` (libellé, astérisque, « (facultatif) », aide ou erreur), `ChampTexte` (48 px), `ChampTelephone` (case « +237 » qui ne s'ouvre pas, puis le numéro ; `taille` lg/md), `Indicatif` (la case seule), `ChampMotDePasse` (Afficher / Masquer), `JaugeMotDePasse`, `CaseACocher`, `ListeDeroulante` (`Formulaire.tsx`) |
-| Message dans un formulaire · étapes · pièce à joindre | `Encadre` (`info`, `succes`, `attention`, `erreur`) · `BarreEtapes` · `PieceAJoindre` (`Formulaire.tsx`) ; liste à choix multiples : `ListeMultiple` |
+| Message dans un formulaire · étapes · pièce à joindre | `Encadre` (`info`, `succes`, `attention`, `erreur`) · `BarreEtapes` · `PieceAJoindre` (`Formulaire.tsx`) ; liste à choix multiples : `ListeMultiple` (`grand` : 48 px) ; plusieurs valeurs libres en étiquettes (métiers, spécialités, compétences) : `ListeEtiquettes` |
 | Fenêtre d'un formulaire court (560 px, titre, sous-titre, boutons en pied) | `Fenetre` (`Fenetre.tsx`) : « Donner mon avis », « Postuler », diplôme, expérience, refus d'une candidature |
 | « Vous n’avez pas encore de site web ? » (école, entreprise) | `ModaleSiteWeb` (`ModaleSiteWeb.tsx`) et `useProposerSiteWeb` (`shared/hooks/`) |
 | Statuts de l'Emploi | `BadgeEtatOffre`, `BadgeCandidature`, `BadgeEntreprise`, « ✓ Profil vérifié » `BadgeVerifie` (`BadgesEmploi.tsx`) |

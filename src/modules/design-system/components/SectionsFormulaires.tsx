@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { MessageCircle, ShieldCheck } from 'lucide-react'
 import { ChoixLangue } from '@/shared/blocs/ChoixLangue'
-import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, Encadre, JaugeMotDePasse, ListeDeroulante, ListeMultiple, PieceAJoindre } from '@/shared/blocs/Formulaire'
+import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, Encadre, JaugeMotDePasse, ListeDeroulante, ListeEtiquettes, ListeMultiple, PieceAJoindre } from '@/shared/blocs/Formulaire'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Button } from '@/shared/shadcn/button'
 import { MarqueYibolo } from '@/shared/blocs/Marque'
@@ -16,6 +16,7 @@ export function SectionFormulaires() {
   const [fonction, setFonction] = useState('')
   const [fichier, setFichier] = useState<string>()
   const [villes, setVilles] = useState<string[]>(['Douala'])
+  const [metiers, setMetiers] = useState<string[]>(['Comptable'])
   const [fenetre, setFenetre] = useState(false)
   return (
     <Section id="formulaires" titre="Marque et formulaires" texte="Logo, langue, champs de 48 px, jauge, étapes, encadrés et pièces à joindre (connexion, inscription).">
@@ -45,6 +46,9 @@ export function SectionFormulaires() {
         </Champ>
         <Champ id="ds-villes" label="Villes souhaitées (ListeMultiple)">
           <ListeMultiple id="ds-villes" valeurs={villes} onChange={setVilles} placeholder="Choisir des villes" options={['Douala', 'Yaoundé', 'Bafoussam'].map((v) => ({ value: v, label: v }))} />
+        </Champ>
+        <Champ id="ds-metiers" label="Métiers recherchés (ListeEtiquettes)">
+          <ListeEtiquettes id="ds-metiers" valeurs={metiers} onChange={setMetiers} placeholder="Ajouter un métier (ex. : Comptable)" />
         </Champ>
         <Champ id="ds-mdp" label="Mot de passe">
           <ChampMotDePasse id="ds-mdp" value={mdp} onChange={(e) => setMdp(e.target.value)} />

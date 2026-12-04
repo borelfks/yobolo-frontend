@@ -15,7 +15,7 @@ import { Textarea } from '@/shared/shadcn/textarea'
 import type { ProfilPro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate, horodatage } from '@/shared/utils/dates'
-import { piecesDemandees, profilVerifie, type PieceDemandee } from '@/shared/utils/emploi'
+import { piecesDemandees, postesRecherches, profilVerifie, type PieceDemandee } from '@/shared/utils/emploi'
 import { joindreFichier, tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
@@ -99,7 +99,7 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
           compteId: account.id,
           nom: account.name,
           ville: account.ville,
-          profil: profil?.metier ? [profil.metier, profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)].filter(Boolean).join(' · ') : undefined,
+          profil: profil?.metiers.length ? [postesRecherches(profil), profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)].filter(Boolean).join(' · ') : undefined,
           message: message.trim() || undefined,
           pieces: jointes,
           profilVerifie: verifie || undefined,
@@ -125,7 +125,7 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
 
   // 1. Sans profil vérifié : la fenêtre « profil requis » d'abord.
   if (!verifie && !suite) {
-    const cas = !profil?.metier ? 'vide' : profil.statut === 'En attente' ? 'attente' : profil.statut === 'Refusé' ? 'refuse' : 'brouillon'
+    const cas = !profil?.metiers.length ? 'vide' : profil.statut === 'En attente' ? 'attente' : profil.statut === 'Refusé' ? 'refuse' : 'brouillon'
     const titre = cas === 'attente' ? t('postuler.requis.titreAttente') : cas === 'refuse' ? t('postuler.requis.titreRefuse') : t('postuler.requis.titreVide')
     const texte =
       cas === 'vide'
@@ -203,7 +203,7 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
         {verifie && profil && (
           <Rangee
             debut={<Pastille icone={UserRound} ton="bleu" carree />}
-            titre={`${account?.name ?? ''} · ${profil.metier}`}
+            titre={`${account?.name ?? ''} · ${postesRecherches(profil)}`}
             detail={t('postuler.resumeProfil', { niveau: profil.niveau ? tc(`emploi.niveaux.${profil.niveau}`) : '', experience: profil.experience ? tc(`emploi.experiences.${profil.experience}`) : '', count: profil.diplomes.length })}
             fin={
               <Button asChild variant="outline" size="sm">

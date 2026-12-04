@@ -166,7 +166,7 @@
     "unite": "companies",
     "vide": "No company matches your search.",
     "colonnes": {
-      "domaine": "Field",
+      "domaine": "Sectors",
       "ville": "City",
       "offres": "Offers online",
       "inscrite": "Registered on",
@@ -582,7 +582,7 @@
       "sous": "What it entered when registering and in its profile.",
       "nom": "Company name",
       "sigle": "Acronym",
-      "domaine": "Field of activity",
+      "domaine": "Business sectors",
       "taille": "Size",
       "annee": "Year founded",
       "site": "Website",
@@ -664,7 +664,7 @@
     "refusTexte": "The reason is sent to the person: they correct their profile and send it again.",
     "envoye": "Sent {{quand}}",
     "motifActuel": "Reason for declining: {{motif}}",
-    "metier": "Job sought",
+    "metier": "Positions sought",
     "niveau": "Education level",
     "experience": "Experience",
     "contrats": "Contracts sought",
@@ -695,7 +695,9 @@
     "journal": {
       "valide": "validated the professional profile of",
       "refuse": "declined the professional profile of"
-    }
+    },
+    "domaines": "Fields",
+    "specialites": "Specialities"
   },
   "ecoleAdmin": {
     "documents": "Documents",

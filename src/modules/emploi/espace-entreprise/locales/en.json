@@ -93,7 +93,7 @@
       "logoTropLourd": "The logo is over 2 MB: choose a lighter image.",
       "nom": "Company name",
       "sigle": "Acronym",
-      "domaine": "Field of activity",
+      "domaine": "Business sectors",
       "taille": "Company size",
       "annee": "Year founded",
       "anneeExemple": "E.g. 2008",
@@ -106,7 +106,8 @@
       "avantage": "Benefit {{n}}",
       "retirerAvantage": "Remove benefit {{n}}",
       "ajouterAvantage": "Add",
-      "avantageExemple": "E.g. Staff transport"
+      "avantageExemple": "E.g. Staff transport",
+      "choisirDomaines": "Choose one or more sectors"
     },
     "coordonnees": {
       "titre": "Contact details",
@@ -131,7 +132,7 @@
     },
     "erreurs": {
       "nom": "Enter the company name.",
-      "domaine": "Choose a field.",
+      "domaine": "Choose at least one business sector.",
       "annee": "Enter a 4-digit year.",
       "presentation": "The presentation is 1,000 characters maximum.",
       "email": "Enter a valid email.",
@@ -409,8 +410,8 @@
       "cv": "Download the CV",
       "presentation": "About",
       "cles": "Key information",
-      "domaine": "Field",
-      "specialite": "Speciality",
+      "domaine": "Fields",
+      "specialite": "Specialities",
       "niveau": "Education level",
       "experience": "Experience",
       "dernierPoste": "Latest position",
@@ -452,7 +453,8 @@
       "avisNombre_one": "{{count}} review",
       "avisNombre_other": "{{count}} reviews",
       "aucunAvis": "No company has reviewed this talent yet.",
-      "introuvable": "This talent is no longer visible."
+      "introuvable": "This talent is no longer visible.",
+      "postes": "Positions sought"
     }
   },
   "statistiques": {

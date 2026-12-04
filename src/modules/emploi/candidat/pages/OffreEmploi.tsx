@@ -66,7 +66,7 @@ function FicheOffre({ offre: o, onglet, autres }: { offre: OffreResumee; onglet:
   // Une vue de l'offre, pour les statistiques de l'entreprise.
   useMesureALaVue({ type: 'vueOffre', etablissementId: o.entrepriseId, offreId: o.id }, `offre-${o.id}`)
   const ouverte = o.etat !== 'fermee'
-  const infos = [o.domaineNom, lieu(o.entreprise)].filter(Boolean).join(' · ')
+  const infos = [o.domainesNoms.join(', '), lieu(o.entreprise)].filter(Boolean).join(' · ')
   return (
     <>
       <Ariane items={[{ label: t('liste.ariane'), to: ROUTES.emploi }, { label: t('liste.arianeOffres'), to: ROUTES.emploi }, { label: o.titre }]} />

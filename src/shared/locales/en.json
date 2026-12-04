@@ -336,7 +336,9 @@
       "remplacer": "Replace",
       "voir": "View the document"
     },
-    "choisir": "Choose"
+    "choisir": "Choose",
+    "ajouter": "Add",
+    "retirerEtiquette": "Remove “{{nom}}”"
   },
   "carte": {
     "titre": "Map: {{lieu}}",

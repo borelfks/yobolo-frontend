@@ -11,8 +11,9 @@ import type { ProfilPro } from '@/shared/types'
 export const profilVide = (compteId: string): ProfilPro => ({
   id: compteId,
   compteId,
-  metier: '',
-  domaine: '',
+  metiers: [],
+  domaines: [],
+  specialites: [],
   disponibilite: 'immediate',
   contrats: [],
   villes: [],
@@ -30,8 +31,8 @@ export const profilVide = (compteId: string): ProfilPro => ({
 export function manquesProfil(p: ProfilPro) {
   return (
     [
-      ['metier', !p.metier.trim()],
-      ['domaine', !p.domaine],
+      ['metier', !p.metiers.some((m) => m.trim())],
+      ['domaine', p.domaines.length === 0],
       ['niveau', !p.niveau],
       ['experience', !p.experience],
       ['cv', !p.cvFichierId],
@@ -43,7 +44,7 @@ export function manquesProfil(p: ProfilPro) {
 
 /** Un changement que YIBOLO revérifie sur un profil validé. */
 const sensible = (avant: ProfilPro, apres: ProfilPro) =>
-  avant.metier.trim() !== apres.metier.trim() || avant.cvFichierId !== apres.cvFichierId || JSON.stringify(avant.diplomes) !== JSON.stringify(apres.diplomes)
+  JSON.stringify(avant.metiers) !== JSON.stringify(apres.metiers) || avant.cvFichierId !== apres.cvFichierId || JSON.stringify(avant.diplomes) !== JSON.stringify(apres.diplomes)
 
 /**
  * Enregistre le profil d'un compte. `envoyer` : il part à YIBOLO (« En attente »).

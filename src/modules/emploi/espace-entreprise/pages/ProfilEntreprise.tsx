@@ -16,7 +16,7 @@ import { useDecoupage, useDomainesActivite } from '@/data/hooks'
 import { BoutonFichier, CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
-import { CaseACocher, Champ, ChampTelephone, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { CaseACocher, Champ, ChampTelephone, ListeDeroulante, ListeMultiple, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -93,10 +93,10 @@ async function enregistrer(id: string, champs: Partial<Entreprise>, succes: stri
 function Infos({ entreprise }: { entreprise: Entreprise }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'profil' })
   const { t: tc } = useTranslation()
-  // Les domaines actifs, et le sien s'il a été désactivé depuis (il reste choisi).
+  // Les domaines actifs, et les siens désactivés depuis (ils restent choisis).
   const actifs = useDomainesActivite()
-  const sien = useCollection('domainesExpertise').find((d) => d.id === entreprise.domaine)
-  const domaines = sien && !actifs.some((d) => d.id === sien.id) ? [sien, ...actifs] : actifs
+  const anciens = useCollection('domainesExpertise').filter((d) => entreprise.domaines.includes(d.id) && !actifs.some((a) => a.id === d.id))
+  const domaines = [...actifs, ...anciens]
   const [avantages, setAvantages] = useState<string[]>(entreprise.avantages ?? [])
   const { account } = useSession()
   // Sans site web : « Vous n’avez pas encore de site web ? » (comme pour une école).
@@ -106,7 +106,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
       z.object({
         nom: z.string().trim().min(2, t('erreurs.nom')),
         sigle: z.string().trim(),
-        domaine: z.string().min(1, t('erreurs.domaine')),
+        domaines: z.array(z.string()).min(1, t('erreurs.domaine')),
         taille: z.string(),
         anneeCreation: z.string().trim().refine((v) => v === '' || /^\d{4}$/.test(v), t('erreurs.annee')),
         siteWeb: z.string().trim(),
@@ -114,7 +114,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
       }),
     [t],
   )
-  const depart = () => ({ nom: entreprise.nom, sigle: entreprise.sigle ?? '', domaine: entreprise.domaine, taille: entreprise.taille as string, anneeCreation: entreprise.anneeCreation ?? '', siteWeb: entreprise.siteWeb ?? '', presentation: entreprise.presentation ?? '' })
+  const depart = () => ({ nom: entreprise.nom, sigle: entreprise.sigle ?? '', domaines: entreprise.domaines, taille: entreprise.taille as string, anneeCreation: entreprise.anneeCreation ?? '', siteWeb: entreprise.siteWeb ?? '', presentation: entreprise.presentation ?? '' })
   const { register, handleSubmit, watch, setValue, reset, formState } = useForm({ resolver: zodResolver(schema), mode: 'onTouched', defaultValues: depart() })
   const e = formState.errors
   const modifie = aChange({ ...watch(), avantages }, { ...depart(), avantages: entreprise.avantages ?? [] })
@@ -130,7 +130,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         void handleSubmit((v) =>
           enregistrer(
             entreprise.id,
-            { nom: v.nom.trim(), sigle: v.sigle || undefined, domaine: v.domaine, taille: v.taille as TailleEntreprise, anneeCreation: v.anneeCreation || undefined, siteWeb: v.siteWeb || undefined, presentation: v.presentation || undefined, avantages: avantages.length ? avantages : undefined },
+            { nom: v.nom.trim(), sigle: v.sigle || undefined, domaines: v.domaines, taille: v.taille as TailleEntreprise, anneeCreation: v.anneeCreation || undefined, siteWeb: v.siteWeb || undefined, presentation: v.presentation || undefined, avantages: avantages.length ? avantages : undefined },
             t('enregistre'),
             tc('errors.save'),
           ).then((ok) => ok && site.proposer(v.siteWeb)),
@@ -155,8 +155,8 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
           </Champ>
         </div>
         <div className="grid items-start gap-3.5 lg:grid-cols-3">
-          <Champ id="p-domaine" label={t('infos.domaine')} requis erreur={e.domaine?.message}>
-            <ListeDeroulante id="p-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, { shouldValidate: true })} invalide={!!e.domaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+          <Champ id="p-domaines" label={t('infos.domaine')} requis erreur={e.domaines?.message}>
+            <ListeMultiple id="p-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: true })} placeholder={t('infos.choisirDomaines')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
           </Champ>
           <Champ id="p-taille" label={t('infos.taille')} requis>
             <ListeDeroulante id="p-taille" valeur={watch('taille')} onChange={(v) => setValue('taille', v)} options={TAILLES_ENTREPRISE.map((k) => ({ value: k, label: tc(`emploi.tailles.${k}`) }))} />

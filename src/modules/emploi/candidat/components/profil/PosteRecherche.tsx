@@ -5,9 +5,10 @@ import { useNavigate } from '@tanstack/react-router'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
+import { useCollection } from '@/data'
 import { useDomainesActivite, useVilles } from '@/data/hooks'
 import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
-import { Champ, ListeDeroulante, ListeMultiple, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { Champ, ListeDeroulante, ListeEtiquettes, ListeMultiple, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
@@ -22,8 +23,8 @@ const PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 const montant = (v: string) => (v.replace(/\D/g, '') ? Number(v.replace(/\D/g, '')) : undefined)
 
 /**
- * Onglet « 1. Poste recherché » du profil professionnel : métier, domaine
- * (la liste des entreprises), spécialité, disponibilité, contrats, villes,
+ * Onglet « 1. Poste recherché » du profil professionnel : un ou plusieurs
+ * métiers, domaines (la liste des entreprises) et spécialités, disponibilité, contrats, villes,
  * mode de travail, salaire, permis, à propos ; puis la visibilité.
  * « Enregistrer et continuer » mène à l'onglet 2.
  */
@@ -31,15 +32,18 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
   const { t } = useTranslation('candidat', { keyPrefix: 'profil' })
   const { t: tc } = useTranslation()
   const navigate = useNavigate()
-  const domaines = useDomainesActivite()
+  // Les domaines actifs, et les siens désactivés depuis (ils restent choisis).
+  const actifs = useDomainesActivite()
+  const anciens = useCollection('domainesExpertise').filter((d) => profil?.domaines.includes(d.id) && !actifs.some((a) => a.id === d.id))
+  const domaines = [...actifs, ...anciens]
   const villes = useVilles()
   const schema = useMemo(
     () =>
       z
         .object({
-          metier: z.string().trim().min(1, t('erreurs.metier')),
-          domaine: z.string().min(1, t('erreurs.domaine')),
-          specialite: z.string(),
+          metiers: z.array(z.string()).min(1, t('erreurs.metier')),
+          domaines: z.array(z.string()).min(1, t('erreurs.domaine')),
+          specialites: z.array(z.string()),
           disponibilite: z.enum(DISPONIBILITES as [DisponibiliteEmploi, ...DisponibiliteEmploi[]]),
           contrats: z.array(z.enum(CONTRATS as [TypeContrat, ...TypeContrat[]])).min(1, t('erreurs.contrats')),
           villes: z.array(z.string()).min(1, t('erreurs.villes')),
@@ -54,9 +58,9 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
   )
   type Valeurs = z.infer<typeof schema>
   const depart: Valeurs = {
-    metier: profil?.metier ?? '',
-    domaine: profil?.domaine ?? '',
-    specialite: profil?.specialite ?? '',
+    metiers: profil?.metiers ?? [],
+    domaines: profil?.domaines ?? [],
+    specialites: profil?.specialites ?? [],
     disponibilite: profil?.disponibilite ?? 'immediate',
     contrats: profil?.contrats ?? [],
     villes: profil?.villes ?? [],
@@ -75,9 +79,9 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
   const enregistrer = async (v: Valeurs) => {
     try {
       const { revalide } = await enregistrerProfil(compteId, profil, {
-        metier: v.metier.trim(),
-        domaine: v.domaine,
-        specialite: v.specialite.trim() || undefined,
+        metiers: v.metiers,
+        domaines: v.domaines,
+        specialites: v.specialites,
         disponibilite: v.disponibilite,
         contrats: v.contrats,
         villes: v.villes,
@@ -98,15 +102,15 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
   return (
     <form noValidate onSubmit={(ev) => void handleSubmit(enregistrer)(ev)} className="flex flex-col gap-3.5">
       <h2 className="text-lg font-bold">{t('poste.titre')}</h2>
+      <Champ id="pp-metiers" label={t('poste.metiers')} aide={e.metiers ? undefined : t('poste.metiersAide')} erreur={e.metiers?.message}>
+        <ListeEtiquettes id="pp-metiers" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('poste.metierExemple')} invalide={!!e.metiers} />
+      </Champ>
+      <Champ id="pp-specialites" label={t('poste.specialites')} facultatif>
+        <ListeEtiquettes id="pp-specialites" valeurs={watch('specialites')} onChange={(v) => setValue('specialites', v, choix)} placeholder={t('poste.specialiteExemple')} />
+      </Champ>
       <div className="grid gap-3 lg:grid-cols-2">
-        <Champ id="pp-metier" label={t('poste.metier')} erreur={e.metier?.message}>
-          <Input id="pp-metier" placeholder={t('poste.metierExemple')} aria-invalid={!!e.metier || undefined} {...register('metier')} />
-        </Champ>
-        <Champ id="pp-domaine" label={t('poste.domaine')} aide={t('poste.domaineAide')} erreur={e.domaine?.message}>
-          <ListeDeroulante id="pp-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('poste.domaineChoisir')} invalide={!!e.domaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
-        </Champ>
-        <Champ id="pp-specialite" label={t('poste.specialite')} facultatif>
-          <Input id="pp-specialite" placeholder={t('poste.specialiteExemple')} {...register('specialite')} />
+        <Champ id="pp-domaines" label={t('poste.domaines')} aide={e.domaines ? undefined : t('poste.domaineAide')} erreur={e.domaines?.message}>
+          <ListeMultiple id="pp-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, choix)} placeholder={t('poste.domaineChoisir')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
         </Champ>
         <Champ id="pp-disponibilite" label={t('poste.disponibilite')}>
           <ListeDeroulante

@@ -69,7 +69,7 @@ function Tableau() {
 
   // La complétude du profil : chaque étape, dans l'ordre, et où la terminer.
   const etapes = [
-    { id: 'profil', faite: !!entreprise.domaine && !!entreprise.taille, vers: ROUTES.entreprise.profil() },
+    { id: 'profil', faite: entreprise.domaines.length > 0 && !!entreprise.taille, vers: ROUTES.entreprise.profil() },
     { id: 'logo', faite: !!entreprise.logo, vers: ROUTES.entreprise.profil() },
     { id: 'presentation', faite: !!entreprise.presentation, vers: ROUTES.entreprise.profil() },
     { id: 'coordonnees', faite: !!entreprise.adresse && !!entreprise.responsable, vers: ROUTES.entreprise.profil('coordonnees') },

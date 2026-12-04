@@ -16,6 +16,7 @@ import type { Periode } from '@/shared/utils/periodes'
 import { useCollection } from '@/data'
 import { dateRelative } from '@/shared/utils/dates'
 import { useVueEnsemble } from '@/modules/admin/vue-d-ensemble/hooks/useVueEnsemble'
+import { postesRecherches } from '@/shared/utils/emploi'
 
 const tendance = (v: number): Tendance => (v > 0 ? 'hausse' : v < 0 ? 'baisse' : 'neutre')
 
@@ -148,7 +149,7 @@ export function VueEnsemble() {
                 key={p.id}
                 debut={<Pastille icone={BadgeCheck} ton="ambre" />}
                 titre={t('aTraiter.profilPro', { nom })}
-                detail={t('aTraiter.profilProDetail', { metier: p.metier, quand: p.le ? dateRelative(p.le) : '' })}
+                detail={t('aTraiter.profilProDetail', { metier: postesRecherches(p), quand: p.le ? dateRelative(p.le) : '' })}
                 fin={
                   <Button asChild size="sm" className="text-meta">
                     <Link to="/admin/utilisateurs/personnes/$id/{-$onglet}" params={{ id: p.compteId, onglet: 'profil-pro' }}>

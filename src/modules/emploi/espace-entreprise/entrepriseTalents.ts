@@ -20,9 +20,9 @@ export type Dispo = (typeof DISPOS)[number]
 /** « Disponible » (tout de suite ou bientôt) ou « À l'écoute » (en poste). */
 export const dispoDe = (t: Talent): Dispo => (t.profil.disponibilite === 'enPoste' ? 'ecoute' : 'disponibles')
 
-/** Les valeurs d'un talent pour un filtre ; `domaineNom` : le nom de son domaine. */
-export function valeursTalent(t: Talent & { domaineNom: string }, f: FiltreTalent): string[] {
-  if (f === 'domaine') return t.domaineNom ? [t.domaineNom] : []
+/** Les valeurs d'un talent pour un filtre ; `domainesNoms` : les noms de ses domaines. */
+export function valeursTalent(t: Talent & { domainesNoms: string[] }, f: FiltreTalent): string[] {
+  if (f === 'domaine') return t.domainesNoms
   if (f === 'niveau') return t.profil.niveau ? [t.profil.niveau] : []
   if (f === 'experience') return t.profil.experience ? [t.profil.experience] : []
   if (f === 'contrat') return t.profil.contrats
@@ -30,8 +30,8 @@ export function valeursTalent(t: Talent & { domaineNom: string }, f: FiltreTalen
   return [...new Set([...(t.compte.ville ? [t.compte.ville] : []), ...t.profil.villes])]
 }
 
-/** Le texte dans lequel cherche la recherche : nom, métier, spécialité, compétences, villes. */
-export const texteTalent = (t: Talent & { domaineNom: string }) => [t.compte.name, t.profil.metier, t.profil.specialite ?? '', t.domaineNom, ...t.profil.competences, ...t.profil.villes].join(' ').toLowerCase()
+/** Le texte dans lequel cherche la recherche : nom, métiers, spécialités, domaines, compétences, villes. */
+export const texteTalent = (t: Talent & { domainesNoms: string[] }) => [t.compte.name, ...t.profil.metiers, ...t.profil.specialites, ...t.domainesNoms, ...t.profil.competences, ...t.profil.villes].join(' ').toLowerCase()
 
 export function trierTalents<T extends Talent>(liste: T[], tri: TriTalents) {
   const copie = [...liste]

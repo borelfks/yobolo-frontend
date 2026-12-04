@@ -18,7 +18,7 @@ import { creerEntreprise, creerEtablissement } from '@/modules/compte/auth/inscr
 import { TitreAuth } from '@/modules/compte/auth/components/TitreAuth'
 import { VerificationCode } from '@/modules/compte/auth/components/VerificationCode'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, JaugeMotDePasse, ListeDeroulante } from '@/shared/blocs/Formulaire'
+import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, JaugeMotDePasse, ListeDeroulante, ListeMultiple } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { Button } from '@/shared/shadcn/button'
 import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
@@ -117,13 +117,13 @@ export function Inscription() {
           arrondissement: z.string().min(1, tc('geographie.erreurs.arrondissement')),
           quartier: z.string().trim().min(1, tc('geographie.erreurs.quartier')),
           adresse: z.string().trim(),
-          domaine: z.string(),
+          domaines: z.array(z.string()),
           taille: z.string(),
           motDePasse: z.string().min(8, t('inscription.errors.passwordLength')),
           confirmation: z.string(),
         })
         .refine((v) => v.motDePasse === v.confirmation, { path: ['confirmation'], message: t('inscription.errors.passwordMatch') })
-        .refine((v) => !entreprise || !!v.domaine, { path: ['domaine'], message: t('inscription.entreprise.erreurs.domaine') })
+        .refine((v) => !entreprise || v.domaines.length > 0, { path: ['domaines'], message: t('inscription.entreprise.erreurs.domaine') })
         .refine((v) => !entreprise || !!v.taille, { path: ['taille'], message: t('inscription.entreprise.erreurs.taille') }),
     [t, tc, entreprise],
   )
@@ -144,7 +144,7 @@ export function Inscription() {
       arrondissement: brouillon?.arrondissement ?? '',
       quartier: brouillon?.quartier ?? '',
       adresse: brouillon?.adresse ?? '',
-      domaine: brouillon?.domaine ?? '',
+      domaines: brouillon?.domaines ?? [],
       taille: brouillon?.taille ?? '',
       motDePasse: '',
       confirmation: '',
@@ -207,7 +207,7 @@ export function Inscription() {
         identifiant: v.email.trim(),
         telephone: formaterNumero(v.telephone),
         ...(entreprise
-          ? { role: 'entreprise' as const, subtitle: 'Entreprise', home: ROUTES.accueil, domaine: v.domaine, taille: v.taille as TailleEntreprise }
+          ? { role: 'entreprise' as const, subtitle: 'Entreprise', home: ROUTES.accueil, domaines: v.domaines, taille: v.taille as TailleEntreprise }
           : { role: reglesType.role, subtitle: 'Administrateur', home: ROUTES.pro.root, typeEtablissement: reglesType.type }),
         name: v.nom.trim(),
         avatar: '',
@@ -400,14 +400,14 @@ export function Inscription() {
             </div>
             {entreprise && (
               <div className="grid items-start gap-3.5 sm:grid-cols-2">
-                <Champ id="insc-domaine" label={t('inscription.entreprise.domaine')} requis erreur={ee.domaine?.message}>
-                  <ListeDeroulante
-                    id="insc-domaine"
+                <Champ id="insc-domaines" label={t('inscription.entreprise.domaine')} requis erreur={ee.domaines?.message}>
+                  <ListeMultiple
+                    id="insc-domaines"
                     grand
-                    valeur={watchE('domaine')}
-                    onChange={(v) => setE('domaine', v, { shouldValidate: etatE.isSubmitted })}
+                    valeurs={watchE('domaines')}
+                    onChange={(v) => setE('domaines', v, { shouldValidate: etatE.isSubmitted })}
                     placeholder={t('inscription.entreprise.choisirDomaine')}
-                    invalide={!!ee.domaine}
+                    invalide={!!ee.domaines}
                     options={domaines.map((d) => ({ value: d.id, label: d.nom }))}
                   />
                 </Champ>

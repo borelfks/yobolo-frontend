@@ -141,11 +141,13 @@ function Correspondance({ offre: o, profil }: { offre: OffreResumee; profil?: Pr
         </Button>
       </Carte>
     )
-  const c = correspondance(o, profil)
+  const c = correspondance(o, profil, o.entreprise.domaines)
   const villes = o.mode === 'teletravail' ? t('offre.correspondance.teletravail') : o.ville
   return (
     <Carte className="p-4">
       <TitreCarte className="text-base">{t('offre.correspondance.titre')}</TitreCarte>
+      <LigneAside cle={t('offre.correspondance.poste')} valeur={c.poste ?? t('offre.correspondance.autrePoste')} ok={!!c.poste} />
+      <LigneAside cle={t('offre.correspondance.domaine')} valeur={o.domainesNoms.join(', ')} ok={c.domaine} />
       <LigneAside cle={t('offre.correspondance.niveau')} valeur={tc(`emploi.niveaux.${profil.niveau}`)} ok={c.niveau} />
       <LigneAside cle={t('offre.correspondance.experience')} valeur={tc(`emploi.experiences.${profil.experience}`)} ok={c.experience} />
       <LigneAside cle={t('offre.correspondance.ville')} valeur={villes} ok={c.ville} />
@@ -186,7 +188,7 @@ export function AsideOffre({ offre: o, profil, autres, envoyee, ouverte, onPostu
         <TitreCarte className="text-base">{t('offre.entreprise.titre')}</TitreCarte>
         <span className="flex flex-col gap-0.5">
           <b className="text-sm leading-[1.3] text-foreground">{o.entreprise.nom}</b>
-          <span className="text-xs text-muted-foreground">{t('offre.entreprise.infos', { domaine: o.domaineNom, taille: tc(`emploi.tailles.${o.entreprise.taille}`), ville: o.entreprise.ville })}</span>
+          <span className="text-xs text-muted-foreground">{t('offre.entreprise.infos', { domaine: o.domainesNoms.join(', '), taille: tc(`emploi.tailles.${o.entreprise.taille}`), ville: o.entreprise.ville })}</span>
         </span>
         {o.entreprise.presentation && <p className="text-sm text-muted-foreground">{o.entreprise.presentation}</p>}
       </Carte>

@@ -93,7 +93,7 @@
       "logoTropLourd": "Le logo dépasse 2 Mo : choisissez une image plus légère.",
       "nom": "Raison sociale",
       "sigle": "Sigle",
-      "domaine": "Domaine d’activité",
+      "domaine": "Domaines d’activité",
       "taille": "Taille de l’entreprise",
       "annee": "Année de création",
       "anneeExemple": "Ex. : 2008",
@@ -106,7 +106,8 @@
       "avantage": "Avantage {{n}}",
       "retirerAvantage": "Retirer l’avantage {{n}}",
       "ajouterAvantage": "Ajouter",
-      "avantageExemple": "Ex. : Transport du personnel"
+      "avantageExemple": "Ex. : Transport du personnel",
+      "choisirDomaines": "Choisir un ou plusieurs domaines"
     },
     "coordonnees": {
       "titre": "Coordonnées",
@@ -131,7 +132,7 @@
     },
     "erreurs": {
       "nom": "Indiquez la raison sociale.",
-      "domaine": "Choisissez un domaine.",
+      "domaine": "Choisissez au moins un domaine d’activité.",
       "annee": "Indiquez une année à 4 chiffres.",
       "presentation": "La présentation compte 1 000 caractères au maximum.",
       "email": "Saisissez un e-mail valide.",
@@ -409,8 +410,8 @@
       "cv": "Télécharger le CV",
       "presentation": "Présentation",
       "cles": "Informations clés",
-      "domaine": "Domaine",
-      "specialite": "Spécialité",
+      "domaine": "Domaines",
+      "specialite": "Spécialités",
       "niveau": "Niveau d’études",
       "experience": "Expérience",
       "dernierPoste": "Dernier poste",
@@ -452,7 +453,8 @@
       "avisNombre_one": "{{count}} avis",
       "avisNombre_other": "{{count}} avis",
       "aucunAvis": "Aucune entreprise n’a encore donné son avis sur ce talent.",
-      "introuvable": "Ce talent n’est plus visible."
+      "introuvable": "Ce talent n’est plus visible.",
+      "postes": "Postes recherchés"
     }
   },
   "statistiques": {

@@ -19,6 +19,7 @@ import { tailleFichier, telecharger } from '@/shared/utils/fichiers'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import { lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
 import { ROUTES } from '@/shared/utils/routes'
+import { postesRecherches } from '@/shared/utils/emploi'
 
 /** Une ligne « intitulé : valeur » d'une carte de la fiche. */
 function Ligne({ cle, children }: { cle: string; children: ReactNode }) {
@@ -55,7 +56,7 @@ function usePeriode() {
  * personnelles (âge et nationalité seulement s'il les montre), compétences et
  * langues, CV.
  */
-export function ApercuTalent({ talent, domaine }: { talent: Talent; domaine: string }) {
+export function ApercuTalent({ talent, domaines }: { talent: Talent; domaines: string[] }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'talents.fiche' })
   const { t: tc } = useTranslation()
   const { salaire } = useLibellesEmploi()
@@ -74,8 +75,9 @@ export function ApercuTalent({ talent, domaine }: { talent: Talent; domaine: str
       )}
       <CartePro titre={t('cles')}>
         <dl>
-          <Ligne cle={t('domaine')}>{domaine || '—'}</Ligne>
-          {p.specialite && <Ligne cle={t('specialite')}>{p.specialite}</Ligne>}
+          <Ligne cle={t('postes')}>{postesRecherches(p) || '—'}</Ligne>
+          <Ligne cle={t('domaine')}>{domaines.join(', ') || '—'}</Ligne>
+          {p.specialites.length > 0 && <Ligne cle={t('specialite')}>{p.specialites.join(', ')}</Ligne>}
           {p.niveau && <Ligne cle={t('niveau')}>{tc(`emploi.niveaux.${p.niveau}`)}</Ligne>}
           {p.experience && <Ligne cle={t('experience')}>{tc(`emploi.experiences.${p.experience}`)}</Ligne>}
           {dernier && <Ligne cle={t('dernierPoste')}>{dernier.poste}</Ligne>}
@@ -253,7 +255,7 @@ export function AsideTalent({ talent, domaine, autres, total, valide }: { talent
           {autres.map((x) => (
             <Lien key={x.compte.id} to={ROUTES.entreprise.talent(x.compte.id)} className="group flex flex-col gap-0.5 border-t border-border py-2.5 text-foreground no-underline">
               <b className="text-sm group-hover:text-primary group-hover:underline">{x.compte.name}</b>
-              <span className="text-meta text-muted-foreground">{[x.profil.metier, x.compte.ville].filter(Boolean).join(' · ')}</span>
+              <span className="text-meta text-muted-foreground">{[postesRecherches(x.profil), x.compte.ville].filter(Boolean).join(' · ')}</span>
             </Lien>
           ))}
           <Lien to={ROUTES.entreprise.talents} className="border-t border-border pt-2.5 text-sm font-bold">

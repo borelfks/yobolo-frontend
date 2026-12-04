@@ -255,8 +255,8 @@ export type Compte = Account & {
   motDePasse: { sel: string; hash: string }
   /** École en cours d'inscription (canevas « Infos ») : type, sigle, responsable, fonction, adresse précise. */
   typeEtablissement?: TypeEcole
-  /** Entreprise en cours d'inscription : son domaine d'activité et sa taille. */
-  domaine?: string
+  /** Entreprise en cours d'inscription : ses domaines d'activité et sa taille. */
+  domaines?: string[]
   taille?: TailleEntreprise
   sigle?: string
   responsable?: string
@@ -723,8 +723,8 @@ export type Entreprise = {
   id: string
   nom: string
   sigle?: string
-  /** Son domaine d'activité (liste « Domaines d'activité » tenue par l'admin, table `domainesExpertise`). */
-  domaine: string
+  /** Ses domaines d'activité, un ou plusieurs (liste « Domaines d'activité » tenue par l'admin, table `domainesExpertise`). */
+  domaines: string[]
   taille: TailleEntreprise
   responsable?: string
   fonction?: string
@@ -846,10 +846,12 @@ export type ProfilPro = {
   id: string
   compteId: string
   // 1. Poste recherché
-  metier: string
-  /** Un domaine de la liste « Domaines d'activité » (table `domainesExpertise`). */
-  domaine: string
-  specialite?: string
+  /** Les métiers ou postes recherchés, un ou plusieurs. */
+  metiers: string[]
+  /** Un ou plusieurs domaines de la liste « Domaines d'activité » (table `domainesExpertise`). */
+  domaines: string[]
+  /** Les spécialités, s'il y en a. */
+  specialites: string[]
   disponibilite: DisponibiliteEmploi
   contrats: TypeContrat[]
   villes: string[]
