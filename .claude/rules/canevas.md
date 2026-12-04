@@ -16,9 +16,15 @@ Le canevas (https://claude.ai/artifact/NjiiJZFXZ9LH5jKMFLJU7a) est la **référe
 6. Ne pas toucher à ce qu'il a demandé de garder tel quel (ex. : les planches de **recherche** de la personne physique qu'il a modifiées lui-même, à implémenter plus tard).
 
 ## Contraintes techniques
-- Le canevas tient **512 fichiers** au plus : retirer d'abord les anciennes planches, dans le premier envoi.
-- Publier **par lots** d'une vingtaine de planches (un lot de 65 a échoué).
+- Le canevas tient **512 fichiers** au plus (planches + `canvas.json`) : retirer d'abord les planches inutiles, dans le premier envoi (un fichier mis à `null`).
+- Publier **par lots** de 40 planches au plus (un lot de 65 a échoué) ; `canvas.json` (titres, places, hauteurs) en dernier.
 - Les outils de composition (scripts Playwright) restent dans le dossier temporaire.
+
+## Mise à jour complète (2026-12-04)
+- Toutes les planches (personne, école, entreprise, pages publiques, admin) sont **recopiées des vrais écrans** : chaque planche a son compte, son adresse et, au besoin, l'action qui ouvre sa fenêtre ; les planches de l'Emploi, de l'entreprise et de l'admin, dessinées avant le code, et les pages publiques, qui étaient des images, sont devenues du HTML des écrans réels.
+- Un élément fixé en bas de l'écran (barre d'action, bulle d'aide) est posé **en bas de la planche** ; les autres éléments fixes, à leur place à l'écran.
+- Les états difficiles à atteindre (profil en attente, refusé, sans profil) s'obtiennent en modifiant la copie des données du navigateur de test, jamais l'application ; « Une erreur est survenue » part de la page 404 (même composant) avec les textes et la pastille de l'erreur.
+- Nouvelles planches : Emploi d'une école (offres, offre sans « Postuler ») et « Mes favoris » de l'école. Retirées : « Profil recherché » d'une offre (une seule page désormais), Compte, Legal, et les morceaux en double (pied de page seul, barre du haut d'une école seule) pour tenir dans les 512 fichiers.
 
 ## Incohérences
 Une incohérence entre deux planches se **corrige** (la version la plus fréquente ou celle du composant partagé) et se **signale** dans la réponse (décision du 2026-11-27).
