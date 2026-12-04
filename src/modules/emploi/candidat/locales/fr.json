@@ -284,7 +284,8 @@
       "envoyer": "Envoyer à YIBOLO",
       "renvoyer": "Renvoyer à YIBOLO",
       "aujourdhui": "aujourd’hui",
-      "periode": "{{debut}} – {{fin}}"
+      "periode": "{{debut}} – {{fin}}",
+      "annuler": "Annuler"
     },
     "ligneDiplome": "{{type}} · {{etablissement}} · {{annee}}",
     "manque": "Avant d’envoyer votre profil, indiquez : {{liste}}.",
