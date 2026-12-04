@@ -4,7 +4,7 @@
 1. `npm run typecheck` : **0 erreur**.
 2. `npm run lint` (oxlint) : pas de nouvel avertissement.
 3. `npm run i18n:check` : mêmes clés en français et en anglais.
-4. `npm run build` : réussi.
+4. `npm run build` : réussi, **et le build s’ouvre** : `npx vite preview --port 5299`, la page de connexion s’affiche sans erreur dans la console (un build qui « réussit » peut planter dans le navigateur, voir [pieges-connus.md](pieges-connus.md)).
 
 ## Selon le changement
 5. **Dans le navigateur** : `npm run dev`, puis **http://localhost:5199** (jamais 5173 ni 5180, pris par d'autres projets), avec un script Playwright (Chrome) ou à la main :
