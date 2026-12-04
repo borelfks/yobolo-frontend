@@ -28,7 +28,7 @@ export function BulleAide() {
     <Button
       data-imprimer="non"
       aria-label={ouverte ? t('fermer') : t('ouvrir')}
-      className="fixed right-4 bottom-4 z-40 size-14 rounded-full p-0 shadow-floating sm:right-6 sm:bottom-6 [body:has([data-pied-formulaire])_&]:bottom-36 lg:[body:has([data-pied-formulaire])_&]:bottom-28 [&_svg]:size-6"
+      className="fixed right-4 bottom-4 z-40 size-14 rounded-full p-0 shadow-floating sm:right-6 sm:bottom-6 [body:has([data-pied-formulaire])_&]:bottom-36 lg:[body:has([data-pied-formulaire])_&]:bottom-24 [&_svg]:size-6"
     >
       {ouverte ? <X aria-hidden /> : <MessageCircleQuestion aria-hidden />}
     </Button>

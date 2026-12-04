@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { cn } from '@/shared/utils/cn'
 import { INDICATIF } from '@/shared/utils/telephone'
 import { forceDuMotDePasse, NIVEAUX_FORCE } from '@/shared/utils/motDePasse'
+import { useColleEnBas } from '@/shared/hooks/useColleEnBas'
 
 /**
  * Un champ de formulaire du canevas : libellé (14 px, gras), astérisque rouge
@@ -348,18 +349,24 @@ export function Conseil({ titre, children }: { titre?: ReactNode; children: Reac
 
 /**
  * Le pied d'un formulaire (comme le FormFooter d'Autopia) : collé en bas de
- * l'écran tant que le formulaire défile, il reprend sa place à la fin. Sur
- * téléphone, ses boutons en pleine largeur, le principal en haut ; sur
- * ordinateur, à droite. `debut` : ce qui se pose à gauche (« Enregistré »).
- * La bulle d'aide remonte au-dessus quand il est à l'écran (`data-pied-formulaire`).
+ * l'écran tant que le formulaire défile, il reprend sa place à la fin. À sa
+ * place, rien que les boutons ; collé, une bande blanche légère, séparée par
+ * un filet (`useColleEnBas`). Sur téléphone, boutons en pleine largeur, le
+ * principal en haut ; sur ordinateur, à droite.
+ * `debut` : ce qui se pose à gauche (« Enregistré »). La bulle d'aide remonte
+ * au-dessus quand il est à l'écran (`data-pied-formulaire`).
  */
 export function PiedFormulaire({ children, debut, className }: { children: ReactNode; debut?: ReactNode; className?: string }) {
+  const { ref, colle } = useColleEnBas<HTMLDivElement>()
   return (
     <div
+      ref={ref}
       data-pied-formulaire=""
+      data-colle={colle || undefined}
       className={cn(
-        'sticky bottom-0 z-20 flex flex-col-reverse gap-2 border-t border-border bg-card/95 p-4 backdrop-blur *:w-full',
-        'lg:bottom-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-end lg:rounded-lg lg:border lg:px-4 lg:py-3 lg:shadow-floating lg:*:w-auto',
+        'sticky -bottom-px z-20 flex flex-col-reverse gap-2 border-t border-transparent px-4 py-3 transition-colors duration-150 motion-reduce:transition-none *:w-full',
+        'lg:flex-row lg:flex-wrap lg:items-center lg:justify-end lg:px-0 lg:*:w-auto',
+        colle && 'border-border bg-card/95 backdrop-blur',
         className,
       )}
     >
