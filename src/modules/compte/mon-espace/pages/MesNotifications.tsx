@@ -14,7 +14,8 @@ import { ROUTES } from '@/shared/utils/routes'
 export function MesNotifications() {
   const { account } = useSession()
   if (!account) return <Navigate to={ROUTES.signIn} replace />
-  // Une entreprise lit ses notifications dans ses paramètres (comme une école).
+  // Une école ou une entreprise lit ses notifications dans les paramètres de son espace (comme sa cloche).
+  if (account.ecoleId) return <Navigate to={ROUTES.pro.settings('notifications')} replace />
   if (account.role === 'entreprise') return <Navigate to={ROUTES.entreprise.parametres('notifications')} replace />
   if (account.role !== 'utilisateur') return <Navigate to={account.home} replace />
   return (
