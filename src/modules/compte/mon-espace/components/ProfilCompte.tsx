@@ -186,6 +186,7 @@ export function ProfilCompte() {
           erreurs={{ region: e.region?.message, departement: e.departement?.message, arrondissement: e.arrondissement?.message, quartier: e.quartier?.message }}
         />
         <PiedFormulaire
+          modifie={modifie}
           debut={
             enregistre &&
             !modifie && (

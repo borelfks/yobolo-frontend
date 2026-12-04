@@ -16,7 +16,7 @@ export function GrilleChamps({ children }: { children: ReactNode }) {
 export function PiedParametres({ onAnnuler, enCours, modifie }: { onAnnuler: () => void; enCours: boolean; modifie: boolean }) {
   const { t } = useTranslation('admin-parametres')
   return (
-    <PiedFormulaire>
+    <PiedFormulaire modifie={modifie}>
       <Button type="button" variant="outline" onClick={onAnnuler} disabled={enCours || !modifie}>
         {t('pied.annuler')}
       </Button>

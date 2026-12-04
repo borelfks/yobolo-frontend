@@ -93,7 +93,7 @@ export function Compte() {
           </LigneReglage>
         </div>
       </CartePro>
-      <PiedFormulaire>
+      <PiedFormulaire modifie={modifie}>
         <Button variant="outline" disabled={!modifie} onClick={() => (setSaisie({}), setErreurs({}), toast(tp('commun.annule')))}>
           {tp('commun.annuler')}
         </Button>

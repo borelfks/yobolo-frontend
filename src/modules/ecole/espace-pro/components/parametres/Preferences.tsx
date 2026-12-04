@@ -38,7 +38,7 @@ export function Preferences() {
           ))}
         </ToggleGroup>
       </CartePro>
-      <PiedFormulaire>
+      <PiedFormulaire modifie={r.modifie}>
         <Button variant="outline" disabled={!r.modifie} onClick={() => (r.annuler(), toast(tp('commun.annule')))}>
           {tp('commun.annuler')}
         </Button>

@@ -141,7 +141,8 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
   // Une offre modifiée : « Enregistrer » reste gris tant que rien n'a changé (une nouvelle se publie toujours).
   const saisie = { ...watch(), missions, competences, diplomesSouhaites, avantages, langues, permis }
   const [depart] = useState(saisie)
-  const modifie = !offre || aChange(saisie, depart)
+  const change = aChange(saisie, depart)
+  const modifie = !offre || change
 
   const enregistrer = handleSubmit(async (v) => {
     if (!peutPublier) return void toast.warning(te('validation.publicationBloquee'))
@@ -180,7 +181,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
       if (offre) await data.update('offres', offre.id, champs)
       else await data.create('offres', { ...champs, le: new Date().toISOString() }, 'offre')
       toast.success(offre ? t('modifiee', { offre: champs.titre }) : t('publiee', { offre: champs.titre }))
-      void navigate({ href: ROUTES.entreprise.offres })
+      void navigate({ href: ROUTES.entreprise.offres, ignoreBlocker: true })
     } catch (erreur) {
       console.error(erreur)
       toast.error(tc('errors.save'))
@@ -312,7 +313,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
           </fieldset>
           <Conseil titre={t('conseilTitre')}>{t('conseil')}</Conseil>
         </CartePro>
-        <PiedFormulaire>
+        <PiedFormulaire modifie={change}>
           <Button asChild variant="outline">
             <Lien to={ROUTES.entreprise.offres}>{t('annuler')}</Lien>
           </Button>

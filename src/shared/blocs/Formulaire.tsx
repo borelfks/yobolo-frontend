@@ -1,6 +1,8 @@
 import { useState, type ComponentProps, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useBlocker } from '@tanstack/react-router'
 import { ChevronDown, CircleAlert, Eye, FileText, Upload, X, type LucideIcon } from 'lucide-react'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Button } from '@/shared/shadcn/button'
 import { Checkbox } from '@/shared/shadcn/checkbox'
 import { Input } from '@/shared/shadcn/input'
@@ -419,23 +421,49 @@ export function Conseil({ titre, children }: { titre?: ReactNode; children: Reac
  * principal en haut ; sur ordinateur, à droite.
  * `debut` : ce qui se pose à gauche (« Enregistré »). La bulle d'aide remonte
  * au-dessus quand il est à l'écran (`data-pied-formulaire`).
+ * `modifie` : des modifications ne sont pas enregistrées ; changer d'onglet ou
+ * de page (ou fermer l'onglet du navigateur) demande alors confirmation.
+ * `garderSur` : début d'adresse où la saisie reste gardée (onglets d'un même
+ * formulaire) ; y aller ne demande rien.
  */
-export function PiedFormulaire({ children, debut, className }: { children: ReactNode; debut?: ReactNode; className?: string }) {
+export function PiedFormulaire({ children, debut, className, modifie = false, garderSur }: { children: ReactNode; debut?: ReactNode; className?: string; modifie?: boolean; garderSur?: string }) {
+  const { t } = useTranslation()
   const { ref, colle } = useColleEnBas<HTMLDivElement>()
+  const blocage = useBlocker({
+    shouldBlockFn: ({ next }) => modifie && !(garderSur && next.pathname.startsWith(garderSur)),
+    enableBeforeUnload: () => modifie,
+    withResolver: true,
+  })
   return (
-    <div
-      ref={ref}
-      data-pied-formulaire=""
-      data-colle={colle || undefined}
-      className={cn(
-        'sticky -bottom-px z-20 flex flex-col-reverse gap-2 border-t border-transparent px-4 py-3 transition-colors duration-150 motion-reduce:transition-none *:w-full',
-        'lg:flex-row lg:flex-wrap lg:items-center lg:justify-end lg:px-0 lg:*:w-auto',
-        colle && 'border-border bg-card/95 backdrop-blur',
-        className,
-      )}
-    >
-      {debut && <span className="lg:mr-auto">{debut}</span>}
-      {children}
-    </div>
+    <>
+      <div
+        ref={ref}
+        data-pied-formulaire=""
+        data-colle={colle || undefined}
+        className={cn(
+          'sticky -bottom-px z-20 flex flex-col-reverse gap-2 border-t border-transparent px-4 py-3 transition-colors duration-150 motion-reduce:transition-none *:w-full',
+          'lg:flex-row lg:flex-wrap lg:items-center lg:justify-end lg:px-0 lg:*:w-auto',
+          colle && 'border-border bg-card/95 backdrop-blur',
+          className,
+        )}
+      >
+        {debut && <span className="lg:mr-auto">{debut}</span>}
+        {children}
+      </div>
+      <AlertDialog open={blocage.status === 'blocked'} onOpenChange={(ouverte) => !ouverte && blocage.status === 'blocked' && blocage.reset()}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('formulaire.quitter.titre')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('formulaire.quitter.texte')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('formulaire.quitter.rester')}</AlertDialogCancel>
+            <AlertDialogAction variant="destructive-solid" onClick={() => blocage.status === 'blocked' && blocage.proceed()}>
+              {t('formulaire.quitter.quitter')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   )
 }

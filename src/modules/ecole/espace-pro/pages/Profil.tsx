@@ -144,7 +144,7 @@ function ProfilEcole() {
       {onglet === 'agrement' && <Agrement ref={accordsRef} niu={form.texte('niu', ecole.niu ?? '')} changerNiu={(v) => form.changer('niu', v)} erreurNiu={form.erreur('niu')} onModifie={setAccordsModifies} />}
       {onglet === 'medias' && <Medias ecole={ecole} />}
       {onglet !== 'medias' && (
-        <PiedFormulaire>
+        <PiedFormulaire modifie={modifie} garderSur={onglet === 'agrement' && accordsModifies ? undefined : ROUTES.pro.profile()}>
           <Button variant="outline" disabled={!modifie} onClick={annuler}>
             {tp('commun.annuler')}
           </Button>

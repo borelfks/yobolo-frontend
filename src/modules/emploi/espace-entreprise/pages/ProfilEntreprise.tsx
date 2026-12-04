@@ -175,7 +175,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
           <ListeLibre id="p-avantages" valeurs={avantages} onChange={setAvantages} maxLength={60} textes={{ aria: (n) => t('infos.avantage', { n }), retirer: (n) => t('infos.retirerAvantage', { n }), ajouter: t('infos.ajouterAvantage'), exemple: t('infos.avantageExemple') }} />
         </Champ>
       </CartePro>
-      <PiedFormulaire>
+      <PiedFormulaire modifie={modifie}>
         <Button
           type="button"
           variant="outline"
@@ -275,7 +275,7 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
           <Input id="c-adresse" placeholder={t('coordonnees.adresseExemple')} {...register('adresse')} />
         </Champ>
       </CartePro>
-      <PiedFormulaire>
+      <PiedFormulaire modifie={modifie}>
         <Button type="button" variant="outline" disabled={!modifie} onClick={() => reset(depart())}>
           {t('annuler')}
         </Button>

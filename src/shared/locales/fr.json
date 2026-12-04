@@ -338,7 +338,13 @@
     },
     "choisir": "Choisir",
     "ajouter": "Ajouter",
-    "retirerEtiquette": "Retirer « {{nom}} »"
+    "retirerEtiquette": "Retirer « {{nom}} »",
+    "quitter": {
+      "titre": "Quitter sans enregistrer ?",
+      "texte": "Vos modifications ne sont pas enregistrées. Si vous quittez cette page, elles seront perdues.",
+      "rester": "Rester sur la page",
+      "quitter": "Quitter sans enregistrer"
+    }
   },
   "carte": {
     "titre": "Carte : {{lieu}}",

@@ -209,7 +209,7 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
           </span>
         }
       />
-      <PiedFormulaire>
+      <PiedFormulaire modifie={change}>
         {change && (
           <Button variant="outline" onClick={() => setSaisie(enregistre)}>
             {t('parcours.annuler')}

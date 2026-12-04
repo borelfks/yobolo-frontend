@@ -108,7 +108,7 @@ function Formulaire({ ecole }: { ecole: Etablissement }) {
       <CartePro titre={t('inclusTitre')} description={t('inclusAide')}>
         <ListeLibre id="permis-inclus" valeurs={inclus} onChange={(v) => setValue('inclus', v)} textes={{ aria: (n) => t('inclus.aria', { n }), retirer: (n) => t('inclus.retirer', { n }), ajouter: t('inclus.ajouter'), exemple: t('inclus.exemple') }} />
       </CartePro>
-      <PiedFormulaire>
+      <PiedFormulaire modifie={modifie}>
         <Button asChild variant="link" className="mr-auto max-sm:w-full">
           <Lien to={ecoleUrl(ecole, 'tarifs')}>{t('voirTarifs')}</Lien>
         </Button>

@@ -72,7 +72,8 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
   }
   const { register, handleSubmit, watch, setValue, formState } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: depart })
   // Un profil déjà enregistré : le bouton reste gris tant que rien n'a changé.
-  const modifie = !profil || aChange(watch(), depart)
+  const change = aChange(watch(), depart)
+  const modifie = !profil || change
   const e = formState.errors
   const choix = { shouldDirty: true, shouldValidate: formState.isSubmitted }
 
@@ -92,7 +93,8 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
         apropos: v.apropos.trim(),
       })
       toast.success(t('enregistre'), revalide ? { description: t('revalider') } : undefined)
-      void navigate({ href: ROUTES.profilPro('parcours') })
+      // Enregistré : l'onglet suivant s'ouvre sans demander confirmation.
+      void navigate({ href: ROUTES.profilPro('parcours'), ignoreBlocker: true })
     } catch (err) {
       console.error(err)
       toast.error(tc('errors.save'))
@@ -168,7 +170,7 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
       <div className="h-px bg-border" />
       <h2 className="text-lg font-bold">{t('poste.visibilite')}</h2>
       <p className="-mt-2 text-sm text-muted-foreground">{t('poste.visibiliteTexte')}</p>
-      <PiedFormulaire>
+      <PiedFormulaire modifie={change}>
         <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
           {t('poste.continuer')}
         </Button>
