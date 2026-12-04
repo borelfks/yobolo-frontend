@@ -812,5 +812,10 @@
     "places_other": "{{count}} places",
     "retabli": "« {{nom}} » est de nouveau visible.",
     "masqueToast": "« {{nom}} » est masqué."
+  },
+  "sansSite": {
+    "nom": "Sans site web",
+    "detail_one": "sur {{total}} · {{count}} demande « Être contacté »",
+    "detail_other": "sur {{total}} · {{count}} demandes « Être contacté »"
   }
 }

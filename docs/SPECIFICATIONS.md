@@ -226,7 +226,7 @@ Pour l'équipe YIBOLO (comptes `administrateur`), par la connexion des comptes. 
 |---|---|
 | **Vue d'ensemble** | chiffres clés (comptes, écoles dont auto-écoles, publications, visites, signalements), nouveaux comptes, comptes par type, établissements par région, **À traiter** |
 | **Statistiques** | École, Emploi, Accueil, Comptes |
-| **Utilisateurs** | Personnes · Écoles (puce « Auto-écoles ») · Consultants · Entreprises ; fiche complète de chacun (documents compris), Valider / Refuser (entreprise, profil professionnel), Suspendre, Supprimer |
+| **Utilisateurs** | Personnes · Écoles (puce « Auto-écoles ») · Consultants · Entreprises ; Écoles et Entreprises : carte « Sans site web » (nombre, sur combien, demandes « Être contacté ») ; fiche complète de chacun (documents compris), Valider / Refuser (entreprise, profil professionnel), Suspendre, Supprimer |
 | **Modération** | Publications, Avis, Commentaires, Contenus des écoles, Offres d'emploi : masquer, rétablir, supprimer |
 | **Signalements** | à traiter, traités |
 | **Assistance** | demandes d'aide à traiter, traitées, réponse envoyée dans les notifications ; les demandes « Être contacté » (création d'un site web) y arrivent, au nom de l'école ou de l'entreprise |

@@ -13,6 +13,7 @@ import { formaterDate } from '@/shared/utils/dates'
 import { etatOffre } from '@/shared/utils/emploi'
 import { num } from '@/shared/utils/format'
 import { ActionsCompte } from '@/modules/admin/utilisateurs/components/ActionsCompte'
+import { useSansSiteWeb } from '@/modules/admin/utilisateurs/hooks/useSansSiteWeb'
 import { BadgeStatut, CelluleIdentite } from '@/modules/admin/utilisateurs/components/Blocs'
 import { statutDe } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { nomsDesDomaines } from '@/data/hooks'
@@ -37,6 +38,7 @@ export function ListeEntreprises() {
     .map((e) => ({ ...e, domaineNom: nomsDesDomaines(domaines, e.domaines).join(', ') || '—', offresEnLigne: offres.filter((o) => o.entrepriseId === e.id && etatOffre(o, aujourdhui) !== 'fermee').length }))
   const nombre = (s: StatutEntreprise) => lignes.filter((l) => l.statut === s).length
   const visibles = lignes.filter((l) => filtre === 'toutes' || l.statut === filtre)
+  const sansSite = useSansSiteWeb('entreprise', visibles.map((l) => l.id))
   const colonnes: Colonne<LigneEntreprise>[] = [
     { id: 'entreprise', entete: t('entreprises.colonne'), largeur: 'minmax(0, 1.8fr)', cellule: (l) => <CelluleIdentite nom={l.nom} sous={l.domaineNom} image={l.logo} /> },
     { id: 'ville', entete: t('entreprises.colonnes.ville'), largeur: '0.8fr', cellule: (l) => l.ville },
@@ -58,11 +60,12 @@ export function ListeEntreprises() {
         getId={(l) => l.id}
         recherche={{ placeholder: t('entreprises.recherche'), texte: (l) => `${l.nom} ${l.sigle ?? ''} ${l.domaineNom} ${l.ville}` }}
         tuiles={
-          <Grille colonnes="quatre">
+          <Grille colonnes="cinq">
             <TuileChiffre nom={t('entreprises.tuiles.total')} valeur={num(lignes.length)} />
             <TuileChiffre nom={t('entreprises.tuiles.enAttente')} valeur={num(nombre('En attente'))} />
             <TuileChiffre nom={t('entreprises.tuiles.validees')} valeur={num(nombre('Validée'))} />
             <TuileChiffre nom={t('entreprises.tuiles.offres')} valeur={num(lignes.reduce((n, l) => n + l.offresEnLigne, 0))} />
+            <TuileChiffre nom={t('sansSite.nom')} valeur={num(sansSite.sans)} detail={t('sansSite.detail', { total: num(sansSite.total), count: sansSite.demandees })} />
           </Grille>
         }
         conseil={

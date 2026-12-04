@@ -812,5 +812,10 @@
     "places_other": "{{count}} places",
     "retabli": "“{{nom}}” is visible again.",
     "masqueToast": "“{{nom}}” is hidden."
+  },
+  "sansSite": {
+    "nom": "No website",
+    "detail_one": "out of {{total}} · {{count}} “Be contacted” request",
+    "detail_other": "out of {{total}} · {{count}} “Be contacted” requests"
   }
 }

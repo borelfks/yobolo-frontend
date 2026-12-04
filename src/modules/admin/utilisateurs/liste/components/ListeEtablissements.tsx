@@ -8,6 +8,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { StatutCompte, TypeEcole } from '@/shared/types'
 import { num } from '@/shared/utils/format'
 import { ActionsCompte } from '@/modules/admin/utilisateurs/components/ActionsCompte'
+import { useSansSiteWeb } from '@/modules/admin/utilisateurs/hooks/useSansSiteWeb'
 import { BadgeStatut, CelluleIdentite } from '@/modules/admin/utilisateurs/components/Blocs'
 import type { LigneAutoEcole, LigneEtablissement } from '@/modules/admin/utilisateurs/hooks/useComptes'
 import { CLE_TYPE, moyenne, nomCourtAutoEcole } from '@/modules/admin/utilisateurs/utilisateursRegles'
@@ -101,6 +102,7 @@ export function ListeEcoles({ ecoles, autoEcoles, formationsPubliees, puceDeDepa
   const notes = useNoteMoyenne(lignes)
   const filtrees = f.filtrer(lignes.filter((l) => puce === 'tous' || l.type === puce))
   const permisTotal = autoEcoles.reduce((n, a) => n + a.permis.length, 0)
+  const sansSite = useSansSiteWeb('ecole', lignes.filter((l) => puce === 'tous' || l.type === puce).map((l) => l.id))
 
   const colonnes: Colonne<LigneEcole>[] = [
     { id: 'etab', entete: t('etablissements.colonnes.etablissement'), largeur: 'minmax(0, 1.9fr)', cellule: (l) => <CelluleIdentite nom={l.nom} image={l.logo} sous={t('etablissements.lieu', { ville: l.ville, quartier: l.quartier, region: l.region })} /> },
@@ -119,11 +121,12 @@ export function ListeEcoles({ ecoles, autoEcoles, formationsPubliees, puceDeDepa
       getId={(l) => l.id}
       recherche={{ placeholder: t('etablissements.recherche'), texte: (l) => `${l.nom} ${l.sigle} ${l.ville} ${l.quartier}` }}
       tuiles={
-        <Grille colonnes="quatre">
+        <Grille colonnes="cinq">
           <TuileChiffre nom={t('etablissements.tuiles.ecoles')} valeur={num(lignes.length)} detail={t('etablissements.tuiles.detailTypes', { ipes: nb('IPES'), cfp: nb('CFP'), autres: nb('Autre'), auto: nb('Auto-école') })} />
           <TuileChiffre nom={t('etablissements.tuiles.formationsPermis')} valeur={num(formationsPubliees + permisTotal)} detail={t('etablissements.tuiles.detailFormations', { formations: formationsPubliees, permis: permisTotal })} />
           <TuileChiffre nom={t('etablissements.tuiles.avis')} valeur={num(notes.avis)} detail={notes.detail} />
           <TuileChiffre nom={t('etablissements.tuiles.suspendues')} valeur={num(lignes.filter((l) => l.statut === 'Suspendu').length)} />
+          <TuileChiffre nom={t('sansSite.nom')} valeur={num(sansSite.sans)} detail={t('sansSite.detail', { total: num(sansSite.total), count: sansSite.demandees })} />
         </Grille>
       }
       filtres={<Filtres f={f} />}
