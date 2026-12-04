@@ -15,9 +15,10 @@ import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
 import { useDetailPubliees, useTexteMedias } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
 import { CLE_TYPE, lienPublic } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { InfosEcole } from '@/modules/admin/utilisateurs/ecole/components/InfosEcole'
+import { AvisEtablissementAdmin, DocumentsEtablissement, EquipeEtablissement, FormationsEtablissement } from '@/modules/admin/utilisateurs/components/OngletsEcoleAdmin'
 import { useFicheEcole } from '@/modules/admin/utilisateurs/ecole/hooks/useFicheEcole'
 
-/** 5. Fiche d'une école (planches « AdminEcole… ») : informations, statistiques, contenus, signalements, historique. */
+/** 5. Fiche d'une école (planches « AdminEcole… ») : informations, documents (badge), formations, contenus, avis, équipe, statistiques, signalements, historique. */
 export function FicheEcole() {
   return (
     <ChargementDonnees fallback={<SqueletteFiche />}>
@@ -40,7 +41,8 @@ function Contenu() {
   const nbContenus = f.formations.total + f.actualites.total + f.photos.length + f.videos.length
   const lien = lienPublic(ADRESSE_SITE, e)
   const note = f.avis.note === undefined ? t('note.aucune') : t('note.sur5', { note: num(f.avis.note) })
-  const nomsOnglets = { statistiques: t('fiche.onglets.statistiques'), contenus: t('fiche.onglets.contenus'), signalements: t('fiche.onglets.signalements'), historique: t('fiche.onglets.historique') }
+  const nomsOnglets = { documents: t('fiche.onglets.documents'), formations: t('fiche.onglets.formations'), avis: t('fiche.onglets.avis'), equipe: t('fiche.onglets.equipe'), statistiques: t('fiche.onglets.statistiques'), contenus: t('fiche.onglets.contenus'), signalements: t('fiche.onglets.signalements'), historique: t('fiche.onglets.historique') }
+  const nbFormations = f.formations.total
 
   const tuilesInfos: Tuile[] = [
     { cle: 'formations', nom: t('fiche.tuiles.formations'), valeur: num(f.formations.total), detail: brouillons(f.formations.total, f.formations.publiees) },
@@ -75,7 +77,7 @@ function Contenu() {
             badges={
               <>
                 <Badge variant="blue">{t(`types.court.${CLE_TYPE[e.type]}`)}</Badge>
-                <Badge variant="green">{t('fiche.verifie')}</Badge>
+                {!e.badgeRetire && <Badge variant="green">{t('fiche.verifie')}</Badge>}
                 <BadgeStatut statut={suivi.statut} />
               </>
             }
@@ -120,11 +122,23 @@ function Contenu() {
             <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: undefined }} activeOptions={{ exact: true }}>
               {t('fiche.onglets.infos')}
             </OngletLien>
-            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'statistiques' }} activeOptions={{ exact: true }}>
-              {nomsOnglets.statistiques}
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'documents' }} activeOptions={{ exact: true }}>
+              {t('fiche.onglets.documents')}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'formations' }} activeOptions={{ exact: true }}>
+              {t('onglets.avecNombre', { nom: t('fiche.onglets.formations'), nombre: num(nbFormations) })}
             </OngletLien>
             <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'contenus' }} activeOptions={{ exact: true }}>
               {t('onglets.avecNombre', { nom: nomsOnglets.contenus, nombre: num(nbContenus) })}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'avis' }} activeOptions={{ exact: true }}>
+              {t('onglets.avecNombre', { nom: t('fiche.onglets.avis'), nombre: num(f.avis.total) })}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'equipe' }} activeOptions={{ exact: true }}>
+              {t('fiche.onglets.equipe')}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'statistiques' }} activeOptions={{ exact: true }}>
+              {nomsOnglets.statistiques}
             </OngletLien>
             <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'signalements' }} activeOptions={{ exact: true }}>
               {t('onglets.avecNombre', { nom: nomsOnglets.signalements, nombre: num(suivi.signalements.length) })}
@@ -136,6 +150,10 @@ function Contenu() {
         }
       />
       {onglet === undefined && <InfosEcole f={f} tuiles={tuilesInfos} />}
+      {onglet === 'documents' && <DocumentsEtablissement e={e} />}
+      {onglet === 'formations' && <FormationsEtablissement e={e} lienFormation={(fid) => `${ADRESSE_SITE}/ecoles/formations/${fid}`} />}
+      {onglet === 'avis' && <AvisEtablissementAdmin id={e.id} />}
+      {onglet === 'equipe' && <EquipeEtablissement e={e} />}
       {onglet === 'statistiques' && <StatistiquesEtablissement tuiles={tuilesStats} />}
       {onglet === 'contenus' && <ContenusEtablissement tuiles={tuilesContenus} contenus={suivi.contenus} voir={voir} />}
       {onglet === 'signalements' && <SignalementsEtablissement signalements={suivi.signalements} />}

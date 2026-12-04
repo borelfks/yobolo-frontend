@@ -81,7 +81,7 @@ const pourCet = (cible: string) => (x: { etablissementId: string }) => x.etablis
 /* --- Ce que l'équipe YIBOLO masque ou suspend ----------------------------- */
 
 /** Les tables dont l'équipe YIBOLO peut masquer une ligne (administration › Modération). */
-type TableModerable = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias' | 'offres'
+type TableModerable = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias' | 'offres' | 'formations'
 
 /** Les lignes d'une table que le site affiche : sans celles masquées par l'équipe YIBOLO (table `moderations`, clé « table:id »). */
 export function useVisibles<K extends TableModerable>(table: K): Collections[K][] {
@@ -123,8 +123,9 @@ export function useEtablissement(id?: string) {
   return { ...e, note: moyenne(siens.map((a) => a.note)), avis: siens.length }
 }
 
+/** Les formations ; une formation masquée par l'équipe YIBOLO (fiche de l'école dans l'admin) n'est plus montrée. */
 export function useFormations() {
-  return useCollection('formations')
+  return useVisibles('formations')
 }
 
 export function useFormation(id?: string) {

@@ -10,6 +10,8 @@ export type TypeEcole = 'IPES' | 'CFP' | 'Auto-école' | 'Autre'
 export type ModeCours = 'Jour' | 'Soir' | 'Jour & Soir'
 
 export type Etablissement = {
+  /** Badge « Établissement vérifié » retiré par l'équipe YIBOLO (accord expiré, document refusé). */
+  badgeRetire?: boolean
   /** Petite image carrée (barre latérale de l'espace pro, encart de la fiche formation). Sans elle : `image`. */
   vignette?: string
   /** Image de gauche de la bannière de l'espace pro (Profil). */
@@ -523,7 +525,23 @@ export type NatureAccord = 'creation' | 'ouverture'
 export type NiveauNomenclature = 'secteur' | 'domaine' | 'filiere' | 'specialite' | 'option'
 export type ElementNomenclature = { id: string; niveau: NiveauNomenclature; nom: string; parentId?: string }
 
-export type AccordEtablissement = { id: string; etablissementId: string; nature: NatureAccord; autorite: string; numero: string; delivreLe: string; expireLe?: string; fichierId?: string; nomFichier?: string; taille?: string }
+export type AccordEtablissement = {
+  id: string
+  etablissementId: string
+  nature: NatureAccord
+  autorite: string
+  numero: string
+  delivreLe: string
+  expireLe?: string
+  fichierId?: string
+  nomFichier?: string
+  taille?: string
+  /** Envoyé ou changé par l'établissement, pas encore vérifié par l'équipe YIBOLO (sans ce champ : vérifié). */
+  aVerifier?: boolean
+  /** La correction demandée par l'équipe YIBOLO, et quand (horodatage ISO). */
+  correction?: string
+  correctionLe?: string
+}
 /** Une vidéo (présentation ou galerie) d'un établissement ou d'une auto-école ; `cibleId` '*' : pour tous. */
 /** Une notification de la cloche pour un compte. */
 export type NotificationCompte = { id: string; compteId: string; type: SujetNotification; titre: string; texte: string; quand: string; lu: boolean; /** La page qu'elle ouvre (sinon : celle de son sujet). */ vers?: string }

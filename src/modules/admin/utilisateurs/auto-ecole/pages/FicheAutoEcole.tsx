@@ -15,6 +15,8 @@ import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
 import { useTexteMedias } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
 import { lienPublic } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { InfosAutoEcole } from '@/modules/admin/utilisateurs/auto-ecole/components/InfosAutoEcole'
+import { AvisEtablissementAdmin, DocumentsEtablissement, PermisAutoEcole, PlanningAutoEcole } from '@/modules/admin/utilisateurs/components/OngletsEcoleAdmin'
+import { useCollection } from '@/data'
 import { useFicheAutoEcole } from '@/modules/admin/utilisateurs/auto-ecole/hooks/useFicheAutoEcole'
 
 /** 6. Fiche d'une auto-école (planches « AdminAutoEcole… ») : informations, statistiques, contenus, signalements, historique. */
@@ -30,16 +32,19 @@ function Contenu() {
   const { t } = useTranslation('admin-utilisateurs')
   const { id, onglet } = useParams({ strict: false })
   const f = useFicheAutoEcole(id)
+  const etablissements = useCollection('etablissements')
   const sanction = useSanction()
   const medias = useTexteMedias()
   if (!f) return <CompteIntrouvable />
   const { a, suivi, nomCourt } = f
+  // Sa ligne d'établissement (accords, NIU, badge) pour l'onglet Documents.
+  const ligne = etablissements.find((x) => x.id === a.id)
   const aTraiter = suivi.signalements.filter((s) => s.statut === 'a-traiter').length
   const codes = f.permis.map((p) => p.id).join(', ')
   const nbContenus = f.permis.length + f.photos.length + f.videos.length
   const lien = lienPublic(ADRESSE_SITE, { type: 'Auto-école', id: a.id })
   const note = f.avis.note === undefined ? t('note.aucune') : t('note.sur5', { note: num(f.avis.note) })
-  const nomsOnglets = { statistiques: t('fiche.onglets.statistiques'), contenus: t('fiche.onglets.contenus'), signalements: t('fiche.onglets.signalements'), historique: t('fiche.onglets.historique') }
+  const nomsOnglets = { documents: t('fiche.onglets.documents'), permis: t('fiche.onglets.permis'), planning: t('fiche.onglets.planning'), avis: t('fiche.onglets.avis'), statistiques: t('fiche.onglets.statistiques'), contenus: t('fiche.onglets.contenus'), signalements: t('fiche.onglets.signalements'), historique: t('fiche.onglets.historique') }
 
   const tuilesInfos: Tuile[] = [
     { cle: 'permis', nom: t('fiche.tuiles.permis'), valeur: num(f.permis.length), detail: codes },
@@ -119,11 +124,23 @@ function Contenu() {
             <OngletLien to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id, onglet: undefined }} activeOptions={{ exact: true }}>
               {t('fiche.onglets.infos')}
             </OngletLien>
-            <OngletLien to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id, onglet: 'statistiques' }} activeOptions={{ exact: true }}>
-              {nomsOnglets.statistiques}
+            <OngletLien to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id, onglet: 'documents' }} activeOptions={{ exact: true }}>
+              {t('fiche.onglets.documents')}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id, onglet: 'permis' }} activeOptions={{ exact: true }}>
+              {t('fiche.onglets.permis')}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id, onglet: 'planning' }} activeOptions={{ exact: true }}>
+              {t('fiche.onglets.planning')}
             </OngletLien>
             <OngletLien to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id, onglet: 'contenus' }} activeOptions={{ exact: true }}>
               {t('onglets.avecNombre', { nom: nomsOnglets.contenus, nombre: num(nbContenus) })}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id, onglet: 'avis' }} activeOptions={{ exact: true }}>
+              {t('onglets.avecNombre', { nom: t('fiche.onglets.avis'), nombre: num(f.avis.total) })}
+            </OngletLien>
+            <OngletLien to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id, onglet: 'statistiques' }} activeOptions={{ exact: true }}>
+              {nomsOnglets.statistiques}
             </OngletLien>
             <OngletLien to="/admin/utilisateurs/auto-ecoles/$id/{-$onglet}" params={{ id, onglet: 'signalements' }} activeOptions={{ exact: true }}>
               {t('onglets.avecNombre', { nom: nomsOnglets.signalements, nombre: num(suivi.signalements.length) })}
@@ -135,6 +152,10 @@ function Contenu() {
         }
       />
       {onglet === undefined && <InfosAutoEcole f={f} tuiles={tuilesInfos} />}
+      {onglet === 'documents' && ligne && <DocumentsEtablissement e={ligne} />}
+      {onglet === 'permis' && <PermisAutoEcole permis={a.permis} tarifs={a.tarifs} />}
+      {onglet === 'planning' && <PlanningAutoEcole id={a.id} />}
+      {onglet === 'avis' && <AvisEtablissementAdmin id={a.id} autoEcole />}
       {onglet === 'statistiques' && <StatistiquesEtablissement tuiles={tuilesStats} />}
       {onglet === 'contenus' && <ContenusEtablissement tuiles={tuilesContenus} contenus={suivi.contenus} voir={voir} />}
       {onglet === 'signalements' && <SignalementsEtablissement signalements={suivi.signalements} />}

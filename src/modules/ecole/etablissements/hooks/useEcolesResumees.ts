@@ -39,7 +39,8 @@ export function useEcolesResumees(): EcoleResumee[] {
       ville: e.ville,
       quartier: e.quartier,
       region: e.region,
-      verifie: accords.has(e.id),
+      // Vérifié : ses accords sont enregistrés, et l'équipe YIBOLO n'a pas retiré le badge.
+      verifie: accords.has(e.id) && !e.badgeRetire,
       note: e.note,
       nbAvis: e.avis,
       filieres: e.filieres,

@@ -14,6 +14,7 @@ import { CompteIntrouvable, SqueletteFiche } from '@/modules/admin/utilisateurs/
 import type { Tuile } from '@/modules/admin/utilisateurs/components/OngletsEtablissement'
 import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
 import { InfosEntreprise } from '@/modules/admin/utilisateurs/entreprise/components/InfosEntreprise'
+import { DocumentsEntreprise } from '@/modules/admin/utilisateurs/entreprise/components/DocumentsEntreprise'
 import { CandidaturesDeLEntreprise, OffresDeLEntreprise } from '@/modules/admin/utilisateurs/entreprise/components/OngletsEntreprise'
 import { BoutonsValidation } from '@/modules/admin/utilisateurs/entreprise/components/ValidationEntreprise'
 import { useFicheEntreprise } from '@/modules/admin/utilisateurs/entreprise/hooks/useFicheEntreprise'
@@ -43,7 +44,7 @@ function Contenu() {
   const nouvelles = f.candidatures.filter((c) => c.statut === 'nouvelle').length
   const retenues = f.candidatures.filter((c) => c.statut === 'retenue').length
   const date = (iso?: string) => (iso ? formaterDate(parseISO(iso), 'abregee') : '')
-  const nomsOnglets = { offres: t('entreprise.onglets.offres'), candidatures: t('entreprise.onglets.candidatures'), historique: t('fiche.onglets.historique') }
+  const nomsOnglets = { documents: t('fiche.onglets.documents'), offres: t('entreprise.onglets.offres'), candidatures: t('entreprise.onglets.candidatures'), historique: t('fiche.onglets.historique') }
 
   const tuiles: Tuile[] = [
     { cle: 'offres', nom: t('entreprise.tuiles.offres'), valeur: num(f.offres.length), detail: t('entreprise.tuiles.enLigne', { count: enLigne }) },
@@ -109,6 +110,7 @@ function Contenu() {
         onglets={
           <OngletsPage>
             <OngletLien {...lien(undefined)}>{t('fiche.onglets.infos')}</OngletLien>
+            <OngletLien {...lien('documents')}>{nomsOnglets.documents}</OngletLien>
             <OngletLien {...lien('offres')}>{t('onglets.avecNombre', { nom: nomsOnglets.offres, nombre: num(f.offres.length) })}</OngletLien>
             <OngletLien {...lien('candidatures')}>{t('onglets.avecNombre', { nom: nomsOnglets.candidatures, nombre: num(f.candidatures.length) })}</OngletLien>
             <OngletLien {...lien('historique')}>{nomsOnglets.historique}</OngletLien>
@@ -116,6 +118,7 @@ function Contenu() {
         }
       />
       {onglet === undefined && <InfosEntreprise f={f} tuiles={tuiles} />}
+      {onglet === 'documents' && <DocumentsEntreprise e={f.e} />}
       {onglet === 'offres' && <OffresDeLEntreprise offres={f.offres} />}
       {onglet === 'candidatures' && <CandidaturesDeLEntreprise candidatures={f.candidatures} />}
       {onglet === 'historique' && <CarteHistorique evenements={sanction.historique(suivi.sanction, suivi.historique, evenements)} />}

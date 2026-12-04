@@ -84,8 +84,9 @@ export async function enregistrerAccord(etablissementId: string, nature: NatureA
     document = { fichierId: fichier.id, nomFichier: f.name, taille: tailleFichier(f.size) }
     if (existant?.fichierId) await data.remove('fichiers', existant.fichierId)
   }
-  if (existant) return data.update('accordsEtablissement', existant.id, { ...champs, ...document })
-  return data.create('accordsEtablissement', { ...champs, ...document }, 'accord')
+  // Un accord envoyé ou changé par l'établissement attend la vérification de l'équipe YIBOLO.
+  if (existant) return data.update('accordsEtablissement', existant.id, { ...champs, ...document, aVerifier: true, correction: undefined })
+  return data.create('accordsEtablissement', { ...champs, ...document, aVerifier: true }, 'accord')
 }
 
 /** Supprime un accord et son document. */
