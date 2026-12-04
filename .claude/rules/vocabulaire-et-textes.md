@@ -26,6 +26,15 @@
 | Avis / **Donner mon avis** | note et commentaire |
 | Espace professionnel | gestion de l'établissement |
 | Tableau de bord | première page de l'espace pro (c'est le mot de la maquette) |
+| Profil de l'établissement · **Profil de l'auto-école** | titre du profil selon le type (jamais « Profil de l'établissement » pour une auto-école) |
+| Nom de l'établissement | (inscription d'une école) ; « Raison sociale » pour une entreprise |
+| Offre d'emploi · **Postuler maintenant** · **Enregistrer l’offre** | Emploi : annonce d'une entreprise, candidature, favori |
+| Candidature · Envoyée · Retenue · Non retenue | dossier envoyé par une personne à une offre |
+| Profil professionnel · **« ✓ Profil vérifié »** | profil d'emploi de la personne, validé par YIBOLO |
+| **Diplômes / certifications** | toujours ainsi dans l'Emploi (offre, profil, talents, admin) ; « Diplôme » seul pour les formations d'école |
+| Talents | profils professionnels validés, vus par les entreprises |
+| Domaines d'activité · Domaines du poste | la liste de YIBOLO (experts, entreprises, offres, profils) ; plusieurs choix possibles |
+| Quitter sans enregistrer ? · Rester sur la page | fenêtre de confirmation d'un formulaire modifié |
 | Établissement vérifié · Agréée | badges de confiance |
 | Voir les informations · Voir le profil | ouvrir une fiche |
 

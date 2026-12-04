@@ -9,23 +9,26 @@
 - **Fausses données aujourd'hui, API de yibolo-backend plus tard** (par Orval et TanStack Query). Rien n'est écrit dans le code (voir [donnees-et-backend.md](donnees-et-backend.md)).
 - But : montrer au client **sa maquette qui fonctionne**. Chaque écran est **identique à sa capture** (voir [design.md](design.md)).
 
-## Périmètre (décision du 2026-11-17)
-- **Réalisé : l'univers École.**
+## Périmètre
+- **Réalisé : l'univers École** (décision du 2026-11-17), voir [ecole-et-espace-pro.md](ecole-et-espace-pro.md).
   - **IPES, CFP, Autres** : même gabarit (page École, liste avec filtres, fiche en 5 onglets, formation). Le type vient de l'adresse (`/ecoles/ipes|cfp|autres`) et de `modules/ecole/etablissements/schoolTypes.ts` (chiffres dans la table `typesEcole`).
   - **Auto-écoles** : liste (même gabarit, filtres Permis et Ville, tuiles « Les permis »), fiche en 6 onglets, page d'un permis en 5 onglets.
-  - **Espace professionnel** : **un seul**, partagé par les IPES, CFP et Autres (`/pro/ecole`). Le compte choisit l'établissement (`useMonEcole`).
+  - **Espace professionnel** : **un seul**, partagé par les IPES, CFP, Autres **et auto-écoles** (`/pro/ecole`, menu adapté au type). Le compte choisit l'établissement (`useMonEcole`).
 - **Masqué** (décision du 2026-11-25, code gardé sans adresse, à refaire d'après le canevas s'il revient) : préinscription à une formation, inscription en auto-école et sa modification, Mon espace et ses dossiers.
-- **Emploi, commencé** (2026-12-02) : l'espace **entreprise** (inscription validée par l'admin, offres d'emploi, candidatures). Pas encore : postuler côté personne, pages publiques des offres.
+- **Réalisé : l'univers Emploi** (2026-12-02 au 2026-12-04), voir [emploi.md](emploi.md) : espace **entreprise** (validée par l'admin, offres, candidatures, talents, statistiques, paramètres), **personne** (offres, Postuler, profil professionnel validé par l'admin, Mes candidatures), **école** (lit les offres, sans postuler). Pas encore : pages publiques des entreprises.
+- **Réalisé : l'administration** (`/admin`, dans ce dépôt depuis le 2026-12-02), voir [administration.md](administration.md).
 - **Pas réalisé : Consultation** (et Métiers) : page « bientôt disponible » (`HorsPerimetre`). Ne pas les commencer sans accord.
 
 ## Deux espaces totalement différents (principe de la maquette)
 - **Espace professionnel** : l'établissement renseigne et actualise ses informations.
 - **Espace public** : visiteurs, étudiants, candidats et parents cherchent des établissements et des formations.
-- Une modification faite dans l'espace pro est **répercutée sur la fiche publique**, éventuellement **après validation par YIBOLO** (informations sensibles ou réglementaires). Dans la démo, les deux espaces ne sont pas reliés : on affiche le message, rien ne change sur la fiche.
+- Une modification faite dans l'espace pro est **répercutée tout de suite sur la fiche publique** (pas de validation par YIBOLO, décision du 2026-11-27) ; l'équipe YIBOLO peut ensuite vérifier les accords, retirer le badge, masquer un contenu.
+- Même principe pour l'Emploi : ce que l'entreprise publie est ce que la personne lit ; ce que la personne saisit dans son profil est ce que l'entreprise voit, une fois validé par YIBOLO.
 
 ## Confiance
 - Badge **« Établissement vérifié »** (vert) pour les établissements, **« Agréée »** pour les auto-écoles.
-- Les avis sont publiés **après vérification par YIBOLO**.
+- Les avis sont publiés **après vérification par YIBOLO** (message affiché) ; l'admin peut masquer un avis.
+- **« ✓ Profil vérifié »** : profil professionnel validé par YIBOLO (Emploi) ; les **entreprises** sont validées par YIBOLO avant de publier.
 - Chiffres et notes affichés = **calculés à partir de la base** (décision du 2026-11-25) : moyenne des vrais avis, nombre réel de formations et d'établissements. Sans avis : « Pas encore d'avis ».
 
 ## Argent

@@ -1,0 +1,57 @@
+# L'administration : ce que fait chaque rubrique
+
+L'architecture (un seul code, une seule connexion, une seule base) est dans [front-et-admin.md](front-et-admin.md). Ici : **ce que l'équipe YIBOLO fait**, et comment ses décisions se voient sur le site. Code : `src/modules/admin/<rubrique>/`, adresse `/admin`.
+
+## L'équipe
+- Les membres sont des comptes de rôle `administrateur` (champ `equipe`). Deux rôles : **super administrateur** et **administrateur**.
+- **Un administrateur peut tout faire, sauf gérer l'équipe.** Seul le super administrateur ajoute, nomme, désactive ou retire des membres (rubrique Équipe).
+- Seul un membre « Actif » entre ; un membre invité (`y.tchoupo@yibolo.cm`) ou désactivé n'entre pas. Sa double authentification est respectée à la connexion.
+- Chaque action est notée au **journal** par `ajouterAuJournal` (`modules/admin/journal.ts`) ; Paramètres › Journal d'activité.
+
+## Les rubriques (menu latéral, dans l'ordre)
+| Rubrique | Ce qu'on y fait |
+|---|---|
+| **Vue d'ensemble** | chiffres clés (comptes, **Écoles** dont auto-écoles, publications, visites, signalements), nouveaux comptes, comptes par type, établissements par région ; **« À traiter »** : entreprises à valider, profils professionnels à valider, signalements, demandes d'assistance ; export PDF |
+| **Statistiques** | onglets École, Emploi, Accueil, Comptes ; période ; tout est calculé ou mesuré |
+| **Utilisateurs** | Personnes · **Écoles** (avec la puce « Auto-écoles » ; `/admin/utilisateurs/auto-ecoles` ouvre cette puce) · Consultants · Entreprises ; une **fiche complète** pour chacun ; compteur rouge sur le menu (entreprises et profils en attente) |
+| **Modération** | Publications (filtre « Domaine » à choix multiple), Avis, Commentaires, Contenus des écoles, **Offres d'emploi** : masquer, rétablir, supprimer |
+| **Signalements** | à traiter / traités ; décision écrite sur chaque signalement reçu (`signalements`, `signalementsAvis`) |
+| **Assistance** | demandes du formulaire « Aide et contact » : à traiter / traitées, réponse (la personne la reçoit dans ses notifications, l'école dans la cloche de son espace pro), « Rouvrir » ouvre le champ de réponse |
+| **Référentiels** | Domaines d'activité · Sujets · Formations (nomenclature en arbre) · Diplômes · Permis · Emploi · Galerie · Découpage géographique |
+| **Fonctionnalités à venir** | ouvrir un univers ou un type de compte : En préparation · En test (l'équipe seule) · Ouvert |
+| **Équipe** | membres, rôles, invitations (super administrateur seulement) |
+| **Paramètres** | Mon compte · Sécurité (mot de passe, **double authentification**, sessions) · Notifications (par sujet et par canal : SMS, e-mail) · Préférences · Plateforme · Journal d'activité |
+
+## Les fiches de l'admin : tout ce qui a été saisi
+Le porteur du projet veut que l'admin voie **toutes** les informations, documents compris (décision du 2026-11-27).
+- **Personne** : Informations, Activité, **Profil professionnel** (métiers, domaines, spécialités, diplômes avec leurs documents, CV ; Valider / Refuser avec motif), **Candidatures**, Historique.
+- **École** : Informations (tout ce que l'école a saisi à l'inscription et dans son profil), **Documents** (accords « À vérifier » → « Marquer vérifié » ou « Demander une correction » qui prévient l'école ; certificat du NIU ; badge « Établissement vérifié » à retirer ou rendre), Formations (masquer, rétablir), Contenus, Avis (masquer), Équipe (retirer un accès), Statistiques, Signalements, Historique.
+- **Auto-école** : Documents, Permis & tarifs, Planning, Contenus, Avis, Statistiques.
+- **Entreprise** : Informations (domaines, coordonnées, validation), Documents (RCCM, NIU), Offres, Candidatures, Historique ; Valider / Refuser (motif), Suspendre dans l'en-tête.
+- **Consultant** (expert) : Informations (un ou plusieurs domaines), Publications.
+- « Voir » d'une liste ouvre la fiche (jamais l'onglet de la liste gardé dans l'adresse).
+
+## Les décisions qui agissent sur le site
+| Décision | Effet sur le site |
+|---|---|
+| Masquer un contenu (publication, avis, commentaire, actualité, document, média, formation, offre) | il disparaît pour tous (`moderations`, `useVisibles`) |
+| Suspendre un compte, un établissement, une auto-école | connexion refusée (« Ce compte est suspendu par YIBOLO… »), l'établissement disparaît des annuaires et de sa fiche (`statutsComptes`) |
+| Valider / refuser une entreprise | elle publie (ou non) ses offres ; elle est prévenue |
+| Valider / refuser un profil professionnel | il devient visible des entreprises (Talents) et ses candidatures portent « Profil vérifié » ; la personne est prévenue |
+| Demander une correction d'un accord | l'école est prévenue ; l'accord est « À vérifier » |
+| Retirer le badge « Établissement vérifié » | il disparaît de la fiche et des listes |
+| Désactiver un élément d'un référentiel | il n'est plus proposé (création d'une formation, titres de galerie, domaines, langues) ; un élément **utilisé** ne se supprime pas (« Utilisé par … ») |
+| Répondre à une demande d'assistance | la réponse arrive dans les notifications de qui a écrit |
+
+## Référentiels
+- **Domaines d'activité** : **une seule liste**, pour les experts, les entreprises, les offres et les profils professionnels (`domainesExpertise`) ; « Utilisé par » compte chacun. Les **domaines de formation** des écoles viennent de la nomenclature (onglet Formations).
+- **Formations** : secteur › domaine › filière › spécialité › option, en arbre ; la fiche de l'élément ouvert (chiffres, enfants, formations publiées) ; ajouter, renommer, désactiver.
+- **Emploi** : langues tenues par l'admin (`languesEmploi`) ; contrats, niveaux, expériences, fonctions : listes fixes avec leur usage.
+- **Galerie** : titres des albums des établissements et des auto-écoles (`rubriquesGalerie`).
+- **Découpage géographique** : région › département › arrondissement en cascade (le lieu ouvert dans l'adresse, `?lieu=`), avec le nombre d'établissements de chaque lieu ; jamais « établissements placés ici » écrit à côté.
+
+## Règles de l'admin
+- Même design, mêmes composants, mêmes règles que le site ; la barre du haut de l'admin a la même apparence que celle du site.
+- Une **auto-école est une école** : un seul total « Écoles », une seule liste.
+- Pagination partout où une liste peut grandir.
+- Le site n'importe jamais `modules/admin`.

@@ -1,0 +1,63 @@
+# L'univers École et l'espace pro
+
+Ce qui a été décidé, écran par écran, pour les établissements (IPES, CFP, Autres) et les auto-écoles. Le détail des écrans est dans [SPECIFICATIONS.md](../../docs/SPECIFICATIONS.md) ; l'historique dans [DECISIONS.md](../../docs/DECISIONS.md).
+
+## Principes
+1. **Une auto-école est une école** (décision du 2026-12-03) : même table (`etablissements`, type « Auto-école »), même espace pro, même compte ; dans l'admin, les listes, les chiffres et les statistiques, jamais de rubrique, d'onglet ou de compteur séparé. Seuls ses écrans propres (Permis & tarifs, Planning) diffèrent.
+2. **Ce que l'école saisit est ce que la fiche affiche**, et rien d'autre : pas de texte figé commun à toutes les écoles ; une rubrique vide ne s'affiche pas.
+3. **Pas de validation par YIBOLO** : compte actif dès l'inscription, formation publiée dès l'enregistrement, pièce ajoutée « Validé ». L'admin peut ensuite vérifier les accords, retirer le badge, masquer une formation.
+4. **Les chiffres sont calculés** (note, avis, formations, filières, établissements par type, région, ville) ; les statistiques sont **mesurées** (`evenements`).
+5. **Plus de frais de formation** nulle part ; **plus d'horaires** ; **plus de RCCM** pour une école.
+
+## Inscription d'une école
+Profil « École » (pas « École / IPES ») → Infos (**type d'établissement** : IPES, CFP, Autre établissement, Auto-école ; nom de l'établissement, sigle, responsable et sa **fonction** en liste, téléphone, e-mail, lieu, adresse, mot de passe) → Code → Documents (au moins un **accord de création** et un **accord d'ouverture**, chacun avec autorité, numéro, dates et document ; NIU et son certificat) → l'école entre dans son espace pro. Boutons : « Recevoir le code », « Vérifier », « Créer mon compte ».
+
+## Fiche publique d'un établissement
+- Onglets : **Aperçu** · **Formations** · **Informations** · **Avis** · **Galerie**.
+- **Aperçu** : photo **ou vidéo** de présentation (déposée dans Profil › Médias, sans légende), présentation courte, **points forts sans limite** (passent à la ligne), informations clés, **principales filières calculées** à partir des formations publiées avec « Voir plus » vers les formations, dernière actualité (s'ouvre en détail). Les cartes Présentation, Informations clés et image ne débordent jamais.
+- **Informations** : présentation (un seul texte, celui de Profil › Informations générales), conditions d'admission et calendrier **repris des formations**, contact et localisation (selon la visibilité), actualités, documents, FAQ.
+- **Contact** : téléphone principal et secondaire, e-mail, site web en lien, adresse complète ; WhatsApp seulement si l'école a coché « aussi notre numéro WhatsApp » ; **carte Google Maps** (point exact choisi, sinon le quartier).
+- **Avis** : voir [avis-et-favoris.md](avis-et-favoris.md).
+- **Galerie** : **en albums**, un par titre (choisi dans une **liste**, obligatoire, dès l'ajout) ; la visionneuse plein écran.
+- Badge « Établissement vérifié » (accords enregistrés), « Agréée » pour une auto-école (agrément du ministère des Transports).
+
+## « Voir ma page publique » : un aperçu
+L'école voit sa fiche et ses formations **comme un visiteur**, avec le bandeau « Aperçu de votre page publique » et « Retour à mon espace » ; **aucune action** (favori, Contacter, Partager, Appeler, WhatsApp, Donner mon avis, Utile, Signaler, carte cliquable, Télécharger) ; pas d'« Autres IPES / CFP / Autres », ni « À propos de l'établissement », ni « Autres formations » ; elle ne voit que ce qui est à elle et garde **« Répondre »** sous ses avis.
+
+## Formation
+- Page : **Détails** · **Programme** · **Conditions d'admission** · **Débouchés** (métiers, **secteurs qui recrutent**, **évolution de carrière**).
+- **« Créer une formation »** en **3 onglets** (Informations générales · Présentation · Admission et programme) : nom **composé** depuis la nomenclature (diplôme, secteur › domaine › filière › spécialité › option), durée, type de cours (Jour, Soir), date limite, **date de rentrée** (obligatoire), photo facultative (sinon la bannière), présentation, objectifs, mode de sélection, pièces, programme par semestre, débouchés.
+- Boutons : « Annuler » et « Enregistrer et continuer » ; **pas de brouillon, pas d'« Aperçu », pas de statut**.
+- « Gérer les formations » : Voir, Dupliquer (formulaire prérempli, rien d'enregistré avant « Enregistrer »), Supprimer ; recherche, filière, tri, pagination.
+- Un élément de la nomenclature **désactivé** par l'admin n'est plus proposé.
+
+## Auto-école
+- Fiche : **Aperçu** · **Formations & Permis** · **Tarifs** · **Planning** · **Galerie** · **Avis** ; « Contact & accès » et « Pourquoi nous choisir ? » à droite. Elle montre tout ce que le profil enregistre (présentation, informations clés, site, second téléphone, WhatsApp, plan d'accès).
+- **Chaque auto-école a son prix par permis** (`tarifs`) et ce que comprend son tarif (`inclus`) ; planning lu dans `sessions` (dates relatives).
+- Page d'un permis : Aperçu · Programme · Conditions · Tarifs · Planning.
+- Pas de prix sur les vignettes des listes.
+
+## Espace pro (`/pro/ecole`)
+| Menu (établissement) | Menu (auto-école) |
+|---|---|
+| Tableau de bord | Tableau de bord |
+| Profil de l'établissement | **Profil de l'auto-école** |
+| Formations (Gérer, Créer) | **Permis & tarifs** |
+| Contenus et informations (Actualités, Documents, FAQ) | **Planning** |
+| Statistiques | Statistiques |
+| **Mes favoris** (après Statistiques) | **Mes favoris** |
+| Paramètres | Paramètres |
+
+- **Tableau de bord** léger : chiffres clés, « À faire », complétude, informations à gérer, actions rapides ; les statistiques détaillées sont dans **Statistiques** (plus de « Derniers avis reçus » ni « Vues de votre page » au tableau de bord, le lien « Voir les statistiques » reste).
+- **Profil** : Informations générales (nom, type, **année de création en liste**, présentation, points forts) · Coordonnées (deux téléphones, WhatsApp, e-mail, site web ; **position sur la carte** : « Utiliser ma position actuelle » ou un lien Google Maps complet ; sans site web : fenêtre « Vous n’avez pas encore de site web ? » qui propose que YIBOLO le crée) · Agrément & documents (accords de création et d'ouverture **sur la même page**, chacun avec son document ; NIU ; plus de « Autres documents officiels ») · Médias (logo, bannière, **photo ou vidéo de présentation**, galerie avec titre en liste).
+- **Contenus** : Actualités (premier onglet ; texte et date limite sur l'actualité) · Documents à télécharger (**liste de contrôle** des documents attendus : Brochure, Dossier de candidature, Pièces à fournir, Règlement intérieur, Calendrier académique, puis « Autres documents ») · FAQ. Plus d'écran « Présentation de l'établissement ».
+- **Statistiques** : période (7 jours, 30 jours, 6 mois), vues, provenance, téléchargements, formations (ou permis) les plus consultées, dernières activités, export PDF (impression du contenu seul).
+- **Mes favoris** (`/pro/ecole/favoris`) : les **offres d'emploi** gardées seulement (filtres Tous · Offres · Publications) ; une école ne garde ni établissement, ni formation, ni auto-école, ni permis.
+- **Paramètres** : Compte · Sécurité (vrai mot de passe, **double authentification désactivée par défaut**, sessions, activité) · Notifications (la liste et les réglages **SMS / E-mail** : Avis reçus, Réponses de l'assistance) · Préférences (visibilité des contacts, de l'adresse, des avis ; plus de « Publication des contenus ») · Utilisateurs (inviter, rôle, activer, retirer) · À propos.
+- Sur téléphone, le menu s'ouvre en tiroir ; le menu reste visible au défilement sur ordinateur.
+
+## Compte école et navigation
+- Une école arrive sur l'**accueil connecté** ; « École » de la barre du haut ouvre **son espace pro** ; les **listes** d'écoles la renvoient à son espace (`GardeListing`), les fiches restent ouvertes.
+- « Emploi » : la liste et les fiches des offres, en lecture (voir [emploi.md](emploi.md)).
+- Menu du compte : « Voir ma page publique », Profil de l'établissement, Statistiques, Mes favoris, Paramètres, Aide et contact, Se déconnecter. Pas de bouton « Espace pro » en plus.
+- `/notifications` et la cloche mènent une école à Paramètres › Notifications de son espace.

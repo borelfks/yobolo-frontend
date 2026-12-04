@@ -42,7 +42,7 @@ Comptes de démo : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm
 
 ## Repères dans le code
 - `src/app/` : la coquille (routes, cadres `layouts/`, styles, `erreursGlobales.ts`).
-- `src/modules/<univers>/<partie>/` : `pages/`, `components/`, `hooks/`, `locales/` et la logique de la partie. `ecole/` (etablissements, auto-ecoles, avis, espace-pro), `compte/` (auth, mon-espace, favoris), `communaute/` (accueil), `emploi/` (espace-entreprise), `admin/` (administration YIBOLO, `/admin`), `pages/` (aide, conditions), `landing/`, `design-system/` (développement).
+- `src/modules/<univers>/<partie>/` : `pages/`, `components/`, `hooks/`, `locales/` et la logique de la partie. `ecole/` (etablissements, auto-ecoles, avis, espace-pro), `compte/` (auth, mon-espace, favoris), `communaute/` (accueil), `emploi/` (candidat : offres, Postuler, profil professionnel, candidatures ; espace-entreprise), `admin/` (administration YIBOLO, `/admin`), `pages/` (aide, conditions), `landing/`, `design-system/` (développement).
 - Pages **masquées** (2026-11-25, code gardé sans adresse) : préinscription, inscription en auto-école, Mon espace.
 - `src/shared/` : `shadcn/` (briques), `blocs/` (chargement, squelettes, états, formulaire, logo, cadres), `ui/` (liens `Lien`, `LienActif` ; le reste sert aux pages masquées), `forms/` (`ChampsLieu`, accords), `errors/`, `hooks/`, `locales/`, `utils/` (dont `dates.ts`, date-fns, et `telephone.ts`, libphonenumber-js), `types.ts`. **`shared/` n'importe jamais `app/` ni `modules/`.**
 - `src/api/` : `queryClient.ts` (erreurs globales), `client.ts` (axios), `generated/` (Orval, plus tard).
@@ -51,7 +51,10 @@ Comptes de démo : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm
 ## Façon de travailler
 - Lire la planche du canevas et le code concerné avant d'écrire. Réutiliser ce qui existe.
 - Fichiers temporaires (captures, scripts, extraits du canevas) : **dans le dossier temporaire**, jamais dans le projet.
-- Une décision du porteur du projet se note dans [docs/DECISIONS.md](docs/DECISIONS.md).
+- Une décision du porteur du projet se note dans [docs/DECISIONS.md](docs/DECISIONS.md), et la règle concernée se met à jour dans le même commit.
+- **Lire d'abord** [attentes-du-porteur.md](.claude/rules/attentes-du-porteur.md) (ce qu'il veut dire par « dis-moi », « vas-y », « répercute partout », « comme sur X », et ce qu'il a déjà refusé) et [pieges-connus.md](.claude/rules/pieges-connus.md) (défauts déjà rencontrés).
+- Une demande se **répercute partout** : site, espace pro, espace entreprise, compte de la personne, admin, données de départ, textes fr et en, règles ; puis se teste sur **tous les comptes** concernés (parcours dans [verification.md](.claude/rules/verification.md)).
+- L'application d'abord, le canevas ensuite, après validation ([canevas.md](.claude/rules/canevas.md)).
 
 ## Règles détaillées (chargées automatiquement)
-Dans `.claude/rules/` ; sommaire : [.claude/rules/README.md](.claude/rules/README.md).
+Dans `.claude/rules/` ; sommaire : [.claude/rules/README.md](.claude/rules/README.md). Par sujet : École et espace pro ([ecole-et-espace-pro.md](.claude/rules/ecole-et-espace-pro.md)), Emploi ([emploi.md](.claude/rules/emploi.md)), administration ([administration.md](.claude/rules/administration.md)), comportements communs ([ergonomie.md](.claude/rules/ergonomie.md)), domaines et référentiels ([domaines-et-referentiels.md](.claude/rules/domaines-et-referentiels.md)), assistance et notifications ([assistance-et-notifications.md](.claude/rules/assistance-et-notifications.md)).

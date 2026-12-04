@@ -3,7 +3,7 @@
 **YIBOLO** est la plateforme de formation, d'expertise et d'emploi en Afrique centrale.
 Elle réunit quatre univers : **École** (trouver une école et une formation), **Consultation** (consulter un expert), **Métiers** et **Emploi** (offres d'emploi, de stage et d'apprentissage).
 
-Ce dépôt est **le front public et l'espace des comptes** de YIBOLO. Sa référence visuelle est le **canevas YIBOLO** (planches à 1440 px et 390 px), complété par la maquette Word du client. En attendant l'API de yibolo-backend, il lit de **fausses données** ; aucun appel réseau vers une API pour l'instant. L'administration est un projet à part, **yibolo-admin**, avec le même design et les mêmes composants.
+Ce dépôt contient **le site, les espaces des comptes et l'administration** de YIBOLO (`/admin`, depuis le 2026-12-02 ; l'ancien dépôt yibolo-admin n'est plus qu'une archive). Sa référence visuelle est le **canevas YIBOLO** (planches à 1440 px et 390 px), complété par la maquette Word du client. En attendant l'API de yibolo-backend, il lit de **fausses données** ; aucun appel réseau vers une API pour l'instant.
 
 Interface en français et en anglais britannique, prix en FCFA, contenus centrés sur le Cameroun.
 
@@ -14,17 +14,19 @@ Interface en français et en anglais britannique, prix en FCFA, contenus centré
 | [docs/SPECIFICATIONS.md](docs/SPECIFICATIONS.md) | Ce que fait l'application, **écran par écran** |
 | [docs/DESIGN.md](docs/DESIGN.md) | Jetons, police, formes, composants, principe « identique au canevas » |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Historique des décisions, **à faire plus tard**, idées, points à confirmer |
-| [.claude/rules/](.claude/rules/) | Règles détaillées à respecter en codant (21 fichiers) |
+| [.claude/rules/](.claude/rules/) | Règles détaillées à respecter en codant (30 fichiers, sommaire dans leur [README](.claude/rules/README.md)) : attentes du porteur du projet, ergonomie, École, Emploi, administration, pièges connus… |
 | [CLAUDE.md](CLAUDE.md) | Consignes pour les agents IA (Claude Code) qui travaillent sur le dépôt |
 
 ## État actuel
 
-- **Pages publiques** : landing (gelée, copie de yibolo-client), connexion, inscription (personne physique, école), mot de passe oublié, aide et contact, conditions générales.
-- **Univers École** : page École, listes IPES · CFP · Autres et auto-écoles (filtres, tri, pagination), fiche d'établissement (5 onglets), formation, fiche d'auto-école (6 onglets), page d'un permis (5 onglets), avis et favoris.
-- **Compte de la personne** : accueil connecté (fil de publications, commentaires), favoris, profil, paramètres, notifications.
-- **Espace professionnel École** (`/pro/ecole`), partagé par les IPES, CFP et Autres : tableau de bord, profil, formations, contenus, statistiques, paramètres.
+- **Pages publiques** : landing (gelée, copie de yibolo-client), connexion, inscription (personne physique, école, entreprise), mot de passe oublié, aide et contact, conditions générales, bulle d'aide.
+- **Univers École** : page École (recherche complète), listes IPES · CFP · Autres et auto-écoles (recherche, filtres, tri, pagination), fiche d'établissement (5 onglets), formation, fiche d'auto-école (6 onglets), page d'un permis (5 onglets), avis et favoris.
+- **Espace professionnel** (`/pro/ecole`), partagé par les IPES, CFP, Autres et auto-écoles : tableau de bord, profil, formations (ou permis & tarifs et planning), contenus, statistiques, mes favoris, paramètres.
+- **Univers Emploi** : offres d'emploi, Postuler, profil professionnel validé par YIBOLO, mes candidatures (personne) ; lecture des offres (école) ; **espace entreprise** (`/pro/entreprise`) : profil, offres, candidatures, talents, statistiques, paramètres.
+- **Compte de la personne** : accueil connecté (fil de publications, commentaires), profil, profil professionnel, candidatures, favoris, paramètres, notifications.
+- **Administration** (`/admin`) : vue d'ensemble, statistiques, utilisateurs (fiches complètes, validations), modération, signalements, assistance, référentiels, fonctionnalités, équipe, paramètres.
 - **Masqués** (décision du 2026-11-25, code gardé sans adresse) : préinscription, inscription en auto-école, Mon espace.
-- **Consultation** et **Emploi** : dans la navigation (« Bientôt »), page « bientôt disponible ».
+- **Consultation** : dans la navigation (« Bientôt »), page « bientôt disponible ».
 - Les données de départ sont fausses, dans `src/data/fausses-donnees/` (un fichier JSON par table ; aucune donnée n'est écrite dans le code). Ce que fait chaque testeur est gardé **dans son navigateur** (IndexedDB). Pour repartir des données de départ : vider les données du site dans le navigateur.
 
 ## Stack
@@ -70,14 +72,19 @@ Les comptes sont dans la base (table `comptes`). Mot de passe des comptes de dé
 
 | Identifiant | Compte | Usage |
 |---|---|---|
-| `jean.dupont@exemple.cm` | Personne physique (Jean Dupont) | accueil connecté, favoris, avis, profil, paramètres |
-| `contact@ipc.cm` | École – IPES (IPC Yaoundé) | espace professionnel complet |
+| `jean.dupont@exemple.cm` | Personne physique (Jean Dupont) | accueil connecté, avis, favoris, Emploi (profil professionnel validé, candidatures), profil, paramètres |
+| `contact@ipc.cm` | École – IPES (IPC Yaoundé) | espace professionnel complet ; offres d'emploi en lecture |
 | `contact@cfp-btp.cm` | École – CFP (CFP du BTP) | même espace, pour un CFP |
 | `contact@langues.cm` | École – Autre (Centre Linguistique) | même espace, pour un « Autre » établissement |
+| `contact@conduiteplus.cm` | Auto-école (Conduite Plus) | espace d'une auto-école : permis & tarifs, planning |
+| `contact@scd.cm` | Entreprise validée (SCD) | espace entreprise : offres, candidatures, talents |
+| `contact@agrisud.cm` | Entreprise en attente (AgriSud Cameroun) | ne publie pas tant que YIBOLO ne l'a pas validée |
+| `m.atangana@yibolo.cm` | Équipe YIBOLO, super administratrice | administration (`/admin`) ; aussi `p.essomba@yibolo.cm`, `c.fouda@yibolo.cm` (administrateurs) |
 
-- Tous les comptes arrivent sur l'accueil connecté (`/accueil`) ; une école ouvre son espace pro depuis le menu du compte ou « École ».
+- Tous les comptes arrivent sur l'accueil connecté (`/accueil`), l'équipe YIBOLO sur `/admin` ; une école ouvre son espace pro depuis le menu du compte ou « École », une entreprise le sien depuis « Emploi ».
 - À la première visite, on arrive **non connecté** ; après « Se déconnecter », on le reste.
-- Un compte créé par « Créer un compte » est actif tout de suite (**pas de validation par YIBOLO**, décision du 2026-11-27) ; une école entre directement dans son espace pro.
+- Une école créée par « Créer un compte » est active tout de suite (**pas de validation par YIBOLO**, décision du 2026-11-27) ; une **entreprise** attend la validation de l'admin pour publier ; un **profil professionnel** aussi, pour être vu des entreprises.
+- **Les données sont gardées par navigateur** : pour qu'une autre personne teste, il faut déployer le site ; chacun aura alors sa propre copie (le partage entre testeurs viendra avec yibolo-backend).
 
 ## Organisation du code
 
@@ -92,6 +99,8 @@ src/
 │   └── styles/            globals.css (polices, base), theme.css (jetons)
 ├── modules/
 │   ├── ecole/             etablissements/ · auto-ecoles/ · avis/ · espace-pro/
+│   ├── emploi/            candidat/ (offres, Postuler, profil professionnel, candidatures) · espace-entreprise/
+│   ├── admin/             administration (/admin), une partie par rubrique
 │   ├── compte/            auth/ · mon-espace/ (profil, paramètres, notifications) · favoris/
 │   ├── communaute/        accueil/ (fil de publications)
 │   ├── pages/             aide et contact, conditions générales
@@ -110,7 +119,7 @@ src/
 ├── i18n/                index.ts, i18next.d.ts
 └── assets/              polices, logo
 
-public/                  images/maquette/ (photos découpées), icons/, favicon, site.webmanifest
+public/                  images/maquette/ (photos découpées), images/logos/ (logos originaux), images/bannieres/ (photos libres), icons/, favicon, site.webmanifest
 scripts/check-i18n.mjs   vérification des clés de traduction
 docs/                    cahier des charges, design, décisions
 .claude/rules/           règles détaillées pour coder
@@ -120,7 +129,7 @@ Chaque partie suit le même modèle : `pages/` (une page = un fichier, export no
 
 ## Traduction
 
-Français (langue de référence, par défaut) et anglais britannique. Textes **à côté de leur partie** (`locales/fr.json`, `en.json`) ; namespaces : `common`, `layout`, `landing`, `auth`, `schools`, `driving-schools`, `reviews`, `favorites`, `pro`, `accueil`, `espace`, `pages`. Clés typées à partir du français ; `npm run i18n:check` vérifie l'anglais. Les données de démonstration restent en français. Règles et glossaire : [.claude/rules/traduction.md](.claude/rules/traduction.md).
+Français (langue de référence, par défaut) et anglais britannique. Textes **à côté de leur partie** (`locales/fr.json`, `en.json`) ; namespaces : `common`, `layout`, `landing`, `auth`, `schools`, `driving-schools`, `reviews`, `favorites`, `pro`, `entreprise`, `candidat`, `accueil`, `espace`, `pages`, et `admin-…` pour l'administration. Clés typées à partir du français ; `npm run i18n:check` vérifie l'anglais. Les données de démonstration restent en français. Règles et glossaire : [.claude/rules/traduction.md](.claude/rules/traduction.md).
 
 ## Thème
 
@@ -134,6 +143,10 @@ Jetons dans [src/app/styles/theme.css](src/app/styles/theme.css), avec les noms 
 - [x] Univers École : page École, listes, fiche d'établissement, formation, auto-écoles, permis, avis, favoris
 - [x] Espace professionnel École
 - [x] Logo de la landing partout, accessibilité (audit axe), jetons des tailles
+- [x] Administration dans le projet (`/admin`) : une seule connexion, une seule base, un seul code
+- [x] Univers **Emploi** : entreprise, personne, école, admin
+- [x] Formulaires : boutons collés en bas, « Enregistrer » gris puis bleu, quitter sans enregistrer
+- [x] Plusieurs domaines partout ; logos et bannières des écoles et des entreprises
 - [ ] Univers **Consultation** (espace pro du consultant, 11 menus) — à confirmer
-- [ ] Univers **Emploi** (et Métiers)
+- [ ] **Métiers**, pages publiques des entreprises
 - [ ] Branchement de l'API de yibolo-backend (sur demande)

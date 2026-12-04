@@ -17,5 +17,8 @@ Référence : le **canevas YIBOLO** (planches ordinateur 1440 px et téléphone 
 - **Largeur** des pages publiques : `max-w-page` (1128 px) ; espace pro : `max-w-pro` (1280 px).
 - **Logo** : celui de la landing, partout (`MarqueYibolo`, jetons `marque`, `marque-texte`, `marque-devise`).
 
+## Comportements communs
+Boutons de formulaire collés en bas, « Enregistrer » gris puis bleu, quitter sans enregistrer, barre d'action fixe sur téléphone, pagination, visionneuse : voir [ergonomie.md](ergonomie.md).
+
 ## Mouvement
 - Animations rares et courtes ; toujours `motion-reduce:` (respecter « réduire les animations »).

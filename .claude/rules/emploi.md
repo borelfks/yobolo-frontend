@@ -1,0 +1,71 @@
+# L'univers Emploi
+
+L'Emploi relie **trois comptes** et l'**admin** : l'entreprise publie des offres et cherche des talents, la personne remplit son profil professionnel et postule, l'école lit les offres, l'équipe YIBOLO valide. Tout ce qui est saisi d'un côté se retrouve **à l'identique** de l'autre (décisions du 2026-12-02 au 2026-12-04).
+
+Code : `modules/emploi/candidat/` (namespace `candidat` : offres, Postuler, profil professionnel, candidatures) et `modules/emploi/espace-entreprise/` (namespace `entreprise`) ; listes communes (contrats, tailles, niveaux, expériences, modes de travail) : `common`, clé `emploi`, et `shared/utils/emploi.ts`, `shared/hooks/useLibellesEmploi.ts` ; statuts : `shared/blocs/BadgesEmploi.tsx`.
+
+## Qui fait quoi
+| Compte | Dans l'Emploi |
+|---|---|
+| **Personne physique** | lit les offres, les garde en favori, les partage, **postule** ; remplit son **profil professionnel** ; suit **Mes candidatures** |
+| **École** (IPES, CFP, Autre, auto-école) | **lit** les offres (liste et fiche), les **partage**, les garde en favori (« Mes favoris » de son espace pro) ; **ne postule pas** (« Seules les personnes peuvent postuler aux offres. ») ; pas de « Votre profil et cette offre » ; ses vues ne comptent pas pour l'entreprise ; candidatures et profil professionnel : « Bientôt » (`GardeEmploi ecoles`) |
+| **Entreprise** | « Emploi » ouvre **son espace** (`/pro/entreprise`) ; publie les offres, reçoit les candidatures, cherche des talents |
+| **Admin** | valide les **entreprises** et les **profils professionnels**, modère les offres, voit les statistiques de l'Emploi |
+
+## L'entreprise
+1. **Inscription** : Profil « Entreprise » → Infos (raison sociale, sigle, **un ou plusieurs domaines d'activité**, taille, responsable, téléphone, e-mail, siège, mot de passe) → Code → Documents (**RCCM** : numéro, date, extrait ; NIU et son certificat). Elle est enregistrée **« En attente »** et entre dans son espace.
+2. **Validée par l'admin** (Utilisateurs › Entreprises › sa fiche : Valider, ou Refuser avec un motif) ; elle est prévenue (cloche). Tant qu'elle n'est pas validée, elle complète son profil mais **ne publie pas** (bandeau, bouton désactivé) et ne voit pas les coordonnées des talents.
+3. **Espace** (`entrepriseNav`) : Tableau de bord · Profil de l'entreprise (Informations générales, Coordonnées avec position GPS et deux numéros comme une école, Documents en lecture ; logo et **bannière**) · Offres d'emploi (Gérer, Publier) · Candidatures · Talents · Statistiques · Paramètres (ceux de l'espace pro, un seul code : `useOrganisation` ; pas d'onglet Préférences). Sans site web : « Vous n’avez pas encore de site web ? », comme une école.
+4. Sa **bannière** s'affiche en haut de ses offres, de son tableau de bord, de son profil et de sa fiche dans l'admin.
+
+## L'offre
+1. Champs : intitulé, nombre de postes, type de contrat (durée pour un contrat limité), mode de travail, lieu (siège par défaut), salaire (vide : « Salaire à négocier »), **domaines du poste** (un ou plusieurs, parmi **tous** les domaines de YIBOLO, le premier de l'entreprise par défaut), description, missions, niveau d'études, expérience, compétences, **langues**, **diplômes / certifications souhaités**, **permis**, **avantages** (repris du profil), date limite, pièces demandées (CV toujours, lettre de motivation, diplômes).
+2. **Publiée tout de suite** ; fermée par l'entreprise ou **seule à sa date limite** ; on la modifie, la duplique (`?copie=`), la rouvre, la supprime.
+3. **Une seule page** pour la lire (`/emploi/offres/:id`) : les détails puis « Profil recherché » ; plus d'onglets (l'ancienne adresse `…/profil` ramène à l'offre). La personne voit **exactement** ce que l'entreprise a saisi.
+4. Actions sur la fiche : « Postuler maintenant » (personne), le cœur, « Partager » (tous). Sur téléphone : dans la **barre fixée en bas** (`BarreActionMobile`).
+5. « Votre profil et cette offre » (personne seulement) : poste, domaine, niveau, expérience, compétences, langues comparés au profil professionnel.
+6. Les **vues** d'une offre sont mesurées (`vueOffre`), seulement celles des personnes.
+7. Liste des offres (`/emploi`) : même gabarit que les listes d'écoles (pilules des contrats, recherche, filtres dont le domaine, tri), filtres dans l'adresse.
+
+## Le profil professionnel (personne)
+1. `/profil-professionnel`, **deux onglets** : « Poste recherché » (**un ou plusieurs métiers, domaines et spécialités** : `metiers`, `domaines`, `specialites` ; contrats, disponibilité, villes, mode de travail, salaire) et « Parcours, diplômes et CV » (niveau, années d'expérience, diplômes / certifications, expériences avec une description, compétences, langues avec niveau, CV).
+2. Toujours « **Diplômes / certifications** », plusieurs possibles ; chacun a son **document**, vu **seulement par YIBOLO** (jamais par l'entreprise, qui voit le nom).
+3. **Validé par l'admin** avant d'être vu des entreprises : envoyé « En attente », validé ou refusé (motif) ; la personne est prévenue. Un changement de **métier, de diplôme ou de CV** le renvoie en vérification.
+4. En haut, **un seul encadré court** : l'état du profil (vide, en attente, validé, refusé) et sa visibilité (vu par les entreprises, qui peuvent proposer un poste, ou caché), avec « Gérer la visibilité » (Paramètres › Emploi).
+5. Les ajouts du parcours restent en attente jusqu'à « Enregistrer » ; quitter avec des modifications demande confirmation (voir [ergonomie.md](ergonomie.md)).
+6. Le **CV du profil** est vu par YIBOLO et par les entreprises (fiche du talent) ; il n'est **pas** joint aux candidatures.
+
+## Postuler
+1. Fenêtre « Postuler » (**pleine page sur téléphone**). La personne **joint elle-même son CV à chaque candidature** : jamais prérempli depuis le profil (décision du 2026-12-04) ; plus les pièces que demande l'offre.
+2. Sans profil validé : d'abord une fenêtre (« Compléter mon profil » ou « Continuer ma candidature ») ; on peut postuler sans profil vérifié.
+3. Avec un profil validé, la candidature porte la mention **« ✓ Profil vérifié »** chez l'entreprise.
+4. Petite mention : « Une fois envoyée, votre candidature ne peut plus être modifiée. »
+5. L'entreprise est prévenue (cloche). **Pas d'alertes emploi.**
+
+## Les candidatures
+- **Personne** (`/candidatures`) : Envoyée, Retenue, Non retenue (avec le motif) ; une candidature en cours peut être **retirée** (l'entreprise ne la voit plus ; on peut repostuler tant que l'offre est en ligne).
+- **Entreprise** : Toutes · Nouvelles · Retenues · Refusées, puce « Profils vérifiés », tri « Vérifiés d’abord », filtre par offre (`?offre=`) ; dossier (profil professionnel, correspondance, message, pièces jointes ; jamais les documents des diplômes) ; Retenir · Refuser (motif) · « Annuler la décision » ; le candidat est prévenu.
+
+## Les talents (entreprise)
+- Profils **validés et visibles** seulement. Liste : Tous · Disponibles · À l'écoute, recherche (nom, métier, compétence), filtres (domaine, niveau, expérience, contrat, région, ville, permis), tri.
+- Fiche : Aperçu · Parcours · Avis ; avis des entreprises sur un talent (`avisTalents`) ; CV à télécharger ; **« Contacter » (coordonnées) seulement pour une entreprise validée**.
+- Le talent montre **tout** ce que la personne a saisi (métiers, domaines, spécialités, parcours…).
+
+## Paramètres › Emploi (personne)
+Profil visible ou caché, salaire, âge et nationalité affichés, WhatsApp (`visibilite` du profil).
+
+## Dans l'admin
+- Utilisateurs › fiche d'une personne : onglets **Profil professionnel** (documents à ouvrir, Valider / Refuser avec motif) et **Candidatures**.
+- Utilisateurs › Entreprises et leur fiche (Informations, Documents, Offres, Candidatures, Historique ; Valider / Refuser, Suspendre).
+- Profils et entreprises en attente : « À traiter » de la Vue d'ensemble et compteur rouge sur « Utilisateurs ».
+- Modération › Offres d'emploi (masquer, rétablir, supprimer) : une offre masquée n'est plus montrée (`useVisibles('offres')`).
+- Statistiques › Emploi ; Référentiels › Emploi (langues tenues par l'admin, listes fixes avec leur usage) et Domaines d'activité (nombre d'entreprises, d'offres et de profils par domaine).
+
+## Tables
+`entreprises`, `offres`, `candidatures`, `profilsPro`, `avisTalents`, `languesEmploi`, `domainesExpertise` (domaines d'activité), `evenements` (`vueOffre`), `notificationsCompte`.
+
+## À ne pas faire
+- Pas de page publique d'entreprise (pas encore).
+- Pas d'alertes emploi, pas de candidature modifiable après l'envoi.
+- Pas de CV repris du profil dans « Postuler ».
+- Pas de « Postuler » pour une école ni pour une entreprise.

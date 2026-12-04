@@ -25,6 +25,7 @@
 | `accueil` | `src/modules/communaute/accueil/locales/` | accueil connecté, publications, commentaires |
 | `pages` | `src/modules/pages/locales/` | Aide et contact, Conditions générales |
 | `pro` | `src/modules/ecole/espace-pro/locales/` | espace pro ; contenus, publication, paramètres, invitation sous la clé `content` |
+| `candidat` | `src/modules/emploi/candidat/locales/` | Emploi de la personne : offres, fiche d'une offre, Postuler, profil professionnel, Mes candidatures |
 | `entreprise` | `src/modules/emploi/espace-entreprise/locales/` | espace entreprise (tableau de bord, profil, offres, candidatures) ; listes de l'emploi (contrats, tailles, niveaux…) : `common`, clé `emploi` |
 | `admin-…` | `src/app/layouts/admin/locales/`, `src/modules/admin/<partie>/locales/` | administration (`admin-cadre`, `admin-utilisateurs`, `admin-moderation`…), chargée à l'entrée dans `/admin` (`preparerAdmin`) |
 

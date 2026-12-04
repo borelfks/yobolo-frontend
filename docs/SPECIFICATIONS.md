@@ -1,9 +1,9 @@
-# YIBOLO — Cahier des charges (front-end)
+# YIBOLO — Cahier des charges (front-end et administration)
 
-> Référence fonctionnelle de l'interface : **ce que fait l'application, écran par écran**, dans son état réel (front seul, fausses données).
+> Référence fonctionnelle : **ce que fait l'application, écran par écran**, dans son état réel au 2026-12-04 (fausses données, pas encore de serveur).
 > La source de vérité visuelle est le **canevas YIBOLO** (planches à 1440 px et 390 px), complété par la maquette Word du client (`C:\Users\USER\Documents\yibolo\NOUVEAU DESIGN YIBOLO.docx`).
 >
-> Documents liés : [DESIGN.md](DESIGN.md) (apparence), [DECISIONS.md](DECISIONS.md) (historique et points à revoir), [.claude/rules/](../.claude/rules/) (règles pour coder), [README.md](../README.md) (démarrer). L'administration est décrite dans yibolo-admin (`docs/SPECIFICATIONS.md`).
+> Documents liés : [DESIGN.md](DESIGN.md) (apparence), [DECISIONS.md](DECISIONS.md) (historique et points à revoir), [.claude/rules/](../.claude/rules/) (règles pour coder), [README.md](../README.md) (démarrer). L'administration est dans ce dépôt (`/admin`, § 12).
 
 ---
 
@@ -11,27 +11,28 @@
 
 **YIBOLO** est la plateforme de **formation, d'expertise et d'emploi en Afrique centrale**. Quatre univers :
 
-| Univers | Pour qui | Dans ce dépôt |
+| Univers | Pour qui | État |
 |---|---|---|
-| **École** | trouver un établissement, une formation, une auto-école, un permis | **réalisé** |
+| **École** | trouver un établissement, une formation, une auto-école, un permis | **réalisé** (§ 7 à 9) |
+| **Emploi** | offres d'emploi, profil professionnel, candidatures, talents | **réalisé** (§ 10 et 11) |
 | **Consultation** | consulter un expert | « Bientôt » dans le menu, page « bientôt disponible » |
 | **Métiers** | découvrir les métiers | pas encore dans le canevas |
-| **Emploi** | offres d'emploi, de stage et d'apprentissage | « Bientôt » dans le menu, page « bientôt disponible » |
+
+Plus l'**administration YIBOLO** (`/admin`), pour l'équipe (§ 12).
 
 En attendant l'API de yibolo-backend, toutes les données sont fausses (`src/data/fausses-donnees/`) et gardées dans le navigateur de chaque testeur ; aucun serveur n'est appelé.
 
-**Marché :** Cameroun (10 régions, 58 départements, 360 arrondissements). Interface en **français** (référence) et en **anglais britannique**, montants en **FCFA**.
+**Marché :** Cameroun (10 régions, 58 départements, 360 arrondissements). Interface en **français** (référence) et en **anglais britannique**, montants en **FCFA**, numéros de téléphone camerounais (+237).
 
 ---
 
-## 2. Principe de fonctionnement
+## 2. Principes
 
-1. **L'espace professionnel** : l'établissement renseigne et actualise ses informations (profil, formations, contenus).
-2. **L'espace public** : visiteurs, étudiants, candidats et parents cherchent des établissements, des formations et des auto-écoles.
-
-Ce que l'établissement enregistre dans son espace pro (profil, formations publiées, actualités, documents, FAQ, médias) **s'affiche sur sa fiche publique**. Pas de validation par YIBOLO (décision du 2026-11-27) : une formation enregistrée est « Publiée » tout de suite, ou gardée en « Brouillon ».
-
-Tous les chiffres sont **calculés à partir de la base** (notes, nombres d'avis, de formations, d'établissements, statistiques), jamais recopiés de la maquette.
+1. **Ce que chacun saisit se voit tout de suite chez les autres** : l'établissement remplit son espace pro → sa fiche publique ; l'entreprise publie une offre → la personne la lit ; la personne remplit son profil professionnel → l'entreprise le voit (une fois validé) ; l'équipe YIBOLO décide → le site change.
+2. **Pas de validation par YIBOLO pour les écoles** (décision du 2026-11-27) : compte actif dès l'inscription, formation publiée dès l'enregistrement. **YIBOLO valide** en revanche les **entreprises** et les **profils professionnels**.
+3. **Tous les chiffres sont calculés ou mesurés** à partir de la base (notes, avis, formations, établissements, statistiques), jamais recopiés de la maquette. Un bloc vide ne s'affiche pas.
+4. **Tout est réel** : aucune action « démo », aucun texte qui parle de démonstration.
+5. Tout ce qui appartient à un compte (favoris, candidatures, profil, avis, demandes) porte son identifiant : deux comptes du même navigateur ne partagent rien.
 
 ---
 
@@ -39,16 +40,20 @@ Tous les chiffres sont **calculés à partir de la base** (notes, nombres d'avis
 
 | Mot | Sens |
 |---|---|
-| **École** | l'univers « formation » (menu « École ») |
+| **École** | l'univers « formation » (menu « École ») ; aussi le profil d'inscription d'un établissement |
 | **Établissement** | un IPES, un CFP ou un « Autre » établissement |
 | **IPES** · **CFP** · **Autres** | Institut Privé d'Enseignement Supérieur · Centre de Formation Professionnelle · autres établissements (langues, informatique, couture…) |
-| **Auto-école** | école de conduite ; badge **« Agréée »** |
+| **Auto-école** | école de conduite, **une école comme les autres** (même espace, même liste dans l'admin) ; badge **« Agréée »** |
 | **Formation** · **Filière** · **Diplôme** | cursus · domaine · titre obtenu (BTS, Licence, Master…) |
 | **Permis A, B, C, D, E** | catégories de permis de conduire |
-| **Favoris** | formations, établissements, auto-écoles ou permis gardés, rangés en dossiers |
-| **Avis** | note et commentaire sur un établissement ou une auto-école |
-| **Espace professionnel** | la gestion de l'établissement (`/pro/ecole`) |
-| **Établissement vérifié** | badge vert : ses accords de création et d'ouverture sont enregistrés |
+| **Offre d'emploi** · **Candidature** | annonce d'une entreprise · dossier envoyé par une personne |
+| **Profil professionnel** · **« ✓ Profil vérifié »** | profil d'emploi d'une personne · validé par YIBOLO |
+| **Diplômes / certifications** | ceux d'une personne ou demandés par une offre (Emploi) |
+| **Talents** | profils professionnels validés et visibles, que les entreprises consultent |
+| **Domaines d'activité** | une seule liste tenue par l'admin (experts, entreprises, offres, profils) ; plusieurs choix possibles |
+| **Favoris** | éléments gardés par un compte |
+| **Espace professionnel** · **Espace entreprise** | gestion de l'établissement (`/pro/ecole`) · de l'entreprise (`/pro/entreprise`) |
+| **Établissement vérifié** | badge vert : accords de création et d'ouverture enregistrés |
 
 Mots anglais : glossaire de [.claude/rules/traduction.md](../.claude/rules/traduction.md).
 
@@ -58,16 +63,20 @@ Mots anglais : glossaire de [.claude/rules/traduction.md](../.claude/rules/tradu
 
 | Rôle | Compte de départ | Première page | Espace |
 |---|---|---|---|
-| `utilisateur` | Jean Dupont (`jean.dupont@exemple.cm`) | `/accueil` | pages publiques, accueil connecté, favoris, profil, paramètres, notifications |
-| `ipes` | IPC Yaoundé (`contact@ipc.cm`) | `/accueil` | espace pro (établissement `ipc`) |
-| `cfp` | CFP du BTP (`contact@cfp-btp.cm`) | `/accueil` | espace pro (établissement `cfp-btp`) |
-| `autre` | Centre Linguistique (`contact@langues.cm`) | `/accueil` | espace pro (établissement `langues`) |
+| `utilisateur` | Jean Dupont (`jean.dupont@exemple.cm`) | `/accueil` | accueil, École, Emploi, profil professionnel, candidatures, favoris, profil, paramètres, notifications |
+| `ipes` | IPC Yaoundé (`contact@ipc.cm`) | `/accueil` | espace pro (`ipc`) |
+| `cfp` | CFP du BTP (`contact@cfp-btp.cm`) | `/accueil` | espace pro (`cfp-btp`) |
+| `autre` | Centre Linguistique (`contact@langues.cm`) | `/accueil` | espace pro (`langues`) |
+| `autre` | Auto-École Conduite Plus (`contact@conduiteplus.cm`) | `/accueil` | espace pro d'une auto-école (`conduite-plus`) |
+| `entreprise` | SCD, validée (`contact@scd.cm`) · AgriSud Cameroun, en attente (`contact@agrisud.cm`) | `/accueil` | espace entreprise |
+| `administrateur` | Mireille Atangana, super administratrice (`m.atangana@yibolo.cm`) · Patrick Essomba (`p.essomba@yibolo.cm`) · Carine Fouda (`c.fouda@yibolo.cm`) | `/admin` | administration |
 
 - Mot de passe des comptes de départ : `yibolo2026`. Connexion par e-mail ou téléphone, vérifiée dans la base (mot de passe haché).
-- **Un compte = un espace.** Les trois comptes école partagent le même espace pro (`useMonEcole`).
-- Un compte sans établissement sur `/pro/ecole…` est renvoyé à `/connexion?espace=ecole`. Les listes d'écoles renvoient un compte école vers son espace ; les fiches restent ouvertes.
-- À la première visite et après « Se déconnecter » : **visiteur non connecté**. « Se souvenir de moi » garde la session après la fermeture du navigateur.
-- **Menu du compte** : nom, « Voir mon profil » (personne) ou « Voir ma page publique » (école) ; personne : Mes favoris · Paramètres · Aide et contact · Se déconnecter ; école : Profil de l'établissement · Statistiques · Paramètres · Aide et contact · Se déconnecter. **Cloche** : lien vers les notifications, avec le nombre de non lues.
+- **Un compte = un espace.** On change de compte en se déconnectant.
+- **Pages ouvertes aux visiteurs** : la landing, « Aide et contact », « Conditions générales », la connexion, l'inscription, le mot de passe oublié, la page introuvable. Tout le reste mène à `/connexion?retour=…`, puis à la page demandée. Un visiteur garde l'en-tête et le pied de page de la landing.
+- Un compte école ne voit pas les **listes** d'écoles (« École » ouvre son espace pro) ; les fiches restent ouvertes. Un administrateur sur une page du site va à `/admin` ; un autre compte sur `/admin` voit « Accès refusé ». Un compte suspendu ne se connecte plus.
+- **Barre du haut** : logo, recherche, univers Accueil · École · Consultation (« Bientôt ») · Emploi (ouvert à la personne, à l'école en lecture et à l'entreprise, qui y trouve son espace), langue, cloche, menu du compte.
+- **Menu du compte** : personne : « Voir mon profil », Profil professionnel · Mes candidatures · Mes favoris · Paramètres · Aide et contact · Se déconnecter ; école : « Voir ma page publique », Profil de l'établissement · Statistiques · Mes favoris · Paramètres · Aide et contact · Se déconnecter ; entreprise : Mon espace entreprise · Offres d'emploi · Candidatures · Aide et contact · Se déconnecter.
 
 ---
 
@@ -75,29 +84,27 @@ Mots anglais : glossaire de [.claude/rules/traduction.md](../.claude/rules/tradu
 
 | Écran | Adresse | Contenu |
 |---|---|---|
-| **Landing** | `/` | copie gelée de yibolo-client, réservée aux visiteurs (un compte connecté va à `/accueil`) ; une carte ou la recherche mène à la connexion, puis à la page demandée |
-| **Accès des visiteurs** | — | seules la landing, « Aide et contact », « Conditions générales », la connexion, l'inscription et le mot de passe oublié sont ouvertes ; le reste mène à `/connexion?retour=…`. Un visiteur garde l'en-tête et le pied de page de la landing (décision du 2026-11-30) |
-| **Connexion** | `/connexion` | cadre de connexion (formulaire à gauche, photo et 4 points de la marque à droite) : e-mail ou téléphone, mot de passe (afficher / masquer), « Se souvenir de moi », « Mot de passe oublié ? », « Se connecter », « Créer un compte », « Continuer sans compte » ; erreur « Identifiant ou mot de passe incorrect. » |
-| **Créer un compte** | `/inscription` | Profil (École et Personne physique ouverts ; Consultant et Entreprise « Bientôt disponible ») puis les étapes du profil (§ 5.1) |
+| **Landing** | `/` | copie gelée de yibolo-client (police et couleurs du canevas depuis le 2026-11-30), réservée aux visiteurs (un compte connecté va à sa première page) |
+| **Connexion** | `/connexion` | formulaire à gauche, photo et 4 points de la marque à droite : e-mail ou téléphone, mot de passe (afficher / masquer), « Se souvenir de moi », « Mot de passe oublié ? », « Se connecter », « Créer un compte », « Continuer sans compte » ; erreur « Identifiant ou mot de passe incorrect. » ; double authentification si le compte l'a activée ; code non saisi à l'inscription : « Confirmez votre numéro » |
+| **Créer un compte** | `/inscription` | Profil (École, Personne physique, Entreprise ouverts ; Consultant « Bientôt disponible ») puis les étapes (§ 5.1) |
 | **Mot de passe oublié** | `/mot-de-passe-oublie` | numéro du compte → code à 6 chiffres → nouveau mot de passe → connexion |
-| **Aide et contact** | `/aide` | thèmes, questions fréquentes, formulaire de contact (enregistré dans `demandesAssistance`, traité dans l'admin › Assistance) ; « E-mail ou téléphone » : dès qu'un numéro est tapé, la case « +237 » apparaît à gauche (elle ne s'ouvre pas : numéros camerounais seulement, vérifiés par libphonenumber-js) ; le numéro est enregistré au format « +237 690 12 34 56 ». Après l'envoi, message éphémère et le formulaire reste (message vidé). `?question=…#aide-contact` : la question de la bulle d'aide déjà écrite, sujet « Autre » |
-| **Bulle d'aide** | toutes les pages publiques, du compte et de l'espace pro (Aide comprise) | bouton rond en bas à droite → chat « YIBOLO · Assistant YIBOLO · disponible 24/7 » (menu, nouvelle conversation, historique, fermer). Une question écrite : « YIBOLO écrit… » puis la réponse qui se déroule, tirée des questions fréquentes de l'aide. Menu « Comment puis-je vous aider ? » : 3 questions directes, celles de la page d'abord, sans celles déjà posées. Sans réponse : « Écrire à l'assistance YIBOLO » mène au formulaire de l'aide, la question écrite. Messages séparés par jour (« Aujourd'hui », « Hier », date). L'équipe ne répond pas dans le chat (par e-mail ou SMS). |
+| **Aide et contact** | `/aide` | thèmes, questions fréquentes, formulaire de contact (enregistré dans `demandesAssistance`, traité dans l'admin › Assistance ; la réponse arrive dans les notifications de qui a écrit) ; dès qu'un numéro est tapé, la case « +237 » apparaît |
+| **Bulle d'aide** | toutes les pages des cadres public, pro et entreprise | chat : la question écrite reçoit une réponse qui se déroule, tirée de l'aide ; 3 questions directes proposées ; sans réponse, « Écrire à l'assistance YIBOLO » mène au formulaire de l'aide, la question écrite ; l'équipe ne répond pas dans le chat |
 | **Conditions générales** | `/conditions` | texte des conditions |
 
 ### 5.1 Création de compte
-- **Personne physique** : Profil → **Vous** (civilité, prénom, nom, nationalité, lieu) → **Votre accès** (téléphone +237, « numéro WhatsApp », e-mail facultatif, mot de passe de 8 caractères et confirmation, conditions) → **Code** (6 cases, renvoi après 60 s ; sans serveur d'envoi, le code est affiché). Le bon code ouvre le compte sur `/accueil`.
-- **École** : Profil → **Infos** (type d'établissement, raison sociale, sigle, responsable et fonction, téléphone, e-mail, lieu, adresse, mot de passe) → **Code** → **Documents** (au moins un accord de création et un accord d'ouverture, chacun avec autorité, numéro, dates et document ; NIU et son certificat) → l'école entre dans son espace pro. Une auto-école reçoit un compte « Autre » (pas encore d'espace auto-école).
-- Le compte est enregistré dès l'envoi du code ; s'il revient sans avoir saisi le code, « Confirmez votre numéro » lui envoie un nouveau code. Un e-mail ou un numéro déjà utilisé est refusé.
-- Lieu : région → département → arrondissement (la ville se déduit) → quartier (`ChampsLieu`).
+- **Personne physique** : Profil → **Vous** (civilité, prénom, nom, nationalité, lieu) → **Votre accès** (téléphone +237, « numéro WhatsApp », e-mail facultatif, mot de passe de 8 caractères et confirmation, conditions ; « Recevoir le code ») → **Code** (6 cases, renvoi après 60 s ; sans serveur d'envoi, le code est affiché ; « Vérifier »). Le bon code ouvre le compte sur `/accueil`.
+- **École** : Profil → **Infos** (type d'établissement : IPES, CFP, Autre, Auto-école ; nom de l'établissement, sigle, responsable et fonction, téléphone, e-mail, lieu, adresse, mot de passe) → **Code** → **Documents** (au moins un accord de création et un accord d'ouverture, chacun avec autorité, numéro, dates et document ; NIU et son certificat ; « Créer mon compte ») → l'école entre dans son espace pro.
+- **Entreprise** : Profil → **Infos** (raison sociale, sigle, un ou plusieurs domaines d'activité, taille, responsable, téléphone, e-mail, siège, mot de passe) → **Code** → **Documents** (RCCM : numéro, date, extrait ; NIU et son certificat) → elle entre dans son espace, **« En attente »** de validation par YIBOLO.
+- Le compte est enregistré dès l'envoi du code ; un e-mail ou un numéro déjà utilisé est refusé. Lieu : région → département → arrondissement (la ville se déduit) → quartier (texte libre).
 
 ---
 
 ## 6. Accueil connecté — `/accueil`
 
-Réservé aux comptes connectés (un visiteur va à `/connexion`).
 - **Trois colonnes** sur ordinateur : le compte et « Mes domaines » · le fil · les experts et les sujets du moment ; sur téléphone, le fil seul.
-- **Fil** : publications des experts (pas d'offres ni de formations), avec J'aime, Commenter, Partager, menu ⋯ (Enregistrer, Copier le lien, Signaler). Recherche et filtres dans l'adresse : `?vue=enregistres`, `?domaine=`, `?sujet=`, `?q=`. Une personne physique ne publie pas.
-- **Page d'une publication** (`/accueil/publications/:id`) : rubrique, titre, auteur, date, visuel, actions, texte, sujets, commentaires (un niveau de réponses, modifier, supprimer, signaler).
+- **Fil** : publications des experts seulement (pas d'offres, pas d'écoles, pas de formations), avec le nombre de vues, J'aime, Commenter, Partager, menu ⋯ (Enregistrer, Copier le lien, Signaler). Recherche et filtres dans l'adresse : `?vue=enregistres`, `?domaine=`, `?sujet=`, `?q=`. Une personne physique ne publie pas ; pas de « Suivre ».
+- **Page d'une publication** (`/accueil/publications/:id`) : image en haut, rubrique, titre, auteur, date, actions, texte, sujets, commentaires (un niveau de réponses, modifier, supprimer, signaler).
 - Les dates s'affichent en âge (« il y a 3 h », « hier ») jusqu'à une semaine, puis en date.
 
 ---
@@ -105,102 +112,158 @@ Réservé aux comptes connectés (un visiteur va à `/connexion`).
 ## 7. Univers École
 
 ### 7.1 Page École — `/ecoles`
-Recherche (établissement ou formation, ville), puis une rangée par type (IPES, CFP, Autres établissements, Auto-écoles) avec leurs 4 premières vignettes et « Voir tout » ; une recherche montre tous les résultats. Recherche et ville dans l'adresse.
+« Que cherchez-vous ? » : texte (formation, métier, établissement, permis), type, domaine, diplôme, ville, dans l'adresse ; recherches fréquentes (BTS, Licence, Cours du soir, Informatique, Comptabilité, Permis B) ; puis une rangée par type (IPES, CFP, Autres établissements, Auto-écoles) avec ses premières vignettes et « Voir tout ».
 
 ### 7.2 Listes IPES, CFP, Autres — `/ecoles/:type`
-En-tête (titre, introduction, pilules des types avec leur nombre), filtres **Ville, Diplôme, Domaine, Cours** (cases à cocher avec le nombre de résultats ; panneau plein écran sur téléphone) et « Établissement vérifié », tri (Pertinence, Les mieux notés, Le plus de formations, Nom), vignettes, pagination (« 1 – 10 sur N »). Filtres, tri et page sont dans l'adresse.
+En-tête (titre, introduction, pilules des types avec leur nombre), recherche (« nom, formation, quartier… »), filtres **Ville, Diplôme, Domaine, Cours** (choix multiples avec le nombre de résultats ; panneau plein écran sur téléphone) et « Établissement vérifié », tri (Pertinence, Les mieux notés, Le plus de formations, Nom), vignettes de même taille (sans prix), pagination (« 1 – 10 sur N »). Tout est dans l'adresse.
 
 ### 7.3 Fiche d'un établissement — `/ecoles/:type/etablissement/:id/:onglet?`
-En-tête : couverture, logo, nom, type et lieu, « Établissement vérifié », note, nombre de formations ; Contacter, Ajouter aux favoris, Partager. Colonne de droite : contacter l'établissement (Appeler, WhatsApp), autres établissements du même type.
+En-tête : couverture, logo, nom, type et lieu, « Établissement vérifié », note, nombre de formations ; Contacter, Ajouter aux favoris, Partager. Colonne de droite : contact (Appeler, WhatsApp si coché), autres établissements du même type.
 
 | Onglet | Segment | Contenu |
 |---|---|---|
-| **Aperçu** | — | la photo ou la vidéo de présentation, à côté du texte (sans légende ; déposée dans Profil › Médias ; rien si aucune), présentation courte (Profil › Informations générales) et ses **points forts** (autant que l'école veut, ajoutés ou retirés dans Profil › Informations générales ; rien si aucun ; les textes longs passent à la ligne sans déborder), informations clés, **principales filières calculées** (filières choisies en créant les formations publiées, de la plus fournie à la moins fournie, 5 au plus ; le même chiffre au tableau de bord et au profil) avec « Voir plus » vers l'onglet Formations, dernière actualité (un clic ouvre son détail : texte complet, date limite) |
+| **Aperçu** | — | photo ou vidéo de présentation (Profil › Médias), présentation courte, points forts (sans limite, passent à la ligne), informations clés (sans débordement), principales filières **calculées** avec « Voir plus », dernière actualité (s'ouvre en détail) |
 | **Formations** | `formations` | formations publiées, filtres par diplôme et cours |
-| **Informations** | `informations` | présentation (texte de l'école, statut agréé si accords, diplômes, cours), conditions d'admission et calendrier **repris des formations**, contact et localisation (selon la visibilité), toutes les actualités publiées, documents à télécharger, FAQ ; une rubrique vide ne s'affiche pas |
-| **Avis** | `avis` | résumé des notes (sans filtre par profil), avis triés (Les plus récents, Les mieux notés), sans rôle, Utile · Partager · Signaler sous chaque avis, réponse de l'établissement, « Donner mon avis » |
-| **Galerie** | `galerie` | photos et vidéos déposées par l'école (Profil › Médias), **en albums**, un par titre (choisi dans une liste, obligatoire) : couverture, nom et nombre ; un album s'ouvre dans la visionneuse |
+| **Informations** | `informations` | présentation, informations générales (année de création, statut agréé si accords, diplômes, cours), admission et calendrier **repris des formations**, contact (deux téléphones, e-mail, site web, adresse complète) et **carte Google Maps** (point exact ou quartier), actualités, documents à télécharger, FAQ ; une rubrique vide ne s'affiche pas ; selon les Préférences de visibilité |
+| **Avis** | `avis` | résumé des notes, avis triés (Les plus récents, Les mieux notés, Les plus utiles), Utile · Partager · Signaler sous chaque avis, réponse de l'établissement, « Donner mon avis » |
+| **Galerie** | `galerie` | **albums**, un par titre (choisi dans une liste) : couverture, nom, nombre ; visionneuse plein écran |
+
+**« Voir ma page publique »** (l'école sur sa propre fiche) : aperçu sans aucune action, bandeau « Aperçu de votre page publique », « Retour à mon espace », « Répondre » gardé sous les avis.
 
 ### 7.4 Formation — `/ecoles/formations/:id/:onglet?`
-En-tête (photo, établissement, nom, diplôme, cours, rentrée), onglets **Détails** · **Programme** (`programme`) · **Conditions d'admission** (`admission`) · **Débouchés** (`debouches`) ; à droite : prochaine rentrée et date limite, l'établissement, autres formations (ces deux cartes absentes de l'aperçu de sa propre page). **Tout vient de ce que l'école saisit** dans « Créer une formation » (présentation, objectifs, niveau, mode de sélection, pièces, programme, métiers, secteurs qui recrutent, évolution de carrière) ; une partie vide ne s'affiche pas, un onglet vide dit « Pas encore renseigné par l'établissement. » (2026-11-30). Plus aucune mention des frais (décision du 2026-11-27).
+En-tête (photo, établissement, nom, diplôme, cours, rentrée), onglets **Détails** · **Programme** (`programme`) · **Conditions d'admission** (`admission`) · **Débouchés** (`debouches` : métiers, secteurs qui recrutent, évolution de carrière) ; à droite : prochaine rentrée et date limite, l'établissement, autres formations (pas dans l'aperçu de sa propre page). Tout vient de « Créer une formation » ; un onglet vide dit « Pas encore renseigné par l'établissement. ». **Aucune mention des frais.**
 
 ### 7.5 Auto-écoles — `/ecoles/auto-ecoles`
-Même gabarit que les listes : filtres **Permis** et **Ville**, carte « **Les permis** » (une tuile par permis : code, nom, durée, âge minimum ; une tuile se coche comme le filtre), tri (Pertinence, Les mieux notées, Nom, Les plus anciennes), vignettes (permis et année de création), pagination.
+Même gabarit que les listes : recherche (« nom, quartier, permis… »), filtres **Permis** et **Ville**, carte « **Les permis** » (une tuile par permis, qui se coche comme le filtre), tri, vignettes, pagination.
 
 ### 7.6 Fiche d'une auto-école — `/ecoles/auto-ecoles/:id/:onglet?`
-En-tête : couverture, logo, nom, « Auto-école · ville, quartier (région) », « Agréée », note, « Depuis 2014 » ; Contacter, Ajouter aux favoris, Partager. Colonne de droite : **Contact & accès** (adresse, téléphone, e-mail, site, Appeler, Voir sur la carte) et **Pourquoi nous choisir ?**.
+En-tête : couverture, logo, nom, lieu, « Agréée » (si un agrément est enregistré), note, année ; Contacter, Ajouter aux favoris, Partager. Colonne de droite : **Contact & accès** (adresse, téléphones, e-mail, site, Appeler, WhatsApp, plan d'accès) et **Pourquoi nous choisir ?** (ses atouts).
 
 | Onglet | Segment | Contenu |
 |---|---|---|
-| **Aperçu** | — | présentation, 4 repères (création, localisation, horaires, statut), permis proposés (liens vers leur page), galerie de 6 photos |
-| **Formations & Permis** | `formations` | puces Catégorie de permis et Type de formation, une ligne par permis (photo, durée, prix, Voir les détails) |
-| **Tarifs** | `tarifs` | une carte par permis (formation complète, prix), ce que comprend le tarif, modalités de paiement |
-| **Planning** | `planning` | puces Catégorie, prochaines sessions (tableau ; cartes sur téléphone), prochaine rentrée, bon à savoir |
-| **Galerie** | `galerie` | photos et vidéos, dans la visionneuse |
-| **Avis** | `avis` | résumé des notes, avis triés (Les plus récents, Les mieux notés), Utile, Partager, Signaler (motif), « Donner mon avis » |
-
-Un seul prix par permis (table `permis`), partout (décision du 2026-11-28).
+| **Aperçu** | — | photo ou vidéo de présentation, présentation, informations clés, permis proposés, galerie en albums |
+| **Formations & Permis** | `formations` | une ligne par permis (photo, durée, **son prix**, Voir les détails) |
+| **Tarifs** | `tarifs` | une carte par permis avec le prix de **cette** auto-école, ce que comprend le tarif |
+| **Planning** | `planning` | prochaines sessions (table `sessions`, dates relatives) |
+| **Galerie** | `galerie` | albums aux titres des auto-écoles |
+| **Avis** | `avis` | comme un établissement |
 
 ### 7.7 Page d'un permis — `/ecoles/auto-ecoles/:id/permis/:code/:onglet?`
-Gabarit des fiches (pas de planche dans le canevas) : « Permis B – Véhicule léger », l'auto-école, durée, âge minimum, prix ; Ajouter aux favoris, Partager. Onglets **Aperçu** (présentation, programme, conditions) · **Programme** · **Conditions** · **Tarifs** · **Planning** ; à droite : le prix et ce qu'il comprend, Contact & accès. Un permis que l'auto-école ne propose pas ramène à son onglet Formations & Permis.
+« Permis B – Véhicule léger », l'auto-école, durée, âge minimum, prix ; onglets **Aperçu** · **Programme** · **Conditions** · **Tarifs** · **Planning** ; à droite le prix et ce qu'il comprend, Contact & accès. Un permis que l'auto-école ne propose pas ramène à son onglet Formations & Permis.
 
 ### 7.8 Avis
-« Donner mon avis » ouvre une fenêtre : note globale (1 à 5), commentaire d'au moins 10 caractères. L'avis s'enregistre et s'affiche en tête ; message « Merci ! Votre avis sera publié après vérification par YIBOLO. ». L'établissement connecté répond aux avis de sa fiche.
-
-### 7.9 Favoris — `/favoris`
-Le cœur (vignettes) et « Ajouter aux favoris » (fiches) ajoutent ou retirent un favori ; dossiers Mes formations, Mes établissements, À comparer. La page « Mes favoris » (personne physique) : filtres Tous · Formations · Établissements avec leur nombre, retirer, tout supprimer.
+« Donner mon avis » ouvre une fenêtre : note globale (1 à 5) et commentaire d'au moins 10 caractères. L'avis s'affiche en tête (« à l'instant ») ; message « Merci ! Votre avis sera publié après vérification par YIBOLO. ». L'établissement connecté répond aux avis de sa fiche.
 
 ---
 
 ## 8. Compte de la personne physique
 
-- **Mon profil** (`/profil`) : civilité, prénom, nom, nationalité, date de naissance, téléphone (WhatsApp, un nouveau numéro est confirmé par code), e-mail, résidence, photo (enregistrée dès qu'elle est choisie).
-- **Paramètres** (`/parametres`) : notifications par sujet et par canal (Application, SMS, E-mail), mot de passe (8 caractères, une majuscule, un chiffre, un caractère spécial), langue, suppression du compte.
-- **Notifications** (`/notifications`) : Toutes / Non lues, « Nouvelles » puis « Plus tôt », marquer lue / non lue, supprimer, tout marquer comme lu.
-- Réservé au rôle `utilisateur` : un visiteur va à la connexion, une école à son espace pro.
+- **Mon profil** (`/profil`) : civilité, prénom, nom, nationalité, date de naissance, téléphone (WhatsApp ; un nouveau numéro est confirmé par code), e-mail, résidence, photo (enregistrée dès qu'elle est choisie).
+- **Paramètres** (`/parametres`) : Notifications (par sujet, **SMS** et **E-mail** ; une notification arrive toujours dans l'application) · **Emploi** (profil visible, salaire, âge et nationalité, WhatsApp) · Mot de passe (8 caractères, une majuscule, un chiffre, un caractère spécial) · Langue · Supprimer mon compte.
+- **Notifications** (`/notifications`) : Toutes / Non lues, « Nouvelles » puis « Plus tôt » ; un clic la marque lue et ouvre ce dont elle parle ; « Tout marquer comme lu » ; pas de bouton par notification.
+- **Mes favoris** (`/favoris`) : filtres Tous · Formations · Établissements · Offres · Publications avec leur nombre ; retirer, tout supprimer ; astuce selon le compte.
+- **Profil professionnel**, **Mes candidatures** : § 10.
+- Tous ces écrans partagent le cadre « Mon compte » (`CadreMonCompte`) ; boutons de formulaire collés en bas, « Enregistrer » gris tant que rien n'a changé, confirmation avant de quitter sans enregistrer.
 
 ---
 
 ## 9. Espace professionnel École — `/pro/ecole`
 
-Un seul espace pour les IPES, CFP et Autres. Cadre : barre du haut du site, menu de l'établissement dans une carte de 240 px (photo, nom, type, « Établissement vérifié », « Voir ma page publique », 6 menus) ; tiroir sur téléphone.
+Un seul espace pour les IPES, CFP, Autres et auto-écoles, menu adapté au type. Cadre : barre du haut du site, menu de l'établissement dans une carte de 240 px (photo, nom, type, « Établissement vérifié », « Voir ma page publique ») ; tiroir sur téléphone.
 
 | Menu | Adresse | Contenu |
 |---|---|---|
-| **Tableau de bord** | `/pro/ecole` | chiffres clés, « À faire », complétude du profil, aperçu de la page publique, raccourcis |
-| **Profil de l'établissement** | `/pro/ecole/profil/:onglet?` | Informations générales · Coordonnées (`coordonnees`, site web ; sans site : fenêtre « Pas encore de site web ? ») · Agrément & documents (`agrement` : accords de création et d'ouverture, NIU) · Médias (`medias` : logo, photos, vidéos) |
-| **Formations** › Gérer | `/pro/ecole/formations` | tableau (formation, filière, diplôme, durée, prochaine rentrée, actions : Voir, Dupliquer — formulaire prérempli, rien n'est enregistré avant « Enregistrer » —, Supprimer), recherche, filière, tri, pagination ; les lignes sont les formations de la page publique (pas de brouillon) |
-| **Formations** › Créer | `/pro/ecole/formations/nouvelle/:onglet?` · `…/:id/modifier/:onglet?` | **3 onglets** : Informations générales · Présentation (`presentation`) · Admission et programme (`admission`) ; une erreur dans un autre onglet l'ouvre ; nom composé à partir de la nomenclature (diplôme, secteur, domaine, spécialité, option), organisation (durée, date limite, date de rentrée, cours), présentation (texte, photo facultative, objectifs), conditions d'admission (mode de sélection, pièces), programme (un bloc par semestre : année, semestre, volume horaire, matières), débouchés (métiers, secteurs qui recrutent, évolution de carrière) ; progression, « Bon à savoir », aperçu ; « Annuler » ou « Enregistrer et continuer » (publiée tout de suite) |
-| **Contenus et informations** | `/pro/ecole/contenus/:onglet?` | Actualités (premier onglet, publication, page « Voir ma publication ») · Documents (`documents`, liste de contrôle des documents attendus, importer, remplacer) · FAQ (`faq`, catégories, ajouter une question) |
-| **Statistiques** | `/pro/ecole/statistiques` | période (7 jours, 30 jours, 6 mois), vues, téléchargements, note, évolution des visites, sources, formations les plus consultées, dernières activités, export PDF (impression) ; tout est mesuré (table `evenements`) |
-| **Paramètres** | `/pro/ecole/parametres/:onglet?` | Compte · Sécurité (`securite`) · Notifications · Préférences · Utilisateurs (`utilisateurs`, « Inviter un utilisateur ») · À propos (`a-propos`) |
+| **Tableau de bord** | `/pro/ecole` | chiffres clés, « À faire », complétude du profil, informations à gérer, actions rapides ; le détail est dans Statistiques |
+| **Profil de l'établissement** / **de l'auto-école** | `/pro/ecole/profil/:onglet?` | Informations générales (type, année de création en liste, présentation, points forts) · Coordonnées (`coordonnees` : deux téléphones, WhatsApp, e-mail, site web, adresse, position sur la carte ; sans site : « Vous n’avez pas encore de site web ? ») · Agrément & documents (`agrement` : accords de création et d'ouverture sur la page, NIU) · Médias (`medias` : logo, bannière, photo ou vidéo de présentation, galerie avec titres en liste) |
+| **Formations** › Gérer | `/pro/ecole/formations` | tableau (formation, filière, diplôme, durée, rentrée ; Voir, Dupliquer, Supprimer), recherche, filière, tri, pagination |
+| **Formations** › Créer | `/pro/ecole/formations/nouvelle/:onglet?` · `…/:id/modifier/:onglet?` | 3 onglets (Informations générales · Présentation · Admission et programme), nom composé depuis la nomenclature ; « Annuler » ou « Enregistrer et continuer » (publiée tout de suite, pas de brouillon) |
+| **Contenus et informations** | `/pro/ecole/contenus/:onglet?` | Actualités · Documents (`documents`, liste de contrôle) · FAQ (`faq`) |
+| **Permis & tarifs** (auto-école) | `/pro/ecole/permis` | permis proposés, prix de chacun, ce que comprend le tarif |
+| **Planning** (auto-école) | `/pro/ecole/planning` | sessions : permis, date, jours, horaires, durée, places |
+| **Statistiques** | `/pro/ecole/statistiques` | période, vues, provenance, téléchargements, formations (ou permis) les plus consultées, activités, export PDF ; tout est mesuré |
+| **Mes favoris** | `/pro/ecole/favoris` | les offres d'emploi gardées (Tous · Offres · Publications) |
+| **Paramètres** | `/pro/ecole/parametres/:onglet?` | Compte · Sécurité (`securite` : mot de passe, double authentification, sessions, activité) · Notifications (la liste et les réglages SMS / E-mail) · Préférences (visibilité des contacts, de l'adresse, des avis) · Utilisateurs (`utilisateurs`, « Inviter un utilisateur ») · À propos (`a-propos`) |
+
+Une école ne garde en favori **que des offres d'emploi** (pas d'établissements, de formations, d'auto-écoles ni de permis).
 
 ---
 
-## 10. Pages masquées
+## 10. Emploi de la personne et de l'école
 
-Masquées le 2026-11-25 à la demande du porteur du projet (code gardé, sans adresse ; à refaire d'après le canevas si elles reviennent) : **préinscription** à une formation (4 étapes), **inscription en auto-école** (3 étapes) et sa modification, **Mon espace** (Aperçu, Mes préinscriptions, Mes permis, Mes avis) et ses dossiers.
+| Écran | Adresse | Contenu |
+|---|---|---|
+| **Offres d'emploi** | `/emploi` | pilules des contrats, recherche, filtres (domaine, lieu, niveau, expérience…), tri, vignettes (logo, entreprise, domaines), pagination ; filtres dans l'adresse |
+| **Fiche d'une offre** | `/emploi/offres/:id` | **une seule page** : bannière de l'entreprise, détails (contrat, lieu, salaire, domaines du poste, description, missions, avantages) puis **profil recherché** (niveau, expérience, compétences, langues, diplômes / certifications, permis) ; à droite : date limite, l'entreprise, « Votre profil et cette offre » (personne) ; « Postuler maintenant », le cœur, « Partager » ; sur téléphone, ces trois boutons dans une **barre fixée en bas** |
+| **Postuler** | fenêtre (pleine page sur téléphone) | sans profil validé, d'abord « Compléter mon profil » ou « Continuer ma candidature » ; la personne **joint son CV** (jamais repris du profil) et les pièces demandées, un message ; « Une fois envoyée, votre candidature ne peut plus être modifiée. » ; l'entreprise est prévenue |
+| **Profil professionnel** | `/profil-professionnel/:onglet?` | encadré court (état et visibilité, « Gérer la visibilité ») ; **Poste recherché** (un ou plusieurs métiers, domaines, spécialités ; contrats, disponibilité, villes, mode, salaire) · **Parcours, diplômes et CV** (`parcours` : niveau, expérience, diplômes / certifications avec document, expériences avec description, compétences, langues, CV) ; envoyé à YIBOLO, validé ou refusé ; un changement de métier, de diplôme ou de CV le renvoie en vérification |
+| **Mes candidatures** | `/candidatures` | Envoyée, Retenue, Non retenue (motif) ; retirer une candidature en cours |
+
+**Une école** lit la liste et les fiches, partage, garde en favori ; **pas de « Postuler »** ni de « Votre profil et cette offre » (encadré « Seules les personnes peuvent postuler aux offres. ») ; ses vues ne comptent pas.
 
 ---
 
-## 11. Consultation et Emploi — `/consultation`, `/emploi`
+## 11. Espace entreprise — `/pro/entreprise`
 
-Page « bientôt disponible », avec « Explorer les écoles ». **À venir (maquette : « CONSULTATION ») :** espace professionnel du consultant en 11 menus (Tableau de bord, Mon profil, Mes services, Agenda et rendez-vous, Salle de consultation, Demande de prestation, Mes clients, Revenus et paiements, Avis & réputation, Statistiques, Paramètres), puis l'espace public. Rien n'est commencé ; à confirmer par le porteur du projet.
+Validée par YIBOLO avant de publier (bandeau et bouton désactivé tant qu'elle est « En attente »).
+
+| Menu | Adresse | Contenu |
+|---|---|---|
+| **Tableau de bord** | `/pro/entreprise` | bannière, chiffres (offres en ligne, candidatures, à examiner, retenus), à faire, complétude, actions rapides |
+| **Profil de l'entreprise** | `/pro/entreprise/profil/:onglet?` | Informations générales (domaines, taille, présentation, avantages, logo, bannière) · Coordonnées (`coordonnees` : deux numéros, position GPS, site web) · Documents (`documents`, en lecture) |
+| **Offres d'emploi** | `/pro/entreprise/offres`, `…/nouvelle` (`?copie=`), `…/:id/modifier` | gérer (publiée, fermée, à sa date limite ; dupliquer, fermer, rouvrir, supprimer) ; publier (champs du § 10, domaines parmi tous ceux de YIBOLO) |
+| **Candidatures** | `/pro/entreprise/candidatures` (`?offre=`) | Toutes · Nouvelles · Retenues · Refusées, « Profils vérifiés », « Vérifiés d’abord » ; dossier ; Retenir · Refuser (motif) · Annuler la décision ; le candidat est prévenu |
+| **Talents** | `/pro/entreprise/talents`, `…/:id/:onglet?` | profils validés et visibles ; recherche, filtres, tri ; fiche Aperçu · Parcours · Avis, CV à télécharger ; « Contacter » seulement pour une entreprise validée |
+| **Statistiques** | `/pro/entreprise/statistiques` | vues des offres, candidatures, taux, sources, offres les plus consultées |
+| **Paramètres** | `/pro/entreprise/parametres/:onglet?` | ceux de l'espace pro (Compte, Sécurité, Notifications, Utilisateurs, À propos) |
 
 ---
 
-## 12. Écrans d'erreur et états
+## 12. Administration — `/admin`
 
-- **Adresse inconnue** et **identifiant inconnu** (établissement, formation, auto-école, permis) : « Page introuvable », avec un retour.
+Pour l'équipe YIBOLO (comptes `administrateur`), par la connexion des comptes. Détail : [.claude/rules/administration.md](../.claude/rules/administration.md).
+
+| Rubrique | Contenu |
+|---|---|
+| **Vue d'ensemble** | chiffres clés (comptes, écoles dont auto-écoles, publications, visites, signalements), nouveaux comptes, comptes par type, établissements par région, **À traiter** |
+| **Statistiques** | École, Emploi, Accueil, Comptes |
+| **Utilisateurs** | Personnes · Écoles (puce « Auto-écoles ») · Consultants · Entreprises ; fiche complète de chacun (documents compris), Valider / Refuser (entreprise, profil professionnel), Suspendre, Supprimer |
+| **Modération** | Publications, Avis, Commentaires, Contenus des écoles, Offres d'emploi : masquer, rétablir, supprimer |
+| **Signalements** | à traiter, traités |
+| **Assistance** | demandes d'aide à traiter, traitées, réponse envoyée dans les notifications |
+| **Référentiels** | Domaines d'activité · Sujets · Formations (nomenclature) · Diplômes · Permis · Emploi · Galerie · Découpage géographique |
+| **Fonctionnalités à venir** | En préparation · En test · Ouvert |
+| **Équipe** | super administrateur seulement : ajouter, nommer, désactiver, retirer |
+| **Paramètres** | Mon compte, Sécurité (double authentification), Notifications, Préférences, Plateforme, Journal d'activité |
+
+Ses décisions **agissent sur le site** : contenu masqué → disparaît ; compte suspendu → connexion refusée et fiche retirée ; entreprise ou profil validé → visible ; badge retiré → disparaît.
+
+---
+
+## 13. Pages masquées
+
+Masquées le 2026-11-25 (code gardé, sans adresse ; à refaire d'après le canevas si elles reviennent) : **préinscription** à une formation, **inscription en auto-école** et sa modification, **Mon espace** (Aperçu, Mes préinscriptions, Mes permis, Mes avis) et ses dossiers.
+
+---
+
+## 14. Consultation et Métiers
+
+« Consultation » : « Bientôt » dans le menu, page « bientôt disponible ». **À venir (maquette : « CONSULTATION ») :** espace du consultant en 11 menus (Tableau de bord, Mon profil, Mes services, Agenda et rendez-vous, Salle de consultation, Demande de prestation, Mes clients, Revenus et paiements, Avis & réputation, Statistiques, Paramètres), puis l'espace public. Rien n'est commencé ; à confirmer par le porteur du projet.
+
+---
+
+## 15. Écrans d'erreur et états
+
+- **Adresse inconnue** et **identifiant inconnu** : « Page introuvable », avec un retour.
 - **Page qui plante** : « Une erreur est survenue » dans le cadre, menu conservé.
 - **Page qui ne se télécharge pas** : « Pas de connexion internet », avec « Réessayer » ; bandeau en bas de l'écran quand la connexion est coupée.
-- **Bloc de données en erreur** : « Réessayer » à la place du bloc ; **liste vide** : message et action (« Réinitialiser les filtres »).
+- **Bloc de données en erreur** : « Réessayer » à la place du bloc ; **liste vide** : message et action.
 - **Chargement** : squelettes de la même forme que le contenu.
+- **Formulaire** : erreur sous le champ ; boutons collés en bas ; « Quitter sans enregistrer ? » avant de perdre une saisie.
 
 ---
 
-## 13. Ce qui est simulé
+## 16. Ce qui est simulé
 
-- **Pas de serveur** : tout est enregistré dans la base du navigateur (IndexedDB) ; vider les données du site remet les données de départ.
+- **Pas de serveur** : tout est enregistré dans la base du navigateur (IndexedDB) ; une fenêtre privée ou un autre navigateur a sa propre copie ; vider les données du site remet les données de départ. Les onglets d'un même navigateur se tiennent à jour entre eux.
 - **Code par SMS** : affiché à l'écran.
-- Toutes les actions sont réelles : vidéo (lecteur), carte (Google Maps), WhatsApp (wa.me), partage (feuille du téléphone ou lien copié), fichiers joints (enregistrés dans la base), export PDF (impression).
+- Toutes les actions sont réelles : vidéo (lecteur), carte (Google Maps intégré), WhatsApp (wa.me), partage (feuille du téléphone ou lien copié), fichiers joints (enregistrés dans la base, 3 Mo au plus), export PDF (impression).

@@ -1,0 +1,32 @@
+# Domaines, listes de référence et choix multiples
+
+## Partout où il y a un domaine, on en choisit plusieurs (décision du 2026-12-04)
+| Qui | Champ | Où on le saisit | Où il se voit |
+|---|---|---|---|
+| Personne | `metiers`, `domaines`, `specialites` du profil professionnel | Profil professionnel › Poste recherché | fiche et vignette du talent, recherche et filtres des talents, « Votre profil et cette offre », Postuler, dossier d'une candidature, admin (fiche de la personne) |
+| Entreprise | `domaines` | inscription, Profil de l'entreprise | tableau de bord, menu, offres, fiche dans l'admin, listes et export de l'admin |
+| Offre | `domaines` (« Domaines du poste ») | Publier / Modifier une offre (parmi **tous** les domaines de YIBOLO, le premier de l'entreprise par défaut) | vignette, fiche, filtre et recherche des offres, gestion des offres, modération, référentiels |
+| Expert (consultant) | `domaines` | données | accueil (domaines d'expertise), favoris, admin (liste, fiche), référentiels, statistiques, vue d'ensemble |
+| Filtres | — | listes des offres, des talents, Modération › Publications | choix multiple avec recherche (`ListeMultiple`, `ariaLabel`, `className`) |
+
+- Saisie : `ListeMultiple` (`grand` 48 px dans un formulaire) pour une liste connue ; `ListeEtiquettes` pour des valeurs libres (métiers, spécialités, compétences).
+- Affichage des noms : **une seule fonction**, `nomsDesDomaines` / `useNomsDomaines` (`src/data/hooks.ts`) ; jamais une recopie.
+- Un changement de type (`string` → `string[]`) se répercute **partout** : types, données de départ (`VERSION_DONNEES` augmenté), lectures, filtres, admin, statistiques, référentiels, règles.
+
+## Les listes de référence
+| Liste | Table | Tenue par | Sert à |
+|---|---|---|---|
+| Domaines d'activité | `domainesExpertise` | admin (Référentiels) | experts, entreprises, offres, profils professionnels ; **une seule liste** (plus de « secteurs d'activité ») |
+| Nomenclature des formations | `nomenclatureFormations` | admin (Référentiels › Formations) | nom des formations (secteur › domaine › filière › spécialité › option), filières de la fiche |
+| Diplômes | `diplomes` | admin | formations des écoles |
+| Permis | `permis` | admin | auto-écoles |
+| Langues de l'Emploi | `languesEmploi` | admin (Référentiels › Emploi) | offres, profils professionnels |
+| Contrats, niveaux, expériences, fonctions, tailles | fixes (`common`, clé `emploi`) | code (avec leur usage affiché dans l'admin) | offres, profils, inscription |
+| Titres de la galerie | `rubriquesGalerie` (`pour: 'auto-ecole'` pour les auto-écoles) | admin (Référentiels › Galerie) | Profil › Médias |
+| Sujets | `sujetsPublication` | admin | publications |
+| Découpage géographique | `regions`, `departements`, `arrondissements` | admin | lieu de tout compte (`ChampsLieu`) ; le quartier reste un texte libre |
+
+- Un élément **désactivé** n'est plus proposé ; il reste affiché là où il est déjà utilisé.
+- Un élément **utilisé** ne se supprime pas (« Utilisé par … »).
+- Les listes sont proposées **dans l'ordre de l'admin**, éléments actifs seulement (`estActif`, `rangDe`, `actifsDansLOrdre`, `src/shared/utils/referentiels.ts`).
+- Les valeurs restent en français dans les données ; on les traduit à l'affichage quand ce sont des valeurs fixes (voir [traduction.md](traduction.md)).

@@ -21,6 +21,24 @@
 13. **Poids** : après l'ajout d'une bibliothèque, taille des fichiers de `dist/assets` (voir [performances.md](performances.md)).
 14. **Site et admin** : un bloc partagé modifié se vérifie sur les pages du site **et** de l'admin qui l'utilisent ; une décision de l'admin (masquer, suspendre) se vérifie sur le site (voir [front-et-admin.md](front-et-admin.md)).
 
+## Les parcours à rejouer, par compte (« teste tout », 2026-12-03)
+Scripts Playwright dans le dossier temporaire (jamais dans le projet), une connexion par compte, aux deux largeurs. Pour un changement qui touche plusieurs comptes, **rejouer tous ceux concernés**, et vérifier que ce que fait l'un se voit chez l'autre.
+
+| Compte | Parcours |
+|---|---|
+| Visiteur | landing → une carte → connexion → retour à la page demandée ; Aide et contact (formulaire) ; bulle d'aide ; inscription personne et école ; mot de passe oublié |
+| Personne (`jean.dupont@exemple.cm`) | accueil (J'aime, commenter, enregistrer, signaler) ; École (recherche, listes, filtres, fiches, formation, auto-école, permis) ; avis (donner, Utile, Partager, Signaler) ; favoris (ajouter, retirer, filtres) ; Emploi (liste, fiche, Postuler avec CV, profil professionnel, Mes candidatures, retirer) ; profil, paramètres, notifications |
+| École (`contact@ipc.cm`, `contact@cfp-btp.cm`, `contact@langues.cm`) | espace pro (profil et ses 4 onglets, formation créée puis vue sur la fiche, contenus, FAQ, statistiques, paramètres, invitation) ; aperçu de la page publique et « Répondre » à un avis ; Emploi en lecture (pas de Postuler), favori d'une offre dans « Mes favoris » de l'espace pro, puis navigation ailleurs |
+| Auto-école (`contact@conduiteplus.cm`) | Permis & tarifs, Planning (session ajoutée puis vue sur la fiche), profil, statistiques, aperçu |
+| Entreprise validée (`contact@scd.cm`) | publier, modifier, dupliquer, fermer une offre ; candidatures (retenir, refuser avec motif, annuler) ; talents (recherche, fiche, avis) ; statistiques ; paramètres |
+| Entreprise en attente (`contact@agrisud.cm`) | bandeau, publication impossible, coordonnées des talents cachées |
+| Admin (`m.atangana@yibolo.cm`) | valider une entreprise et un profil professionnel (effet chez eux), masquer un contenu (disparaît du site), suspendre un compte (connexion refusée), traiter un signalement et une demande d'assistance, référentiels, équipe |
+
+- **Tour complet** : toutes les adresses de chaque compte (environ 300 pages du site et 130 de l'admin), aux deux largeurs : aucune erreur dans la console, aucune page vide, aucun « Page introuvable » ou « Accès refusé » inattendu, aucun défilement horizontal ; les renvois (gardes) sont notés et vérifiés.
+- **Formulaires de modification** : boutons gris au départ, bleus après un changement, gris après l'enregistrement ; quitter sans enregistrer ouvre la fenêtre ; après l'enregistrement, on part sans fenêtre.
+- **Navigation** : depuis chaque page touchée, cliquer vers une autre page du menu et vérifier qu'on y arrive (le défaut « je ne peux plus cliquer ailleurs » du 2026-12-04).
+- Un test qui échoue seulement quand d'autres tournent en même temps : le relancer seul avant de conclure (voir [pieges-connus.md](pieges-connus.md)).
+
 ## Après
 - Supprimer les fichiers temporaires (captures, scripts, extraits de la maquette). Ils vont dans le dossier temporaire, **jamais dans le projet**.
 - Dire ce qui a été vérifié, et comment. Si un test échoue, le dire avec le résultat.

@@ -21,17 +21,17 @@ src/
 │   ├── communaute/       accueil/ (accueil connecté, publications)
 │   ├── landing/          accueil des visiteurs, page « bientôt disponible »
 │   ├── pages/            Aide et contact, Conditions générales
-│   ├── emploi/           espace-entreprise/ (tableau de bord, profil, offres, candidatures)
+│   ├── emploi/           candidat/ (offres, Postuler, profil professionnel, Mes candidatures) · espace-entreprise/ (tableau de bord, profil, offres, candidatures, talents, statistiques, paramètres)
 │   ├── admin/            administration YIBOLO (/admin) : vue-d-ensemble, statistiques, utilisateurs, moderation, signalements, assistance, referentiels, fonctionnalites, equipe, parametres
 │   └── design-system/    /design-system (développement seulement)
-│                         plus tard : consultation/, emploi/
+│                         plus tard : consultation/
 ├── shared/             ce qui sert à plusieurs parties
 │   ├── shadcn/           briques shadcn/ui (voir composants.md)
 │   ├── blocs/            blocs (chargement, états, formulaire, marque, cadres…)
 │   ├── ui/               liens (Lien, LienActif), Vague de la landing ; le reste ne sert qu'aux pages masquées
 │   ├── forms/            ChampsLieu, accords (Accords.tsx) ; Fields.tsx et SelectionGeographique ne servent qu'aux pages masquées
 │   ├── errors/           ErrorBoundary
-│   ├── hooks/            useFavorites, useParametresRecherche, useMesureALaVue, useEnLigne
+│   ├── hooks/            useFavorites, useParametresRecherche, useMesureALaVue, useEnLigne, useColleEnBas, useProposerSiteWeb, useLibellesEmploi, useEstMobile
 │   ├── locales/          textes du namespace common (fr.json, en.json)
 │   ├── utils/            routes, cible, format (nombres), dates (date-fns), storage, cn, accords, fichiers, liens, mesures, motDePasse, geographie…
 │   └── types.ts          types du domaine

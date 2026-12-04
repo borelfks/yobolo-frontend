@@ -11,7 +11,8 @@
 | `entreprise` | SCD (Société Camerounaise de Distribution, validée), AgriSud Cameroun (en attente) | `entrepriseId` : `scd`, `agrisud` | `/accueil` |
 | `administrateur` | Mireille Atangana (super administratrice), Patrick Essomba, Carine Fouda (équipe YIBOLO) | — | `/admin` |
 
-- **Tous les comptes arrivent sur l'accueil connecté** (`account.home` = `/accueil`, `useSession`) ; une école ouvre son espace pro depuis le menu du compte ou « École ». « Mes favoris » : personne physique et école. Une école lit les offres d'emploi (« Emploi ») sans postuler (décision du 2026-12-04).
+- **Tous les comptes arrivent sur l'accueil connecté** (`accueilDuCompte` : `/accueil`, `/admin` pour l'équipe YIBOLO) ; une école ouvre son espace pro depuis le menu du compte ou « École », une entreprise le sien depuis « Emploi ». « Mes favoris » : personne physique et école (offres seulement). Une école lit les offres d'emploi (« Emploi ») sans postuler (décision du 2026-12-04).
+- **Favoris, candidatures, profil professionnel, avis, demandes** : tout ce qui appartient à un compte porte son `compteId` ; deux comptes du même navigateur ne partagent rien.
 - **Un compte = un espace.** Pas de changement de rôle : on change de compte en se déconnectant puis en se reconnectant.
 - Session : `useSession()` (`modules/compte/auth/hooks/useSession.tsx`) garde l'identifiant du compte sous `yibolo:compte` ; le compte est lu dans la base. À la première visite : **visiteur non connecté**.
 - L'établissement de l'espace pro : `useMonEcole()` (celui du compte ; l'IPC par défaut).
@@ -23,7 +24,7 @@
 4. « Mot de passe oublié ? » : page `/mot-de-passe-oublie` (comme yibolo-client) : numéro du compte → code à 6 chiffres (affiché à l'écran, faute de SMS sans serveur) → nouveau mot de passe enregistré (haché). « Se souvenir de moi » coché : la session reste après fermeture du navigateur ; sinon elle s'arrête (stockage de la visite). « Continuer sans compte » mène à l'accueil.
 
 ## Inscription (`/inscription`)
-1. **Profil** : École, Consultant, Entreprise, Personne physique (« École », plus « École / IPES », décision du 2026-11-30). **École** et **Personne physique** sont ouverts ; Consultant et Entreprise affichent « Bientôt disponible » (décisions du 2026-11-24).
+1. **Profil** : École, Consultant, Entreprise, Personne physique (« École », plus « École / IPES », décision du 2026-11-30). **École**, **Personne physique** et **Entreprise** (depuis le 2026-12-02) sont ouverts ; Consultant affiche « Bientôt disponible ».
 2. **Infos** : raison sociale ou nom, téléphone, e-mail, région, ville, quartier, mot de passe (8 caractères) + confirmation.
 3. **Documents** (obligatoires) : école : au moins un accord de création et un accord d'ouverture, chacun avec son autorité, son numéro, ses dates et son document (`ListeAccords`, table `accordsEtablissement`), puis le NIU et son certificat.
 4. **« Créer mon compte »** : le compte (statut « Validé ») et son établissement sont enregistrés, et l'école **entre directement dans son espace professionnel**. **Pas de validation par YIBOLO** (décision du 2026-11-27). Le compte est enregistré dès l'envoi du code ; un e-mail déjà utilisé est refusé.
@@ -39,7 +40,11 @@
 | Compte (ou établissement) suspendu par l'équipe YIBOLO | connexion refusée : « Ce compte est suspendu par YIBOLO… » |
 | « Se déconnecter » | → `/connexion` |
 
-- Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école). Personne : Mes favoris · Paramètres · Aide et contact · Se déconnecter. École : Profil de l'établissement · Statistiques · Mes favoris · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter. On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).
+- Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école).
+  - Personne : Profil professionnel · Mes candidatures · Mes favoris · Paramètres · Aide et contact · Se déconnecter.
+  - École : Profil de l'établissement · Statistiques · Mes favoris (`/pro/ecole/favoris`) · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter.
+  - Entreprise : Mon espace entreprise · Offres d'emploi · Candidatures · Aide et contact · Se déconnecter.
+  - On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).
 - « Voir ma page publique » ouvre un **aperçu** de la fiche de l'école : sans actions, seulement la navigation et « Répondre » aux avis (voir [avis-et-favoris.md](avis-et-favoris.md)).
 - Il n'y a pas de vraie sécurité (pas encore d'API) : ces gardes servent la démonstration. Ne pas ajouter de logique d'authentification réelle.
 
