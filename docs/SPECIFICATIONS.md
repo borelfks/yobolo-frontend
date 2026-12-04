@@ -229,7 +229,7 @@ Pour l'équipe YIBOLO (comptes `administrateur`), par la connexion des comptes. 
 | **Utilisateurs** | Personnes · Écoles (puce « Auto-écoles ») · Consultants · Entreprises ; fiche complète de chacun (documents compris), Valider / Refuser (entreprise, profil professionnel), Suspendre, Supprimer |
 | **Modération** | Publications, Avis, Commentaires, Contenus des écoles, Offres d'emploi : masquer, rétablir, supprimer |
 | **Signalements** | à traiter, traités |
-| **Assistance** | demandes d'aide à traiter, traitées, réponse envoyée dans les notifications |
+| **Assistance** | demandes d'aide à traiter, traitées, réponse envoyée dans les notifications ; **Sites web** : écoles et entreprises sans site web, leurs demandes « Être contacté » à traiter |
 | **Référentiels** | Domaines d'activité · Sujets · Formations (nomenclature) · Diplômes · Permis · Emploi · Galerie · Découpage géographique |
 | **Fonctionnalités à venir** | En préparation · En test · Ouvert |
 | **Équipe** | super administrateur seulement : ajouter, nommer, désactiver, retirer |

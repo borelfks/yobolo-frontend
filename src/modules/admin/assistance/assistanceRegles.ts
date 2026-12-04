@@ -1,11 +1,13 @@
+import { SUJET_SITE_WEB } from '@/shared/hooks/useProposerSiteWeb'
+
 /*
  * L'assistance : les demandes envoyées par le formulaire « Vous ne trouvez pas
  * votre réponse ? » du site (page Aide et contact, ou depuis la bulle d'aide
  * quand l'assistant n'a pas de réponse).
  */
 
-/** Les onglets : à traiter (sans segment d'adresse), traitées. */
-export type OngletAssistance = 'a-traiter' | 'traitees'
+/** Les onglets : à traiter (sans segment d'adresse), traitées, sites web (écoles et entreprises sans site, demandes « Être contacté »). */
+export type OngletAssistance = 'a-traiter' | 'traitees' | 'sites-web'
 
 /** Le statut enregistré → la fin de sa clé de traduction et la couleur de son badge. */
 /** « Envoyée » s'affiche « Nouvelle » (personne ne l'a ouverte : c'est ce que compte le menu), « En cours » s'affiche « Lue » (en attente de réponse). */
@@ -21,6 +23,7 @@ const CLES_SUJET = {
   Favoris: 'favoris',
   'Espace professionnel': 'pro',
   Autre: 'autre',
+  [SUJET_SITE_WEB]: 'siteWeb',
 } as const
 
 /** La clé de traduction d'un sujet, ou `null` pour un sujet inconnu (affiché tel quel). */

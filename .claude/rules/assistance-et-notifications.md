@@ -16,6 +16,11 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 - L'admin la traite (Assistance) ; sa **réponse arrive dans les notifications** de qui a écrit (personne : `/notifications` ; école : cloche de son espace pro).
 - « Assistance YIBOLO » et « Contacter le support » de l'espace pro enregistrent aussi une demande.
 
+## « Vous n’avez pas encore de site web ? » (école, entreprise)
+- La fenêtre s'ouvre après l'enregistrement du profil sans site web (une fois par visite, plus jamais après une demande) : « Plus tard » ou **« Être contacté »** (`ModaleSiteWeb`, `useProposerSiteWeb`).
+- « Être contacté » enregistre une **demande d'assistance** (sujet « Création d’un site web », `SUJET_SITE_WEB`) **au nom de l'école ou de l'entreprise, avec le contact du compte** (jamais « Visiteur »).
+- **L'équipe la gère dans Assistance** (décision du 2026-12-04) : elle arrive dans « À traiter » et dans l'onglet **Sites web**, qui montre aussi toutes les écoles (auto-écoles comprises) et entreprises sans site web, avec les chiffres (sans site web sur le total, demandes à traiter, traitées) ; la réponse arrive dans les notifications de l'organisation.
+
 ## Notifications
 ### Où elles se lisent
 | Compte | Page | Cloche |
