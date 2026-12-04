@@ -465,7 +465,8 @@ export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string
 export type DomaineExpertise = { id: string; nom: string }
 
 /** Un expert (consultant) qui publie sur le fil de l'accueil. */
-export type Expert = { id: string; nom: string; photo: string; domaineId: string; ville: string }
+/** Un expert (consultant) : un ou plusieurs domaines d'activité (table `domainesExpertise`). */
+export type Expert = { id: string; nom: string; photo: string; domaines: string[]; ville: string }
 
 /** Une publication du fil : écrite par un expert (table `experts`) ou par un compte (table `comptes`). */
 export type Publication = {

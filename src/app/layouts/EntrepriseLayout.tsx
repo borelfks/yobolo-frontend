@@ -10,6 +10,7 @@ import { ROUTES } from '@/shared/utils/routes'
 import { CadrePro } from './CadrePro'
 import { EnteteMenuPro, NavPro } from './MenuPro'
 import { entrepriseNav, rubriqueOuverte } from './navConfig'
+import { nomsDesDomaines } from '@/data/hooks'
 
 const ICONES_STATUT = { enAttente: Clock, validee: BadgeCheck, refusee: OctagonX } as const
 const COULEURS_STATUT = { enAttente: 'text-warning-strong', validee: 'text-success', refusee: 'text-destructive-hover' } as const
@@ -20,7 +21,7 @@ function MenuEntreprise({ onNavigate, enTete }: { onNavigate?: () => void; enTet
   const { account } = useSession()
   const entreprise = useCollectionWhenReady('entreprises')?.find((e) => e.id === account?.entrepriseId)
   const domainesExpertise = useCollectionWhenReady('domainesExpertise')
-  const domaine = entreprise?.domaines.flatMap((id) => domainesExpertise?.find((d) => d.id === id)?.nom ?? []).join(', ')
+  const domaine = nomsDesDomaines(domainesExpertise ?? [], entreprise?.domaines).join(', ')
   const nouvelles = useCollectionWhenReady('candidatures')?.filter((c) => c.entrepriseId === entreprise?.id && c.statut === 'nouvelle').length ?? 0
   if (!entreprise) return null
   const cle = CLE_STATUT_ENTREPRISE[entreprise.statut]

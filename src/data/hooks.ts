@@ -590,8 +590,11 @@ export type OffreResumee = Offre & { entreprise: Entreprise; domainesNoms: strin
  */
 export function useNomsDomaines() {
   const domaines = useCollection('domainesExpertise')
-  return (ids: string[] = []) => ids.flatMap((id) => domaines.find((d) => d.id === id)?.nom ?? [])
+  return (ids: string[] = []) => nomsDesDomaines(domaines, ids)
 }
+
+/** Les noms d'une liste de domaines, dans l'ordre des identifiants (pour un calcul qui a déjà la liste des domaines). */
+export const nomsDesDomaines = (domaines: { id: string; nom: string }[], ids: string[] = []) => ids.flatMap((id) => domaines.find((d) => d.id === id)?.nom ?? [])
 
 /**
  * Les offres que voit une personne (liste, fiche, favoris, candidatures),

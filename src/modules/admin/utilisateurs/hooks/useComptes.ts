@@ -1,7 +1,7 @@
 import { useCollection } from '@/data'
 import type { PermisCode, StatutCompte, TypeEcole } from '@/shared/types'
 import { moyenne, statutDe } from '@/modules/admin/utilisateurs/utilisateursRegles'
-import { useAutoEcoles, useEtablissements } from '@/data/hooks'
+import { nomsDesDomaines, useAutoEcoles, useEtablissements } from '@/data/hooks'
 import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 
 export type LignePersonne = { id: string; nom: string; telephone: string; ville: string; region?: string; inscritLe: string; statut: StatutCompte; derniereActivite: string; email?: string }
@@ -71,7 +71,7 @@ export function useListeComptes() {
     id: x.id,
     nom: x.nom,
     photo: x.photo,
-    domaine: domaines.find((d) => d.id === x.domaineId)?.nom ?? '',
+    domaine: nomsDesDomaines(domaines, x.domaines).join(', '),
     ville: x.ville,
     publications: publications.filter((p) => p.auteurType === 'expert' && p.auteurId === x.id).length,
     statut: statutDe(statuts, x.id),

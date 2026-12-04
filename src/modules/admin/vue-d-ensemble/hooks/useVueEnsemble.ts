@@ -1,7 +1,7 @@
 import { useCollection } from '@/data'
 import { evolution, fenetre, points, type Periode } from '@/shared/utils/periodes'
 import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
-import { useAutoEcoles, useEtablissements } from '@/data/hooks'
+import { nomsDesDomaines, useAutoEcoles, useEtablissements } from '@/data/hooks'
 import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 
 /** Compte des éléments d'une liste par clé, triés du plus grand au plus petit. */
@@ -48,7 +48,7 @@ export function useVueEnsemble(periode: Periode) {
   const visites = visitesDe(f.debut, f.fin)
 
   const aTraiter = signalements.filter((s) => s.statut === 'a-traiter')
-  const domaineDe = new Map(experts.map((e) => [e.id, domainesExpertise.find((d) => d.id === e.domaineId)?.nom]))
+  const domainesDe = new Map(experts.map((e) => [e.id, nomsDesDomaines(domainesExpertise, e.domaines)]))
   // Une formation enregistrée est publiée (pas de brouillon).
   const publiees = formations
 
@@ -70,7 +70,7 @@ export function useVueEnsemble(periode: Periode) {
     types: { personnes: personnes.length, ecoles: ecoles.length, autoEcoles: autoEcoles.length, consultants: experts.length },
     regions: compter([...ecoles, ...autoEcoles], (e) => e.region),
     domaines: { lignes: premiers(compter(publiees, (x) => x.domaine), 6), total: publiees.length },
-    expertise: { lignes: compter(publications, (p) => domaineDe.get(p.auteurId)), total: publications.length },
+    expertise: { lignes: compter(publications.flatMap((p) => domainesDe.get(p.auteurId) ?? []), (nom) => nom), total: publications.length },
     sources: { lignes: sources.map((s) => ({ nom: s.nom, valeur: Math.round(visites * s.partSite) })), total: visites },
     activite: journal.slice(0, 4),
   }

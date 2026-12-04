@@ -15,6 +15,7 @@ import { num } from '@/shared/utils/format'
 import { ActionsCompte } from '@/modules/admin/utilisateurs/components/ActionsCompte'
 import { BadgeStatut, CelluleIdentite } from '@/modules/admin/utilisateurs/components/Blocs'
 import { statutDe } from '@/modules/admin/utilisateurs/utilisateursRegles'
+import { nomsDesDomaines } from '@/data/hooks'
 
 type Filtre = 'toutes' | StatutEntreprise
 export type LigneEntreprise = Entreprise & { domaineNom: string; offresEnLigne: number }
@@ -33,7 +34,7 @@ export function ListeEntreprises() {
   const [filtre, setFiltre] = useState<Filtre>('toutes')
   const lignes: LigneEntreprise[] = [...entreprises]
     .sort((a, b) => b.le.localeCompare(a.le))
-    .map((e) => ({ ...e, domaineNom: e.domaines.flatMap((id) => domaines.find((d) => d.id === id)?.nom ?? []).join(', ') || '—', offresEnLigne: offres.filter((o) => o.entrepriseId === e.id && etatOffre(o, aujourdhui) !== 'fermee').length }))
+    .map((e) => ({ ...e, domaineNom: nomsDesDomaines(domaines, e.domaines).join(', ') || '—', offresEnLigne: offres.filter((o) => o.entrepriseId === e.id && etatOffre(o, aujourdhui) !== 'fermee').length }))
   const nombre = (s: StatutEntreprise) => lignes.filter((l) => l.statut === s).length
   const visibles = lignes.filter((l) => filtre === 'toutes' || l.statut === filtre)
   const colonnes: Colonne<LigneEntreprise>[] = [

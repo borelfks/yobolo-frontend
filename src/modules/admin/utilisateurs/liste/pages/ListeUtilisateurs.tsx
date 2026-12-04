@@ -16,6 +16,7 @@ import { ListeEntreprises } from '@/modules/admin/utilisateurs/liste/components/
 import { ListeEcoles } from '@/modules/admin/utilisateurs/liste/components/ListeEtablissements'
 import { ListePersonnes } from '@/modules/admin/utilisateurs/liste/components/ListePersonnes'
 import { formaterDate } from '@/shared/utils/dates'
+import { nomsDesDomaines } from '@/data/hooks'
 
 /** 3. Utilisateurs (planches « AdminUtilisateurs… ») : tous les comptes, par type. */
 export function ListeUtilisateurs() {
@@ -85,7 +86,7 @@ function Contenu() {
       ],
       entreprises: [
         [t('entreprises.colonne'), t('entreprises.colonnes.domaine'), t('entreprises.colonnes.ville'), t('csv.telephone'), t('entreprises.colonnes.inscrite'), t('entreprises.colonnes.statut')],
-        ...entreprises.map((e) => [e.nom, e.domaines.flatMap((id) => domaines.find((d) => d.id === id)?.nom ?? []).join(', '), e.ville, e.telephone, date(e.le), e.statut]),
+        ...entreprises.map((e) => [e.nom, nomsDesDomaines(domaines, e.domaines).join(', '), e.ville, e.telephone, date(e.le), e.statut]),
       ],
     }
     telechargerCsv(`yibolo-${actif}-${AUJOURDHUI}.csv`, lignes[actif])

@@ -86,7 +86,7 @@ export function useStatsAccueil(periode: Periode) {
     lectures: serieJournaliere(stats, 'lectures', periode),
     jaimes: publiees.reduce((s, p) => s + p.jaimes, 0),
     commentaires: { total: commentaires.length, masques: commentaires.filter((c) => c.statut !== 'Visible').length },
-    parDomaine: compter(publiees, (p) => domaineDe.get(expertDe.get(p.auteurId)?.domaineId ?? '')),
+    parDomaine: compter(publiees.flatMap((p) => expertDe.get(p.auteurId)?.domaines ?? []), (id) => domaineDe.get(id)),
     sujets: { total: sujets.length, lignes: compter(publiees.flatMap((p) => p.sujets), (s) => sujetDe.get(s) ?? s).slice(0, 6) },
     // Sans lecture enregistrée, les deux listes restent vides (« Pas encore de données »).
     expertsLus: sommer(publiees, (p) => expertDe.get(p.auteurId)?.nom, (p) => p.lectures).filter((l) => l.valeur > 0),

@@ -1,6 +1,7 @@
 import { useCollection } from '@/data'
 import { statutDe } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
+import { nomsDesDomaines } from '@/data/hooks'
 
 /**
  * Tout ce que l'admin sait d'un consultant (expert) : sa fiche (`experts`),
@@ -22,7 +23,7 @@ export function useFicheConsultant(id: string) {
   const sesSujets = [...new Set(sesPublications.flatMap((p) => p.sujets))].map(nomSujet)
   return {
     x,
-    domaine: domaines.find((d) => d.id === x.domaineId)?.nom,
+    domaine: nomsDesDomaines(domaines, x.domaines).join(', ') || undefined,
     publications: sesPublications,
     sujets: sesSujets,
     nomSujet,

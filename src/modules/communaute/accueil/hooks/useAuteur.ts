@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { useComptes, useDomainesExpertise, useExperts } from '@/data/hooks'
+import { nomsDesDomaines, useComptes, useDomainesExpertise, useExperts } from '@/data/hooks'
 
 /**
  * Qui a écrit (une publication, un commentaire) : un expert (table `experts`)
@@ -15,7 +15,7 @@ export function useAuteurs() {
   return (id: string, repli?: { nom: string; photo?: string }): { nom: string; photo?: string; role: string } => {
     const expert = experts.find((e) => e.id === id)
     if (expert) {
-      const domaine = domaines.find((d) => d.id === expert.domaineId)?.nom
+      const domaine = nomsDesDomaines(domaines, expert.domaines).join(', ')
       return { nom: expert.nom, photo: expert.photo, role: [domaine, expert.ville].filter(Boolean).join(' · ') }
     }
     const compte = comptes.find((c) => c.id === id)

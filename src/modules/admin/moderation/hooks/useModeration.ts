@@ -1,6 +1,7 @@
 import { useCollection } from '@/data'
 import { useContenusDuSite } from './useContenusDuSite'
 import type { AvisAModerer, CommentaireAModerer, ContenuEcole, StatutModeration } from '@/shared/types'
+import { nomsDesDomaines } from '@/data/hooks'
 import {
   cleCible,
   couper,
@@ -29,7 +30,7 @@ export type LignePublication = LigneModeration & {
   extrait: string
   auteur: string
   photo?: string
-  domaineId?: string
+  domainesIds: string[]
   domaine: string
   lectures: number
   signalements: number
@@ -62,7 +63,6 @@ export function useModeration() {
   const lignesPublications: LignePublication[] = publications.map((p) => {
     const cible: Cible = { table: 'publications', id: p.id }
     const expert = experts.find((e) => e.id === p.auteurId)
-    const domaine = domaines.find((d) => d.id === expert?.domaineId)
     const auteur = expert?.nom ?? '—'
     const titre = titrePublication(p)
     const ouverts = aTraiter(cible)
@@ -77,8 +77,8 @@ export function useModeration() {
       extrait: couper(titre, 80),
       auteur,
       photo: expert?.photo,
-      domaineId: domaine?.id,
-      domaine: domaine?.nom ?? '—',
+      domainesIds: expert?.domaines ?? [],
+      domaine: nomsDesDomaines(domaines, expert?.domaines).join(', ') || '—',
       lectures: p.lectures,
       signalements: ouverts.reduce((n, s) => n + s.nombre, 0),
     }
@@ -95,7 +95,7 @@ export function useModeration() {
     .map((o) => {
       const cible: Cible = { table: 'offres', id: o.id }
       const entreprise = entreprises.find((e) => e.id === o.entrepriseId)?.nom ?? '—'
-      return { id: o.id, cible, statut: site.statut(cible, true), qui: `${entreprise} · ${ilYA(o.le)}`, texte: `${o.titre}\n\n${o.description}`, objet: fr('journal.objet.offre', { titre: o.titre }), aTraiter: [], titre: o.titre, domaine: o.domaines.flatMap((id) => domainesExpertise.find((d) => d.id === id)?.nom ?? []).join(', '), entreprise, publiee: ilYA(o.le), candidatures: candidatures.filter((c) => c.offreId === o.id).length }
+      return { id: o.id, cible, statut: site.statut(cible, true), qui: `${entreprise} · ${ilYA(o.le)}`, texte: `${o.titre}\n\n${o.description}`, objet: fr('journal.objet.offre', { titre: o.titre }), aTraiter: [], titre: o.titre, domaine: nomsDesDomaines(domainesExpertise, o.domaines).join(', '), entreprise, publiee: ilYA(o.le), candidatures: candidatures.filter((c) => c.offreId === o.id).length }
     })
 
   return { publications: lignesPublications, avis: lignesAvis, commentaires: lignesCommentaires, contenus: lignesContenus, offres: lignesOffres }

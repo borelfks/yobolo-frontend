@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useDomainesExpertise, useExperts, useSujetsPublication } from '@/data/hooks'
+import { nomsDesDomaines, useDomainesExpertise, useExperts, useSujetsPublication } from '@/data/hooks'
 import { EXPERTS_EN_APERCU, SUJETS_DU_MOMENT } from '@/modules/communaute/accueil/accueilFil'
 import { Carte, PhotoRonde } from '@/modules/communaute/accueil/components/Carte'
 import { usePublicationsDuFil } from '@/modules/communaute/accueil/hooks/useFilDAccueil'
@@ -18,7 +18,9 @@ export function CarteExperts() {
   const { publications } = usePublicationsDuFil()
   const { filtres, seulement } = useFiltresDuFil()
   const [tous, setTous] = useState(false)
-  const tries = experts.toSorted((a, b) => Number(filtres.domaines.includes(b.domaineId)) - Number(filtres.domaines.includes(a.domaineId)))
+  // Les experts des domaines choisis d'abord.
+  const dansLesDomaines = (e: { domaines: string[] }) => Number(e.domaines.some((d) => filtres.domaines.includes(d)))
+  const tries = experts.toSorted((a, b) => dansLesDomaines(b) - dansLesDomaines(a))
   return (
     <Carte className="px-4 pt-3.5 pb-2">
       <h2 className="text-base font-bold">{t('experts.titre')}</h2>
@@ -29,7 +31,7 @@ export function CarteExperts() {
             <PhotoRonde src={e.photo} nom={e.nom} />
             <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
               <b className="text-sm">{e.nom}</b>
-              <span className="text-xs text-muted-foreground">{[domaines.find((d) => d.id === e.domaineId)?.nom, e.ville].filter(Boolean).join(' · ')}</span>
+              <span className="text-xs text-muted-foreground">{[nomsDesDomaines(domaines, e.domaines).join(', '), e.ville].filter(Boolean).join(' · ')}</span>
               <Button variant="link" className="mt-1 text-meta" onClick={() => seulement({ experts: [e.id] })}>
                 {t('experts.voirSes', { count: nb })}
               </Button>

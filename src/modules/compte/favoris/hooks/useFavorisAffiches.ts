@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { data } from '@/data'
-import { useAutoEcoles, useDomainesExpertise, useEnregistrements, useEtablissements, useExperts, useFormations, useOffresResumees, usePermisCatalogue, usePublications } from '@/data/hooks'
+import { nomsDesDomaines, useAutoEcoles, useDomainesExpertise, useEnregistrements, useEtablissements, useExperts, useFormations, useOffresResumees, usePermisCatalogue, usePublications } from '@/data/hooks'
 import { ecoleUrl, formationUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useFavorites } from '@/shared/hooks/useFavorites'
@@ -167,7 +167,7 @@ export function useFavorisAffiches() {
     const p = publications.find((x) => x.id === e.publicationId)
     if (!p) continue
     const expert = experts.find((x) => x.id === p.auteurId)
-    const domaine = domaines.find((d) => d.id === (expert?.domaineId ?? p.domaines[0]))?.nom
+    const domaine = nomsDesDomaines(domaines, expert?.domaines ?? p.domaines.slice(0, 1)).join(', ')
     lignes.push({
       cle: `publication-${e.id}`,
       genre: 'publications',

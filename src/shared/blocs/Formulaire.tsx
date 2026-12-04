@@ -231,6 +231,8 @@ export function ListeMultiple({
   placeholder,
   invalide,
   grand = false,
+  ariaLabel,
+  className,
 }: {
   id?: string
   valeurs: string[]
@@ -240,6 +242,9 @@ export function ListeMultiple({
   invalide?: boolean
   /** 48 px, comme les champs des écrans de connexion et d'inscription. */
   grand?: boolean
+  /** Le nom du champ quand il n'a pas d'étiquette (filtre d'une liste). */
+  ariaLabel?: string
+  className?: string
 }) {
   const choisies = options.filter((o) => valeurs.includes(o.value))
   return (
@@ -249,11 +254,13 @@ export function ListeMultiple({
           id={id}
           type="button"
           aria-invalid={invalide || undefined}
+          aria-label={ariaLabel}
           aria-describedby={invalide && id ? `${id}-erreur` : undefined}
           className={cn(
             'flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-sm border border-input bg-card px-3 text-left text-ui font-medium text-foreground transition-colors outline-none focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring aria-invalid:border-destructive',
             grand && 'h-12',
             !choisies.length && 'font-normal text-subtle-foreground',
+            className,
           )}
         >
           <span className="truncate">{choisies.length ? choisies.map((o) => o.label).join(', ') : placeholder}</span>

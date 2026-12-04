@@ -10,17 +10,21 @@ import { ActionsModeration } from './ActionsModeration'
 import { BadgeStatut } from './BadgeStatut'
 import { CelluleContenu, CelluleTexte } from './CelluleContenu'
 import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
+import { useNomsDomaines } from '@/data/hooks'
+import { ListeMultiple } from '@/shared/blocs/Formulaire'
 
 /** 8.1 Modération › Publications : chiffres, recherche, filtres (domaine, statut) et liste des publications de l'accueil. */
 export function ListePublications({ lignes }: { lignes: LignePublication[] }) {
   const { t } = useTranslation('admin-moderation')
-  const [domaine, setDomaine] = useState('tous')
+  const [choisis, setChoisis] = useState<string[]>([])
   const [statut, setStatut] = useState('tous')
-  const filtrees = lignes.filter((l) => (domaine === 'tous' || l.domaineId === domaine) && (statut === 'tous' || (statut === 'masquee') === estMasque(l.statut)))
-  const domaines = [...new Map(lignes.filter((l) => l.domaineId).map((l) => [l.domaineId ?? '', l.domaine])).entries()].map(([valeur, libelle]) => ({ valeur, libelle }))
-  const filtre = domaine !== 'tous' || statut !== 'tous'
+  const filtrees = lignes.filter((l) => (choisis.length === 0 || l.domainesIds.some((d) => choisis.includes(d))) && (statut === 'tous' || (statut === 'masquee') === estMasque(l.statut)))
+  // Les domaines des auteurs des publications, un ou plusieurs à la fois.
+  const nomsDomaines = useNomsDomaines()
+  const domaines = [...new Set(lignes.flatMap((l) => l.domainesIds))].map((id) => ({ value: id, label: nomsDomaines([id])[0] ?? id }))
+  const filtre = choisis.length > 0 || statut !== 'tous'
   const reinitialiser = () => {
-    setDomaine('tous')
+    setChoisis([])
     setStatut('tous')
   }
 
@@ -40,7 +44,7 @@ export function ListePublications({ lignes }: { lignes: LignePublication[] }) {
       recherche={{ placeholder: t('publications.recherche'), texte: (l) => `${l.extrait} ${l.auteur}` }}
       filtres={
         <>
-          <FiltreDeroulant label={t('publications.domaine')} tous={{ valeur: 'tous', libelle: t('publications.tousDomaines') }} valeur={domaine} surChoix={setDomaine} options={domaines} />
+          <ListeMultiple ariaLabel={t('publications.domaine')} valeurs={choisis} onChange={setChoisis} placeholder={t('publications.tousDomaines')} options={domaines} className="md:w-56" />
           <FiltreDeroulant
             label={t('filtres.statut')}
             tous={{ valeur: 'tous', libelle: t('filtres.tousStatuts') }}
