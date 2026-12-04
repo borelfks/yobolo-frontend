@@ -11,7 +11,7 @@ import { VerificationCode } from '@/modules/compte/auth/components/VerificationC
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { PhotoDuCompte } from '@/modules/compte/mon-espace/components/PhotoDuCompte'
 import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
-import { CaseACocher, Champ, ChampTelephone, ListeDeroulante } from '@/shared/blocs/Formulaire'
+import { CaseACocher, Champ, ChampTelephone, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { Button } from '@/shared/shadcn/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/shared/shadcn/dialog'
@@ -184,16 +184,19 @@ export function ProfilCompte() {
           onChange={changerLieu}
           erreurs={{ region: e.region?.message, departement: e.departement?.message, arrondissement: e.arrondissement?.message, quartier: e.quartier?.message }}
         />
-        <div className="flex flex-wrap items-center gap-3 border-t border-border pt-2">
+        <PiedFormulaire
+          debut={
+            enregistre && (
+              <span role="status" className="text-sm font-bold text-success">
+                {t('profil.enregistre')}
+              </span>
+            )
+          }
+        >
           <Button type="submit" loading={formState.isSubmitting}>
             {t('profil.enregistrer')}
           </Button>
-          {enregistre && (
-            <span role="status" className="text-sm font-bold text-success">
-              {t('profil.enregistre')}
-            </span>
-          )}
-        </div>
+        </PiedFormulaire>
       </form>
       <Dialog open={!!aConfirmer} onOpenChange={(o) => !o && setAConfirmer(null)}>
         <DialogContent>

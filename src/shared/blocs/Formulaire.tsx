@@ -347,12 +347,23 @@ export function Conseil({ titre, children }: { titre?: ReactNode; children: Reac
 }
 
 /**
- * Le pied d'un formulaire : ses boutons à droite sur ordinateur ; sur
- * téléphone, en pleine largeur sur une bande blanche, le bouton principal en haut.
+ * Le pied d'un formulaire (comme le FormFooter d'Autopia) : collé en bas de
+ * l'écran tant que le formulaire défile, il reprend sa place à la fin. Sur
+ * téléphone, ses boutons en pleine largeur, le principal en haut ; sur
+ * ordinateur, à droite. `debut` : ce qui se pose à gauche (« Enregistré »).
+ * La bulle d'aide remonte au-dessus quand il est à l'écran (`data-pied-formulaire`).
  */
-export function PiedFormulaire({ children, className }: { children: ReactNode; className?: string }) {
+export function PiedFormulaire({ children, debut, className }: { children: ReactNode; debut?: ReactNode; className?: string }) {
   return (
-    <div className={cn('flex flex-col-reverse gap-2 border-y border-border bg-card p-4 *:w-full lg:flex-row lg:flex-wrap lg:justify-end lg:border-0 lg:bg-transparent lg:px-0 lg:py-1 lg:*:w-auto', className)}>
+    <div
+      data-pied-formulaire=""
+      className={cn(
+        'sticky bottom-0 z-20 flex flex-col-reverse gap-2 border-t border-border bg-card/95 p-4 backdrop-blur *:w-full',
+        'lg:bottom-4 lg:flex-row lg:flex-wrap lg:items-center lg:justify-end lg:rounded-lg lg:border lg:px-4 lg:py-3 lg:shadow-floating lg:*:w-auto',
+        className,
+      )}
+    >
+      {debut && <span className="lg:mr-auto">{debut}</span>}
       {children}
     </div>
   )

@@ -8,7 +8,7 @@ import { enregistrerProfil, manquesProfil } from '@/modules/emploi/candidat/cand
 import { BoutonJoindre } from '@/modules/emploi/candidat/components/BoutonJoindre'
 import { FenetreDiplome } from '@/modules/emploi/candidat/components/profil/FenetreDiplome'
 import { FenetreExperience } from '@/modules/emploi/candidat/components/profil/FenetreExperience'
-import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
+import { Champ, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -231,11 +231,11 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
           </span>
         }
       />
-      <div className="flex flex-wrap items-center gap-3 border-t border-border pt-2">
+      <PiedFormulaire>
         <Button loading={envoi} onClick={() => void terminer()}>
           {profil.statut === 'Refusé' ? t('parcours.renvoyer') : aEnvoyer ? t('parcours.envoyer') : t('parcours.enregistrer')}
         </Button>
-      </div>
+      </PiedFormulaire>
 
       {diplome && (
         <FenetreDiplome

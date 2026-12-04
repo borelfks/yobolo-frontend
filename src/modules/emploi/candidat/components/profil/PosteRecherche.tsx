@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { toast } from 'sonner'
 import { useDomainesActivite, useVilles } from '@/data/hooks'
 import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
-import { Champ, ListeDeroulante, ListeMultiple } from '@/shared/blocs/Formulaire'
+import { Champ, ListeDeroulante, ListeMultiple, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
@@ -163,11 +163,11 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
       <div className="h-px bg-border" />
       <h2 className="text-lg font-bold">{t('poste.visibilite')}</h2>
       <p className="-mt-2 text-sm text-muted-foreground">{t('poste.visibiliteTexte')}</p>
-      <div className="flex flex-wrap items-center gap-3 border-t border-border pt-2">
+      <PiedFormulaire>
         <Button type="submit" loading={formState.isSubmitting}>
           {t('poste.continuer')}
         </Button>
-      </div>
+      </PiedFormulaire>
     </form>
   )
 }
