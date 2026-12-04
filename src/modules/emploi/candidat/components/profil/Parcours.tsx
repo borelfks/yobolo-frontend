@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap, X } from 'lucide-react'
 import { useCollection } from '@/data'
+import { useLanguesEmploi } from '@/data/hooks'
 import { enregistrerProfil, manquesProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { BoutonJoindre } from '@/modules/emploi/candidat/components/BoutonJoindre'
 import { FenetreDiplome } from '@/modules/emploi/candidat/components/profil/FenetreDiplome'
@@ -13,7 +14,7 @@ import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import type { DiplomePro, ExperienceDemandee, ExperiencePro, NiveauEtudes, NiveauLangue, ProfilPro } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
-import { EXPERIENCES, LANGUES, NIVEAUX_ETUDES, NIVEAUX_LANGUE } from '@/shared/utils/emploi'
+import { EXPERIENCES, NIVEAUX_ETUDES, NIVEAUX_LANGUE } from '@/shared/utils/emploi'
 import { joindreFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
 /** Un titre de partie du formulaire, et sa phrase d'appoint. */
@@ -37,6 +38,7 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
   const { t } = useTranslation('candidat', { keyPrefix: 'profil' })
   const { t: tc } = useTranslation()
   const fichiers = useCollection('fichiers')
+  const languesProposees = useLanguesEmploi()
   const [niveau, setNiveau] = useState<NiveauEtudes | ''>(profil.niveau ?? '')
   const [experience, setExperience] = useState<ExperienceDemandee | ''>(profil.experience ?? '')
   const [diplome, setDiplome] = useState<DiplomePro | 'nouveau' | null>(null)
@@ -201,7 +203,7 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
         ))}
         <div className="flex flex-wrap items-end gap-3">
           <Champ id="pp-langue" label={t('parcours.ajouterLangue')} className="flex-[1_1_220px]">
-            <ListeDeroulante id="pp-langue" valeur={langue} onChange={setLangue} placeholder={t('parcours.choisirLangue')} options={LANGUES.filter((l) => !profil.langues.some((x) => x.langue === l)).map((l) => ({ value: l, label: l }))} />
+            <ListeDeroulante id="pp-langue" valeur={langue} onChange={setLangue} placeholder={t('parcours.choisirLangue')} options={languesProposees.filter((l) => !profil.langues.some((x) => x.langue === l)).map((l) => ({ value: l, label: l }))} />
           </Champ>
           <Champ id="pp-niveau-langue" label={t('parcours.niveauLangue')} className="flex-[1_1_220px]">
             <ListeDeroulante id="pp-niveau-langue" valeur={niveauLangue} onChange={setNiveauLangue} placeholder={t('parcours.choisirNiveau')} options={NIVEAUX_LANGUE.map((n) => ({ value: n, label: tc(`emploi.niveauxLangue.${n}`) }))} />

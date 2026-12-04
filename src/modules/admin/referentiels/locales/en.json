@@ -4,9 +4,11 @@
   "onglets": {
     "expertise": "Fields of activity",
     "sujets": "Topics",
-    "domaines": "Fields of study",
+    "formations": "Programmes",
     "diplomes": "Diplomas",
     "permis": "Licences",
+    "emploi": "Jobs",
+    "galerie": "Gallery",
     "decoupage": "Administrative divisions"
   },
   "annuler": "Cancel",
@@ -15,16 +17,20 @@
     "titres": {
       "expertise": "Fields of activity",
       "sujets": "Post topics",
-      "domaines": "Fields of study",
       "diplomes": "Diplomas",
-      "permis": "Licences"
+      "permis": "Licences",
+      "galerie": "Album titles: institutions",
+      "galerieAuto": "Album titles: driving schools",
+      "langues": "Languages"
     },
     "ajouter": {
       "expertise": "+ Add a field",
       "sujets": "+ Add a topic",
-      "domaines": "+ Add a field",
       "diplomes": "+ Add a diploma",
-      "permis": "+ Add a licence"
+      "permis": "+ Add a licence",
+      "galerie": "+ Add a title",
+      "galerieAuto": "+ Add a title",
+      "langues": "+ Add a language"
     },
     "recherche": "Search the list…",
     "conseil": "An item in use cannot be deleted: deactivate it instead, it disappears from the choices without breaking anything.",
@@ -48,7 +54,13 @@
       "formations_other": "{{count}} programmes",
       "autoEcoles_one": "{{count}} driving school",
       "autoEcoles_other": "{{count}} driving schools",
-      "aucun": "Not used yet"
+      "aucun": "Not used yet",
+      "etablissements_one": "{{count}} institution",
+      "etablissements_other": "{{count}} institutions",
+      "offres_one": "{{count}} offer",
+      "offres_other": "{{count}} offers",
+      "profils_one": "{{count}} profile",
+      "profils_other": "{{count}} profiles"
     },
     "permis": "{{code}} — {{nom}}",
     "renommer": "Rename",
@@ -69,17 +81,21 @@
       "titres": {
         "expertise": "Add a field of expertise",
         "sujets": "Add a topic",
-        "domaines": "Add a field of study",
         "diplomes": "Add a diploma",
-        "permis": "Add a licence"
+        "permis": "Add a licence",
+        "galerie": "Add an album title",
+        "galerieAuto": "Add an album title (driving schools)",
+        "langues": "Add a language"
       },
       "nom": "Name",
       "exemples": {
         "expertise": "E.g. Taxation",
         "sujets": "E.g. Labour law",
-        "domaines": "E.g. Business & Management",
         "diplomes": "E.g. Bachelor's degree",
-        "permis": "E.g. Trailer"
+        "permis": "E.g. Trailer",
+        "galerie": "E.g. Laboratories",
+        "galerieAuto": "E.g. Our vehicles",
+        "langues": "E.g. Bassa"
       },
       "types": "Offered to",
       "typesNoms": {
@@ -299,5 +315,96 @@
     },
     "objet": "“{{nom}}” · {{liste}}",
     "objetRenomme": "“{{ancien}}” → “{{nom}}” · {{liste}}"
+  },
+  "nomenclature": {
+    "intro": "Sector › field › branch › speciality › option: the cascade offered to institutions when they create a programme, which gives the programme its name.",
+    "arbre": "Programme nomenclature",
+    "fil": "Path of the item",
+    "toutes": "All programmes",
+    "recherche": "Search the list…",
+    "filtrer": "Filter items",
+    "niveaux": {
+      "secteur": "Sector",
+      "domaine": "Field",
+      "filiere": "Branch",
+      "specialite": "Speciality",
+      "option": "Option"
+    },
+    "pluriels": {
+      "secteur": "Sectors",
+      "domaine": "Fields",
+      "filiere": "Branches",
+      "specialite": "Specialities",
+      "option": "Options"
+    },
+    "ajouter": {
+      "secteur": "+ Add a sector",
+      "domaine": "+ Add a field",
+      "filiere": "+ Add a branch",
+      "specialite": "+ Add a speciality",
+      "option": "+ Add an option"
+    },
+    "compte": {
+      "secteur_one": "{{count}} sector",
+      "secteur_other": "{{count}} sectors",
+      "domaine_one": "{{count}} field",
+      "domaine_other": "{{count}} fields",
+      "filiere_one": "{{count}} branch",
+      "filiere_other": "{{count}} branches",
+      "specialite_one": "{{count}} speciality",
+      "specialite_other": "{{count}} specialities",
+      "option_one": "{{count}} option",
+      "option_other": "{{count}} options",
+      "aucun_one": "",
+      "aucun_other": ""
+    },
+    "resume": "{{secteurs}} sectors · {{domaines}} fields · {{filieres}} branches · {{specialites}} specialities · {{options}} options",
+    "publiees": "Published programmes",
+    "proposee": "Offered when creating",
+    "oui": "Yes",
+    "non": "No",
+    "enfantsDe": "{{niveau}} of “{{nom}}”",
+    "puces": {
+      "tous": "All ({{n}})",
+      "avec": "With programmes ({{n}})",
+      "desactives": "Deactivated ({{n}})"
+    },
+    "formations_one": "{{count}} programme",
+    "formations_other": "{{count}} programmes",
+    "aucuneFormation": "No programme",
+    "colonneFormations": "Programmes",
+    "vide": "Nothing here yet.",
+    "annuler": "Cancel",
+    "dans": "In “{{nom}}”",
+    "aideAjout": "It is offered at once to institutions creating a programme.",
+    "erreur": "The action could not be saved. Try again."
+  },
+  "emploi": {
+    "titre": "Job lists",
+    "intro": "The same lists are used by companies’ offers and by people’s professional profiles: this is how we tell whether a profile matches an offer.",
+    "fixe": "Fixed list",
+    "contrats": {
+      "titre": "Contract types",
+      "sous": "Job offers, professional profile, experience."
+    },
+    "niveaux": {
+      "titre": "Education levels",
+      "sous": "The level an offer asks for and the profile’s level."
+    },
+    "experiences": {
+      "titre": "Experience",
+      "sous": "The experience asked for and the profile’s."
+    },
+    "fonctions": {
+      "titre": "Manager’s position",
+      "sous": "When a company signs up."
+    },
+    "offres_one": "{{count}} offer",
+    "offres_other": "{{count}} offers",
+    "profils_one": "{{count}} profile",
+    "profils_other": "{{count}} profiles",
+    "entreprises_one": "{{count}} company",
+    "entreprises_other": "{{count}} companies",
+    "aucun": "Not used yet"
   }
 }

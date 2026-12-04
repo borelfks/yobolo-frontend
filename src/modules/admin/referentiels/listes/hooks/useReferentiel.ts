@@ -1,14 +1,14 @@
 import { data, newId, useCollection } from '@/data'
-import type { DiplomeType, Domaine, PermisCode, PermisInfo, TypeSlug } from '@/shared/types'
+import type { DiplomeType, LangueEmploi, PermisCode, PermisInfo, RubriqueGalerie, TypeSlug } from '@/shared/types'
 import { useJournal } from '@/modules/admin/referentiels/hooks/useJournal'
 import { COLLECTION_LISTE, enSlug, journalFr, mettreAJour, sansAccent, type OngletListe, type Supplement } from '@/modules/admin/referentiels/referentiels'
 import { estActif, rangDe } from '@/shared/utils/referentiels'
 import { useAutoEcoles } from '@/data/hooks'
 
-export type Usage = { experts: number; entreprises: number; publications: number; formations: number; autoEcoles: number }
+export type Usage = { experts: number; entreprises: number; publications: number; formations: number; autoEcoles: number; etablissements: number; offres: number; profils: number }
 
 /**
- * Un élément d'une liste. Les domaines de formation et les diplômes existent
+ * Un élément d'une liste. Les diplômes existent
  * une fois par type d'établissement (« Certificat » pour les IPES, les CFP et
  * les Autres) : la liste les montre une seule fois, sous leur nom, comme le
  * canevas ; `ids` garde toutes leurs lignes.
@@ -24,7 +24,7 @@ export type ElementReferentiel = {
   rang: number
 }
 
-const VIDE: Usage = { experts: 0, entreprises: 0, publications: 0, formations: 0, autoEcoles: 0 }
+const VIDE: Usage = { experts: 0, entreprises: 0, publications: 0, formations: 0, autoEcoles: 0, etablissements: 0, offres: 0, profils: 0 }
 export const CODES_PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 
 /** Regroupe les lignes (par nom pour les domaines de formation et les diplômes), dans l'ordre choisi. */
@@ -41,7 +41,7 @@ function construire<T extends { id: string; nom: string }>(lignes: T[], parNom: 
       return
     }
     const u = usage(x)
-    groupes.set(cle, { cle, nom: x.nom, code: code?.(x), ids: [x.id], actif: estActif(x), usage: u, total: u.experts + u.entreprises + u.publications + u.formations + u.autoEcoles, rang })
+    groupes.set(cle, { cle, nom: x.nom, code: code?.(x), ids: [x.id], actif: estActif(x), usage: u, total: u.experts + u.entreprises + u.publications + u.formations + u.autoEcoles + u.etablissements + u.offres + u.profils, rang })
   })
   return [...groupes.values()].sort((a, b) => a.rang - b.rang)
 }
@@ -50,7 +50,11 @@ function construire<T extends { id: string; nom: string }>(lignes: T[], parNom: 
 export function useReferentiel(onglet: OngletListe): ElementReferentiel[] {
   const expertise = useCollection('domainesExpertise')
   const sujets = useCollection('sujetsPublication')
-  const domaines = useCollection('domaines')
+  const rubriques = useCollection('rubriquesGalerie')
+  const medias = useCollection('medias')
+  const langues = useCollection('languesEmploi')
+  const offres = useCollection('offres')
+  const profils = useCollection('profilsPro')
   const diplomes = useCollection('diplomes')
   const permis = useCollection('permis')
   const experts = useCollection('experts')
@@ -69,8 +73,6 @@ export function useReferentiel(onglet: OngletListe): ElementReferentiel[] {
       }))
     case 'sujets':
       return construire(sujets, false, (s) => ({ ...VIDE, publications: publications.filter((p) => p.sujets.includes(s.id)).length }))
-    case 'domaines':
-      return construire(domaines, true, (d) => ({ ...VIDE, formations: formations.filter((f) => f.domaine === d.nom).length }))
     case 'diplomes':
       return construire(diplomes, true, (d) => ({ ...VIDE, formations: formations.filter((f) => f.diplome === d.nom).length }))
     case 'permis':
@@ -80,6 +82,19 @@ export function useReferentiel(onglet: OngletListe): ElementReferentiel[] {
         (p) => ({ ...VIDE, autoEcoles: autoEcoles.filter((a) => a.permis.includes(p.code)).length }),
         (p) => p.code,
       )
+    case 'langues':
+      return construire(langues, false, (l) => ({ ...VIDE, offres: offres.filter((o) => (o.langues ?? []).includes(l.nom)).length, profils: profils.filter((p) => p.langues.some((x) => x.langue === l.nom)).length }))
+    case 'galerie':
+    case 'galerieAuto': {
+      // Le nombre d'établissements (ou d'auto-écoles) qui ont au moins une photo ou vidéo sous ce titre.
+      const auto = onglet === 'galerieAuto'
+      const usage = (r: { id: string }) => new Set(medias.filter((m) => m.rubrique === r.id).map((m) => m.etablissementId)).size
+      return construire(
+        rubriques.filter((r) => (r.pour === 'auto-ecole') === auto),
+        false,
+        (r) => (auto ? { ...VIDE, autoEcoles: usage(r) } : { ...VIDE, etablissements: usage(r) }),
+      )
+    }
   }
 }
 
@@ -93,7 +108,7 @@ export function useActionsReferentiel(onglet: OngletListe) {
   const noter = useJournal()
   const collection = COLLECTION_LISTE[onglet]
   const fr = journalFr()
-  const liste = fr(`onglets.${onglet}`)
+  const liste = fr(`listes.titres.${onglet}`)
   const objet = (nom: string) => fr('journal.objet', { nom, liste })
 
   return {
@@ -112,10 +127,17 @@ export function useActionsReferentiel(onglet: OngletListe) {
           await data.create('sujetsPublication', el)
           break
         }
-        case 'domaines': {
-          const pris = new Set((await data.list('domaines')).map((x) => x.id))
-          // Les compteurs d'un domaine (count, ecoles, formations) sont calculés par les écrans : on ne les écrit pas.
-          for (const typeSlug of types) await data.create('domaines', { id: idLibre(`${typeSlug}-${enSlug(nom)}`, pris, typeSlug), typeSlug, nom, ordre } as Domaine & Supplement)
+        case 'langues': {
+          const pris = new Set((await data.list('languesEmploi')).map((x) => x.id))
+          const el: LangueEmploi & Supplement = { id: idLibre(enSlug(nom), pris, 'langue'), nom, ordre }
+          await data.create('languesEmploi', el)
+          break
+        }
+        case 'galerie':
+        case 'galerieAuto': {
+          const pris = new Set((await data.list('rubriquesGalerie')).map((x) => x.id))
+          const el: RubriqueGalerie & Supplement = { id: idLibre(enSlug(nom), pris, 'rubrique'), nom, ordre, ...(onglet === 'galerieAuto' ? { pour: 'auto-ecole' as const } : {}) }
+          await data.create('rubriquesGalerie', el)
           break
         }
         case 'diplomes': {
@@ -133,10 +155,12 @@ export function useActionsReferentiel(onglet: OngletListe) {
 
     async renommer(el: ElementReferentiel, nom: string) {
       for (const id of el.ids) await mettreAJour(collection, id, { nom })
-      // Les formations gardent le nom de leur domaine et de leur diplôme : elles suivent le nouveau nom.
-      if (onglet === 'domaines' || onglet === 'diplomes') {
-        const champ = onglet === 'domaines' ? 'domaine' : 'diplome'
-        for (const f of await data.list('formations')) if (f[champ] === el.nom) await data.update('formations', f.id, { [champ]: nom })
+      // Les formations gardent le nom de leur diplôme : elles suivent le nouveau nom.
+      if (onglet === 'diplomes') for (const f of await data.list('formations')) if (f.diplome === el.nom) await data.update('formations', f.id, { diplome: nom })
+      // Les offres et les profils gardent le nom de leurs langues : ils suivent le nouveau nom.
+      if (onglet === 'langues') {
+        for (const o of await data.list('offres')) if (o.langues?.includes(el.nom)) await data.update('offres', o.id, { langues: o.langues.map((x) => (x === el.nom ? nom : x)) })
+        for (const p of await data.list('profilsPro')) if (p.langues.some((x) => x.langue === el.nom)) await data.update('profilsPro', p.id, { langues: p.langues.map((x) => (x.langue === el.nom ? { ...x, langue: nom } : x)) })
       }
       await noter('elementRenomme', fr('journal.objetRenomme', { ancien: el.nom, nom, liste }), 'blue')
     },

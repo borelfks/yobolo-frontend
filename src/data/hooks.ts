@@ -650,3 +650,8 @@ export function useAvisTalent(talentId?: string) {
 export function useRepartitionTalent(talentId?: string) {
   return repartition(useAvisTalent(talentId).map((a) => a.note))
 }
+
+/** Les langues proposées dans l'Emploi : celles que l'admin garde actives, dans son ordre (Référentiels › Emploi). */
+export function useLanguesEmploi() {
+  return actifsDansLOrdre(useCollection('languesEmploi')).map((l) => l.nom)
+}

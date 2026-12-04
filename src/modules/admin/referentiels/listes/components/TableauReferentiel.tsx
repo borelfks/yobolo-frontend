@@ -19,7 +19,7 @@ type Fenetre = { type: 'ajouter' } | { type: 'renommer'; element: ElementReferen
  * et le menu « … » (Monter, Descendre, Désactiver ou Activer, Supprimer si
  * l'élément n'est utilisé nulle part).
  */
-export function TableauReferentiel({ onglet }: { onglet: OngletListe }) {
+export function TableauReferentiel({ onglet, titreVisible = false }: { onglet: OngletListe; /** Le titre de la liste au-dessus (plusieurs listes sur la même page : Galerie, Emploi). */ titreVisible?: boolean }) {
   const { t } = useTranslation('admin-referentiels')
   const elements = useReferentiel(onglet)
   const actions = useActionsReferentiel(onglet)
@@ -34,6 +34,9 @@ export function TableauReferentiel({ onglet }: { onglet: OngletListe }) {
       u.publications && t('listes.usage.publications', { count: u.publications }),
       u.formations && t('listes.usage.formations', { count: u.formations }),
       u.autoEcoles && t('listes.usage.autoEcoles', { count: u.autoEcoles }),
+      u.etablissements && t('listes.usage.etablissements', { count: u.etablissements }),
+      u.offres && t('listes.usage.offres', { count: u.offres }),
+      u.profils && t('listes.usage.profils', { count: u.profils }),
     ].filter(Boolean)
     return parts.length ? parts.join(' · ') : t('listes.usage.aucun')
   }
@@ -78,6 +81,7 @@ export function TableauReferentiel({ onglet }: { onglet: OngletListe }) {
     <>
       <TableauDonnees
         label={t(`listes.titres.${onglet}`)}
+        tuiles={titreVisible ? <h2 className="text-lg font-extrabold text-foreground">{t(`listes.titres.${onglet}`)}</h2> : undefined}
         donnees={elements}
         colonnes={colonnes}
         getId={(e) => e.cle}

@@ -9,7 +9,9 @@ import { Parametres } from '@/modules/admin/parametres/pages/Parametres'
 import { estOngletParametres } from '@/modules/admin/parametres/parametresOnglets'
 import { DecoupageGeographique } from '@/modules/admin/referentiels/decoupage-geographique/pages/DecoupageGeographique'
 import { ListesReferentiels } from '@/modules/admin/referentiels/listes/pages/ListesReferentiels'
-import { estOngletListe } from '@/modules/admin/referentiels/referentiels'
+import { estOngletReferentiel } from '@/modules/admin/referentiels/referentiels'
+import { NomenclatureFormations } from '@/modules/admin/referentiels/nomenclature/pages/NomenclatureFormations'
+import { ListesEmploi } from '@/modules/admin/referentiels/emploi/pages/ListesEmploi'
 import { Signalements } from '@/modules/admin/signalements/pages/Signalements'
 import { Statistiques } from '@/modules/admin/statistiques/pages/Statistiques'
 import { estOngletStatistiques } from '@/modules/admin/statistiques/statistiquesCalculs'
@@ -103,9 +105,11 @@ export function AdminAssistance() {
 
 /** 10. Référentiels : les listes. */
 export function AdminReferentiels() {
-  const onglet = useOnglet()
-  if (onglet !== undefined && !estOngletListe(onglet)) return <Introuvable />
-  return <ListesReferentiels onglet={estOngletListe(onglet) ? onglet : 'expertise'} />
+  const onglet = useOnglet() ?? 'expertise'
+  if (!estOngletReferentiel(onglet)) return <Introuvable />
+  if (onglet === 'formations') return <NomenclatureFormations />
+  if (onglet === 'emploi') return <ListesEmploi />
+  return <ListesReferentiels listes={onglet === 'galerie' ? ['galerie', 'galerieAuto'] : [onglet]} />
 }
 
 /** 10.6 à 10.13 Référentiels › Découpage géographique. */

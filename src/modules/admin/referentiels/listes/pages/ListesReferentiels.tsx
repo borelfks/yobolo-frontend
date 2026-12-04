@@ -4,8 +4,12 @@ import { EnteteReferentiels } from '@/modules/admin/referentiels/components/Ente
 import type { OngletListe } from '@/modules/admin/referentiels/referentiels'
 import { TableauReferentiel } from '@/modules/admin/referentiels/listes/components/TableauReferentiel'
 
-/** 10.1 à 10.5 Référentiels : Domaines d'activité, Sujets, Domaines de formation, Diplômes, Permis. */
-export function ListesReferentiels({ onglet }: { onglet: OngletListe }) {
+/**
+ * Référentiels : une ou plusieurs listes simples sous l'en-tête (Domaines
+ * d'activité, Sujets, Diplômes, Permis ; Galerie : les titres des albums des
+ * établissements, puis ceux des auto-écoles).
+ */
+export function ListesReferentiels({ listes }: { listes: OngletListe[] }) {
   return (
     <>
       <EnteteReferentiels />
@@ -16,7 +20,9 @@ export function ListesReferentiels({ onglet }: { onglet: OngletListe }) {
           </SkeletonZone>
         }
       >
-        <TableauReferentiel key={onglet} onglet={onglet} />
+        {listes.map((l) => (
+          <TableauReferentiel key={l} onglet={l} titreVisible={listes.length > 1} />
+        ))}
       </ChargementDonnees>
     </>
   )

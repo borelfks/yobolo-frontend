@@ -5,6 +5,7 @@ import { ImagePlus, Play } from 'lucide-react'
 import { data } from '@/data'
 import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
 import { useMedias, useRubriquesGalerie } from '@/data/hooks'
+import { actifsDansLOrdre } from '@/shared/utils/referentiels'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/shadcn/dialog'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { lireFichier, TAILLE_MAX_DOCUMENT, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
@@ -150,7 +151,8 @@ function ListeTitres({ id, valeur, onChange, invalide }: { id?: string; valeur: 
   const { t } = useTranslation('pro', { keyPrefix: 'profil.medias' })
   // Les titres des albums : ceux des établissements ou ceux des auto-écoles.
   const { ecole } = useMonEcole()
-  const rubriques = useRubriquesGalerie(ecole.type === 'Auto-école' ? 'auto-ecole' : 'etablissement')
+  // Les titres que l'équipe YIBOLO garde actifs (Référentiels › Galerie), dans son ordre.
+  const rubriques = actifsDansLOrdre(useRubriquesGalerie(ecole.type === 'Auto-école' ? 'auto-ecole' : 'etablissement'))
   return <ListeDeroulante id={id} valeur={valeur} onChange={onChange} invalide={invalide} placeholder={t('choisirTitre')} ariaLabel={t('titreMedia')} options={rubriques.map((r) => ({ value: r.id, label: r.nom }))} />
 }
 

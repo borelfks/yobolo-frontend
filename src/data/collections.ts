@@ -4,6 +4,7 @@ import type {
   Candidature,
   ProfilPro,
   AvisTalent,
+  LangueEmploi,
   EntreeJournal,
   EntreeHistorique,
   Fonctionnalite,
@@ -139,6 +140,7 @@ export type Collections = {
   candidatures: Candidature
   profilsPro: ProfilPro
   avisTalents: AvisTalent
+  languesEmploi: LangueEmploi
 }
 
 export type CollectionName = keyof Collections
@@ -208,6 +210,7 @@ export const COLLECTIONS = [
   'candidatures',
   'profilsPro',
   'avisTalents',
+  'languesEmploi',
 ] as const satisfies readonly CollectionName[]
 
 /** Identifiant des enregistrements de la maquette, visibles pour tous les établissements. */

@@ -22,6 +22,7 @@ Depuis le 2026-12-02, **l'administration YIBOLO fait partie de ce dépôt** : `s
   - chaque action est notée au journal de l'équipe par **une seule fonction**, `ajouterAuJournal` (`modules/admin/journal.ts`).
   - profil professionnel validé ou refusé (fiche d'une personne › Profil professionnel, `useValidationProfilPro`) : la personne est prévenue ; validé, ses candidatures portent « Profil vérifié » ; les profils et les entreprises en attente sont dans « À traiter » et sur le compteur « Utilisateurs » ;
   - offre d'emploi masquée (Modération › Offres d'emploi) : elle n'est plus montrée aux personnes (`useVisibles('offres')`).
+- Référentiels : Domaines d'activité · Sujets · Formations (la nomenclature secteur › domaine › filière › spécialité › option, en arbre ; un élément désactivé n'est plus proposé à la création d'une formation) · Diplômes · Permis · Emploi (langues tenues par l'admin ; contrats, niveaux, expériences et fonctions fixes, avec leur usage) · Galerie (titres des albums des établissements et des auto-écoles) · Découpage géographique.
 - Une auto-école est une école (décision du 2026-12-03) : Utilisateurs › Écoles les réunit (puce « Auto-écoles » ; `/admin/utilisateurs/auto-ecoles` ouvre cette puce), un seul total « Écoles » dans la Vue d'ensemble et les Statistiques.
 
 ## Où est quoi

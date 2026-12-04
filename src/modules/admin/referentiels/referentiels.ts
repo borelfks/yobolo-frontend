@@ -11,19 +11,24 @@ import { data, type CollectionName, type Collections } from '@/data'
  */
 export type Supplement = { actif?: boolean; ordre?: number }
 
-/** Les onglets « listes » (10.1 à 10.5), dans l'ordre du canevas ; le premier n'a pas de segment d'adresse. */
-export const ONGLETS_LISTES = ['expertise', 'sujets', 'domaines', 'diplomes', 'permis'] as const
-export type OngletListe = (typeof ONGLETS_LISTES)[number]
+/** Les onglets des référentiels, dans l'ordre du canevas (le premier n'a pas de segment d'adresse) ; puis « Découpage géographique ». */
+export const ONGLETS_REFERENTIELS = ['expertise', 'sujets', 'formations', 'diplomes', 'permis', 'emploi', 'galerie'] as const
+export type OngletReferentiel = (typeof ONGLETS_REFERENTIELS)[number]
+export const estOngletReferentiel = (x: string | undefined): x is OngletReferentiel => ONGLETS_REFERENTIELS.some((o) => o === x)
 
-export const estOngletListe = (x: string | undefined): x is OngletListe => ONGLETS_LISTES.some((o) => o === x)
+/** Les listes simples (un tableau chacune) : domaines d'activité, sujets, diplômes, permis, titres des albums (établissements, auto-écoles). */
+export const LISTES = ['expertise', 'sujets', 'diplomes', 'permis', 'galerie', 'galerieAuto', 'langues'] as const
+export type OngletListe = (typeof LISTES)[number]
 
 /** La table de chaque liste. */
 export const COLLECTION_LISTE = {
   expertise: 'domainesExpertise',
   sujets: 'sujetsPublication',
-  domaines: 'domaines',
   diplomes: 'diplomes',
   permis: 'permis',
+  galerie: 'rubriquesGalerie',
+  galerieAuto: 'rubriquesGalerie',
+  langues: 'languesEmploi',
 } as const satisfies Record<OngletListe, CollectionName>
 
 /** `data.update` qui accepte aussi `actif` et `ordre`. */

@@ -4,9 +4,11 @@
   "onglets": {
     "expertise": "Domaines d’activité",
     "sujets": "Sujets",
-    "domaines": "Domaines de formation",
+    "formations": "Formations",
     "diplomes": "Diplômes",
     "permis": "Permis",
+    "emploi": "Emploi",
+    "galerie": "Galerie",
     "decoupage": "Découpage géographique"
   },
   "annuler": "Annuler",
@@ -15,16 +17,20 @@
     "titres": {
       "expertise": "Domaines d’activité",
       "sujets": "Sujets de publication",
-      "domaines": "Domaines de formation",
       "diplomes": "Diplômes",
-      "permis": "Permis"
+      "permis": "Permis",
+      "galerie": "Titres des albums : établissements",
+      "galerieAuto": "Titres des albums : auto-écoles",
+      "langues": "Langues"
     },
     "ajouter": {
       "expertise": "+ Ajouter un domaine",
       "sujets": "+ Ajouter un sujet",
-      "domaines": "+ Ajouter un domaine",
       "diplomes": "+ Ajouter un diplôme",
-      "permis": "+ Ajouter un permis"
+      "permis": "+ Ajouter un permis",
+      "galerie": "+ Ajouter un titre",
+      "galerieAuto": "+ Ajouter un titre",
+      "langues": "+ Ajouter une langue"
     },
     "recherche": "Rechercher dans la liste…",
     "conseil": "Un élément utilisé ne peut pas être supprimé : désactivez-le, il disparaît des choix proposés sans rien casser.",
@@ -48,7 +54,13 @@
       "formations_other": "{{count}} formations",
       "autoEcoles_one": "{{count}} auto-école",
       "autoEcoles_other": "{{count}} auto-écoles",
-      "aucun": "Pas encore utilisé"
+      "aucun": "Pas encore utilisé",
+      "etablissements_one": "{{count}} établissement",
+      "etablissements_other": "{{count}} établissements",
+      "offres_one": "{{count}} offre",
+      "offres_other": "{{count}} offres",
+      "profils_one": "{{count}} profil",
+      "profils_other": "{{count}} profils"
     },
     "permis": "{{code}} — {{nom}}",
     "renommer": "Renommer",
@@ -69,17 +81,21 @@
       "titres": {
         "expertise": "Ajouter un domaine d’activité",
         "sujets": "Ajouter un sujet",
-        "domaines": "Ajouter un domaine de formation",
         "diplomes": "Ajouter un diplôme",
-        "permis": "Ajouter un permis"
+        "permis": "Ajouter un permis",
+        "galerie": "Ajouter un titre d’album",
+        "galerieAuto": "Ajouter un titre d’album (auto-écoles)",
+        "langues": "Ajouter une langue"
       },
       "nom": "Nom",
       "exemples": {
         "expertise": "Ex. : Fiscalité",
         "sujets": "Ex. : Droit du travail",
-        "domaines": "Ex. : Gestion & Management",
         "diplomes": "Ex. : Licence",
-        "permis": "Ex. : Remorque"
+        "permis": "Ex. : Remorque",
+        "galerie": "Ex. : Laboratoires",
+        "galerieAuto": "Ex. : Nos véhicules",
+        "langues": "Ex. : Bassa"
       },
       "types": "Proposé aux",
       "typesNoms": {
@@ -299,5 +315,96 @@
     },
     "objet": "« {{nom}} » · {{liste}}",
     "objetRenomme": "« {{ancien}} » → « {{nom}} » · {{liste}}"
+  },
+  "nomenclature": {
+    "intro": "Secteur › domaine › filière › spécialité › option : la cascade proposée aux établissements quand ils créent une formation, et qui donne son nom à la formation.",
+    "arbre": "Nomenclature des formations",
+    "fil": "Chemin de l’élément",
+    "toutes": "Toutes les formations",
+    "recherche": "Rechercher dans la liste…",
+    "filtrer": "Filtrer les éléments",
+    "niveaux": {
+      "secteur": "Secteur",
+      "domaine": "Domaine",
+      "filiere": "Filière",
+      "specialite": "Spécialité",
+      "option": "Option"
+    },
+    "pluriels": {
+      "secteur": "Secteurs",
+      "domaine": "Domaines",
+      "filiere": "Filières",
+      "specialite": "Spécialités",
+      "option": "Options"
+    },
+    "ajouter": {
+      "secteur": "+ Ajouter un secteur",
+      "domaine": "+ Ajouter un domaine",
+      "filiere": "+ Ajouter une filière",
+      "specialite": "+ Ajouter une spécialité",
+      "option": "+ Ajouter une option"
+    },
+    "compte": {
+      "secteur_one": "{{count}} secteur",
+      "secteur_other": "{{count}} secteurs",
+      "domaine_one": "{{count}} domaine",
+      "domaine_other": "{{count}} domaines",
+      "filiere_one": "{{count}} filière",
+      "filiere_other": "{{count}} filières",
+      "specialite_one": "{{count}} spécialité",
+      "specialite_other": "{{count}} spécialités",
+      "option_one": "{{count}} option",
+      "option_other": "{{count}} options",
+      "aucun_one": "",
+      "aucun_other": ""
+    },
+    "resume": "{{secteurs}} secteurs · {{domaines}} domaines · {{filieres}} filières · {{specialites}} spécialités · {{options}} options",
+    "publiees": "Formations publiées",
+    "proposee": "Proposé à la création",
+    "oui": "Oui",
+    "non": "Non",
+    "enfantsDe": "{{niveau}} de « {{nom}} »",
+    "puces": {
+      "tous": "Tous ({{n}})",
+      "avec": "Avec formations ({{n}})",
+      "desactives": "Désactivés ({{n}})"
+    },
+    "formations_one": "{{count}} formation",
+    "formations_other": "{{count}} formations",
+    "aucuneFormation": "Aucune formation",
+    "colonneFormations": "Formations",
+    "vide": "Aucun élément ici pour le moment.",
+    "annuler": "Annuler",
+    "dans": "Dans « {{nom}} »",
+    "aideAjout": "Il est proposé tout de suite aux établissements qui créent une formation.",
+    "erreur": "L’action n’a pas pu être enregistrée. Réessayez."
+  },
+  "emploi": {
+    "titre": "Les listes de l’Emploi",
+    "intro": "Les mêmes listes servent aux offres des entreprises et aux profils professionnels des personnes : c’est ce qui permet de dire si un profil correspond à une offre.",
+    "fixe": "Liste fixe",
+    "contrats": {
+      "titre": "Types de contrat",
+      "sous": "Offres d’emploi, profil professionnel, expériences."
+    },
+    "niveaux": {
+      "titre": "Niveaux d’études",
+      "sous": "Le niveau demandé par une offre et celui du profil professionnel."
+    },
+    "experiences": {
+      "titre": "Expérience",
+      "sous": "L’expérience demandée et celle du profil."
+    },
+    "fonctions": {
+      "titre": "Fonctions du responsable",
+      "sous": "À l’inscription d’une entreprise."
+    },
+    "offres_one": "{{count}} offre",
+    "offres_other": "{{count}} offres",
+    "profils_one": "{{count}} profil",
+    "profils_other": "{{count}} profils",
+    "entreprises_one": "{{count}} entreprise",
+    "entreprises_other": "{{count}} entreprises",
+    "aucun": "Pas encore utilisé"
   }
 }

@@ -772,7 +772,7 @@ export type Offre = {
   dateLimite: string
   /** Diplômes / certifications souhaités (texte libre, un par ligne). */
   diplomesSouhaites?: string[]
-  /** Langues demandées (libellés de LANGUES, `shared/utils/emploi.ts`). */
+  /** Langues demandées (noms de la table `languesEmploi`, tenue par l'admin). */
   langues?: string[]
   /** Permis de conduire demandés (vide : non demandé). */
   permis?: PermisCode[]
@@ -877,6 +877,9 @@ export type AvisTalent = {
   /** Nombre de « Utile » reçus. */
   utile: number
 }
+
+/** Une langue proposée dans l'Emploi (offres, profil professionnel), tenue par l'admin (Référentiels › Emploi). */
+export type LangueEmploi = { id: string; nom: string }
 
 export type StatutCandidature = 'nouvelle' | 'retenue' | 'refusee'
 /** Une candidature à une offre (table `candidatures`). */

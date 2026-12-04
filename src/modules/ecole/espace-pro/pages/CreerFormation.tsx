@@ -17,6 +17,7 @@ import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
+import { actifsDansLOrdre } from '@/shared/utils/referentiels'
 import type { ElementNomenclature, Formation } from '@/shared/types'
 import { BoutonFichier, CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { EditeurProgramme } from '@/modules/ecole/espace-pro/components/formations/EditeurProgramme'
@@ -87,7 +88,9 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
   const reglages = useParametres(ecole.id)
   const nomenclature = useNomenclature()
   const element = (eid?: string) => nomenclature.find((x) => x.id === eid)
-  const enfants = (parentId: string | undefined, niveau: ElementNomenclature['niveau']) => nomenclature.filter((x) => x.niveau === niveau && (!parentId || x.parentId === parentId))
+  // Les choix proposés : les éléments que l'équipe YIBOLO garde actifs (Référentiels › Formations), dans son ordre.
+  const proposes = actifsDansLOrdre(nomenclature)
+  const enfants = (parentId: string | undefined, niveau: ElementNomenclature['niveau']) => proposes.filter((x) => x.niveau === niveau && (!parentId || x.parentId === parentId))
 
   // En édition : la formation enregistrée.
   // « Dupliquer » ouvre une nouvelle formation préremplie avec une autre (`?depuis=`) ; rien n'est enregistré avant « Enregistrer ».

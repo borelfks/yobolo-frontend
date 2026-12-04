@@ -18,8 +18,6 @@ export const EXPERIENCES: readonly ExperienceDemandee[] = ['debutant', '1-2', '3
 export const STATUTS_CANDIDATURE: readonly StatutCandidature[] = ['nouvelle', 'retenue', 'refusee']
 export const DISPONIBILITES: readonly DisponibiliteEmploi[] = ['immediate', 'unMois', 'troisMois', 'enPoste']
 export const NIVEAUX_LANGUE: readonly NiveauLangue[] = ['debutant', 'intermediaire', 'courant', 'maternelle']
-/** Les langues proposées (offres et profil professionnel). Valeurs des données, en français. */
-export const LANGUES = ['Français', 'Anglais', 'Allemand', 'Espagnol', 'Arabe', 'Chinois', 'Pidgin', 'Fulfulde', 'Ewondo', 'Duala'] as const
 
 /** Une offre se termine « bientôt » dans les 7 jours qui précèdent sa date limite. */
 const JOURS_BIENTOT = 7

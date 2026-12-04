@@ -40,7 +40,7 @@ export function FenetreElement({
   const [erreur, setErreur] = useState('')
   const [enCours, setEnCours] = useState(false)
   const ajout = !element
-  const avecTypes = ajout && (onglet === 'domaines' || onglet === 'diplomes')
+  const avecTypes = ajout && onglet === 'diplomes'
   const avecCode = ajout && onglet === 'permis'
 
   const valider = async () => {

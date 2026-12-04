@@ -1,0 +1,12 @@
+[
+  {"id":"francais","nom":"Français"},
+  {"id":"anglais","nom":"Anglais"},
+  {"id":"allemand","nom":"Allemand"},
+  {"id":"espagnol","nom":"Espagnol"},
+  {"id":"arabe","nom":"Arabe"},
+  {"id":"chinois","nom":"Chinois"},
+  {"id":"pidgin","nom":"Pidgin"},
+  {"id":"fulfulde","nom":"Fulfulde"},
+  {"id":"ewondo","nom":"Ewondo"},
+  {"id":"duala","nom":"Duala"}
+]

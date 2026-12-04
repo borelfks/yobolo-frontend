@@ -7,7 +7,7 @@ import { z } from 'zod'
 import { toast } from 'sonner'
 import { addDays } from 'date-fns'
 import { data } from '@/data'
-import { useDecoupage } from '@/data/hooks'
+import { useDecoupage, useLanguesEmploi } from '@/data/hooks'
 import { CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
@@ -21,7 +21,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import type { ExperienceDemandee, Lieu, ModeTravail, NiveauEtudes, Offre, PermisCode, TypeContrat } from '@/shared/types'
 import { jourISO } from '@/shared/utils/dates'
-import { CONTRATS, CONTRATS_A_DUREE, EXPERIENCES, LANGUES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import { CONTRATS, CONTRATS_A_DUREE, EXPERIENCES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { ROUTES } from '@/shared/utils/routes'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
@@ -70,6 +70,9 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, offre, model
   const [langues, setLangues] = useState<string[]>(modele?.langues ?? ['Français'])
   const [permis, setPermis] = useState<PermisCode[]>(modele?.permis ?? [])
   const [erreurLangues, setErreurLangues] = useState(false)
+  // Les langues que l'admin propose, et celles déjà choisies (même désactivées depuis).
+  const proposees = useLanguesEmploi()
+  const LANGUES = [...proposees, ...langues.filter((l) => !proposees.includes(l))]
   const aujourdhuiISO = jourISO(aujourdhui)
 
   const schema = useMemo(
