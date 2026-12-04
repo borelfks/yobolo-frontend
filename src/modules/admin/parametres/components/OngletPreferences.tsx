@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { aChange } from '@/shared/utils/modifications'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { LANGUES, langueActive } from '@/i18n'
@@ -94,7 +95,7 @@ export function OngletPreferences({ moi }: { moi: Administrateur }) {
           </Champ>
         </GrilleChamps>
       </CarteSection>
-      <PiedParametres onAnnuler={() => setPrefs(preferencesDe(moi))} enCours={enCours} />
+      <PiedParametres onAnnuler={() => setPrefs(preferencesDe(moi))} enCours={enCours} modifie={aChange(prefs, preferencesDe(moi))} />
     </form>
   )
 }

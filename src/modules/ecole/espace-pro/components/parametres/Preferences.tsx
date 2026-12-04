@@ -24,7 +24,7 @@ export function Preferences() {
         <div>
           {VISIBILITE.map((v) => (
             <LigneReglage key={v} id={`${id}-${v}`} titre={t(`visibilites.${v}.titre`)} aide={t(`visibilites.${v}.aide`)}>
-              <Switch checked={r.oui(`visibilite.${v}`, true)} onCheckedChange={(x) => r.changer(`visibilite.${v}`, x)} aria-labelledby={`${id}-${v}`} />
+              <Switch checked={r.oui(`visibilite.${v}`, true)} onCheckedChange={(x) => r.changer(`visibilite.${v}`, x, true)} aria-labelledby={`${id}-${v}`} />
             </LigneReglage>
           ))}
         </div>
@@ -39,10 +39,10 @@ export function Preferences() {
         </ToggleGroup>
       </CartePro>
       <PiedFormulaire>
-        <Button variant="outline" onClick={() => (r.annuler(), toast(tp('commun.annule')))}>
+        <Button variant="outline" disabled={!r.modifie} onClick={() => (r.annuler(), toast(tp('commun.annule')))}>
           {tp('commun.annuler')}
         </Button>
-        <Button onClick={async () => { await r.enregistrer(); toast.success(tp('commun.enregistre')) }}>{tp('commun.enregistrerModifications')}</Button>
+        <Button disabled={!r.modifie} onClick={async () => { await r.enregistrer(); toast.success(tp('commun.enregistre')) }}>{tp('commun.enregistrerModifications')}</Button>
       </PiedFormulaire>
     </>
   )

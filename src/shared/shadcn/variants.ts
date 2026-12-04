@@ -18,7 +18,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border border-primary bg-primary text-primary-foreground hover:border-primary-hover hover:bg-primary-hover',
+        default: 'border border-primary bg-primary text-primary-foreground hover:border-primary-hover hover:bg-primary-hover disabled:not-aria-busy:border-secondary disabled:not-aria-busy:bg-secondary disabled:not-aria-busy:text-input disabled:not-aria-busy:opacity-100',
         secondary: 'border border-primary bg-card text-primary hover:bg-primary-soft',
         outline: 'border border-muted-foreground bg-card text-muted-foreground hover:border-foreground hover:bg-accent hover:text-foreground',
         destructive: 'border border-destructive bg-card text-destructive hover:bg-destructive-soft',

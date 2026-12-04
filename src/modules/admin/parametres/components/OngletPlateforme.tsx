@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { aChange } from '@/shared/utils/modifications'
 import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -142,6 +143,7 @@ export function OngletPlateforme({ moi }: { moi: Administrateur }) {
           setNouveauMotif('')
         }}
         enCours={enCours}
+        modifie={aChange(r, depart())}
       />
     </form>
   )

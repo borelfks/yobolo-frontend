@@ -1,4 +1,5 @@
-import { useId, useImperativeHandle, useMemo, useState, type Ref } from 'react'
+import { useEffect, useId, useImperativeHandle, useMemo, useState, type Ref } from 'react'
+import { aChange } from '@/shared/utils/modifications'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -27,7 +28,7 @@ export type ControleAccords = { enregistrer: () => Promise<boolean>; annuler: ()
  * (un bloc par accord, avec son document), enregistrés avec le bouton du bas
  * comme le reste du profil ; puis le NIU et son certificat.
  */
-export function Agrement({ niu, changerNiu, erreurNiu, ref }: { niu: string; changerNiu: (v: string) => void; erreurNiu?: string; ref?: Ref<ControleAccords> }) {
+export function Agrement({ niu, changerNiu, erreurNiu, onModifie, ref }: { niu: string; changerNiu: (v: string) => void; erreurNiu?: string; onModifie?: (modifie: boolean) => void; ref?: Ref<ControleAccords> }) {
   const { t } = useTranslation('pro', { keyPrefix: 'profil.agrement' })
   const { t: tc } = useTranslation('common')
   const id = useId()
@@ -47,6 +48,9 @@ export function Agrement({ niu, changerNiu, erreurNiu, ref }: { niu: string; cha
   const saisis = { creation: watch('creation'), ouverture: watch('ouverture') }
   // Après un premier essai d'enregistrement, les messages suivent la saisie.
   const [essaye, setEssaye] = useState(false)
+  // La page grise « Enregistrer » tant que les accords n'ont pas changé.
+  const accordsModifies = aChange(saisis, formState.defaultValues)
+  useEffect(() => onModifie?.(accordsModifies), [accordsModifies, onModifie])
 
   useImperativeHandle(ref, () => ({
     enregistrer: async () => {

@@ -15,6 +15,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { DisponibiliteEmploi, ModeTravail, PermisCode, ProfilPro, TypeContrat } from '@/shared/types'
 import { CONTRATS, DISPONIBILITES, MODES_TRAVAIL } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
+import { aChange } from '@/shared/utils/modifications'
 
 const PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 /** Un montant saisi (« 300 000 ») en nombre, ou rien. */
@@ -52,22 +53,22 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
     [t],
   )
   type Valeurs = z.infer<typeof schema>
-  const { register, handleSubmit, watch, setValue, formState } = useForm<Valeurs>({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      metier: profil?.metier ?? '',
-      domaine: profil?.domaine ?? '',
-      specialite: profil?.specialite ?? '',
-      disponibilite: profil?.disponibilite ?? 'immediate',
-      contrats: profil?.contrats ?? [],
-      villes: profil?.villes ?? [],
-      modes: profil?.modes ?? [],
-      salaireMin: profil?.salaireMin ? String(profil.salaireMin) : '',
-      salaireMax: profil?.salaireMax ? String(profil.salaireMax) : '',
-      permis: profil?.permis ?? [],
-      apropos: profil?.apropos ?? '',
-    },
-  })
+  const depart: Valeurs = {
+    metier: profil?.metier ?? '',
+    domaine: profil?.domaine ?? '',
+    specialite: profil?.specialite ?? '',
+    disponibilite: profil?.disponibilite ?? 'immediate',
+    contrats: profil?.contrats ?? [],
+    villes: profil?.villes ?? [],
+    modes: profil?.modes ?? [],
+    salaireMin: profil?.salaireMin ? String(profil.salaireMin) : '',
+    salaireMax: profil?.salaireMax ? String(profil.salaireMax) : '',
+    permis: profil?.permis ?? [],
+    apropos: profil?.apropos ?? '',
+  }
+  const { register, handleSubmit, watch, setValue, formState } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: depart })
+  // Un profil déjà enregistré : le bouton reste gris tant que rien n'a changé.
+  const modifie = !profil || aChange(watch(), depart)
   const e = formState.errors
   const choix = { shouldDirty: true, shouldValidate: formState.isSubmitted }
 
@@ -164,7 +165,7 @@ export function PosteRecherche({ compteId, profil }: { compteId: string; profil?
       <h2 className="text-lg font-bold">{t('poste.visibilite')}</h2>
       <p className="-mt-2 text-sm text-muted-foreground">{t('poste.visibiliteTexte')}</p>
       <PiedFormulaire>
-        <Button type="submit" loading={formState.isSubmitting}>
+        <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
           {t('poste.continuer')}
         </Button>
       </PiedFormulaire>

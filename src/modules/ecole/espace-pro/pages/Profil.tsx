@@ -52,6 +52,7 @@ function ProfilEcole() {
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
   const [enCours, setEnCours] = useState(false)
   const accordsRef = useRef<ControleAccords>(null)
+  const [accordsModifies, setAccordsModifies] = useState(false)
 
   const lire = (cle: string) => saisie[cle] ?? enregistres[cle]
   const form: ProfilForm = {
@@ -111,6 +112,15 @@ function ProfilEcole() {
     toast(tp('commun.annule'))
   }
 
+  // « Enregistrer » et « Annuler » restent gris tant que rien n'a changé.
+  // Un champ jamais réglé part de la fiche de l'établissement (même nom) ; un numéro se compare en chiffres.
+  const base = (cle: string) => {
+    if (cle in enregistres) return enregistres[cle]
+    const v = (ecole as unknown as Record<string, unknown>)[cle]
+    return Array.isArray(v) ? JSON.stringify(v) : v
+  }
+  const forme = (cle: string, v: unknown) => (typeof v === 'string' && cle.startsWith('telephone') && numeroValide(v) ? numeroPropre(v) : (v ?? ''))
+  const modifie = Object.entries(saisie).some(([k, v]) => forme(k, v) !== forme(k, base(k))) || (onglet === 'agrement' && accordsModifies)
   const cle = CLES_ONGLETS[onglet]
   // Une auto-école a le titre de son menu : « Profil de l’auto-école ».
   const autoEcole = ecole.type === 'Auto-école'
@@ -131,14 +141,14 @@ function ProfilEcole() {
       />
       {onglet === '' && <InfosGenerales form={form} ecole={ecole} nbFormations={lignes.length} />}
       {onglet === 'coordonnees' && <Coordonnees form={form} ecole={ecole} />}
-      {onglet === 'agrement' && <Agrement ref={accordsRef} niu={form.texte('niu', ecole.niu ?? '')} changerNiu={(v) => form.changer('niu', v)} erreurNiu={form.erreur('niu')} />}
+      {onglet === 'agrement' && <Agrement ref={accordsRef} niu={form.texte('niu', ecole.niu ?? '')} changerNiu={(v) => form.changer('niu', v)} erreurNiu={form.erreur('niu')} onModifie={setAccordsModifies} />}
       {onglet === 'medias' && <Medias ecole={ecole} />}
       {onglet !== 'medias' && (
         <PiedFormulaire>
-          <Button variant="outline" onClick={annuler}>
+          <Button variant="outline" disabled={!modifie} onClick={annuler}>
             {tp('commun.annuler')}
           </Button>
-          <Button loading={enCours} onClick={() => void enregistrer()}>
+          <Button loading={enCours} disabled={!modifie} onClick={() => void enregistrer()}>
             {tp('commun.enregistrerModifications')}
           </Button>
         </PiedFormulaire>

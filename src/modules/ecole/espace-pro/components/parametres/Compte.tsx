@@ -14,6 +14,7 @@ import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 import { CartePro, LigneReglage } from '@/shared/blocs/BlocsPro'
 import { sansIndicatif } from '@/modules/ecole/espace-pro/proData'
+import { aChange } from '@/shared/utils/modifications'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -30,6 +31,7 @@ export function Compte() {
   const nom = saisie.nom ?? account.name
   const telephone = saisie.telephone ?? sansIndicatif(account.telephone)
   const email = saisie.email ?? account.identifiant
+  const modifie = aChange({ nom, telephone, email }, { nom: account.name, telephone: sansIndicatif(account.telephone), email: account.identifiant })
 
   const changerPhoto = async (f: File) => {
     if (f.size > TAILLE_MAX_PHOTO) return void toast.error(t('photoTropLourde'))
@@ -92,10 +94,10 @@ export function Compte() {
         </div>
       </CartePro>
       <PiedFormulaire>
-        <Button variant="outline" onClick={() => (setSaisie({}), setErreurs({}), toast(tp('commun.annule')))}>
+        <Button variant="outline" disabled={!modifie} onClick={() => (setSaisie({}), setErreurs({}), toast(tp('commun.annule')))}>
           {tp('commun.annuler')}
         </Button>
-        <Button loading={enCours} onClick={() => void enregistrer()}>
+        <Button loading={enCours} disabled={!modifie} onClick={() => void enregistrer()}>
           {tp('commun.enregistrerModifications')}
         </Button>
       </PiedFormulaire>

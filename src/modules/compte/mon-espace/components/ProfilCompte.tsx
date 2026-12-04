@@ -11,6 +11,7 @@ import { VerificationCode } from '@/modules/compte/auth/components/VerificationC
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { PhotoDuCompte } from '@/modules/compte/mon-espace/components/PhotoDuCompte'
 import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
+import { aChange } from '@/shared/utils/modifications'
 import { CaseACocher, Champ, ChampTelephone, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { Button } from '@/shared/shadcn/button'
@@ -73,24 +74,24 @@ export function ProfilCompte() {
   )
   // Un ancien compte n'a que « name » : le prénom et le nom s'en déduisent.
   const [prenomDeduit = '', ...reste] = (account?.name ?? '').split(' ')
-  const { register, handleSubmit, formState, setError, watch, setValue } = useForm({
-    resolver: zodResolver(schema),
-    defaultValues: {
-      civilite: account?.civilite ?? 'Monsieur',
-      prenom: account?.prenom ?? prenomDeduit,
-      nom: account?.nom ?? reste.join(' '),
-      nationalite: account?.nationalite ?? '',
-      naissance: account?.naissance ?? '',
-      telephone: account ? chiffresDuNumero(account.telephone) : '',
-      whatsapp: account?.whatsapp ?? false,
-      email: account?.identifiant.includes('@') ? account.identifiant : '',
-      region: account?.region ?? '',
-      departement: account?.departement ?? '',
-      arrondissement: account?.arrondissement ?? '',
-      quartier: account?.quartier ?? '',
-    },
-  })
+  // Ce qui est enregistré : les valeurs de départ, et la référence de « Enregistrer » (gris tant que rien n'a changé).
+  const depart = {
+    civilite: account?.civilite ?? 'Monsieur',
+    prenom: account?.prenom ?? prenomDeduit,
+    nom: account?.nom ?? reste.join(' '),
+    nationalite: account?.nationalite ?? '',
+    naissance: account?.naissance ?? '',
+    telephone: account ? chiffresDuNumero(account.telephone) : '',
+    whatsapp: account?.whatsapp ?? false,
+    email: account?.identifiant.includes('@') ? account.identifiant : '',
+    region: account?.region ?? '',
+    departement: account?.departement ?? '',
+    arrondissement: account?.arrondissement ?? '',
+    quartier: account?.quartier ?? '',
+  }
+  const { register, handleSubmit, formState, setError, watch, setValue } = useForm({ resolver: zodResolver(schema), defaultValues: depart })
   if (!account) return null
+  const modifie = aChange(watch(), depart)
 
   const lieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
   const changerLieu = (l: Lieu) => {
@@ -186,14 +187,15 @@ export function ProfilCompte() {
         />
         <PiedFormulaire
           debut={
-            enregistre && (
+            enregistre &&
+            !modifie && (
               <span role="status" className="text-sm font-bold text-success">
                 {t('profil.enregistre')}
               </span>
             )
           }
         >
-          <Button type="submit" loading={formState.isSubmitting}>
+          <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
             {t('profil.enregistrer')}
           </Button>
         </PiedFormulaire>

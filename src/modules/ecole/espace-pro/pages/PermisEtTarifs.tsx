@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
+import { aChange } from '@/shared/utils/modifications'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -71,6 +72,7 @@ function Formulaire({ ecole }: { ecole: Etablissement }) {
   const lignes = watch('lignes')
   const inclus = watch('inclus')
   const erreurs = formState.errors
+  const modifie = aChange({ lignes, inclus }, depart)
 
   const enregistrer = async (v: Valeurs) => {
     const proposes = v.lignes.filter((l) => l.propose)
@@ -110,10 +112,10 @@ function Formulaire({ ecole }: { ecole: Etablissement }) {
         <Button asChild variant="link" className="mr-auto max-sm:w-full">
           <Lien to={ecoleUrl(ecole, 'tarifs')}>{t('voirTarifs')}</Lien>
         </Button>
-        <Button type="button" variant="outline" onClick={() => (reset(depart), toast(tp('commun.annule')))}>
+        <Button type="button" variant="outline" disabled={!modifie} onClick={() => (reset(depart), toast(tp('commun.annule')))}>
           {tp('commun.annuler')}
         </Button>
-        <Button type="submit" loading={formState.isSubmitting}>
+        <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
           {tp('commun.enregistrerModifications')}
         </Button>
       </PiedFormulaire>

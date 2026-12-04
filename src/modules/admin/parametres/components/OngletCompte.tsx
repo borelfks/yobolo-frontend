@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
+import { aChange } from '@/shared/utils/modifications'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { z } from 'zod'
@@ -43,7 +44,7 @@ export function OngletCompte({ moi }: { moi: Administrateur }) {
   const [photo, setPhoto] = useState(moi.photo)
   const [enCours, setEnCours] = useState(false)
   const depart = { nom: moi.nom, telephone: numeroLocal(moi.telephone), email: moi.email }
-  const { register, handleSubmit, formState, setError, reset } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: depart })
+  const { register, handleSubmit, formState, setError, reset, watch } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: depart })
   const erreur = (champ: keyof Valeurs) => {
     const m = formState.errors[champ]?.message
     return m ? t(m as CleErreur) : undefined
@@ -121,7 +122,7 @@ export function OngletCompte({ moi }: { moi: Administrateur }) {
           </Champ>
         </GrilleChamps>
       </CarteSection>
-      <PiedParametres onAnnuler={annuler} enCours={enCours} />
+      <PiedParametres onAnnuler={annuler} enCours={enCours} modifie={photo !== moi.photo || aChange(watch(), depart)} />
     </form>
   )
 }

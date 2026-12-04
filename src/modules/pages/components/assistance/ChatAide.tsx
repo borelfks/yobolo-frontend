@@ -245,7 +245,7 @@ export function ChatAide({ chemin, titreId, onFermer }: { chemin: string; titreI
             maxLength={500}
             className="h-10 min-w-0 flex-1 border-0 bg-transparent px-0 focus-visible:outline-none"
           />
-          <Button type="submit" size="icon" aria-label={t('bulle.chat.envoyer')} disabled={!texte.trim() || c.ecrit} className="size-9 shrink-0 rounded-md disabled:bg-primary-soft disabled:text-primary disabled:opacity-100">
+          <Button type="submit" size="icon" aria-label={t('bulle.chat.envoyer')} disabled={!texte.trim() || c.ecrit} className="size-9 shrink-0 rounded-md disabled:not-aria-busy:border-primary-soft disabled:not-aria-busy:bg-primary-soft disabled:not-aria-busy:text-primary">
             <ArrowRight aria-hidden />
           </Button>
         </form>

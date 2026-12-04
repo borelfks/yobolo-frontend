@@ -80,6 +80,8 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
   }
 
   const aEnvoyer = profil.statut === undefined || profil.statut === 'Refusé'
+  // Déjà envoyé : « Enregistrer » reste gris tant que le niveau et l'expérience n'ont pas changé.
+  const modifie = aEnvoyer || niveau !== (profil.niveau ?? '') || experience !== (profil.experience ?? '')
   const terminer = async () => {
     const suite = { ...profil, niveau: niveau || undefined, experience: experience || undefined }
     const manques = manquesProfil(suite)
@@ -232,7 +234,7 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
         }
       />
       <PiedFormulaire>
-        <Button loading={envoi} onClick={() => void terminer()}>
+        <Button loading={envoi} disabled={!modifie} onClick={() => void terminer()}>
           {profil.statut === 'Refusé' ? t('parcours.renvoyer') : aEnvoyer ? t('parcours.envoyer') : t('parcours.enregistrer')}
         </Button>
       </PiedFormulaire>

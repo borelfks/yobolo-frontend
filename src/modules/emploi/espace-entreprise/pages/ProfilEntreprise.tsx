@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useParams } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
+import { aChange } from '@/shared/utils/modifications'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -116,6 +117,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
   const depart = () => ({ nom: entreprise.nom, sigle: entreprise.sigle ?? '', domaine: entreprise.domaine, taille: entreprise.taille as string, anneeCreation: entreprise.anneeCreation ?? '', siteWeb: entreprise.siteWeb ?? '', presentation: entreprise.presentation ?? '' })
   const { register, handleSubmit, watch, setValue, reset, formState } = useForm({ resolver: zodResolver(schema), mode: 'onTouched', defaultValues: depart() })
   const e = formState.errors
+  const modifie = aChange({ ...watch(), avantages }, { ...depart(), avantages: entreprise.avantages ?? [] })
   // Le logo est enregistré dès qu'il est choisi.
   const changerLogo = async (f: File) => {
     if (f.size > TAILLE_MAX_PHOTO) return void toast.error(t('infos.logoTropLourd'))
@@ -177,6 +179,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         <Button
           type="button"
           variant="outline"
+          disabled={!modifie}
           onClick={() => {
             reset(depart())
             setAvantages(entreprise.avantages ?? [])
@@ -184,7 +187,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         >
           {t('annuler')}
         </Button>
-        <Button type="submit" loading={formState.isSubmitting}>
+        <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
           {t('enregistrer')}
         </Button>
       </PiedFormulaire>
@@ -227,6 +230,7 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
   })
   const { register, handleSubmit, watch, setValue, reset, formState } = useForm({ resolver: zodResolver(schema), mode: 'onTouched', defaultValues: depart() })
   const e = formState.errors
+  const modifie = aChange(watch(), depart())
   const lieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
   return (
     <form
@@ -272,10 +276,10 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
         </Champ>
       </CartePro>
       <PiedFormulaire>
-        <Button type="button" variant="outline" onClick={() => reset(depart())}>
+        <Button type="button" variant="outline" disabled={!modifie} onClick={() => reset(depart())}>
           {t('annuler')}
         </Button>
-        <Button type="submit" loading={formState.isSubmitting}>
+        <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
           {t('enregistrer')}
         </Button>
       </PiedFormulaire>

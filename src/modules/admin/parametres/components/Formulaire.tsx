@@ -10,16 +10,17 @@ export function GrilleChamps({ children }: { children: ReactNode }) {
 
 /**
  * Le pied d'un formulaire des paramètres (Mon compte, Notifications,
- * Préférences, Plateforme) : « Annuler » et « Enregistrer les modifications ».
+ * Préférences, Plateforme) : « Annuler » et « Enregistrer les modifications »,
+ * grisés tant que rien n'a changé (`modifie`).
  */
-export function PiedParametres({ onAnnuler, enCours }: { onAnnuler: () => void; enCours: boolean }) {
+export function PiedParametres({ onAnnuler, enCours, modifie }: { onAnnuler: () => void; enCours: boolean; modifie: boolean }) {
   const { t } = useTranslation('admin-parametres')
   return (
     <PiedFormulaire>
-      <Button type="button" variant="outline" onClick={onAnnuler} disabled={enCours}>
+      <Button type="button" variant="outline" onClick={onAnnuler} disabled={enCours || !modifie}>
         {t('pied.annuler')}
       </Button>
-      <Button type="submit" loading={enCours}>
+      <Button type="submit" loading={enCours} disabled={!modifie}>
         {t('pied.enregistrer')}
       </Button>
     </PiedFormulaire>

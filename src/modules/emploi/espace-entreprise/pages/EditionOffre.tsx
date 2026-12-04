@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { useNavigate, useParams } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
+import { aChange } from '@/shared/utils/modifications'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -130,6 +131,10 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, offre, model
   const contrat = watch('contrat') as TypeContrat
   const valeurLieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
   const valider = formState.isSubmitted
+  // Une offre modifiée : « Enregistrer » reste gris tant que rien n'a changé (une nouvelle se publie toujours).
+  const saisie = { ...watch(), missions, competences, diplomesSouhaites, avantages, langues, permis }
+  const [depart] = useState(saisie)
+  const modifie = !offre || aChange(saisie, depart)
 
   const enregistrer = handleSubmit(async (v) => {
     if (!peutPublier) return void toast.warning(te('validation.publicationBloquee'))
@@ -300,7 +305,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, offre, model
           <Button asChild variant="outline">
             <Lien to={ROUTES.entreprise.offres}>{t('annuler')}</Lien>
           </Button>
-          <Button type="submit" loading={formState.isSubmitting} disabled={!peutPublier}>
+          <Button type="submit" loading={formState.isSubmitting} disabled={!peutPublier || !modifie}>
             {offre ? t('enregistrer') : t('publier')}
           </Button>
         </PiedFormulaire>

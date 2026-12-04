@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { aChange } from '@/shared/utils/modifications'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useCollection } from '@/data'
@@ -73,7 +74,7 @@ export function OngletNotifications({ moi }: { moi: Administrateur }) {
           })}
         </div>
       </CarteSection>
-      <PiedParametres onAnnuler={() => setChoix(depart())} enCours={enCours} />
+      <PiedParametres onAnnuler={() => setChoix(depart())} enCours={enCours} modifie={aChange(choix, depart())} />
     </form>
   )
 }
