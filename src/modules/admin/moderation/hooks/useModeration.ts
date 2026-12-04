@@ -95,7 +95,7 @@ export function useModeration() {
     .map((o) => {
       const cible: Cible = { table: 'offres', id: o.id }
       const entreprise = entreprises.find((e) => e.id === o.entrepriseId)?.nom ?? '—'
-      return { id: o.id, cible, statut: site.statut(cible, true), qui: `${entreprise} · ${ilYA(o.le)}`, texte: `${o.titre}\n\n${o.description}`, objet: fr('journal.objet.offre', { titre: o.titre }), aTraiter: [], titre: o.titre, domaine: domainesExpertise.find((d) => d.id === o.domaine)?.nom ?? '', entreprise, publiee: ilYA(o.le), candidatures: candidatures.filter((c) => c.offreId === o.id).length }
+      return { id: o.id, cible, statut: site.statut(cible, true), qui: `${entreprise} · ${ilYA(o.le)}`, texte: `${o.titre}\n\n${o.description}`, objet: fr('journal.objet.offre', { titre: o.titre }), aTraiter: [], titre: o.titre, domaine: o.domaines.flatMap((id) => domainesExpertise.find((d) => d.id === id)?.nom ?? []).join(', '), entreprise, publiee: ilYA(o.le), candidatures: candidatures.filter((c) => c.offreId === o.id).length }
     })
 
   return { publications: lignesPublications, avis: lignesAvis, commentaires: lignesCommentaires, contenus: lignesContenus, offres: lignesOffres }

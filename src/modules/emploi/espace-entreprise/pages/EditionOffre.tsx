@@ -81,7 +81,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
       z
         .object({
           titre: z.string().trim().min(3, t('erreurs.titre')),
-          domaine: z.string().min(1, t('erreurs.domaine')),
+          domaines: z.array(z.string()).min(1, t('erreurs.domaine')),
           postes: z.string().refine((v) => Number.isInteger(Number(v)) && Number(v) >= 1, t('erreurs.postes')),
           contrat: z.string(),
           dureeMois: z.string(),
@@ -104,17 +104,17 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
     [t, aujourdhuiISO],
   )
   const lieu = modele ?? lieuSiege
-  // Tous les domaines de YIBOLO (pas seulement ceux de l'entreprise), et celui de l'offre s'il a été désactivé depuis.
+  // Tous les domaines de YIBOLO (pas seulement ceux de l'entreprise), et ceux de l'offre désactivés depuis.
   const actifs = useDomainesActivite()
-  const ancien = useCollection('domainesExpertise').find((d) => d.id === modele?.domaine && !actifs.some((a) => a.id === d.id))
-  const domaines = ancien ? [...actifs, ancien] : actifs
+  const anciens = useCollection('domainesExpertise').filter((d) => modele?.domaines.includes(d.id) && !actifs.some((a) => a.id === d.id))
+  const domaines = [...actifs, ...anciens]
   const { register, handleSubmit, watch, setValue, formState } = useForm({
     resolver: zodResolver(schema),
     mode: 'onTouched',
     defaultValues: {
       titre: modele?.titre ?? '',
-      // Par défaut, le premier domaine de l'entreprise ; elle peut en choisir un autre.
-      domaine: modele?.domaine ?? domainesEntreprise[0] ?? '',
+      // Par défaut, le premier domaine de l'entreprise ; elle en choisit d'autres parmi tous ceux de YIBOLO.
+      domaines: modele?.domaines ?? domainesEntreprise.slice(0, 1),
       postes: String(modele?.postes ?? 1),
       contrat: modele?.contrat ?? 'CDI',
       dureeMois: modele?.dureeMois ? String(modele.dureeMois) : '',
@@ -149,7 +149,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
     const champs: Omit<Offre, 'id' | 'le'> = {
       entrepriseId,
       titre: v.titre.trim(),
-      domaine: v.domaine,
+      domaines: v.domaines,
       postes: Number(v.postes),
       contrat: v.contrat as TypeContrat,
       dureeMois: CONTRATS_A_DUREE.includes(v.contrat as TypeContrat) ? Number(chiffres(v.dureeMois)) : undefined,
@@ -206,8 +206,8 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
               <Input id="o-postes" inputMode="numeric" aria-invalid={!!e.postes || undefined} {...register('postes')} />
             </Champ>
           </div>
-          <Champ id="o-domaine" label={t('domaine')} requis aide={e.domaine ? undefined : t('domaineAide')} erreur={e.domaine?.message} className="lg:max-w-[50%]">
-            <ListeDeroulante id="o-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+          <Champ id="o-domaines" label={t('domaine')} requis aide={e.domaines ? undefined : t('domaineAide')} erreur={e.domaines?.message} className="lg:max-w-[50%]">
+            <ListeMultiple id="o-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
           </Champ>
           <Champ id="o-contrat" label={t('contrat')} requis>
             <ToggleGroup id="o-contrat" type="single" variant="outline" value={contrat} onValueChange={(v) => v && setValue('contrat', v, { shouldValidate: valider })} aria-label={t('contrat')} className="flex-wrap">

@@ -254,7 +254,7 @@
       "experience": "Choose the experience required.",
       "dateLimite": "Choose a deadline in the future.",
       "langues": "Choose at least one language.",
-      "domaine": "Choose the field of the position."
+      "domaine": "Choose at least one field for the position."
     },
     "avantages": "Benefits",
     "avantagesAide": "Taken from your company profile; can be changed for this offer. Shown on the offer, under “Benefits”.",
@@ -272,9 +272,9 @@
     "nonDemande": "Not required",
     "permisCode": "Licence {{code}}",
     "diplomesPiece": "Diplomas / certifications",
-    "domaine": "Field of the position",
-    "domaineAide": "All YIBOLO fields, not only those of your company.",
-    "choisirDomaine": "Choose a field"
+    "domaine": "Fields of the position",
+    "domaineAide": "One or more, among all YIBOLO fields (not only those of your company).",
+    "choisirDomaine": "Choose one or more fields"
   },
   "candidatures": {
     "titre": "Applications",

@@ -254,7 +254,7 @@
       "experience": "Choisissez l’expérience demandée.",
       "dateLimite": "Choisissez une date limite à venir.",
       "langues": "Choisissez au moins une langue.",
-      "domaine": "Choisissez le domaine du poste."
+      "domaine": "Choisissez au moins un domaine pour le poste."
     },
     "avantages": "Avantages",
     "avantagesAide": "Repris de votre profil d’entreprise ; modifiables pour cette offre. Affichés sur l’offre, dans « Avantages ».",
@@ -272,9 +272,9 @@
     "nonDemande": "Non demandé",
     "permisCode": "Permis {{code}}",
     "diplomesPiece": "Diplômes / certifications",
-    "domaine": "Domaine du poste",
-    "domaineAide": "Tous les domaines de YIBOLO, pas seulement ceux de votre entreprise.",
-    "choisirDomaine": "Choisir un domaine"
+    "domaine": "Domaines du poste",
+    "domaineAide": "Un ou plusieurs, parmi tous les domaines de YIBOLO (pas seulement ceux de votre entreprise).",
+    "choisirDomaine": "Choisir un ou plusieurs domaines"
   },
   "candidatures": {
     "titre": "Candidatures",

@@ -13,7 +13,6 @@ export function OffresDeLEntreprise({ offres }: { offres: OffreFiche[] }) {
   const { t } = useTranslation('admin-utilisateurs', { keyPrefix: 'entreprise.offres' })
   const { t: tc } = useTranslation()
   const noms = useNomsDomaines()
-  const nomDomaine = (id: string) => noms([id])[0]
   const contrat = (o: OffreFiche) => (o.dureeMois ? tc('emploi.contratDuree', { contrat: tc(`emploi.contrats.${o.contrat}`), count: o.dureeMois }) : tc(`emploi.contrats.${o.contrat}`))
   return (
     <TableauDonnees<OffreFiche>
@@ -30,7 +29,7 @@ export function OffresDeLEntreprise({ offres }: { offres: OffreFiche[] }) {
           cellule: (o) => (
             <span className="flex min-w-0 flex-col gap-0.5">
               <b className="text-ui">{o.titre}</b>
-              <span className="text-meta text-muted-foreground">{[nomDomaine(o.domaine), t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') })].filter(Boolean).join(' · ')}</span>
+              <span className="text-meta text-muted-foreground">{[noms(o.domaines).join(', '), t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') })].filter(Boolean).join(' · ')}</span>
             </span>
           ),
         },

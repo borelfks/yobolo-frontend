@@ -35,7 +35,7 @@ export function VignetteOffre({ offre: o }: { offre: OffreResumee }) {
             {o.titre}
           </Lien>
         </h3>
-        <span className="text-meta text-muted-foreground">{[o.entreprise.nom, o.domaineNom].filter(Boolean).join(' · ')}</span>
+        <span className="text-meta text-muted-foreground">{[o.entreprise.nom, o.domainesNoms.join(', ')].filter(Boolean).join(' · ')}</span>
         <span className="text-meta text-muted-foreground">
           {lieu(o)} · {t(`emploi.modes.${o.mode}`)}
         </span>

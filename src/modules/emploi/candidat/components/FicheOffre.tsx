@@ -147,7 +147,7 @@ function Correspondance({ offre: o, profil }: { offre: OffreResumee; profil?: Pr
     <Carte className="p-4">
       <TitreCarte className="text-base">{t('offre.correspondance.titre')}</TitreCarte>
       <LigneAside cle={t('offre.correspondance.poste')} valeur={c.poste ?? t('offre.correspondance.autrePoste')} ok={!!c.poste} />
-      <LigneAside cle={t('offre.correspondance.domaine')} valeur={o.domaineNom} ok={c.domaine} />
+      <LigneAside cle={t('offre.correspondance.domaine')} valeur={o.domainesNoms.join(', ')} ok={c.domaine} />
       <LigneAside cle={t('offre.correspondance.niveau')} valeur={tc(`emploi.niveaux.${profil.niveau}`)} ok={c.niveau} />
       <LigneAside cle={t('offre.correspondance.experience')} valeur={tc(`emploi.experiences.${profil.experience}`)} ok={c.experience} />
       <LigneAside cle={t('offre.correspondance.ville')} valeur={villes} ok={c.ville} />

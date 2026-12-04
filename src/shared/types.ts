@@ -768,8 +768,8 @@ export type Offre = {
   id: string
   entrepriseId: string
   titre: string
-  /** Le domaine du poste, choisi parmi tous les domaines d'activité de YIBOLO (table `domainesExpertise`), pas seulement ceux de l'entreprise. */
-  domaine: string
+  /** Les domaines du poste, un ou plusieurs, choisis parmi tous les domaines d'activité de YIBOLO (table `domainesExpertise`), pas seulement ceux de l'entreprise. */
+  domaines: string[]
   postes: number
   contrat: TypeContrat
   /** Durée d'un CDD, d'un stage ou d'une alternance, en mois. */

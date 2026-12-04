@@ -44,7 +44,6 @@ export function OffresEntreprise() {
 function Offres() {
   const { t } = useTranslation('entreprise', { keyPrefix: 'offres' })
   const noms = useNomsDomaines()
-  const nomDomaine = (id: string) => noms([id])[0]
   const { t: tc } = useTranslation()
   const navigate = useNavigate()
   const { entreprise, offres, candidatures, aujourdhui, peutPublier } = useMonEntreprise()
@@ -120,7 +119,7 @@ function Offres() {
               <span className="flex min-w-0 flex-col gap-0.5">
                 <b className="text-ui text-foreground">{o.titre}</b>
                 <span className="text-meta text-muted-foreground">
-                  {[nomDomaine(o.domaine), t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') }), t('postes', { count: o.postes })].filter(Boolean).join(' · ')}
+                  {[noms(o.domaines).join(', '), t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') }), t('postes', { count: o.postes })].filter(Boolean).join(' · ')}
                 </span>
               </span>
             ),

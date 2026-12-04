@@ -60,8 +60,8 @@ const normaliser = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 
 /**
  * Le profil d'une personne et une offre (colonne « Votre profil et cette offre ») :
- * poste (un des métiers recherchés dans l'intitulé), domaine (celui de l'offre
- * parmi les siens), niveau, expérience, ville, langues, compétences (toutes
+ * poste (un des métiers recherchés dans l'intitulé), domaine (un de ceux de
+ * l'offre parmi les siens), niveau, expérience, ville, langues, compétences (toutes
  * celles du profil). Calculé, jamais enregistré.
  */
 export function correspondance(o: Offre, p: ProfilPro) {
@@ -72,7 +72,7 @@ export function correspondance(o: Offre, p: ProfilPro) {
   const langues = p.langues.map((l) => normaliser(l.langue))
   return {
     poste,
-    domaine: p.domaines.includes(o.domaine),
+    domaine: p.domaines.some((d) => o.domaines.includes(d)),
     niveau: !!p.niveau && RANG_NIVEAU[p.niveau] >= RANG_NIVEAU[o.niveau],
     experience: !!p.experience && RANG_EXPERIENCE[p.experience] >= RANG_EXPERIENCE[o.experience],
     ville: o.mode === 'teletravail' || p.villes.some((v) => normaliser(v) === normaliser(o.ville)),
