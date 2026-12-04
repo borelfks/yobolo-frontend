@@ -19,7 +19,7 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 ## « Vous n’avez pas encore de site web ? » (école, entreprise)
 - La fenêtre s'ouvre après l'enregistrement du profil sans site web (une fois par visite, plus jamais après une demande) : « Plus tard » ou **« Être contacté »** (`ModaleSiteWeb`, `useProposerSiteWeb`).
 - « Être contacté » enregistre une **demande d'assistance** (sujet « Création d’un site web », `SUJET_SITE_WEB`) **au nom de l'école ou de l'entreprise, avec le contact du compte** (jamais « Visiteur »).
-- **L'équipe la gère dans Assistance** (décision du 2026-12-04) : elle arrive dans « À traiter » et dans l'onglet **Sites web**, qui montre aussi toutes les écoles (auto-écoles comprises) et entreprises sans site web, avec les chiffres (sans site web sur le total, demandes à traiter, traitées) ; la réponse arrive dans les notifications de l'organisation.
+- **L'équipe la gère dans Assistance › À traiter** (décision du 2026-12-04), comme toute demande : seules les organisations qui ont cliqué « Être contacté » y figurent ; **pas d'onglet « Sites web »**, pas de liste de toutes celles sans site. La réponse arrive dans les notifications de l'organisation.
 
 ## Notifications
 ### Où elles se lisent

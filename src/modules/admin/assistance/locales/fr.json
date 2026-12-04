@@ -5,8 +5,7 @@
   "onglets": {
     "aTraiter_one": "À traiter ({{count}})",
     "aTraiter_other": "À traiter ({{count}})",
-    "traitees": "Traitées",
-    "sitesWeb": "Sites web"
+    "traitees": "Traitées"
   },
   "recherche": "Rechercher une demande…",
   "anonyme": "Visiteur",
@@ -89,43 +88,5 @@
   "notification": {
     "titre": "Réponse de l’assistance YIBOLO",
     "texte": "« {{sujet}} » : {{reponse}}"
-  },
-  "sitesWeb": {
-    "titre": "Écoles et entreprises sans site web",
-    "conseil": "YIBOLO peut créer leur site web. En tête, celles qui ont cliqué sur « Être contacté » : répondez à leur demande. Les autres se contactent depuis leur fiche.",
-    "tuiles": {
-      "ecoles": "Écoles sans site web",
-      "entreprises": "Entreprises sans site web",
-      "sur": "sur {{total}}",
-      "aTraiter": "Demandes à traiter",
-      "aTraiterDetail": "« Être contacté »",
-      "traitees": "Demandes traitées",
-      "traiteesDetail": "réponse envoyée"
-    },
-    "recherche": "Rechercher un nom, un e-mail…",
-    "filtrer": "Filtrer les écoles et entreprises sans site web",
-    "puces": {
-      "toutes": "Toutes ({{n}})",
-      "demande": "Demandent à être contactées ({{n}})",
-      "ecoles": "Écoles ({{n}})",
-      "entreprises": "Entreprises ({{n}})"
-    },
-    "colonnes": {
-      "qui": "École ou entreprise",
-      "contact": "Contact",
-      "demande": "« Être contacté »"
-    },
-    "genres": {
-      "entreprise": "Entreprise",
-      "autoEcole": "Auto-école",
-      "autre": "Autre établissement"
-    },
-    "demandeeLe": "le {{date}}",
-    "aucuneDemande": "Pas de demande",
-    "fiche": "Fiche",
-    "ficheDe": "Voir la fiche de {{nom}}",
-    "vide": "Toutes les écoles et entreprises ont un site web.",
-    "videFiltre": "Aucune ne correspond à ces critères.",
-    "unite": "sans site web"
   }
 }

@@ -6,8 +6,8 @@ import { SUJET_SITE_WEB } from '@/shared/hooks/useProposerSiteWeb'
  * quand l'assistant n'a pas de réponse).
  */
 
-/** Les onglets : à traiter (sans segment d'adresse), traitées, sites web (écoles et entreprises sans site, demandes « Être contacté »). */
-export type OngletAssistance = 'a-traiter' | 'traitees' | 'sites-web'
+/** Les onglets : à traiter (sans segment d'adresse), traitées. Une demande « Être contacté » (site web) arrive dans « À traiter » comme les autres. */
+export type OngletAssistance = 'a-traiter' | 'traitees'
 
 /** Le statut enregistré → la fin de sa clé de traduction et la couleur de son badge. */
 /** « Envoyée » s'affiche « Nouvelle » (personne ne l'a ouverte : c'est ce que compte le menu), « En cours » s'affiche « Lue » (en attente de réponse). */

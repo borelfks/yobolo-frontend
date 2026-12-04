@@ -5,8 +5,7 @@
   "onglets": {
     "aTraiter_one": "To handle ({{count}})",
     "aTraiter_other": "To handle ({{count}})",
-    "traitees": "Handled",
-    "sitesWeb": "Websites"
+    "traitees": "Handled"
   },
   "recherche": "Search a request…",
   "anonyme": "Visitor",
@@ -89,43 +88,5 @@
   "notification": {
     "titre": "Reply from YIBOLO support",
     "texte": "“{{sujet}}”: {{reponse}}"
-  },
-  "sitesWeb": {
-    "titre": "Schools and companies without a website",
-    "conseil": "YIBOLO can build their website. At the top, those who clicked “Be contacted”: reply to their request. Contact the others from their profile.",
-    "tuiles": {
-      "ecoles": "Schools without a website",
-      "entreprises": "Companies without a website",
-      "sur": "out of {{total}}",
-      "aTraiter": "Requests to handle",
-      "aTraiterDetail": "“Be contacted”",
-      "traitees": "Handled requests",
-      "traiteesDetail": "reply sent"
-    },
-    "recherche": "Search a name, an email…",
-    "filtrer": "Filter schools and companies without a website",
-    "puces": {
-      "toutes": "All ({{n}})",
-      "demande": "Asked to be contacted ({{n}})",
-      "ecoles": "Schools ({{n}})",
-      "entreprises": "Companies ({{n}})"
-    },
-    "colonnes": {
-      "qui": "School or company",
-      "contact": "Contact",
-      "demande": "“Be contacted”"
-    },
-    "genres": {
-      "entreprise": "Company",
-      "autoEcole": "Driving school",
-      "autre": "Other institution"
-    },
-    "demandeeLe": "on {{date}}",
-    "aucuneDemande": "No request",
-    "fiche": "Profile",
-    "ficheDe": "View the profile of {{nom}}",
-    "vide": "All schools and companies have a website.",
-    "videFiltre": "None match these criteria.",
-    "unite": "without a website"
   }
 }

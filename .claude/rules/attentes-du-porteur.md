@@ -43,6 +43,7 @@ Il écrit vite, avec des fautes de frappe : lire l'intention, et en cas de vrai 
 - Les écoles et formations **mises en avant sur l'accueil** : l'accueil, ce sont les publications.
 - Les outils de développement de TanStack à l'écran.
 - Les **emojis** dans les noms.
+- Un **onglet ou une liste en plus** quand une file existante suffit (ex. : pas d'onglet « Sites web » dans Assistance : les demandes « Être contacté » vont dans « À traiter »).
 - Une **barre latérale** dans le compte de la personne ou dans « Mes favoris » d'une école : un menu en haut ou la rubrique de l'espace pro.
 - Une **nouvelle façon d'afficher** quand un composant existe déjà (cartes, bandeaux, colonnes inventés pour une maquette).
 

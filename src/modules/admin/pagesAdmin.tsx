@@ -96,11 +96,11 @@ export function AdminSignalements() {
   return <Signalements onglet={onglet === 'traites' ? 'traites' : 'a-traiter'} />
 }
 
-/** Assistance : à traiter (sans segment), traitées, sites web. */
+/** Assistance : à traiter (sans segment), traitées. */
 export function AdminAssistance() {
   const onglet = useOnglet()
-  if (onglet !== undefined && onglet !== 'traitees' && onglet !== 'sites-web') return <Introuvable />
-  return <Assistance onglet={onglet === 'traitees' || onglet === 'sites-web' ? onglet : 'a-traiter'} />
+  if (onglet !== undefined && onglet !== 'traitees') return <Introuvable />
+  return <Assistance onglet={onglet === 'traitees' ? 'traitees' : 'a-traiter'} />
 }
 
 /** 10. Référentiels : les listes. */
