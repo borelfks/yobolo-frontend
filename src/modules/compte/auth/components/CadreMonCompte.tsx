@@ -30,9 +30,10 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     { cle: 'notifications', vers: ROUTES.notifications },
     { cle: 'parametres', vers: ROUTES.parametres() },
   ]
+  const role = t('role')
   return (
     <CadreCompte
-      compte={{ nom: account.name, photo: account.avatar || undefined, role: account.ville ? `${t('role')} · ${account.ville}` : t('role') }}
+      compte={{ nom: account.name, photo: account.avatar || undefined, role: account.ville ? `${role} · ${account.ville}` : role }}
       titreMenu={t('menu')}
       liens={liens.map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
       sortie={{

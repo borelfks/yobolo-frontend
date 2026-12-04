@@ -5,13 +5,14 @@ import { ROUTES } from '@/shared/utils/routes'
 import { HorsPerimetre } from './pages'
 
 /**
- * Les pages de l'Emploi d'une personne (offres, candidatures, profil
- * professionnel) : une entreprise est menée à son espace ; une école voit
- * « Bientôt disponible » (l'Emploi n'est pas encore ouvert aux écoles).
+ * Les pages de l'Emploi d'une personne : une entreprise est menée à son espace.
+ * `ecoles` : les offres (liste et fiche), qu'une école lit aussi, sans postuler
+ * (décision du 2026-12-04) ; ailleurs (candidatures, profil professionnel),
+ * une école voit « Bientôt disponible ».
  */
-export function GardeEmploi({ children }: { children: ReactNode }) {
+export function GardeEmploi({ children, ecoles = false }: { children: ReactNode; ecoles?: boolean }) {
   const { account } = useSession()
   if (account?.role === 'entreprise') return <Navigate to={ROUTES.entreprise.root} replace />
-  if (account && account.role !== 'utilisateur') return <HorsPerimetre />
+  if (account && account.role !== 'utilisateur' && !(ecoles && account.ecoleId)) return <HorsPerimetre />
   return children
 }

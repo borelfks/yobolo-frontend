@@ -45,7 +45,7 @@ export function OngletEmploi({ periode }: { periode: Periode }) {
         titre: o.titre,
         entreprise: entreprises.find((e) => e.id === o.entrepriseId)?.nom ?? '—',
         vues: evenements.filter((e) => e.type === 'vueOffre' && e.offreId === o.id && instant(e.le) >= debut).length,
-        enregistree: favoris.filter((f) => f.kind === 'offre' && f.id === o.id).length,
+        enregistree: favoris.filter((f) => f.kind === 'offre' && f.element === o.id).length,
         candidatures: siennes.length,
         verifiees: siennes.filter((c) => c.profilVerifie).length,
       }

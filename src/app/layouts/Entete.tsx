@@ -25,7 +25,7 @@ function useUnivers() {
   // Consultation et Emploi (« Bientôt ») ne sont montrés qu'aux comptes connectés.
   const univers = publicNav
     .filter((l) => !l.bientot || !!account)
-    .map((l) => ({ ...l, to: vers(l.to), bientot: l.bientot && !((entreprise || personne) && l.to === ROUTES.emploi) }))
+    .map((l) => ({ ...l, to: vers(l.to), bientot: l.bientot && !((entreprise || personne || ecole) && l.to === ROUTES.emploi) }))
   return { accueil, univers }
 }
 

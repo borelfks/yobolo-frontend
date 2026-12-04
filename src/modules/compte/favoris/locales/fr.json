@@ -52,10 +52,14 @@
   "vide": {
     "titre": "Aucun favori pour le moment",
     "texte": "Explorez les écoles et ajoutez celles qui vous intéressent.",
-    "explorer": "Explorer les écoles"
+    "explorer": "Explorer les écoles",
+    "texteEcole": "Parcourez les offres d’emploi et gardez celles qui vous intéressent.",
+    "voirOffres": "Voir les offres d’emploi"
   },
   "astuce": {
     "titre": "Astuce",
-    "texte": "Ajoutez des formations et des établissements à vos favoris pour les retrouver facilement."
-  }
+    "texte": "Ajoutez des formations, des établissements et des offres d’emploi à vos favoris pour les retrouver facilement.",
+    "texteEcole": "Ajoutez des offres d’emploi à vos favoris pour les retrouver facilement."
+  },
+  "texteEcole": "Retrouvez ici les offres d’emploi et les publications que vous avez enregistrées."
 }

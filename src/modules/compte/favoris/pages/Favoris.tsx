@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Navigate } from '@tanstack/react-router'
+import { Navigate, useRouterState } from '@tanstack/react-router'
 import { Heart } from 'lucide-react'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { AstuceFavoris, LigneFavori } from '@/modules/compte/favoris/components/LigneFavori'
@@ -17,32 +17,42 @@ import { ROUTES } from '@/shared/utils/routes'
 /**
  * « Mes favoris » (canevas : 1. Tous les favoris, 2. Formations,
  * 3. Établissements, 4. Publications) : le filtre est dans l'adresse
- * (`/favoris?type=formations`). Réservé aux personnes physiques.
+ * (`/favoris?type=formations`). Pour une personne physique ou une école
+ * (offres d'emploi gardées, décision du 2026-12-04).
  */
 export function Favoris() {
   const { account } = useSession()
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const recherche = useRouterState({ select: (s) => s.location.searchStr })
   if (!account) return <Navigate to={ROUTES.signIn} replace />
-  // Pas de favoris pour un compte école (décision du 2026-11-25) : il retourne à l'accueil.
-  if (account.role !== 'utilisateur') return <Navigate to={ROUTES.accueil} replace />
-  return (
-    <CadreMonCompte page="favoris">
-      <ChargementDonnees
-        fallback={
-          <SkeletonZone>
-            <SkeletonList rows={4} />
-          </SkeletonZone>
-        }
-      >
-        <ListeFavoris />
-      </ChargementDonnees>
-    </CadreMonCompte>
+  // Une personne ou une école ; les autres comptes retournent à l'accueil.
+  if (account.role !== 'utilisateur' && !account.ecoleId) return <Navigate to={ROUTES.accueil} replace />
+  const liste = (
+    <ChargementDonnees
+      fallback={
+        <SkeletonZone>
+          <SkeletonList rows={4} />
+        </SkeletonZone>
+      }
+    >
+      <ListeFavoris />
+    </ChargementDonnees>
   )
+  // Une école lit ses favoris dans son espace pro (rubrique « Mes favoris », avec son menu).
+  if (account.ecoleId) return pathname === ROUTES.pro.favoris ? liste : <Navigate to={`${ROUTES.pro.favoris}${recherche}`} replace />
+  return <CadreMonCompte page="favoris">{liste}</CadreMonCompte>
 }
 
 function ListeFavoris() {
   const { t } = useTranslation('favorites')
+  const { account } = useSession()
+  // Une école ne garde que des offres d'emploi (et ses publications enregistrées).
+  const ecole = !!account?.ecoleId
+  const filtres = ecole ? FILTRES_FAVORIS.filter((f) => f !== 'formations' && f !== 'etablissements') : FILTRES_FAVORIS
+  // Les filtres restent dans l'adresse de la page (l'espace pro pour une école).
+  const adresse = ecole ? ROUTES.pro.favoris : ROUTES.favorites
   const [parametres] = useParametresRecherche()
-  const filtre: FiltreFavoris = FILTRES_FAVORIS.find((f) => f === parametres.get('type')) ?? 'tous'
+  const filtre: FiltreFavoris = filtres.find((f) => f === parametres.get('type')) ?? 'tous'
   const { lignes, nombre, toutSupprimer } = useFavorisAffiches()
   const affiches = lignes.filter((l) => filtre === 'tous' || l.genre === filtre)
 
@@ -50,7 +60,7 @@ function ListeFavoris() {
     <CarteCompte>
       <EnTeteCompte
         titre={t('titre')}
-        texte={t('texte')}
+        texte={ecole ? t('texteEcole') : t('texte')}
         action={
           lignes.length > 0 && (
             <Button variant="link" className="text-destructive" onClick={() => void toutSupprimer()}>
@@ -61,9 +71,9 @@ function ListeFavoris() {
       />
       <PucesCompte
         titre={t('filtres.titre')}
-        puces={FILTRES_FAVORIS.map((f) => ({
+        puces={filtres.map((f) => ({
           cle: f,
-          vers: f === 'tous' ? ROUTES.favorites : `${ROUTES.favorites}?type=${f}`,
+          vers: f === 'tous' ? adresse : `${adresse}?type=${f}`,
           libelle: t(`filtres.${f}`, { count: nombre(f) }),
           actif: f === filtre,
         }))}
@@ -78,16 +88,16 @@ function ListeFavoris() {
         <EmptyState
           icone={Heart}
           titre={t('vide.titre')}
-          texte={t('vide.texte')}
+          texte={ecole ? t('vide.texteEcole') : t('vide.texte')}
           action={
             <Button asChild>
-              <Lien to={ROUTES.schools}>{t('vide.explorer')}</Lien>
+              <Lien to={ecole ? ROUTES.emploi : ROUTES.schools}>{ecole ? t('vide.voirOffres') : t('vide.explorer')}</Lien>
             </Button>
           }
           className="rounded-none border-x-0 border-b-0 bg-transparent px-4 py-8"
         />
       )}
-      <AstuceFavoris />
+      <AstuceFavoris ecole={ecole} />
     </CarteCompte>
   )
 }

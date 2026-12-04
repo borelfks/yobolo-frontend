@@ -57,13 +57,20 @@ export function GrilleFiche({ children, aside }: { children: ReactNode; aside: R
   )
 }
 
-/** « Partager » : la feuille de partage du téléphone, sinon le lien copié (« Lien copié »). */
-export function BoutonPartager({ titre }: { titre: string }) {
+/**
+ * « Partager » : la feuille de partage du téléphone, sinon le lien copié
+ * (« Lien copié »). `icone` : le bouton rond seul, avec son nom pour les
+ * lecteurs d'écran (barre d'action du bas sur téléphone).
+ */
+export function BoutonPartager({ titre, icone = false, className }: { titre: string; icone?: boolean; className?: string }) {
   const { t } = useTranslation('schools')
   const [copie, setCopie] = useState(false)
   return (
     <Button
       variant="outline"
+      size={icone ? 'icon' : 'default'}
+      aria-label={icone ? t('ui.partager') : undefined}
+      className={className}
       onClick={() =>
         void partager(titre)
           .then((r) => {
@@ -76,7 +83,7 @@ export function BoutonPartager({ titre }: { titre: string }) {
       }
     >
       <Send aria-hidden />
-      {copie ? t('ui.lienCopie') : t('ui.partager')}
+      {!icone && (copie ? t('ui.lienCopie') : t('ui.partager'))}
     </Button>
   )
 }

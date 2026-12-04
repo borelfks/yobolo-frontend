@@ -49,7 +49,7 @@ import type {
   AvisEtablissement,
   DocumentPro,
   Etablissement,
-  Favorite,
+  FavoriEnregistre,
   Formation,
   InscriptionAutoEcole,
   ParametresEtablissement,
@@ -84,7 +84,7 @@ export type Collections = {
   utilisateurs: UtilisateurPro
   preinscriptions: Preinscription
   inscriptionsAutoEcole: InscriptionAutoEcole
-  favoris: Favorite
+  favoris: FavoriEnregistre
   parametres: ParametresEtablissement
   comptes: Compte
   typesEcole: TypeEcoleInfo

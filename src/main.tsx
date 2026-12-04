@@ -8,7 +8,7 @@ import { queryClient } from '@/api/queryClient'
 import { startData } from '@/data'
 import { ecouterErreursGlobales } from '@/app/erreursGlobales'
 import { SessionProvider } from '@/modules/compte/auth/hooks/useSession'
-import { FavoritesProvider } from '@/shared/hooks/useFavorites'
+import { FavorisDuCompte } from '@/app/FavorisDuCompte'
 import '@/app/styles/globals.css'
 
 const container = document.getElementById('root')
@@ -25,9 +25,9 @@ createRoot(container).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <SessionProvider>
-        <FavoritesProvider>
+        <FavorisDuCompte>
           <App />
-        </FavoritesProvider>
+        </FavorisDuCompte>
       </SessionProvider>
     </QueryClientProvider>
   </StrictMode>,

@@ -119,6 +119,7 @@ export function MenuCompte() {
     ? [
         { icone: Building2, cle: 'profilEtablissement', vers: ROUTES.pro.profile() },
         { icone: ChartColumn, cle: 'statistiques', vers: ROUTES.pro.statistics },
+        { icone: Heart, cle: 'favoris', vers: ROUTES.pro.favoris },
         { icone: SlidersVertical, cle: 'parametres', vers: ROUTES.pro.settings() },
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
       ]

@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, House, LayoutDashboard, SlidersVertical, UserCheck, Users } from 'lucide-react'
+import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Heart, House, LayoutDashboard, SlidersVertical, UserCheck, Users } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -53,6 +53,7 @@ export const proNav: ProNavItem[] = [
     ],
   },
   { labelKey: 'pro.nav.statistics', to: ROUTES.pro.statistics, icon: ChartColumn },
+  { labelKey: 'pro.nav.favoris', to: ROUTES.pro.favoris, icon: Heart },
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
 ]
 
@@ -63,6 +64,7 @@ export const proNavAutoEcole: ProNavItem[] = [
   { labelKey: 'pro.nav.permis', to: ROUTES.pro.permis, icon: CarFront },
   { labelKey: 'pro.nav.planning', to: ROUTES.pro.planning, icon: CalendarDays },
   { labelKey: 'pro.nav.statistics', to: ROUTES.pro.statistics, icon: ChartColumn },
+  { labelKey: 'pro.nav.favoris', to: ROUTES.pro.favoris, icon: Heart },
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
 ]
 

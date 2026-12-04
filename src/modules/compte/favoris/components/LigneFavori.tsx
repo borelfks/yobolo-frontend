@@ -15,7 +15,17 @@ export function LigneFavori({ favori }: { favori: FavoriAffiche }) {
   const { t } = useTranslation('favorites')
   return (
     <LigneCompte
-      image={favori.image ?? (favori.logo && <LogoEcole nom={favori.logo} className="size-full text-2xl" />)}
+      image={
+        favori.image ??
+        (favori.logo &&
+          (favori.logoImage ? (
+            <span className="grid size-full place-items-center bg-primary-tint">
+              <LogoEcole src={favori.logoImage} nom={favori.logo} className="size-16 rounded-lg" />
+            </span>
+          ) : (
+            <LogoEcole nom={favori.logo} className="size-full text-2xl" />
+          )))
+      }
       badges={
         <>
           <Badge variant="blue">{favori.badge}</Badge>
@@ -41,7 +51,7 @@ export function LigneFavori({ favori }: { favori: FavoriAffiche }) {
 }
 
 /** L'astuce sous la liste, sur fond bleu pâle. */
-export function AstuceFavoris() {
+export function AstuceFavoris({ ecole = false }: { ecole?: boolean }) {
   const { t } = useTranslation('favorites')
-  return <AstuceCompte titre={t('astuce.titre')} texte={t('astuce.texte')} />
+  return <AstuceCompte titre={t('astuce.titre')} texte={ecole ? t('astuce.texteEcole') : t('astuce.texte')} />
 }

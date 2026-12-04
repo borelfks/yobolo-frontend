@@ -11,7 +11,7 @@
 | `entreprise` | SCD (Société Camerounaise de Distribution, validée), AgriSud Cameroun (en attente) | `entrepriseId` : `scd`, `agrisud` | `/accueil` |
 | `administrateur` | Mireille Atangana (super administratrice), Patrick Essomba, Carine Fouda (équipe YIBOLO) | — | `/admin` |
 
-- **Tous les comptes arrivent sur l'accueil connecté** (`account.home` = `/accueil`, `useSession`) ; une école ouvre son espace pro depuis le menu du compte ou « École ». « Mes favoris » est réservé à la personne physique.
+- **Tous les comptes arrivent sur l'accueil connecté** (`account.home` = `/accueil`, `useSession`) ; une école ouvre son espace pro depuis le menu du compte ou « École ». « Mes favoris » : personne physique et école. Une école lit les offres d'emploi (« Emploi ») sans postuler (décision du 2026-12-04).
 - **Un compte = un espace.** Pas de changement de rôle : on change de compte en se déconnectant puis en se reconnectant.
 - Session : `useSession()` (`modules/compte/auth/hooks/useSession.tsx`) garde l'identifiant du compte sous `yibolo:compte` ; le compte est lu dans la base. À la première visite : **visiteur non connecté**.
 - L'établissement de l'espace pro : `useMonEcole()` (celui du compte ; l'IPC par défaut).
@@ -39,7 +39,7 @@
 | Compte (ou établissement) suspendu par l'équipe YIBOLO | connexion refusée : « Ce compte est suspendu par YIBOLO… » |
 | « Se déconnecter » | → `/connexion` |
 
-- Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école). Personne : Mes favoris · Paramètres · Aide et contact · Se déconnecter. École : Profil de l'établissement · Statistiques · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter. On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).
+- Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école). Personne : Mes favoris · Paramètres · Aide et contact · Se déconnecter. École : Profil de l'établissement · Statistiques · Mes favoris · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter. On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).
 - « Voir ma page publique » ouvre un **aperçu** de la fiche de l'école : sans actions, seulement la navigation et « Répondre » aux avis (voir [avis-et-favoris.md](avis-et-favoris.md)).
 - Il n'y a pas de vraie sécurité (pas encore d'API) : ces gardes servent la démonstration. Ne pas ajouter de logique d'authentification réelle.
 
@@ -58,7 +58,7 @@
 ## Compte de la personne physique
 - **Emploi** (décisions du 2026-12-03) : menu du compte Mon profil · Profil professionnel · Mes candidatures · Mes favoris · Notifications · Paramètres (`CadreMonCompte`).
   - **Profil professionnel** (`/profil-professionnel`, deux onglets) : poste recherché (un ou plusieurs métiers, domaines et spécialités : `metiers`, `domaines`, `specialites`, décision du 2026-12-04) ; parcours, diplômes / certifications (chacun avec son document, vu seulement par YIBOLO), expériences, compétences, langues, CV. Envoyé à YIBOLO (« En attente »), validé ou refusé par l'admin ; un changement de métier, de diplôme ou de CV le renvoie en vérification. Table `profilsPro`. En haut, un encadré dit que le profil validé est vu par les entreprises (recherche de talents) qui peuvent proposer un poste, ou qu'il est caché ; une offre a ses propres domaines, un ou plusieurs (`domaines`), choisis par l'entreprise parmi tous ceux de YIBOLO ; tout ce qui est saisi se retrouve sur la fiche du talent (espace entreprise) et dans l'admin.
-  - **Postuler** : sans profil validé, une fenêtre d'abord (« Compléter mon profil » ou « Continuer ma candidature ») ; avec un profil validé, la candidature porte la mention « Profil vérifié ». Petite mention : une candidature envoyée ne se modifie plus. L'entreprise est prévenue (cloche). Pas d'alertes emploi.
+  - **Postuler** (fenêtre en pleine page sur téléphone ; sur la fiche, « Postuler », le cœur et « Partager » dans une barre fixée en bas) : la personne joint **elle-même son CV** à chaque candidature, jamais repris du profil (décision du 2026-12-04) ; sans profil validé, une fenêtre d'abord (« Compléter mon profil » ou « Continuer ma candidature ») ; avec un profil validé, la candidature porte la mention « Profil vérifié ». Petite mention : une candidature envoyée ne se modifie plus. L'entreprise est prévenue (cloche). Pas d'alertes emploi.
   - **Mes candidatures** (`/candidatures`) : Envoyée, Retenue, Non retenue (avec le motif) ; une candidature en cours d'examen peut être retirée.
   - **Paramètres › Emploi** : profil visible, salaire, âge et nationalité, WhatsApp (`visibilite` du profil).
 - **Mon espace** (`/mon-espace` : Aperçu · Mes préinscriptions · Mes permis · Mes avis) est **masqué** depuis le 2026-11-25 (code gardé, sans adresse), comme la préinscription et l'inscription en auto-école. Pages ouvertes, depuis le menu du compte ou la cloche : `/profil` (photo enregistrée dès qu'elle est choisie, nouveau numéro confirmé par code), `/parametres` (notifications par sujet et par canal, mot de passe, langue, suppression), `/notifications` (à la manière de Facebook : Toutes / Non lues, Nouvelles / Plus tôt).

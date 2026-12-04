@@ -40,11 +40,6 @@
     "fermee": "Closed"
   },
   "offre": {
-    "ongletsAria": "Offer sections",
-    "tabs": {
-      "details": "Details",
-      "profil": "Profile sought"
-    },
     "faits": {
       "contrat": "Contract",
       "niveau": "Level required",
@@ -108,7 +103,9 @@
       "titre": "About the company",
       "infos": "{{domaine}} · {{taille}} · {{ville}}"
     },
-    "autres": "Other offers from this company"
+    "autres": "Other offers from this company",
+    "reserveePersonnes": "Only individuals can apply for job offers.",
+    "profilRecherche": "Profile sought"
   },
   "postuler": {
     "titre": "Apply",
@@ -121,7 +118,6 @@
     "resumeProfil_one": "{{niveau}} · {{experience}} · {{count}} diploma / certification",
     "resumeProfil_other": "{{niveau}} · {{experience}} · {{count}} diplomas / certifications",
     "voir": "View",
-    "cvProfil": "The CV of your professional profile · {{taille}}",
     "cvChoisi": "For this offer · {{taille}}",
     "demande": "Requested by the company · PDF, JPG or PNG (max. 3 MB)",
     "demandee": "Requested by the company · PDF, JPG or PNG (max. 3 MB)",

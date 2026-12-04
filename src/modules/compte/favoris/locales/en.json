@@ -52,10 +52,14 @@
   "vide": {
     "titre": "No favourites yet",
     "texte": "Explore schools and add the ones you are interested in.",
-    "explorer": "Explore schools"
+    "explorer": "Explore schools",
+    "texteEcole": "Browse the job offers and save the ones you are interested in.",
+    "voirOffres": "See the job offers"
   },
   "astuce": {
     "titre": "Tip",
-    "texte": "Add programmes and institutions to your favourites to find them easily."
-  }
+    "texte": "Add programmes, institutions and job offers to your favourites to find them easily.",
+    "texteEcole": "Add job offers to your favourites to find them easily."
+  },
+  "texteEcole": "Find here the job offers and posts you have saved."
 }

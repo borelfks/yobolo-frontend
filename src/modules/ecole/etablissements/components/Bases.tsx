@@ -68,8 +68,9 @@ const dossier = (kind: FavoriteKind) => (kind === 'formation' || kind === 'permi
 /** Le cœur rond posé sur la photo d'une vignette : ajoute ou retire des favoris. */
 export function CoeurFavori({ id, kind, className }: { id: string; kind: FavoriteKind; className?: string }) {
   const { t } = useTranslation()
-  const { isFavorite, toggle } = useFavorites()
+  const { isFavorite, toggle, peutGarder } = useFavorites()
   const on = isFavorite(id)
+  if (!peutGarder(kind)) return null
   return (
     <Button
       variant="ghost"
@@ -91,8 +92,9 @@ export function CoeurFavori({ id, kind, className }: { id: string; kind: Favorit
 /** Le bouton « Ajouter aux favoris » / « Dans mes favoris » des fiches (pilule bordée, rouge une fois ajouté). */
 export function BoutonFavori({ id, kind, className, libelles }: { id: string; kind: FavoriteKind; className?: string; /** Textes propres (« Enregistrer l’offre » / « Offre enregistrée »). */ libelles?: { ajouter: string; dans: string } }) {
   const { t } = useTranslation('schools')
-  const { isFavorite, toggle } = useFavorites()
+  const { isFavorite, toggle, peutGarder } = useFavorites()
   const on = isFavorite(id)
+  if (!peutGarder(kind)) return null
   return (
     <Button variant="secondary" aria-pressed={on} onClick={() => toggle(id, kind, dossier(kind))} className={cn(on && 'border-destructive text-destructive hover:bg-destructive-soft', className)}>
       <Heart className="size-[18px]" fill={on ? 'currentColor' : 'none'} aria-hidden />

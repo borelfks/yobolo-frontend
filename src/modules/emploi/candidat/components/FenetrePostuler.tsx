@@ -35,8 +35,9 @@ function MentionDefinitive() {
  * « Postuler » (canevas : Postuler, profil requis, postuler sans profil) :
  * sans profil professionnel vérifié, une fenêtre d'abord, qui propose de le
  * compléter ou de continuer. La candidature demande les pièces choisies par
- * l'entreprise ; avec un profil vérifié, le CV du profil est déjà joint et la
- * candidature porte la mention « Profil vérifié ». L'entreprise est prévenue.
+ * l'entreprise, à joindre à chaque candidature, CV compris (jamais repris du
+ * profil, demande du 2026-12-04) ; avec un profil vérifié, la candidature porte
+ * la mention « Profil vérifié ». L'entreprise est prévenue.
  */
 export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre: OffreResumee; profil?: ProfilPro; ouverte: boolean; onFermer: () => void }) {
   const { t } = useTranslation('candidat')
@@ -44,7 +45,6 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
   const { account } = useSession()
   const navigate = useNavigate()
   const comptes = useCollection('comptes')
-  const tousFichiers = useCollection('fichiers')
   const verifie = profilVerifie(profil)
   const [suite, setSuite] = useState(false)
   const [fichiers, setFichiers] = useState<Partial<Record<PieceDemandee, File>>>({})
@@ -68,9 +68,8 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
   // « CV et lettre de motivation » : en minuscules dans la phrase, sauf le sigle « CV ».
   const nomsPieces = pieces.map((p) => (p === 'cv' ? t('offre.piecesNoms.cv') : t(`offre.piecesNoms.${p}`).toLowerCase()))
   const listePieces = [nomsPieces.slice(0, -1).join(', '), nomsPieces.at(-1)].filter(Boolean).join(t('postuler.et'))
-  // Le CV du profil est joint d'office ; les diplômes d'un profil vérifié sont dans le profil (seul le nom est montré à l'entreprise).
-  const cvDuProfil = !fichiers.cv && profil?.cvFichierId ? profil : undefined
-  const aJoindre = pieces.filter((p) => !(p === 'cv' && cvDuProfil) && !(p === 'diplomes' && verifie))
+  // La personne joint elle-même son CV à chaque candidature ; les diplômes d'un profil vérifié sont dans le profil (seul le nom est montré à l'entreprise).
+  const aJoindre = pieces.filter((p) => !(p === 'diplomes' && verifie))
 
   const choisir = (p: PieceDemandee, f: File) => {
     if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('postuler.tropLourd'))
@@ -88,7 +87,6 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
       for (const p of pieces) {
         const f = fichiers[p]
         if (f) jointes.push({ nom: t(`offre.piecesNoms.${p}`), fichierId: (await joindreFichier(f)).id })
-        else if (p === 'cv' && cvDuProfil) jointes.push({ nom: t('offre.piecesNoms.cv'), fichierId: cvDuProfil.cvFichierId })
         else if (p === 'diplomes' && verifie && profil) jointes.push({ nom: profil.diplomes.map((d) => d.intitule).join(', ') || t('offre.piecesNoms.diplomes') })
       }
       await data.create(
@@ -163,8 +161,6 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
   const document = (p: PieceDemandee) => {
     const f = fichiers[p]
     const nom = t(`offre.piecesNoms.${p}`)
-    if (p === 'cv' && cvDuProfil)
-      return <Rangee key={p} debut={<Pastille icone={FileText} ton="bleu" carree />} titre={cvDuProfil.cvNom ?? nom} detail={t('postuler.cvProfil', { taille: tailleFichier(tousFichiers.find((x) => x.id === cvDuProfil.cvFichierId)?.taille ?? 0) })} fin={<BoutonJoindre libelle={t('profil.parcours.remplacer')} onFichier={(x) => choisir(p, x)} />} />
     return (
       <Rangee
         key={p}
@@ -179,6 +175,7 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
     <Fenetre
       ouverte={ouverte}
       onFermer={fermer}
+      pleinEcranMobile
       titre={t('postuler.titre')}
       sousTitre={t('postuler.sous', { offre: o.titre, entreprise: o.entreprise.nom })}
       pied={

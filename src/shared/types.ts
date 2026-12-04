@@ -208,6 +208,8 @@ export type InscriptionDraft = {
 export type FavoriteKind = 'formation' | 'etablissement' | 'auto-ecole' | 'permis' | 'offre'
 
 export type Favorite = { id: string; kind: FavoriteKind; folder: string; /** Vignette propre au favori (sinon l'image de l'élément). */ vignette?: string }
+/** Un favori enregistré (table `favoris`) : celui d'un compte (`compteId`) ; `id` = `<compte>:<élément>`, `element` : l'identifiant de l'élément gardé. */
+export type FavoriEnregistre = Omit<Favorite, 'id'> & { id: string; compteId: string; element: string }
 
 /* --- Comptes ---------------------------------------------------------------- */
 

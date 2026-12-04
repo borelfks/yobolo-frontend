@@ -91,7 +91,7 @@ function GererFormations() {
     // Son programme part avec elle.
     for (const s of (await data.list('programme')).filter((x) => x.formationId === f.id)) await data.remove('programme', s.id)
     // Elle quitte aussi les favoris.
-    if ((await data.list('favoris')).some((x) => x.id === f.id)) await data.remove('favoris', f.id)
+    for (const x of (await data.list('favoris')).filter((x) => x.element === f.id)) await data.remove('favoris', x.id)
     toast.success(t('menu.supprimee', { name: f.nom }))
   }
   const actions = (f: FormationPro): ActionMenu[] => {

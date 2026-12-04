@@ -27,6 +27,8 @@ export type FavoriAffiche = {
   image?: string
   /** Sans photo : le nom dont les initiales font la vignette (une entreprise). */
   logo?: string
+  /** Le logo de l'entreprise, posé au centre de la vignette. */
+  logoImage?: string
   titre: string
   sous: string
   details: string
@@ -127,7 +129,9 @@ export function useFavorisAffiches() {
         badge: t('badges.offre'),
         dossier: contrat(o),
         verifie: false,
+        // Le logo de l'entreprise ; sans logo, ses initiales.
         logo: o.entreprise.nom,
+        logoImage: o.entreprise.logo,
         titre: o.titre,
         sous: `${o.entreprise.nom} · ${o.ville}`,
         details: o.etat === 'fermee' ? t('ligne.fermee') : t('ligne.jusquau', { date: formaterDate(o.dateLimite, 'moyenne') }),

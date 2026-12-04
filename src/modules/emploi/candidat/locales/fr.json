@@ -40,11 +40,6 @@
     "fermee": "Fermée"
   },
   "offre": {
-    "ongletsAria": "Sections de l’offre",
-    "tabs": {
-      "details": "Détails",
-      "profil": "Profil recherché"
-    },
     "faits": {
       "contrat": "Contrat",
       "niveau": "Niveau requis",
@@ -108,7 +103,9 @@
       "titre": "À propos de l’entreprise",
       "infos": "{{domaine}} · {{taille}} · {{ville}}"
     },
-    "autres": "Autres offres de l’entreprise"
+    "autres": "Autres offres de l’entreprise",
+    "reserveePersonnes": "Seules les personnes peuvent postuler aux offres.",
+    "profilRecherche": "Profil recherché"
   },
   "postuler": {
     "titre": "Postuler",
@@ -121,7 +118,6 @@
     "resumeProfil_one": "{{niveau}} · {{experience}} · {{count}} diplôme / certification",
     "resumeProfil_other": "{{niveau}} · {{experience}} · {{count}} diplômes / certifications",
     "voir": "Voir",
-    "cvProfil": "Le CV de votre profil professionnel · {{taille}}",
     "cvChoisi": "Pour cette offre · {{taille}}",
     "demande": "Demandé par l’entreprise · PDF, JPG ou PNG (max. 3 Mo)",
     "demandee": "Demandée par l’entreprise · PDF, JPG ou PNG (max. 3 Mo)",

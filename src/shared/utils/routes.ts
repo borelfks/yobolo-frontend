@@ -98,6 +98,8 @@ export const ROUTES = {
     contents: (tab?: string) => withTab('/pro/ecole/contenus', tab),
     publication: (id: string) => `/pro/ecole/contenus/actualites/${id}`,
     statistics: '/pro/ecole/statistiques',
+    /** Les favoris d'une école (offres d'emploi gardées), dans son espace pro. */
+    favoris: '/pro/ecole/favoris',
     /** Auto-école : ses permis et ses prix, ses sessions. */
     permis: '/pro/ecole/permis',
     planning: '/pro/ecole/planning',
@@ -159,6 +161,7 @@ export const ROUTE_PATTERNS = {
     publication: 'contenus/actualites/$id',
     contents: 'contenus/{-$tab}',
     statistics: 'statistiques',
+    favoris: 'favoris',
     permis: 'permis',
     planning: 'planning',
     inviteUser: 'parametres/utilisateurs/inviter',

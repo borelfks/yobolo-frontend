@@ -1,7 +1,7 @@
 [
-  {"id":"f-cg-ipc","kind":"formation","folder":"Mes formations","vignette":"/images/maquette/fav-compta.jpg"},
-  {"id":"f-info-ipc","kind":"formation","folder":"Mes formations","vignette":"/images/maquette/fav-info.jpg"},
-  {"id":"ipc","kind":"etablissement","folder":"Mes établissements","vignette":"/images/maquette/fav-ipc.jpg"},
-  {"id":"scd-comptable","kind":"offre","folder":"Mes offres"},
-  {"id":"scd-stage-marketing","kind":"offre","folder":"Mes offres"}
+  {"id":"compte-jean-dupont:f-cg-ipc","compteId":"compte-jean-dupont","element":"f-cg-ipc","kind":"formation","folder":"Mes formations","vignette":"/images/maquette/fav-compta.jpg"},
+  {"id":"compte-jean-dupont:f-info-ipc","compteId":"compte-jean-dupont","element":"f-info-ipc","kind":"formation","folder":"Mes formations","vignette":"/images/maquette/fav-info.jpg"},
+  {"id":"compte-jean-dupont:ipc","compteId":"compte-jean-dupont","element":"ipc","kind":"etablissement","folder":"Mes établissements","vignette":"/images/maquette/fav-ipc.jpg"},
+  {"id":"compte-jean-dupont:scd-comptable","compteId":"compte-jean-dupont","element":"scd-comptable","kind":"offre","folder":"Mes offres"},
+  {"id":"compte-jean-dupont:scd-stage-marketing","compteId":"compte-jean-dupont","element":"scd-stage-marketing","kind":"offre","folder":"Mes offres"}
 ]

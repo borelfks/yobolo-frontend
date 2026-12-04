@@ -42,16 +42,16 @@ const cadre = createRoute({
 
 /**
  * Une page du cadre public ; `garde` : une école connectée est renvoyée vers son espace (GardeListing) ;
- * `emploi` : une page de l'Emploi d'une personne (GardeEmploi).
+ * `emploi` : une page de l'Emploi d'une personne (GardeEmploi) ; `offres` : une page des offres, lue aussi par une école.
  */
-const page = (path: string, Page: RouteComponent, garde: boolean | 'emploi' = false) =>
+const page = (path: string, Page: RouteComponent, garde: boolean | 'emploi' | 'offres' = false) =>
   createRoute({
     getParentRoute: () => cadre,
     path,
     component:
-      garde === 'emploi'
+      garde === 'emploi' || garde === 'offres'
         ? () => (
-            <GardeEmploi>
+            <GardeEmploi ecoles={garde === 'offres'}>
               <Page />
             </GardeEmploi>
           )
@@ -79,8 +79,8 @@ export const routesPubliques = cadre.addChildren([
   page(P.school, EcoleProfil),
   page(P.schoolType, TypeListing, true),
   page(ROUTES.consultation, HorsPerimetre),
-  page(ROUTES.emploi, OffresEmploi, 'emploi'),
-  page(P.offre, OffreEmploi, 'emploi'),
+  page(ROUTES.emploi, OffresEmploi, 'offres'),
+  page(P.offre, OffreEmploi, 'offres'),
   page(P.candidatures, MesCandidatures, 'emploi'),
   page(P.profilPro, ProfilProfessionnel, 'emploi'),
   page(ROUTES.courses, HorsPerimetre),
