@@ -22,12 +22,30 @@ import { ROUTES } from '@/shared/utils/routes'
  */
 export function Favoris() {
   const { account } = useSession()
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
   const recherche = useRouterState({ select: (s) => s.location.searchStr })
   if (!account) return <Navigate to={ROUTES.signIn} replace />
-  // Une personne ou une école ; les autres comptes retournent à l'accueil.
-  if (account.role !== 'utilisateur' && !account.ecoleId) return <Navigate to={ROUTES.accueil} replace />
-  const liste = (
+  // Une école lit ses favoris dans son espace pro (FavorisEspacePro) : elle y est menée, avec son filtre.
+  if (account.ecoleId) return <Navigate to={`${ROUTES.pro.favoris}${recherche}`} replace />
+  // Les autres comptes (entreprise) retournent à l'accueil.
+  if (account.role !== 'utilisateur') return <Navigate to={ROUTES.accueil} replace />
+  return (
+    <CadreMonCompte page="favoris">
+      <ListeAvecChargement />
+    </CadreMonCompte>
+  )
+}
+
+/**
+ * « Mes favoris » d'une école, rubrique de son espace pro (`/pro/ecole/favoris`,
+ * avec le menu de l'espace) : ses offres d'emploi gardées et ses publications.
+ */
+export function FavorisEspacePro() {
+  return <ListeAvecChargement />
+}
+
+/** La liste, avec son squelette pendant le chargement. */
+function ListeAvecChargement() {
+  return (
     <ChargementDonnees
       fallback={
         <SkeletonZone>
@@ -38,9 +56,6 @@ export function Favoris() {
       <ListeFavoris />
     </ChargementDonnees>
   )
-  // Une école lit ses favoris dans son espace pro (rubrique « Mes favoris », avec son menu).
-  if (account.ecoleId) return pathname === ROUTES.pro.favoris ? liste : <Navigate to={`${ROUTES.pro.favoris}${recherche}`} replace />
-  return <CadreMonCompte page="favoris">{liste}</CadreMonCompte>
 }
 
 function ListeFavoris() {
