@@ -107,7 +107,12 @@
       "retirerAvantage": "Remove benefit {{n}}",
       "ajouterAvantage": "Add",
       "avantageExemple": "E.g. Staff transport",
-      "choisirDomaines": "Choose one or more sectors"
+      "choisirDomaines": "Choose one or more sectors",
+      "ajouterBanniere": "Add a banner",
+      "changerBanniere": "Change the banner",
+      "banniereAide": "Wide photo, JPG or PNG, 2 MB maximum. Shown at the top of your job offers.",
+      "banniereAlt": "Company banner",
+      "banniereTropLourde": "The banner is over 2 MB: choose a lighter image."
     },
     "coordonnees": {
       "titre": "Contact details",

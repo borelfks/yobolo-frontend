@@ -24,6 +24,7 @@ export function ApercuEntreprise({ entreprise, domaine, taille, enLigne }: { ent
     <CartePro titre={t('titre')} serree>
       <div className="overflow-hidden rounded-lg border border-border">
         <div className="relative h-20 bg-primary-tint">
+          {entreprise.banniere && <img src={entreprise.banniere} alt="" className="block size-full object-cover" />}
           <LogoEntreprise entreprise={entreprise} className="absolute -bottom-6 left-3.5 size-14 border-[3px] border-card" />
         </div>
         <div className="flex flex-col gap-1 px-3.5 pt-8 pb-3.5">

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D92D4B"/><stop offset="1" stop-color="#B0213B"/></linearGradient></defs>
+<rect width="256" height="256" rx="48" fill="url(#f)"/>
+<circle cx="128" cy="98" r="54" fill="#FFFFFF" fill-opacity="0.14"/>
+<g transform="translate(92 62) scale(3)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v5"/><path d="M14 11v5"/><path d="M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 017.52 4.034a1.53 1.53 0 001.367-.547 4 4 0 016.225 0 1.53 1.53 0 001.367.547 4 4 0 012.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 01-2 2H8a2 2 0 01-2-2z"/><path d="M6 16h12"/></g>
+<text x="128" y="206" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="46" letter-spacing="1" fill="#FFFFFF">EHK</text>
+</svg>

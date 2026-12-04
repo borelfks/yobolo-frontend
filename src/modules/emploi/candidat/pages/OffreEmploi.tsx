@@ -71,7 +71,8 @@ function FicheOffre({ offre: o, onglet, autres }: { offre: OffreResumee; onglet:
     <>
       <Ariane items={[{ label: t('liste.ariane'), to: ROUTES.emploi }, { label: t('liste.arianeOffres'), to: ROUTES.emploi }, { label: o.titre }]} />
       <GrilleFiche aside={<AsideOffre offre={o} profil={profil} autres={autres} envoyee={!!envoi} ouverte={ouverte} onPostuler={() => setPostuler(true)} />}>
-        <section className="flex flex-col gap-3 border-y border-border bg-card px-5 pt-[18px] pb-5 sm:rounded-lg sm:border">
+        <section className="flex flex-col gap-3 overflow-hidden border-y border-border bg-card px-5 pt-[18px] pb-5 sm:rounded-lg sm:border">
+          {o.entreprise.banniere && <img src={o.entreprise.banniere} alt="" className="-mx-5 -mt-[18px] mb-1 block h-28 w-[calc(100%+2.5rem)] max-w-none object-cover sm:h-40" />}
           <EtablissementDeFormation e={o.entreprise} infos={infos} />
           <h1 className="text-2xl leading-[1.2] font-extrabold tracking-[-0.01em] text-foreground sm:text-titre">{o.titre}</h1>
           <div className="flex flex-wrap gap-1.5">

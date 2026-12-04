@@ -739,6 +739,8 @@ export type Entreprise = {
   quartier: string
   adresse?: string
   logo?: string
+  /** Sa bannière (photo large) : en haut de ses offres, de son profil et de sa fiche dans l'admin. */
+  banniere?: string
   presentation?: string
   anneeCreation?: string
   siteWeb?: string

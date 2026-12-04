@@ -74,6 +74,7 @@ function Contenu() {
           <HautEtablissement
             nom={e.nom}
             logo={e.logo}
+            couverture={e.banniere}
             badges={
               <>
                 <Badge variant="blue">{t('entreprise.type')}</Badge>

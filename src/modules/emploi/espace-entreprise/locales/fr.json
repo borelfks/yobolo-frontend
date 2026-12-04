@@ -107,7 +107,12 @@
       "retirerAvantage": "Retirer l’avantage {{n}}",
       "ajouterAvantage": "Ajouter",
       "avantageExemple": "Ex. : Transport du personnel",
-      "choisirDomaines": "Choisir un ou plusieurs domaines"
+      "choisirDomaines": "Choisir un ou plusieurs domaines",
+      "ajouterBanniere": "Ajouter une bannière",
+      "changerBanniere": "Changer la bannière",
+      "banniereAide": "Photo large, JPG ou PNG, 2 Mo au maximum. Affichée en haut de vos offres.",
+      "banniereAlt": "Bannière de l’entreprise",
+      "banniereTropLourde": "La bannière dépasse 2 Mo : choisissez une image plus légère."
     },
     "coordonnees": {
       "titre": "Coordonnées",

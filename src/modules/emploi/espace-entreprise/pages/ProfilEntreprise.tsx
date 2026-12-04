@@ -123,6 +123,10 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
     if (f.size > TAILLE_MAX_PHOTO) return void toast.error(t('infos.logoTropLourd'))
     await enregistrer(entreprise.id, { logo: await lireFichier(f) }, t('enregistre'), tc('errors.save'))
   }
+  const changerBanniere = async (f: File) => {
+    if (f.size > TAILLE_MAX_PHOTO) return void toast.error(t('infos.banniereTropLourde'))
+    await enregistrer(entreprise.id, { banniere: await lireFichier(f) }, t('enregistre'), tc('errors.save'))
+  }
   return (
     <form
       noValidate
@@ -144,6 +148,13 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
           <span className="flex flex-col items-start gap-2">
             <BoutonFichier label={entreprise.logo ? t('infos.changerLogo') : t('infos.ajouterLogo')} accept=".jpg,.jpeg,.png" onFichier={(f) => void changerLogo(f)} />
             <span className="text-xs text-muted-foreground">{t('infos.logoAide')}</span>
+          </span>
+        </div>
+        <div className="flex flex-col gap-2 border-b border-border pb-4">
+          {entreprise.banniere ? <img src={entreprise.banniere} alt={t('infos.banniereAlt')} className="block h-28 w-full rounded-lg object-cover sm:h-36" /> : <span aria-hidden className="block h-28 w-full rounded-lg bg-primary-tint sm:h-36" />}
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <BoutonFichier label={entreprise.banniere ? t('infos.changerBanniere') : t('infos.ajouterBanniere')} accept=".jpg,.jpeg,.png" onFichier={(f) => void changerBanniere(f)} />
+            <span className="text-xs text-muted-foreground">{t('infos.banniereAide')}</span>
           </span>
         </div>
         <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
