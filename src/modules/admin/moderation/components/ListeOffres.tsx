@@ -23,9 +23,9 @@ export function ListeOffres({ lignes }: { lignes: LigneOffre[] }) {
           <TuileChiffre nom={t('offres.tuiles.masquees')} valeur={num(lignes.filter((l) => estMasque(l.statut)).length)} />
         </Grille>
       }
-      recherche={{ placeholder: t('offres.recherche'), texte: (l) => `${l.titre} ${l.entreprise}` }}
+      recherche={{ placeholder: t('offres.recherche'), texte: (l) => `${l.titre} ${l.domaine} ${l.entreprise}` }}
       colonnes={[
-        { id: 'offre', entete: t('offres.colonnes.offre'), largeur: 'minmax(0, 2fr)', cellule: (l) => <CelluleContenu titre={l.titre} /> },
+        { id: 'offre', entete: t('offres.colonnes.offre'), largeur: 'minmax(0, 2fr)', cellule: (l) => <CelluleContenu titre={l.titre} sous={l.domaine} /> },
         { id: 'entreprise', entete: t('offres.colonnes.entreprise'), largeur: 'minmax(0, 1.4fr)', cellule: (l) => <CelluleTexte>{l.entreprise}</CelluleTexte> },
         { id: 'date', entete: t('offres.colonnes.date'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <CelluleTexte>{l.publiee}</CelluleTexte> },
         { id: 'candidatures', entete: t('offres.colonnes.candidatures'), largeur: 'minmax(0, 0.7fr)', cellule: (l) => <CelluleTexte>{num(l.candidatures)}</CelluleTexte> },

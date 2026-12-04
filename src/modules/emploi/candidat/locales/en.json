@@ -207,13 +207,16 @@
     },
     "etats": {
       "brouillonTitre": "Not sent to YIBOLO yet",
-      "brouillonTexte": "Fill in both tabs, then send your profile: YIBOLO checks it before showing it to companies.",
-      "valideTitre": "Profile validated by YIBOLO on {{date}}",
-      "valideTexte": "Your applications carry the “Verified profile” label for the recruiter. A change of job, diploma / certification or CV is checked again by YIBOLO.",
+      "brouillonTexte": "Send it once both tabs are filled in: once validated, companies will see it and can offer you a job.",
+      "valideTitre": "Profile validated on {{date}} · visible to companies",
+      "valideTexte": "Companies can find you and offer you a job. A new job, diploma or CV will be checked again.",
       "attenteTitre": "Awaiting validation by YIBOLO",
-      "attenteTexte": "Sent on {{date}}. You can already apply; your applications will carry the “Verified profile” label once it is validated.",
+      "attenteTexte": "Sent on {{date}}. Once validated, companies will be able to find you and offer you a job.",
       "refuseTitre": "Profile not validated",
-      "refuseTexte": "YIBOLO’s reason: “{{motif}}” Correct it in the “Background, diplomas and CV” tab, then send your profile again."
+      "refuseTexte": "Reason: “{{motif}}” Correct it, then send your profile again.",
+      "valideCacheTitre": "Profile validated on {{date}} · hidden from companies",
+      "valideCacheTexte": "Only the companies you apply to can see it.",
+      "gerer": "Manage visibility"
     },
     "poste": {
       "titre": "The job sought",
@@ -305,13 +308,6 @@
       "tropLourd": "This file is larger than 3 MB. Choose a lighter file.",
       "langueDeja": "This language is already in the list.",
       "langue": "Choose a language and its level."
-    },
-    "visible": {
-      "titre": "Companies can see your profile",
-      "texte": "Once approved by YIBOLO, your professional profile appears in the talent search of companies registered on YIBOLO. They can view it, leave a review and contact you to offer you a job, even if you have not applied.",
-      "cacheTitre": "Your profile is hidden from companies",
-      "cacheTexte": "It does not appear in their talent search; only the companies you apply to can see it.",
-      "action": "Manage visibility"
     }
   },
   "diplome": {

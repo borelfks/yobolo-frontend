@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { Pencil } from 'lucide-react'
 import { parseISO } from 'date-fns'
 import { data } from '@/data'
+import { useNomsDomaines } from '@/data/hooks'
 import { EntetePro, MenuPlus, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
@@ -42,6 +43,8 @@ export function OffresEntreprise() {
 
 function Offres() {
   const { t } = useTranslation('entreprise', { keyPrefix: 'offres' })
+  const noms = useNomsDomaines()
+  const nomDomaine = (id: string) => noms([id])[0]
   const { t: tc } = useTranslation()
   const navigate = useNavigate()
   const { entreprise, offres, candidatures, aujourdhui, peutPublier } = useMonEntreprise()
@@ -117,7 +120,7 @@ function Offres() {
               <span className="flex min-w-0 flex-col gap-0.5">
                 <b className="text-ui text-foreground">{o.titre}</b>
                 <span className="text-meta text-muted-foreground">
-                  {t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') })} · {t('postes', { count: o.postes })}
+                  {[nomDomaine(o.domaine), t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') }), t('postes', { count: o.postes })].filter(Boolean).join(' · ')}
                 </span>
               </span>
             ),

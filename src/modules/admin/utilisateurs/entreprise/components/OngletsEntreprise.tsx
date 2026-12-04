@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
+import { useNomsDomaines } from '@/data/hooks'
 import { BadgeCandidature, BadgeEtatOffre } from '@/shared/blocs/BadgesEmploi'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
@@ -11,6 +12,8 @@ import type { CandidatureFiche, OffreFiche } from '@/modules/admin/utilisateurs/
 export function OffresDeLEntreprise({ offres }: { offres: OffreFiche[] }) {
   const { t } = useTranslation('admin-utilisateurs', { keyPrefix: 'entreprise.offres' })
   const { t: tc } = useTranslation()
+  const noms = useNomsDomaines()
+  const nomDomaine = (id: string) => noms([id])[0]
   const contrat = (o: OffreFiche) => (o.dureeMois ? tc('emploi.contratDuree', { contrat: tc(`emploi.contrats.${o.contrat}`), count: o.dureeMois }) : tc(`emploi.contrats.${o.contrat}`))
   return (
     <TableauDonnees<OffreFiche>
@@ -27,7 +30,7 @@ export function OffresDeLEntreprise({ offres }: { offres: OffreFiche[] }) {
           cellule: (o) => (
             <span className="flex min-w-0 flex-col gap-0.5">
               <b className="text-ui">{o.titre}</b>
-              <span className="text-meta text-muted-foreground">{t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') })}</span>
+              <span className="text-meta text-muted-foreground">{[nomDomaine(o.domaine), t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') })].filter(Boolean).join(' · ')}</span>
             </span>
           ),
         },

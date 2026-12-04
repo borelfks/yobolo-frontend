@@ -207,13 +207,16 @@
     },
     "etats": {
       "brouillonTitre": "Pas encore envoyé à YIBOLO",
-      "brouillonTexte": "Remplissez les deux onglets, puis envoyez votre profil : YIBOLO le vérifie avant de le montrer aux entreprises.",
-      "valideTitre": "Profil validé par YIBOLO le {{date}}",
-      "valideTexte": "Vos candidatures portent la mention « Profil vérifié » chez le recruteur. Un changement de métier, de diplôme / certification ou de CV est revérifié par YIBOLO.",
+      "brouillonTexte": "Envoyez-le une fois les deux onglets remplis : validé, il sera vu par les entreprises, qui pourront vous proposer un poste.",
+      "valideTitre": "Profil validé le {{date}} · visible des entreprises",
+      "valideTexte": "Elles peuvent vous trouver et vous proposer un poste. Un nouveau métier, diplôme ou CV sera revérifié.",
       "attenteTitre": "En attente de validation par YIBOLO",
-      "attenteTexte": "Envoyé le {{date}}. Vous pouvez déjà postuler ; vos candidatures porteront la mention « Profil vérifié » dès qu’il sera validé.",
+      "attenteTexte": "Envoyé le {{date}}. Une fois validé, les entreprises pourront vous trouver et vous proposer un poste.",
       "refuseTitre": "Profil non validé",
-      "refuseTexte": "Motif de YIBOLO : « {{motif}} » Corrigez-le dans l’onglet « Parcours, diplômes et CV », puis renvoyez votre profil."
+      "refuseTexte": "Motif : « {{motif}} » Corrigez-le, puis renvoyez votre profil.",
+      "valideCacheTitre": "Profil validé le {{date}} · caché aux entreprises",
+      "valideCacheTexte": "Seules les entreprises où vous postulez le voient.",
+      "gerer": "Gérer la visibilité"
     },
     "poste": {
       "titre": "Le poste recherché",
@@ -305,13 +308,6 @@
       "tropLourd": "Ce fichier dépasse 3 Mo. Choisissez un fichier plus léger.",
       "langueDeja": "Cette langue est déjà dans la liste.",
       "langue": "Choisissez une langue et son niveau."
-    },
-    "visible": {
-      "titre": "Votre profil est vu par les entreprises",
-      "texte": "Une fois validé par YIBOLO, votre profil professionnel apparaît dans la recherche de talents des entreprises inscrites sur YIBOLO. Elles peuvent le consulter, laisser un avis et vous contacter pour vous proposer un poste, même sans candidature de votre part.",
-      "cacheTitre": "Votre profil est caché aux entreprises",
-      "cacheTexte": "Il n’apparaît pas dans leur recherche de talents ; seules les entreprises à qui vous envoyez une candidature le voient.",
-      "action": "Gérer la visibilité"
     }
   },
   "diplome": {

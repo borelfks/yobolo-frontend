@@ -7,8 +7,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { addDays } from 'date-fns'
-import { data } from '@/data'
-import { useDecoupage, useLanguesEmploi } from '@/data/hooks'
+import { data, useCollection } from '@/data'
+import { useDecoupage, useDomainesActivite, useLanguesEmploi } from '@/data/hooks'
 import { CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
@@ -55,10 +55,10 @@ function Edition() {
   const modele = existante ?? offres.find((o) => o.id === recherche.get('copie'))
   if (!entreprise) return <MessagePage type="404" />
   if (id && !existante) return <MessagePage type="404" />
-  return <Formulaire key={id ?? 'nouvelle'} entrepriseId={entreprise.id} lieuSiege={entreprise} avantagesEntreprise={entreprise.avantages ?? []} offre={existante} modele={modele} aujourdhui={aujourdhui} peutPublier={peutPublier || !!existante} bandeau={<BandeauValidation entreprise={entreprise} />} />
+  return <Formulaire key={id ?? 'nouvelle'} entrepriseId={entreprise.id} lieuSiege={entreprise} avantagesEntreprise={entreprise.avantages ?? []} domainesEntreprise={entreprise.domaines} offre={existante} modele={modele} aujourdhui={aujourdhui} peutPublier={peutPublier || !!existante} bandeau={<BandeauValidation entreprise={entreprise} />} />
 }
 
-function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, offre, modele, aujourdhui, peutPublier, bandeau }: { entrepriseId: string; lieuSiege: Partial<Lieu>; avantagesEntreprise: string[]; offre?: Offre; modele?: Offre; aujourdhui: Date; peutPublier: boolean; bandeau: ReactNode }) {
+function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntreprise, offre, modele, aujourdhui, peutPublier, bandeau }: { entrepriseId: string; lieuSiege: Partial<Lieu>; avantagesEntreprise: string[]; domainesEntreprise: string[]; offre?: Offre; modele?: Offre; aujourdhui: Date; peutPublier: boolean; bandeau: ReactNode }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'edition' })
   const { t: tc } = useTranslation()
   const { t: te } = useTranslation('entreprise')
@@ -81,6 +81,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, offre, model
       z
         .object({
           titre: z.string().trim().min(3, t('erreurs.titre')),
+          domaine: z.string().min(1, t('erreurs.domaine')),
           postes: z.string().refine((v) => Number.isInteger(Number(v)) && Number(v) >= 1, t('erreurs.postes')),
           contrat: z.string(),
           dureeMois: z.string(),
@@ -103,11 +104,17 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, offre, model
     [t, aujourdhuiISO],
   )
   const lieu = modele ?? lieuSiege
+  // Tous les domaines de YIBOLO (pas seulement ceux de l'entreprise), et celui de l'offre s'il a été désactivé depuis.
+  const actifs = useDomainesActivite()
+  const ancien = useCollection('domainesExpertise').find((d) => d.id === modele?.domaine && !actifs.some((a) => a.id === d.id))
+  const domaines = ancien ? [...actifs, ancien] : actifs
   const { register, handleSubmit, watch, setValue, formState } = useForm({
     resolver: zodResolver(schema),
     mode: 'onTouched',
     defaultValues: {
       titre: modele?.titre ?? '',
+      // Par défaut, le premier domaine de l'entreprise ; elle peut en choisir un autre.
+      domaine: modele?.domaine ?? domainesEntreprise[0] ?? '',
       postes: String(modele?.postes ?? 1),
       contrat: modele?.contrat ?? 'CDI',
       dureeMois: modele?.dureeMois ? String(modele.dureeMois) : '',
@@ -142,6 +149,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, offre, model
     const champs: Omit<Offre, 'id' | 'le'> = {
       entrepriseId,
       titre: v.titre.trim(),
+      domaine: v.domaine,
       postes: Number(v.postes),
       contrat: v.contrat as TypeContrat,
       dureeMois: CONTRATS_A_DUREE.includes(v.contrat as TypeContrat) ? Number(chiffres(v.dureeMois)) : undefined,
@@ -198,6 +206,9 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, offre, model
               <Input id="o-postes" inputMode="numeric" aria-invalid={!!e.postes || undefined} {...register('postes')} />
             </Champ>
           </div>
+          <Champ id="o-domaine" label={t('domaine')} requis aide={e.domaine ? undefined : t('domaineAide')} erreur={e.domaine?.message} className="lg:max-w-[50%]">
+            <ListeDeroulante id="o-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+          </Champ>
           <Champ id="o-contrat" label={t('contrat')} requis>
             <ToggleGroup id="o-contrat" type="single" variant="outline" value={contrat} onValueChange={(v) => v && setValue('contrat', v, { shouldValidate: valider })} aria-label={t('contrat')} className="flex-wrap">
               {CONTRATS.map((c) => (

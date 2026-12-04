@@ -69,6 +69,8 @@ export function useReferentiel(onglet: OngletListe): ElementReferentiel[] {
         ...VIDE,
         experts: experts.filter((e) => e.domaineId === d.id).length,
         entreprises: entreprises.filter((e) => e.domaines.includes(d.id)).length,
+        offres: offres.filter((o) => o.domaine === d.id).length,
+        profils: profils.filter((p) => p.domaines.includes(d.id)).length,
         publications: publications.filter((p) => p.domaines.includes(d.id)).length,
       }))
     case 'sujets':

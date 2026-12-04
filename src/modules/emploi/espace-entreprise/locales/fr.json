@@ -253,7 +253,8 @@
       "niveau": "Choisissez un niveau d’études.",
       "experience": "Choisissez l’expérience demandée.",
       "dateLimite": "Choisissez une date limite à venir.",
-      "langues": "Choisissez au moins une langue."
+      "langues": "Choisissez au moins une langue.",
+      "domaine": "Choisissez le domaine du poste."
     },
     "avantages": "Avantages",
     "avantagesAide": "Repris de votre profil d’entreprise ; modifiables pour cette offre. Affichés sur l’offre, dans « Avantages ».",
@@ -270,7 +271,10 @@
     "permis": "Permis de conduire",
     "nonDemande": "Non demandé",
     "permisCode": "Permis {{code}}",
-    "diplomesPiece": "Diplômes / certifications"
+    "diplomesPiece": "Diplômes / certifications",
+    "domaine": "Domaine du poste",
+    "domaineAide": "Tous les domaines de YIBOLO, pas seulement ceux de votre entreprise.",
+    "choisirDomaine": "Choisir un domaine"
   },
   "candidatures": {
     "titre": "Candidatures",

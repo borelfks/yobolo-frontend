@@ -580,8 +580,8 @@ export function useOffresPubliees() {
     .sort((a, b) => b.le.localeCompare(a.le))
 }
 
-/** Une offre prête à afficher : l'offre, son entreprise, les noms de ses domaines et son état du jour. */
-export type OffreResumee = Offre & { entreprise: Entreprise; domainesNoms: string[]; etat: EtatOffre }
+/** Une offre prête à afficher : l'offre, son entreprise, le nom de son domaine, ceux de l'entreprise et son état du jour. */
+export type OffreResumee = Offre & { entreprise: Entreprise; domaineNom: string; domainesEntreprise: string[]; etat: EtatOffre }
 
 /**
  * Les noms des domaines d'activité (table `domainesExpertise`) pour une liste
@@ -608,7 +608,7 @@ export function useOffresResumees({ fermees = false } = {}): OffreResumee[] {
     if (!entreprise) return []
     const etat = etatOffre(o, aujourdhui)
     if (!fermees && etat === 'fermee') return []
-    return [{ ...o, entreprise, domainesNoms: noms(entreprise.domaines), etat }]
+    return [{ ...o, entreprise, domaineNom: noms([o.domaine])[0] ?? '', domainesEntreprise: noms(entreprise.domaines), etat }]
   })
 }
 

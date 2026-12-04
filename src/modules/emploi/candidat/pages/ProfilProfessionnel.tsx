@@ -1,6 +1,6 @@
 import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { BadgeCheck, CircleAlert, Clock, Eye, EyeOff, Info } from 'lucide-react'
+import { BadgeCheck, CircleAlert, Clock, EyeOff, Info } from 'lucide-react'
 import { useProfilPro } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -44,17 +44,22 @@ export function ProfilProfessionnel() {
   )
 }
 
-/** L'état du profil, en tête de page. */
+/** L'état du profil en tête de page, et qui le voit : validé, les entreprises (ou personne s'il est caché). */
 function EtatProfil({ profil }: { profil?: ProfilPro }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profil.etats' })
   const date = (d?: string) => (d ? formaterDate(d, 'moyenne') : '')
-  if (profil?.statut === 'Validé')
+  if (profil?.statut === 'Validé') {
+    const visible = profil.visibilite.profil
     return (
-      <Encadre ton="succes" icone={BadgeCheck}>
-        <b className="block">{t('valideTitre', { date: date(profil.decideeLe) })}</b>
-        {t('valideTexte')}
+      <Encadre ton={visible ? 'succes' : 'attention'} icone={visible ? BadgeCheck : EyeOff}>
+        <b className="block">{t(visible ? 'valideTitre' : 'valideCacheTitre', { date: date(profil.decideeLe) })}</b>
+        {t(visible ? 'valideTexte' : 'valideCacheTexte')}{' '}
+        <Lien to={ROUTES.parametres('emploi')} className="font-bold">
+          {t('gerer')}
+        </Lien>
       </Encadre>
     )
+  }
   if (profil?.statut === 'En attente')
     return (
       <Encadre ton="attention" icone={Clock}>
@@ -77,20 +82,6 @@ function EtatProfil({ profil }: { profil?: ProfilPro }) {
   )
 }
 
-/** Qui voit le profil : les entreprises, dans leur recherche de talents, et elles peuvent proposer un poste ; ou personne, s'il est caché. */
-function VisibiliteProfil({ visible }: { visible: boolean }) {
-  const { t } = useTranslation('candidat', { keyPrefix: 'profil.visible' })
-  return (
-    <Encadre ton={visible ? 'info' : 'attention'} icone={visible ? Eye : EyeOff}>
-      <b className="block">{visible ? t('titre') : t('cacheTitre')}</b>
-      {visible ? t('texte') : t('cacheTexte')}{' '}
-      <Lien to={ROUTES.parametres('emploi')} className="font-bold">
-        {t('action')}
-      </Lien>
-    </Encadre>
-  )
-}
-
 function Profil({ onglet }: { onglet: (typeof ONGLETS)[number] }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profil' })
   const { account } = useSession()
@@ -100,7 +91,6 @@ function Profil({ onglet }: { onglet: (typeof ONGLETS)[number] }) {
     <CarteCompte>
       <EnTeteCompte titre={t('titre')} texte={t('texte')} />
       <EtatProfil profil={profil} />
-      <VisibiliteProfil visible={profil?.visibilite.profil ?? true} />
       <nav aria-label={t('ongletsAria')} className="mb-1 flex gap-[22px] overflow-x-auto border-b border-border [scrollbar-width:none]">
         <LienActif to={ROUTES.profilPro()} end className={tabTriggerClasses}>
           {t('onglets.poste')}

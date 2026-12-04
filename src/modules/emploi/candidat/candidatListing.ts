@@ -20,14 +20,14 @@ export type TriOffres = (typeof TRIS_OFFRES)[number]
 /** Les valeurs d'une offre pour un filtre (valeurs techniques : la ville, l'identifiant du domaine, la clé du niveau…). */
 export function valeursOffre(o: OffreResumee, f: FiltreOffre): string[] {
   if (f === 'ville') return [o.ville]
-  if (f === 'domaine') return o.domainesNoms
+  if (f === 'domaine') return o.domaineNom ? [o.domaineNom] : []
   if (f === 'niveau') return [o.niveau]
   if (f === 'experience') return [o.experience]
   return [o.mode]
 }
 
 /** Le texte dans lequel cherche la recherche : poste, entreprise, compétences, lieu, domaine. */
-export const texteOffre = (o: OffreResumee) => [o.titre, o.entreprise.nom, o.entreprise.sigle ?? '', o.ville, o.quartier ?? '', ...o.domainesNoms, ...o.competences].join(' ').toLowerCase()
+export const texteOffre = (o: OffreResumee) => [o.titre, o.entreprise.nom, o.entreprise.sigle ?? '', o.ville, o.quartier ?? '', o.domaineNom, ...o.competences].join(' ').toLowerCase()
 
 export function trierOffres(liste: OffreResumee[], tri: TriOffres) {
   const copie = [...liste]
