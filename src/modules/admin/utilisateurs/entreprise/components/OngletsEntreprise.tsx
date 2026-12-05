@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import { parseISO } from 'date-fns'
 import { useNomsDomaines } from '@/data/hooks'
 import { BadgeCandidature, BadgeEtatOffre } from '@/shared/blocs/BadgesEmploi'
@@ -13,7 +14,7 @@ export function OffresDeLEntreprise({ offres }: { offres: OffreFiche[] }) {
   const { t } = useTranslation('admin-utilisateurs', { keyPrefix: 'entreprise.offres' })
   const { t: tc } = useTranslation()
   const noms = useNomsDomaines()
-  const contrat = (o: OffreFiche) => (o.dureeMois ? tc('emploi.contratDuree', { contrat: tc(`emploi.contrats.${o.contrat}`), count: o.dureeMois }) : tc(`emploi.contrats.${o.contrat}`))
+  const { contrat } = useLibellesEmploi()
   return (
     <TableauDonnees<OffreFiche>
       label={t('titre')}

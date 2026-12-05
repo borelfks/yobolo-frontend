@@ -33,6 +33,8 @@
 | Profil professionnel · **« ✓ Profil vérifié »** | profil d'emploi de la personne, validé par YIBOLO |
 | **Diplômes / certifications** | toujours ainsi dans l'Emploi (offre, profil, talents, admin) ; « Diplôme » seul pour les formations d'école |
 | Talents | profils professionnels validés, vus par les entreprises |
+| **Apprentissage** · Places · Coût de l’apprentissage · Payant / Gratuit | offre où l'on apprend un métier dans l'entreprise, souvent payée par l'apprenti (2026-12-05) |
+| **Date limite : 22 déc. 2026** (« · plus que 3 jours ») | la fin d'une offre ; jamais « Jusqu’au », trop vague |
 | Domaines d'activité · Domaines du poste | la liste de YIBOLO (experts, entreprises, offres, profils) ; plusieurs choix possibles |
 | Quitter sans enregistrer ? · Rester sur la page | fenêtre de confirmation d'un formulaire modifié |
 | Établissement vérifié · Agréée | badges de confiance |

@@ -763,7 +763,9 @@ export type Entreprise = {
   le: string
 }
 
-export type TypeContrat = 'CDI' | 'CDD' | 'Stage' | 'Alternance' | 'Freelance'
+export type TypeContrat = 'CDI' | 'CDD' | 'Stage' | 'Alternance' | 'Apprentissage' | 'Freelance'
+/** Ce que coûte un apprentissage à l'apprenti : il paie, ou c'est gratuit (pas de rémunération, demande du 2026-12-05). */
+export type FinancementApprentissage = 'payant' | 'gratuit'
 export type ModeTravail = 'site' | 'hybride' | 'teletravail'
 export type NiveauEtudes = 'aucun' | 'bepc' | 'bac' | 'bac2' | 'licence' | 'master' | 'doctorat'
 export type ExperienceDemandee = 'debutant' | '1-2' | '3-5' | '5+'
@@ -775,9 +777,10 @@ export type Offre = {
   titre: string
   /** Les domaines du poste, un ou plusieurs, choisis parmi tous les domaines d'activité de YIBOLO (table `domainesExpertise`), pas seulement ceux de l'entreprise. */
   domaines: string[]
+  /** Postes ouverts (places, pour un apprentissage). */
   postes: number
   contrat: TypeContrat
-  /** Durée d'un CDD, d'un stage ou d'une alternance, en mois. */
+  /** Durée d'un CDD, d'un stage, d'une alternance ou d'un apprentissage, en mois. */
   dureeMois?: number
   mode: ModeTravail
   region: string
@@ -803,7 +806,21 @@ export type Offre = {
   permis?: PermisCode[]
   /** Avantages de l'offre (repris du profil de l'entreprise, modifiables pour l'offre). */
   avantages?: string[]
-  /** Pièces demandées en plus du CV. */
+  /* Apprentissage (demande du 2026-12-05) : un métier appris dans l'entreprise, souvent payé par l'apprenti. */
+  /** Payant ou gratuit pour l'apprenti. */
+  financement?: FinancementApprentissage
+  /** Coût payé par l'apprenti, en FCFA, pour toute la formation ou par mois (`coutPar`). */
+  cout?: number
+  coutPar?: 'formation' | 'mois'
+  /** Début de l'apprentissage (AAAA-MM-JJ). */
+  dateDebut?: string
+  /** Ce que l'apprenti obtient à la fin (« Attestation de fin d'apprentissage »). */
+  certification?: string
+  /** Âge minimum de l'apprenti. */
+  ageMin?: number
+  /** Matériel que l'apprenti apporte. */
+  materiel?: string[]
+  /** Pièces demandées en plus du CV (facultatif pour un apprentissage). */
   lettre: boolean
   diplomes: boolean
   /** Fermée par l'entreprise (elle peut la rouvrir). */

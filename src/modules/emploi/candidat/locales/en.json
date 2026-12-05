@@ -35,7 +35,8 @@
     "reinitialiser": "Reset filters",
     "entrepriseValidee": "Company validated by YIBOLO",
     "publiee": "Posted {{quand}}",
-    "competences": "Skills"
+    "competences": "Skills",
+    "debut": "Starts on {{date}}"
   },
   "vignette": {
     "limite": "Closing date: {{date}}",
@@ -54,7 +55,12 @@
       "mode": "Work mode",
       "postes": "Positions",
       "niveauEtudes": "Education level",
-      "langues": "Languages"
+      "langues": "Languages",
+      "cout": "Cost of the apprenticeship",
+      "lieuApprentissage": "Place of the apprenticeship",
+      "places": "Places",
+      "debut": "Start",
+      "ageMin": "Minimum age"
     },
     "postuler": "Apply now",
     "enregistrer": "Save the offer",
@@ -110,7 +116,14 @@
     },
     "autres": "Other offers from this company",
     "reserveePersonnes": "Only individuals can apply for job offers.",
-    "profilRecherche": "Profile sought"
+    "profilRecherche": "Profile sought",
+    "descriptionApprentissage": "About the apprenticeship",
+    "apprendre": "What you will learn",
+    "certification": "At the end of the apprenticeship",
+    "materiel": "Equipment to bring",
+    "cvFacultatif": "CV (optional)",
+    "ans_one": "{{count}} year",
+    "ans_other": "{{count}} years"
   },
   "postuler": {
     "titre": "Apply",
@@ -159,7 +172,8 @@
       "continuer": "Continue my application",
       "completer": "Complete my profile",
       "voir": "See my professional profile"
-    }
+    },
+    "facultatif": "Optional for an apprenticeship"
   },
   "candidatures": {
     "titre": "My applications",

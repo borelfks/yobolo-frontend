@@ -259,7 +259,9 @@
       "experience": "Choose the experience required.",
       "dateLimite": "Choose a deadline in the future.",
       "langues": "Choose at least one language.",
-      "domaine": "Choose at least one field for the position."
+      "domaine": "Choose at least one field for the position.",
+      "cout": "Enter the cost in FCFA.",
+      "ageMin": "Enter an age between 10 and 60."
     },
     "avantages": "Benefits",
     "avantagesAide": "Taken from your company profile; can be changed for this offer. Shown on the offer, under “Benefits”.",
@@ -267,7 +269,7 @@
     "retirerAvantage": "Remove benefit {{n}}",
     "avantageExemple": "E.g. Health insurance",
     "langues": "Languages required",
-    "languesAide": "The same languages as in the candidates’ professional profile.",
+    "languesAide": "French, English or both.",
     "diplomesSouhaites": "Diplomas / certifications sought",
     "diplomesSouhaitesAide": "As many as you like. Candidates see whether theirs match.",
     "diplomeSouhaite": "Diploma / certification {{n}}",
@@ -279,7 +281,37 @@
     "diplomesPiece": "Diplomas / certifications",
     "domaine": "Fields of the position",
     "domaineAide": "One or more, among all YIBOLO fields (not only those of your company).",
-    "choisirDomaine": "Choose one or more fields"
+    "choisirDomaine": "Choose one or more fields",
+    "places": "Number of places",
+    "lieuApprentissage": "Place of the apprenticeship",
+    "financement": "Cost for the apprentice",
+    "financementAide": "Paid by the apprentice: they pay for their training. Free: they pay nothing.",
+    "cout": "Cost of the apprenticeship",
+    "coutExemple": "E.g. 150,000",
+    "coutPar": {
+      "formation": "The whole programme",
+      "mois": "Per month"
+    },
+    "dateDebut": "Start of the apprenticeship",
+    "descriptionApprentissage": "About the apprenticeship",
+    "descriptionApprentissageExemple": "Describe the trade, the workshop, the master craftsperson and how the training works.",
+    "apprendre": "What the apprentice will learn",
+    "apprendreItem": "Learning item {{n}}",
+    "retirerApprendre": "Remove item {{n}}",
+    "apprendreExemple": "E.g. Cutting and assembling a garment",
+    "certification": "What they get at the end",
+    "certificationExemple": "E.g. Certificate of completion",
+    "ageMin": "Minimum age",
+    "ageMinExemple": "E.g. 16",
+    "materiel": "Equipment to bring",
+    "materielAide": "What the apprentice needs on the first day.",
+    "materielItem": "Equipment {{n}}",
+    "retirerMateriel": "Remove equipment {{n}}",
+    "materielExemple": "E.g. A pair of scissors",
+    "cvFacultatifAide": "(optional for an apprenticeship)",
+    "languesAideApprentissage": "All the languages offered by YIBOLO, national languages included.",
+    "coutParAria": "The cost covers",
+    "ans": "years"
   },
   "candidatures": {
     "titre": "Applications",
@@ -340,7 +372,8 @@
       "manquant": "missing: {{liste}}",
       "diplomes": "Diplomas / certifications",
       "telephone": "Phone",
-      "email": "Email"
+      "email": "Email",
+      "aucunePiece": "No attachment"
     },
     "verifies": "Verified profiles ({{count}})",
     "tri": "Sort",

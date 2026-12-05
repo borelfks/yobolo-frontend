@@ -15,7 +15,7 @@ import { Textarea } from '@/shared/shadcn/textarea'
 import type { ProfilPro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate, horodatage } from '@/shared/utils/dates'
-import { piecesDemandees, postesRecherches, profilVerifie, type PieceDemandee } from '@/shared/utils/emploi'
+import { cvFacultatif, piecesDemandees, postesRecherches, profilVerifie, type PieceDemandee } from '@/shared/utils/emploi'
 import { joindreFichier, tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
@@ -69,7 +69,8 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
   const nomsPieces = pieces.map((p) => (p === 'cv' ? t('offre.piecesNoms.cv') : t(`offre.piecesNoms.${p}`).toLowerCase()))
   const listePieces = [nomsPieces.slice(0, -1).join(', '), nomsPieces.at(-1)].filter(Boolean).join(t('postuler.et'))
   // La personne joint elle-même son CV à chaque candidature ; les diplômes d'un profil vérifié sont dans le profil (seul le nom est montré à l'entreprise).
-  const aJoindre = pieces.filter((p) => !(p === 'diplomes' && verifie))
+  // Le CV d'une candidature à un apprentissage est facultatif.
+  const aJoindre = pieces.filter((p) => !(p === 'diplomes' && verifie) && !(p === 'cv' && cvFacultatif(o)))
 
   const choisir = (p: PieceDemandee, f: File) => {
     if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('postuler.tropLourd'))
@@ -166,7 +167,7 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
         key={p}
         debut={<Pastille icone={FileText} ton="bleu" carree />}
         titre={f?.name ?? nom}
-        detail={f ? t('postuler.cvChoisi', { taille: tailleFichier(f.size) }) : p === 'cv' ? t('postuler.demande') : t('postuler.demandee')}
+        detail={f ? t('postuler.cvChoisi', { taille: tailleFichier(f.size) }) : p === 'cv' && cvFacultatif(o) ? t('postuler.facultatif') : p === 'cv' ? t('postuler.demande') : t('postuler.demandee')}
         fin={<BoutonJoindre libelle={f ? t('profil.parcours.remplacer') : t('profil.parcours.joindre')} onFichier={(x) => choisir(p, x)} />}
       />
     )

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { BadgeCheck, BriefcaseBusiness, CalendarClock, Clock, GraduationCap, MapPin } from 'lucide-react'
+import { BadgeCheck, BriefcaseBusiness, CalendarClock, CalendarDays, Clock, GraduationCap, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { OffreResumee } from '@/data/hooks'
 import { CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
@@ -29,14 +29,19 @@ export function LimiteOffre({ offre: o }: { offre: OffreResumee }) {
   return <>{jours <= 0 ? t('vignette.aujourdhui') : t('vignette.bientot', { date, count: jours })}</>
 }
 
+/** La couleur de l'argent d'une offre : le salaire en vert, le coût d'un apprentissage en ambre (à ne pas confondre), « Gratuit » en bleu. */
+const FOND_ARGENT = { salaire: 'bg-success-soft text-success', cout: 'bg-warning-soft text-warning-strong', gratuit: 'bg-primary-tint text-primary-strong' } as const
+const TEXTE_ARGENT = { salaire: 'text-success', cout: 'text-warning-strong', gratuit: 'text-primary-strong' } as const
+
 /** Le nombre de compétences montrées en étiquettes ; les autres sont comptées (« +2 »). */
 const COMPETENCES_VUES = 4
 
 /**
  * Une offre dans la liste, en ligne (à la manière des sites d'emploi) : logo
  * de l'entreprise, poste, entreprise avec sa coche (validée par YIBOLO) et
- * domaines ; le salaire à droite, seulement s'il est saisi ; lieu, contrat,
- * niveau, date de publication avec leur icône ; compétences en étiquettes et,
+ * domaines ; à droite le salaire, seulement s'il est saisi (ou, pour un
+ * apprentissage, son coût ou « Gratuit ») ; lieu, contrat, niveau, début d'un
+ * apprentissage, date de publication avec leur icône ; compétences en étiquettes et,
  * à droite, la date limite (ambre quand elle approche), avec « Candidature
  * envoyée ✓ » si la personne a déjà postulé (`envoyee`) ; le cœur. Pas de
  * bouton « Postuler » sur la ligne (demande du 2026-12-05) : on postule depuis
@@ -45,8 +50,8 @@ const COMPETENCES_VUES = 4
 export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResumee; envoyee?: boolean }) {
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
-  const { contrat, salaire, lieu } = useLibellesEmploi()
-  const montant = salaire(o.salaireMin, o.salaireMax)
+  const { contrat, argent, lieu } = useLibellesEmploi()
+  const montants = argent(o)
   const autres = o.competences.length - COMPETENCES_VUES
   return (
     <article className="group relative flex gap-3 rounded-lg border border-border bg-card p-4 transition-shadow hover:shadow-card-hover motion-reduce:transition-none sm:gap-4 sm:p-5">
@@ -75,17 +80,34 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
               )}
             </p>
           </div>
-          {montant && <span className="hidden shrink-0 rounded-full bg-success-soft px-3 py-1 text-sm font-bold text-success sm:inline-flex">{montant}</span>}
+          {montants.length > 0 && (
+            <div className="hidden shrink-0 flex-col items-end gap-1 sm:flex">
+              {montants.map((m) => (
+                <span key={m.genre} className={cn('rounded-full px-3 py-1 text-sm font-bold', FOND_ARGENT[m.genre])}>
+                  {m.libelle}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-meta text-muted-foreground">
           <Info icone={<MapPin />}>{lieu(o)}</Info>
           <Info icone={<BriefcaseBusiness />}>{contrat(o)}</Info>
           <Info icone={<GraduationCap />}>{tc(`emploi.niveaux.${o.niveau}`)}</Info>
+          {o.dateDebut && <Info icone={<CalendarDays />}>{t('liste.debut', { date: formaterDate(o.dateDebut, 'moyenne') })}</Info>}
           <Info icone={<Clock />}>{t('liste.publiee', { quand: dateRelative(o.le, { semaine: false, style: 'long' }) })}</Info>
         </ul>
 
-        {montant && <span className="text-sm font-bold text-success sm:hidden">{montant}</span>}
+        {montants.length > 0 && (
+          <p className="flex flex-wrap gap-x-3 text-sm font-bold sm:hidden">
+            {montants.map((m) => (
+              <span key={m.genre} className={TEXTE_ARGENT[m.genre]}>
+                {m.libelle}
+              </span>
+            ))}
+          </p>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           {o.competences.length > 0 && (

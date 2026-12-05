@@ -126,7 +126,7 @@ function Candidatures() {
           },
           { id: 'offre', entete: t('colonnes.offre'), largeur: 'minmax(0, 1.3fr)', cellule: (c) => titreOffre(c.offreId) },
           { id: 'recue', entete: t('colonnes.recue'), largeur: '120px', cellule: (c) => <span className="text-muted-foreground">{dateRelative(c.le)}</span> },
-          { id: 'pieces', entete: t('colonnes.pieces'), largeur: '110px', cellule: (c) => <span className="text-meta text-muted-foreground">{c.pieces.map((p) => p.nom).join(', ')}</span> },
+          { id: 'pieces', entete: t('colonnes.pieces'), largeur: '110px', cellule: (c) => <span className="text-meta text-muted-foreground">{c.pieces.map((p) => p.nom).join(', ') || t('dossier.aucunePiece')}</span> },
           { id: 'statut', entete: t('colonnes.statut'), largeur: '110px', cellule: (c) => <BadgeCandidature statut={c.statut} /> },
         ]}
         largeurActions="250px"

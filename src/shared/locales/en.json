@@ -421,9 +421,17 @@
       "CDD": "Fixed-term",
       "Stage": "Internship",
       "Alternance": "Work-study",
+      "Apprentissage": "Apprenticeship",
       "Freelance": "Freelance"
     },
     "contratDuree": "{{contrat}} · {{count}} months",
+    "coutFormation": "{{montant}} for the programme",
+    "coutMois": "{{montant}} / month",
+    "gratuit": "Free",
+    "financements": {
+      "payant": "Paid by the apprentice",
+      "gratuit": "Free"
+    },
     "modes": {
       "site": "On site",
       "hybride": "Hybrid",

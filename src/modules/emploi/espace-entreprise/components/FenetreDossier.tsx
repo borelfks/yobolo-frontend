@@ -104,7 +104,9 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
             {email && <Info nom={t('dossier.email')}>{email}</Info>}
             {c.message && <Info nom={t('dossier.message')}>{c.message}</Info>}
             <Info nom={t('dossier.pieces')}>
-              <ul className="flex flex-col gap-1.5">
+              {/* Une candidature à un apprentissage peut arriver sans pièce (CV facultatif). */}
+              {c.pieces.length === 0 && <span className="text-muted-foreground">{t('dossier.aucunePiece')}</span>}
+              <ul className="flex flex-col gap-1.5 empty:hidden">
                 {c.pieces.map((p) => {
                   const f = fichiers.find((x) => x.id === p.fichierId)
                   return (

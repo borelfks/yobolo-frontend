@@ -20,9 +20,9 @@ import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
-import type { ExperienceDemandee, Lieu, ModeTravail, NiveauEtudes, Offre, PermisCode, TypeContrat } from '@/shared/types'
+import type { ExperienceDemandee, FinancementApprentissage, Lieu, ModeTravail, NiveauEtudes, Offre, PermisCode, TypeContrat } from '@/shared/types'
 import { jourISO } from '@/shared/utils/dates'
-import { CONTRATS, CONTRATS_A_DUREE, EXPERIENCES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import { CONTRATS, CONTRATS_A_DUREE, EXPERIENCES, FINANCEMENTS, LANGUES_OFFICIELLES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { ROUTES } from '@/shared/utils/routes'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
@@ -38,6 +38,9 @@ const PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
  * « Publier une offre » (canevas « Entreprise › Publier une offre ») : le
  * poste, la description, le profil recherché, la candidature. Sert aussi à
  * modifier une offre (`/offres/:id/modifier`) et à en dupliquer une (`?copie=`).
+ * Un **apprentissage** (demande du 2026-12-05) a ses champs : places, coût
+ * (payant ou gratuit, pas de salaire), début, ce qu'on apprend et ce qu'on obtient,
+ * âge minimum, matériel à apporter ; pas d'expérience ; CV facultatif.
  */
 export function EditionOffre() {
   return (
@@ -70,10 +73,9 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
   const [avantages, setAvantages] = useState<string[]>(modele?.avantages ?? avantagesEntreprise)
   const [langues, setLangues] = useState<string[]>(modele?.langues ?? ['Français'])
   const [permis, setPermis] = useState<PermisCode[]>(modele?.permis ?? [])
+  const [materiel, setMateriel] = useState<string[]>(modele?.materiel ?? [])
   const [erreurLangues, setErreurLangues] = useState(false)
-  // Les langues que l'admin propose, et celles déjà choisies (même désactivées depuis).
   const proposees = useLanguesEmploi()
-  const LANGUES = [...proposees, ...langues.filter((l) => !proposees.includes(l))]
   const aujourdhuiISO = jourISO(aujourdhui)
 
   const schema = useMemo(
@@ -94,12 +96,22 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
           salaireMax: z.string(),
           description: z.string().trim().min(30, t('erreurs.description')),
           niveau: z.string().min(1, t('erreurs.niveau')),
-          experience: z.string().min(1, t('erreurs.experience')),
+          experience: z.string(),
+          financement: z.string(),
+          cout: z.string(),
+          coutPar: z.string(),
+          dateDebut: z.string(),
+          certification: z.string().trim().max(120),
+          ageMin: z.string(),
           dateLimite: z.string().refine((v) => !!v && v >= aujourdhuiISO, t('erreurs.dateLimite')),
           lettre: z.boolean(),
           diplomes: z.boolean(),
         })
         .refine((v) => !CONTRATS_A_DUREE.includes(v.contrat as TypeContrat) || Number(chiffres(v.dureeMois)) >= 1, { path: ['dureeMois'], message: t('erreurs.duree') })
+        // Un apprentissage n'a pas d'expérience demandée ; payant, il a un coût.
+        .refine((v) => v.contrat === 'Apprentissage' || !!v.experience, { path: ['experience'], message: t('erreurs.experience') })
+        .refine((v) => v.contrat !== 'Apprentissage' || v.financement !== 'payant' || Number(chiffres(v.cout)) >= 1, { path: ['cout'], message: t('erreurs.cout') })
+        .refine((v) => !chiffres(v.ageMin) || (Number(chiffres(v.ageMin)) >= 10 && Number(chiffres(v.ageMin)) <= 60), { path: ['ageMin'], message: t('erreurs.ageMin') })
         .refine((v) => !chiffres(v.salaireMin) || !chiffres(v.salaireMax) || Number(chiffres(v.salaireMax)) >= Number(chiffres(v.salaireMin)), { path: ['salaireMax'], message: t('erreurs.salaire') }),
     [t, aujourdhuiISO],
   )
@@ -128,6 +140,12 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
       description: modele?.description ?? '',
       niveau: modele?.niveau ?? '',
       experience: modele?.experience ?? '',
+      financement: modele?.financement ?? 'payant',
+      cout: modele?.cout ? String(modele.cout) : '',
+      coutPar: modele?.coutPar ?? 'formation',
+      dateDebut: modele?.dateDebut ?? '',
+      certification: modele?.certification ?? '',
+      ageMin: modele?.ageMin ? String(modele.ageMin) : '',
       // Une offre modifiée garde sa date ; une nouvelle (ou une copie) reste ouverte 30 jours.
       dateLimite: offre?.dateLimite ?? jourISO(addDays(aujourdhui, JOURS_PAR_DEFAUT)),
       lettre: modele?.lettre ?? true,
@@ -136,17 +154,25 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
   })
   const e = formState.errors
   const contrat = watch('contrat') as TypeContrat
+  const apprenti = contrat === 'Apprentissage'
+  const financement = watch('financement') as FinancementApprentissage
+  // Les langues : le français et l'anglais pour une offre ; toutes celles de l'admin pour un apprentissage (et celles déjà choisies, même désactivées depuis).
+  const permises = apprenti ? proposees : proposees.filter((l) => LANGUES_OFFICIELLES.includes(l))
+  const LANGUES = [...permises, ...langues.filter((l) => !permises.includes(l) && (apprenti || LANGUES_OFFICIELLES.includes(l)))]
   const valeurLieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
   const valider = formState.isSubmitted
   // Une offre modifiée : « Enregistrer » reste gris tant que rien n'a changé (une nouvelle se publie toujours).
-  const saisie = { ...watch(), missions, competences, diplomesSouhaites, avantages, langues, permis }
+  const saisie = { ...watch(), missions, competences, diplomesSouhaites, avantages, langues, permis, materiel }
   const [depart] = useState(saisie)
   const change = aChange(saisie, depart)
   const modifie = !offre || change
 
   const enregistrer = handleSubmit(async (v) => {
     if (!peutPublier) return void toast.warning(te('validation.publicationBloquee'))
-    if (!langues.length) return setErreurLangues(true)
+    // Une offre qui n'est pas un apprentissage ne garde que le français et l'anglais.
+    const languesOffre = v.contrat === 'Apprentissage' ? langues : langues.filter((l) => LANGUES_OFFICIELLES.includes(l))
+    if (!languesOffre.length) return setErreurLangues(true)
+    const apprentissage = v.contrat === 'Apprentissage'
     const champs: Omit<Offre, 'id' | 'le'> = {
       entrepriseId,
       titre: v.titre.trim(),
@@ -160,18 +186,26 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
       arrondissement: v.arrondissement,
       ville: villeDuLieu(v, arrondissements),
       quartier: v.quartier.trim() || undefined,
-      salaireMin: chiffres(v.salaireMin) ? Number(chiffres(v.salaireMin)) : undefined,
-      salaireMax: chiffres(v.salaireMax) ? Number(chiffres(v.salaireMax)) : undefined,
+      // Un apprentissage n'a pas de salaire : il est payant ou gratuit.
+      salaireMin: !apprentissage && chiffres(v.salaireMin) ? Number(chiffres(v.salaireMin)) : undefined,
+      salaireMax: !apprentissage && chiffres(v.salaireMax) ? Number(chiffres(v.salaireMax)) : undefined,
       description: v.description.trim(),
       missions,
       niveau: v.niveau as NiveauEtudes,
-      experience: v.experience as ExperienceDemandee,
+      experience: (apprentissage ? 'debutant' : v.experience) as ExperienceDemandee,
       competences,
       diplomesSouhaites,
-      langues,
+      langues: languesOffre,
       permis,
       avantages,
       dateLimite: v.dateLimite,
+      financement: apprentissage ? (v.financement as FinancementApprentissage) : undefined,
+      cout: apprentissage && v.financement === 'payant' ? Number(chiffres(v.cout)) : undefined,
+      coutPar: apprentissage && v.financement === 'payant' ? (v.coutPar as 'formation' | 'mois') : undefined,
+      dateDebut: apprentissage ? v.dateDebut || undefined : undefined,
+      certification: apprentissage ? v.certification.trim() || undefined : undefined,
+      ageMin: apprentissage && chiffres(v.ageMin) ? Number(chiffres(v.ageMin)) : undefined,
+      materiel: apprentissage && materiel.length ? materiel : undefined,
       lettre: v.lettre,
       diplomes: v.diplomes,
       // Prolongée au-delà d'aujourd'hui, une offre fermée par sa date limite se rouvre ; fermée par l'entreprise, elle le reste.
@@ -203,21 +237,15 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
             <Champ id="o-titre" label={t('intitule')} requis erreur={e.titre?.message}>
               <Input id="o-titre" placeholder={t('intituleExemple')} aria-invalid={!!e.titre || undefined} {...register('titre')} />
             </Champ>
-            <Champ id="o-postes" label={t('postes')} erreur={e.postes?.message}>
+            <Champ id="o-postes" label={apprenti ? t('places') : t('postes')} erreur={e.postes?.message}>
               <Input id="o-postes" inputMode="numeric" aria-invalid={!!e.postes || undefined} {...register('postes')} />
             </Champ>
           </div>
           <Champ id="o-domaines" label={t('domaine')} requis aide={e.domaines ? undefined : t('domaineAide')} erreur={e.domaines?.message} className="lg:max-w-[50%]">
             <ListeMultiple id="o-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
           </Champ>
-          <Champ id="o-contrat" label={t('contrat')} requis>
-            <ToggleGroup id="o-contrat" type="single" variant="outline" value={contrat} onValueChange={(v) => v && setValue('contrat', v, { shouldValidate: valider })} aria-label={t('contrat')} className="flex-wrap">
-              {CONTRATS.map((c) => (
-                <ToggleGroupItem key={c} value={c}>
-                  {tc(`emploi.contrats.${c}`)}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
+          <Champ id="o-contrat" label={t('contrat')} requis className="lg:max-w-[50%]">
+            <ListeDeroulante id="o-contrat" valeur={contrat} onChange={(v) => v && setValue('contrat', v, { shouldValidate: valider })} options={CONTRATS.map((c) => ({ value: c, label: tc(`emploi.contrats.${c}`) }))} />
           </Champ>
           {CONTRATS_A_DUREE.includes(contrat) && (
             <Champ id="o-duree" label={t('duree')} requis erreur={e.dureeMois?.message} className="max-w-[240px]">
@@ -234,7 +262,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
             </ToggleGroup>
           </Champ>
           <ChampsLieu
-            titre={t('lieu')}
+            titre={apprenti ? t('lieuApprentissage') : t('lieu')}
             aide={t('lieuAide')}
             valeur={valeurLieu}
             onChange={(l) => {
@@ -242,22 +270,65 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
             }}
             erreurs={{ region: e.region?.message, departement: e.departement?.message, arrondissement: e.arrondissement?.message }}
           />
-          <Champ id="o-salaire-min" label={t('salaire')} facultatif aide={t('salaireAide')} erreur={e.salaireMax?.message}>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Input id="o-salaire-min" inputMode="numeric" aria-label={t('salaireDe')} placeholder={t('salaireDe')} className="w-[200px] max-sm:flex-1" {...register('salaireMin')} />
-              <span className="text-sm text-muted-foreground">{t('salaireA')}</span>
-              <Input inputMode="numeric" aria-label={t('salaireA')} placeholder={t('salaireA')} aria-invalid={!!e.salaireMax || undefined} className="w-[200px] max-sm:flex-1" {...register('salaireMax')} />
-              <b className="text-sm">{t('fcfa')}</b>
-            </div>
-          </Champ>
+          {apprenti && (
+            <>
+              <Champ id="o-financement" label={t('financement')} requis aide={t('financementAide')}>
+                <ToggleGroup id="o-financement" type="single" variant="outline" value={financement} onValueChange={(v) => v && setValue('financement', v, { shouldValidate: valider })} aria-label={t('financement')} className="flex-wrap">
+                  {FINANCEMENTS.map((f) => (
+                    <ToggleGroupItem key={f} value={f}>
+                      {tc(`emploi.financements.${f}`)}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+              </Champ>
+              {financement === 'payant' && (
+                <Champ id="o-cout" label={t('cout')} requis erreur={e.cout?.message}>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <Input id="o-cout" inputMode="numeric" placeholder={t('coutExemple')} aria-invalid={!!e.cout || undefined} className="w-[200px] max-sm:flex-1" {...register('cout')} />
+                    <b className="text-sm">{t('fcfa')}</b>
+                    <ToggleGroup type="single" variant="outline" value={watch('coutPar')} onValueChange={(v) => v && setValue('coutPar', v)} aria-label={t('coutParAria')} className="flex-wrap">
+                      <ToggleGroupItem value="formation">{t('coutPar.formation')}</ToggleGroupItem>
+                      <ToggleGroupItem value="mois">{t('coutPar.mois')}</ToggleGroupItem>
+                    </ToggleGroup>
+                  </div>
+                </Champ>
+              )}
+            </>
+          )}
+          {!apprenti && (
+            <Champ id="o-salaire-min" label={t('salaire')} facultatif aide={t('salaireAide')} erreur={e.salaireMax?.message}>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Input id="o-salaire-min" inputMode="numeric" aria-label={t('salaireDe')} placeholder={t('salaireDe')} className="w-[200px] max-sm:flex-1" {...register('salaireMin')} />
+                <span className="text-sm text-muted-foreground">{t('salaireA')}</span>
+                <Input inputMode="numeric" aria-label={t('salaireA')} placeholder={t('salaireA')} aria-invalid={!!e.salaireMax || undefined} className="w-[200px] max-sm:flex-1" {...register('salaireMax')} />
+                <b className="text-sm">{t('fcfa')}</b>
+              </div>
+            </Champ>
+          )}
+          {apprenti && (
+            <Champ id="o-debut" label={t('dateDebut')} facultatif className="max-w-[320px]">
+              <Input id="o-debut" type="date" {...register('dateDebut')} />
+            </Champ>
+          )}
         </CartePro>
         <CartePro titre={t('description')}>
-          <Champ id="o-description" label={t('descriptionPoste')} requis erreur={e.description?.message}>
-            <Textarea id="o-description" className="h-[140px]" placeholder={t('descriptionExemple')} aria-invalid={!!e.description || undefined} {...register('description')} />
+          <Champ id="o-description" label={apprenti ? t('descriptionApprentissage') : t('descriptionPoste')} requis erreur={e.description?.message}>
+            <Textarea id="o-description" className="h-[140px]" placeholder={apprenti ? t('descriptionApprentissageExemple') : t('descriptionExemple')} aria-invalid={!!e.description || undefined} {...register('description')} />
           </Champ>
-          <Champ id="o-missions" label={t('missions')}>
-            <ListeLibre id="o-missions" valeurs={missions} onChange={setMissions} textes={{ aria: (n) => t('mission', { n }), retirer: (n) => t('retirerMission', { n }), ajouter: t('ajouter'), exemple: t('missionExemple') }} />
-          </Champ>
+          {apprenti ? (
+            <Champ id="o-missions" label={t('apprendre')}>
+              <ListeLibre id="o-missions" valeurs={missions} onChange={setMissions} textes={{ aria: (n) => t('apprendreItem', { n }), retirer: (n) => t('retirerApprendre', { n }), ajouter: t('ajouter'), exemple: t('apprendreExemple') }} />
+            </Champ>
+          ) : (
+            <Champ id="o-missions" label={t('missions')}>
+              <ListeLibre id="o-missions" valeurs={missions} onChange={setMissions} textes={{ aria: (n) => t('mission', { n }), retirer: (n) => t('retirerMission', { n }), ajouter: t('ajouter'), exemple: t('missionExemple') }} />
+            </Champ>
+          )}
+          {apprenti && (
+            <Champ id="o-certification" label={t('certification')} facultatif erreur={e.certification?.message}>
+              <Input id="o-certification" maxLength={120} placeholder={t('certificationExemple')} {...register('certification')} />
+            </Champ>
+          )}
           <Champ id="o-avantages" label={t('avantages')} facultatif aide={t('avantagesAide')}>
             <ListeLibre id="o-avantages" valeurs={avantages} onChange={setAvantages} maxLength={80} textes={{ aria: (n) => t('avantage', { n }), retirer: (n) => t('retirerAvantage', { n }), ajouter: t('ajouter'), exemple: t('avantageExemple') }} />
           </Champ>
@@ -267,19 +338,28 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
             <Champ id="o-niveau" label={t('niveau')} requis erreur={e.niveau?.message}>
               <ListeDeroulante id="o-niveau" valeur={watch('niveau')} onChange={(v) => setValue('niveau', v, { shouldValidate: valider })} placeholder={t('choisirNiveau')} invalide={!!e.niveau} options={NIVEAUX_ETUDES.map((n) => ({ value: n, label: tc(`emploi.niveaux.${n}`) }))} />
             </Champ>
-            <Champ id="o-experience" label={t('experience')} requis erreur={e.experience?.message}>
-              <ListeDeroulante id="o-experience" valeur={watch('experience')} onChange={(v) => setValue('experience', v, { shouldValidate: valider })} placeholder={t('choisirExperience')} invalide={!!e.experience} options={EXPERIENCES.map((x) => ({ value: x, label: tc(`emploi.experiences.${x}`) }))} />
-            </Champ>
+            {apprenti ? (
+              <Champ id="o-age" label={t('ageMin')} facultatif erreur={e.ageMin?.message}>
+                <div className="flex items-center gap-2.5">
+                  <Input id="o-age" inputMode="numeric" placeholder={t('ageMinExemple')} aria-invalid={!!e.ageMin || undefined} className="w-[120px]" {...register('ageMin')} />
+                  <span className="text-sm text-muted-foreground">{t('ans')}</span>
+                </div>
+              </Champ>
+            ) : (
+              <Champ id="o-experience" label={t('experience')} requis erreur={e.experience?.message}>
+                <ListeDeroulante id="o-experience" valeur={watch('experience')} onChange={(v) => setValue('experience', v, { shouldValidate: valider })} placeholder={t('choisirExperience')} invalide={!!e.experience} options={EXPERIENCES.map((x) => ({ value: x, label: tc(`emploi.experiences.${x}`) }))} />
+              </Champ>
+            )}
           </div>
           <Champ id="o-competences" label={t('competences')}>
             <ListeLibre id="o-competences" valeurs={competences} onChange={setCompetences} maxLength={60} textes={{ aria: (n) => t('competence', { n }), retirer: (n) => t('retirerCompetence', { n }), ajouter: t('ajouter'), exemple: t('competenceExemple') }} />
           </Champ>
-          <Champ id="o-langues" label={t('langues')} requis aide={t('languesAide')} erreur={erreurLangues ? t('erreurs.langues') : undefined}>
+          <Champ id="o-langues" label={t('langues')} requis aide={apprenti ? t('languesAideApprentissage') : t('languesAide')} erreur={erreurLangues ? t('erreurs.langues') : undefined}>
             <ToggleGroup
               id="o-langues"
               type="multiple"
               variant="outline"
-              value={langues}
+              value={langues.filter((l) => LANGUES.includes(l))}
               onValueChange={(v) => {
                 setLangues(LANGUES.filter((l) => v.includes(l)))
                 setErreurLangues(false)
@@ -297,6 +377,11 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
           <Champ id="o-diplomes-souhaites" label={t('diplomesSouhaites')} facultatif aide={t('diplomesSouhaitesAide')}>
             <ListeLibre id="o-diplomes-souhaites" valeurs={diplomesSouhaites} onChange={setDiplomesSouhaites} maxLength={120} textes={{ aria: (n) => t('diplomeSouhaite', { n }), retirer: (n) => t('retirerDiplome', { n }), ajouter: t('ajouter'), exemple: t('diplomeExemple') }} />
           </Champ>
+          {apprenti && (
+            <Champ id="o-materiel" label={t('materiel')} facultatif aide={t('materielAide')}>
+              <ListeLibre id="o-materiel" valeurs={materiel} onChange={setMateriel} maxLength={80} textes={{ aria: (n) => t('materielItem', { n }), retirer: (n) => t('retirerMateriel', { n }), ajouter: t('ajouter'), exemple: t('materielExemple') }} />
+            </Champ>
+          )}
           <Champ id="o-permis" label={t('permis')} facultatif className="lg:max-w-[50%]">
             <ListeMultiple id="o-permis" valeurs={permis} onChange={(v) => setPermis(PERMIS.filter((x) => v.includes(x)))} placeholder={t('nonDemande')} options={PERMIS.map((x) => ({ value: x, label: t('permisCode', { code: x }) }))} />
           </Champ>
@@ -307,7 +392,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
           </Champ>
           <fieldset className="flex flex-col gap-2.5">
             <legend className="mb-2.5 text-sm font-bold text-foreground">{t('pieces')}</legend>
-            <CaseACocher label={`${t('cv')} ${t('cvAide')}`} checked disabled />
+            <CaseACocher label={`${t('cv')} ${apprenti ? t('cvFacultatifAide') : t('cvAide')}`} checked disabled />
             <CaseACocher label={t('lettre')} checked={watch('lettre')} onCheckedChange={(v) => setValue('lettre', v === true)} />
             <CaseACocher label={t('diplomesPiece')} checked={watch('diplomes')} onCheckedChange={(v) => setValue('diplomes', v === true)} />
           </fieldset>

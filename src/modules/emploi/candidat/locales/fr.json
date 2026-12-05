@@ -35,7 +35,8 @@
     "reinitialiser": "Réinitialiser les filtres",
     "entrepriseValidee": "Entreprise validée par YIBOLO",
     "publiee": "Publiée {{quand}}",
-    "competences": "Compétences"
+    "competences": "Compétences",
+    "debut": "Début le {{date}}"
   },
   "vignette": {
     "limite": "Date limite : {{date}}",
@@ -54,7 +55,12 @@
       "mode": "Mode de travail",
       "postes": "Postes",
       "niveauEtudes": "Niveau d’études",
-      "langues": "Langues"
+      "langues": "Langues",
+      "cout": "Coût de l’apprentissage",
+      "lieuApprentissage": "Lieu de l’apprentissage",
+      "places": "Places",
+      "debut": "Début",
+      "ageMin": "Âge minimum"
     },
     "postuler": "Postuler maintenant",
     "enregistrer": "Enregistrer l’offre",
@@ -110,7 +116,14 @@
     },
     "autres": "Autres offres de l’entreprise",
     "reserveePersonnes": "Seules les personnes peuvent postuler aux offres.",
-    "profilRecherche": "Profil recherché"
+    "profilRecherche": "Profil recherché",
+    "descriptionApprentissage": "Présentation de l’apprentissage",
+    "apprendre": "Ce que vous apprendrez",
+    "certification": "À la fin de l’apprentissage",
+    "materiel": "Matériel à apporter",
+    "cvFacultatif": "CV (facultatif)",
+    "ans_one": "{{count}} an",
+    "ans_other": "{{count}} ans"
   },
   "postuler": {
     "titre": "Postuler",
@@ -159,7 +172,8 @@
       "continuer": "Continuer ma candidature",
       "completer": "Compléter mon profil",
       "voir": "Voir mon profil professionnel"
-    }
+    },
+    "facultatif": "Facultatif pour un apprentissage"
   },
   "candidatures": {
     "titre": "Mes candidatures",

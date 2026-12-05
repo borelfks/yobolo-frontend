@@ -62,6 +62,7 @@
 | Rentrée · Débouchés · Conditions d’admission | Intake · Career prospects · Admission requirements |
 | Préinscription / Préinscrire | Pre-registration / Pre-register |
 | Auto-école · Permis · Inscription (auto-école) | Driving school · Licence · Enrolment |
+| Apprentissage · Date limite | Apprenticeship · Closing date |
 | Pièces à fournir · Agréée | Required documents · Approved |
 | Avis · Favoris | Reviews · Favourites |
 | Aperçu · Galerie · Tarifs · Planning | Overview · Gallery · Prices · Schedule |

@@ -421,9 +421,17 @@
       "CDD": "CDD",
       "Stage": "Stage",
       "Alternance": "Alternance",
+      "Apprentissage": "Apprentissage",
       "Freelance": "Freelance"
     },
     "contratDuree": "{{contrat}} · {{count}} mois",
+    "coutFormation": "{{montant}} la formation",
+    "coutMois": "{{montant}} / mois",
+    "gratuit": "Gratuit",
+    "financements": {
+      "payant": "Payant",
+      "gratuit": "Gratuit"
+    },
     "modes": {
       "site": "Sur site",
       "hybride": "Hybride",

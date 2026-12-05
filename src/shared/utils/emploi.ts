@@ -1,5 +1,5 @@
 import { differenceInCalendarDays, parseISO } from 'date-fns'
-import type { DisponibiliteEmploi, ExperienceDemandee, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutCandidature, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat } from '@/shared/types'
+import type { DisponibiliteEmploi, FinancementApprentissage, ExperienceDemandee, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutCandidature, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat } from '@/shared/types'
 
 /*
  * L'univers Emploi : les listes de choix (libellés : common, emploi.<liste>.<clé>)
@@ -9,9 +9,14 @@ import type { DisponibiliteEmploi, ExperienceDemandee, ModeTravail, NiveauEtudes
 
 export const TAILLES_ENTREPRISE: readonly TailleEntreprise[] = ['1-10', '11-50', '51-200', '201-500', '500+']
 export const FONCTIONS_ENTREPRISE = ['directeurGeneral', 'gerant', 'responsableRH', 'chargeRecrutement', 'assistant', 'autre'] as const
-export const CONTRATS: readonly TypeContrat[] = ['CDI', 'CDD', 'Stage', 'Alternance', 'Freelance']
+export const CONTRATS: readonly TypeContrat[] = ['CDI', 'CDD', 'Stage', 'Alternance', 'Apprentissage', 'Freelance']
 /** Les contrats qui ont une durée (en mois). */
-export const CONTRATS_A_DUREE: readonly TypeContrat[] = ['CDD', 'Stage', 'Alternance']
+export const CONTRATS_A_DUREE: readonly TypeContrat[] = ['CDD', 'Stage', 'Alternance', 'Apprentissage']
+/** Un apprentissage : un métier appris dans l'entreprise, souvent payé par l'apprenti ; coût, places, début, ce qu'on apprend et obtient (demande du 2026-12-05). */
+export const estApprentissage = (o: Pick<Offre, 'contrat'>) => o.contrat === 'Apprentissage'
+export const FINANCEMENTS: readonly FinancementApprentissage[] = ['payant', 'gratuit']
+/** Les langues d'une offre d'emploi : les deux langues officielles du Cameroun ; un apprentissage propose toutes celles de l'admin (langues nationales comprises), demande du 2026-12-05. */
+export const LANGUES_OFFICIELLES = ['Français', 'Anglais']
 export const MODES_TRAVAIL: readonly ModeTravail[] = ['site', 'hybride', 'teletravail']
 export const NIVEAUX_ETUDES: readonly NiveauEtudes[] = ['aucun', 'bepc', 'bac', 'bac2', 'licence', 'master', 'doctorat']
 export const EXPERIENCES: readonly ExperienceDemandee[] = ['debutant', '1-2', '3-5', '5+']
@@ -83,5 +88,8 @@ export function correspondance(o: Offre, p: ProfilPro) {
 
 /** Une pièce qu'une offre demande au candidat. */
 export type PieceDemandee = 'cv' | 'lettre' | 'diplomes'
-/** Les pièces demandées par une offre, dans l'ordre : le CV toujours, puis la lettre de motivation et les diplômes / certifications si l'entreprise les demande. */
+/** Les pièces demandées par une offre, dans l'ordre : le CV toujours (facultatif pour un apprentissage, `cvFacultatif`), puis la lettre de motivation et les diplômes / certifications si l'entreprise les demande. */
 export const piecesDemandees = (o: Pick<Offre, 'lettre' | 'diplomes'>): PieceDemandee[] => ['cv', ...(o.lettre ? (['lettre'] as const) : []), ...(o.diplomes ? (['diplomes'] as const) : [])]
+
+/** Le CV d'une candidature à un apprentissage est facultatif : un apprenti n'en a souvent pas. */
+export const cvFacultatif = (o: Pick<Offre, 'contrat'>) => estApprentissage(o)

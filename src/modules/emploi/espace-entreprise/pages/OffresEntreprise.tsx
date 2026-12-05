@@ -16,6 +16,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
+import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import type { Offre, TypeContrat } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
 import { CONTRATS, etatOffre, type EtatOffre } from '@/shared/utils/emploi'
@@ -50,6 +51,7 @@ function Offres() {
   const [contrat, setContrat] = useState<TypeContrat | 'tous'>('tous')
   const [filtre, setFiltre] = useState<Filtre>('toutes')
   const [aSupprimer, setASupprimer] = useState<Ligne | null>(null)
+  const { contrat: libelleContrat } = useLibellesEmploi()
   if (!entreprise) return <MessagePage type="404" />
 
   const lignes: Ligne[] = offres.map((o) => {
@@ -60,7 +62,6 @@ function Offres() {
   const nombre = { toutes: duContrat.length, enLigne: duContrat.filter((l) => l.etat !== 'fermee').length, fermees: duContrat.filter((l) => l.etat === 'fermee').length }
   const visibles = duContrat.filter((l) => filtre === 'toutes' || (filtre === 'fermees') === (l.etat === 'fermee'))
 
-  const libelleContrat = (o: Offre) => (o.dureeMois ? tc('emploi.contratDuree', { contrat: tc(`emploi.contrats.${o.contrat}`), count: o.dureeMois }) : tc(`emploi.contrats.${o.contrat}`))
   const essayer = async (faire: () => Promise<unknown>, message: string) => {
     try {
       await faire()

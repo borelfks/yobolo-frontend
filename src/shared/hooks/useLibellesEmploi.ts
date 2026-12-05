@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { Offre } from '@/shared/types'
-import { CONTRATS_A_DUREE } from '@/shared/utils/emploi'
+import { CONTRATS_A_DUREE, estApprentissage } from '@/shared/utils/emploi'
 import { fcfa } from '@/shared/utils/format'
 
 /**
@@ -19,5 +19,19 @@ export function useLibellesEmploi() {
     return t('emploi.salaireMois', { montant: fcfa((min || max)!) })
   }
   const lieu = (o: Pick<Offre, 'ville' | 'quartier'>) => [o.ville, o.quartier].filter(Boolean).join(', ')
-  return { contrat, salaire, lieu }
+  /**
+   * L'argent d'une offre, ce qu'il y a à dire : le salaire, s'il est saisi
+   * (vert) ; pour un apprentissage, ce qu'il coûte à l'apprenti (« 150 000 FCFA
+   * la formation », ambre, pour ne pas le confondre avec un salaire) ou
+   * « Gratuit » (bleu), jamais de salaire.
+   */
+  const argent = (o: Pick<Offre, 'contrat' | 'financement' | 'cout' | 'coutPar' | 'salaireMin' | 'salaireMax'>) => {
+    const liste: { libelle: string; genre: 'salaire' | 'cout' | 'gratuit' }[] = []
+    if (estApprentissage(o) && o.financement === 'payant' && o.cout) liste.push({ libelle: t(o.coutPar === 'mois' ? 'emploi.coutMois' : 'emploi.coutFormation', { montant: fcfa(o.cout) }), genre: 'cout' })
+    if (estApprentissage(o) && o.financement === 'gratuit') liste.push({ libelle: t('emploi.gratuit'), genre: 'gratuit' })
+    const s = estApprentissage(o) ? undefined : salaire(o.salaireMin, o.salaireMax)
+    if (s) liste.push({ libelle: s, genre: 'salaire' })
+    return liste
+  }
+  return { contrat, salaire, lieu, argent }
 }

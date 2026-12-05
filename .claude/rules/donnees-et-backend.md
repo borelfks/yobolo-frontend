@@ -53,7 +53,7 @@
 
 ## Changer une donnée de départ
 1. Modifier `src/data/fausses-donnees/<table>.json` (une ligne = un élément), **par un script qui garde la forme du fichier** (certains sont compacts, comme `etablissements.json`) : le diff ne doit montrer que les lignes changées.
-2. Augmenter `VERSION_DONNEES` dans `sources/fauxSource.ts` (79 au 2026-12-04) : les copies des testeurs seront refaites à leur prochaine visite (ce qu'ils avaient fait est perdu : le dire au porteur du projet).
+2. Augmenter `VERSION_DONNEES` dans `sources/fauxSource.ts` (82 au 2026-12-05) : les copies des testeurs seront refaites à leur prochaine visite (ce qu'ils avaient fait est perdu : le dire au porteur du projet).
 3. Un champ qui change de forme (un domaine → plusieurs domaines) se change dans **toutes** les lignes de départ, le type et chaque lecture.
 
 ## Brancher l'API plus tard

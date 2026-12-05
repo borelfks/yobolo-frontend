@@ -259,7 +259,9 @@
       "experience": "Choisissez l’expérience demandée.",
       "dateLimite": "Choisissez une date limite à venir.",
       "langues": "Choisissez au moins une langue.",
-      "domaine": "Choisissez au moins un domaine pour le poste."
+      "domaine": "Choisissez au moins un domaine pour le poste.",
+      "cout": "Indiquez le coût en FCFA.",
+      "ageMin": "Indiquez un âge entre 10 et 60 ans."
     },
     "avantages": "Avantages",
     "avantagesAide": "Repris de votre profil d’entreprise ; modifiables pour cette offre. Affichés sur l’offre, dans « Avantages ».",
@@ -267,7 +269,7 @@
     "retirerAvantage": "Retirer l’avantage {{n}}",
     "avantageExemple": "Ex. : Assurance santé",
     "langues": "Langues demandées",
-    "languesAide": "Les mêmes langues que celles du profil professionnel des candidats.",
+    "languesAide": "Le français, l’anglais ou les deux.",
     "diplomesSouhaites": "Diplômes / certifications souhaités",
     "diplomesSouhaitesAide": "Autant que vous voulez. Le candidat voit si les siens correspondent.",
     "diplomeSouhaite": "Diplôme / certification {{n}}",
@@ -279,7 +281,37 @@
     "diplomesPiece": "Diplômes / certifications",
     "domaine": "Domaines du poste",
     "domaineAide": "Un ou plusieurs, parmi tous les domaines de YIBOLO (pas seulement ceux de votre entreprise).",
-    "choisirDomaine": "Choisir un ou plusieurs domaines"
+    "choisirDomaine": "Choisir un ou plusieurs domaines",
+    "places": "Nombre de places",
+    "lieuApprentissage": "Lieu de l’apprentissage",
+    "financement": "Coût pour l’apprenti",
+    "financementAide": "Payant : l’apprenti paie sa formation. Gratuit : il ne paie rien.",
+    "cout": "Coût de l’apprentissage",
+    "coutExemple": "Ex. : 150 000",
+    "coutPar": {
+      "formation": "Pour toute la formation",
+      "mois": "Par mois"
+    },
+    "dateDebut": "Début de l’apprentissage",
+    "descriptionApprentissage": "Présentation de l’apprentissage",
+    "descriptionApprentissageExemple": "Présentez le métier, l’atelier, le maître d’apprentissage et le déroulement de la formation.",
+    "apprendre": "Ce que l’apprenti apprendra",
+    "apprendreItem": "Apprentissage {{n}}",
+    "retirerApprendre": "Retirer l’élément {{n}}",
+    "apprendreExemple": "Ex. : Couper et assembler un vêtement",
+    "certification": "Ce qu’il obtient à la fin",
+    "certificationExemple": "Ex. : Attestation de fin d’apprentissage",
+    "ageMin": "Âge minimum",
+    "ageMinExemple": "Ex. : 16",
+    "materiel": "Matériel à apporter",
+    "materielAide": "Ce que l’apprenti doit avoir le premier jour.",
+    "materielItem": "Matériel {{n}}",
+    "retirerMateriel": "Retirer le matériel {{n}}",
+    "materielExemple": "Ex. : Une paire de ciseaux",
+    "cvFacultatifAide": "(facultatif pour un apprentissage)",
+    "languesAideApprentissage": "Toutes les langues proposées par YIBOLO, langues nationales comprises.",
+    "coutParAria": "Le coût porte sur",
+    "ans": "ans"
   },
   "candidatures": {
     "titre": "Candidatures",
@@ -340,7 +372,8 @@
       "manquant": "manquant : {{liste}}",
       "diplomes": "Diplômes / certifications",
       "telephone": "Téléphone",
-      "email": "E-mail"
+      "email": "E-mail",
+      "aucunePiece": "Aucune pièce jointe"
     },
     "verifies": "Profils vérifiés ({{count}})",
     "tri": "Trier",

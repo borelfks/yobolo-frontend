@@ -33,4 +33,4 @@
 
 ## Argent
 - Montants en **FCFA**, entiers, écrits avec `fcfa()` : « 450 000 FCFA ».
-- **Plus aucune mention des frais de formation** des établissements (décision du 2026-11-27). Seuls les tarifs des auto-écoles (prix des permis) sont **affichés**, jamais payés dans l'application ; **chaque auto-école a son prix par permis** (`tarifs` de la ligne de l'auto-école, décision du 2026-12-01 ; avant : un seul prix par permis).
+- **Plus aucune mention des frais de formation** des établissements (décision du 2026-11-27). Exception voulue : le **coût d'un apprentissage** publié par une entreprise (Emploi, demande du 2026-12-05), affiché en ambre, jamais payé dans l'application. Seuls les tarifs des auto-écoles (prix des permis) sont **affichés**, jamais payés dans l'application ; **chaque auto-école a son prix par permis** (`tarifs` de la ligne de l'auto-école, décision du 2026-12-01 ; avant : un seul prix par permis).
