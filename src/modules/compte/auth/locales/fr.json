@@ -174,9 +174,13 @@
         "nom": "CFP",
         "desc": "Formation professionnelle : CQP, DQP"
       },
+      "linguistique": {
+        "nom": "Centre linguistique",
+        "desc": "Cours de langues : anglais, français, allemand… préparation au TOEIC, TCF, IELTS, DELF"
+      },
       "autres": {
         "nom": "Autre établissement",
-        "desc": "Langues, informatique, couture…"
+        "desc": "Informatique, couture, coiffure…"
       },
       "auto": {
         "nom": "Auto-école",

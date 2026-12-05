@@ -27,7 +27,7 @@
     "titre": "Comptes par type",
     "aide": "Personnes physiques, écoles, consultants et entreprises",
     "personnes": "Personnes physiques",
-    "ecoles": "Écoles (IPES, CFP, Autres, auto-écoles)",
+    "ecoles": "Écoles (IPES, CFP, centres linguistiques, Autres, auto-écoles)",
     "consultants": "Consultants (experts)",
     "entreprises": "Entreprises"
   },

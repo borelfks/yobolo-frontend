@@ -65,10 +65,10 @@ export function moment(date: string): { jour: 'aujourdhui' | 'hier' | 'date'; he
 /* --- Établissements -------------------------------------------------------- */
 
 /** La clé de traduction d'un type d'école (badge court, libellé long, puce). */
-export const CLE_TYPE: Record<TypeEcole, 'ipes' | 'cfp' | 'autre' | 'autoEcole'> = { IPES: 'ipes', CFP: 'cfp', Autre: 'autre', 'Auto-école': 'autoEcole' }
+export const CLE_TYPE: Record<TypeEcole, 'ipes' | 'cfp' | 'linguistique' | 'autre' | 'autoEcole'> = { IPES: 'ipes', CFP: 'cfp', 'Centre linguistique': 'linguistique', Autre: 'autre', 'Auto-école': 'autoEcole' }
 
 /** Le segment du type dans les adresses du site public (`/ecoles/ipes|cfp|autres`). */
-const SEGMENT_TYPE: Record<TypeEcole, string> = { IPES: 'ipes', CFP: 'cfp', Autre: 'autres', 'Auto-école': 'auto-ecoles' }
+const SEGMENT_TYPE: Record<TypeEcole, string> = { IPES: 'ipes', CFP: 'cfp', 'Centre linguistique': 'centres-linguistiques', Autre: 'autres', 'Auto-école': 'auto-ecoles' }
 
 /** L'adresse de la fiche publique d'un établissement ou d'une auto-école sur le site YIBOLO. */
 export function lienPublic(site: string, cible: { type: TypeEcole; id: string }) {

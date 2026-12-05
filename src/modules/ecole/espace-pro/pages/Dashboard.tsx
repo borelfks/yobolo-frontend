@@ -59,6 +59,8 @@ function Tableau() {
   const { t } = useTranslation('pro', { keyPrefix: 'tableau' })
   const { ecole } = useMonEcole()
   const autoEcole = ecole.type === 'Auto-école'
+  // Un centre linguistique : des cours et des langues, à la place des formations et des filières.
+  const centre = ecole.type === 'Centre linguistique'
   const { lignes } = useFormationsEcole()
   const medias = useMedias(ecole.id).length
   const avis = useAvisRecus(ecole.id)
@@ -72,7 +74,7 @@ function Tableau() {
   const prochaineSession = (sessions[0] && lireDateFrancaise(sessions[0].debut)) || undefined
   const permis = permisDe({ permis: ecole.permis ?? [] })
   const sansPrix = permis.filter((c) => !(ecole.tarifs?.[c] ?? 0))
-  const etat = autoEcole ? etatAutoEcole({ ecole, medias, sessionsAVenir: sessions.length, agreee }) : etatDuProfil({ ecole, medias, documents, faq })
+  const etat = autoEcole ? etatAutoEcole({ ecole, medias, sessionsAVenir: sessions.length, agreee }) : etatDuProfil({ ecole, medias, documents, faq, centre })
   const sansReponse = avis.filter((a) => !a.reponse)
   const pagePublique = ecoleUrl(ecole)
   const pageAvis = ecoleUrl(ecole, 'avis')
@@ -104,8 +106,8 @@ function Tableau() {
         chiffreAvis,
       ]
     : [
-        { nom: t('chiffres.formations'), valeur: num(lignes.length), detail: t('chiffres.publiees', { count: lignes.length }), to: ROUTES.pro.trainings },
-        { nom: t('chiffres.filieres'), valeur: num(filieres.length), detail: filieres.length ? `${filieres.slice(0, 2).join(', ')}${filieres.length > 2 ? '…' : ''}` : undefined, to: ROUTES.pro.trainings },
+        { nom: centre ? t('chiffres.cours') : t('chiffres.formations'), valeur: num(lignes.length), detail: t('chiffres.publiees', { count: lignes.length }), to: ROUTES.pro.trainings },
+        { nom: centre ? t('chiffres.langues') : t('chiffres.filieres'), valeur: num(filieres.length), detail: filieres.length ? `${filieres.slice(0, 2).join(', ')}${filieres.length > 2 ? '…' : ''}` : undefined, to: ROUTES.pro.trainings },
         chiffreMedias,
         chiffreAvis,
       ]
@@ -119,7 +121,7 @@ function Tableau() {
         { id: 'stats', to: ROUTES.pro.statistics },
       ]
     : [
-        { id: 'creer', to: ROUTES.pro.newTraining },
+        { id: centre ? 'creerCours' : 'creer', to: ROUTES.pro.newTraining },
         { id: 'medias', to: ROUTES.pro.profile('medias') },
         { id: 'avis', to: pageAvis },
         { id: 'infos', to: ROUTES.pro.profile() },
@@ -134,10 +136,10 @@ function Tableau() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-1">
               <h1 className="text-titre-sm font-extrabold tracking-[-0.01em] text-foreground lg:text-2xl">{t('titre')}</h1>
-              <p className="text-sm text-muted-foreground">{autoEcole ? t('sousTitreAutoEcole') : t('sousTitre')}</p>
+              <p className="text-sm text-muted-foreground">{autoEcole ? t('sousTitreAutoEcole') : centre ? t('sousTitreCentre') : t('sousTitre')}</p>
             </div>
             <Button asChild className="max-lg:w-full">
-              <Lien to={autoEcole ? NOUVELLE_SESSION : ROUTES.pro.newTraining}>{autoEcole ? t('ajouterSession') : t('creer')}</Lien>
+              <Lien to={autoEcole ? NOUVELLE_SESSION : ROUTES.pro.newTraining}>{autoEcole ? t('ajouterSession') : centre ? t('creerCours') : t('creer')}</Lien>
             </Button>
           </div>
           <BandeauChiffres colonnes={4} colonnesMobile={2} chiffres={chiffres} />
@@ -146,8 +148,8 @@ function Tableau() {
         <CarteCompletude
           texte={t('completude.texte')}
           completude={etat.completude}
-          etapes={etat.ordreEtapes.map((e) => ({ id: e, nom: t(`completude.etapes.${e}`), faite: !!etat.etapes[e] }))}
-          prochaine={etat.prochaine ? t(`completude.etapes.${etat.prochaine}`) : undefined}
+          etapes={etat.ordreEtapes.map((e) => ({ id: e, nom: centre && e === 'trainings' ? t('completude.cours') : t(`completude.etapes.${e}`), faite: !!etat.etapes[e] }))}
+          prochaine={etat.prochaine ? (centre && etat.prochaine === 'trainings' ? t('completude.cours') : t(`completude.etapes.${etat.prochaine}`)) : undefined}
           restantes={etat.restantes}
           versProchaine={etat.prochaine ? VERS_ETAPE[etat.prochaine] : undefined}
         />

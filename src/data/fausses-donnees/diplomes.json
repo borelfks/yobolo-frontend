@@ -11,5 +11,7 @@
   {"id":"cfp-attestation","typeSlug":"cfp","nom":"Attestation"},
   {"id":"autres-attestation","typeSlug":"autres","nom":"Attestation"},
   {"id":"autres-certification","typeSlug":"autres","nom":"Certification"},
-  {"id":"autres-certificat","typeSlug":"autres","nom":"Certificat"}
+  {"id":"autres-certificat","typeSlug":"autres","nom":"Certificat"},
+  {"id":"cl-attestation","typeSlug":"centres-linguistiques","nom":"Attestation de fin de formation"},
+  {"id":"cl-certificat-niveau","typeSlug":"centres-linguistiques","nom":"Certificat de niveau (CECRL)"}
 ]

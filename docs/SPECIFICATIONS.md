@@ -66,7 +66,7 @@ Mots anglais : glossaire de [.claude/rules/traduction.md](../.claude/rules/tradu
 | `utilisateur` | Jean Dupont (`jean.dupont@exemple.cm`) | `/accueil` | accueil, École, Emploi, profil professionnel, candidatures, favoris, profil, paramètres, notifications |
 | `ipes` | IPC Yaoundé (`contact@ipc.cm`) | `/accueil` | espace pro (`ipc`) |
 | `cfp` | CFP du BTP (`contact@cfp-btp.cm`) | `/accueil` | espace pro (`cfp-btp`) |
-| `autre` | Centre Linguistique (`contact@langues.cm`) | `/accueil` | espace pro (`langues`) |
+| `autre` | Centre de Langues Global, centre linguistique (`contact@langues.cm`) | `/accueil` | espace pro (`langues`), adapté aux cours de langue |
 | `autre` | Auto-École Conduite Plus (`contact@conduiteplus.cm`) | `/accueil` | espace pro d'une auto-école (`conduite-plus`) |
 | `entreprise` | SCD, validée (`contact@scd.cm`) · AgriSud Cameroun, en attente (`contact@agrisud.cm`) | `/accueil` | espace entreprise |
 | `administrateur` | Mireille Atangana, super administratrice (`m.atangana@yibolo.cm`) · Patrick Essomba (`p.essomba@yibolo.cm`) · Carine Fouda (`c.fouda@yibolo.cm`) | `/admin` | administration |

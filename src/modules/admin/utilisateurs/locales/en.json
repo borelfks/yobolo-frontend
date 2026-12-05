@@ -84,7 +84,7 @@
     "lieu": "{{ville}}, {{quartier}} · {{region}}",
     "tuiles": {
       "ecoles": "Schools",
-      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{autres}} Others · {{auto}} driving schools",
+      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{linguistiques}} language centres · {{autres}} Others · {{auto}} driving schools",
       "formations": "Published programmes",
       "avis": "Reviews received",
       "suspendues": "Suspended",
@@ -110,12 +110,14 @@
     "court": {
       "ipes": "IPES",
       "cfp": "CFP",
+      "linguistique": "Language centre",
       "autre": "Other",
       "autoEcole": "Driving school"
     },
     "long": {
       "ipes": "IPES (Private Higher Education Institute)",
       "cfp": "CFP (Vocational Training Centre)",
+      "linguistique": "Language centre (language courses)",
       "autre": "Other institution",
       "autoEcole": "Driving school"
     },
@@ -126,6 +128,8 @@
       "ipes_other": "IPES ({{count}})",
       "cfp_one": "CFP ({{count}})",
       "cfp_other": "CFP ({{count}})",
+      "linguistique_one": "Language centres ({{count}})",
+      "linguistique_other": "Language centres ({{count}})",
       "autre_one": "Others ({{count}})",
       "autre_other": "Others ({{count}})",
       "autoEcole_one": "Driving schools ({{count}})",
@@ -406,7 +410,8 @@
       "avis": "Reviews",
       "equipe": "Team",
       "permis": "Licences & prices",
-      "planning": "Schedule"
+      "planning": "Schedule",
+      "cours": "Courses"
     },
     "tuiles": {
       "formations": "Programmes",

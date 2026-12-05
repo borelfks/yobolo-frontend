@@ -56,7 +56,7 @@ function ListeAutoEcoles() {
   const qBrut = params.get('q') ?? ''
   const q = qBrut.trim().toLowerCase()
   const tous = ecoles.filter((e) => e.genre === 'auto')
-  const nombres = Object.fromEntries((['ipes', 'cfp', 'autres', 'auto'] as GenreEcole[]).map((g) => [g, ecoles.filter((e) => e.genre === g).length])) as Record<GenreEcole, number>
+  const nombres = Object.fromEntries((['ipes', 'cfp', 'centres-linguistiques', 'autres', 'auto'] as GenreEcole[]).map((g) => [g, ecoles.filter((e) => e.genre === g).length])) as Record<GenreEcole, number>
   const passe = (e: (typeof tous)[number], sauf?: FiltreAutoEcole) =>
     passeFiltres((f) => valeursAutoEcole(e, f), selection, FILTRES_AUTO_ECOLES, sauf) && (!q || [e.nom, e.quartier, e.ville, ...e.permis.map((c) => `permis ${c}`)].join(' ').toLowerCase().includes(q))
   const liste = trierAutoEcoles(tous.filter((e) => passe(e)), tri)

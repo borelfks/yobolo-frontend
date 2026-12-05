@@ -11,7 +11,7 @@
 
 ## Périmètre
 - **Réalisé : l'univers École** (décision du 2026-11-17), voir [ecole-et-espace-pro.md](ecole-et-espace-pro.md).
-  - **IPES, CFP, Autres** : même gabarit (page École, liste avec filtres, fiche en 5 onglets, formation). Le type vient de l'adresse (`/ecoles/ipes|cfp|autres`) et de `modules/ecole/etablissements/schoolTypes.ts` (chiffres dans la table `typesEcole`).
+  - **IPES, CFP, Centres linguistiques, Autres** : même gabarit (page École, liste avec filtres, fiche en 5 onglets, formation ; un centre linguistique publie des **cours de langue**, 2026-12-05). Le type vient de l'adresse (`/ecoles/ipes|cfp|centres-linguistiques|autres`) et de `modules/ecole/etablissements/schoolTypes.ts` (chiffres dans la table `typesEcole`).
   - **Auto-écoles** : liste (même gabarit, filtres Permis et Ville, tuiles « Les permis »), fiche en 6 onglets, page d'un permis en 5 onglets.
   - **Espace professionnel** : **un seul**, partagé par les IPES, CFP, Autres **et auto-écoles** (`/pro/ecole`, menu adapté au type). Le compte choisit l'établissement (`useMonEcole`).
 - **Masqué** (décision du 2026-11-25, code gardé sans adresse, à refaire d'après le canevas s'il revient) : préinscription à une formation, inscription en auto-école et sa modification, Mon espace et ses dossiers.

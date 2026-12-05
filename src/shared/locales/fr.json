@@ -506,5 +506,35 @@
     "plusTard": "Plus tard",
     "envoyee": "Demande envoyée : l’équipe YIBOLO vous contactera.",
     "message": "Nous n’avons pas de site web et souhaitons que YIBOLO le crée pour nous."
+  },
+  "coursLangue": {
+    "niveau": "{{niveau}} – {{nom}}",
+    "niveaux": {
+      "A1": "Débutant",
+      "A2": "Élémentaire",
+      "B1": "Intermédiaire",
+      "B2": "Intermédiaire avancé",
+      "C1": "Avancé",
+      "C2": "Maîtrise"
+    },
+    "formules": {
+      "intensif": "Intensif",
+      "extensif": "Extensif",
+      "weekend": "Week-end",
+      "particulier": "Cours particuliers",
+      "entreprise": "En entreprise"
+    },
+    "modalites": {
+      "presentiel": "Présentiel",
+      "enLigne": "En ligne",
+      "hybride": "Présentiel et en ligne"
+    },
+    "publics": {
+      "enfants": "Enfants",
+      "adolescents": "Adolescents",
+      "etudiants": "Étudiants",
+      "adultes": "Adultes",
+      "professionnels": "Professionnels"
+    }
   }
 }

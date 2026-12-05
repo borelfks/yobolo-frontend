@@ -1,5 +1,6 @@
 import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
+import { estCentreLinguistique } from '@/modules/ecole/etablissements/schoolTypes'
 import { useEtablissement, useEtablissements } from '@/data/hooks'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -87,7 +88,7 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
               </Badge>
             )}
             {visible.avis && <NoteCourte note={e.note} nbAvis={e.avis} />}
-            <span className="text-muted-foreground">{t('vignette.formations', { count: formations.length })}</span>
+            <span className="text-muted-foreground">{estCentreLinguistique(e.type) ? t('vignette.cours', { count: formations.length }) : t('vignette.formations', { count: formations.length })}</span>
           </>
         }
         actions={
@@ -105,7 +106,8 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
         }
         onglets={[
           { to: base, label: t('fiche.onglets.apercu'), fin: true },
-          { to: lien('formations'), label: t('fiche.onglets.formations', { n: formations.length }) },
+          // Un centre linguistique : ses formations sont des « Cours ».
+          { to: lien('formations'), label: estCentreLinguistique(e.type) ? t('fiche.onglets.cours', { n: formations.length }) : t('fiche.onglets.formations', { n: formations.length }) },
           { to: lien('informations'), label: t('fiche.onglets.informations') },
           ...(visible.avis ? [{ to: lien('avis'), label: t('fiche.onglets.avis', { n: e.avis }) }] : []),
           { to: lien('galerie'), label: t('fiche.onglets.galerie') },
@@ -120,7 +122,7 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
         }
       >
         {onglet === '' && <ApercuEtablissement e={e} formations={formations} ongletFormations={lien('formations')} />}
-        {onglet === 'formations' && <FormationsEtablissement formations={formations} />}
+        {onglet === 'formations' && <FormationsEtablissement formations={formations} centre={estCentreLinguistique(e.type)} />}
         {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} />}
         {onglet === 'avis' && <AvisEtablissement e={e} />}
         {onglet === 'galerie' && <GalerieEtablissement e={e} />}

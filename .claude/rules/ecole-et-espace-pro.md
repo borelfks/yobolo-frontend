@@ -10,7 +10,7 @@ Ce qui a été décidé, écran par écran, pour les établissements (IPES, CFP,
 5. **Plus de frais de formation** nulle part ; **plus d'horaires** ; **plus de RCCM** pour une école.
 
 ## Inscription d'une école
-Profil « École » (pas « École / IPES ») → Infos (**type d'établissement** : IPES, CFP, Autre établissement, Auto-école ; nom de l'établissement, sigle, responsable et sa **fonction** en liste, téléphone, e-mail, lieu, adresse, mot de passe) → Code → Documents (au moins un **accord de création** et un **accord d'ouverture**, chacun avec autorité, numéro, dates et document ; NIU et son certificat) → l'école entre dans son espace pro. Boutons : « Recevoir le code », « Vérifier », « Créer mon compte ».
+Profil « École » (pas « École / IPES ») → Infos (**type d'établissement**, dans une **liste déroulante** avec la description du type dessous : IPES, CFP, Centre linguistique, Auto-école, Autre établissement ; nom de l'établissement, sigle, responsable et sa **fonction** en liste, téléphone, e-mail, lieu, adresse, mot de passe) → Code → Documents (au moins un **accord de création** et un **accord d'ouverture**, chacun avec autorité, numéro, dates et document ; NIU et son certificat) → l'école entre dans son espace pro. Boutons : « Recevoir le code », « Vérifier », « Créer mon compte ».
 
 ## Fiche publique d'un établissement
 - Onglets : **Aperçu** · **Formations** · **Informations** · **Avis** · **Galerie**.
@@ -30,6 +30,14 @@ L'école voit sa fiche et ses formations **comme un visiteur**, avec le bandeau 
 - Boutons : « Annuler » et « Enregistrer et continuer » ; **pas de brouillon, pas d'« Aperçu », pas de statut**.
 - « Gérer les formations » : Voir, Dupliquer (formulaire prérempli, rien d'enregistré avant « Enregistrer »), Supprimer ; recherche, filière, tri, pagination.
 - Un élément de la nomenclature **désactivé** par l'admin n'est plus proposé.
+
+## Centre linguistique (demande du 2026-12-05)
+Un **type d'école** à part entière (`Centre linguistique`, adresse `/ecoles/centres-linguistiques`, pilule « Centres linguistiques »), comme une auto-école : même table, même espace pro, même compte (rôle `autre`), compté dans le total « Écoles » de l'admin, avec sa puce dans Utilisateurs › Écoles. Ses formations sont des **cours de langue**.
+- **« Créer un cours »** (même page que « Créer une formation », adaptée) : langue enseignée (liste des langues de l'admin), intitulé libre, **niveaux CECRL** de départ et visé (A1 Débutant à C2 Maîtrise), attestation délivrée (« Attestation de fin de formation », « Certificat de niveau (CECRL) »), **examens préparés** (TOEIC, TOEFL, IELTS, Cambridge English, DELF, DALF, TCF, TCF Canada, TCF Québec, TEF Canada, Goethe-Zertifikat, DELE, HSK), durée (1 à 12 mois), volume horaire, date limite, début des cours, horaires (Jour, Soir), **formules** (intensif, extensif, week-end, cours particuliers, en entreprise), **mode d'enseignement** (présentiel, en ligne, les deux), **public** (enfants, adolescents, étudiants, adultes, professionnels), **test de niveau gratuit** ; présentation, objectifs, admission, programme ; **pas de débouchés**. Listes : `shared/utils/coursLangue.ts` ; libellés : `common`, `coursLangue`.
+- **Fiche** : onglet « Cours (n) », « Langues enseignées », chiffres clés Cours, Langues, Attestations ; filtres de la liste « Langue » et « Attestation ».
+- **Page d'un cours** : langue, niveaux (« B1 → C1 »), durée et volume horaire, début ; attestation, horaires, formules, mode, public, examens préparés, test de niveau ; onglets Détails · Programme · Conditions d'admission ; « Autres cours du centre ».
+- **Espace pro** (`proNavCentre`) : Tableau de bord · **Profil du centre** · **Cours de langue** (Gérer les cours, Créer un cours) · Contenus et informations · Statistiques · Mes favoris · Paramètres ; tableau de bord en « Cours » et « Langues », sans « Débouchés ».
+- Pas de prix, comme toute formation.
 
 ## Auto-école
 - Fiche : **Aperçu** · **Formations & Permis** · **Tarifs** · **Planning** · **Galerie** · **Avis** ; « Contact & accès » et « Pourquoi nous choisir ? » à droite. Elle montre tout ce que le profil enregistre (présentation, informations clés, site, second téléphone, WhatsApp, plan d'accès).

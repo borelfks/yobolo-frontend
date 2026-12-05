@@ -74,7 +74,7 @@ export function OngletAudience({ periode }: { periode: Periode }) {
   )
 }
 
-const TYPES = { IPES: 'ipes', CFP: 'cfp', Autre: 'autres', 'Auto-école': 'autoEcoles' } as const
+const TYPES = { IPES: 'ipes', CFP: 'cfp', 'Centre linguistique': 'linguistiques', Autre: 'autres', 'Auto-école': 'autoEcoles' } as const
 const estType = (nom: string): nom is keyof typeof TYPES => nom in TYPES
 
 /** Onglet École : établissements, formations, vues des fiches, notes. */

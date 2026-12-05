@@ -22,7 +22,7 @@ export type EtatProfil = {
   prochaine?: EtapeProfil
 }
 
-type Contenu = { ecole: Etablissement; medias: number; documents: number; faq: number }
+type Contenu = { ecole: Etablissement; medias: number; documents: number; faq: number; /** Un centre linguistique : ses cours n'ont pas de débouchés. */ centre?: boolean }
 
 const rempli = (x?: string) => !!x && x.trim() !== ''
 
@@ -31,7 +31,7 @@ const rempli = (x?: string) => !!x && x.trim() !== ''
  * de fausses données) : chaque étape du profil et chaque information à gérer
  * est faite ou non selon sa fiche, ses formations, ses contenus et ses photos.
  */
-export function etatDuProfil({ ecole, medias, documents, faq }: Contenu): EtatProfil {
+export function etatDuProfil({ ecole, medias, documents, faq, centre = false }: Contenu): EtatProfil {
   const contact = contactRempli(ecole)
   const etapes: Record<(typeof ETAPES_PROFIL)[number], boolean> = {
     profile: rempli(ecole.description) && contact,
@@ -47,7 +47,7 @@ export function etatDuProfil({ ecole, medias, documents, faq }: Contenu): EtatPr
     careers: ecole.formations > 0,
     contact,
   }
-  return etat(ETAPES_PROFIL, etapes, INFOS_A_GERER, infos)
+  return etat(ETAPES_PROFIL, etapes, centre ? INFOS_A_GERER.filter((i) => i !== 'careers') : INFOS_A_GERER, infos)
 }
 
 /**
@@ -86,5 +86,5 @@ function etat<E extends EtapeProfil, I extends InfoAGerer>(ordreEtapes: readonly
 }
 
 /** Les actions rapides du tableau de bord et leur icône. */
-export const ICONES_RAPIDES = { creer: Plus, session: CalendarPlus, tarifs: Tags, medias: ImagePlus, avis: MessageCircle, infos: Pencil, actu: Megaphone, stats: BarChart3 } satisfies Record<string, LucideIcon>
+export const ICONES_RAPIDES = { creer: Plus, creerCours: Plus, session: CalendarPlus, tarifs: Tags, medias: ImagePlus, avis: MessageCircle, infos: Pencil, actu: Megaphone, stats: BarChart3 } satisfies Record<string, LucideIcon>
 export type ActionRapide = keyof typeof ICONES_RAPIDES

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { CircleCheck, Download, Layers, Search, X } from 'lucide-react'
+import { CircleCheck, Download, Languages, Layers, Search, X } from 'lucide-react'
 import { useAccords, useActualites, useDocuments, useFaq, useFichiers, useMedias, useRubriquesGalerie } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
@@ -22,6 +22,7 @@ import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resulta
 import { TuileAlbum, TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { prochaineRentree, principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
+import { estCentreLinguistique } from '@/modules/ecole/etablissements/schoolTypes'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
 import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { parseISO, startOfDay } from 'date-fns'
@@ -112,6 +113,8 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
   const aActualite = useActualites(e.id).some((a) => a.statut === 'Publiée')
   const [vue, setVue] = useState<number | null>(null)
   const principales = principalesFilieres(formations)
+  // Un centre linguistique : des cours, des langues, des attestations.
+  const centre = estCentreLinguistique(e.type)
   const atouts = (e.atouts ?? []).filter((a) => a.trim())
   // Beaucoup de points forts : les 6 premiers, puis « Voir les N autres » (la carte ne s'allonge pas sans fin).
   const [tousLesAtouts, setTousLesAtouts] = useState(false)
@@ -156,9 +159,9 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
       <Carte className="min-w-0">
         <TitreCarte>{t('fiche.apercu.infosCles')}</TitreCarte>
         <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          <LigneCle cle={t('fiche.apercu.cles.formations')} valeur={formations.length} />
-          <LigneCle cle={t('fiche.apercu.cles.filieres')} valeur={principales.length} />
-          <LigneCle cle={t('fiche.apercu.cles.diplomes')} valeur={diplomes.join(', ') || '—'} />
+          <LigneCle cle={centre ? t('fiche.apercu.cles.nbCours') : t('fiche.apercu.cles.formations')} valeur={formations.length} />
+          <LigneCle cle={centre ? t('fiche.apercu.cles.langues') : t('fiche.apercu.cles.filieres')} valeur={principales.length} />
+          <LigneCle cle={centre ? t('fiche.apercu.cles.attestations') : t('fiche.apercu.cles.diplomes')} valeur={diplomes.join(', ') || '—'} />
           <LigneCle cle={t('fiche.apercu.cles.cours')} valeur={cours(formations)} />
           <LigneCle cle={t('fiche.apercu.cles.localisation')} valeur={`${e.ville} – ${e.quartier}`} />
         </dl>
@@ -166,7 +169,7 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
       {principales.length > 0 && (
         <Carte>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <TitreCarte>{t('fiche.apercu.principales')}</TitreCarte>
+            <TitreCarte>{centre ? t('fiche.apercu.principalesLangues') : t('fiche.apercu.principales')}</TitreCarte>
             <Lien to={ongletFormations} className="text-meta font-bold text-primary no-underline hover:underline">
               {t('fiche.apercu.voirPlus')}
             </Lien>
@@ -174,7 +177,7 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(120px,1fr))]">
             {principales.map((f) => (
               <Lien key={f} to={ongletFormations} className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-md bg-muted px-2 py-3.5 text-center text-meta font-bold [overflow-wrap:anywhere] text-foreground no-underline hover:bg-accent hover:text-primary">
-                <Layers className="size-6 text-primary" aria-hidden />
+                {centre ? <Languages className="size-6 text-primary" aria-hidden /> : <Layers className="size-6 text-primary" aria-hidden />}
                 {f}
               </Lien>
             ))}
@@ -196,7 +199,7 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
 type Cours = 'tous' | 'Jour' | 'Soir'
 
 /** Onglet « Formations » : recherche, puces Diplôme et Cours, tri, la liste vers le détail de chaque formation. */
-export function FormationsEtablissement({ formations }: { formations: Formation[] }) {
+export function FormationsEtablissement({ formations, centre = false }: { formations: Formation[]; /** Un centre linguistique : « Nos cours ». */ centre?: boolean }) {
   const { t } = useTranslation('schools')
   const [q, setQ] = useState('')
   const [diplome, setDiplome] = useState('tous')
@@ -209,7 +212,7 @@ export function FormationsEtablissement({ formations }: { formations: Formation[
   return (
     <Carte>
       <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <TitreCarte>{t('fiche.formations.titre', { n: formations.length })}</TitreCarte>
+        <TitreCarte>{centre ? t('fiche.formations.titreCours', { n: formations.length }) : t('fiche.formations.titre', { n: formations.length })}</TitreCarte>
         <MenuTri
           valeur={tri}
           onChange={setTri}
@@ -344,7 +347,7 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
               {e.anneeCreation && <LigneInfo cle={t('ecoleProfil.informations.creation')} valeur={e.anneeCreation} />}
               {diplomes && <LigneInfo cle={t('ecoleProfil.informations.diplomes')} valeur={diplomes} />}
               {formations.length > 0 && <LigneInfo cle={t('ecoleProfil.informations.cours')} valeur={cours(formations)} />}
-              <LigneInfo cle={t('ecoleProfil.informations.formations')} valeur={t('vignette.formations', { count: formations.length })} />
+              {estCentreLinguistique(e.type) ? <LigneInfo cle={t('ecoleProfil.informations.coursLangue')} valeur={t('vignette.cours', { count: formations.length })} /> : <LigneInfo cle={t('ecoleProfil.informations.formations')} valeur={t('vignette.formations', { count: formations.length })} />}
             </dl>
           </>,
         )}

@@ -8,7 +8,7 @@ import { sansAccent, type OngletListe } from '@/modules/admin/referentiels/refer
 import { CODES_PERMIS, type ElementReferentiel } from '@/modules/admin/referentiels/listes/hooks/useReferentiel'
 import { Conseil } from '@/shared/blocs/Formulaire'
 
-const TYPES: TypeSlug[] = ['ipes', 'cfp', 'autres']
+const TYPES: TypeSlug[] = ['ipes', 'cfp', 'centres-linguistiques', 'autres']
 
 export type ValeursElement = { nom: string; types: TypeSlug[]; code?: PermisCode }
 

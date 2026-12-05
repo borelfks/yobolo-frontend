@@ -54,7 +54,7 @@ export function AutresEtablissements({ type, autres, total }: { type: TypeSlug; 
           <span className="flex min-w-0 flex-col gap-0.5">
             <b className="text-sm leading-[1.3] group-hover:text-primary group-hover:underline">{x.nom}</b>
             <span className="text-xs text-muted-foreground">
-              {x.ville}, {x.quartier} · {t('vignette.formations', { count: x.formations.length })}
+              {x.ville}, {x.quartier} · {x.genre === 'centres-linguistiques' ? t('vignette.cours', { count: x.formations.length }) : t('vignette.formations', { count: x.formations.length })}
             </span>
           </span>
         </Lien>

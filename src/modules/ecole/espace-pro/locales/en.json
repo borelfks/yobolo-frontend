@@ -69,7 +69,9 @@
       "permis": "Licences offered",
       "sessions": "Upcoming sessions",
       "prochaine": "Next: {{date}}",
-      "sansSession": "No session planned"
+      "sansSession": "No session planned",
+      "cours": "Courses",
+      "langues": "Languages"
     },
     "aFaire": {
       "avis": {
@@ -107,7 +109,8 @@
         "optimisation": "Optimisation",
         "permis": "Licences & prices",
         "planning": "Schedule"
-      }
+      },
+      "cours": "Courses"
     },
     "infos": {
       "titre": "Information to manage",
@@ -161,7 +164,10 @@
       "permis_one": "{{count}} licence",
       "permis_other": "{{count}} licences",
       "listePermis": "Licences {{liste}}",
-      "session": "Next session on {{date}}"
+      "session": "Next session on {{date}}",
+      "cours_one": "{{count}} course",
+      "cours_other": "{{count}} courses",
+      "debut": "Starts on {{date}}"
     },
     "rapides": {
       "creer": "Create a programme",
@@ -171,10 +177,13 @@
       "actu": "Publish a news item",
       "stats": "View statistics",
       "session": "Add a session",
-      "tarifs": "Update prices"
+      "tarifs": "Update prices",
+      "creerCours": "Create a course"
     },
     "sousTitreAutoEcole": "Manage and update all your driving school’s information on YIBOLO.",
-    "ajouterSession": "+ Add a session"
+    "ajouterSession": "+ Add a session",
+    "sousTitreCentre": "Manage and update your language centre’s courses and information on YIBOLO.",
+    "creerCours": "+ Create a course"
   },
   "profil": {
     "titre": "Institution profile",
@@ -209,6 +218,7 @@
       "types": {
         "ipes": "IPES (Private Higher Education Institute)",
         "cfp": "CFP (Vocational Training Centre)",
+        "linguistique": "Language centre (language courses)",
         "autre": "Other training institution"
       },
       "annee": "Year founded",
@@ -351,7 +361,9 @@
         "retire": "Presentation photo or video removed.",
         "tropLourd": "File too large: 2 MB for an image, 3 MB for a video."
       }
-    }
+    },
+    "titreCentre": "Language centre profile",
+    "sousTitreCentre": "Fill in and update your language centre’s information."
   },
   "formations": {
     "miette": "Programmes",
@@ -404,6 +416,21 @@
       "precedenteAria": "Previous page",
       "suivanteAria": "Next page",
       "page": "Page {{n}}"
+    },
+    "cours": {
+      "miette": "Language courses",
+      "titre": "Manage courses",
+      "sousTitre": "View, edit and follow all your centre’s language courses.",
+      "creer": "+ Create a course",
+      "vide": {
+        "titre": "No course yet",
+        "texte": "Create your first course: it is published as soon as it is saved."
+      },
+      "recherche": "Search for a course...",
+      "rechercheAria": "Search for a course",
+      "langue": "Language",
+      "langueToutes": "Language: All",
+      "langueValeur": "Language: {{langue}}"
     }
   },
   "creer": {
@@ -556,6 +583,58 @@
       "retirer": "Remove step {{n}}",
       "ajouter": "Add a step",
       "exemple": "E.g. Chief accountant"
+    },
+    "cours": {
+      "titre": "Create a course",
+      "titreModifier": "Edit the course",
+      "sousTitre": "Describe your language course: it is published on your page straight away.",
+      "sousTitreModifier": "Update your course: the public page changes straight away.",
+      "miette": "Language courses",
+      "nom": {
+        "label": "Your course will be shown like this",
+        "vide": "Choose the language and write the course title."
+      },
+      "blocs": {
+        "general": "The course",
+        "organisation": "Course organisation",
+        "description": "About the course"
+      },
+      "champs": {
+        "langue": "Language taught",
+        "intitule": "Course title",
+        "intituleExemple": "E.g. General English, TCF Canada preparation",
+        "niveauDepart": "Starting level",
+        "niveauVise": "Target level",
+        "niveauxAide": "Common European Framework of Reference (CEFR) levels, from A1 (beginner) to C2 (proficiency).",
+        "certification": "Certificate awarded",
+        "examens": "Exams prepared",
+        "examensAide": "Learners see at once whether the course prepares them for the exam they want.",
+        "aucunExamen": "No exam",
+        "volume": "Total hours",
+        "volumeExemple": "E.g. 120",
+        "debut": "Course start",
+        "horaires": "Times",
+        "formules": "Formats",
+        "modalite": "Teaching mode",
+        "publics": "Audience",
+        "testNiveau": "Free placement test on enrolment"
+      },
+      "apercu": {
+        "certification": "Certificate",
+        "langue": "Language",
+        "niveaux": "Levels",
+        "sansNom": "Untitled course",
+        "titre": "Course preview"
+      },
+      "erreurs": {
+        "certification": "Choose the certificate awarded.",
+        "langue": "Choose the language taught.",
+        "intitule": "Write the course title.",
+        "niveauxManquants": "Choose the starting and target levels.",
+        "niveaux": "The target level must be at least the starting level."
+      },
+      "publie": "The course is saved and published.",
+      "bonASavoir": "The course is published as soon as you save it."
     }
   },
   "contenus": {

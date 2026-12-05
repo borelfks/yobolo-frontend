@@ -12,6 +12,7 @@ import { ROUTES } from '@/shared/utils/routes'
 const RANGEES: { genre: GenreEcole; lien: string }[] = [
   { genre: 'ipes', lien: ROUTES.schoolType('ipes') },
   { genre: 'cfp', lien: ROUTES.schoolType('cfp') },
+  { genre: 'centres-linguistiques', lien: ROUTES.schoolType('centres-linguistiques') },
   { genre: 'autres', lien: ROUTES.schoolType('autres') },
   { genre: 'auto', lien: ROUTES.drivingSchools },
 ]

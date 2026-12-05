@@ -75,7 +75,7 @@ Les comptes sont dans la base (table `comptes`). Mot de passe des comptes de dé
 | `jean.dupont@exemple.cm` | Personne physique (Jean Dupont) | accueil connecté, avis, favoris, Emploi (profil professionnel validé, candidatures), profil, paramètres |
 | `contact@ipc.cm` | École – IPES (IPC Yaoundé) | espace professionnel complet ; offres d'emploi en lecture |
 | `contact@cfp-btp.cm` | École – CFP (CFP du BTP) | même espace, pour un CFP |
-| `contact@langues.cm` | École – Autre (Centre Linguistique) | même espace, pour un « Autre » établissement |
+| `contact@langues.cm` | Centre linguistique (Centre de Langues Global) | même espace, adapté : « Cours de langue », « Profil du centre » |
 | `contact@conduiteplus.cm` | Auto-école (Conduite Plus) | espace d'une auto-école : permis & tarifs, planning |
 | `contact@scd.cm` | Entreprise validée (SCD) | espace entreprise : offres, candidatures, talents |
 | `contact@agrisud.cm` | Entreprise en attente (AgriSud Cameroun) | ne publie pas tant que YIBOLO ne l'a pas validée |

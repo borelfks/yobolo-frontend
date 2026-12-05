@@ -63,6 +63,7 @@
 | Préinscription / Préinscrire | Pre-registration / Pre-register |
 | Auto-école · Permis · Inscription (auto-école) | Driving school · Licence · Enrolment |
 | Apprentissage · Date limite | Apprenticeship · Closing date |
+| Centre linguistique · Cours de langue · CECRL | Language centre · Language course · CEFR |
 | Pièces à fournir · Agréée | Required documents · Approved |
 | Avis · Favoris | Reviews · Favourites |
 | Aperçu · Galerie · Tarifs · Planning | Overview · Gallery · Prices · Schedule |

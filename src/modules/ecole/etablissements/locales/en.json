@@ -274,7 +274,8 @@
       },
       "formations": "Programmes",
       "admissionNote": "Each programme gives its own requirements on its page.",
-      "creation": "Year founded"
+      "creation": "Year founded",
+      "coursLangue": "Language courses"
     },
     "avis": {
       "filters": {
@@ -350,7 +351,23 @@
       "career": "Career progression",
       "careerIntro": "Opportunities to progress to positions of responsibility:"
     },
-    "vide": "Not yet provided by the institution."
+    "vide": "Not yet provided by the institution.",
+    "cours": {
+      "langue": "Language",
+      "niveaux": "Levels (CEFR)",
+      "dureeHeures": "{{duree}} · {{heures}} hrs",
+      "debut": "Course start",
+      "attestation": "Certificate",
+      "horaires": "Times",
+      "formules": "Formats",
+      "modalite": "Teaching mode",
+      "publics": "Audience",
+      "examens": "Exams prepared",
+      "testNiveau": "Free placement test on enrolment",
+      "presentation": "About the course",
+      "debutLe": "Starts on {{date}}",
+      "autres": "Other courses at the centre"
+    }
   },
   "preinscription": {
     "sent": {
@@ -507,6 +524,7 @@
     "genresCourts": {
       "ipes": "IPES",
       "cfp": "CFP",
+      "centres-linguistiques": "Language centres",
       "autres": "Others"
     }
   },
@@ -516,7 +534,9 @@
     "permis": "Licences {{codes}}",
     "rentreeLe": "Intake on {{date}}",
     "rentreeChaqueMois": "Intake every month",
-    "depuis": "Since {{annee}}"
+    "depuis": "Since {{annee}}",
+    "cours_one": "{{count}} course",
+    "cours_other": "{{count}} courses"
   },
   "ecole": {
     "recherche": "Institution or programme",
@@ -524,6 +544,7 @@
     "titres": {
       "ipes": "IPES",
       "cfp": "CFP",
+      "centres-linguistiques": "Language centres",
       "autres": "Other institutions",
       "auto": "Driving schools"
     },
@@ -538,6 +559,8 @@
       "ipes_other": "See the {{count}} IPES",
       "cfp_one": "See the CFP",
       "cfp_other": "See the {{count}} CFP",
+      "centres-linguistiques_one": "See the language centre",
+      "centres-linguistiques_other": "See the {{count}} language centres",
       "autres_one": "See the other institution",
       "autres_other": "See the {{count}} other institutions",
       "auto_one": "See the driving school",
@@ -577,24 +600,29 @@
     "genres": {
       "ipes": "IPES ({{n}})",
       "cfp": "CFP ({{n}})",
+      "centres-linguistiques": "Language centres ({{n}})",
       "autres": "Others ({{n}})",
       "auto": "Driving schools ({{n}})"
     },
     "titres": {
       "ipes": "IPES",
       "cfp": "CFP",
+      "centres-linguistiques": "Language centres",
       "autres": "Other institutions"
     },
     "intros": {
       "ipes": "Private higher education institutes: BTS, bachelor’s and master’s degrees.",
       "cfp": "Vocational training centres: a trade in a few months.",
-      "autres": "Languages, IT, sewing: courses for everyone."
+      "centres-linguistiques": "English, French, German…: language courses for every level (A1 to C2) and preparation for TOEIC, TCF, IELTS or DELF.",
+      "autres": "IT, sewing, hairdressing: training for everyone."
     },
     "filtres": {
       "ville": "City",
       "diplome": "Diploma",
       "domaine": "Field",
-      "cours": "Classes"
+      "cours": "Classes",
+      "langue": "Language",
+      "attestation": "Certificate"
     },
     "chercher": {
       "ville": "Search for a city",
@@ -626,7 +654,8 @@
       "formations": "Programmes ({{n}})",
       "informations": "Information",
       "avis": "Reviews ({{n}})",
-      "galerie": "Gallery"
+      "galerie": "Gallery",
+      "cours": "Courses ({{n}})"
     },
     "logoAlt": "{{nom}} logo",
     "contacter": "Contact",
@@ -644,7 +673,10 @@
         "filieres": "Fields of study",
         "diplomes": "Diplomas",
         "cours": "Classes",
-        "localisation": "Location"
+        "localisation": "Location",
+        "nbCours": "Courses",
+        "langues": "Languages",
+        "attestations": "Certificates"
       },
       "principales": "Our main fields of study",
       "actualite": "News",
@@ -652,7 +684,8 @@
       "voirPlus": "See more",
       "atoutsPlus_one": "See the other strength",
       "atoutsPlus_other": "See the {{count}} other strengths",
-      "atoutsMoins": "See less"
+      "atoutsMoins": "See less",
+      "principalesLangues": "Languages taught"
     },
     "formations": {
       "titre": "Our programmes ({{n}})",
@@ -663,7 +696,8 @@
       "cours": "Classes",
       "tous": "All",
       "voir": "See the details →",
-      "aucune": "No programme matches these filters."
+      "aucune": "No programme matches these filters.",
+      "titreCours": "Our courses ({{n}})"
     },
     "infos": {
       "sommaire": "Sections"
@@ -693,6 +727,7 @@
       "autres": {
         "ipes": "Other IPES",
         "cfp": "Other CFP",
+        "centres-linguistiques": "Other language centres",
         "autres": "Other institutions"
       },
       "voirListe": {
@@ -700,6 +735,8 @@
         "ipes_other": "See the {{count}} IPES →",
         "cfp_one": "See the CFP →",
         "cfp_other": "See the {{count}} CFP →",
+        "centres-linguistiques_one": "See the centre →",
+        "centres-linguistiques_other": "See the {{count}} centres →",
         "autres_one": "See the institution →",
         "autres_other": "See the {{count}} institutions →"
       }

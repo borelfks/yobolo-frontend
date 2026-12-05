@@ -46,7 +46,7 @@ export function sousCles(prefixe: string, valeurs: Valeurs): Valeurs {
 
 /* --- Profil de l'établissement -------------------------------------------- */
 
-const TYPES: TypeEcole[] = ['IPES', 'CFP', 'Auto-école', 'Autre']
+const TYPES: TypeEcole[] = ['IPES', 'CFP', 'Centre linguistique', 'Auto-école', 'Autre']
 
 /** Les points forts gardés dans le formulaire du profil (texte JSON d'une liste) ; une valeur illisible donne une liste vide. */
 export function lireAtouts(texte: string): string[] {

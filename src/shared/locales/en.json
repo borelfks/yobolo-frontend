@@ -506,5 +506,35 @@
     "plusTard": "Later",
     "envoyee": "Request sent: the YIBOLO team will contact you.",
     "message": "We don’t have a website and would like YIBOLO to build one for us."
+  },
+  "coursLangue": {
+    "niveau": "{{niveau}} – {{nom}}",
+    "niveaux": {
+      "A1": "Beginner",
+      "A2": "Elementary",
+      "B1": "Intermediate",
+      "B2": "Upper intermediate",
+      "C1": "Advanced",
+      "C2": "Proficiency"
+    },
+    "formules": {
+      "intensif": "Intensive",
+      "extensif": "Part-time",
+      "weekend": "Weekend",
+      "particulier": "Private lessons",
+      "entreprise": "In-company"
+    },
+    "modalites": {
+      "presentiel": "In person",
+      "enLigne": "Online",
+      "hybride": "In person and online"
+    },
+    "publics": {
+      "enfants": "Children",
+      "adolescents": "Teenagers",
+      "etudiants": "Students",
+      "adultes": "Adults",
+      "professionnels": "Professionals"
+    }
   }
 }

@@ -174,9 +174,13 @@
         "nom": "CFP",
         "desc": "Vocational training: CQP, DQP"
       },
+      "linguistique": {
+        "nom": "Language centre",
+        "desc": "Language courses: English, French, German… preparation for TOEIC, TCF, IELTS, DELF"
+      },
       "autres": {
         "nom": "Other institution",
-        "desc": "Languages, IT, sewing…"
+        "desc": "IT, sewing, hairdressing…"
       },
       "auto": {
         "nom": "Driving school",

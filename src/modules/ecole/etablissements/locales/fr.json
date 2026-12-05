@@ -274,7 +274,8 @@
       },
       "formations": "Formations",
       "admissionNote": "Chaque formation précise ses propres conditions sur sa page.",
-      "creation": "Année de création"
+      "creation": "Année de création",
+      "coursLangue": "Cours de langue"
     },
     "avis": {
       "filters": {
@@ -350,7 +351,23 @@
       "career": "Évolution de carrière",
       "careerIntro": "Des perspectives d’évolution vers des postes à responsabilités :"
     },
-    "vide": "Pas encore renseigné par l’établissement."
+    "vide": "Pas encore renseigné par l’établissement.",
+    "cours": {
+      "langue": "Langue",
+      "niveaux": "Niveaux (CECRL)",
+      "dureeHeures": "{{duree}} · {{heures}} h",
+      "debut": "Début des cours",
+      "attestation": "Attestation",
+      "horaires": "Horaires",
+      "formules": "Formules",
+      "modalite": "Mode d’enseignement",
+      "publics": "Public",
+      "examens": "Examens préparés",
+      "testNiveau": "Test de niveau gratuit à l’inscription",
+      "presentation": "Présentation du cours",
+      "debutLe": "Début le {{date}}",
+      "autres": "Autres cours du centre"
+    }
   },
   "preinscription": {
     "sent": {
@@ -507,6 +524,7 @@
     "genresCourts": {
       "ipes": "IPES",
       "cfp": "CFP",
+      "centres-linguistiques": "Centres linguistiques",
       "autres": "Autres"
     }
   },
@@ -516,7 +534,9 @@
     "permis": "Permis {{codes}}",
     "rentreeLe": "Rentrée le {{date}}",
     "rentreeChaqueMois": "Rentrée chaque mois",
-    "depuis": "Depuis {{annee}}"
+    "depuis": "Depuis {{annee}}",
+    "cours_one": "{{count}} cours",
+    "cours_other": "{{count}} cours"
   },
   "ecole": {
     "recherche": "Établissement ou formation",
@@ -524,6 +544,7 @@
     "titres": {
       "ipes": "IPES",
       "cfp": "CFP",
+      "centres-linguistiques": "Centres linguistiques",
       "autres": "Autres établissements",
       "auto": "Auto-écoles"
     },
@@ -538,6 +559,8 @@
       "ipes_other": "Voir les {{count}} IPES",
       "cfp_one": "Voir le CFP",
       "cfp_other": "Voir les {{count}} CFP",
+      "centres-linguistiques_one": "Voir le centre linguistique",
+      "centres-linguistiques_other": "Voir les {{count}} centres linguistiques",
       "autres_one": "Voir l’autre établissement",
       "autres_other": "Voir les {{count}} autres établissements",
       "auto_one": "Voir l’auto-école",
@@ -577,24 +600,29 @@
     "genres": {
       "ipes": "IPES ({{n}})",
       "cfp": "CFP ({{n}})",
+      "centres-linguistiques": "Centres linguistiques ({{n}})",
       "autres": "Autres ({{n}})",
       "auto": "Auto-écoles ({{n}})"
     },
     "titres": {
       "ipes": "IPES",
       "cfp": "CFP",
+      "centres-linguistiques": "Centres linguistiques",
       "autres": "Autres établissements"
     },
     "intros": {
       "ipes": "Instituts privés d’enseignement supérieur : BTS, licence et master.",
       "cfp": "Centres de formation professionnelle : un métier en quelques mois.",
-      "autres": "Langues, informatique, couture : des cours pour tous."
+      "centres-linguistiques": "Anglais, français, allemand… : des cours de langue pour tous les niveaux (A1 à C2) et la préparation au TOEIC, TCF, IELTS ou DELF.",
+      "autres": "Informatique, couture, coiffure : des formations pour tous."
     },
     "filtres": {
       "ville": "Ville",
       "diplome": "Diplôme",
       "domaine": "Domaine",
-      "cours": "Cours"
+      "cours": "Cours",
+      "langue": "Langue",
+      "attestation": "Attestation"
     },
     "chercher": {
       "ville": "Chercher une ville",
@@ -626,7 +654,8 @@
       "formations": "Formations ({{n}})",
       "informations": "Informations",
       "avis": "Avis ({{n}})",
-      "galerie": "Galerie"
+      "galerie": "Galerie",
+      "cours": "Cours ({{n}})"
     },
     "logoAlt": "Logo de {{nom}}",
     "contacter": "Contacter",
@@ -644,7 +673,10 @@
         "filieres": "Filières",
         "diplomes": "Diplômes",
         "cours": "Cours",
-        "localisation": "Localisation"
+        "localisation": "Localisation",
+        "nbCours": "Cours",
+        "langues": "Langues",
+        "attestations": "Attestations"
       },
       "principales": "Nos principales filières",
       "actualite": "Actualité",
@@ -652,7 +684,8 @@
       "voirPlus": "Voir plus",
       "atoutsPlus_one": "Voir l’autre point fort",
       "atoutsPlus_other": "Voir les {{count}} autres points forts",
-      "atoutsMoins": "Voir moins"
+      "atoutsMoins": "Voir moins",
+      "principalesLangues": "Langues enseignées"
     },
     "formations": {
       "titre": "Nos formations ({{n}})",
@@ -663,7 +696,8 @@
       "cours": "Cours",
       "tous": "Tous",
       "voir": "Voir les détails →",
-      "aucune": "Aucune formation ne correspond à ces filtres."
+      "aucune": "Aucune formation ne correspond à ces filtres.",
+      "titreCours": "Nos cours ({{n}})"
     },
     "infos": {
       "sommaire": "Rubriques"
@@ -693,6 +727,7 @@
       "autres": {
         "ipes": "Autres IPES",
         "cfp": "Autres CFP",
+        "centres-linguistiques": "Autres centres linguistiques",
         "autres": "Autres établissements"
       },
       "voirListe": {
@@ -700,6 +735,8 @@
         "ipes_other": "Voir les {{count}} IPES →",
         "cfp_one": "Voir le CFP →",
         "cfp_other": "Voir les {{count}} CFP →",
+        "centres-linguistiques_one": "Voir le centre →",
+        "centres-linguistiques_other": "Voir les {{count}} centres →",
         "autres_one": "Voir l’établissement →",
         "autres_other": "Voir les {{count}} établissements →"
       }

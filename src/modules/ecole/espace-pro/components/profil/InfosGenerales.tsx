@@ -16,6 +16,7 @@ import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/use
 const TYPES = [
   { value: 'IPES', cle: 'ipes' },
   { value: 'CFP', cle: 'cfp' },
+  { value: 'Centre linguistique', cle: 'linguistique' },
   { value: 'Autre', cle: 'autre' },
 ] as const
 

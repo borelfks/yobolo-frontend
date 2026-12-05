@@ -21,7 +21,7 @@ Les listes de liens des cadres sont dans `navConfig.ts`, avec des **clés de tra
 ## Adresses (`src/shared/utils/routes.ts`)
 - **Toutes** les adresses viennent de `ROUTES` (liens) et `ROUTE_PATTERNS` (table des routes). Jamais d'adresse écrite à la main, jamais de `#` seul, jamais de lien mort.
 - Les adresses sont **en français** et **ne se traduisent pas** :
-  - univers École : `/ecoles`, `/ecoles/:type` (`ipes`, `cfp`, `autres`), `/ecoles/:type/etablissement/:id/:onglet?`, `/ecoles/formations/:id/:onglet?` ;
+  - univers École : `/ecoles`, `/ecoles/:type` (`ipes`, `cfp`, `centres-linguistiques`, `autres`), `/ecoles/:type/etablissement/:id/:onglet?`, `/ecoles/formations/:id/:onglet?` ;
   - auto-écoles : `/ecoles/auto-ecoles`, `/ecoles/auto-ecoles/:id/:onglet?` (`formations`, `tarifs`, `planning`, `galerie`, `avis`), `/ecoles/auto-ecoles/:id/permis/:code/:onglet?` (`programme`, `conditions`, `tarifs`, `planning`) ;
   - compte de la personne : `/accueil` (fil : `?vue=enregistres`, `?domaine=`, `?sujet=`, `?q=`), `/accueil/publications/:id`, `/favoris` (`?type=offres`), `/notifications`, `/profil`, `/profil-professionnel/:onglet?` (`parcours`), `/candidatures` (`?statut=`), `/parametres` ;
   - Emploi d'une personne : `/emploi` (offres ; `?contrat=`, filtres, `?q=`, `?tri=`), `/emploi/offres/:id` (une seule page : détails puis profil recherché ; l'ancien onglet `/profil` y ramène) ; une entreprise y est menée à son espace ; une école lit les offres (liste et fiche, favori, Partager, sans Postuler), et voit « Bientôt » sur les candidatures et le profil professionnel (`GardeEmploi ecoles`) ;

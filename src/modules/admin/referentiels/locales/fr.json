@@ -101,6 +101,7 @@
       "typesNoms": {
         "ipes": "IPES",
         "cfp": "CFP",
+        "centres-linguistiques": "Centres linguistiques",
         "autres": "Autres"
       },
       "categorie": "Catégorie",

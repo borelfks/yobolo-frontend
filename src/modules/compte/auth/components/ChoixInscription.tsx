@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, Briefcase, Building2, GraduationCap, UserRound, type LucideIcon } from 'lucide-react'
 import { PROFILS, profilOuvert, TYPES_ETABLISSEMENT, type Profil, type TypeEtablissement } from '@/modules/compte/auth/authInscription'
+import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Lien } from '@/shared/ui/Lien'
@@ -33,25 +34,17 @@ export function ChoixProfil({ valeur, onChange }: { valeur: Profil; onChange: (p
   )
 }
 
-/** Étape « Infos » : le type d'établissement (IPES, CFP, Autre établissement, Auto-école). */
+/**
+ * Étape « Infos » : le type d'établissement (IPES, CFP, Centre linguistique,
+ * Auto-école, Autre établissement), dans une liste déroulante (demande du
+ * 2026-12-05) ; la description du type choisi s'affiche dessous.
+ */
 export function ChoixTypeEtablissement({ valeur, onChange }: { valeur: TypeEtablissement; onChange: (t: TypeEtablissement) => void }) {
   const { t } = useTranslation('auth', { keyPrefix: 'inscription.types' })
   return (
-    <fieldset className="flex flex-col gap-2">
-      <legend className="mb-2 text-sm font-bold text-foreground">
-        {t('legende')} <span className="text-destructive">*</span>
-      </legend>
-      <RadioGroup value={valeur} onValueChange={(v) => onChange(v as TypeEtablissement)} aria-label={t('legende')} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {TYPES_ETABLISSEMENT.map((k) => (
-          <RadioGroupCard key={k} value={k} className="items-start data-[state=checked]:ring-1 data-[state=checked]:ring-primary data-[state=checked]:ring-inset">
-            <span className="flex flex-col gap-0.5">
-              <b className="text-ui">{t(`${k}.nom`)}</b>
-              <span className="text-xs text-muted-foreground">{t(`${k}.desc`)}</span>
-            </span>
-          </RadioGroupCard>
-        ))}
-      </RadioGroup>
-    </fieldset>
+    <Champ id="inscription-type" label={t('legende')} requis aide={t(`${valeur}.desc`)}>
+      <ListeDeroulante id="inscription-type" grand valeur={valeur} onChange={(v) => onChange(v as TypeEtablissement)} options={TYPES_ETABLISSEMENT.map((k) => ({ value: k, label: t(`${k}.nom`) }))} />
+    </Champ>
   )
 }
 

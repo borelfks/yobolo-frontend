@@ -27,7 +27,11 @@
       "profileAutoEcole": "Profil de l’auto-école",
       "permis": "Permis & tarifs",
       "planning": "Planning",
-      "favoris": "Mes favoris"
+      "favoris": "Mes favoris",
+      "profileCentre": "Profil du centre",
+      "trainingsCentre": "Cours de langue",
+      "manageCourses": "Gérer les cours",
+      "newCourse": "Créer un cours"
     },
     "menuMobile": "Menu de l’espace pro",
     "pagePublique": "Voir ma page publique →",
@@ -37,6 +41,7 @@
   "schoolType": {
     "IPES": "IPES",
     "CFP": "CFP",
+    "Centre linguistique": "Centre linguistique",
     "Auto-école": "Auto-école",
     "Autre": "Autre"
   },
@@ -99,7 +104,8 @@
     "offres": "Offres d’emploi",
     "candidatures": "Candidatures",
     "profilPro": "Profil professionnel",
-    "mesCandidatures": "Mes candidatures"
+    "mesCandidatures": "Mes candidatures",
+    "profilCentre": "Profil du centre"
   },
   "pied": {
     "aideLegal": "Aide et légal",

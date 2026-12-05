@@ -76,6 +76,7 @@
     "types": {
       "ipes": "IPES",
       "cfp": "CFP",
+      "linguistiques": "Language centres",
       "autres": "Others",
       "autoEcoles": "Driving schools"
     },

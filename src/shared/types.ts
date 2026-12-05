@@ -3,11 +3,18 @@
  * Les données de démonstration (src/mocks) et les écrans les importent d'ici.
  */
 
-/* --- Écoles (IPES, CFP, Autres) -------------------------------------------- */
+/* --- Écoles (IPES, CFP, Centres linguistiques, Autres) ---------------------- */
 
-export type TypeEcole = 'IPES' | 'CFP' | 'Auto-école' | 'Autre'
+export type TypeEcole = 'IPES' | 'CFP' | 'Centre linguistique' | 'Auto-école' | 'Autre'
 
 export type ModeCours = 'Jour' | 'Soir' | 'Jour & Soir'
+
+/* Cours de langue d'un centre linguistique (demande du 2026-12-05). */
+/** Niveaux du Cadre européen commun de référence pour les langues (CECRL). */
+export type NiveauCecrl = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+export type FormuleCours = 'intensif' | 'extensif' | 'weekend' | 'particulier' | 'entreprise'
+export type ModaliteCours = 'presentiel' | 'enLigne' | 'hybride'
+export type PublicCours = 'enfants' | 'adolescents' | 'etudiants' | 'adultes' | 'professionnels'
 
 export type Etablissement = {
   /** Badge « Établissement vérifié » retiré par l'équipe YIBOLO (accord expiré, document refusé). */
@@ -106,10 +113,23 @@ export type Formation = {
   selection?: string
   /** Pièces à fournir pour l'admission. */
   pieces?: string[]
+  /* Un cours de langue (centre linguistique) : la langue est la filière (`filiere`, `domaine`), l'attestation est `diplome`. */
+  /** Niveaux CECRL : de `niveauDepart` à `niveauVise`. */
+  niveauDepart?: NiveauCecrl
+  niveauVise?: NiveauCecrl
+  /** Examens préparés (TOEIC, TCF, IELTS, DELF…). */
+  examens?: string[]
+  /** Volume horaire total, en heures. */
+  volumeHoraire?: number
+  formules?: FormuleCours[]
+  modalite?: ModaliteCours
+  publics?: PublicCours[]
+  /** Un test de niveau gratuit à l'inscription. */
+  testNiveau?: boolean
 }
 
-/** Les trois types d'école qui partagent le même gabarit (IPES, CFP, Autres). */
-export type TypeSlug = 'ipes' | 'cfp' | 'autres'
+/** Les types d'école qui partagent le même gabarit (IPES, CFP, Centres linguistiques, Autres). */
+export type TypeSlug = 'ipes' | 'cfp' | 'centres-linguistiques' | 'autres'
 
 /** Un avis : `le` est sa date (ISO), affichée « il y a 3 jours », « hier »… au moment où on la lit. */
 export type Avis = { id: string; nom: string; role: string; note: number; le: string; texte: string; utile: number; avatar: string }

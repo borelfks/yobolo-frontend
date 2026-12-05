@@ -17,6 +17,7 @@
 | Établissement | un IPES, un CFP ou un « Autre » |
 | IPES · CFP · Autres | Institut Privé d'Enseignement Supérieur · Centre de Formation Professionnelle · autres établissements |
 | Auto-école (« Auto-Écoles » dans les fils d'Ariane de la maquette) | école de conduite |
+| **Centre linguistique** · Cours de langue · Créer un cours · Profil du centre | école de langues (2026-12-05) ; niveaux du **CECRL** (A1 à C2) |
 | Formation · Filière · Diplôme | cursus · domaine · titre obtenu |
 | Préinscription / **Préinscrire maintenant** | demande de place dans une formation |
 | Inscription / **S'inscrire maintenant** | demande de place pour un permis (auto-école) ; aussi « Créer un compte » |

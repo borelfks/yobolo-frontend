@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { GraduationCap, Search } from 'lucide-react'
 import { formationUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { data } from '@/data'
+import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { ListeDeroulante } from '@/shared/blocs/Formulaire'
@@ -35,15 +36,17 @@ export function Formations() {
 
 function FormationsEtablissement() {
   const { t } = useTranslation('pro', { keyPrefix: 'formations' })
+  // Un centre linguistique : « Gérer les cours ».
+  const centre = useMonEcole().ecole.type === 'Centre linguistique'
   return (
     <div className="flex flex-col gap-2">
       <EntetePro
-        miettes={[{ label: t('miette') }]}
-        titre={t('titre')}
-        sousTitre={t('sousTitre')}
+        miettes={[{ label: centre ? t('cours.miette') : t('miette') }]}
+        titre={centre ? t('cours.titre') : t('titre')}
+        sousTitre={centre ? t('cours.sousTitre') : t('sousTitre')}
         actions={
           <Button asChild>
-            <Lien to={ROUTES.pro.newTraining}>{t('creer')}</Lien>
+            <Lien to={ROUTES.pro.newTraining}>{centre ? t('cours.creer') : t('creer')}</Lien>
           </Button>
         }
       />
@@ -57,6 +60,7 @@ function FormationsEtablissement() {
 function GererFormations() {
   const { t } = useTranslation('pro', { keyPrefix: 'formations' })
   const { t: tp } = useTranslation('pro')
+  const centre = useMonEcole().ecole.type === 'Centre linguistique'
   const navigate = useNavigate()
   const { lignes, fiche } = useFormationsEcole()
   const [q, setQ] = useState('')
@@ -108,12 +112,12 @@ function GererFormations() {
     return (
       <EmptyState
         icone={GraduationCap}
-        titre={t('vide.titre')}
-        texte={t('vide.texte')}
+        titre={centre ? t('cours.vide.titre') : t('vide.titre')}
+        texte={centre ? t('cours.vide.texte') : t('vide.texte')}
         className="max-lg:rounded-none max-lg:border-x-0"
         action={
           <Button asChild>
-            <Lien to={ROUTES.pro.newTraining}>{t('creer')}</Lien>
+            <Lien to={ROUTES.pro.newTraining}>{centre ? t('cours.creer') : t('creer')}</Lien>
           </Button>
         }
       />
@@ -124,10 +128,10 @@ function GererFormations() {
       <div className="flex flex-wrap items-center gap-2.5">
         <label className="relative flex-[1_1_260px]">
           <Search className="pointer-events-none absolute top-1/2 left-3.5 size-[18px] -translate-y-1/2 text-muted-foreground" aria-hidden />
-          <Input value={q} onChange={(e) => (setQ(e.target.value), setPage(1))} placeholder={t('recherche')} aria-label={t('rechercheAria')} className="pl-10" />
+          <Input value={q} onChange={(e) => (setQ(e.target.value), setPage(1))} placeholder={centre ? t('cours.recherche') : t('recherche')} aria-label={centre ? t('cours.rechercheAria') : t('rechercheAria')} className="pl-10" />
         </label>
         <div className="max-lg:flex-[1_1_100%] lg:w-[215px]">
-          <ListeDeroulante ariaLabel={t('filiere')} valeur={filiere} onChange={(v) => (setFiliere(v), setPage(1))} options={[{ value: 'toutes', label: t('filiereToutes') }, ...filieres.map((f) => ({ value: f, label: t('filiereValeur', { filiere: f }) }))]} />
+          <ListeDeroulante ariaLabel={centre ? t('cours.langue') : t('filiere')} valeur={filiere} onChange={(v) => (setFiliere(v), setPage(1))} options={[{ value: 'toutes', label: centre ? t('cours.langueToutes') : t('filiereToutes') }, ...filieres.map((f) => ({ value: f, label: centre ? t('cours.langueValeur', { langue: f }) : t('filiereValeur', { filiere: f }) }))]} />
         </div>
         <div className="max-lg:flex-[1_1_100%] lg:w-[240px]">
           <ListeDeroulante ariaLabel={t('trier')} valeur={tri} onChange={(v) => setTri(TRIS.find((x) => x === v) ?? 'recent')} options={TRIS.map((x) => ({ value: x, label: t(`tris.${x}`) }))} />

@@ -44,6 +44,8 @@ function useResumeCompte() {
   return {
     estEcole,
     estEntreprise,
+    // Un centre linguistique : « Profil du centre ».
+    centre: ecole?.type === 'Centre linguistique',
     nom: entreprise?.nom ?? account.name,
     court: account.prenom ?? (ecole?.sigle || entreprise?.sigle || account.name.split(' ')[0] || account.name),
     role: ville ? `${role} · ${ville}` : role,
@@ -95,7 +97,7 @@ export function ClocheNotifications({ className }: { className?: string }) {
   )
 }
 
-type Entree = { icone: LucideIcon; cle: 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures'; vers: string }
+type Entree = { icone: LucideIcon; cle: 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures'; vers: string }
 
 /**
  * Le menu du compte du canevas (clic sur la photo) : photo, nom, rôle,
@@ -117,7 +119,7 @@ export function MenuCompte() {
       ]
     : r.estEcole
     ? [
-        { icone: Building2, cle: 'profilEtablissement', vers: ROUTES.pro.profile() },
+        { icone: Building2, cle: r.centre ? 'profilCentre' : 'profilEtablissement', vers: ROUTES.pro.profile() },
         { icone: ChartColumn, cle: 'statistiques', vers: ROUTES.pro.statistics },
         { icone: Heart, cle: 'favoris', vers: ROUTES.pro.favoris },
         { icone: SlidersVertical, cle: 'parametres', vers: ROUTES.pro.settings() },

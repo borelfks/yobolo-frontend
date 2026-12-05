@@ -84,7 +84,7 @@
     "lieu": "{{ville}}, {{quartier}} · {{region}}",
     "tuiles": {
       "ecoles": "Écoles",
-      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{autres}} Autres · {{auto}} auto-écoles",
+      "detailTypes": "{{ipes}} IPES · {{cfp}} CFP · {{linguistiques}} centres linguistiques · {{autres}} Autres · {{auto}} auto-écoles",
       "formations": "Formations publiées",
       "avis": "Avis reçus",
       "suspendues": "Suspendues",
@@ -110,12 +110,14 @@
     "court": {
       "ipes": "IPES",
       "cfp": "CFP",
+      "linguistique": "Centre linguistique",
       "autre": "Autre",
       "autoEcole": "Auto-école"
     },
     "long": {
       "ipes": "IPES (Institut Privé d’Enseignement Supérieur)",
       "cfp": "CFP (Centre de Formation Professionnelle)",
+      "linguistique": "Centre linguistique (cours de langues)",
       "autre": "Autre établissement",
       "autoEcole": "Auto-école"
     },
@@ -126,6 +128,8 @@
       "ipes_other": "IPES ({{count}})",
       "cfp_one": "CFP ({{count}})",
       "cfp_other": "CFP ({{count}})",
+      "linguistique_one": "Centres linguistiques ({{count}})",
+      "linguistique_other": "Centres linguistiques ({{count}})",
       "autre_one": "Autres ({{count}})",
       "autre_other": "Autres ({{count}})",
       "autoEcole_one": "Auto-écoles ({{count}})",
@@ -406,7 +410,8 @@
       "avis": "Avis",
       "equipe": "Équipe",
       "permis": "Permis & tarifs",
-      "planning": "Planning"
+      "planning": "Planning",
+      "cours": "Cours"
     },
     "tuiles": {
       "formations": "Formations",

@@ -49,7 +49,7 @@ export function VignetteEcole({ ecole: e }: { ecole: EcoleResumee }) {
         <NoteCourte note={e.note} nbAvis={e.nbAvis} className="text-meta" />
         {!auto && <span className="text-meta text-muted-foreground max-sm:truncate">{resumeFilieres(e.filieres).join(' · ')}</span>}
         <span className="mt-auto border-t border-secondary pt-2 text-meta text-muted-foreground">
-          <b className="text-foreground">{auto ? t('vignette.permis', { codes: e.permis.join(', ') }) : t('vignette.formations', { count: e.formations.length })}</b>
+          <b className="text-foreground">{auto ? t('vignette.permis', { codes: e.permis.join(', ') }) : e.genre === 'centres-linguistiques' ? t('vignette.cours', { count: e.formations.length }) : t('vignette.formations', { count: e.formations.length })}</b>
           {auto ? ` · ${t('vignette.depuis', { annee: e.creation })}` : rentree && ` · ${rentree}`}
         </span>
       </div>

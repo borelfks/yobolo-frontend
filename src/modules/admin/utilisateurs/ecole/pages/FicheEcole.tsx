@@ -41,7 +41,9 @@ function Contenu() {
   const nbContenus = f.formations.total + f.actualites.total + f.photos.length + f.videos.length
   const lien = lienPublic(ADRESSE_SITE, e)
   const note = f.avis.note === undefined ? t('note.aucune') : t('note.sur5', { note: num(f.avis.note) })
-  const nomsOnglets = { documents: t('fiche.onglets.documents'), formations: t('fiche.onglets.formations'), avis: t('fiche.onglets.avis'), equipe: t('fiche.onglets.equipe'), statistiques: t('fiche.onglets.statistiques'), contenus: t('fiche.onglets.contenus'), signalements: t('fiche.onglets.signalements'), historique: t('fiche.onglets.historique') }
+  // Un centre linguistique : ses formations sont des « Cours ».
+  const nomFormations = e.type === 'Centre linguistique' ? t('fiche.onglets.cours') : t('fiche.onglets.formations')
+  const nomsOnglets = { documents: t('fiche.onglets.documents'), formations: nomFormations, avis: t('fiche.onglets.avis'), equipe: t('fiche.onglets.equipe'), statistiques: t('fiche.onglets.statistiques'), contenus: t('fiche.onglets.contenus'), signalements: t('fiche.onglets.signalements'), historique: t('fiche.onglets.historique') }
   const nbFormations = f.formations.total
 
   const tuilesInfos: Tuile[] = [
@@ -126,7 +128,7 @@ function Contenu() {
               {t('fiche.onglets.documents')}
             </OngletLien>
             <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'formations' }} activeOptions={{ exact: true }}>
-              {t('onglets.avecNombre', { nom: t('fiche.onglets.formations'), nombre: num(nbFormations) })}
+              {t('onglets.avecNombre', { nom: nomFormations, nombre: num(nbFormations) })}
             </OngletLien>
             <OngletLien to="/admin/utilisateurs/ecoles/$id/{-$onglet}" params={{ id, onglet: 'contenus' }} activeOptions={{ exact: true }}>
               {t('onglets.avecNombre', { nom: nomsOnglets.contenus, nombre: num(nbContenus) })}

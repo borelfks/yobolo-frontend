@@ -9,6 +9,7 @@ import type { GenreEcole } from '@/modules/ecole/etablissements/schoolListing'
 const GENRES: { genre: GenreEcole; to: string }[] = [
   { genre: 'ipes', to: ROUTES.schoolType('ipes') },
   { genre: 'cfp', to: ROUTES.schoolType('cfp') },
+  { genre: 'centres-linguistiques', to: ROUTES.schoolType('centres-linguistiques') },
   { genre: 'autres', to: ROUTES.schoolType('autres') },
   { genre: 'auto', to: ROUTES.drivingSchools },
 ]

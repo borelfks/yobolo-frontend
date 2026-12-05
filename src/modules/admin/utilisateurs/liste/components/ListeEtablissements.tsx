@@ -16,8 +16,8 @@ import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 
 type FiltreStatut = 'tous' | StatutCompte
 type Tri = 'note' | 'nom'
-export type Puce = 'tous' | 'IPES' | 'CFP' | 'Autre' | 'Auto-école'
-const PUCES: Puce[] = ['tous', 'IPES', 'CFP', 'Autre', 'Auto-école']
+export type Puce = 'tous' | 'IPES' | 'CFP' | 'Centre linguistique' | 'Autre' | 'Auto-école'
+const PUCES: Puce[] = ['tous', 'IPES', 'CFP', 'Centre linguistique', 'Autre', 'Auto-école']
 
 /** Ce que les deux listes partagent : filtres statut, région et tri, puis l'ordre. */
 function useFiltres<T extends { statut: StatutCompte; region: string; nom: string; note?: number; avis: number }>(lignes: T[]) {
@@ -122,7 +122,7 @@ export function ListeEcoles({ ecoles, autoEcoles, formationsPubliees, puceDeDepa
       recherche={{ placeholder: t('etablissements.recherche'), texte: (l) => `${l.nom} ${l.sigle} ${l.ville} ${l.quartier}` }}
       tuiles={
         <Grille colonnes="cinq">
-          <TuileChiffre nom={t('etablissements.tuiles.ecoles')} valeur={num(lignes.length)} detail={t('etablissements.tuiles.detailTypes', { ipes: nb('IPES'), cfp: nb('CFP'), autres: nb('Autre'), auto: nb('Auto-école') })} />
+          <TuileChiffre nom={t('etablissements.tuiles.ecoles')} valeur={num(lignes.length)} detail={t('etablissements.tuiles.detailTypes', { ipes: nb('IPES'), cfp: nb('CFP'), linguistiques: nb('Centre linguistique'), autres: nb('Autre'), auto: nb('Auto-école') })} />
           <TuileChiffre nom={t('etablissements.tuiles.formationsPermis')} valeur={num(formationsPubliees + permisTotal)} detail={t('etablissements.tuiles.detailFormations', { formations: formationsPubliees, permis: permisTotal })} />
           <TuileChiffre nom={t('etablissements.tuiles.avis')} valeur={num(notes.avis)} detail={notes.detail} />
           <TuileChiffre nom={t('etablissements.tuiles.suspendues')} valeur={num(lignes.filter((l) => l.statut === 'Suspendu').length)} />

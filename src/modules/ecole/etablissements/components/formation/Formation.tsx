@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CalendarDays, CircleCheck, Clock, GraduationCap, Layers } from 'lucide-react'
+import { CalendarDays, CircleCheck, Clock, GraduationCap, Languages, Layers } from 'lucide-react'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
@@ -12,6 +12,7 @@ import { Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bas
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { LigneInfo } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
+import { estCoursDeLangue, niveauxDuCours } from '@/shared/utils/coursLangue'
 
 /** Une tuile « fait » : petit libellé gris, valeur en gras ; une icône facultative dans un carré blanc. */
 export function Fait({ libelle, valeur, icone, className }: { libelle?: string; valeur: ReactNode; icone?: ReactNode; className?: string }) {
@@ -48,16 +49,43 @@ function PasRenseigne() {
 /** Onglet « Détails » : diplôme, durée, cours ; présentation ; objectifs et débouchés quand l'établissement les a publiés. */
 export function DetailsFormation({ f, cours }: { f: Formation; cours: string }) {
   const { t } = useTranslation('schools')
+  const { t: tc } = useTranslation()
   const objectifs = f.objectifs ?? []
   const debouches = f.debouches ?? []
+  // Un cours de langue (centre linguistique) : attestation, formules, mode d'enseignement, public, examens préparés, test de niveau.
+  const langue = estCoursDeLangue(f)
+  const formules = (f.formules ?? []).map((x) => tc(`coursLangue.formules.${x}`)).join(', ')
+  const publics = (f.publics ?? []).map((x) => tc(`coursLangue.publics.${x}`)).join(', ')
+  const examens = f.examens ?? []
   return (
     <>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <Fait libelle={t('formationDetail.details.diplome')} valeur={f.diplome} />
+        <Fait libelle={langue ? t('formationDetail.cours.attestation') : t('formationDetail.details.diplome')} valeur={f.diplome} />
         <Fait libelle={t('formationDetail.details.duree')} valeur={t('shared.months', { count: f.dureeMois })} />
-        <Fait libelle={t('formationDetail.details.cours')} valeur={cours} />
+        <Fait libelle={langue ? t('formationDetail.cours.horaires') : t('formationDetail.details.cours')} valeur={cours} />
+        {langue && formules && <Fait libelle={t('formationDetail.cours.formules')} valeur={formules} />}
+        {langue && f.modalite && <Fait libelle={t('formationDetail.cours.modalite')} valeur={tc(`coursLangue.modalites.${f.modalite}`)} />}
+        {langue && publics && <Fait libelle={t('formationDetail.cours.publics')} valeur={publics} />}
       </div>
-      <TitreCarte>{t('formationDetail.details.presentationTitle')}</TitreCarte>
+      {langue && examens.length > 0 && (
+        <>
+          <TitreCarte niveau={3}>{t('formationDetail.cours.examens')}</TitreCarte>
+          <div className="flex flex-wrap gap-2">
+            {examens.map((x) => (
+              <Badge key={x} variant="blue" className="h-auto min-h-[30px] rounded-sm px-3 py-1 text-meta">
+                {x}
+              </Badge>
+            ))}
+          </div>
+        </>
+      )}
+      {langue && f.testNiveau && (
+        <p className="flex items-center gap-2.5 text-sm font-semibold text-foreground-soft">
+          <CircleCheck className="size-[18px] shrink-0 fill-success text-card" aria-hidden />
+          {t('formationDetail.cours.testNiveau')}
+        </p>
+      )}
+      <TitreCarte>{langue ? t('formationDetail.cours.presentation') : t('formationDetail.details.presentationTitle')}</TitreCarte>
       <p className="text-ui leading-[1.7] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{f.description}</p>
       {objectifs.length > 0 && (
         <>
@@ -230,7 +258,7 @@ export function AsideFormation({ f, e, infos, autres, contact, fiche, apercu = f
       <Carte className="p-4">
         {f.rentree && (
           <div className="flex justify-between gap-3 text-sm text-muted-foreground">
-            {t('formationDetail.aside.nextIntake')} <b className="text-right text-foreground">{demoDate(f.rentree)}</b>
+            {estCoursDeLangue(f) ? t('formationDetail.cours.debut') : t('formationDetail.aside.nextIntake')} <b className="text-right text-foreground">{demoDate(f.rentree)}</b>
           </div>
         )}
         {f.dateLimite && (
@@ -256,10 +284,11 @@ export function AsideFormation({ f, e, infos, autres, contact, fiche, apercu = f
       )}
       {!apercu && autres.length > 0 && (
         <Carte className="gap-0 p-4">
-          <TitreCarte className="pb-1.5 text-base">{t('formation.autres')}</TitreCarte>
+          <TitreCarte className="pb-1.5 text-base">{estCoursDeLangue(f) ? t('formationDetail.cours.autres') : t('formation.autres')}</TitreCarte>
           {autres.map((a) => (
             <Lien key={a.id} to={ROUTES.training(a.id)} className="group flex items-center gap-3 border-t border-border py-2.5 text-foreground no-underline first-of-type:border-t">
-              <Badge variant="blue">{a.diplome}</Badge>
+              {/* Un cours : ses niveaux (« A1 → B2 ») plutôt que son attestation, trop longue pour la colonne. */}
+              <Badge variant="blue">{estCoursDeLangue(a) ? niveauxDuCours(a) : a.diplome}</Badge>
               <b className="flex-1 text-sm group-hover:text-primary group-hover:underline">{a.nom}</b>
             </Lien>
           ))}
@@ -272,6 +301,16 @@ export function AsideFormation({ f, e, infos, autres, contact, fiche, apercu = f
 /** Les faits de l'en-tête : Durée, Niveau requis, Rentrée (si connue), Domaine. */
 export function FaitsFormation({ f }: { f: Formation }) {
   const { t } = useTranslation('schools')
+  // Un cours de langue : la langue, les niveaux CECRL, la durée (et le volume horaire), le début.
+  if (estCoursDeLangue(f))
+    return (
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
+        <Fait icone={<Languages />} libelle={t('formationDetail.cours.langue')} valeur={f.filiere} />
+        <Fait icone={<GraduationCap />} libelle={t('formationDetail.cours.niveaux')} valeur={niveauxDuCours(f)} />
+        <Fait icone={<Clock />} libelle={t('formationDetail.details.duree')} valeur={f.volumeHoraire ? t('formationDetail.cours.dureeHeures', { duree: t('shared.months', { count: f.dureeMois }), heures: num(f.volumeHoraire) }) : t('shared.months', { count: f.dureeMois })} />
+        {f.rentree && <Fait icone={<CalendarDays />} libelle={t('formationDetail.cours.debut')} valeur={demoDate(f.rentree)} />}
+      </div>
+    )
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
       <Fait icone={<Clock />} libelle={t('formationDetail.details.duree')} valeur={t('shared.months', { count: f.dureeMois })} />

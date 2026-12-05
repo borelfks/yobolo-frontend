@@ -69,7 +69,9 @@
       "permis": "Permis proposés",
       "sessions": "Sessions à venir",
       "prochaine": "Prochaine : {{date}}",
-      "sansSession": "Aucune session prévue"
+      "sansSession": "Aucune session prévue",
+      "cours": "Cours",
+      "langues": "Langues"
     },
     "aFaire": {
       "avis": {
@@ -107,7 +109,8 @@
         "optimisation": "Optimisation",
         "permis": "Permis & tarifs",
         "planning": "Planning"
-      }
+      },
+      "cours": "Cours"
     },
     "infos": {
       "titre": "Informations à gérer",
@@ -161,7 +164,10 @@
       "permis_one": "{{count}} permis",
       "permis_other": "{{count}} permis",
       "listePermis": "Permis {{liste}}",
-      "session": "Prochaine session le {{date}}"
+      "session": "Prochaine session le {{date}}",
+      "cours_one": "{{count}} cours",
+      "cours_other": "{{count}} cours",
+      "debut": "Début le {{date}}"
     },
     "rapides": {
       "creer": "Créer une formation",
@@ -171,10 +177,13 @@
       "actu": "Publier une actualité",
       "stats": "Voir les statistiques",
       "session": "Ajouter une session",
-      "tarifs": "Mettre à jour les tarifs"
+      "tarifs": "Mettre à jour les tarifs",
+      "creerCours": "Créer un cours"
     },
     "sousTitreAutoEcole": "Gérez et actualisez toutes les informations de votre auto-école sur YIBOLO.",
-    "ajouterSession": "+ Ajouter une session"
+    "ajouterSession": "+ Ajouter une session",
+    "sousTitreCentre": "Gérez et actualisez les cours et les informations de votre centre linguistique sur YIBOLO.",
+    "creerCours": "+ Créer un cours"
   },
   "profil": {
     "titre": "Profil de l’établissement",
@@ -209,6 +218,7 @@
       "types": {
         "ipes": "IPES (Institut Privé d’Enseignement Supérieur)",
         "cfp": "CFP (Centre de Formation Professionnelle)",
+        "linguistique": "Centre linguistique (cours de langues)",
         "autre": "Autre établissement de formation"
       },
       "annee": "Année de création",
@@ -351,7 +361,9 @@
         "retire": "Photo ou vidéo de présentation retirée.",
         "tropLourd": "Fichier trop lourd : 2 Mo pour une image, 3 Mo pour une vidéo."
       }
-    }
+    },
+    "titreCentre": "Profil du centre linguistique",
+    "sousTitreCentre": "Renseignez et mettez à jour les informations de votre centre linguistique."
   },
   "formations": {
     "miette": "Formations",
@@ -404,6 +416,21 @@
       "precedenteAria": "Page précédente",
       "suivanteAria": "Page suivante",
       "page": "Page {{n}}"
+    },
+    "cours": {
+      "miette": "Cours de langue",
+      "titre": "Gérer les cours",
+      "sousTitre": "Consultez, modifiez et suivez tous les cours de langue de votre centre.",
+      "creer": "+ Créer un cours",
+      "vide": {
+        "titre": "Aucun cours pour l’instant",
+        "texte": "Créez votre premier cours : il sera publié dès son enregistrement."
+      },
+      "recherche": "Rechercher un cours...",
+      "rechercheAria": "Rechercher un cours",
+      "langue": "Langue",
+      "langueToutes": "Langue : Toutes",
+      "langueValeur": "Langue : {{langue}}"
     }
   },
   "creer": {
@@ -556,6 +583,58 @@
       "retirer": "Retirer l’étape {{n}}",
       "ajouter": "Ajouter une étape",
       "exemple": "Ex. : Chef comptable"
+    },
+    "cours": {
+      "titre": "Créer un cours",
+      "titreModifier": "Modifier le cours",
+      "sousTitre": "Décrivez votre cours de langue : il est publié tout de suite sur votre page.",
+      "sousTitreModifier": "Mettez à jour votre cours : la page publique change tout de suite.",
+      "miette": "Cours de langue",
+      "nom": {
+        "label": "Votre cours s’affichera ainsi",
+        "vide": "Choisissez la langue et écrivez l’intitulé du cours."
+      },
+      "blocs": {
+        "general": "Le cours",
+        "organisation": "Organisation du cours",
+        "description": "Présentation du cours"
+      },
+      "champs": {
+        "langue": "Langue enseignée",
+        "intitule": "Intitulé du cours",
+        "intituleExemple": "Ex. : Anglais général, Préparation au TCF Canada",
+        "niveauDepart": "Niveau de départ",
+        "niveauVise": "Niveau visé",
+        "niveauxAide": "Niveaux du Cadre européen commun de référence (CECRL), de A1 (débutant) à C2 (maîtrise).",
+        "certification": "Attestation délivrée",
+        "examens": "Examens préparés",
+        "examensAide": "L’apprenant voit tout de suite si le cours le prépare à l’examen qu’il vise.",
+        "aucunExamen": "Aucun examen",
+        "volume": "Volume horaire (heures)",
+        "volumeExemple": "Ex. : 120",
+        "debut": "Début des cours",
+        "horaires": "Horaires",
+        "formules": "Formules",
+        "modalite": "Mode d’enseignement",
+        "publics": "Public",
+        "testNiveau": "Test de niveau gratuit à l’inscription"
+      },
+      "apercu": {
+        "certification": "Attestation",
+        "langue": "Langue",
+        "niveaux": "Niveaux",
+        "sansNom": "Cours sans intitulé",
+        "titre": "Aperçu du cours"
+      },
+      "erreurs": {
+        "certification": "Choisissez l’attestation délivrée.",
+        "langue": "Choisissez la langue enseignée.",
+        "intitule": "Écrivez l’intitulé du cours.",
+        "niveauxManquants": "Choisissez le niveau de départ et le niveau visé.",
+        "niveaux": "Le niveau visé doit être au moins le niveau de départ."
+      },
+      "publie": "Le cours est enregistré et publié.",
+      "bonASavoir": "Le cours est publié dès que vous l’enregistrez."
     }
   },
   "contenus": {

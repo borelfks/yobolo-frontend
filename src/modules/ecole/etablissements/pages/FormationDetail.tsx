@@ -18,6 +18,7 @@ import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 import { demoDate } from '@/shared/utils/dates'
+import { estCoursDeLangue } from '@/shared/utils/coursLangue'
 
 const ONGLETS = ['', 'programme', 'admission', 'debouches'] as const
 type Onglet = (typeof ONGLETS)[number]
@@ -61,7 +62,9 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   // Ses contacts masqués (Paramètres › Préférences) : pas de « Contacter l'établissement ».
   const { contacts } = useVisibilite(e.id)
   const base = ROUTES.training(f.id)
-  if (!(ONGLETS as readonly string[]).includes(tab)) return <Navigate to={base} replace />
+  // Un cours de langue n'a pas d'onglet « Débouchés ».
+  const onglets = estCoursDeLangue(f) ? ONGLETS.filter((o) => o !== 'debouches') : ONGLETS
+  if (!(onglets as readonly string[]).includes(tab)) return <Navigate to={base} replace />
   const onglet = tab as Onglet
   const slug = slugOfType(e.type)
   const fiche = slug === 'auto-ecoles' ? ROUTES.drivingSchool(e.id) : ROUTES.school(slug, e.id)
@@ -85,7 +88,7 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
             <div className="flex flex-wrap gap-1.5">
               <Badge variant="blue">{f.diplome}</Badge>
               <Badge variant="gray">{cours}</Badge>
-              {f.rentree && <Badge variant="green">{t('vignette.rentreeLe', { date: demoDate(f.rentree) })}</Badge>}
+              {f.rentree && <Badge variant="green">{estCoursDeLangue(f) ? t('formationDetail.cours.debutLe', { date: demoDate(f.rentree) }) : t('vignette.rentreeLe', { date: demoDate(f.rentree) })}</Badge>}
             </div>
             <FaitsFormation f={f} />
             {!apercu && (
@@ -102,7 +105,7 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
         </section>
         <Carte className="gap-0 overflow-hidden p-0">
           <nav aria-label={t('formation.ongletsAria')} className="flex gap-[22px] overflow-x-auto border-b border-border px-5 [scrollbar-width:none] sm:flex-wrap">
-            {ONGLETS.map((o) => (
+            {onglets.map((o) => (
               <LienActif key={o} to={o ? ROUTES.training(f.id, o) : base} end={o === ''} className={tabTriggerClasses}>
                 {t(`formationDetail.tabs.${NOMS[o]}`)}
               </LienActif>

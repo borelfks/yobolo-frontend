@@ -16,9 +16,10 @@ export function formationUrl(f: Formation) {
 }
 
 /** Identifiant de traduction d'un type d'école (clé `schoolTypes.<id>` du namespace « schools »). */
-export const schoolTypeKey: Record<TypeEcole, 'ipes' | 'cfp' | 'autoEcole' | 'autre'> = {
+export const schoolTypeKey: Record<TypeEcole, 'ipes' | 'cfp' | 'linguistique' | 'autoEcole' | 'autre'> = {
   IPES: 'ipes',
   CFP: 'cfp',
+  'Centre linguistique': 'linguistique',
   'Auto-école': 'autoEcole',
   Autre: 'autre',
 }

@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Heart, House, LayoutDashboard, SlidersVertical, UserCheck, Users } from 'lucide-react'
+import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Heart, House, Languages, LayoutDashboard, SlidersVertical, UserCheck, Users } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -68,6 +68,15 @@ export const proNavAutoEcole: ProNavItem[] = [
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
 ]
 
+/** Le menu d'un centre linguistique : celui d'un établissement, mais ses formations sont des « Cours de langue » (demande du 2026-12-05). */
+export const proNavCentre: ProNavItem[] = proNav.map((i) =>
+  i.labelKey === 'pro.nav.profile'
+    ? { ...i, labelKey: 'pro.nav.profileCentre' }
+    : i.labelKey === 'pro.nav.trainings'
+      ? { ...i, labelKey: 'pro.nav.trainingsCentre', icon: Languages, children: [{ labelKey: 'pro.nav.manageCourses', to: ROUTES.pro.trainings }, { labelKey: 'pro.nav.newCourse', to: ROUTES.pro.newTraining }] }
+      : i,
+)
+
 /** Le menu de l'espace entreprise (univers Emploi). */
 export const entrepriseNav: ProNavItem[] = [
   { labelKey: 'entreprise.nav.dashboard', to: ROUTES.entreprise.root, icon: LayoutDashboard, end: true },
@@ -88,7 +97,7 @@ export const entrepriseNav: ProNavItem[] = [
 ]
 
 /** Le menu de l'espace pro selon l'établissement géré. */
-export const menuPro = (type?: string) => (type === 'Auto-école' ? proNavAutoEcole : proNav)
+export const menuPro = (type?: string) => (type === 'Auto-école' ? proNavAutoEcole : type === 'Centre linguistique' ? proNavCentre : proNav)
 
 /** La rubrique d'un menu ouverte à cette adresse (rappelée à droite du bouton du menu, sur téléphone). */
 export const rubriqueOuverte = (nav: ProNavItem[], pathname: string) => [...nav].reverse().find((i) => (i.end ? pathname === i.to : pathname.startsWith(i.to))) ?? nav[0]!

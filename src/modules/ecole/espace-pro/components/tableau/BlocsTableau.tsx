@@ -74,8 +74,9 @@ export function ApercuPagePublique({ ecole, pagePublique, autoEcole }: { ecole: 
               </>
             ) : (
               <>
-                <b className="text-foreground">{t('tableau.apercu.formations', { count: ecole.formations })}</b>
-                {rentree && ` · ${t('tableau.apercu.rentree', { date: formaterDate(rentree, 'longueSimple') })}`}
+                {/* Un centre linguistique : « 4 cours · Début le … ». */}
+                <b className="text-foreground">{ecole.type === 'Centre linguistique' ? t('tableau.apercu.cours', { count: ecole.formations }) : t('tableau.apercu.formations', { count: ecole.formations })}</b>
+                {rentree && ` · ${ecole.type === 'Centre linguistique' ? t('tableau.apercu.debut', { date: formaterDate(rentree, 'longueSimple') }) : t('tableau.apercu.rentree', { date: formaterDate(rentree, 'longueSimple') })}`}
               </>
             )}
           </span>

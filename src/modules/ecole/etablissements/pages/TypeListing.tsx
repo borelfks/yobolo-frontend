@@ -59,7 +59,7 @@ function ListeType({ type }: { type: TypeSlug }) {
   const q = qBrut.trim().toLowerCase()
   const tri = parmi(params.get('tri'), TRIS_ETABLISSEMENTS)
   const tous = ecoles.filter((e) => e.genre === type)
-  const nombres = Object.fromEntries((['ipes', 'cfp', 'autres', 'auto'] as GenreEcole[]).map((g) => [g, ecoles.filter((e) => e.genre === g).length])) as Record<GenreEcole, number>
+  const nombres = Object.fromEntries((['ipes', 'cfp', 'centres-linguistiques', 'autres', 'auto'] as GenreEcole[]).map((g) => [g, ecoles.filter((e) => e.genre === g).length])) as Record<GenreEcole, number>
   const passe = (e: (typeof tous)[number], sauf?: FiltreEtablissement) =>
     passeFiltres((f) => valeursEtablissement(e, f), selection, FILTRES_ETABLISSEMENTS, sauf) &&
     (!verifie || e.verifie) &&
@@ -102,7 +102,8 @@ function ListeType({ type }: { type: TypeSlug }) {
             {FILTRES_ETABLISSEMENTS.map((f) => (
               <FiltreListe
                 key={f}
-                titre={t(`liste.filtres.${f}`)}
+                // Un centre linguistique : « Langue » et « Attestation » à la place de « Domaine » et « Diplôme ».
+                titre={type === 'centres-linguistiques' && f === 'domaine' ? t('liste.filtres.langue') : type === 'centres-linguistiques' && f === 'diplome' ? t('liste.filtres.attestation') : t(`liste.filtres.${f}`)}
                 options={options(f)}
                 coches={selection[f]}
                 onChange={(v) => cocher(f, v)}

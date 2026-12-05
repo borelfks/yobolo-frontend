@@ -6,7 +6,7 @@
 | `utilisateur` | Jean Dupont (personne physique) | — | `/accueil` |
 | `ipes` | IPC Yaoundé | `ipc` | `/accueil` |
 | `cfp` | CFP du BTP | `cfp-btp` | `/accueil` |
-| `autre` | Centre Linguistique | `langues` | `/accueil` |
+| `autre` | Centre de Langues Global (centre linguistique) | `langues` | `/accueil` |
 | `autre` | Conduite Plus (auto-école) | `conduite-plus` | `/accueil` |
 | `entreprise` | SCD (Société Camerounaise de Distribution, validée), AgriSud Cameroun (en attente) | `entrepriseId` : `scd`, `agrisud` | `/accueil` |
 | `administrateur` | Mireille Atangana (super administratrice), Patrick Essomba, Carine Fouda (équipe YIBOLO) | — | `/admin` |
