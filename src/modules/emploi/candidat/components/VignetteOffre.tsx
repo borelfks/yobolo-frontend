@@ -28,11 +28,13 @@ const COMPETENCES_VUES = 4
  * Une offre dans la liste, en ligne (à la manière des sites d'emploi) : logo
  * de l'entreprise, poste, entreprise avec sa coche (validée par YIBOLO) et
  * domaines ; le salaire à droite, seulement s'il est saisi ; lieu, contrat,
- * niveau, date de publication (et « Se termine bientôt » en ambre) avec leur
- * icône ; compétences en étiquettes ; l'action (`action` : « Postuler
- * maintenant » d'une personne) et le cœur. Toute la carte mène à l'offre.
+ * niveau, date de publication avec leur icône ; compétences en étiquettes et,
+ * à droite, la date limite (ambre quand elle approche), avec « Candidature
+ * envoyée ✓ » si la personne a déjà postulé (`envoyee`) ; le cœur. Pas de
+ * bouton « Postuler » sur la ligne (demande du 2026-12-05) : on postule depuis
+ * l'offre. Toute la carte mène à l'offre.
  */
-export function VignetteOffre({ offre: o, action }: { offre: OffreResumee; action?: ReactNode }) {
+export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResumee; envoyee?: boolean }) {
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
   const { contrat, salaire, lieu } = useLibellesEmploi()
@@ -73,36 +75,35 @@ export function VignetteOffre({ offre: o, action }: { offre: OffreResumee; actio
           <Info icone={<BriefcaseBusiness />}>{contrat(o)}</Info>
           <Info icone={<GraduationCap />}>{tc(`emploi.niveaux.${o.niveau}`)}</Info>
           <Info icone={<Clock />}>{t('liste.publiee', { quand: dateRelative(o.le, { semaine: false, style: 'long' }) })}</Info>
-          {o.etat === 'bientot' && (
-            <Info icone={<CalendarClock />} className="font-semibold text-warning-strong">
-              <LimiteOffre offre={o} />
-            </Info>
-          )}
         </ul>
 
         {montant && <span className="text-sm font-bold text-success sm:hidden">{montant}</span>}
 
-        {(o.competences.length > 0 || action) && (
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            {o.competences.length > 0 && (
-              <ul className="flex min-w-0 flex-wrap gap-1.5" aria-label={t('liste.competences')}>
-                {o.competences.slice(0, COMPETENCES_VUES).map((c) => (
-                  <li key={c}>
-                    <Badge variant="blue" className="h-auto min-h-6 font-semibold whitespace-normal">
-                      {c}
-                    </Badge>
-                  </li>
-                ))}
-                {autres > 0 && (
-                  <li>
-                    <Badge variant="gray">+{autres}</Badge>
-                  </li>
-                )}
-              </ul>
-            )}
-            {action && <div className="relative z-10 ml-auto max-sm:w-full max-sm:*:w-full">{action}</div>}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          {o.competences.length > 0 && (
+            <ul className="flex min-w-0 flex-wrap gap-1.5" aria-label={t('liste.competences')}>
+              {o.competences.slice(0, COMPETENCES_VUES).map((c) => (
+                <li key={c}>
+                  <Badge variant="blue" className="h-auto min-h-6 font-semibold whitespace-normal">
+                    {c}
+                  </Badge>
+                </li>
+              ))}
+              {autres > 0 && (
+                <li>
+                  <Badge variant="gray">+{autres}</Badge>
+                </li>
+              )}
+            </ul>
+          )}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:ml-auto">
+            {envoyee && <Badge variant="green">{t('offre.envoyee.bouton')}</Badge>}
+            <span className={cn('flex items-center gap-1.5 text-meta', o.etat === 'bientot' ? 'font-semibold text-warning-strong' : 'text-muted-foreground')}>
+              <CalendarClock aria-hidden className="size-4 shrink-0" />
+              <LimiteOffre offre={o} />
+            </span>
           </div>
-        )}
+        </div>
       </div>
     </article>
   )

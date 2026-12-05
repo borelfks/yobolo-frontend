@@ -1,7 +1,5 @@
-import { useState } from 'react'
-import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useCandidaturesCompte, useOffresResumees, useProfilPro, type OffreResumee } from '@/data/hooks'
+import { useCandidaturesCompte, useOffresResumees, type OffreResumee } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { EnteteListe, RangeePilules } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
@@ -13,13 +11,11 @@ import { SquelettePageListe } from '@/modules/ecole/etablissements/components/Vi
 import { lireSelection, optionsDuFiltre, parmi, passeFiltres } from '@/modules/ecole/etablissements/schoolListing'
 import { estContrat, FILTRES_OFFRES, PAR_PAGE_OFFRES, texteOffre, TRIS_OFFRES, trierOffres, valeursOffre, type FiltreOffre } from '@/modules/emploi/candidat/candidatListing'
 import { EspaceEmploi } from '@/modules/emploi/candidat/components/EspaceEmploi'
-import { FenetrePostuler } from '@/modules/emploi/candidat/components/FenetrePostuler'
 import { SqueletteOffres, VignetteOffre } from '@/modules/emploi/candidat/components/VignetteOffre'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
-import { Lien } from '@/shared/ui/Lien'
 import { CONTRATS, EXPERIENCES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
@@ -28,8 +24,8 @@ import { ROUTES } from '@/shared/utils/routes'
  * Les offres d'emploi d'une personne (canevas « Emploi : les offres ») : le
  * gabarit des listes d'écoles. Contrats en pilules, recherche, filtres Ville,
  * Domaine, Niveau d’études, Expérience, Mode de travail, Salaire indiqué ;
- * nombre d'offres et tri ; les offres en lignes, avec « Postuler maintenant »
- * pour une personne (la fenêtre de la fiche) ; pagination. Tout est dans
+ * nombre d'offres et tri ; les offres en lignes (date limite, « Candidature
+ * envoyée ✓ ») ; pagination. Tout est dans
  * l'adresse. À droite, pour une personne, « Mon espace emploi » (ordinateur).
  */
 export function OffresEmploi() {
@@ -58,11 +54,9 @@ function ListeOffres() {
   const q = qBrut.trim().toLowerCase()
   const tri = parmi(params.get('tri'), TRIS_OFFRES)
   const { account } = useSession()
-  // Seule une personne postule ; une école lit les offres (décision du 2026-12-04).
+  // « Mon espace emploi » : pour une personne ; une école lit les offres (décision du 2026-12-04).
   const candidat = account?.role === 'utilisateur'
-  const profil = useProfilPro(account?.id)
   const envoyees = new Set(useCandidaturesCompte(account?.id).map((c) => c.offreId))
-  const [aPostuler, setAPostuler] = useState<OffreResumee | null>(null)
 
   const passe = (o: OffreResumee, sauf?: FiltreOffre) =>
     passeFiltres((f) => valeursOffre(o, f), selection, FILTRES_OFFRES, sauf) && (!salaire || !!(o.salaireMin || o.salaireMax)) && (!q || texteOffre(o).includes(q))
@@ -170,7 +164,7 @@ function ListeOffres() {
             <>
               <div className="flex flex-col gap-2.5 px-3 sm:px-0">
                 {elements.map((o) => (
-                  <VignetteOffre key={o.id} offre={o} action={candidat && <ActionOffre offre={o} envoyee={envoyees.has(o.id)} onPostuler={() => setAPostuler(o)} />} />
+                  <VignetteOffre key={o.id} offre={o} envoyee={envoyees.has(o.id)} />
                 ))}
               </div>
               <PaginationListe
@@ -208,7 +202,7 @@ function ListeOffres() {
             <>
               <div className="flex flex-col gap-2.5 px-3 sm:px-0">
                 {elements.map((o) => (
-                  <VignetteOffre key={o.id} offre={o} action={candidat && <ActionOffre offre={o} envoyee={envoyees.has(o.id)} onPostuler={() => setAPostuler(o)} />} />
+                  <VignetteOffre key={o.id} offre={o} envoyee={envoyees.has(o.id)} />
                 ))}
               </div>
               <PaginationListe
@@ -223,23 +217,6 @@ function ListeOffres() {
           )}
         </>
       )}
-      {aPostuler && <FenetrePostuler offre={aPostuler} profil={profil} ouverte onFermer={() => setAPostuler(null)} />}
     </>
-  )
-}
-
-/** L'action d'une offre dans la liste, pour une personne : « Postuler maintenant », ou « Candidature envoyée ✓ » (vers Mes candidatures). */
-function ActionOffre({ offre: o, envoyee, onPostuler }: { offre: OffreResumee; envoyee: boolean; onPostuler: () => void }) {
-  const { t } = useTranslation('candidat')
-  return envoyee ? (
-    <Button asChild variant="outline" size="md">
-      <Lien to={ROUTES.candidatures}>{t('offre.envoyee.bouton')}</Lien>
-    </Button>
-  ) : (
-    <Button size="md" onClick={onPostuler}>
-      {t('offre.postuler')}
-      <span className="sr-only"> : {o.titre}</span>
-      <ArrowRight aria-hidden />
-    </Button>
   )
 }
