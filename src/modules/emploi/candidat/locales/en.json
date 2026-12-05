@@ -32,7 +32,10 @@
       "salaire": "Best salary"
     },
     "vide": "No offer matches your search.",
-    "reinitialiser": "Reset filters"
+    "reinitialiser": "Reset filters",
+    "entrepriseValidee": "Company validated by YIBOLO",
+    "publiee": "Posted {{quand}}",
+    "competences": "Skills"
   },
   "vignette": {
     "jusquau": "Until {{date}}",
@@ -372,5 +375,20 @@
       "finAvant": "The end must come after the start."
     }
   },
-  "echec": "The change could not be saved. Try again."
+  "echec": "The change could not be saved. Try again.",
+  "espace": {
+    "titre": "My jobs space",
+    "profil": "Professional profile",
+    "candidatures": "My applications",
+    "favoris": "Saved offers",
+    "etats": {
+      "valide": "Validated",
+      "attente": "Pending",
+      "refuse": "Not validated",
+      "vide": "To complete"
+    },
+    "conseilTitre": "Get noticed",
+    "conseilTexte": "Once validated by YIBOLO, your professional profile is seen by companies, who can offer you a job.",
+    "completer": "Complete my profile"
+  }
 }

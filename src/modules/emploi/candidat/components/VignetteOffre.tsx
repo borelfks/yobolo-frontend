@@ -1,13 +1,16 @@
-import { Banknote, CalendarClock, MapPin } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { BadgeCheck, BriefcaseBusiness, CalendarClock, Clock, GraduationCap, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { OffreResumee } from '@/data/hooks'
 import { CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
+import { SkeletonZone } from '@/shared/blocs/Squelettes'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import { Badge } from '@/shared/shadcn/badge'
+import { Skeleton } from '@/shared/shadcn/skeleton'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
-import { formaterDate } from '@/shared/utils/dates'
+import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** La date limite d'une offre : « Jusqu’au 16 déc. 2026 », « Se termine bientôt : 6 déc. 2026 » ou « Fermée ». */
@@ -18,63 +21,122 @@ export function LimiteOffre({ offre: o }: { offre: OffreResumee }) {
   return <>{o.etat === 'bientot' ? t('vignette.bientot', { date }) : t('vignette.jusquau', { date })}</>
 }
 
+/** Le nombre de compétences montrées en étiquettes ; les autres sont comptées (« +2 »). */
+const COMPETENCES_VUES = 4
+
 /**
- * La vignette d'une offre (liste des offres) : en tête l'entreprise (logo,
- * nom, domaines du poste) et le cœur ; puis le poste, le contrat et le mode
- * de travail en badges, le lieu et le salaire avec leur icône, les
- * compétences sur une ligne, et la date limite en pied (ambre quand elle
- * approche). Sans salaire saisi, la ligne du salaire ne s'affiche pas. Toutes les vignettes ont la même hauteur ; toute la
- * carte mène à l'offre.
+ * Une offre dans la liste, en ligne (à la manière des sites d'emploi) : logo
+ * de l'entreprise, poste, entreprise avec sa coche (validée par YIBOLO) et
+ * domaines ; le salaire à droite, seulement s'il est saisi ; lieu, contrat,
+ * niveau, date de publication (et « Se termine bientôt » en ambre) avec leur
+ * icône ; compétences en étiquettes ; l'action (`action` : « Postuler
+ * maintenant » d'une personne) et le cœur. Toute la carte mène à l'offre.
  */
-export function VignetteOffre({ offre: o }: { offre: OffreResumee }) {
-  const { t } = useTranslation()
+export function VignetteOffre({ offre: o, action }: { offre: OffreResumee; action?: ReactNode }) {
+  const { t } = useTranslation('candidat')
+  const { t: tc } = useTranslation()
   const { contrat, salaire, lieu } = useLibellesEmploi()
-  const montant = !!(o.salaireMin || o.salaireMax)
+  const montant = salaire(o.salaireMin, o.salaireMax)
+  const autres = o.competences.length - COMPETENCES_VUES
   return (
-    <article className="group relative flex flex-col gap-3 rounded-lg border border-border bg-card p-4 transition-shadow hover:shadow-card-hover motion-reduce:transition-none">
-      <CoeurFavori id={o.id} kind="offre" className="absolute top-3 right-3 z-10" />
+    <article className="group relative flex gap-3 rounded-lg border border-border bg-card p-4 transition-shadow hover:shadow-card-hover motion-reduce:transition-none sm:gap-4 sm:p-5">
+      <CoeurFavori id={o.id} kind="offre" className="absolute top-3 right-3 z-10 sm:top-4 sm:right-4" />
+      <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} className="size-12 shrink-0 rounded-md border border-border text-sm sm:size-16 sm:text-base" />
 
-      <div className="flex min-w-0 items-center gap-3 pr-11">
-        <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} className="size-12 shrink-0 rounded-md border border-border text-sm" />
-        <div className="min-w-0">
-          <p className="line-clamp-2 text-meta font-semibold text-foreground-soft">{o.entreprise.nom}</p>
-          {o.domainesNoms.length > 0 && <p className="truncate text-meta text-muted-foreground">{o.domainesNoms.join(', ')}</p>}
+      <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+        <div className="flex items-start gap-4 pr-11 sm:pr-12">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base leading-[1.3] font-extrabold sm:text-lg">
+              {/* Le lien couvre toute la carte ; le cœur et l'action restent au-dessus. */}
+              <Lien to={ROUTES.offre(o.id)} className="text-foreground no-underline group-hover:text-primary group-hover:underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring">
+                {o.titre}
+              </Lien>
+            </h3>
+            <p className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 text-sm">
+              <span className="font-semibold text-foreground-soft">{o.entreprise.nom}</span>
+              <BadgeCheck aria-hidden className="size-4 shrink-0 text-primary" />
+              <span className="sr-only">{t('liste.entrepriseValidee')}</span>
+              {/* Sur téléphone, les domaines ont leur ligne, sans le point. */}
+              {o.domainesNoms.length > 0 && (
+                <span className="text-muted-foreground max-sm:basis-full">
+                  <span className="max-sm:hidden">· </span>
+                  {o.domainesNoms.join(', ')}
+                </span>
+              )}
+            </p>
+          </div>
+          {montant && <span className="hidden shrink-0 rounded-full bg-success-soft px-3 py-1 text-sm font-bold text-success sm:inline-flex">{montant}</span>}
         </div>
-      </div>
 
-      <h3 className="line-clamp-2 text-ui leading-[1.3] font-bold">
-        {/* Le lien couvre toute la carte ; le cœur reste au-dessus. */}
-        <Lien to={ROUTES.offre(o.id)} className="text-foreground no-underline group-hover:text-primary group-hover:underline after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring">
-          {o.titre}
-        </Lien>
-      </h3>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-meta text-muted-foreground">
+          <Info icone={<MapPin />}>{lieu(o)}</Info>
+          <Info icone={<BriefcaseBusiness />}>{contrat(o)}</Info>
+          <Info icone={<GraduationCap />}>{tc(`emploi.niveaux.${o.niveau}`)}</Info>
+          <Info icone={<Clock />}>{t('liste.publiee', { quand: dateRelative(o.le, { semaine: false, style: 'long' }) })}</Info>
+          {o.etat === 'bientot' && (
+            <Info icone={<CalendarClock />} className="font-semibold text-warning-strong">
+              <LimiteOffre offre={o} />
+            </Info>
+          )}
+        </ul>
 
-      <div className="flex flex-wrap gap-1.5">
-        <Badge variant="blue">{contrat(o)}</Badge>
-        <Badge variant="gray">{t(`emploi.modes.${o.mode}`)}</Badge>
-      </div>
+        {montant && <span className="text-sm font-bold text-success sm:hidden">{montant}</span>}
 
-      <ul className="flex flex-col gap-1.5 text-meta">
-        <li className="flex min-w-0 items-start gap-2 text-muted-foreground">
-          <MapPin aria-hidden className="mt-px size-4 shrink-0" />
-          <span className="min-w-0 break-words">{lieu(o)}</span>
-        </li>
-        {montant && (
-          <li className="flex min-w-0 items-start gap-2 font-bold text-success">
-            <Banknote aria-hidden className="mt-px size-4 shrink-0" />
-            <span className="min-w-0 break-words">{salaire(o.salaireMin, o.salaireMax)}</span>
-          </li>
+        {(o.competences.length > 0 || action) && (
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            {o.competences.length > 0 && (
+              <ul className="flex min-w-0 flex-wrap gap-1.5" aria-label={t('liste.competences')}>
+                {o.competences.slice(0, COMPETENCES_VUES).map((c) => (
+                  <li key={c}>
+                    <Badge variant="blue" className="h-auto min-h-6 font-semibold whitespace-normal">
+                      {c}
+                    </Badge>
+                  </li>
+                ))}
+                {autres > 0 && (
+                  <li>
+                    <Badge variant="gray">+{autres}</Badge>
+                  </li>
+                )}
+              </ul>
+            )}
+            {action && <div className="relative z-10 ml-auto max-sm:w-full max-sm:*:w-full">{action}</div>}
+          </div>
         )}
-      </ul>
-
-      {o.competences.length > 0 && <p className="line-clamp-2 text-meta text-muted-foreground">{o.competences.join(' · ')}</p>}
-
-      <p className={cn('mt-auto flex items-center gap-2 border-t border-secondary pt-3 text-meta', o.etat === 'bientot' ? 'font-semibold text-warning-strong' : 'text-muted-foreground')}>
-        <CalendarClock aria-hidden className="size-4 shrink-0" />
-        <span className="truncate">
-          <LimiteOffre offre={o} />
-        </span>
-      </p>
+      </div>
     </article>
+  )
+}
+
+/** Une information de la ligne d'une offre, avec son icône. */
+function Info({ icone, className, children }: { icone: ReactNode; className?: string; children: ReactNode }) {
+  return (
+    <li className={cn('flex min-w-0 items-center gap-1.5 [&>svg]:size-4 [&>svg]:shrink-0', className)}>
+      {icone}
+      <span className="min-w-0">{children}</span>
+    </li>
+  )
+}
+
+/** Squelette de la liste des offres (même forme que les lignes). */
+export function SqueletteOffres({ nombre = 4 }: { nombre?: number }) {
+  return (
+    <SkeletonZone className="flex flex-col gap-2.5 px-3 sm:px-0">
+      {Array.from({ length: nombre }, (_, i) => (
+        <div key={i} className="flex gap-3 rounded-lg border border-border bg-card p-4 sm:gap-4 sm:p-5">
+          <Skeleton className="size-12 shrink-0 rounded-md sm:size-16" />
+          <div className="flex flex-1 flex-col gap-2.5">
+            <Skeleton className="h-5 w-1/2" />
+            <Skeleton className="h-4 w-1/3" />
+            <Skeleton className="h-3.5 w-3/4" />
+            <div className="flex gap-1.5">
+              {Array.from({ length: 3 }, (_, j) => (
+                <Skeleton key={j} className="h-6 w-20 rounded-full" />
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </SkeletonZone>
   )
 }

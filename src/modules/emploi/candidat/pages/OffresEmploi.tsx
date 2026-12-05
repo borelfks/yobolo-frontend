@@ -1,18 +1,25 @@
+import { useState } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useOffresResumees, type OffreResumee } from '@/data/hooks'
+import { useCandidaturesCompte, useOffresResumees, useProfilPro, type OffreResumee } from '@/data/hooks'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { EnteteListe, RangeePilules } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
 import { FiltreBascule, FiltreListe } from '@/modules/ecole/etablissements/components/liste/FiltreListe'
 import { RechercheListe } from '@/modules/ecole/etablissements/components/liste/RechercheListe'
 import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
-import { GrilleVignettes, SquelettePageListe } from '@/modules/ecole/etablissements/components/Vignette'
+import { GrilleFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { SquelettePageListe } from '@/modules/ecole/etablissements/components/Vignette'
 import { lireSelection, optionsDuFiltre, parmi, passeFiltres } from '@/modules/ecole/etablissements/schoolListing'
 import { estContrat, FILTRES_OFFRES, PAR_PAGE_OFFRES, texteOffre, TRIS_OFFRES, trierOffres, valeursOffre, type FiltreOffre } from '@/modules/emploi/candidat/candidatListing'
-import { VignetteOffre } from '@/modules/emploi/candidat/components/VignetteOffre'
+import { EspaceEmploi } from '@/modules/emploi/candidat/components/EspaceEmploi'
+import { FenetrePostuler } from '@/modules/emploi/candidat/components/FenetrePostuler'
+import { SqueletteOffres, VignetteOffre } from '@/modules/emploi/candidat/components/VignetteOffre'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
+import { Lien } from '@/shared/ui/Lien'
 import { CONTRATS, EXPERIENCES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
@@ -21,12 +28,14 @@ import { ROUTES } from '@/shared/utils/routes'
  * Les offres d'emploi d'une personne (canevas « Emploi : les offres ») : le
  * gabarit des listes d'écoles. Contrats en pilules, recherche, filtres Ville,
  * Domaine, Niveau d’études, Expérience, Mode de travail, Salaire indiqué ;
- * nombre d'offres et tri ; vignettes ; pagination. Tout est dans l'adresse.
+ * nombre d'offres et tri ; les offres en lignes, avec « Postuler maintenant »
+ * pour une personne (la fenêtre de la fiche) ; pagination. Tout est dans
+ * l'adresse. À droite, pour une personne, « Mon espace emploi » (ordinateur).
  */
 export function OffresEmploi() {
   return (
     <div className="mx-auto flex w-full max-w-page flex-col gap-2 pb-4 sm:gap-3 sm:px-4 sm:pt-4 sm:pb-10">
-      <ChargementDonnees fallback={<SquelettePageListe />}>
+      <ChargementDonnees fallback={<SquelettePageListe liste={<SqueletteOffres />} />}>
         <ListeOffres />
       </ChargementDonnees>
     </div>
@@ -48,6 +57,12 @@ function ListeOffres() {
   const qBrut = params.get('q') ?? ''
   const q = qBrut.trim().toLowerCase()
   const tri = parmi(params.get('tri'), TRIS_OFFRES)
+  const { account } = useSession()
+  // Seule une personne postule ; une école lit les offres (décision du 2026-12-04).
+  const candidat = account?.role === 'utilisateur'
+  const profil = useProfilPro(account?.id)
+  const envoyees = new Set(useCandidaturesCompte(account?.id).map((c) => c.offreId))
+  const [aPostuler, setAPostuler] = useState<OffreResumee | null>(null)
 
   const passe = (o: OffreResumee, sauf?: FiltreOffre) =>
     passeFiltres((f) => valeursOffre(o, f), selection, FILTRES_OFFRES, sauf) && (!salaire || !!(o.salaireMin || o.salaireMax)) && (!q || texteOffre(o).includes(q))
@@ -125,41 +140,106 @@ function ListeOffres() {
           </RangeePilules>
         }
       />
-      <BarreResultats
-        texte={resultats}
-        tri={{
-          valeur: tri,
-          options: TRIS_OFFRES.map((v) => ({ valeur: v, libelle: t(`liste.tris.${v}`) })),
-          onChange: (v) => modifier((p) => (v === 'recentes' ? p.delete('tri') : p.set('tri', v))),
-        }}
-      />
-      {liste.length === 0 ? (
-        <EmptyState
-          titre={t('liste.vide')}
-          className="rounded-none border-x-0 sm:rounded-lg sm:border-x"
-          action={
-            <Button variant="secondary" onClick={toutEffacer}>
-              {t('liste.reinitialiser')}
-            </Button>
+      {candidat ? (
+        <GrilleFiche
+          aside={
+            <div className="hidden lg:contents">
+              <EspaceEmploi />
+            </div>
           }
-        />
+        >
+          <BarreResultats
+            texte={resultats}
+            tri={{
+              valeur: tri,
+              options: TRIS_OFFRES.map((v) => ({ valeur: v, libelle: t(`liste.tris.${v}`) })),
+              onChange: (v) => modifier((p) => (v === 'recentes' ? p.delete('tri') : p.set('tri', v))),
+            }}
+          />
+          {liste.length === 0 ? (
+            <EmptyState
+              titre={t('liste.vide')}
+              className="rounded-none border-x-0 sm:rounded-lg sm:border-x"
+              action={
+                <Button variant="secondary" onClick={toutEffacer}>
+                  {t('liste.reinitialiser')}
+                </Button>
+              }
+            />
+          ) : (
+            <>
+              <div className="flex flex-col gap-2.5 px-3 sm:px-0">
+                {elements.map((o) => (
+                  <VignetteOffre key={o.id} offre={o} action={candidat && <ActionOffre offre={o} envoyee={envoyees.has(o.id)} onPostuler={() => setAPostuler(o)} />} />
+                ))}
+              </div>
+              <PaginationListe
+                page={page}
+                pages={pages}
+                total={liste.length}
+                parPage={PAR_PAGE_OFFRES}
+                unite={t('liste.unite', { count: liste.length })}
+                onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))}
+              />
+            </>
+          )}
+        </GrilleFiche>
       ) : (
         <>
-          <GrilleVignettes>
-            {elements.map((o) => (
-              <VignetteOffre key={o.id} offre={o} />
-            ))}
-          </GrilleVignettes>
-          <PaginationListe
-            page={page}
-            pages={pages}
-            total={liste.length}
-            parPage={PAR_PAGE_OFFRES}
-            unite={t('liste.unite', { count: liste.length })}
-            onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))}
+          <BarreResultats
+            texte={resultats}
+            tri={{
+              valeur: tri,
+              options: TRIS_OFFRES.map((v) => ({ valeur: v, libelle: t(`liste.tris.${v}`) })),
+              onChange: (v) => modifier((p) => (v === 'recentes' ? p.delete('tri') : p.set('tri', v))),
+            }}
           />
+          {liste.length === 0 ? (
+            <EmptyState
+              titre={t('liste.vide')}
+              className="rounded-none border-x-0 sm:rounded-lg sm:border-x"
+              action={
+                <Button variant="secondary" onClick={toutEffacer}>
+                  {t('liste.reinitialiser')}
+                </Button>
+              }
+            />
+          ) : (
+            <>
+              <div className="flex flex-col gap-2.5 px-3 sm:px-0">
+                {elements.map((o) => (
+                  <VignetteOffre key={o.id} offre={o} action={candidat && <ActionOffre offre={o} envoyee={envoyees.has(o.id)} onPostuler={() => setAPostuler(o)} />} />
+                ))}
+              </div>
+              <PaginationListe
+                page={page}
+                pages={pages}
+                total={liste.length}
+                parPage={PAR_PAGE_OFFRES}
+                unite={t('liste.unite', { count: liste.length })}
+                onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))}
+              />
+            </>
+          )}
         </>
       )}
+      {aPostuler && <FenetrePostuler offre={aPostuler} profil={profil} ouverte onFermer={() => setAPostuler(null)} />}
     </>
+  )
+}
+
+/** L'action d'une offre dans la liste, pour une personne : « Postuler maintenant », ou « Candidature envoyée ✓ » (vers Mes candidatures). */
+function ActionOffre({ offre: o, envoyee, onPostuler }: { offre: OffreResumee; envoyee: boolean; onPostuler: () => void }) {
+  const { t } = useTranslation('candidat')
+  return envoyee ? (
+    <Button asChild variant="outline" size="md">
+      <Lien to={ROUTES.candidatures}>{t('offre.envoyee.bouton')}</Lien>
+    </Button>
+  ) : (
+    <Button size="md" onClick={onPostuler}>
+      {t('offre.postuler')}
+      <span className="sr-only"> : {o.titre}</span>
+      <ArrowRight aria-hidden />
+    </Button>
   )
 }

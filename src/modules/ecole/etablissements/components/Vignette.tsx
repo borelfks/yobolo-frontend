@@ -84,7 +84,8 @@ export function SqueletteVignettes({ nombre = 4 }: { nombre?: number }) {
 }
 
 /** Squelette d'une page de liste : en-tête puis vignettes. */
-export function SquelettePageListe() {
+/** Squelette d'une page de liste : l'en-tête, puis `liste` (les vignettes par défaut ; les lignes des offres d'emploi). */
+export function SquelettePageListe({ liste = <SqueletteVignettes /> }: { liste?: ReactNode }) {
   return (
     <SkeletonZone className="gap-3">
       <div className="flex flex-col gap-3 border-y border-border bg-card px-4 py-4 sm:rounded-lg sm:border">
@@ -96,7 +97,7 @@ export function SquelettePageListe() {
           ))}
         </div>
       </div>
-      <SqueletteVignettes />
+      {liste}
     </SkeletonZone>
   )
 }

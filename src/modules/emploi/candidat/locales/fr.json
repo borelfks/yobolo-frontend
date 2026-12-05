@@ -32,7 +32,10 @@
       "salaire": "Meilleur salaire"
     },
     "vide": "Aucune offre ne correspond à votre recherche.",
-    "reinitialiser": "Réinitialiser les filtres"
+    "reinitialiser": "Réinitialiser les filtres",
+    "entrepriseValidee": "Entreprise validée par YIBOLO",
+    "publiee": "Publiée {{quand}}",
+    "competences": "Compétences"
   },
   "vignette": {
     "jusquau": "Jusqu’au {{date}}",
@@ -372,5 +375,20 @@
       "finAvant": "La fin doit venir après le début."
     }
   },
-  "echec": "Le changement n’a pas pu être enregistré. Réessayez."
+  "echec": "Le changement n’a pas pu être enregistré. Réessayez.",
+  "espace": {
+    "titre": "Mon espace emploi",
+    "profil": "Profil professionnel",
+    "candidatures": "Mes candidatures",
+    "favoris": "Offres enregistrées",
+    "etats": {
+      "valide": "Validé",
+      "attente": "En attente",
+      "refuse": "Non validé",
+      "vide": "À compléter"
+    },
+    "conseilTitre": "Faites-vous trouver",
+    "conseilTexte": "Validé par YIBOLO, votre profil professionnel est vu par les entreprises, qui peuvent vous proposer un poste.",
+    "completer": "Compléter mon profil"
+  }
 }
