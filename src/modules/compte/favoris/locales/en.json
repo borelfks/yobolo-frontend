@@ -46,7 +46,7 @@
     "voirEtablissement": "See the institution",
     "lire": "Read",
     "voirOffre": "See the offer",
-    "jusquau": "Until {{date}}",
+    "limite": "Closing date: {{date}}",
     "fermee": "Offer closed"
   },
   "vide": {

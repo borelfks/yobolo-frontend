@@ -38,8 +38,10 @@
     "competences": "Skills"
   },
   "vignette": {
-    "jusquau": "Until {{date}}",
-    "bientot": "Closing soon: {{date}}",
+    "limite": "Closing date: {{date}}",
+    "bientot_one": "Closing date: {{date}} · 1 day left",
+    "bientot_other": "Closing date: {{date}} · {{count}} days left",
+    "aujourdhui": "Closing date: today",
     "fermee": "Closed"
   },
   "offre": {

@@ -134,7 +134,7 @@ export function useFavorisAffiches() {
         logoImage: o.entreprise.logo,
         titre: o.titre,
         sous: `${o.entreprise.nom} · ${o.ville}`,
-        details: o.etat === 'fermee' ? t('ligne.fermee') : t('ligne.jusquau', { date: formaterDate(o.dateLimite, 'moyenne') }),
+        details: o.etat === 'fermee' ? t('ligne.fermee') : t('ligne.limite', { date: formaterDate(o.dateLimite, 'moyenne') }),
         action: t('ligne.voirOffre'),
         vers: ROUTES.offre(o.id),
       })

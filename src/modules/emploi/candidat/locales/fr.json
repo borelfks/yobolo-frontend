@@ -38,8 +38,10 @@
     "competences": "Compétences"
   },
   "vignette": {
-    "jusquau": "Jusqu’au {{date}}",
-    "bientot": "Se termine bientôt : {{date}}",
+    "limite": "Date limite : {{date}}",
+    "bientot_one": "Date limite : {{date}} · plus qu’un jour",
+    "bientot_other": "Date limite : {{date}} · plus que {{count}} jours",
+    "aujourdhui": "Date limite : aujourd’hui",
     "fermee": "Fermée"
   },
   "offre": {

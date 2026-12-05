@@ -46,7 +46,7 @@
     "voirEtablissement": "Voir l’établissement",
     "lire": "Lire",
     "voirOffre": "Voir l’offre",
-    "jusquau": "Jusqu’au {{date}}",
+    "limite": "Date limite : {{date}}",
     "fermee": "Offre fermée"
   },
   "vide": {

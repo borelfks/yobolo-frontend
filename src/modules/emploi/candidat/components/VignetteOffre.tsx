@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { BadgeCheck, BriefcaseBusiness, CalendarClock, Clock, GraduationCap, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { OffreResumee } from '@/data/hooks'
@@ -11,14 +11,22 @@ import { Skeleton } from '@/shared/shadcn/skeleton'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
+import { joursRestants } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** La date limite d'une offre : « Jusqu’au 16 déc. 2026 », « Se termine bientôt : 6 déc. 2026 » ou « Fermée ». */
+/**
+ * La date limite d'une offre, dite clairement : « Date limite : 16 déc. 2026 » ;
+ * quand elle approche, les jours qui restent (« … · plus que 3 jours »,
+ * « Date limite : aujourd’hui ») ; « Fermée ».
+ */
 export function LimiteOffre({ offre: o }: { offre: OffreResumee }) {
   const { t } = useTranslation('candidat')
+  const [aujourdhui] = useState(() => new Date())
   const date = formaterDate(o.dateLimite, 'moyenne')
   if (o.etat === 'fermee') return <>{t('vignette.fermee')}</>
-  return <>{o.etat === 'bientot' ? t('vignette.bientot', { date }) : t('vignette.jusquau', { date })}</>
+  if (o.etat !== 'bientot') return <>{t('vignette.limite', { date })}</>
+  const jours = joursRestants(o, aujourdhui)
+  return <>{jours <= 0 ? t('vignette.aujourdhui') : t('vignette.bientot', { date, count: jours })}</>
 }
 
 /** Le nombre de compétences montrées en étiquettes ; les autres sont comptées (« +2 »). */
