@@ -34,15 +34,23 @@ function Cellule({ label, children }: { label: string; children: React.ReactNode
   )
 }
 
-/** Le tableau de « Gérer les formations » : en-tête (ordinateur), une ligne par formation, actions. */
-export function ListeFormations({ lignes, duree, rentree, actions }: { lignes: FormationPro[]; duree: (d: string) => string; rentree: (f: FormationPro) => string; actions: (f: FormationPro) => ActionMenu[] }) {
+/** Les trois premières lettres d'une langue, pour la pastille d'un cours (« ANG », « FRA »). */
+const sigleLangue = (langue: string) => langue.normalize('NFD').replace(/[̀-ͯ]/g, '').slice(0, 3).toUpperCase()
+
+/**
+ * Le tableau de « Gérer les formations » : en-tête (ordinateur), une ligne par
+ * formation, actions. Un centre linguistique (`centre`) : ses cours, avec la
+ * langue en pastille et les colonnes Langue, Niveaux, Durée, Début.
+ */
+export function ListeFormations({ lignes, duree, rentree, actions, centre = false }: { lignes: FormationPro[]; duree: (d: string) => string; rentree: (f: FormationPro) => string; actions: (f: FormationPro) => ActionMenu[]; centre?: boolean }) {
   const { t } = useTranslation('pro', { keyPrefix: 'formations.tableau' })
+  const entetes = centre ? [t('cours'), t('langue'), t('niveaux'), t('duree'), t('debut')] : [t('formation'), t('filiere'), t('diplome'), t('duree'), t('rentree')]
   return (
-    <div role="table" aria-label={t('aria')}>
+    <div role="table" aria-label={centre ? t('ariaCours') : t('aria')}>
       <div role="row" className={cn('hidden pb-2.5 text-xs font-bold tracking-[0.02em] text-muted-foreground uppercase', COLONNES)}>
-        {(['formation', 'filiere', 'diplome', 'duree', 'rentree'] as const).map((c) => (
+        {entetes.map((c) => (
           <span key={c} role="columnheader">
-            {t(c)}
+            {c}
           </span>
         ))}
         <span role="columnheader" className="text-right">
@@ -52,7 +60,8 @@ export function ListeFormations({ lignes, duree, rentree, actions }: { lignes: F
       {lignes.map((f) => (
         <div key={f.id} role="row" className={cn('flex flex-col gap-1.5 border-t border-border py-3.5 lg:py-3', COLONNES)}>
           <span role="cell" className="flex min-w-0 items-center gap-2.5">
-            <span className={cn('grid size-11 shrink-0 place-items-center rounded-md text-legende font-extrabold', TONS[TON_DIPLOME[f.diplome] ?? 'blue'] ?? TONS.blue)}>{f.diplome}</span>
+            {/* Un cours : les trois lettres de sa langue ; une formation : son diplôme (court). */}
+            <span aria-hidden={centre || undefined} className={cn('grid size-11 shrink-0 place-items-center rounded-md text-legende font-extrabold', centre ? TONS.sky : (TONS[TON_DIPLOME[f.diplome] ?? 'blue'] ?? TONS.blue))}>{centre ? sigleLangue(f.filiere) : f.diplome}</span>
             <span className="flex min-w-0 flex-col">
               <Lien to={ROUTES.pro.editTraining(f.id)} className="text-ui font-bold text-foreground no-underline hover:text-primary">
                 {f.nom}
@@ -61,16 +70,16 @@ export function ListeFormations({ lignes, duree, rentree, actions }: { lignes: F
             </span>
           </span>
           <span role="cell">
-            <Cellule label={t('filiere')}>{f.filiere}</Cellule>
+            <Cellule label={centre ? t('langue') : t('filiere')}>{f.filiere}</Cellule>
           </span>
           <span role="cell">
-            <Cellule label={t('diplome')}>{f.diplome}</Cellule>
+            <Cellule label={centre ? t('niveaux') : t('diplome')}>{centre ? (f.niveaux ?? '—') : f.diplome}</Cellule>
           </span>
           <span role="cell">
             <Cellule label={t('duree')}>{duree(f.duree)}</Cellule>
           </span>
           <span role="cell">
-            <Cellule label={t('rentreeCourt')}>{rentree(f)}</Cellule>
+            <Cellule label={centre ? t('debut') : t('rentreeCourt')}>{rentree(f)}</Cellule>
           </span>
           <span role="cell" className="flex justify-end gap-1 max-lg:-mt-1">
             <Button asChild variant="ghost" size="icon" className="bg-primary-soft text-primary-strong hover:bg-primary-tint">
@@ -87,7 +96,7 @@ export function ListeFormations({ lignes, duree, rentree, actions }: { lignes: F
 }
 
 /** « 1 – 10 sur 12 formations », puis Précédent · numéros · Suivant (s'il y a plusieurs pages). */
-export function PaginationFormations({ total, parPage, page, onPage }: { total: number; parPage: number; page: number; onPage: (p: number) => void }) {
+export function PaginationFormations({ total, parPage, page, onPage, centre = false }: { total: number; parPage: number; page: number; onPage: (p: number) => void; /** Un centre linguistique : « … sur 4 cours ». */ centre?: boolean }) {
   const { t } = useTranslation('pro', { keyPrefix: 'formations.pagination' })
   const pages = Math.max(1, Math.ceil(total / parPage))
   const debut = total ? (page - 1) * parPage + 1 : 0
@@ -96,7 +105,7 @@ export function PaginationFormations({ total, parPage, page, onPage }: { total: 
   const nums = pages <= 7 ? Array.from({ length: pages }, (_, i) => i + 1) : voisins
   return (
     <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border pt-3">
-      <span className="text-sm text-muted-foreground">{total ? t('texte', { debut: num(debut), fin: num(fin), total: num(total), count: total }) : t('aucun')}</span>
+      <span className="text-sm text-muted-foreground">{total ? (centre ? t('texteCours', { debut: num(debut), fin: num(fin), total: num(total), count: total }) : t('texte', { debut: num(debut), fin: num(fin), total: num(total), count: total })) : t('aucun')}</span>
       {pages > 1 && (
         <nav aria-label={t('aria')} className="flex flex-wrap items-center gap-1">
           <PaginationButton aria-label={t('precedenteAria')} aria-disabled={page === 1 || undefined} onClick={() => page > 1 && onPage(page - 1)} className="flex gap-1 px-2.5">

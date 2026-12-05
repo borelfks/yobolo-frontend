@@ -309,6 +309,8 @@ export type FormationPro = {
   diplome: string
   duree: string
   rentree: string
+  /** Un cours de langue (centre linguistique) : ses niveaux CECRL (« A1 → B2 »). */
+  niveaux?: string
 }
 
 export type SessionAutoEcole = {

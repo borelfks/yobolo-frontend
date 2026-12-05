@@ -404,7 +404,12 @@
       "actions": "Actions",
       "code": "Code: {{code}}",
       "modifier": "Edit {{name}}",
-      "plus": "More actions for {{name}}"
+      "plus": "More actions for {{name}}",
+      "ariaCours": "Centre courses",
+      "cours": "Course",
+      "langue": "Language",
+      "niveaux": "Levels",
+      "debut": "Start"
     },
     "pagination": {
       "texte_one": "{{debut}} – {{fin}} of {{total}} programme",
@@ -415,7 +420,9 @@
       "suivant": "Next",
       "precedenteAria": "Previous page",
       "suivanteAria": "Next page",
-      "page": "Page {{n}}"
+      "page": "Page {{n}}",
+      "texteCours_one": "{{debut}} – {{fin}} of {{total}} course",
+      "texteCours_other": "{{debut}} – {{fin}} of {{total}} courses"
     },
     "cours": {
       "miette": "Language courses",

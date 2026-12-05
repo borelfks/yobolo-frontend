@@ -29,7 +29,9 @@ export function LogoEcole({ src, nom, alt, className }: { src?: string; nom: str
 export function VignetteEcole({ ecole: e }: { ecole: EcoleResumee }) {
   const { t } = useTranslation('schools')
   const auto = e.genre === 'auto'
-  const rentree = !e.rentree ? '' : /^chaque/i.test(e.rentree) ? t('vignette.rentreeChaqueMois') : t('vignette.rentreeLe', { date: demoDate(e.rentree) })
+  // Un centre linguistique : « Début le … » (ses cours commencent), pas « Rentrée ».
+  const centre = e.genre === 'centres-linguistiques'
+  const rentree = !e.rentree ? '' : /^chaque/i.test(e.rentree) ? (centre ? t('vignette.debutChaqueMois') : t('vignette.rentreeChaqueMois')) : centre ? t('vignette.debutLe', { date: demoDate(e.rentree) }) : t('vignette.rentreeLe', { date: demoDate(e.rentree) })
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-card-hover max-sm:h-[330px] motion-reduce:transition-none">
       <img src={e.image} alt="" className="h-[110px] w-full bg-border object-cover" />

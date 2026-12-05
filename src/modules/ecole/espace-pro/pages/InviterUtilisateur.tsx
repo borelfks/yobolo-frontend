@@ -59,8 +59,10 @@ function FormulaireInvitation() {
       }),
     [t],
   )
-  const { register, handleSubmit, formState } = useForm({ resolver: zodResolver(schema), defaultValues: { nom: '', telephone: '', email: '' } })
+  const { register, handleSubmit, formState, watch } = useForm({ resolver: zodResolver(schema), defaultValues: { nom: '', telephone: '', email: '' } })
   const { errors, isSubmitting } = formState
+  // Une invitation commencée : quitter demande confirmation (« Quitter sans enregistrer ? »).
+  const commencee = Object.values(watch()).some((v) => v.trim() !== '') || role !== 'Responsable pédagogique'
   const nomRole = (nom: string, defaut: string, champ: 'nom' | 'aide') => {
     const cle = cleRole(nom)
     return cle ? tp(`roles.${cle}.${champ}`) : defaut
@@ -69,7 +71,7 @@ function FormulaireInvitation() {
     // Invitation pas encore acceptée : « En attente », pas encore de connexion.
     await data.create('utilisateurs', { etablissementId: organisation.id, nom: v.nom.trim(), role, telephone: numeroPropre(v.telephone), email: v.email.trim(), statut: 'En attente', connexion: '—', avatar: '' }, 'utilisateur')
     toast.success(t('envoyee', { nom: v.nom.trim(), role: nomRole(role, role, 'nom') }))
-    void navigate({ href: organisation.parametres('utilisateurs') })
+    void navigate({ href: organisation.parametres('utilisateurs'), ignoreBlocker: true })
   })
   return (
     <form onSubmit={(e) => void envoyer(e)} noValidate className="flex flex-col gap-2">
@@ -100,7 +102,7 @@ function FormulaireInvitation() {
         </RadioGroup>
         <Conseil titre={t('bonASavoir')}>{t('bonASavoirTexte')}</Conseil>
       </CartePro>
-      <PiedFormulaire>
+      <PiedFormulaire modifie={commencee}>
         <Button asChild variant="outline">
           <Lien to={organisation.parametres('utilisateurs')}>{tp('commun.annuler')}</Lien>
         </Button>

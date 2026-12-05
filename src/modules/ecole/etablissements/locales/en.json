@@ -536,7 +536,9 @@
     "rentreeChaqueMois": "Intake every month",
     "depuis": "Since {{annee}}",
     "cours_one": "{{count}} course",
-    "cours_other": "{{count}} courses"
+    "cours_other": "{{count}} courses",
+    "debutLe": "Starts on {{date}}",
+    "debutChaqueMois": "Starts every month"
   },
   "ecole": {
     "recherche": "Institution or programme",

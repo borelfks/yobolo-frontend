@@ -27,6 +27,7 @@ import { useFormationsEcole } from '@/modules/ecole/espace-pro/hooks/useFormatio
 import { IMAGE_FORMATION, NIVEAUX, PREFIXE_FORMATION_CREEE, codeFormation, modeCours, nomFormation, prefixer, sansVides, sousCles, texte, versLignesProgramme, versSemestresSaisis } from '@/modules/ecole/espace-pro/proData'
 import { dateDesDonnees, formaterDate, jourISO, lireDateFrancaise } from '@/shared/utils/dates'
 import { lireFichier, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
+import { aChange } from '@/shared/utils/modifications'
 
 /** Valeurs fixes des listes : enregistrées telles quelles, affichées via une clé de traduction. */
 const NIVEAUX_CLES = ['none', 'probatoire', 'bac', 'btsHnd', 'licence'] as const
@@ -164,6 +165,11 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
   const [semestres, setSemestres] = useState(() => versSemestresSaisis(programme))
   const [erreurs, setErreurs] = useState<Record<string, string>>({})
   const [enCours, setEnCours] = useState(false)
+  // Toute la saisie, comparée à celle de départ : quitter avec des changements demande confirmation (« Quitter sans enregistrer ? »),
+  // et une formation modifiée garde « Enregistrer » gris tant que rien n'a changé. Les onglets du formulaire se traversent sans fenêtre.
+  const saisie = { diplome, secteur, domaine, specialite, option, niveau, duree, modes, dateLimite, description, rentree, photo, objectifs, selection, pieces, debouches, secteurs, carriere, semestres, langue, intitule, niveauDepart, niveauVise, examens, volume, formules, modalite, publics, testNiveau }
+  const [depart] = useState(saisie)
+  const change = aChange(saisie, depart)
 
   const choix = (xs: ElementNomenclature[]): Choix[] => xs.map((x) => ({ value: x.id, label: x.nom }))
   const options = specialite ? choix(enfants(specialite, 'option')) : []
@@ -278,7 +284,7 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
       const ici = Object.fromEntries(Object.entries(e).filter(([c]) => (ONGLET_DU_CHAMP[c] ?? '') === onglet))
       setErreurs(ici)
       if (Object.keys(ici).length > 0) return void toast.error(t('erreurs.corriger'))
-      return void navigate({ href: adresse(suivant) })
+      return void navigate({ href: adresse(suivant), ignoreBlocker: true })
     }
     // Au dernier onglet : tout le formulaire est vérifié, puis la formation est publiée.
     setErreurs(e)
@@ -292,7 +298,8 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
     try {
       await enregistrer()
       toast.success(centre ? t('cours.publie') : t('publiee'))
-      void navigate({ href: ROUTES.pro.trainings })
+      // Enregistrée : on part sans « Quitter sans enregistrer ? ».
+      void navigate({ href: ROUTES.pro.trainings, ignoreBlocker: true })
     } finally {
       setEnCours(false)
     }
@@ -502,11 +509,12 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
             </CartePro>
           </>
         )}
-        <PiedFormulaire>
+        <PiedFormulaire modifie={change} garderSur={id ? ROUTES.pro.editTraining(id) : ROUTES.pro.newTraining}>
           <Button asChild variant="outline">
             <Lien to={ROUTES.pro.trainings}>{tp('commun.annuler')}</Lien>
           </Button>
-          <Button loading={enCours} onClick={() => void envoyer()}>
+          {/* Une formation modifiée : « Enregistrer » gris tant que rien n'a changé (au dernier onglet). */}
+          <Button loading={enCours} disabled={!!id && !change && onglet === ONGLETS[ONGLETS.length - 1]} onClick={() => void envoyer()}>
             {onglet !== ONGLETS[ONGLETS.length - 1] ? t('actions.continuer') : id ? tp('commun.enregistrerModifications') : t('actions.publier')}
           </Button>
         </PiedFormulaire>

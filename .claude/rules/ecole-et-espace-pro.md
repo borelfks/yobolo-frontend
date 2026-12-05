@@ -38,6 +38,7 @@ Un **type d'école** à part entière (`Centre linguistique`, adresse `/ecoles/c
 - **Page d'un cours** : langue, niveaux (« B1 → C1 »), durée et volume horaire, début ; attestation, horaires, formules, mode, public, examens préparés, test de niveau ; onglets Détails · Programme · Conditions d'admission ; « Autres cours du centre ».
 - **Espace pro** (`proNavCentre`) : Tableau de bord · **Profil du centre** · **Cours de langue** (Gérer les cours, Créer un cours) · Contenus et informations · Statistiques · Mes favoris · Paramètres ; tableau de bord en « Cours » et « Langues », sans « Débouchés ».
 - Pas de prix, comme toute formation.
+- **Données de départ** : 4 centres (Centre de Langues Global à Yaoundé, compte `contact@langues.cm` ; Institut Bilingue de Douala ; Centre de Langues Étrangères de Bafoussam ; Maison des Langues de Buea), 11 cours de langue, des avis et une FAQ ; « Gérer les cours » montre la langue en pastille (ANG, FRA…) et les colonnes Langue, Niveaux, Durée, Début ; les vignettes disent « Début le … ».
 
 ## Auto-école
 - Fiche : **Aperçu** · **Formations & Permis** · **Tarifs** · **Planning** · **Galerie** · **Avis** ; « Contact & accès » et « Pourquoi nous choisir ? » à droite. Elle montre tout ce que le profil enregistre (présentation, informations clés, site, second téléphone, WhatsApp, plan d'accès).

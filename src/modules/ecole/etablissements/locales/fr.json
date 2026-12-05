@@ -536,7 +536,9 @@
     "rentreeChaqueMois": "Rentrée chaque mois",
     "depuis": "Depuis {{annee}}",
     "cours_one": "{{count}} cours",
-    "cours_other": "{{count}} cours"
+    "cours_other": "{{count}} cours",
+    "debutLe": "Début le {{date}}",
+    "debutChaqueMois": "Début chaque mois"
   },
   "ecole": {
     "recherche": "Établissement ou formation",

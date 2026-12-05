@@ -3,5 +3,9 @@
   {"id":"faq-ipc-2","etablissementId":"ipc","q":"Quels diplômes faut-il pour s’inscrire ?","r":"Le baccalauréat pour les BTS et les licences, une licence pour le master. Les conditions de chaque formation sont sur sa page.","categorie":"Admission"},
   {"id":"faq-ipc-3","etablissementId":"ipc","q":"Proposez-vous des cours du soir ?","r":"Oui. Plusieurs formations ont des cours du soir ou du jour et du soir, pour les personnes qui travaillent.","categorie":"Formation"},
   {"id":"faq-ipc-4","etablissementId":"ipc","q":"Les stages sont-ils obligatoires ?","r":"Oui. Chaque formation comprend un stage en entreprise, avec un suivi par nos enseignants.","categorie":"Formation"},
-  {"id":"faq-ipc-5","etablissementId":"ipc","q":"Les diplômes sont-ils reconnus par l’État ?","r":"Oui. Nos BTS, licences et master préparent à des diplômes reconnus par le MINESUP.","categorie":"Diplômes"}
+  {"id":"faq-ipc-5","etablissementId":"ipc","q":"Les diplômes sont-ils reconnus par l’État ?","r":"Oui. Nos BTS, licences et master préparent à des diplômes reconnus par le MINESUP.","categorie":"Diplômes"},
+  {"id":"faq-clg-1","etablissementId":"langues","q":"Faut-il passer un test de niveau avant de s’inscrire ?","r":"Oui, un test gratuit de 30 minutes, à l’écrit et à l’oral, au secrétariat ou en ligne. Il vous place dans le groupe de votre niveau (A1 à C2).","categorie":"Admission"},
+  {"id":"faq-clg-2","etablissementId":"langues","q":"Les cours ont-ils lieu le soir ?","r":"Oui : du lundi au jeudi de 17 h 30 à 19 h 30, et le samedi matin pour les formules week-end.","categorie":"Formation"},
+  {"id":"faq-clg-3","etablissementId":"langues","q":"Organisez-vous les examens TOEIC, TCF ou IELTS ?","r":"Nous préparons à ces examens avec des examens blancs ; l’inscription à l’examen officiel se fait auprès du centre agréé, que nous vous indiquons.","categorie":"Diplômes"},
+  {"id":"faq-clg-4","etablissementId":"langues","q":"Que reçoit-on à la fin d’un cours ?","r":"Une attestation de fin de formation, ou un certificat de niveau (CECRL) après l’évaluation finale.","categorie":"Diplômes"}
 ]

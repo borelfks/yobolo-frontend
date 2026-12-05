@@ -404,7 +404,12 @@
       "actions": "Actions",
       "code": "Code : {{code}}",
       "modifier": "Modifier {{name}}",
-      "plus": "Plus d’actions pour {{name}}"
+      "plus": "Plus d’actions pour {{name}}",
+      "ariaCours": "Cours du centre",
+      "cours": "Cours",
+      "langue": "Langue",
+      "niveaux": "Niveaux",
+      "debut": "Début"
     },
     "pagination": {
       "texte_one": "{{debut}} – {{fin}} sur {{total}} formation",
@@ -415,7 +420,9 @@
       "suivant": "Suivant",
       "precedenteAria": "Page précédente",
       "suivanteAria": "Page suivante",
-      "page": "Page {{n}}"
+      "page": "Page {{n}}",
+      "texteCours_one": "{{debut}} – {{fin}} sur {{total}} cours",
+      "texteCours_other": "{{debut}} – {{fin}} sur {{total}} cours"
     },
     "cours": {
       "miette": "Cours de langue",

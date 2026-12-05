@@ -16,6 +16,8 @@ Chaque ligne est un défaut qui a vraiment eu lieu sur ce projet. Le relire avan
 | Composant dans `main.tsx` ou à côté de constantes | oxlint `only-export-components`, rafraîchissement à chaud cassé | un fichier de composant n'exporte que des composants (`FavorisDuCompte` dans `src/app/`) |
 | Nouvelle taille de texte | tailwind-merge effaçait la couleur du texte | déclarer la taille aussi dans `src/shared/utils/cn.ts` |
 | Bouton principal désactivé | il restait bleu pâli, on croyait pouvoir cliquer | gris (`disabled:not-aria-busy:` dans `variants.ts`), sauf pendant `loading` |
+| Formulaire sans « Quitter sans enregistrer ? » | « Créer une formation » (et « Créer un cours ») et « Inviter un utilisateur » laissaient partir sans fenêtre (2026-12-05) | tout `PiedFormulaire` reçoit `modifie` (et `garderSur` pour ses onglets) ; toute navigation après l'enregistrement passe `ignoreBlocker` |
+| Formations de départ sans date limite | 22 formations sur 31 : les modifier bloquait l'enregistrement (« Indiquez la date limite », 2026-12-05) | une donnée de départ remplit **tous** les champs obligatoires de son formulaire |
 | Pied de formulaire collé | il était une carte avec ombre, « trop visible » | `sticky -bottom-px` + `useColleEnBas` (IntersectionObserver) : bande blanche et filet seulement quand il flotte |
 
 ## Traduction

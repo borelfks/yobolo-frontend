@@ -145,9 +145,9 @@ function GererFormations() {
           </Button>
         </div>
       ) : (
-        <ListeFormations lignes={visibles} duree={duree} rentree={rentree} actions={actions} />
+        <ListeFormations lignes={visibles} duree={duree} rentree={rentree} actions={actions} centre={centre} />
       )}
-      <PaginationFormations total={filtrees.length} parPage={PAR_PAGE} page={courante} onPage={setPage} />
+      <PaginationFormations total={filtrees.length} parPage={PAR_PAGE} page={courante} onPage={setPage} centre={centre} />
     </CartePro>
   )
 }
