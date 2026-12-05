@@ -26,6 +26,7 @@ Code : `modules/emploi/candidat/` (namespace `candidat` : offres, Postuler, prof
 5. « Votre profil et cette offre » (personne seulement) : poste, domaine, niveau, expérience, compétences, langues comparés au profil professionnel.
 6. Les **vues** d'une offre sont mesurées (`vueOffre`), seulement celles des personnes.
 7. Liste des offres (`/emploi`) : même gabarit que les listes d'écoles (pilules des contrats, recherche, filtres dont le domaine, tri), filtres dans l'adresse.
+8. **Vignette d'une offre** (`VignetteOffre`, 2026-12-05) : l'entreprise en tête (logo, nom, domaines) et le cœur ; le poste ; contrat et mode en badges ; lieu et salaire avec leur icône ; compétences ; date limite en pied (ambre quand elle approche). Le salaire est **toujours affiché** : le montant en vert, sinon « Salaire à négocier ».
 
 ## Le profil professionnel (personne)
 1. `/profil-professionnel`, **deux onglets** : « Poste recherché » (**un ou plusieurs métiers, domaines et spécialités** : `metiers`, `domaines`, `specialites` ; contrats, disponibilité, villes, mode de travail, salaire) et « Parcours, diplômes et CV » (niveau, années d'expérience, diplômes / certifications, expériences avec une description, compétences, langues avec niveau, CV).
