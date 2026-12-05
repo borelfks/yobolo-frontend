@@ -5,16 +5,16 @@ import { fcfa } from '@/shared/utils/format'
 
 /**
  * Les libellés d'une offre, dans la langue choisie (common, emploi.*) : contrat
- * avec sa durée (« CDD · 6 mois »), salaire (« 350 000 – 450 000 FCFA / mois »,
- * « Salaire à négocier »), lieu (« Douala, Akwa »). Servent à la personne, à
+ * avec sa durée (« CDD · 6 mois »), salaire (« 350 000 – 450 000 FCFA / mois » ;
+ * rien quand l'entreprise ne l'a pas saisi), lieu (« Douala, Akwa »). Servent à la personne, à
  * l'entreprise et à l'administration.
  */
 export function useLibellesEmploi() {
   const { t } = useTranslation()
   const contrat = (o: Pick<Offre, 'contrat' | 'dureeMois'>) =>
     o.dureeMois && CONTRATS_A_DUREE.includes(o.contrat) ? t('emploi.contratDuree', { contrat: t(`emploi.contrats.${o.contrat}`), count: o.dureeMois }) : t(`emploi.contrats.${o.contrat}`)
-  const salaire = (min?: number, max?: number) => {
-    if (!min && !max) return t('emploi.salaireNegocier')
+  const salaire = (min?: number, max?: number): string | undefined => {
+    if (!min && !max) return undefined
     if (min && max && min !== max) return t('emploi.salaireEntre', { min: fcfa(min).replace(/\s*FCFA$/, ''), max: fcfa(max) })
     return t('emploi.salaireMois', { montant: fcfa((min || max)!) })
   }

@@ -215,7 +215,7 @@
     "salaireDe": "From",
     "salaireA": "To",
     "fcfa": "FCFA",
-    "salaireAide": "Leave blank to show “Salary negotiable”.",
+    "salaireAide": "Leave blank to show no salary.",
     "description": "Description",
     "descriptionPoste": "Job description",
     "descriptionExemple": "Present the position, the team and what you expect from the person hired.",

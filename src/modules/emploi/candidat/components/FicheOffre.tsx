@@ -41,7 +41,7 @@ function Etiquettes({ elements }: { elements: string[] }) {
   )
 }
 
-/** Les faits de l'en-tête d'une offre : Contrat, Niveau requis, Expérience, Salaire. */
+/** Les faits de l'en-tête d'une offre : Contrat, Niveau requis, Expérience, Salaire (s'il est saisi). */
 export function FaitsOffre({ offre: o }: { offre: OffreResumee }) {
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
@@ -51,7 +51,7 @@ export function FaitsOffre({ offre: o }: { offre: OffreResumee }) {
       <Fait icone={<BriefcaseBusiness />} libelle={t('offre.faits.contrat')} valeur={contrat(o)} />
       <Fait icone={<GraduationCap />} libelle={t('offre.faits.niveau')} valeur={tc(`emploi.niveaux.${o.niveau}`)} />
       <Fait icone={<Hourglass />} libelle={t('offre.faits.experience')} valeur={tc(`emploi.experiences.${o.experience}`)} />
-      <Fait icone={<Banknote />} libelle={t('offre.faits.salaire')} valeur={salaire(o.salaireMin, o.salaireMax)} />
+      {!!(o.salaireMin || o.salaireMax) && <Fait icone={<Banknote />} libelle={t('offre.faits.salaire')} valeur={salaire(o.salaireMin, o.salaireMax)} />}
     </div>
   )
 }

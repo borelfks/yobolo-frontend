@@ -23,8 +23,7 @@ export function LimiteOffre({ offre: o }: { offre: OffreResumee }) {
  * nom, domaines du poste) et le cœur ; puis le poste, le contrat et le mode
  * de travail en badges, le lieu et le salaire avec leur icône, les
  * compétences sur une ligne, et la date limite en pied (ambre quand elle
- * approche). Le salaire est toujours affiché : le montant en vert, sinon
- * « Salaire à négocier ». Toutes les vignettes ont la même hauteur ; toute la
+ * approche). Sans salaire saisi, la ligne du salaire ne s'affiche pas. Toutes les vignettes ont la même hauteur ; toute la
  * carte mène à l'offre.
  */
 export function VignetteOffre({ offre: o }: { offre: OffreResumee }) {
@@ -60,10 +59,12 @@ export function VignetteOffre({ offre: o }: { offre: OffreResumee }) {
           <MapPin aria-hidden className="mt-px size-4 shrink-0" />
           <span className="min-w-0 break-words">{lieu(o)}</span>
         </li>
-        <li className="flex min-w-0 items-start gap-2">
-          <Banknote aria-hidden className={cn('mt-px size-4 shrink-0', montant ? 'text-success' : 'text-muted-foreground')} />
-          <span className={cn('min-w-0 break-words', montant ? 'font-bold text-success' : 'font-semibold text-foreground-soft')}>{salaire(o.salaireMin, o.salaireMax)}</span>
-        </li>
+        {montant && (
+          <li className="flex min-w-0 items-start gap-2 font-bold text-success">
+            <Banknote aria-hidden className="mt-px size-4 shrink-0" />
+            <span className="min-w-0 break-words">{salaire(o.salaireMin, o.salaireMax)}</span>
+          </li>
+        )}
       </ul>
 
       {o.competences.length > 0 && <p className="line-clamp-2 text-meta text-muted-foreground">{o.competences.join(' · ')}</p>}

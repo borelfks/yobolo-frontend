@@ -215,7 +215,7 @@
     "salaireDe": "De",
     "salaireA": "À",
     "fcfa": "FCFA",
-    "salaireAide": "Laissez vide pour afficher « Salaire à négocier ».",
+    "salaireAide": "Laissez vide pour ne pas afficher de salaire.",
     "description": "Description",
     "descriptionPoste": "Description du poste",
     "descriptionExemple": "Présentez le poste, l’équipe et ce que vous attendez de la personne recrutée.",

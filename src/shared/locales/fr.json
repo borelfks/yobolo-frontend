@@ -487,7 +487,6 @@
       "refusee": "Non retenue"
     },
     "verifie": "Profil vérifié",
-    "salaireNegocier": "Salaire à négocier",
     "salaireMois": "{{montant}} / mois",
     "salaireEntre": "{{min}} – {{max}} / mois",
     "verifieLong": "Profil vérifié par YIBOLO"

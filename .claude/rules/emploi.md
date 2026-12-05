@@ -19,14 +19,14 @@ Code : `modules/emploi/candidat/` (namespace `candidat` : offres, Postuler, prof
 4. Sa **bannière** s'affiche en haut de ses offres, de son tableau de bord, de son profil et de sa fiche dans l'admin.
 
 ## L'offre
-1. Champs : intitulé, nombre de postes, type de contrat (durée pour un contrat limité), mode de travail, lieu (siège par défaut), salaire (vide : « Salaire à négocier »), **domaines du poste** (un ou plusieurs, parmi **tous** les domaines de YIBOLO, le premier de l'entreprise par défaut), description, missions, niveau d'études, expérience, compétences, **langues**, **diplômes / certifications souhaités**, **permis**, **avantages** (repris du profil), date limite, pièces demandées (CV toujours, lettre de motivation, diplômes).
+1. Champs : intitulé, nombre de postes, type de contrat (durée pour un contrat limité), mode de travail, lieu (siège par défaut), salaire (facultatif : vide, il ne s'affiche pas), **domaines du poste** (un ou plusieurs, parmi **tous** les domaines de YIBOLO, le premier de l'entreprise par défaut), description, missions, niveau d'études, expérience, compétences, **langues**, **diplômes / certifications souhaités**, **permis**, **avantages** (repris du profil), date limite, pièces demandées (CV toujours, lettre de motivation, diplômes).
 2. **Publiée tout de suite** ; fermée par l'entreprise ou **seule à sa date limite** ; on la modifie, la duplique (`?copie=`), la rouvre, la supprime.
 3. **Une seule page** pour la lire (`/emploi/offres/:id`) : les détails puis « Profil recherché » ; plus d'onglets (l'ancienne adresse `…/profil` ramène à l'offre). La personne voit **exactement** ce que l'entreprise a saisi.
 4. Actions sur la fiche : « Postuler maintenant » (personne), le cœur, « Partager » (tous). Sur téléphone : dans la **barre fixée en bas** (`BarreActionMobile`).
 5. « Votre profil et cette offre » (personne seulement) : poste, domaine, niveau, expérience, compétences, langues comparés au profil professionnel.
 6. Les **vues** d'une offre sont mesurées (`vueOffre`), seulement celles des personnes.
 7. Liste des offres (`/emploi`) : même gabarit que les listes d'écoles (pilules des contrats, recherche, filtres dont le domaine, tri), filtres dans l'adresse.
-8. **Vignette d'une offre** (`VignetteOffre`, 2026-12-05) : l'entreprise en tête (logo, nom, domaines) et le cœur ; le poste ; contrat et mode en badges ; lieu et salaire avec leur icône ; compétences ; date limite en pied (ambre quand elle approche). Le salaire est **toujours affiché** : le montant en vert, sinon « Salaire à négocier ».
+8. **Vignette d'une offre** (`VignetteOffre`, 2026-12-05) : l'entreprise en tête (logo, nom, domaines) et le cœur ; le poste ; contrat et mode en badges ; lieu et salaire avec leur icône ; compétences ; date limite en pied (ambre quand elle approche). Le salaire en vert, **seulement s'il est saisi** (pas de « Salaire à négocier », décision du 2026-12-05).
 
 ## Le profil professionnel (personne)
 1. `/profil-professionnel`, **deux onglets** : « Poste recherché » (**un ou plusieurs métiers, domaines et spécialités** : `metiers`, `domaines`, `specialites` ; contrats, disponibilité, villes, mode de travail, salaire) et « Parcours, diplômes et CV » (niveau, années d'expérience, diplômes / certifications, expériences avec une description, compétences, langues avec niveau, CV).

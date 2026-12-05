@@ -785,7 +785,7 @@ export type Offre = {
   arrondissement?: string
   ville: string
   quartier?: string
-  /** Salaire mensuel en FCFA ; sans salaire : « à négocier ». */
+  /** Salaire mensuel en FCFA ; sans salaire, rien ne s'affiche. */
   salaireMin?: number
   salaireMax?: number
   description: string
