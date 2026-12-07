@@ -536,5 +536,22 @@
       "adultes": "Adults",
       "professionnels": "Professionals"
     }
+  },
+  "consultation": {
+    "genres": {
+      "independant": "Independent consultant",
+      "cabinet": "Consulting firm"
+    },
+    "experiences": {
+      "moins2": "Less than 2 years",
+      "2-5": "2 to 5 years",
+      "5-10": "5 to 10 years",
+      "10+": "More than 10 years"
+    },
+    "statuts": {
+      "enAttente": "Awaiting verification",
+      "valide": "Verified consultant",
+      "refuse": "Not approved"
+    }
   }
 }

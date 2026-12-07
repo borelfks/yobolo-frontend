@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { addDays, format, isSameDay, startOfDay, subDays } from 'date-fns'
 import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Compte, Entreprise, Etablissement, Evenement, Formation, InscriptionAutoEcole, Offre, PermisCode, ProfilPro, ProvenanceVisite, TypeSlug } from '@/shared/types'
+import { consultantVisible } from '@/shared/utils/consultation'
 import { etatOffre, type EtatOffre } from '@/shared/utils/emploi'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
 import { POUR_TOUS, useCollection, type Collections } from './index'
@@ -448,8 +449,9 @@ export function useDomainesExpertise() {
   return useCollection('domainesExpertise')
 }
 
+/** Les consultants montrés sur le site : ceux que YIBOLO a vérifiés (l'admin lit toute la table). */
 export function useExperts() {
-  return useCollection('experts')
+  return useCollection('experts').filter(consultantVisible)
 }
 
 /** Les publications du fil (sans les brouillons). */

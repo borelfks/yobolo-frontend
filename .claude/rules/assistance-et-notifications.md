@@ -44,6 +44,7 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 | Candidature reçue | l'entreprise |
 | Candidature retenue / refusée (avec le motif) | la personne |
 | Entreprise validée / refusée | l'entreprise |
+| Consultant validé / refusé (avec le motif) | le consultant |
 | Profil professionnel validé / refusé | la personne |
 | Correction d'un accord demandée par l'admin | l'école |
 

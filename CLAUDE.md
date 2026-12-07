@@ -38,7 +38,7 @@ npm run api:generate # Orval (quand yibolo-backend publiera son OpenAPI)
 ```
 Design system (développement seulement) : http://localhost:5199/design-system — tous les composants, variantes et états.
 
-Comptes de démo : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm` (École – IPES), `contact@cfp-btp.cm` (École – CFP), `contact@langues.cm` (Centre linguistique), `contact@conduiteplus.cm` (Auto-école), `contact@scd.cm` (Entreprise validée), `contact@agrisud.cm` (Entreprise en attente de validation), `m.atangana@yibolo.cm` (équipe YIBOLO, super administratrice ; aussi `p.essomba@yibolo.cm`, `c.fouda@yibolo.cm`), mot de passe `yibolo2026`.
+Comptes de démo : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm` (École – IPES), `contact@cfp-btp.cm` (École – CFP), `contact@langues.cm` (Centre linguistique), `contact@conduiteplus.cm` (Auto-école), `contact@scd.cm` (Entreprise validée), `contact@agrisud.cm` (Entreprise en attente de validation), `alain.tchana@exemple.cm` (Consultant vérifié), `contact@ndjock-conseil.cm` (Cabinet de conseil en attente de vérification), `m.atangana@yibolo.cm` (équipe YIBOLO, super administratrice ; aussi `p.essomba@yibolo.cm`, `c.fouda@yibolo.cm`), mot de passe `yibolo2026`.
 
 ## Repères dans le code
 - `src/app/` : la coquille (routes, cadres `layouts/`, styles, `erreursGlobales.ts`).

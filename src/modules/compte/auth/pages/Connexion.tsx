@@ -83,7 +83,7 @@ export function Connexion() {
     }
     // Suspendu par l'équipe YIBOLO (le compte, ou l'établissement qu'il gère) : la connexion est refusée.
     const suspensions = await data.list('statutsComptes')
-    if (suspensions.some((s) => s.statut === 'Suspendu' && (s.id === compte.id || s.id === compte.ecoleId || s.id === compte.entrepriseId))) {
+    if (suspensions.some((s) => s.statut === 'Suspendu' && (s.id === compte.id || s.id === compte.ecoleId || s.id === compte.entrepriseId || s.id === compte.consultantId))) {
       setError('root', { message: t('connexion.errors.suspendu') })
       return
     }
@@ -98,9 +98,10 @@ export function Connexion() {
     await ouvrir(compte)
   }
 
-  /** Numéro confirmé : l'école sans établissement termine son inscription (pièces) ; les autres entrent. */
+  /** Numéro confirmé : l'école, l'entreprise ou le consultant sans fiche termine son inscription (pièces) ; les autres entrent. */
   const ouvrir = async (compte: Compte) => {
-    const sansOrganisation = compte.role === 'entreprise' ? !compte.entrepriseId : compte.role !== 'utilisateur' && compte.role !== 'administrateur' && !compte.ecoleId
+    const sansOrganisation =
+      compte.role === 'entreprise' ? !compte.entrepriseId : compte.role === 'consultant' ? !compte.consultantId : compte.role !== 'utilisateur' && compte.role !== 'administrateur' && !compte.ecoleId
     if (sansOrganisation) {
       toast.success(t('connexion.confirmer.reprise'))
       navigate({ href: ROUTES.signUp, state: { reprise: compte.id } })

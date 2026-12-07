@@ -63,7 +63,9 @@
     "entrepriseDetail": "{{ville}} · registered {{quand}} · RCCM and NIU to check",
     "examiner": "Review",
     "profilPro": "Professional profile to validate: {{nom}}",
-    "profilProDetail": "{{metier}} · sent {{quand}} · diplomas and CV to check"
+    "profilProDetail": "{{metier}} · sent {{quand}} · diplomas and CV to check",
+    "consultant": "Consultant to approve: {{nom}}",
+    "consultantDetail": "{{ville}} · signed up {{quand}} · credentials to check"
   },
   "equipe": {
     "titre": "Team activity",

@@ -11,9 +11,9 @@ L'architecture (un seul code, une seule connexion, une seule base) est dans [fro
 ## Les rubriques (menu latéral, dans l'ordre)
 | Rubrique | Ce qu'on y fait |
 |---|---|
-| **Vue d'ensemble** | chiffres clés (comptes, **Écoles** dont auto-écoles, publications, visites, signalements), nouveaux comptes, comptes par type, établissements par région ; **« À traiter »** : entreprises à valider, profils professionnels à valider, signalements, demandes d'assistance ; export PDF |
+| **Vue d'ensemble** | chiffres clés (comptes, **Écoles** dont auto-écoles, publications, visites, signalements), nouveaux comptes, comptes par type, établissements par région ; **« À traiter »** : entreprises à valider, profils professionnels à valider, consultants à valider, signalements, demandes d'assistance ; export PDF |
 | **Statistiques** | onglets École, Emploi, Accueil, Comptes ; période ; tout est calculé ou mesuré |
-| **Utilisateurs** | Personnes · **Écoles** (avec les puces « Centres linguistiques » et « Auto-écoles » ; `/admin/utilisateurs/auto-ecoles` ouvre cette puce) · Consultants · Entreprises ; une **fiche complète** pour chacun ; compteur rouge sur le menu (entreprises et profils en attente) ; Écoles et Entreprises ont une carte **« Sans site web »** (nombre sur le total montré, et combien ont demandé « Être contacté » ; suit la puce ou le filtre choisi) |
+| **Utilisateurs** | Personnes · **Écoles** (avec les puces « Centres linguistiques » et « Auto-écoles » ; `/admin/utilisateurs/auto-ecoles` ouvre cette puce) · Consultants · Entreprises ; une **fiche complète** pour chacun ; compteur rouge sur le menu (entreprises, profils et consultants en attente) ; Écoles et Entreprises ont une carte **« Sans site web »** (nombre sur le total montré, et combien ont demandé « Être contacté » ; suit la puce ou le filtre choisi) |
 | **Modération** | Publications (filtre « Domaine » à choix multiple), Avis, Commentaires, Contenus des écoles, **Offres d'emploi** : masquer, rétablir, supprimer |
 | **Signalements** | à traiter / traités ; décision écrite sur chaque signalement reçu (`signalements`, `signalementsAvis`) |
 | **Assistance** | demandes du formulaire « Aide et contact » : à traiter / traitées, réponse (la personne la reçoit dans ses notifications, l'école dans la cloche de son espace pro), « Rouvrir » ouvre le champ de réponse ; une demande « Être contacté » (site web) arrive dans **« À traiter »** comme les autres, au nom de l'école ou de l'entreprise (filtre par sujet « Création d’un site web ») ; **pas d'onglet à part** |
@@ -28,7 +28,7 @@ Le porteur du projet veut que l'admin voie **toutes** les informations, document
 - **École** : Informations (tout ce que l'école a saisi à l'inscription et dans son profil), **Documents** (accords « À vérifier » → « Marquer vérifié » ou « Demander une correction » qui prévient l'école ; certificat du NIU ; badge « Établissement vérifié » à retirer ou rendre), Formations (masquer, rétablir), Contenus, Avis (masquer), Équipe (retirer un accès), Statistiques, Signalements, Historique.
 - **Auto-école** : Documents, Permis & tarifs, Planning, Contenus, Avis, Statistiques.
 - **Entreprise** : Informations (domaines, coordonnées, validation), Documents (RCCM, NIU), Offres, Candidatures, Historique ; Valider / Refuser (motif), Suspendre dans l'en-tête.
-- **Consultant** (expert) : Informations (un ou plusieurs domaines), Publications.
+- **Consultant** (expert) : Informations (un ou plusieurs domaines ; pour un consultant inscrit, tout ce qu'il a saisi), **Documents** (consultant inscrit : pièce d'identité ou RCCM, CV, diplômes / certifications, NIU ; Valider / Refuser avec motif dans l'en-tête), Publications, Historique. Liste : colonne « Vérification », carte « À vérifier », « Examiner » ouvre ses documents.
 - « Voir » d'une liste ouvre la fiche (jamais l'onglet de la liste gardé dans l'adresse).
 
 ## Les décisions qui agissent sur le site
@@ -37,6 +37,7 @@ Le porteur du projet veut que l'admin voie **toutes** les informations, document
 | Masquer un contenu (publication, avis, commentaire, actualité, document, média, formation, offre) | il disparaît pour tous (`moderations`, `useVisibles`) |
 | Suspendre un compte, un établissement, une auto-école | connexion refusée (« Ce compte est suspendu par YIBOLO… »), l'établissement disparaît des annuaires et de sa fiche (`statutsComptes`) |
 | Valider / refuser une entreprise | elle publie (ou non) ses offres ; elle est prévenue |
+| Valider / refuser un consultant | il est montré (ou non) sur le site ; il est prévenu |
 | Valider / refuser un profil professionnel | il devient visible des entreprises (Talents) et ses candidatures portent « Profil vérifié » ; la personne est prévenue |
 | Demander une correction d'un accord | l'école est prévenue ; l'accord est « À vérifier » |
 | Retirer le badge « Établissement vérifié » | il disparaît de la fiche et des listes |

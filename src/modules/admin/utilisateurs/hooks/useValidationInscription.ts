@@ -4,35 +4,43 @@ import { toast } from 'sonner'
 import { data } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { ajouterAuJournal } from '@/modules/admin/journal'
-import type { Entreprise } from '@/shared/types'
+import type { Compte, Entreprise, Expert } from '@/shared/types'
 import { horodatage } from '@/shared/utils/dates'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
+/** Ce qu'on valide : une entreprise (elle publie ensuite ses offres) ou un consultant (il est ensuite montré sur le site). */
+type Cible = { genre: 'entreprise'; ligne: Entreprise } | { genre: 'consultant'; ligne: Expert }
+
 /**
- * Valider ou refuser l'inscription d'une entreprise (décision du 2026-12-02 :
- * une entreprise publie ses offres une fois validée par YIBOLO). La décision
- * est enregistrée sur l'entreprise, ses comptes en sont prévenus (cloche),
- * elle est notée au journal de l'équipe (en français, comme les données).
+ * Valider ou refuser une inscription vérifiée par YIBOLO : une entreprise
+ * (décision du 2026-12-02) ou un consultant (décision du 2026-12-07). La
+ * décision est enregistrée sur la fiche, ses comptes en sont prévenus
+ * (cloche), elle est notée au journal de l'équipe (en français, comme les
+ * données). Un seul code pour les deux.
  */
-export function useValidationEntreprise() {
+export function useValidationInscription() {
   const { t } = useTranslation('admin-utilisateurs')
   const moi = useAdministrateur()
-  const decider = async (e: Entreprise, statut: 'Validée' | 'Refusée', motif = '') => {
+  const decider = async (cible: Cible, valide: boolean, motif = '') => {
     const fr = i18next.getFixedT('fr', 'admin-utilisateurs')
+    const { genre, ligne } = cible
+    const cle = genre === 'entreprise' ? 'entreprises' : 'consultants'
+    const decision = { decideeLe: new Date().toISOString(), decideePar: moi?.nom, motifRefus: valide ? undefined : motif.trim() }
+    const sesComptes = (c: Compte) => (genre === 'entreprise' ? c.entrepriseId === ligne.id : c.consultantId === ligne.id)
     try {
-      await data.update('entreprises', e.id, { statut, decideeLe: new Date().toISOString(), decideePar: moi?.nom, motifRefus: statut === 'Refusée' ? motif.trim() : undefined })
-      const comptes = (await data.list('comptes')).filter((c) => c.entrepriseId === e.id)
-      for (const c of comptes)
+      if (genre === 'entreprise') await data.update('entreprises', ligne.id, { statut: valide ? 'Validée' : 'Refusée', ...decision })
+      else await data.update('experts', ligne.id, { statut: valide ? 'Validé' : 'Refusé', ...decision })
+      for (const c of (await data.list('comptes')).filter(sesComptes))
         await notifier(c.id, {
           type: 'info',
-          titre: statut === 'Validée' ? fr('entreprises.notification.valideeTitre') : fr('entreprises.notification.refuseeTitre'),
-          texte: statut === 'Validée' ? fr('entreprises.notification.valideeTexte') : fr('entreprises.notification.refuseeTexte', { motif: motif.trim() }),
+          titre: valide ? fr(`${cle}.notification.valideeTitre`) : fr(`${cle}.notification.refuseeTitre`),
+          texte: valide ? fr(`${cle}.notification.valideeTexte`) : fr(`${cle}.notification.refuseeTexte`, { motif: motif.trim() }),
           quand: horodatage(),
-          vers: ROUTES.entreprise.root,
+          vers: genre === 'entreprise' ? ROUTES.entreprise.root : ROUTES.accueil,
         })
-      await ajouterAuJournal({ qui: moi?.nom ?? '', action: statut === 'Validée' ? fr('entreprises.journal.validee') : fr('entreprises.journal.refusee'), objet: e.nom, ton: statut === 'Validée' ? 'green' : 'red' })
-      toast.success(statut === 'Validée' ? t('entreprises.validee', { nom: e.nom }) : t('entreprises.refusee', { nom: e.nom }))
+      await ajouterAuJournal({ qui: moi?.nom ?? '', action: valide ? fr(`${cle}.journal.validee`) : fr(`${cle}.journal.refusee`), objet: ligne.nom, ton: valide ? 'green' : 'red' })
+      toast.success(valide ? t(`${cle}.validee`, { nom: ligne.nom }) : t(`${cle}.refusee`, { nom: ligne.nom }))
       return true
     } catch (erreur) {
       console.error(erreur)
@@ -40,5 +48,5 @@ export function useValidationEntreprise() {
       return false
     }
   }
-  return { valider: (e: Entreprise) => decider(e, 'Validée'), refuser: (e: Entreprise, motif: string) => decider(e, 'Refusée', motif) }
+  return { valider: (c: Cible) => decider(c, true), refuser: (c: Cible, motif: string) => decider(c, false, motif) }
 }

@@ -6,9 +6,10 @@ import { z } from 'zod'
 import { ShieldCheck } from 'lucide-react'
 import { NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscription'
 import { SectionNiu } from '@/modules/compte/auth/components/SectionNiu'
+import { SectionRccm } from '@/modules/compte/auth/components/SectionRccm'
 import type { DocumentsEntrepriseSaisis } from '@/modules/compte/auth/inscriptionOrganisation'
-import { Champ, ChampTexte, Encadre, PieceAJoindre } from '@/shared/blocs/Formulaire'
-import { tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { Encadre } from '@/shared/blocs/Formulaire'
+import { TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
 /**
  * Étape « Documents » d'une entreprise : le registre du commerce (numéro, date
@@ -29,7 +30,6 @@ export function DocumentsEntreprise({ envoi, onRetour, onValider }: { envoi: boo
   }, [t, tc])
   const { register, handleSubmit, setValue, watch, formState } = useForm({ resolver: zodResolver(schema), defaultValues: { rccm: '', dateRccm: '', extrait: null as File | null, niu: '', certificat: null as File | null } })
   const e = formState.errors
-  const extrait = watch('extrait')
   const certificat = watch('certificat')
   return (
     <form
@@ -39,29 +39,13 @@ export function DocumentsEntreprise({ envoi, onRetour, onValider }: { envoi: boo
         if (v.extrait && v.certificat) onValider({ rccm: v.rccm.trim(), dateRccm: v.dateRccm, extrait: v.extrait, niu: v.niu.trim(), certificat: v.certificat })
       })}
     >
-      <section className="flex flex-col gap-3.5" aria-labelledby="titre-rccm">
-        <div className="flex flex-col gap-0.5">
-          <h3 id="titre-rccm" className="text-base font-bold text-foreground">
-            {t('entreprise.rccmTitre')}
-          </h3>
-          <p className="text-xs text-muted-foreground">{t('entreprise.rccmAide')}</p>
-        </div>
-        <div className="grid items-start gap-3.5 sm:grid-cols-2">
-          <Champ id="insc-rccm" label={t('entreprise.rccm')} requis erreur={e.rccm?.message}>
-            <ChampTexte id="insc-rccm" placeholder={t('entreprise.rccmExemple')} aria-invalid={!!e.rccm || undefined} {...register('rccm')} />
-          </Champ>
-          <Champ id="insc-date-rccm" label={t('entreprise.dateRccm')} requis erreur={e.dateRccm?.message}>
-            <ChampTexte id="insc-date-rccm" type="date" aria-invalid={!!e.dateRccm || undefined} {...register('dateRccm')} />
-          </Champ>
-        </div>
-        <PieceAJoindre
-          titre={t('entreprise.extrait')}
-          aide={tc('accords.champs.formats')}
-          nomFichier={extrait ? `${extrait.name} · ${tailleFichier(extrait.size)}` : undefined}
-          erreur={e.extrait?.message}
-          onFichier={(f) => setValue('extrait', f, { shouldValidate: formState.isSubmitted })}
-        />
-      </section>
+      <SectionRccm
+        numero={register('rccm')}
+        date={register('dateRccm')}
+        extrait={watch('extrait')}
+        erreurs={{ numero: e.rccm?.message, date: e.dateRccm?.message, extrait: e.extrait?.message }}
+        onExtrait={(f) => setValue('extrait', f, { shouldValidate: formState.isSubmitted })}
+      />
       <SectionNiu champ={register('niu')} erreur={e.niu?.message} certificat={certificat} erreurCertificat={e.certificat?.message} onCertificat={(f) => setValue('certificat', f, { shouldValidate: formState.isSubmitted })} />
       <Encadre ton="succes" icone={ShieldCheck}>
         {t('verification.confidential')}

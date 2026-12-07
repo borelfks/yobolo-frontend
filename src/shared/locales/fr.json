@@ -536,5 +536,22 @@
       "adultes": "Adultes",
       "professionnels": "Professionnels"
     }
+  },
+  "consultation": {
+    "genres": {
+      "independant": "Consultant indépendant",
+      "cabinet": "Cabinet de conseil"
+    },
+    "experiences": {
+      "moins2": "Moins de 2 ans",
+      "2-5": "2 à 5 ans",
+      "5-10": "5 à 10 ans",
+      "10+": "Plus de 10 ans"
+    },
+    "statuts": {
+      "enAttente": "En attente de vérification",
+      "valide": "Consultant vérifié",
+      "refuse": "Non validé"
+    }
   }
 }

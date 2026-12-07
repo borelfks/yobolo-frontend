@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BadgeCheck, Building2, Flag } from 'lucide-react'
+import { BadgeCheck, Briefcase, Building2, Flag } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { BarresHorizontales } from '@/shared/blocs/Barres'
@@ -36,6 +36,10 @@ export function VueEnsemble() {
     .filter((p) => p.statut === 'En attente')
     .sort((a, b) => (a.le ?? '').localeCompare(b.le ?? ''))
     .map((p) => ({ p, nom: comptes.find((c) => c.id === p.compteId)?.name ?? '' }))
+  // Les consultants inscrits dont les justificatifs attendent la vérification de l'équipe.
+  const consultantsAValider = useCollection('experts')
+    .filter((x) => x.statut === 'En attente')
+    .sort((a, b) => (a.le ?? '').localeCompare(b.le ?? ''))
   return (
     <>
       <EntetePage
@@ -128,7 +132,7 @@ export function VueEnsemble() {
           }
         >
           <div>
-            {v.signalements.liste.length === 0 && aValider.length === 0 && profilsAValider.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t('aTraiter.vide')}</p>}
+            {v.signalements.liste.length === 0 && aValider.length === 0 && profilsAValider.length === 0 && consultantsAValider.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t('aTraiter.vide')}</p>}
             {aValider.map((e) => (
               <Rangee
                 key={e.id}
@@ -153,6 +157,21 @@ export function VueEnsemble() {
                 fin={
                   <Button asChild size="sm" className="text-meta">
                     <Link to="/admin/utilisateurs/personnes/$id/{-$onglet}" params={{ id: p.compteId, onglet: 'profil-pro' }}>
+                      {t('aTraiter.examiner')}
+                    </Link>
+                  </Button>
+                }
+              />
+            ))}
+            {consultantsAValider.map((x) => (
+              <Rangee
+                key={x.id}
+                debut={<Pastille icone={Briefcase} ton="ambre" />}
+                titre={t('aTraiter.consultant', { nom: x.nom })}
+                detail={t('aTraiter.consultantDetail', { ville: x.ville, quand: x.le ? dateRelative(x.le) : '' })}
+                fin={
+                  <Button asChild size="sm" className="text-meta">
+                    <Link to="/admin/utilisateurs/consultants/$id/{-$onglet}" params={{ id: x.id, onglet: 'documents' }}>
                       {t('aTraiter.examiner')}
                     </Link>
                   </Button>

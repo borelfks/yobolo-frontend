@@ -36,14 +36,16 @@ function useResumeCompte() {
   const ecole = account.ecoleId ? ecoles.find((e) => e.id === account.ecoleId) : undefined
   const entreprise = account.entrepriseId ? entreprises.find((e) => e.id === account.entrepriseId) : undefined
   const estEntreprise = account.role === 'entreprise'
-  const estEcole = account.role !== 'utilisateur' && !estEntreprise
+  const estConsultant = account.role === 'consultant'
+  const estEcole = account.role !== 'utilisateur' && !estEntreprise && !estConsultant
   const ville = ecole?.ville ?? entreprise?.ville ?? account.ville
-  const role = estEntreprise ? t('compte.roleEntreprise') : estEcole ? t('compte.roleEcole', { type: t(`schoolType.${ecole?.type ?? 'IPES'}`) }) : t('compte.rolePersonne')
+  const role = estEntreprise ? t('compte.roleEntreprise') : estConsultant ? t('compte.roleConsultant') : estEcole ? t('compte.roleEcole', { type: t(`schoolType.${ecole?.type ?? 'IPES'}`) }) : t('compte.rolePersonne')
   // Une auto-école inscrite n'a pas encore de fiche d'auto-école : sa page publique est celle d'un établissement « Autres ».
   const slug = ecole ? slugOfType(ecole.type) : 'ipes'
   return {
     estEcole,
     estEntreprise,
+    estConsultant,
     // Un centre linguistique : « Profil du centre ».
     centre: ecole?.type === 'Centre linguistique',
     nom: entreprise?.nom ?? account.name,
@@ -59,7 +61,8 @@ function useResumeCompte() {
           .join('')
           .slice(0, 2)
           .toUpperCase(),
-    voir: estEntreprise ? ROUTES.entreprise.profil() : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.profil,
+    // Un consultant n'a pas encore de page publique (Consultation, lot suivant).
+    voir: estConsultant ? undefined : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.profil,
   }
 }
 
@@ -97,7 +100,7 @@ export function ClocheNotifications({ className }: { className?: string }) {
   )
 }
 
-type Entree = { icone: LucideIcon; cle: 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures'; vers: string }
+type Entree = { icone: LucideIcon; cle: 'notifications' | 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures'; vers: string }
 
 /**
  * Le menu du compte du canevas (clic sur la photo) : photo, nom, rôle,
@@ -110,7 +113,12 @@ export function MenuCompte() {
   const navigate = useNavigate()
   const r = useResumeCompte()
   if (!r) return null
-  const entrees: Entree[] = r.estEntreprise
+  const entrees: Entree[] = r.estConsultant
+    ? [
+        { icone: Bell, cle: 'notifications', vers: ROUTES.notifications },
+        { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
+      ]
+    : r.estEntreprise
     ? [
         { icone: LayoutDashboard, cle: 'espaceEntreprise', vers: ROUTES.entreprise.root },
         { icone: Briefcase, cle: 'offres', vers: ROUTES.entreprise.offres },
@@ -166,9 +174,11 @@ export function MenuCompte() {
             <span className="text-xs text-muted-foreground">{r.role}</span>
           </span>
         </div>
-        <DropdownMenuItem asChild className={cn(buttonVariants({ variant: 'secondary', size: 'md' }), 'mx-1 mb-2 min-h-9 justify-center text-primary focus:bg-primary-soft focus:text-primary')}>
-          <Lien to={r.voir}>{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole ? t('compte.voirPagePublique') : t('compte.voirProfil')}</Lien>
-        </DropdownMenuItem>
+        {r.voir && (
+          <DropdownMenuItem asChild className={cn(buttonVariants({ variant: 'secondary', size: 'md' }), 'mx-1 mb-2 min-h-9 justify-center text-primary focus:bg-primary-soft focus:text-primary')}>
+            <Lien to={r.voir}>{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole ? t('compte.voirPagePublique') : t('compte.voirProfil')}</Lien>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator className="mx-1 mt-0 mb-1.5" />
         {entrees.map(({ icone: Icone, cle, vers }) => (
           <DropdownMenuItem key={cle} asChild className={entree}>

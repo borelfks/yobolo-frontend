@@ -22,18 +22,21 @@ export function useMoi() {
 
   const ecole = account.ecoleId ? etablissements.find((e) => e.id === account.ecoleId) : undefined
   const estEntreprise = account.role === 'entreprise'
-  const estEcole = account.role !== 'utilisateur' && !estEntreprise
-  const role = estEntreprise ? t('auteur.entreprise') : estEcole ? t('auteur.roleEcole', { type: ecole?.type ?? 'IPES' }) : t('auteur.personne')
+  const estConsultant = account.role === 'consultant'
+  const estEcole = account.role !== 'utilisateur' && !estEntreprise && !estConsultant
+  const role = estEntreprise ? t('auteur.entreprise') : estConsultant ? t('auteur.consultant') : estEcole ? t('auteur.roleEcole', { type: ecole?.type ?? 'IPES' }) : t('auteur.personne')
   const ville = ecole?.ville ?? entreprise?.ville ?? account.ville
   return {
     id: account.id,
     estEcole,
+    estConsultant,
     /** L'espace d'une organisation (école ou entreprise) : le raccourci de la colonne. */
     espace: estEntreprise ? ROUTES.entreprise.root : estEcole ? ROUTES.pro.root : undefined,
     nom: entreprise?.nom ?? account.name,
     photo: account.avatar || ecole?.vignette || ecole?.image || entreprise?.logo || undefined,
     role: ville ? `${role} · ${ville}` : role,
-    profil: estEntreprise ? ROUTES.entreprise.profil() : estEcole ? ROUTES.pro.profile() : ROUTES.profil,
+    // Un consultant n'a pas encore de profil à ouvrir (Consultation, lot suivant).
+    profil: estConsultant ? undefined : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? ROUTES.pro.profile() : ROUTES.profil,
     nbEnregistrees: enregistrees.length,
     nbFavoris: favorites.length,
     nbNonLues: notifications.filter((n) => !n.lu).length,

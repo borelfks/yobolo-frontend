@@ -151,18 +151,37 @@
       "total": "Consultants",
       "publient": "Publient ce mois-ci",
       "suspendus": "Suspendus",
-      "publications": "Publications"
+      "aVerifier": "À vérifier",
+      "detailPublications_one": "{{count}} publication en tout",
+      "detailPublications_other": "{{count}} publications en tout"
     },
-    "conseil": "Les consultants publient sur l’accueil sans validation préalable. En cas de problème, masquez la publication ou suspendez le compte.",
+    "conseil": "Un consultant inscrit est montré une fois ses justificatifs vérifiés par l’équipe. Ses publications ne sont pas validées : en cas de problème, masquez la publication ou suspendez le compte.",
     "colonnes": {
       "expert": "Expert",
       "domaine": "Domaine",
       "ville": "Ville",
       "publications": "Publications",
-      "statut": "Statut"
+      "statut": "Statut",
+      "verification": "Vérification"
     },
     "vide": "Aucun consultant ne correspond à cette recherche.",
-    "unite": "consultants"
+    "unite": "consultants",
+    "valider": "Valider le consultant",
+    "refuser": "Refuser",
+    "refusTitre": "Refuser {{nom}} ?",
+    "refusTexte": "Le consultant est prévenu avec ce motif. Son profil ne sera pas montré.",
+    "validee": "{{nom}} est validé : son profil est montré sur YIBOLO.",
+    "refusee": "L’inscription de {{nom}} est refusée : le consultant est prévenu.",
+    "notification": {
+      "valideeTitre": "Votre profil de consultant est vérifié",
+      "valideeTexte": "YIBOLO a vérifié vos justificatifs : votre profil est maintenant visible.",
+      "refuseeTitre": "Votre inscription est refusée",
+      "refuseeTexte": "Motif : {{motif}}. Écrivez-nous depuis « Aide et contact » pour corriger votre dossier."
+    },
+    "journal": {
+      "validee": "Consultant validé",
+      "refusee": "Consultant refusé"
+    }
   },
   "entreprises": {
     "colonne": "Entreprise",
@@ -529,10 +548,17 @@
     },
     "creation": {
       "titre": "Création du compte",
-      "sous": "Compte créé par l’équipe YIBOLO : l’inscription des consultants n’est pas encore ouverte au public.",
+      "sous": "Compte créé par l’équipe YIBOLO.",
       "nom": "Nom affiché",
       "domaine": "Domaine d’activité",
-      "ville": "Ville"
+      "ville": "Ville",
+      "sousInscrit": "Ce que le consultant a saisi à l’inscription.",
+      "genre": "Type",
+      "titrePro": "Titre professionnel",
+      "responsable": "Responsable",
+      "experience": "Expérience",
+      "telephone": "Téléphone",
+      "email": "E-mail"
     },
     "profil": {
       "titre": "Profil public",
@@ -562,6 +588,20 @@
       "supprimee": "Publication supprimée.",
       "vide": "Aucune publication.",
       "unite": "publications"
+    },
+    "ligneInscrit": "{{ville}} · inscrit le {{date}}",
+    "documents": {
+      "aide": "Les justificatifs envoyés à l’inscription, vus seulement par l’équipe YIBOLO : à vérifier avant de valider.",
+      "identite": "Pièce d’identité",
+      "cv": "CV",
+      "diplomeDetail": "{{organisme}} · {{annee}}",
+      "visible": "Son profil est montré sur YIBOLO.",
+      "cache": "Son profil n’est pas montré sur YIBOLO."
+    },
+    "historique": {
+      "inscrit": "Inscription : justificatifs envoyés",
+      "valide": "Consultant validé par YIBOLO",
+      "refuse": "Inscription refusée par YIBOLO"
     }
   },
   "entreprise": {

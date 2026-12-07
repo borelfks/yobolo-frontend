@@ -15,7 +15,7 @@
 
 ## Ce qu'on ne fait pas sans accord
 - Brancher l'API de yibolo-backend (fausses données tant qu'il ne l'a pas demandé).
-- Commencer **Consultation** (espace du consultant) ou **Métiers**, ou des pages publiques d'entreprise.
+- Commencer **Métiers** ou des pages publiques d'entreprise ; avancer dans **Consultation** au-delà du lot demandé.
 - Modifier la landing (gelée).
 - Pousser (`git push`).
 

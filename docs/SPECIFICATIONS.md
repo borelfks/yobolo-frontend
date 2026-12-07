@@ -86,7 +86,7 @@ Mots anglais : glossaire de [.claude/rules/traduction.md](../.claude/rules/tradu
 |---|---|---|
 | **Landing** | `/` | copie gelée de yibolo-client (police et couleurs du canevas depuis le 2026-11-30), réservée aux visiteurs (un compte connecté va à sa première page) |
 | **Connexion** | `/connexion` | formulaire à gauche, photo et 4 points de la marque à droite : e-mail ou téléphone, mot de passe (afficher / masquer), « Se souvenir de moi », « Mot de passe oublié ? », « Se connecter », « Créer un compte », « Continuer sans compte » ; erreur « Identifiant ou mot de passe incorrect. » ; double authentification si le compte l'a activée ; code non saisi à l'inscription : « Confirmez votre numéro » |
-| **Créer un compte** | `/inscription` | Profil (École, Personne physique, Entreprise ouverts ; Consultant « Bientôt disponible ») puis les étapes (§ 5.1) |
+| **Créer un compte** | `/inscription` | Profil (École, Personne physique, Entreprise, Consultant : tous ouverts) puis les étapes (§ 5.1) ; consultant : Infos → Code → Justificatifs, vérifiés par l'admin (§ 14) |
 | **Mot de passe oublié** | `/mot-de-passe-oublie` | numéro du compte → code à 6 chiffres → nouveau mot de passe → connexion |
 | **Aide et contact** | `/aide` | thèmes, questions fréquentes, formulaire de contact (enregistré dans `demandesAssistance`, traité dans l'admin › Assistance ; la réponse arrive dans les notifications de qui a écrit) ; dès qu'un numéro est tapé, la case « +237 » apparaît |
 | **Bulle d'aide** | toutes les pages des cadres public, pro et entreprise | chat : la question écrite reçoit une réponse qui se déroule, tirée de l'aide ; 3 questions directes proposées ; sans réponse, « Écrire à l'assistance YIBOLO » mène au formulaire de l'aide, la question écrite ; l'équipe ne répond pas dans le chat |
@@ -247,7 +247,9 @@ Masquées le 2026-11-25 (code gardé, sans adresse ; à refaire d'après le cane
 
 ## 14. Consultation et Métiers
 
-« Consultation » : « Bientôt » dans le menu, page « bientôt disponible ». **À venir (maquette : « CONSULTATION ») :** espace du consultant en 11 menus (Tableau de bord, Mon profil, Mes services, Agenda et rendez-vous, Salle de consultation, Demande de prestation, Mes clients, Revenus et paiements, Avis & réputation, Statistiques, Paramètres), puis l'espace public. Rien n'est commencé ; à confirmer par le porteur du projet.
+**Inscription du consultant (2026-12-07)** : consultant indépendant ou cabinet de conseil ; Infos (nom ou raison sociale, titre professionnel, domaines d'expertise, années d'expérience, contact, lieu, mot de passe) → Code → Justificatifs (pièce d'identité ou RCCM, CV, diplômes / certifications, NIU, déclaration sur l'honneur). Enregistré « En attente » dans `experts` ; montré sur le site une fois validé par l'admin (Utilisateurs › Consultants › Documents : Valider / Refuser), prévenu par notification. Comptes : `alain.tchana@exemple.cm` (vérifié), `contact@ndjock-conseil.cm` (en attente).
+
+« Consultation » : « Bientôt » dans le menu, page « bientôt disponible ». **À venir (maquette : « CONSULTATION ») :** espace du consultant en 11 menus (Tableau de bord, Mon profil, Mes services, Agenda et rendez-vous, Salle de consultation, Demande de prestation, Mes clients, Revenus et paiements, Avis & réputation, Statistiques, Paramètres), puis l'espace public et le parcours d'une mission côté client (maquettes du client, 143 images, `Pictures/yibolo 2`), lot par lot.
 
 ---
 

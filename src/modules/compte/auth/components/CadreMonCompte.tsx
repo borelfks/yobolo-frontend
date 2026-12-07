@@ -30,12 +30,14 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     { cle: 'notifications', vers: ROUTES.notifications },
     { cle: 'parametres', vers: ROUTES.parametres() },
   ]
-  const role = t('role')
+  // Un consultant n'a ici que ses notifications (son espace viendra avec la Consultation).
+  const consultant = account.role === 'consultant'
+  const role = consultant ? t('roleConsultant') : t('role')
   return (
     <CadreCompte
       compte={{ nom: account.name, photo: account.avatar || undefined, role: account.ville ? `${role} · ${account.ville}` : role }}
       titreMenu={t('menu')}
-      liens={liens.map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
+      liens={(consultant ? liens.filter((l) => l.cle === 'notifications') : liens).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
       sortie={{
         libelle: t('deconnexion'),
         onClick: () => {

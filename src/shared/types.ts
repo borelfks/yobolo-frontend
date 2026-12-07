@@ -234,7 +234,7 @@ export type FavoriEnregistre = Omit<Favorite, 'id'> & { id: string; compteId: st
 /* --- Comptes ---------------------------------------------------------------- */
 
 /** Le rôle d'un compte : un compte = un espace. */
-export type Role = 'utilisateur' | 'ipes' | 'cfp' | 'autre' | 'entreprise' | 'administrateur'
+export type Role = 'utilisateur' | 'ipes' | 'cfp' | 'autre' | 'entreprise' | 'consultant' | 'administrateur'
 
 /** Ce que l'interface affiche du compte connecté. */
 export type Account = {
@@ -247,6 +247,8 @@ export type Account = {
   ecoleId?: string
   /** L'entreprise gérée, pour les comptes entreprise. */
   entrepriseId?: string
+  /** La fiche du consultant (table `experts`), pour les comptes consultant. */
+  consultantId?: string
 }
 
 /** Un compte enregistré dans la base (table `comptes`). */
@@ -280,6 +282,10 @@ export type Compte = Account & {
   /** Entreprise en cours d'inscription : ses domaines d'activité et sa taille. */
   domaines?: string[]
   taille?: TailleEntreprise
+  /** Consultant en cours d'inscription : indépendant ou cabinet, titre et années d'expérience. */
+  genreConsultant?: GenreConsultant
+  titre?: string
+  experience?: string
   sigle?: string
   responsable?: string
   fonction?: string
@@ -488,9 +494,61 @@ export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string
 /** Un domaine d'expertise (colonne de gauche, filtre du fil). `id` = slug (« conseil-juridique »). */
 export type DomaineExpertise = { id: string; nom: string }
 
-/** Un expert (consultant) qui publie sur le fil de l'accueil. */
-/** Un expert (consultant) : un ou plusieurs domaines d'activité (table `domainesExpertise`). */
-export type Expert = { id: string; nom: string; photo: string; domaines: string[]; ville: string }
+/** Un consultant indépendant ou un cabinet de conseil. */
+export type GenreConsultant = 'independant' | 'cabinet'
+/** La vérification d'un consultant par YIBOLO (absente : validé, comme les experts de départ). */
+export type StatutConsultant = 'En attente' | 'Validé' | 'Refusé'
+/** Un diplôme ou une certification d'un consultant, avec son document (vu seulement par YIBOLO). */
+export type DiplomeConsultant = { intitule: string; organisme: string; annee: string; fichierId?: string }
+
+/**
+ * Un consultant (expert) : un ou plusieurs domaines d'activité (table
+ * `domainesExpertise`). Ceux de départ publient sur le fil de l'accueil ; un
+ * consultant inscrit (`compteId`) attend la vérification de ses justificatifs
+ * par YIBOLO (`statut`) avant d'être montré.
+ */
+export type Expert = {
+  id: string
+  nom: string
+  photo: string
+  domaines: string[]
+  ville: string
+  /** Le compte qui le gère (consultant inscrit). */
+  compteId?: string
+  statut?: StatutConsultant
+  genre?: GenreConsultant
+  /** « Consultant en finance et fiscalité ». */
+  titre?: string
+  /** Années d'expérience (clé de `EXPERIENCES_CONSULTANT`). */
+  experience?: string
+  sigle?: string
+  /** Le responsable d'un cabinet et sa fonction. */
+  responsable?: string
+  fonction?: string
+  telephone?: string
+  whatsapp?: boolean
+  email?: string
+  region?: string
+  departement?: string
+  arrondissement?: string
+  quartier?: string
+  adresse?: string
+  /** Pièce d'identité (consultant indépendant), CV, diplômes et certifications. */
+  identiteFichierId?: string
+  cvFichierId?: string
+  diplomes?: DiplomeConsultant[]
+  /** Registre du commerce (cabinet) et NIU. */
+  rccm?: string
+  dateRccm?: string
+  rccmFichierId?: string
+  niu?: string
+  niuFichierId?: string
+  /** Inscription, décision de l'équipe YIBOLO (ISO) et motif d'un refus. */
+  le?: string
+  decideeLe?: string
+  decideePar?: string
+  motifRefus?: string
+}
 
 /** Une publication du fil : écrite par un expert (table `experts`) ou par un compte (table `comptes`). */
 export type Publication = {

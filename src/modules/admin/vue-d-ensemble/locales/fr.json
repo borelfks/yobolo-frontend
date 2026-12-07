@@ -63,7 +63,9 @@
     "entrepriseDetail": "{{ville}} · inscrite {{quand}} · RCCM et NIU à vérifier",
     "examiner": "Examiner",
     "profilPro": "Profil professionnel à valider : {{nom}}",
-    "profilProDetail": "{{metier}} · envoyé {{quand}} · diplômes et CV à vérifier"
+    "profilProDetail": "{{metier}} · envoyé {{quand}} · diplômes et CV à vérifier",
+    "consultant": "Consultant à valider : {{nom}}",
+    "consultantDetail": "{{ville}} · inscrit {{quand}} · justificatifs à vérifier"
   },
   "equipe": {
     "titre": "Activité de l’équipe",

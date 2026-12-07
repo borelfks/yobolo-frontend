@@ -14,7 +14,9 @@ import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/t
 import { ChoixProfil, ChoixTypeEtablissement, NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscription'
 import { DocumentsEcole } from '@/modules/compte/auth/components/DocumentsEcole'
 import { DocumentsEntreprise } from '@/modules/compte/auth/components/DocumentsEntreprise'
-import { creerEntreprise, creerEtablissement } from '@/modules/compte/auth/inscriptionOrganisation'
+import { InfosConsultant, type InfosConsultantSaisies } from '@/modules/compte/auth/components/InfosConsultant'
+import { JustificatifsConsultant } from '@/modules/compte/auth/components/JustificatifsConsultant'
+import { creerConsultant, creerEntreprise, creerEtablissement } from '@/modules/compte/auth/inscriptionOrganisation'
 import { TitreAuth } from '@/modules/compte/auth/components/TitreAuth'
 import { VerificationCode } from '@/modules/compte/auth/components/VerificationCode'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -34,10 +36,11 @@ const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 
 /**
  * Créer un compte (planches « Personne physique » 1 à 4, « École » 2 à 4 et
- * « Entreprise ») : Profil → Vous → Votre accès → Code, ou Profil → Infos →
- * Code → Documents. Le compte est enregistré dès l'envoi du code (numéro à
- * confirmer) ; l'école entre ensuite dans son espace sans validation, une
- * entreprise aussi, mais ne publie qu'une fois validée par YIBOLO.
+ * « Entreprise », « Consultant ») : Profil → Vous → Votre accès → Code, ou
+ * Profil → Infos → Code → Documents. Le compte est enregistré dès l'envoi du
+ * code (numéro à confirmer) ; l'école entre ensuite dans son espace sans
+ * validation, une entreprise aussi, mais ne publie qu'une fois validée par
+ * YIBOLO ; un consultant n'est montré qu'une fois ses justificatifs vérifiés.
  */
 export function Inscription() {
   const { t } = useTranslation('auth')
@@ -47,8 +50,9 @@ export function Inscription() {
   // Une école dont le numéro vient d'être confirmé à la connexion reprend ici, à l'étape des pièces.
   const reprise = (useLocation().state as { reprise?: string } | null)?.reprise
   const [brouillon, setBrouillon] = useState<Compte | null>(() => comptes.find((c) => c.id === reprise) ?? null)
-  const [profil, setProfil] = useState<Profil>(brouillon ? (brouillon.role === 'entreprise' ? 'entreprise' : 'ecole') : 'personne')
+  const [profil, setProfil] = useState<Profil>(brouillon ? (brouillon.role === 'entreprise' ? 'entreprise' : brouillon.role === 'consultant' ? 'consultant' : 'ecole') : 'personne')
   const entreprise = profil === 'entreprise'
+  const consultant = profil === 'consultant'
   const domaines = useDomainesActivite()
   const [typeEtab, setTypeEtab] = useState<TypeEtablissement>(typeDuCompte(brouillon?.typeEtablissement))
   const [etape, setEtape] = useState<Etape>(brouillon ? 'verification' : 'profil')
@@ -233,6 +237,47 @@ export function Inscription() {
     }
   }
 
+  /** Consultant, « Recevoir le code » : le compte est enregistré, numéro à confirmer. */
+  const enregistrerConsultant = async (v: InfosConsultantSaisies) => {
+    setEnvoi(true)
+    try {
+      const cabinet = v.genre === 'cabinet'
+      await enregistrerBrouillon({
+        identifiant: v.email.trim(),
+        telephone: formaterNumero(v.telephone),
+        role: 'consultant',
+        subtitle: 'Consultant',
+        home: ROUTES.accueil,
+        name: cabinet ? v.raison.trim() : `${v.prenom.trim()} ${v.nom.trim()}`,
+        prenom: cabinet ? undefined : v.prenom.trim(),
+        nom: cabinet ? undefined : v.nom.trim(),
+        avatar: '',
+        genreConsultant: v.genre,
+        titre: v.titre.trim(),
+        domaines: v.domaines,
+        experience: v.experience,
+        sigle: cabinet ? v.sigle : undefined,
+        responsable: cabinet ? v.responsable : undefined,
+        fonction: cabinet ? v.fonction : undefined,
+        adresse: v.adresse,
+        whatsapp: v.whatsapp,
+        region: v.region,
+        departement: v.departement,
+        arrondissement: v.arrondissement,
+        ville: villeDuLieu(v, arrondissements),
+        quartier: v.quartier.trim(),
+        telephoneVerifie: false,
+        statut: 'Validé',
+        motDePasse: await protegerMotDePasse(v.motDePasse),
+      })
+      setEtape('code')
+    } catch {
+      toast.error(t('inscription.errors.saveFailed'))
+    } finally {
+      setEnvoi(false)
+    }
+  }
+
   /** Le bon code est saisi : le numéro est confirmé ; la personne est connectée, l'école passe aux documents. */
   const numeroConfirme = async () => {
     if (!brouillon) return
@@ -274,7 +319,12 @@ export function Inscription() {
   const ep = etatP.errors
   const ee = etatE.errors
   const precedente = rang > 0 ? () => setEtape(etapes[rang - 1]!) : undefined
-  const textes = etape === 'verification' ? { titre: entreprise ? t('inscription.entreprise.documentsTitre') : t('inscription.verification.title', { profile: t(`inscription.types.${typeEtab}.nom`) }), texte: t('inscription.verification.text') } : { titre: t(`inscription.titres.${etape}.titre`), texte: t(`inscription.titres.${etape}.texte`) }
+  const textes =
+    etape === 'verification'
+      ? consultant
+        ? { titre: t('inscription.consultant.justificatifsTitre'), texte: t('inscription.consultant.justificatifsTexte') }
+        : { titre: entreprise ? t('inscription.entreprise.documentsTitre') : t('inscription.verification.title', { profile: t(`inscription.types.${typeEtab}.nom`) }), texte: t('inscription.verification.text') }
+      : { titre: t(`inscription.titres.${etape}.titre`), texte: t(`inscription.titres.${etape}.texte`) }
 
   return (
     <CadreAuth texte={tl('authLayout.dejaCompte')}>
@@ -285,7 +335,7 @@ export function Inscription() {
             {t('inscription.back')}
           </Button>
         )}
-        <BarreEtapes nombre={etapes.length} courante={rang} noms={etapes.map((e) => t(`inscription.steps.${e}`))} />
+        <BarreEtapes nombre={etapes.length} courante={rang} noms={etapes.map((e) => (consultant && e === 'verification' ? t('inscription.consultant.etapeJustificatifs') : t(`inscription.steps.${e}`)))} />
         <TitreAuth taille="inscription" titre={textes.titre} texte={textes.texte} />
 
         {etape === 'profil' && (
@@ -378,8 +428,19 @@ export function Inscription() {
           </form>
         )}
 
-        {/* --- École : « Infos » --- */}
-        {etape === 'infos' && (
+        {/* --- Consultant : « Infos » --- */}
+        {etape === 'infos' && consultant && (
+          <InfosConsultant
+            brouillon={brouillon}
+            envoi={envoi}
+            dejaPris={(v) => ({ telephone: numeroPris(v.telephone) ? t('inscription.errors.phoneTaken') : undefined, email: emailPris(v.email) ? t('inscription.errors.emailTaken') : undefined })}
+            onRetour={() => setEtape('profil')}
+            onValider={(v) => void enregistrerConsultant(v)}
+          />
+        )}
+
+        {/* --- École ou entreprise : « Infos » --- */}
+        {etape === 'infos' && !consultant && (
           <form
             noValidate
             className="flex flex-col gap-5"
@@ -468,11 +529,18 @@ export function Inscription() {
         )}
 
         {/* --- Code reçu sur le téléphone (OTP) --- */}
-        {etape === 'code' && <VerificationCode telephone={formaterNumero(profil === 'personne' ? getP('telephone') : getE('telephone'))} onVerifie={numeroConfirme} />}
+        {etape === 'code' && <VerificationCode telephone={brouillon?.telephone ?? ''} onVerifie={numeroConfirme} />}
 
-        {/* --- École ou entreprise : « Documents » --- */}
+        {/* --- École, entreprise ou consultant : « Documents » --- */}
         {etape === 'verification' &&
-          (entreprise ? (
+          (consultant ? (
+            <JustificatifsConsultant
+              genre={brouillon?.genreConsultant ?? 'independant'}
+              envoi={envoi}
+              onRetour={() => setEtape('infos')}
+              onValider={(j) => void terminer((b) => creerConsultant(b, j), () => t('inscription.consultant.cree'), ROUTES.accueil)}
+            />
+          ) : entreprise ? (
             <DocumentsEntreprise envoi={envoi} onRetour={() => setEtape('infos')} onValider={(d) => void terminer((b) => creerEntreprise(b, d), () => t('inscription.entreprise.creee'), ROUTES.entreprise.root)} />
           ) : (
             <DocumentsEcole typeEtab={typeEtab} envoi={envoi} onRetour={() => setEtape('infos')} onValider={(d) => void terminer((b) => creerEtablissement(b, d), (c) => t('connexion.welcome', { name: c.name }), ROUTES.accueil)} />

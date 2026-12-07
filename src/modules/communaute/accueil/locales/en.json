@@ -32,7 +32,8 @@
     "ecole": "School",
     "roleEcole": "School – {{type}}",
     "inconnu": "A member",
-    "entreprise": "Company"
+    "entreprise": "Company",
+    "consultant": "Consultant"
   },
   "recherche": {
     "libelle": "Search posts",

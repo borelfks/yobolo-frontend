@@ -1,5 +1,6 @@
 import { useCollection } from '@/data'
-import type { PermisCode, StatutCompte, TypeEcole } from '@/shared/types'
+import type { PermisCode, StatutCompte, StatutConsultant, TypeEcole } from '@/shared/types'
+import { statutConsultant } from '@/shared/utils/consultation'
 import { moyenne, statutDe } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { nomsDesDomaines, useAutoEcoles, useEtablissements } from '@/data/hooks'
 import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
@@ -7,7 +8,7 @@ import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 export type LignePersonne = { id: string; nom: string; telephone: string; ville: string; region?: string; inscritLe: string; statut: StatutCompte; derniereActivite: string; email?: string }
 export type LigneEtablissement = { id: string; nom: string; sigle: string; type: TypeEcole; logo?: string; ville: string; quartier: string; region: string; formations: number; note?: number; avis: number; statut: StatutCompte }
 export type LigneAutoEcole = { id: string; nom: string; logo?: string; ville: string; quartier: string; region: string; permis: PermisCode[]; note?: number; avis: number; statut: StatutCompte }
-export type LigneConsultant = { id: string; nom: string; photo: string; domaine: string; ville: string; publications: number; statut: StatutCompte }
+export type LigneConsultant = { id: string; nom: string; photo: string; domaine: string; ville: string; publications: number; statut: StatutCompte; /** La vérification par YIBOLO (inscription). */ verification: StatutConsultant }
 
 /**
  * Tous les comptes de l'admin, par type, avec ce que les listes en montrent
@@ -75,6 +76,7 @@ export function useListeComptes() {
     ville: x.ville,
     publications: publications.filter((p) => p.auteurType === 'expert' && p.auteurId === x.id).length,
     statut: statutDe(statuts, x.id),
+    verification: statutConsultant(x),
   }))
 
   return { personnes: lignesPersonnes, ecoles: lignesEcoles, autoEcoles: lignesAutoEcoles, consultants: lignesConsultants }

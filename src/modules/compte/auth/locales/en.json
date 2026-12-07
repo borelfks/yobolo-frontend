@@ -25,7 +25,7 @@
       "texte": "Your account has been created, but the code sent by SMS has not been entered yet. Enter the new code to finish.",
       "bouton": "Confirm and continue",
       "retour": "Back to sign in",
-      "reprise": "Number confirmed. You still need to provide your institution’s documents."
+      "reprise": "Number confirmed. You just need to attach your documents."
     },
     "deuxFacteurs": {
       "titre": "Sign-in code",
@@ -61,7 +61,6 @@
       }
     },
     "continue": "Continue",
-    "comingSoon": "Coming soon",
     "back": "Back",
     "infos": {
       "fields": {
@@ -222,6 +221,54 @@
         "dateRccm": "Enter the registration date.",
         "extrait": "Attach the RCCM extract."
       }
+    },
+    "consultant": {
+      "genre": "You are",
+      "raison": "Company name",
+      "raisonExemple": "E.g. Cabinet Nkoulou & Associés",
+      "sigleExemple": "E.g. CNA",
+      "prenomExemple": "E.g. Alain",
+      "nomExemple": "E.g. Tchana",
+      "titre": "Professional title",
+      "titreExemple": "E.g. Finance and tax consultant",
+      "titreAide": "Shown under your name.",
+      "domaines": "Areas of expertise",
+      "experience": "Years of experience",
+      "choisirExperience": "Choose",
+      "emailExemple": "E.g. contact@firm.cm",
+      "lieu": "Where do you work?",
+      "etapeJustificatifs": "Credentials",
+      "justificatifsTitre": "Your credentials",
+      "justificatifsTexte": "YIBOLO checks them before showing your profile to clients.",
+      "identiteTitre": "Your identity",
+      "identiteAide": "National identity card or passport, currently valid.",
+      "identite": "Identity document",
+      "parcoursTitre": "Your background",
+      "parcoursAide": "Your CV and at least one diploma or certification, with its document.",
+      "cv": "CV",
+      "diplome": "Diploma / certification {{n}}",
+      "intitule": "Title",
+      "intituleExemple": "E.g. Master’s in finance and tax",
+      "organisme": "Institution or body",
+      "organismeExemple": "E.g. University of Yaoundé II",
+      "annee": "Year",
+      "choisirAnnee": "Choose",
+      "document": "Diploma or certification document",
+      "ajouterDiplome": "Add a diploma or certification",
+      "certifie": "I certify that the information provided is accurate and agree to its verification by YIBOLO.",
+      "cree": "Your account has been created. YIBOLO is checking your credentials before showing your profile.",
+      "erreurs": {
+        "titre": "Enter your professional title.",
+        "domaine": "Choose at least one area of expertise.",
+        "experience": "Enter your years of experience.",
+        "identite": "Attach your identity document.",
+        "cv": "Attach your CV.",
+        "intitule": "Enter the title.",
+        "organisme": "Enter the institution or body.",
+        "annee": "Choose the year.",
+        "document": "Attach the document.",
+        "certifie": "Tick the box to certify your information."
+      }
     }
   },
   "otp": {
@@ -269,6 +316,7 @@
     "favoris": "My favourites",
     "notifications": "Notifications",
     "parametres": "Settings",
-    "deconnexion": "Sign out"
+    "deconnexion": "Sign out",
+    "roleConsultant": "Consultant"
   }
 }

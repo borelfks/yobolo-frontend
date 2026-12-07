@@ -9,6 +9,7 @@
 | `autre` | Centre de Langues Global (centre linguistique) | `langues` | `/accueil` |
 | `autre` | Conduite Plus (auto-école) | `conduite-plus` | `/accueil` |
 | `entreprise` | SCD (Société Camerounaise de Distribution, validée), AgriSud Cameroun (en attente) | `entrepriseId` : `scd`, `agrisud` | `/accueil` |
+| `consultant` | Alain Tchana (indépendant, vérifié), Ndjock Conseil RH (cabinet, en attente) | `consultantId` : `expert-tchana`, `expert-ndjock` | `/accueil` |
 | `administrateur` | Mireille Atangana (super administratrice), Patrick Essomba, Carine Fouda (équipe YIBOLO) | — | `/admin` |
 
 - **Tous les comptes arrivent sur l'accueil connecté** (`accueilDuCompte` : `/accueil`, `/admin` pour l'équipe YIBOLO) ; une école ouvre son espace pro depuis le menu du compte ou « École », une entreprise le sien depuis « Emploi ». « Mes favoris » : personne physique et école (offres seulement). Une école lit les offres d'emploi (« Emploi ») sans postuler (décision du 2026-12-04).
@@ -24,7 +25,7 @@
 4. « Mot de passe oublié ? » : page `/mot-de-passe-oublie` (comme yibolo-client) : numéro du compte → code à 6 chiffres (affiché à l'écran, faute de SMS sans serveur) → nouveau mot de passe enregistré (haché). « Se souvenir de moi » coché : la session reste après fermeture du navigateur ; sinon elle s'arrête (stockage de la visite). « Continuer sans compte » mène à l'accueil.
 
 ## Inscription (`/inscription`)
-1. **Profil** : École, Consultant, Entreprise, Personne physique (« École », plus « École / IPES », décision du 2026-11-30). **École**, **Personne physique** et **Entreprise** (depuis le 2026-12-02) sont ouverts ; Consultant affiche « Bientôt disponible ».
+1. **Profil** : École, Consultant, Entreprise, Personne physique (« École », plus « École / IPES », décision du 2026-11-30). **Tous sont ouverts** : École, Personne physique, Entreprise (depuis le 2026-12-02) et Consultant (depuis le 2026-12-07).
 2. **Infos** : raison sociale ou nom, téléphone, e-mail, région, ville, quartier, mot de passe (8 caractères) + confirmation.
 3. **Documents** (obligatoires) : école : au moins un accord de création et un accord d'ouverture, chacun avec son autorité, son numéro, ses dates et son document (`ListeAccords`, table `accordsEtablissement`), puis le NIU et son certificat.
 4. **« Créer mon compte »** : le compte (statut « Validé ») et son établissement sont enregistrés, et l'école **entre directement dans son espace professionnel**. **Pas de validation par YIBOLO** (décision du 2026-11-27). Le compte est enregistré dès l'envoi du code ; un e-mail déjà utilisé est refusé.
@@ -47,6 +48,11 @@
   - On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).
 - « Voir ma page publique » ouvre un **aperçu** de la fiche de l'école : sans actions, seulement la navigation et « Répondre » aux avis (voir [avis-et-favoris.md](avis-et-favoris.md)).
 - Il n'y a pas de vraie sécurité (pas encore d'API) : ces gardes servent la démonstration. Ne pas ajouter de logique d'authentification réelle.
+
+## Consultant (univers Consultation, décision du 2026-12-07)
+- Inscription : Profil « Consultant » → Infos (**consultant indépendant** : prénom, nom ; ou **cabinet de conseil** : raison sociale, sigle, responsable et sa fonction ; puis titre professionnel, **un ou plusieurs domaines d'expertise** (`domainesExpertise`), années d'expérience, téléphone, e-mail, lieu d'exercice, mot de passe) → Code → **Justificatifs** (indépendant : pièce d'identité ; cabinet : registre du commerce ; pour tous : CV, au moins un diplôme / certification avec son document, NIU et son certificat, case « Je certifie l'exactitude… »). `InfosConsultant`, `JustificatifsConsultant`, `creerConsultant`.
+- Le consultant est enregistré dans `experts` (la même table que les experts de l'accueil) **« En attente »** ; le compte (`role: 'consultant'`, `consultantId`) arrive sur l'accueil connecté. Il n'est **montré sur le site** (`useExperts`) qu'une fois **validé par l'admin** (Utilisateurs › Consultants › fiche › Documents : Valider, ou Refuser avec un motif ; « À traiter » et compteur rouge) ; il en est prévenu (notification). Les experts de départ sans statut sont validés.
+- En attendant son espace (Consultation, lots suivants) : menu du compte Notifications · Aide et contact · Se déconnecter ; pas de favoris ; ses notifications sur `/notifications`.
 
 ## Entreprise (univers Emploi, décision du 2026-12-02)
 - Inscription : Profil « Entreprise » → Infos (raison sociale, sigle, un ou plusieurs domaines d'activité (`domaines`), taille, responsable, téléphone, e-mail, siège, mot de passe) → Code → Documents (RCCM : numéro, date, extrait ; NIU et son certificat). L'entreprise est enregistrée **« En attente »** (table `entreprises`) et entre dans son espace (`/pro/entreprise`).

@@ -14,6 +14,21 @@ export type DocumentsEcoleSaisis = { creation: AccordSaisi[]; ouverture: AccordS
 /** Les documents d'une entreprise : registre du commerce (numéro, date, extrait), NIU et son certificat. */
 export type DocumentsEntrepriseSaisis = { rccm: string; dateRccm: string; extrait: File; niu: string; certificat: File }
 
+/** Un diplôme ou une certification saisi à l'inscription d'un consultant, avec son document. */
+export type DiplomeSaisi = { intitule: string; organisme: string; annee: string; document: File }
+/**
+ * Les justificatifs d'un consultant : CV, diplômes / certifications, NIU et son
+ * certificat ; la pièce d'identité d'un indépendant, le registre du commerce d'un cabinet.
+ */
+export type JustificatifsConsultantSaisis = {
+  identite: File | null
+  cv: File
+  diplomes: DiplomeSaisi[]
+  rccm?: { numero: string; date: string; extrait: File }
+  niu: string
+  certificat: File
+}
+
 /** Un fichier joint, enregistré dans la table `fichiers` : son identifiant. */
 const joindre = async (f: File) => (await joindreFichier(f)).id
 
@@ -81,4 +96,50 @@ export async function creerEntreprise(brouillon: Compte, d: DocumentsEntrepriseS
     'entreprise',
   )
   return (await data.update('comptes', brouillon.id, { entrepriseId: e.id })) ?? { ...brouillon, entrepriseId: e.id }
+}
+
+/**
+ * Le consultant est enregistré « En attente » de vérification par YIBOLO
+ * (décision du 2026-12-07, comme une entreprise), avec ses justificatifs ; il
+ * n'est montré sur le site qu'une fois validé.
+ */
+export async function creerConsultant(brouillon: Compte, j: JustificatifsConsultantSaisis): Promise<Compte> {
+  const diplomes = []
+  for (const d of j.diplomes) diplomes.push({ intitule: d.intitule, organisme: d.organisme, annee: d.annee, fichierId: await joindre(d.document) })
+  const x = await data.create(
+    'experts',
+    {
+      nom: brouillon.name,
+      photo: '',
+      domaines: brouillon.domaines ?? [],
+      ville: brouillon.ville ?? '',
+      compteId: brouillon.id,
+      statut: 'En attente',
+      genre: brouillon.genreConsultant ?? 'independant',
+      titre: brouillon.titre,
+      experience: brouillon.experience,
+      sigle: brouillon.sigle || undefined,
+      responsable: brouillon.responsable || undefined,
+      fonction: brouillon.fonction || undefined,
+      telephone: brouillon.telephone,
+      whatsapp: brouillon.whatsapp,
+      email: brouillon.identifiant,
+      region: brouillon.region,
+      departement: brouillon.departement,
+      arrondissement: brouillon.arrondissement,
+      quartier: brouillon.quartier,
+      adresse: brouillon.adresse || undefined,
+      identiteFichierId: j.identite ? await joindre(j.identite) : undefined,
+      cvFichierId: await joindre(j.cv),
+      diplomes,
+      rccm: j.rccm?.numero,
+      dateRccm: j.rccm?.date,
+      rccmFichierId: j.rccm ? await joindre(j.rccm.extrait) : undefined,
+      niu: j.niu,
+      niuFichierId: await joindre(j.certificat),
+      le: new Date().toISOString(),
+    },
+    'consultant',
+  )
+  return (await data.update('comptes', brouillon.id, { consultantId: x.id })) ?? { ...brouillon, consultantId: x.id }
 }

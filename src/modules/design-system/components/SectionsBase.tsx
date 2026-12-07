@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Bell, Download, Heart, Plus, Search, Trash2 } from 'lucide-react'
+import { BadgeConsultant } from '@/shared/blocs/BadgesConsultation'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Checkbox } from '@/shared/shadcn/checkbox'
@@ -116,6 +117,11 @@ export function SectionBadges() {
         <Badge variant="violet">Expert</Badge>
         <Badge variant="solid-green">Vérifié</Badge>
         <Badge variant="outline">Neutre</Badge>
+      </Rangee>
+      <Rangee nom="Vérification d'un consultant (BadgeConsultant)">
+        <BadgeConsultant statut="En attente" />
+        <BadgeConsultant statut="Validé" />
+        <BadgeConsultant statut="Refusé" />
       </Rangee>
       <Rangee nom="Puces">
         <ToggleGroup type="single" defaultValue="tous" variant="outline" aria-label="Filtre">

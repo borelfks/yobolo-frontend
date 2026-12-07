@@ -105,7 +105,9 @@
     "candidatures": "Applications",
     "profilPro": "Professional profile",
     "mesCandidatures": "My applications",
-    "profilCentre": "Centre profile"
+    "profilCentre": "Centre profile",
+    "roleConsultant": "Consultant",
+    "notifications": "Notifications"
   },
   "pied": {
     "aideLegal": "Help and legal",

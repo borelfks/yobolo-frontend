@@ -25,7 +25,7 @@
       "texte": "Votre compte est créé, mais le code reçu par SMS n’a pas encore été saisi. Saisissez le nouveau code pour terminer.",
       "bouton": "Confirmer et continuer",
       "retour": "Retour à la connexion",
-      "reprise": "Numéro confirmé. Il reste à fournir les pièces de votre établissement."
+      "reprise": "Numéro confirmé. Il reste à joindre vos documents."
     },
     "deuxFacteurs": {
       "titre": "Code de connexion",
@@ -61,7 +61,6 @@
       }
     },
     "continue": "Continuer",
-    "comingSoon": "Bientôt disponible",
     "back": "Retour",
     "infos": {
       "fields": {
@@ -222,6 +221,54 @@
         "dateRccm": "Indiquez la date d’immatriculation.",
         "extrait": "Joignez l’extrait du RCCM."
       }
+    },
+    "consultant": {
+      "genre": "Vous êtes",
+      "raison": "Raison sociale",
+      "raisonExemple": "Ex. : Cabinet Nkoulou & Associés",
+      "sigleExemple": "Ex. : CNA",
+      "prenomExemple": "Ex. : Alain",
+      "nomExemple": "Ex. : Tchana",
+      "titre": "Titre professionnel",
+      "titreExemple": "Ex. : Consultant en finance et fiscalité",
+      "titreAide": "Il s’affiche sous votre nom.",
+      "domaines": "Domaines d’expertise",
+      "experience": "Années d’expérience",
+      "choisirExperience": "Choisir",
+      "emailExemple": "Ex. : contact@cabinet.cm",
+      "lieu": "Où exercez-vous ?",
+      "etapeJustificatifs": "Justificatifs",
+      "justificatifsTitre": "Vos justificatifs",
+      "justificatifsTexte": "YIBOLO les vérifie avant de montrer votre profil aux clients.",
+      "identiteTitre": "Votre identité",
+      "identiteAide": "Carte nationale d’identité ou passeport, en cours de validité.",
+      "identite": "Pièce d’identité",
+      "parcoursTitre": "Votre parcours",
+      "parcoursAide": "Votre CV et au moins un diplôme ou une certification, avec son document.",
+      "cv": "CV",
+      "diplome": "Diplôme / certification {{n}}",
+      "intitule": "Intitulé",
+      "intituleExemple": "Ex. : Master en finance et fiscalité",
+      "organisme": "Établissement ou organisme",
+      "organismeExemple": "Ex. : Université de Yaoundé II",
+      "annee": "Année",
+      "choisirAnnee": "Choisir",
+      "document": "Document du diplôme ou de la certification",
+      "ajouterDiplome": "Ajouter un diplôme ou une certification",
+      "certifie": "Je certifie l’exactitude des informations fournies et accepte leur vérification par YIBOLO.",
+      "cree": "Votre compte est créé. YIBOLO vérifie vos justificatifs avant de montrer votre profil.",
+      "erreurs": {
+        "titre": "Indiquez votre titre professionnel.",
+        "domaine": "Choisissez au moins un domaine d’expertise.",
+        "experience": "Indiquez vos années d’expérience.",
+        "identite": "Joignez votre pièce d’identité.",
+        "cv": "Joignez votre CV.",
+        "intitule": "Indiquez l’intitulé.",
+        "organisme": "Indiquez l’établissement ou l’organisme.",
+        "annee": "Choisissez l’année.",
+        "document": "Joignez le document.",
+        "certifie": "Cochez la case pour certifier vos informations."
+      }
     }
   },
   "otp": {
@@ -269,6 +316,7 @@
     "favoris": "Mes favoris",
     "notifications": "Notifications",
     "parametres": "Paramètres",
-    "deconnexion": "Se déconnecter"
+    "deconnexion": "Se déconnecter",
+    "roleConsultant": "Consultant"
   }
 }

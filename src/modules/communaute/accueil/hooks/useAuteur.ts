@@ -19,7 +19,7 @@ export function useAuteurs() {
       return { nom: expert.nom, photo: expert.photo, role: [domaine, expert.ville].filter(Boolean).join(' · ') }
     }
     const compte = comptes.find((c) => c.id === id)
-    const role = compte?.role === 'utilisateur' ? t('auteur.personne') : t('auteur.ecole')
+    const role = compte?.role === 'utilisateur' ? t('auteur.personne') : compte?.role === 'consultant' ? t('auteur.consultant') : compte?.role === 'entreprise' ? t('auteur.entreprise') : t('auteur.ecole')
     return {
       nom: compte?.name ?? repli?.nom ?? t('auteur.inconnu'),
       photo: compte ? compte.avatar || undefined : repli?.photo,

@@ -32,7 +32,8 @@
     "ecole": "École",
     "roleEcole": "École – {{type}}",
     "inconnu": "Un membre",
-    "entreprise": "Entreprise"
+    "entreprise": "Entreprise",
+    "consultant": "Consultant"
   },
   "recherche": {
     "libelle": "Rechercher dans les publications",

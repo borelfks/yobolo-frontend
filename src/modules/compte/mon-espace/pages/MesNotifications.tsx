@@ -17,7 +17,8 @@ export function MesNotifications() {
   // Une école ou une entreprise lit ses notifications dans les paramètres de son espace (comme sa cloche).
   if (account.ecoleId) return <Navigate to={ROUTES.pro.settings('notifications')} replace />
   if (account.role === 'entreprise') return <Navigate to={ROUTES.entreprise.parametres('notifications')} replace />
-  if (account.role !== 'utilisateur') return <Navigate to={account.home} replace />
+  // Un consultant (son espace viendra avec la Consultation) lit ses notifications ici, comme une personne.
+  if (account.role !== 'utilisateur' && account.role !== 'consultant') return <Navigate to={account.home} replace />
   return (
     <CadreMonCompte page="notifications">
       <ChargementDonnees
@@ -27,7 +28,7 @@ export function MesNotifications() {
           </SkeletonZone>
         }
       >
-        <ListeNotifications compteId={account.id} adresse={ROUTES.notifications} reglages={ROUTES.parametres('notifications')} />
+        <ListeNotifications compteId={account.id} adresse={ROUTES.notifications} reglages={account.role === 'consultant' ? undefined : ROUTES.parametres('notifications')} />
       </ChargementDonnees>
     </CadreMonCompte>
   )

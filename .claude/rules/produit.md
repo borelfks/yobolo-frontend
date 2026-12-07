@@ -17,7 +17,8 @@
 - **Masqué** (décision du 2026-11-25, code gardé sans adresse, à refaire d'après le canevas s'il revient) : préinscription à une formation, inscription en auto-école et sa modification, Mon espace et ses dossiers.
 - **Réalisé : l'univers Emploi** (2026-12-02 au 2026-12-04), voir [emploi.md](emploi.md) : espace **entreprise** (validée par l'admin, offres, candidatures, talents, statistiques, paramètres), **personne** (offres, Postuler, profil professionnel validé par l'admin, Mes candidatures), **école** (lit les offres, sans postuler). Pas encore : pages publiques des entreprises.
 - **Réalisé : l'administration** (`/admin`, dans ce dépôt depuis le 2026-12-02), voir [administration.md](administration.md).
-- **Pas réalisé : Consultation** (et Métiers) : page « bientôt disponible » (`HorsPerimetre`). Ne pas les commencer sans accord.
+- **Commencé : Consultation** (2026-12-07, sur demande) : l'**inscription du consultant** (indépendant ou cabinet, justificatifs vérifiés par l'admin, voir [comptes-et-acces.md](comptes-et-acces.md)). Son espace, sa page publique et le parcours des missions suivent, lot par lot (maquettes du client : `Pictures/yibolo 2`). « Consultation » reste « Bientôt » dans le menu jusque-là.
+- **Pas réalisé : Métiers** : ne pas le commencer sans accord.
 
 ## Deux espaces totalement différents (principe de la maquette)
 - **Espace professionnel** : l'établissement renseigne et actualise ses informations.

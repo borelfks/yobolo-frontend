@@ -16,7 +16,9 @@ import { TuilesChiffres } from '@/modules/admin/utilisateurs/components/OngletsE
 import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
 import { useDetailPubliees } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
 import type { FicheConsultantDonnees } from '@/modules/admin/utilisateurs/consultant/hooks/useFicheConsultant'
+import type { ExperienceConsultant } from '@/shared/utils/consultation'
 import { formaterDate } from '@/shared/utils/dates'
+import type { FONCTIONS_ENTREPRISE } from '@/shared/utils/emploi'
 
 /** Le titre d'une publication : son titre, sinon la première ligne de son texte, coupé à 90 caractères. */
 const titreDe = (p: Publication) => {
@@ -25,9 +27,10 @@ const titreDe = (p: Publication) => {
 }
 const date = (d: string) => formaterDate(d, 'abregee')
 
-/** Consultant › Informations : chiffres, création du compte, profil public, état du compte. */
+/** Consultant › Informations : chiffres, création du compte (ce qu'il a saisi à l'inscription), profil public, état du compte. */
 export function InfosConsultant({ f }: { f: FicheConsultantDonnees }) {
   const { t } = useTranslation('admin-utilisateurs')
+  const { t: tc } = useTranslation()
   const sanction = useSanction()
   const detailPubliees = useDetailPubliees()
   const nr = t('fiche.nonRenseigne')
@@ -47,11 +50,25 @@ export function InfosConsultant({ f }: { f: FicheConsultantDonnees }) {
       <Grille colonnes="deux" className="items-start">
         <SectionInfos
           titre={t('consultant.creation.titre')}
-          sous={t('consultant.creation.sous')}
+          sous={f.x.compteId ? t('consultant.creation.sousInscrit') : t('consultant.creation.sous')}
           lignes={[
             { cle: 'nom', libelle: t('consultant.creation.nom'), valeur: f.x.nom },
+            ...(f.x.compteId
+              ? [
+                  { cle: 'genre', libelle: t('consultant.creation.genre'), valeur: tc(`consultation.genres.${f.x.genre ?? 'independant'}`) },
+                  { cle: 'titre', libelle: t('consultant.creation.titrePro'), valeur: f.x.titre || nr },
+                  ...(f.x.genre === 'cabinet' ? [{ cle: 'responsable', libelle: t('consultant.creation.responsable'), valeur: [f.x.responsable, f.x.fonction && tc(`emploi.fonctions.${f.x.fonction as (typeof FONCTIONS_ENTREPRISE)[number]}`)].filter(Boolean).join(' · ') || nr }] : []),
+                  { cle: 'experience', libelle: t('consultant.creation.experience'), valeur: f.x.experience ? tc(`consultation.experiences.${f.x.experience as ExperienceConsultant}`) : nr },
+                ]
+              : []),
             { cle: 'domaine', libelle: t('consultant.creation.domaine'), valeur: f.domaine ?? nr },
-            { cle: 'ville', libelle: t('consultant.creation.ville'), valeur: f.x.ville },
+            { cle: 'ville', libelle: t('consultant.creation.ville'), valeur: [f.x.quartier, f.x.ville].filter(Boolean).join(', ') },
+            ...(f.x.compteId
+              ? [
+                  { cle: 'telephone', libelle: t('consultant.creation.telephone'), valeur: f.x.telephone || nr },
+                  { cle: 'email', libelle: t('consultant.creation.email'), valeur: f.x.email || nr },
+                ]
+              : []),
           ]}
         />
         <SectionInfos

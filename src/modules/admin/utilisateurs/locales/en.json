@@ -151,18 +151,37 @@
       "total": "Consultants",
       "publient": "Posting this month",
       "suspendus": "Suspended",
-      "publications": "Posts"
+      "aVerifier": "To check",
+      "detailPublications_one": "{{count}} post in all",
+      "detailPublications_other": "{{count}} posts in all"
     },
-    "conseil": "Consultants post on the home feed without prior approval. If there is a problem, hide the post or suspend the account.",
+    "conseil": "A consultant who signs up is shown once the team has checked their credentials. Their posts are not reviewed: if there is a problem, hide the post or suspend the account.",
     "colonnes": {
       "expert": "Expert",
       "domaine": "Area",
       "ville": "City",
       "publications": "Posts",
-      "statut": "Status"
+      "statut": "Status",
+      "verification": "Verification"
     },
     "vide": "No consultant matches this search.",
-    "unite": "consultants"
+    "unite": "consultants",
+    "valider": "Approve the consultant",
+    "refuser": "Decline",
+    "refusTitre": "Decline {{nom}}?",
+    "refusTexte": "The consultant is notified with this reason. Their profile will not be shown.",
+    "validee": "{{nom}} is approved: their profile is shown on YIBOLO.",
+    "refusee": "{{nom}}’s sign-up is declined: the consultant has been notified.",
+    "notification": {
+      "valideeTitre": "Your consultant profile is verified",
+      "valideeTexte": "YIBOLO has checked your credentials: your profile is now visible.",
+      "refuseeTitre": "Your sign-up is declined",
+      "refuseeTexte": "Reason: {{motif}}. Contact us from “Help and contact” to fix your file."
+    },
+    "journal": {
+      "validee": "Consultant approved",
+      "refusee": "Consultant declined"
+    }
   },
   "entreprises": {
     "colonne": "Company",
@@ -529,10 +548,17 @@
     },
     "creation": {
       "titre": "Account creation",
-      "sous": "Account created by the YIBOLO team: consultant sign-up is not open to the public yet.",
+      "sous": "Account created by the YIBOLO team.",
       "nom": "Display name",
       "domaine": "Area of expertise",
-      "ville": "City"
+      "ville": "City",
+      "sousInscrit": "What the consultant entered when signing up.",
+      "genre": "Type",
+      "titrePro": "Professional title",
+      "responsable": "Manager",
+      "experience": "Experience",
+      "telephone": "Phone",
+      "email": "Email"
     },
     "profil": {
       "titre": "Public profile",
@@ -562,6 +588,20 @@
       "supprimee": "Post deleted.",
       "vide": "No posts.",
       "unite": "posts"
+    },
+    "ligneInscrit": "{{ville}} · signed up on {{date}}",
+    "documents": {
+      "aide": "The credentials sent when signing up, seen only by the YIBOLO team: check them before approving.",
+      "identite": "Identity document",
+      "cv": "CV",
+      "diplomeDetail": "{{organisme}} · {{annee}}",
+      "visible": "Their profile is shown on YIBOLO.",
+      "cache": "Their profile is not shown on YIBOLO."
+    },
+    "historique": {
+      "inscrit": "Sign-up: credentials sent",
+      "valide": "Consultant approved by YIBOLO",
+      "refuse": "Sign-up declined by YIBOLO"
     }
   },
   "entreprise": {

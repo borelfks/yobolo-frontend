@@ -37,21 +37,32 @@ function LigneRaccourci({ vers, onClick, actif, children, chiffre }: { vers?: st
  * La carte du compte (colonne de gauche) : bandeau bleu, photo, nom et rôle
  * (qui mènent au profil), puis les raccourcis : « Publications enregistrées »
  * filtre le fil ; « Mes favoris » et « Notifications non lues » (personne
- * physique), « Mon espace professionnel » (école).
+ * physique ; un consultant n'a que les notifications), « Mon espace
+ * professionnel » (école).
  */
 export function CarteMoi() {
   const { t } = useTranslation('accueil')
   const moi = useMoi()
   const { filtres, changer } = useFiltresDuFil()
   if (!moi) return null
+  const classeTete = '-mt-9 flex flex-col items-center gap-1 px-3 pb-3.5 text-center text-foreground no-underline'
+  const tete = (
+    <>
+      <PhotoRonde src={moi.photo} nom={moi.nom} className={cn('size-[72px] border-2 border-card bg-card', moi.espace && 'rounded-xl')} />
+      <b className="mt-2 text-base">{moi.nom}</b>
+      <span className="text-xs text-muted-foreground">{moi.role}</span>
+    </>
+  )
   return (
     <Carte className="overflow-hidden">
       <div className="h-14 bg-linear-[120deg] from-primary to-foreground" />
-      <Lien to={moi.profil} className="-mt-9 flex flex-col items-center gap-1 px-3 pb-3.5 text-center text-foreground no-underline">
-        <PhotoRonde src={moi.photo} nom={moi.nom} className={cn('size-[72px] border-2 border-card bg-card', moi.espace && 'rounded-xl')} />
-        <b className="mt-2 text-base">{moi.nom}</b>
-        <span className="text-xs text-muted-foreground">{moi.role}</span>
-      </Lien>
+      {moi.profil ? (
+        <Lien to={moi.profil} className={classeTete}>
+          {tete}
+        </Lien>
+      ) : (
+        <div className={classeTete}>{tete}</div>
+      )}
       <div className="border-t border-border py-1.5">
         <LigneRaccourci onClick={() => changer({ enregistrees: !filtres.enregistrees })} actif={filtres.enregistrees} chiffre={moi.nbEnregistrees}>
           {t('moi.enregistrees')}
@@ -62,9 +73,11 @@ export function CarteMoi() {
           </LigneRaccourci>
         ) : (
           <>
-            <LigneRaccourci vers={ROUTES.favorites} chiffre={moi.nbFavoris}>
-              {t('moi.favoris')}
-            </LigneRaccourci>
+            {!moi.estConsultant && (
+              <LigneRaccourci vers={ROUTES.favorites} chiffre={moi.nbFavoris}>
+                {t('moi.favoris')}
+              </LigneRaccourci>
+            )}
             <LigneRaccourci vers={ROUTES.notifications} chiffre={moi.nbNonLues}>
               {t('moi.nonLues')}
             </LigneRaccourci>
