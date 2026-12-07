@@ -26,5 +26,10 @@ Le canevas (https://claude.ai/artifact/NjiiJZFXZ9LH5jKMFLJU7a) est la **référe
 - Les états difficiles à atteindre (profil en attente, refusé, sans profil) s'obtiennent en modifiant la copie des données du navigateur de test, jamais l'application ; « Une erreur est survenue » part de la page 404 (même composant) avec les textes et la pastille de l'erreur.
 - Nouvelles planches : Emploi d'une école (offres, offre sans « Postuler ») et « Mes favoris » de l'école. Retirées : « Profil recherché » d'une offre (une seule page désormais), Compte, Legal, et les morceaux en double (pied de page seul, barre du haut d'une école seule) pour tenir dans les 512 fichiers.
 
+## Mise à jour du 2026-12-07
+- Toutes les planches recopiées de nouveau des vrais écrans (version 253 du canevas) : listes avec la pilule « Centres linguistiques », offres d'emploi en lignes et « Mon espace emploi », « Date limite », inscription avec le type d'établissement en liste.
+- Nouvelles planches : centres linguistiques (liste, fiche du CLG : Aperçu, Cours, Avis ; un cours de langue), offre d'apprentissage, « Publier une offre » en apprentissage. Les planches « Autres » montrent l'Académie Informatique de Bafoussam ; celles de l'espace du CLG s'intitulent « Centre linguistique : … ».
+- Retirées pour tenir dans les 512 fichiers : les onglets en double d'un même gabarit (Informations, Avis, Galerie d'« Autres », Galerie du CFP ; Programme, Admission, Débouchés de la formation « Autres »).
+
 ## Incohérences
 Une incohérence entre deux planches se **corrige** (la version la plus fréquente ou celle du composant partagé) et se **signale** dans la réponse (décision du 2026-11-27).
