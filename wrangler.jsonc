@@ -1,0 +1,11 @@
+// Déploiement sur Cloudflare (Workers & Pages, plan gratuit) : le site est
+// statique, construit par « npm run build » dans dist/. Toute adresse inconnue
+// renvoie index.html : le routeur de l'application (TanStack Router) l'affiche.
+{
+  "name": "yobolo-frontend",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
