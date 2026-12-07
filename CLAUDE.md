@@ -54,7 +54,7 @@ Comptes de démo : `jean.dupont@exemple.cm` (Personne physique), `contact@ipc.cm
 - Une décision du porteur du projet se note dans [docs/DECISIONS.md](docs/DECISIONS.md), et la règle concernée se met à jour dans le même commit.
 - **Lire d'abord** [attentes-du-porteur.md](.claude/rules/attentes-du-porteur.md) (ce qu'il veut dire par « dis-moi », « vas-y », « répercute partout », « comme sur X », et ce qu'il a déjà refusé) et [pieges-connus.md](.claude/rules/pieges-connus.md) (défauts déjà rencontrés).
 - Une demande se **répercute partout** : site, espace pro, espace entreprise, compte de la personne, admin, données de départ, textes fr et en, règles ; puis se teste sur **tous les comptes** concernés (parcours dans [verification.md](.claude/rules/verification.md)).
-- L'application d'abord, le canevas ensuite, après validation ([canevas.md](.claude/rules/canevas.md)).
+- L'application d'abord, le canevas ensuite, après validation ([canevas.md](.claude/rules/canevas.md)) ; **depuis le 2026-12-07 et jusqu'à nouvel ordre : le canevas de la Consultation d'abord** (https://claude.ai/artifact/2UEfewUTViBNUYDFa5cDRk).
 
 ## Règles détaillées (chargées automatiquement)
 Dans `.claude/rules/` ; sommaire : [.claude/rules/README.md](.claude/rules/README.md). Par sujet : École et espace pro ([ecole-et-espace-pro.md](.claude/rules/ecole-et-espace-pro.md)), Emploi ([emploi.md](.claude/rules/emploi.md)), administration ([administration.md](.claude/rules/administration.md)), comportements communs ([ergonomie.md](.claude/rules/ergonomie.md)), domaines et référentiels ([domaines-et-referentiels.md](.claude/rules/domaines-et-referentiels.md)), assistance et notifications ([assistance-et-notifications.md](.claude/rules/assistance-et-notifications.md)).

@@ -2,7 +2,14 @@
 
 Le canevas (https://claude.ai/artifact/NjiiJZFXZ9LH5jKMFLJU7a) est la **référence visuelle** de chaque écran, à 1440 px et à 390 px. Ses sources de travail sont dans le dossier temporaire `canvas/`, **jamais dans le projet**.
 
-## Ordre de travail
+## Deux canevas
+- **Canevas YIBOLO** (ci-dessus) : École, Emploi, comptes, pages publiques, admin.
+- **Canevas de la Consultation** (https://claude.ai/artifact/2UEfewUTViBNUYDFa5cDRk, depuis le 2026-12-07) : tout l'univers Consultation, en commençant par l'inscription du consultant. Sources de travail : dossier temporaire `canevas-consultation/` (`gen/capturer.cjs`).
+
+## Jusqu'à nouvel ordre : le canevas d'abord (décision du 2026-12-07)
+Le porteur du projet : « à partir de maintenant c'est le canevas jusqu'à nouvel ordre ». On travaille **dans le canevas de la Consultation** : chaque demande se fait d'abord en planches ; l'application ne change que lorsqu'il le redemande. Les planches restent faites avec les composants et le style des vrais écrans (une planche d'un écran qui existe est copiée de l'application). L'ordre ci-dessous reprend quand il le dit.
+
+## Ordre de travail (habituel)
 1. **L'application d'abord.** Un changement se fait dans l'application ; le porteur du projet le regarde et le valide.
 2. **Le canevas ensuite**, quand il le demande (« mets le canevas à jour »), à partir des écrans validés.
 3. On **continue le même canevas** : jamais un nouvel artefact (« pas une nouvelle artefact, continue avec … »).

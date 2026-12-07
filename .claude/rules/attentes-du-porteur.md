@@ -54,7 +54,7 @@ Il écrit vite, avec des fautes de frappe : lire l'intention, et en cas de vrai 
 - Le texte « À confirmer » là où il est (ne pas le toucher).
 
 ## Méthode qu'il attend
-1. **L'application d'abord, le canevas ensuite** : on fait le changement dans l'application, il valide, puis on met le canevas à jour (voir [canevas.md](canevas.md)).
+1. **L'application d'abord, le canevas ensuite** : on fait le changement dans l'application, il valide, puis on met le canevas à jour (voir [canevas.md](canevas.md)). **Suspendu depuis le 2026-12-07** : « c'est le canevas jusqu'à nouvel ordre » : on travaille dans le canevas de la Consultation d'abord.
 2. **Réutiliser l'existant** : un écran nouveau part des écrans et composants déjà faits ; un composant nouveau seulement s'il manque vraiment.
 3. **Un seul code** : jamais la même chose écrite deux fois (site, admin, deux parties).
 4. **Vérifier soi-même** avant de dire « fait » : captures, parcours cliqués, tous les comptes (voir [verification.md](verification.md)).
