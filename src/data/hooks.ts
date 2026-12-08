@@ -449,9 +449,13 @@ export function useDomainesExpertise() {
   return useCollection('domainesExpertise')
 }
 
-/** Les consultants montrés sur le site : ceux que YIBOLO a vérifiés (l'admin lit toute la table). */
+/**
+ * Les consultants montrés sur le site : ceux que YIBOLO a vérifiés et pas
+ * suspendus, comme un établissement suspendu (l'admin lit toute la table).
+ */
 export function useExperts() {
-  return useCollection('experts').filter(consultantVisible)
+  const suspendus = useSuspendus()
+  return useCollection('experts').filter((e) => consultantVisible(e) && !suspendus.has(e.id))
 }
 
 /** Les publications du fil (sans les brouillons). */

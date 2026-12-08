@@ -10,6 +10,9 @@ type Espace = 'consultation' | 'emploi' | 'formations' | 'bibliotheque'
 /** Chaque page pas encore réalisée, avec son icône. */
 const ESPACES: { espace: Espace; adresse: string; icone: LucideIcon }[] = [
   { espace: 'emploi', adresse: ROUTES.emploi, icone: Briefcase },
+  // Les pages de l'Emploi d'une personne (candidatures, profil professionnel), « Bientôt » pour une école
+  { espace: 'emploi', adresse: ROUTES.candidatures, icone: Briefcase },
+  { espace: 'emploi', adresse: ROUTES.profilPro(), icone: Briefcase },
   { espace: 'formations', adresse: ROUTES.courses, icone: MonitorPlay },
   { espace: 'bibliotheque', adresse: ROUTES.library, icone: BookOpen },
   { espace: 'consultation', adresse: ROUTES.consultation, icone: UserRound },

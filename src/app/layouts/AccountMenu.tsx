@@ -39,7 +39,7 @@ function useResumeCompte() {
   const estConsultant = account.role === 'consultant'
   const estEcole = account.role !== 'utilisateur' && !estEntreprise && !estConsultant
   const ville = ecole?.ville ?? entreprise?.ville ?? account.ville
-  const role = estEntreprise ? t('compte.roleEntreprise') : estConsultant ? t('compte.roleConsultant') : estEcole ? t('compte.roleEcole', { type: t(`schoolType.${ecole?.type ?? 'IPES'}`) }) : t('compte.rolePersonne')
+  const role = estEntreprise ? t('compte.roleEntreprise') : estConsultant ? account.titre || t('compte.roleConsultant') : estEcole ? t('compte.roleEcole', { type: t(`schoolType.${ecole?.type ?? 'IPES'}`) }) : t('compte.rolePersonne')
   // Une auto-école inscrite n'a pas encore de fiche d'auto-école : sa page publique est celle d'un établissement « Autres ».
   const slug = ecole ? slugOfType(ecole.type) : 'ipes'
   return {

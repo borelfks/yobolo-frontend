@@ -32,7 +32,8 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
   ]
   // Un consultant : ses candidatures, ses favoris et ses notifications (son espace viendra avec la Consultation).
   const consultant = account.role === 'consultant'
-  const role = consultant ? t('roleConsultant') : t('role')
+  // Un consultant : son titre professionnel (comme sur l'accueil)
+  const role = consultant ? account.titre || t('roleConsultant') : t('role')
   return (
     <CadreCompte
       compte={{ nom: account.name, photo: account.avatar || undefined, role: account.ville ? `${role} · ${account.ville}` : role }}

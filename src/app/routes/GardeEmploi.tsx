@@ -14,6 +14,8 @@ import { HorsPerimetre } from './pages'
 export function GardeEmploi({ children, ecoles = false, consultants = false }: { children: ReactNode; ecoles?: boolean; consultants?: boolean }) {
   const { account } = useSession()
   if (account?.role === 'entreprise') return <Navigate to={ROUTES.entreprise.root} replace />
+  // Le profil professionnel ne concerne pas un consultant : il est mené aux offres.
+  if (account?.role === 'consultant' && !consultants) return <Navigate to={ROUTES.emploi} replace />
   if (account && account.role !== 'utilisateur' && !(ecoles && account.ecoleId) && !(consultants && account.role === 'consultant')) return <HorsPerimetre />
   return children
 }

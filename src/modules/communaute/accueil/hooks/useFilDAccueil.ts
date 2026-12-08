@@ -6,12 +6,14 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import type { Publication } from '@/shared/types'
 
 /**
- * Les publications du fil : celles des experts, publiées (pas les brouillons),
+ * Les publications du fil : celles des experts montrés, publiées (pas les brouillons),
  * et leur nombre de commentaires (celui de départ plus ceux de la table, sans
  * les supprimés). Lues une fois pour le fil, ses listes de choix et ses colonnes.
  */
 export function usePublicationsDuFil() {
-  const publications = usePublications().filter((p) => p.auteurType === 'expert')
+  // Celles des experts montrés sur le site (un consultant suspendu disparaît avec ses publications).
+  const experts = new Set(useExperts().map((e) => e.id))
+  const publications = usePublications().filter((p) => p.auteurType === 'expert' && experts.has(p.auteurId))
   const commentaires = useVisibles('commentaires')
   const nombreDeCommentaires = (p: Publication) => p.commentaires + commentaires.filter((c) => c.publicationId === p.id && !c.supprime).length
   return { publications, nombreDeCommentaires }
