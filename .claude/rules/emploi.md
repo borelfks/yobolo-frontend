@@ -1,5 +1,7 @@
 # L'univers Emploi
 
+> **Gelé jusqu'à nouvel ordre** (2026-12-08, « ne touche plus emploi jusqu'à nouvel ordre ») : aucun changement de l'Emploi, dans l'application comme dans le canevas, sans nouvelle demande.
+
 L'Emploi relie **quatre comptes** et l'**admin** : l'entreprise publie des offres et cherche des talents, la personne remplit son profil professionnel et postule, le consultant postule sans profil professionnel (2026-12-08), l'école lit les offres, l'équipe YIBOLO valide. Tout ce qui est saisi d'un côté se retrouve **à l'identique** de l'autre (décisions du 2026-12-02 au 2026-12-04).
 
 Code : `modules/emploi/candidat/` (namespace `candidat` : offres, Postuler, profil professionnel, candidatures) et `modules/emploi/espace-entreprise/` (namespace `entreprise`) ; listes communes (contrats, tailles, niveaux, expériences, modes de travail) : `common`, clé `emploi`, et `shared/utils/emploi.ts`, `shared/hooks/useLibellesEmploi.ts` ; statuts : `shared/blocs/BadgesEmploi.tsx`.

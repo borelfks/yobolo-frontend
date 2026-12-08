@@ -34,7 +34,11 @@ Code : `InfosConsultant` (Infos et Activité, un seul formulaire gardé d'une é
 | Consultation | « Bientôt » tant que son espace n'existe pas |
 
 ## En attente (le porteur du projet décidera)
-1. **Publications réservées aux consultants** : faites dans le canevas (page 2 : « Partagez votre expertise », « Créer une publication » : titre facultatif, texte, domaines, sujets ; seuls les consultants vérifiés publient), pas dans l'application ; et s'il peut les modifier ou les supprimer.
+1. **Publications réservées aux consultants** : faites dans le **canevas** (page 3, 2026-12-08, inspirées de yibolo-client), pas dans l'application :
+   - « Partagez votre expertise » en tête de l'accueil (Photo, Vidéo, Document) ; consultants **vérifiés** seulement ; un consultant en attente voit pourquoi ; les autres comptes ne la voient pas ;
+   - « Créer une publication » (fenêtre large, deux colonnes) : titre facultatif (150), texte (20 à 5 000), 1 à 3 domaines, 5 sujets au plus, **jusqu'à 4 images** (JPG, PNG, WebP, 10 Mo) **ou une vidéo** (MP4, WebM, 50 Mo), et **un document PDF** (10 Mo) ; « Enregistrer le brouillon » ou « Publier » ;
+   - dans le fil et sur sa page : mosaïque d'images (visionneuse), vidéo à lire, document à ouvrir ; « modifiée » ; pour l'auteur, le menu « ⋯ » propose Modifier et Supprimer ;
+   - **« Mes publications »** (`/mes-publications`, menu du compte, colonne de l'accueil) : Toutes · En ligne · Brouillons · Masquées par YIBOLO (avec le motif), recherche ; lectures, j'aime, commentaires ; publier un brouillon, continuer, voir, modifier, supprimer (confirmation).
 2. **Paramètres** du consultant (mot de passe, photo, téléphone, notifications SMS / e-mail).
 3. Son **profil** à ouvrir (« Mon profil », page publique des images du client).
 4. Son **espace** (11 menus des images : Tableau de bord, Mon profil, Mes services, Agenda et rendez-vous, Salle de consultation, Demandes de prestations, Mes clients, Revenus et paiements, Avis et réputation, Statistiques, Paramètres) et le parcours d'une mission côté client. Choix à trancher : paiement dans l'application, visio, IA, comparaison, brouillons de services.
