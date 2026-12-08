@@ -1,6 +1,6 @@
 # L'univers Emploi
 
-L'Emploi relie **trois comptes** et l'**admin** : l'entreprise publie des offres et cherche des talents, la personne remplit son profil professionnel et postule, l'école lit les offres, l'équipe YIBOLO valide. Tout ce qui est saisi d'un côté se retrouve **à l'identique** de l'autre (décisions du 2026-12-02 au 2026-12-04).
+L'Emploi relie **quatre comptes** et l'**admin** : l'entreprise publie des offres et cherche des talents, la personne remplit son profil professionnel et postule, le consultant postule sans profil professionnel (2026-12-08), l'école lit les offres, l'équipe YIBOLO valide. Tout ce qui est saisi d'un côté se retrouve **à l'identique** de l'autre (décisions du 2026-12-02 au 2026-12-04).
 
 Code : `modules/emploi/candidat/` (namespace `candidat` : offres, Postuler, profil professionnel, candidatures) et `modules/emploi/espace-entreprise/` (namespace `entreprise`) ; listes communes (contrats, tailles, niveaux, expériences, modes de travail) : `common`, clé `emploi`, et `shared/utils/emploi.ts`, `shared/hooks/useLibellesEmploi.ts` ; statuts : `shared/blocs/BadgesEmploi.tsx`.
 
@@ -53,7 +53,7 @@ Un **type d'offre** de l'entreprise, à côté de CDI, CDD, Stage, Alternance, F
 5. L'entreprise est prévenue (cloche). **Pas d'alertes emploi.**
 
 ## Les candidatures
-- **Personne** (`/candidatures`) : Envoyée, Retenue, Non retenue (avec le motif) ; une candidature en cours peut être **retirée** (l'entreprise ne la voit plus ; on peut repostuler tant que l'offre est en ligne).
+- **Personne et consultant** (`/candidatures`) : Envoyée, Retenue, Non retenue (avec le motif) ; une candidature en cours peut être **retirée** (l'entreprise ne la voit plus ; on peut repostuler tant que l'offre est en ligne).
 - **Entreprise** : Toutes · Nouvelles · Retenues · Refusées, puce « Profils vérifiés », tri « Vérifiés d’abord », filtre par offre (`?offre=`) ; dossier (profil professionnel, correspondance, message, pièces jointes ; jamais les documents des diplômes) ; Retenir · Refuser (motif) · « Annuler la décision » ; le candidat est prévenu.
 
 ## Les talents (entreprise)

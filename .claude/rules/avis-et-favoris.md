@@ -1,7 +1,7 @@
 # Avis et favoris
 
 ## Avis
-1. On donne un avis sur un **établissement** ou une **auto-école** depuis l'onglet **Avis** de sa fiche : « Donner mon avis » ouvre une **fenêtre** (`ModaleAvis`, `modules/ecole/avis/components/`), plus une page (décision du 2026-11-25).
+1. On donne un avis sur un **établissement** ou une **auto-école** depuis l'onglet **Avis** de sa fiche, avec **tout compte connecté** (personne, consultant, entreprise ; voulu, confirmé le 2026-12-08), sauf l'école sur sa propre fiche (aperçu) : « Donner mon avis » ouvre une **fenêtre** (`ModaleAvis`, `modules/ecole/avis/components/`), plus une page (décision du 2026-11-25).
 2. Le formulaire :
    - **note globale** obligatoire, 1 à 5 étoiles (sans libellé à côté ni encadré « Votre avis sera marqué Vérifié… », retirés le 2026-11-30) ;
    - **commentaire** d'au moins 10 caractères ;

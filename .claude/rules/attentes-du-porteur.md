@@ -17,6 +17,11 @@ Ce que le porteur du projet a demandé, corrigé ou refusé depuis le début (20
 | « annule », « non ne change pas » | revenir exactement à l'état d'avant, sans garder de morceau |
 | « retire ça » | retirer partout : écran, données de départ, textes des deux langues, types, règles |
 | « commit », « push » | commiter ; pousser **seulement** s'il dit « push » (voir [git.md](git.md)) |
+| « canevas uniquement », « fais les canevas pour ça » | planches seulement ; **aucun** changement dans l'application (voir [canevas.md](canevas.md)) |
+| « je confirme X uniquement », « vas-y implémente, j'ai validé » | implémenter **seulement** la partie validée ; le reste attend |
+| « 1. attend, 2. attend » (réponse à une liste) | ne pas faire ces points ; les noter « en attente » dans les règles |
+| « en cas de bug tu corriges et tu avances » | corriger chaque défaut trouvé pendant une vérification, sans demander, et continuer |
+| « vérifie la cohérence », « est-ce que telle chose doit être là » | tester tous les comptes concernés, corriger ce qui est faux, puis **proposer** ce qui manque (sans le faire) |
 
 Il écrit vite, avec des fautes de frappe : lire l'intention, et en cas de vrai doute sur le **sens** (pas sur le style), reformuler en une phrase et demander.
 

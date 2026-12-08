@@ -20,7 +20,7 @@
 | Nomenclature des formations | `nomenclatureFormations` | admin (Référentiels › Formations) | nom des formations (secteur › domaine › filière › spécialité › option), filières de la fiche |
 | Diplômes | `diplomes` | admin | formations des écoles |
 | Permis | `permis` | admin | auto-écoles |
-| Langues de l'Emploi | `languesEmploi` | admin (Référentiels › Emploi) | offres, profils professionnels |
+| Langues de l'Emploi | `languesEmploi` | admin (Référentiels › Emploi) | offres, profils professionnels, langues de travail d'un consultant |
 | Contrats, niveaux, expériences, fonctions, tailles | fixes (`common`, clé `emploi`) | code (avec leur usage affiché dans l'admin) | offres, profils, inscription |
 | Titres de la galerie | `rubriquesGalerie` (`pour: 'auto-ecole'` pour les auto-écoles) | admin (Référentiels › Galerie) | Profil › Médias |
 | Sujets | `sujetsPublication` | admin | publications |

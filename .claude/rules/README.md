@@ -28,6 +28,7 @@ Règles **obligatoires** pour toute personne (ou agent IA) qui travaille sur le 
 | [avis-et-favoris.md](avis-et-favoris.md) | Donner un avis, notes, favoris et dossiers |
 | [ecole-et-espace-pro.md](ecole-et-espace-pro.md) | Univers École : fiches, formation, auto-écoles, aperçu, espace pro et ses menus |
 | [emploi.md](emploi.md) | Univers Emploi : entreprise, offre, profil professionnel, Postuler, candidatures, talents, admin |
+| [consultation.md](consultation.md) | Univers Consultation : le consultant (une personne), inscription en 5 étapes, vérification par YIBOLO, sa place sur le site (École, Emploi, favoris), ce qui attend |
 | [domaines-et-referentiels.md](domaines-et-referentiels.md) | Plusieurs domaines partout ; les listes de référence tenues par l'admin |
 | [assistance-et-notifications.md](assistance-et-notifications.md) | Bulle d'aide, Aide et contact, qui est prévenu de quoi |
 | [verification.md](verification.md) | Ce qu'il faut vérifier avant de dire « c'est fait » |

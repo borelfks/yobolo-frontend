@@ -4,10 +4,21 @@ Le canevas (https://claude.ai/artifact/NjiiJZFXZ9LH5jKMFLJU7a) est la **référe
 
 ## Deux canevas
 - **Canevas YIBOLO** (ci-dessus) : École, Emploi, comptes, pages publiques, admin.
-- **Canevas de la Consultation** (https://claude.ai/artifact/2UEfewUTViBNUYDFa5cDRk, depuis le 2026-12-07) : tout l'univers Consultation, en commençant par l'inscription du consultant. Sources de travail : dossier temporaire `canevas-consultation/` (`gen/capturer.cjs`).
+- **Canevas de la Consultation** (https://claude.ai/artifact/2UEfewUTViBNUYDFa5cDRk, depuis le 2026-12-07) : tout l'univers Consultation. Ses pages :
+  1. **Inscription et connexion du consultant** : Profil · Infos · Activité · Code · Justificatifs (et « envoi à vide »), connexion, « Confirmez votre numéro », accueil, menu du compte, notification ; admin : « À traiter », liste, fiche (Informations, Documents), refus.
+  2. **Le consultant : publier, École, Emploi** : « Partagez votre expertise » et « Créer une publication » (**canevas seulement**, pas encore dans l'application), consultante en attente ; École ; offres, offre, « Postuler », Mes candidatures ; la candidature vue par l'entreprise.
+  La page « Page 2 » (planche « Artboard 1 ») est celle du porteur du projet : ne pas y toucher.
+  Sources de travail : dossier temporaire `canevas-consultation/` (`gen/capturer.cjs`, `gen/ranger*.py`).
 
 ## Jusqu'à nouvel ordre : le canevas d'abord (décision du 2026-12-07)
-Le porteur du projet : « à partir de maintenant c'est le canevas jusqu'à nouvel ordre ». On travaille **dans le canevas de la Consultation** : chaque demande se fait d'abord en planches ; l'application ne change que lorsqu'il le redemande. Les planches restent faites avec les composants et le style des vrais écrans (une planche d'un écran qui existe est copiée de l'application). L'ordre ci-dessous reprend quand il le dit.
+Le porteur du projet : « à partir de maintenant c'est le canevas jusqu'à nouvel ordre ». Pour la **Consultation** :
+1. Une **nouvelle** demande se fait d'abord en **planches** (« canevas uniquement » : ne pas toucher à l'application).
+2. Il les **valide** et dit ce qu'il garde (« vas-y implémente », « je confirme emploi uniquement » : seulement cette partie).
+3. On l'**implémente** dans l'application, on vérifie, on commite.
+4. On **remet le canevas à jour** à partir de l'application (« mets à jour le canevas »).
+Une correction ou un ajout qu'il demande directement dans l'application (« implémente aussi mes favoris ») se fait dans l'application, puis le canevas suit.
+
+**Fabriquer des planches d'écrans qui n'existent pas encore** sans toucher au projet : une **copie temporaire** de l'application dans le dossier temporaire (`git archive HEAD`, puis le dossier `node_modules` relié par une jonction, `mklink /J`), modifiée et lancée sur le port **5198** ; les planches en sont copiées (`BASE` du script). Le dépôt ne change pas. Ne jamais supprimer ce dossier avec `rm -rf` sans retirer d'abord la jonction (elle mène au vrai `node_modules`).
 
 ## Ordre de travail (habituel)
 1. **L'application d'abord.** Un changement se fait dans l'application ; le porteur du projet le regarde et le valide.

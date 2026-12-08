@@ -18,6 +18,8 @@ Chaque ligne est un défaut qui a vraiment eu lieu sur ce projet. Le relire avan
 | Bouton principal désactivé | il restait bleu pâli, on croyait pouvoir cliquer | gris (`disabled:not-aria-busy:` dans `variants.ts`), sauf pendant `loading` |
 | Formulaire sans « Quitter sans enregistrer ? » | « Créer une formation » (et « Créer un cours ») et « Inviter un utilisateur » laissaient partir sans fenêtre (2026-12-05) | tout `PiedFormulaire` reçoit `modifie` (et `garderSur` pour ses onglets) ; toute navigation après l'enregistrement passe `ignoreBlocker` |
 | Formations de départ sans date limite | 22 formations sur 31 : les modifier bloquait l'enregistrement (« Indiquez la date limite », 2026-12-05) | une donnée de départ remplit **tous** les champs obligatoires de son formulaire |
+| Page ouverte pendant un changement de code | « Impossible de charger ces informations » chez le porteur du projet après un changement de l'ordre des hooks (2026-12-08) : le rafraîchissement à chaud garde l'ancien état | lui demander de **recharger la page** (F5) avant de chercher un défaut ; reproduire dans un navigateur neuf |
+| Mention fixée à l'envoi | « Profil vérifié » d'un consultant enregistré quand il postulait : validé ensuite, il ne l'avait jamais (2026-12-08) | ce qui dépend d'une vérification se calcule à la lecture (`useCandidatureVerifiee`) |
 | Pied de formulaire collé | il était une carte avec ombre, « trop visible » | `sticky -bottom-px` + `useColleEnBas` (IntersectionObserver) : bande blanche et filet seulement quand il flotte |
 
 ## Traduction

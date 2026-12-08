@@ -19,14 +19,14 @@ Interface en français et en anglais britannique, prix en FCFA, contenus centré
 
 ## État actuel
 
-- **Pages publiques** : landing (gelée, copie de yibolo-client), connexion, inscription (personne physique, école, entreprise), mot de passe oublié, aide et contact, conditions générales, bulle d'aide.
+- **Pages publiques** : landing (gelée, copie de yibolo-client), connexion, inscription (personne physique, école, entreprise, consultant), mot de passe oublié, aide et contact, conditions générales, bulle d'aide.
 - **Univers École** : page École (recherche complète), listes IPES · CFP · Autres et auto-écoles (recherche, filtres, tri, pagination), fiche d'établissement (5 onglets), formation, fiche d'auto-école (6 onglets), page d'un permis (5 onglets), avis et favoris.
 - **Espace professionnel** (`/pro/ecole`), partagé par les IPES, CFP, Autres et auto-écoles : tableau de bord, profil, formations (ou permis & tarifs et planning), contenus, statistiques, mes favoris, paramètres.
 - **Univers Emploi** : offres d'emploi, Postuler, profil professionnel validé par YIBOLO, mes candidatures (personne) ; lecture des offres (école) ; **espace entreprise** (`/pro/entreprise`) : profil, offres, candidatures, talents, statistiques, paramètres.
 - **Compte de la personne** : accueil connecté (fil de publications, commentaires), profil, profil professionnel, candidatures, favoris, paramètres, notifications.
 - **Administration** (`/admin`) : vue d'ensemble, statistiques, utilisateurs (fiches complètes, validations), modération, signalements, assistance, référentiels, fonctionnalités, équipe, paramètres.
 - **Masqués** (décision du 2026-11-25, code gardé sans adresse) : préinscription, inscription en auto-école, Mon espace.
-- **Consultation** : dans la navigation (« Bientôt »), page « bientôt disponible ».
+- **Consultation** (commencée) : inscription du consultant en 5 étapes, vérifié par YIBOLO ; il lit les écoles et les offres, postule sans profil professionnel, garde ses favoris. Son espace viendra ensuite : « Consultation » reste « Bientôt » dans la navigation.
 - Les données de départ sont fausses, dans `src/data/fausses-donnees/` (un fichier JSON par table ; aucune donnée n'est écrite dans le code). Ce que fait chaque testeur est gardé **dans son navigateur** (IndexedDB). Pour repartir des données de départ : vider les données du site dans le navigateur.
 
 ## Stack
@@ -79,6 +79,8 @@ Les comptes sont dans la base (table `comptes`). Mot de passe des comptes de dé
 | `contact@conduiteplus.cm` | Auto-école (Conduite Plus) | espace d'une auto-école : permis & tarifs, planning |
 | `contact@scd.cm` | Entreprise validée (SCD) | espace entreprise : offres, candidatures, talents |
 | `contact@agrisud.cm` | Entreprise en attente (AgriSud Cameroun) | ne publie pas tant que YIBOLO ne l'a pas validée |
+| `alain.tchana@exemple.cm` | Consultant vérifié (Alain Tchana) | accueil (expert), École, Emploi (Postuler sans profil professionnel, Mes candidatures), favoris, notifications |
+| `h.ndjock@exemple.cm` | Consultante en attente de vérification (Hélène Ndjock) | à valider dans l'admin (Utilisateurs › Consultants) |
 | `m.atangana@yibolo.cm` | Équipe YIBOLO, super administratrice | administration (`/admin`) ; aussi `p.essomba@yibolo.cm`, `c.fouda@yibolo.cm` (administrateurs) |
 
 - Tous les comptes arrivent sur l'accueil connecté (`/accueil`), l'équipe YIBOLO sur `/admin` ; une école ouvre son espace pro depuis le menu du compte ou « École », une entreprise le sien depuis « Emploi ».
@@ -147,6 +149,7 @@ Jetons dans [src/app/styles/theme.css](src/app/styles/theme.css), avec les noms 
 - [x] Univers **Emploi** : entreprise, personne, école, admin
 - [x] Formulaires : boutons collés en bas, « Enregistrer » gris puis bleu, quitter sans enregistrer
 - [x] Plusieurs domaines partout ; logos et bannières des écoles et des entreprises
-- [ ] Univers **Consultation** (espace pro du consultant, 11 menus) — à confirmer
+- [x] **Consultation** : inscription du consultant (5 étapes), vérification par l'admin, le consultant dans l'Emploi
+- [ ] **Consultation** : publications des consultants (canevas fait), paramètres, page publique, espace du consultant (11 menus), missions
 - [ ] **Métiers**, pages publiques des entreprises
 - [ ] Branchement de l'API de yibolo-backend (sur demande)
