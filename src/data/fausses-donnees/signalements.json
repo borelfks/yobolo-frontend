@@ -1,3 +1,7 @@
 [
-
+  {"id":"sig-reseaux-1","compteId":"compte-jean-dupont","publicationId":"pub-reseaux-sociaux","motif":"contenuTrompeur","precision":"Les chiffres cités ne sont pas sourcés.","le":"J-2 14:20"},
+  {"id":"sig-reseaux-2","compteId":"compte-p3","publicationId":"pub-reseaux-sociaux","motif":"contenuTrompeur","precision":"Information fausse sur la loi.","le":"J-1 09:05"},
+  {"id":"sig-com-kribi","compteId":"compte-p4","publicationId":"pub-kribi-foncier","commentaireId":"com-kribi-2","motif":"horsSujet","precision":"","le":"J-1 17:30"},
+  {"id":"sig-promo","compteId":"compte-p2","publicationId":"pub-tchana-promo","motif":"spam","precision":"Publicité pour ses services avec un numéro de téléphone.","le":"J-18 08:40","traitement":{"statut":"Masqué","par":"Mireille Atangana","le":"J-17 09:00"}},
+  {"id":"sig-dsf","compteId":"compte-p5","publicationId":"pub-dsf","motif":"horsSujet","precision":"","le":"J-9 11:15","traitement":{"statut":"Ignoré","par":"Patrick Essomba","le":"J-8 10:20"}}
 ]

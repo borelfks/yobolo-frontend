@@ -4,6 +4,7 @@ import { useLibelles } from '@/modules/admin/moderation/hooks/useLibelles'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
 import type { LigneSignalement } from '@/modules/admin/signalements/hooks/useSignalements'
+import { ilYA } from '@/modules/admin/moderation/moderationRegles'
 import { cleDecision } from '@/modules/admin/signalements/signalementsRegles'
 import { ActionsTraite } from './ActionsSignalement'
 
@@ -34,7 +35,7 @@ export function ListeTraites({ lignes }: { lignes: LigneSignalement[] }) {
         },
         { id: 'motif', entete: t('colonnes.motif'), largeur: 'minmax(0, 1fr)', cellule: (l) => <CelluleTexte>{libelles.motif(l.s.motif)}</CelluleTexte> },
         { id: 'decision', entete: t('colonnes.decision'), largeur: 'minmax(0, 0.9fr)', cellule: (l) => <BadgeDecision statut={l.s.statut} /> },
-        { id: 'le', entete: t('colonnes.le'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <CelluleTexte>{l.s.quand}</CelluleTexte> },
+        { id: 'le', entete: t('colonnes.le'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <CelluleTexte>{l.s.traiteLe ? ilYA(l.s.traiteLe) : l.s.quand}</CelluleTexte> },
         { id: 'par', entete: t('colonnes.par'), largeur: 'minmax(0, 1.1fr)', cellule: (l) => <CelluleTexte>{l.s.traitePar ?? '—'}</CelluleTexte> },
       ]}
       actions={(l) => <ActionsTraite ligne={l} />}
