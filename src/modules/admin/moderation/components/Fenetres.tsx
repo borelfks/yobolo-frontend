@@ -11,19 +11,20 @@ import {
 } from '@/shared/shadcn/alert-dialog'
 import { Button } from '@/shared/shadcn/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from '@/shared/shadcn/dialog'
+import { cn } from '@/shared/utils/cn'
 
 /**
  * Fenêtre de lecture d'un contenu (« Voir la publication », « Voir sur la
  * page », « Voir le contenu ») : qui et quand, puis le texte en entier.
  */
-export function ApercuContenu({ ouverte, onOpenChange, titre, qui, texte, details }: { ouverte: boolean; onOpenChange: (o: boolean) => void; titre: string; qui: string; texte: string; details?: ReactNode }) {
+export function ApercuContenu({ ouverte, onOpenChange, titre, qui, texte, details, children, large }: { ouverte: boolean; onOpenChange: (o: boolean) => void; titre: string; qui: string; texte?: string; details?: ReactNode; /** Le contenu tel que le site le montre (à la place du texte). */ children?: ReactNode; /** 720 px : une publication avec ses images. */ large?: boolean }) {
   return (
     <Dialog open={ouverte} onOpenChange={onOpenChange}>
-      <DialogContent className="gap-3.5 p-5 sm:max-w-[560px]">
+      <DialogContent className={cn('max-h-[calc(100dvh-2rem)] gap-3.5 overflow-y-auto p-5', large ? 'sm:max-w-[720px]' : 'sm:max-w-[560px]')}>
         <DialogTitle className="pr-10 text-xl font-extrabold">{titre}</DialogTitle>
         <DialogDescription className="font-semibold text-foreground">{qui}</DialogDescription>
         {details}
-        <div className="max-h-[50vh] overflow-y-auto rounded-md bg-background px-3.5 py-3 text-sm whitespace-pre-line text-foreground [overflow-wrap:anywhere]">{texte}</div>
+        {children ?? <div className="max-h-[50vh] overflow-y-auto rounded-md bg-background px-3.5 py-3 text-sm whitespace-pre-line text-foreground [overflow-wrap:anywhere]">{texte}</div>}
         <DialogFooter showCloseButton className="flex-row justify-end" />
       </DialogContent>
     </Dialog>

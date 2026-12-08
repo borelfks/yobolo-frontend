@@ -7,6 +7,7 @@ import { useActionsModeration } from '@/modules/admin/moderation/hooks/useAction
 import type { LigneModeration } from '@/modules/admin/moderation/hooks/useModeration'
 import { couper, estMasque } from '@/modules/admin/moderation/moderationRegles'
 import { FenetreMasquer } from './FenetreMasquer'
+import { ApercuDuContenu } from './ApercuDuContenu'
 import { ApercuContenu, Confirmation } from './Fenetres'
 
 type Fenetre = 'masquer' | 'voir' | 'supprimer' | null
@@ -16,7 +17,16 @@ type Fenetre = 'masquer' | 'voir' | 'supprimer' | null
  * « Rétablir », puis le menu « … » (« Voir la publication » / « Voir sur la
  * page » selon l'onglet, « Supprimer » avec confirmation).
  */
-export function ActionsModeration({ ligne, voir }: { ligne: LigneModeration; voir?: 'publication' | 'page' }) {
+/** Ce que « Voir » ouvre, selon l'onglet : son libellé et le titre de la fenêtre. */
+const VOIR = {
+  publication: { action: 'actions.voirPublication', titre: 'apercu.publication' },
+  avis: { action: 'actions.voirAvis', titre: 'apercu.avis' },
+  commentaire: { action: 'actions.voirCommentaire', titre: 'apercu.commentaire' },
+  contenu: { action: 'actions.voirContenu', titre: 'apercu.contenu' },
+  page: { action: 'actions.voirSurLaPage', titre: 'apercu.contenu' },
+} as const
+
+export function ActionsModeration({ ligne, voir }: { ligne: LigneModeration; voir?: keyof typeof VOIR }) {
   const { t } = useTranslation('admin-moderation')
   const { t: tc } = useTranslation()
   const actions = useActionsModeration()
@@ -48,7 +58,7 @@ export function ActionsModeration({ ligne, voir }: { ligne: LigneModeration; voi
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          {voir && <DropdownMenuItem onSelect={() => setFenetre('voir')}>{t(voir === 'publication' ? 'actions.voirPublication' : 'actions.voirSurLaPage')}</DropdownMenuItem>}
+          {voir && <DropdownMenuItem onSelect={() => setFenetre('voir')}>{t(VOIR[voir].action)}</DropdownMenuItem>}
           <DropdownMenuItem variant="destructive" onSelect={() => setFenetre('supprimer')}>
             {t('actions.supprimer')}
           </DropdownMenuItem>
@@ -56,7 +66,11 @@ export function ActionsModeration({ ligne, voir }: { ligne: LigneModeration; voi
       </DropdownMenu>
 
       <FenetreMasquer ouverte={fenetre === 'masquer'} onOpenChange={ouvrir('masquer')} qui={ligne.qui} texte={couper(ligne.texte.replace(/\s+/g, ' '), 140)} onMasquer={(motif, traiter) => actions.masquer(ligne, motif, traiter)} />
-      {voir && <ApercuContenu ouverte={fenetre === 'voir'} onOpenChange={ouvrir('voir')} titre={t(voir === 'publication' ? 'apercu.publication' : 'apercu.contenu')} qui={ligne.qui} texte={ligne.texte} />}
+      {voir && (
+        <ApercuContenu ouverte={fenetre === 'voir'} onOpenChange={ouvrir('voir')} titre={t(VOIR[voir].titre)} qui={ligne.qui} large={voir === 'publication'}>
+          <ApercuDuContenu cible={ligne.cible} texte={ligne.texte} />
+        </ApercuContenu>
+      )}
       <Confirmation
         ouverte={fenetre === 'supprimer'}
         onOpenChange={ouvrir('supprimer')}

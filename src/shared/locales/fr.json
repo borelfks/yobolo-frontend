@@ -559,5 +559,14 @@
       "passeport": "Passeport",
       "sejour": "Carte de séjour"
     }
+  },
+  "publication": {
+    "voirImage": "Voir l’image {{rang}} sur {{total}}",
+    "voirVideo": "Voir la vidéo {{rang}} sur {{total}}",
+    "image": "Image {{rang}}",
+    "video": "Vidéo {{rang}}",
+    "pdf": "Document PDF",
+    "ouvrir": "Ouvrir",
+    "ouvrirPublication": "Ouvrir la publication"
   }
 }

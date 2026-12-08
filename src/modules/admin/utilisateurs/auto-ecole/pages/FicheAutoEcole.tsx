@@ -60,13 +60,6 @@ function Contenu() {
     { cle: 'medias', nom: t('fiche.tuiles.medias'), valeur: num(f.photos.length + f.videos.length), detail: medias(f.photos.length, f.videos.length) },
     { cle: 'tarifs', nom: t('fiche.tuiles.tarifs'), valeur: num(f.permis.length), detail: t('fiche.tuiles.unParPermis') },
   ]
-  const voir = (
-    <Button asChild variant="secondary" size="sm" className="text-meta">
-      <a href={lien} target="_blank" rel="noreferrer">
-        {t('actions.voir')}
-      </a>
-    </Button>
-  )
 
   return (
     <>
@@ -157,7 +150,7 @@ function Contenu() {
       {onglet === 'planning' && <PlanningAutoEcole id={a.id} />}
       {onglet === 'avis' && <AvisEtablissementAdmin id={a.id} autoEcole />}
       {onglet === 'statistiques' && <StatistiquesEtablissement tuiles={tuilesStats} />}
-      {onglet === 'contenus' && <ContenusEtablissement tuiles={tuilesContenus} contenus={suivi.contenus} voir={voir} />}
+      {onglet === 'contenus' && <ContenusEtablissement tuiles={tuilesContenus} contenus={suivi.contenus} />}
       {onglet === 'signalements' && <SignalementsEtablissement signalements={suivi.signalements} />}
       {onglet === 'historique' && <CarteHistorique evenements={sanction.historique(suivi.sanction, suivi.historique)} />}
     </>

@@ -125,7 +125,11 @@
     "supprimer": "Delete",
     "voirPublication": "View the post",
     "voirSurLaPage": "View on the page",
-    "annuler": "Cancel"
+    "annuler": "Cancel",
+    "voirAvis": "View the review",
+    "voirCommentaire": "View the comment",
+    "voirContenu": "View the content",
+    "voir": "View"
   },
   "masquer": {
     "titre": "Hide the content",
@@ -141,7 +145,32 @@
   },
   "apercu": {
     "publication": "Post",
-    "contenu": "School content"
+    "contenu": "School content",
+    "avis": "Review",
+    "commentaire": "Comment",
+    "introuvable": "This content no longer exists.",
+    "chiffres": {
+      "vues_one": "{{count}} view",
+      "vues_other": "{{count}} views",
+      "jaimes_one": "{{count}} like",
+      "jaimes_other": "{{count}} likes",
+      "commentaires_one": "{{count}} comment",
+      "commentaires_other": "{{count}} comments"
+    },
+    "modifiee": "edited on {{date}}",
+    "dateLimite": "Closing date: {{date}}",
+    "sansTexte": "No text: only the title and the picture.",
+    "ouvrirDocument": "Open the document",
+    "sansFichier": "No file attached",
+    "album": "Album: {{nom}}",
+    "note": "{{note}} out of 5",
+    "reponse": "Reply from the institution · {{date}}",
+    "sansReponse": "The institution has not replied.",
+    "surPublication": "On the post “{{titre}}”",
+    "enReponseA": "Replying to {{auteur}}",
+    "masqueMotif": "Hidden by YIBOLO: {{motif}}",
+    "masque": "Hidden by YIBOLO.",
+    "surEtablissement": "On {{nom}}"
   },
   "toasts": {
     "masque": "Content hidden: it is no longer visible to the public.",

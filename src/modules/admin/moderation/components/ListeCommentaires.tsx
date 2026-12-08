@@ -36,7 +36,7 @@ export function ListeCommentaires({ lignes }: { lignes: LigneCommentaire[] }) {
         { id: 'date', entete: t('commentaires.colonnes.date'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <CelluleTexte>{l.commentaire.quand}</CelluleTexte> },
         { id: 'statut', entete: t('commentaires.colonnes.statut'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <BadgeStatut statut={l.statut} /> },
       ]}
-      actions={(l) => <ActionsModeration ligne={l} />}
+      actions={(l) => <ActionsModeration ligne={l} voir="commentaire" />}
       largeurActions="170px"
       vide={{ titre: t('vide') }}
       unite={t('commentaires.unite')}

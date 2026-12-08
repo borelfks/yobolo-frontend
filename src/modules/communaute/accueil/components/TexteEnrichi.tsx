@@ -1,71 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Bold, Heading2, Italic, Link2, List, ListOrdered, Pilcrow, Quote, type LucideIcon } from 'lucide-react'
-import { analyserTexte, lireEditeur, morceaux, remplirEditeur, STYLES_TEXTE } from '@/shared/utils/texteEnrichi'
+import { lireEditeur, remplirEditeur, STYLES_TEXTE } from '@/shared/utils/texteEnrichi'
 import { ChampTexte } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover'
 import { cn } from '@/shared/utils/cn'
-
-/** Une ligne : texte, gras, italique, liens (nouvel onglet, `nofollow`). */
-function Ligne({ texte }: { texte: string }) {
-  return morceaux(texte).map((m, i) =>
-    m.genre === 'gras' ? (
-      <strong key={i} className="font-bold text-foreground">
-        {m.texte}
-      </strong>
-    ) : m.genre === 'italique' ? (
-      <em key={i}>{m.texte}</em>
-    ) : m.genre === 'lien' ? (
-      <a key={i} href={m.adresse} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-primary underline underline-offset-4 hover:no-underline">
-        {m.texte}
-      </a>
-    ) : (
-      m.texte
-    ),
-  )
-}
-
-/** Un texte enrichi affiché (page d'une publication) : intertitres, paragraphes, listes, citations. */
-export function TexteEnrichi({ texte, className }: { texte: string; className?: string }) {
-  return (
-    <div className={cn(STYLES_TEXTE, className)}>
-      {analyserTexte(texte).map((b, i) =>
-        b.genre === 'intertitre' ? (
-          <h2 key={i}>
-            <Ligne texte={b.texte} />
-          </h2>
-        ) : b.genre === 'citation' ? (
-          <blockquote key={i} className="whitespace-pre-line">
-            <Ligne texte={b.texte} />
-          </blockquote>
-        ) : b.genre === 'liste' ? (
-          b.ordonnee ? (
-            <ol key={i}>
-              {b.elements.map((e, k) => (
-                <li key={k}>
-                  <Ligne texte={e} />
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <ul key={i}>
-              {b.elements.map((e, k) => (
-                <li key={k}>
-                  <Ligne texte={e} />
-                </li>
-              ))}
-            </ul>
-          )
-        ) : (
-          <p key={i} className="whitespace-pre-line">
-            <Ligne texte={b.texte} />
-          </p>
-        ),
-      )}
-    </div>
-  )
-}
 
 type Commande = 'paragraphe' | 'intertitre' | 'gras' | 'italique' | 'puces' | 'numeros' | 'citation'
 const OUTILS: { cle: Commande; icone: LucideIcon; groupe: number }[] = [

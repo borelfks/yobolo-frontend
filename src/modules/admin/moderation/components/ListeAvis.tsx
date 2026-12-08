@@ -71,7 +71,7 @@ export function ListeAvis({ lignes }: { lignes: LigneAvis[] }) {
         { id: 'date', entete: t('avis.colonnes.date'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <CelluleTexte>{l.avis.quand}</CelluleTexte> },
         { id: 'statut', entete: t('avis.colonnes.statut'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <BadgeStatut statut={l.statut} /> },
       ]}
-      actions={(l) => <ActionsModeration ligne={l} />}
+      actions={(l) => <ActionsModeration ligne={l} voir="avis" />}
       largeurActions="170px"
       vide={{
         titre: t('vide'),

@@ -1,4 +1,5 @@
 import type { MediaPublication, Publication } from '@/shared/types'
+import { texteBrut } from '@/shared/utils/texteEnrichi'
 
 /*
  * Les médias d'une publication, lus par l'accueil et par « Mes favoris »
@@ -13,3 +14,20 @@ export const vignetteDe = (p: Publication) => {
   const m = mediasDe(p).find((x) => x.type === 'image' || x.type === 'video')
   return m?.type === 'video' ? m.affiche : m?.src
 }
+
+/** « Création d’entreprise » → « CreationEntreprise » : le mot-dièse d'un sujet (sans le #). */
+export function motDiese(nom: string) {
+  return nom
+    .replace(/(^|\s)[dlDL][’']/g, ' ')
+    .replace(/[’']/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((mot) => mot[0]!.toUpperCase() + mot.slice(1))
+    .join('')
+}
+
+/** Le titre d'une publication : le sien, sinon la première ligne de son texte (sans ses marques). */
+export const titreDe = (p: Pick<Publication, 'titre' | 'texte'>) => p.titre?.trim() || texteBrut(p.texte).trim().split('\n')[0] || ''
+
+/** Les vues d'une publication : le chiffre de départ plus une par compte qui l'a ouverte (table `lectures`). */
+export const nombreDeVues = (p: Publication, lectures: { publicationId: string }[]) => p.lectures + lectures.filter((l) => l.publicationId === p.id).length

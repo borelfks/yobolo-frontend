@@ -177,14 +177,6 @@
     "gauche": "Mon compte et mes domaines",
     "droite": "Experts et sujets du moment"
   },
-  "medias": {
-    "voirImage": "Voir l’image {{rang}} sur {{total}}",
-    "image": "Image {{rang}}",
-    "pdf": "Document PDF",
-    "ouvrir": "Ouvrir",
-    "voirVideo": "Voir la vidéo {{rang}} sur {{total}}",
-    "video": "Vidéo {{rang}}"
-  },
   "publier": {
     "invite": "Que voulez-vous partager, {{prenom}} ?",
     "photo": "Photo",

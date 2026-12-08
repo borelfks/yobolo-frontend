@@ -1,7 +1,8 @@
 import { useCollection } from '@/data'
 import { statutDe } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { useContenusDuSite } from '@/modules/admin/moderation/hooks/useContenusDuSite'
-import { nomsDesDomaines } from '@/data/hooks'
+import { nomsDesDomaines, useLectures } from '@/data/hooks'
+import { nombreDeVues } from '@/shared/utils/publications'
 
 /**
  * Tout ce que l'admin sait d'un consultant (expert) : sa fiche (`experts`),
@@ -12,6 +13,7 @@ export function useFicheConsultant(id: string) {
   const experts = useCollection('experts')
   const domaines = useCollection('domainesExpertise')
   const publications = useCollection('publications')
+  const lectures = useLectures()
   const sujets = useCollection('sujetsPublication')
   const signalements = useContenusDuSite().signalements
   const statuts = useCollection('statutsComptes')
@@ -27,7 +29,7 @@ export function useFicheConsultant(id: string) {
     publications: sesPublications,
     sujets: sesSujets,
     nomSujet,
-    lectures: sesPublications.reduce((s, p) => s + p.lectures, 0),
+    lectures: sesPublications.reduce((s, p) => s + nombreDeVues(p, lectures), 0),
     jaimes: sesPublications.reduce((s, p) => s + p.jaimes, 0),
     signalements: signalements.filter((s) => s.auteur === x.nom),
     statut: statutDe(statuts, id),

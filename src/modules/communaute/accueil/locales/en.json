@@ -177,14 +177,6 @@
     "gauche": "My account and my fields",
     "droite": "Experts and trending topics"
   },
-  "medias": {
-    "voirImage": "View image {{rang}} of {{total}}",
-    "image": "Image {{rang}}",
-    "pdf": "PDF document",
-    "ouvrir": "Open",
-    "voirVideo": "View video {{rang}} of {{total}}",
-    "video": "Video {{rang}}"
-  },
   "publier": {
     "invite": "What would you like to share, {{prenom}}?",
     "photo": "Photo",

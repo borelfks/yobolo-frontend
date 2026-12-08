@@ -125,7 +125,11 @@
     "supprimer": "Supprimer",
     "voirPublication": "Voir la publication",
     "voirSurLaPage": "Voir sur la page",
-    "annuler": "Annuler"
+    "annuler": "Annuler",
+    "voirAvis": "Voir l’avis",
+    "voirCommentaire": "Voir le commentaire",
+    "voirContenu": "Voir le contenu",
+    "voir": "Voir"
   },
   "masquer": {
     "titre": "Masquer le contenu",
@@ -141,7 +145,32 @@
   },
   "apercu": {
     "publication": "Publication",
-    "contenu": "Contenu de l’école"
+    "contenu": "Contenu de l’école",
+    "avis": "Avis",
+    "commentaire": "Commentaire",
+    "introuvable": "Ce contenu n’existe plus.",
+    "chiffres": {
+      "vues_one": "{{count}} vue",
+      "vues_other": "{{count}} vues",
+      "jaimes_one": "{{count}} j’aime",
+      "jaimes_other": "{{count}} j’aime",
+      "commentaires_one": "{{count}} commentaire",
+      "commentaires_other": "{{count}} commentaires"
+    },
+    "modifiee": "modifiée le {{date}}",
+    "dateLimite": "Date limite : {{date}}",
+    "sansTexte": "Pas de texte : seulement le titre et l’image.",
+    "ouvrirDocument": "Ouvrir le document",
+    "sansFichier": "Aucun fichier joint",
+    "album": "Album : {{nom}}",
+    "note": "{{note}} sur 5",
+    "reponse": "Réponse de l’établissement · {{date}}",
+    "sansReponse": "L’établissement n’a pas répondu.",
+    "surPublication": "Sur la publication « {{titre}} »",
+    "enReponseA": "En réponse à {{auteur}}",
+    "masqueMotif": "Masqué par YIBOLO : {{motif}}",
+    "masque": "Masqué par YIBOLO.",
+    "surEtablissement": "Sur {{nom}}"
   },
   "toasts": {
     "masque": "Contenu masqué : il n’est plus visible du public.",

@@ -1,3 +1,7 @@
+import { ApercuDuContenu } from '@/modules/admin/moderation/components/ApercuDuContenu'
+import { ApercuContenu } from '@/modules/admin/moderation/components/Fenetres'
+import { useLectures } from '@/data/hooks'
+import { nombreDeVues } from '@/shared/utils/publications'
 import { useState } from 'react'
 import { MoreHorizontal, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -101,6 +105,9 @@ export function InfosConsultant({ f }: { f: FicheConsultantDonnees }) {
 export function PublicationsConsultant({ f }: { f: FicheConsultantDonnees }) {
   const { t } = useTranslation('admin-utilisateurs')
   const [aSupprimer, setASupprimer] = useState<Publication | null>(null)
+  const [aVoir, setAVoir] = useState<Publication | null>(null)
+  const lectures = useLectures()
+  const { t: tm } = useTranslation('admin-moderation')
   const [envoi, setEnvoi] = useState(false)
   const supprimer = async () => {
     if (!aSupprimer) return
@@ -127,7 +134,7 @@ export function PublicationsConsultant({ f }: { f: FicheConsultantDonnees }) {
         </span>
       ),
     },
-    { id: 'lectures', entete: t('consultant.publications.colonnes.lectures'), largeur: '0.7fr', cellule: (p) => num(p.lectures) },
+    { id: 'lectures', entete: t('consultant.publications.colonnes.lectures'), largeur: '0.7fr', cellule: (p) => num(nombreDeVues(p, lectures)) },
     { id: 'publiee', entete: t('consultant.publications.colonnes.publiee'), largeur: '0.8fr', cellule: (p) => date(p.publieeLe) },
     {
       id: 'statut',
@@ -152,6 +159,7 @@ export function PublicationsConsultant({ f }: { f: FicheConsultantDonnees }) {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => setAVoir(p)}>{tm('actions.voirPublication')}</DropdownMenuItem>
               <DropdownMenuItem variant="destructive" onSelect={() => setASupprimer(p)}>
                 <Trash2 /> {t('consultant.publications.supprimer')}
               </DropdownMenuItem>
@@ -162,6 +170,9 @@ export function PublicationsConsultant({ f }: { f: FicheConsultantDonnees }) {
         vide={{ titre: t('consultant.publications.vide'), texte: t('filtres.videTexteRecherche') }}
         unite={t('consultant.publications.unite')}
       />
+      <ApercuContenu ouverte={aVoir !== null} onOpenChange={(o) => !o && setAVoir(null)} titre={tm('apercu.publication')} qui={aVoir ? `${f.x.nom} · ${date(aVoir.publieeLe)}` : ''} large>
+        {aVoir && <ApercuDuContenu cible={{ table: 'publications', id: aVoir.id }} />}
+      </ApercuContenu>
       <AlertDialog open={aSupprimer !== null} onOpenChange={(o) => !o && setASupprimer(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>

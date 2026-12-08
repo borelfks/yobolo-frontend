@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { MoreHorizontal } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { ApercuDuContenu } from '@/modules/admin/moderation/components/ApercuDuContenu'
 import { ApercuContenu, Confirmation } from '@/modules/admin/moderation/components/Fenetres'
 import { useLibelles } from '@/modules/admin/moderation/hooks/useLibelles'
 import { Button } from '@/shared/shadcn/button'
@@ -33,7 +34,10 @@ function ApercuSignalement({ ligne, ouverte, onOpenChange }: { ligne: LigneSigna
       qui={contenu?.qui ?? `${libelles.type(s.type)} · ${s.auteur}`}
       details={<p className="text-sm text-muted-foreground">{t('apercu.details', { motif: libelles.motif(s.motif), count: s.nombre, quand: s.quand })}</p>}
       texte={contenu?.texte ?? s.contenu}
-    />
+      large={ligne.cible?.table === 'publications'}
+    >
+      {ligne.cible && ouverte && <ApercuDuContenu cible={ligne.cible} texte={contenu?.texte ?? s.contenu} />}
+    </ApercuContenu>
   )
 }
 

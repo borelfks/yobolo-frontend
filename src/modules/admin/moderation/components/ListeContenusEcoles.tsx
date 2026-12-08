@@ -56,7 +56,7 @@ export function ListeContenusEcoles({ lignes }: { lignes: LigneContenu[] }) {
         { id: 'date', entete: t('contenus.colonnes.date'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <CelluleTexte>{l.contenu.quand}</CelluleTexte> },
         { id: 'statut', entete: t('contenus.colonnes.statut'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <BadgeStatut statut={l.statut} /> },
       ]}
-      actions={(l) => <ActionsModeration ligne={l} voir="page" />}
+      actions={(l) => <ActionsModeration ligne={l} voir="contenu" />}
       largeurActions="170px"
       vide={{
         titre: t('vide'),

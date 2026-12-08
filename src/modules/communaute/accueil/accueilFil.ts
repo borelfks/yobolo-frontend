@@ -67,16 +67,6 @@ export function extraitDe(publication: Pick<Publication, 'titre' | 'texte'>) {
   return { extrait, suite: texte.replace(/\n+/g, '\n').length > extrait.length + 2 }
 }
 
-/** « Création d’entreprise » → « CreationEntreprise » : le mot-dièse d'un sujet (sans le #). */
-export function motDiese(nom: string) {
-  return nom
-    .replace(/(^|\s)[dlDL][’']/g, ' ')
-    .replace(/[’']/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((mot) => mot[0]!.toUpperCase() + mot.slice(1))
-    .join('')
-}
 
 /** Sans accents ni majuscules, pour chercher « fiscalite » comme « Fiscalité ». */
 const simplifier = (texte: string) => texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase()

@@ -1,8 +1,9 @@
 import { useCollection } from '@/data'
 import { useContenusDuSite } from './useContenusDuSite'
 import type { AvisAModerer, CommentaireAModerer, ContenuEcole, StatutModeration } from '@/shared/types'
-import { nomsDesDomaines } from '@/data/hooks'
+import { nomsDesDomaines, useLectures } from '@/data/hooks'
 import { texteBrut } from '@/shared/utils/texteEnrichi'
+import { nombreDeVues } from '@/shared/utils/publications'
 import {
   cleCible,
   couper,
@@ -49,6 +50,7 @@ export type LigneOffre = LigneModeration & { titre: string; domaine: string; ent
 export function useModeration() {
   const site = useContenusDuSite()
   const publications = useCollection('publications')
+  const lectures = useLectures()
   const experts = useCollection('experts')
   const domaines = useCollection('domainesExpertise')
   const offres = useCollection('offres')
@@ -81,7 +83,7 @@ export function useModeration() {
       photo: expert?.photo,
       domainesIds: expert?.domaines ?? [],
       domaine: nomsDesDomaines(domaines, expert?.domaines).join(', ') || '—',
-      lectures: p.lectures,
+      lectures: nombreDeVues(p, lectures),
       signalements: ouverts.reduce((n, s) => n + s.nombre, 0),
     }
   })
@@ -90,7 +92,7 @@ export function useModeration() {
 
   const lignesCommentaires: LigneCommentaire[] = site.commentaires.map(({ cible, vue: c }) => ({ id: c.id, cible, statut: c.statut, qui: `${c.auteur} · ${c.quand}`, texte: c.texte, objet: fr('journal.objet.commentaire', { publication: c.publication }), aTraiter: aTraiter(cible), commentaire: c }))
 
-  const lignesContenus: LigneContenu[] = site.contenus.map(({ cible, vue: k }) => ({ id: k.id, cible, statut: k.statut, qui: `${k.etablissement} · ${k.quand}`, texte: `${k.type} : ${k.titre}`, objet: fr('journal.objet.contenu', { type: k.type, titre: k.titre }), aTraiter: aTraiter(cible), contenu: k }))
+  const lignesContenus: LigneContenu[] = site.contenus.map(({ cible, vue: k }) => ({ id: k.id, cible, statut: k.statut, qui: [k.etablissement, k.quand].filter((x) => x && x !== '—').join(' · '), texte: `${k.type} : ${k.titre}`, objet: fr('journal.objet.contenu', { type: k.type, titre: k.titre }), aTraiter: aTraiter(cible), contenu: k }))
 
   const lignesOffres: LigneOffre[] = [...offres]
     .sort((a, b) => b.le.localeCompare(a.le))

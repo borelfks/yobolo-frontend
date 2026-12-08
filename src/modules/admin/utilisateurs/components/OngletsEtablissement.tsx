@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { BarChart3, Flag } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -12,6 +12,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { ContenuEcole } from '@/shared/types'
 import { useTypeContenu } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
+import { VoirContenu } from '@/modules/admin/moderation/components/VoirContenu'
 import { RangeeContenu } from './RangeeContenu'
 
 export type Tuile = { cle: string; nom: string; valeur: string; detail?: string }
@@ -74,7 +75,7 @@ export function StatistiquesEtablissement({ tuiles }: { tuiles: Tuile[] }) {
 }
 
 /** Établissement › Contenus : chiffres, puis les contenus publiés, qu'on peut masquer ou rétablir. */
-export function ContenusEtablissement({ tuiles, contenus, voir }: { tuiles: Tuile[]; contenus: ContenuEcole[]; voir?: ReactNode }) {
+export function ContenusEtablissement({ tuiles, contenus }: { tuiles: Tuile[]; contenus: ContenuEcole[] }) {
   const { t } = useTranslation('admin-utilisateurs')
   const type = useTypeContenu()
   const moi = useAdministrateur()
@@ -96,7 +97,7 @@ export function ContenusEtablissement({ tuiles, contenus, voir }: { tuiles: Tuil
         ) : (
           <div>
             {contenus.map((c) => (
-              <RangeeContenu key={c.id} type={type(c.type)} titre={c.titre} detail={c.quand} statut={c.statut} surBascule={() => basculer(c)} voir={voir} />
+              <RangeeContenu key={c.id} type={type(c.type)} titre={c.titre} detail={c.quand} statut={c.statut} surBascule={() => basculer(c)} voir={<VoirContenu cible={cibleDeCle(c.id)} qui={[c.etablissement, c.quand].filter((x) => x && x !== '—').join(' · ')} />} />
             ))}
           </div>
         )}

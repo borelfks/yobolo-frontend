@@ -559,5 +559,14 @@
       "passeport": "Passport",
       "sejour": "Residence permit"
     }
+  },
+  "publication": {
+    "voirImage": "View image {{rang}} of {{total}}",
+    "voirVideo": "View video {{rang}} of {{total}}",
+    "image": "Image {{rang}}",
+    "video": "Video {{rang}}",
+    "pdf": "PDF document",
+    "ouvrir": "Open",
+    "ouvrirPublication": "Open the post"
   }
 }
