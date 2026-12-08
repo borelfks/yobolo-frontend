@@ -1,6 +1,7 @@
 import i18next from 'i18next'
 import type { Publication, SignalementAdmin, StatutModeration } from '@/shared/types'
 import { dateRelative } from '@/shared/utils/dates'
+import { texteBrut } from '@/shared/utils/texteEnrichi'
 
 /** Les onglets de la modération (segment de l'adresse ; le premier n'en a pas). */
 export const ONGLETS_MODERATION = ['publications', 'avis', 'commentaires', 'contenus-ecoles', 'offres'] as const
@@ -77,7 +78,7 @@ export function ilYA(iso: string, maintenant: Date | number = Date.now()) {
 export const couper = (texte: string, n: number) => (texte.length > n ? `${texte.slice(0, n).trimEnd()}…` : texte)
 
 /** La première ligne d'une publication (son titre quand elle n'en a pas). */
-export const titrePublication = (p: Publication) => p.titre ?? p.texte.split('\n')[0] ?? p.texte
+export const titrePublication = (p: Publication) => p.titre?.trim() || texteBrut(p.texte).trim().split('\n')[0] || ''
 
 /**
  * Les textes du journal d'activité : ce sont des données (comme celles du

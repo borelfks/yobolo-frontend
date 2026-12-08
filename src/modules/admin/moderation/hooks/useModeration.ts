@@ -2,6 +2,7 @@ import { useCollection } from '@/data'
 import { useContenusDuSite } from './useContenusDuSite'
 import type { AvisAModerer, CommentaireAModerer, ContenuEcole, StatutModeration } from '@/shared/types'
 import { nomsDesDomaines } from '@/data/hooks'
+import { texteBrut } from '@/shared/utils/texteEnrichi'
 import {
   cleCible,
   couper,
@@ -60,7 +61,8 @@ export function useModeration() {
   for (const s of site.signalements) if (s.cible) parCible.set(cleCible(s.cible), [...(parCible.get(cleCible(s.cible)) ?? []), s])
   const aTraiter = (cible: Cible) => (parCible.get(cleCible(cible)) ?? []).filter((s) => s.statut === 'a-traiter')
 
-  const lignesPublications: LignePublication[] = publications.map((p) => {
+  // Un brouillon n'est pas sur le site : il n'est pas à modérer.
+  const lignesPublications: LignePublication[] = publications.filter((p) => p.statut !== 'brouillon').map((p) => {
     const cible: Cible = { table: 'publications', id: p.id }
     const expert = experts.find((e) => e.id === p.auteurId)
     const auteur = expert?.nom ?? '—'
@@ -71,7 +73,7 @@ export function useModeration() {
       cible,
       statut: site.statut(cible, true),
       qui: `${auteur} · ${ilYA(p.publieeLe)}`,
-      texte: p.texte,
+      texte: [p.titre?.trim(), texteBrut(p.texte).trim()].filter(Boolean).join('\n\n'),
       objet: fr('journal.objet.publication', { titre: couper(titre, 40) }),
       aTraiter: ouverts,
       extrait: couper(titre, 80),

@@ -580,7 +580,14 @@ export type Publication = {
   lectures: number
   /** Un brouillon n'est vu que par son auteur. */
   statut: 'publiee' | 'brouillon'
+  /** Jointes par l'auteur (consultant) : jusqu'à 4 images ou une vidéo, et un document PDF facultatif. */
+  medias?: MediaPublication[]
+  /** Dernière modification par l'auteur (ISO) : « modifiée » sous la date. */
+  modifieeLe?: string
 }
+
+/** Une image, une vidéo (avec son affiche) ou un document PDF joint à une publication. `src` : le fichier (data URL) ou son adresse. */
+export type MediaPublication = { type: 'image' | 'video' | 'document'; src: string; nom: string; taille?: number; affiche?: string }
 
 /** Un texte de la base écrit en français et en anglais. */
 export type TexteTraduit = { fr: string; en: string }

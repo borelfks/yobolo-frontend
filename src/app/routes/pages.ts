@@ -38,6 +38,7 @@ export const Favoris = page(() => import('@/modules/compte/favoris/pages/Favoris
 export const FavorisEspacePro = page(() => import('@/modules/compte/favoris/pages/Favoris'), 'FavorisEspacePro')
 export const OffresEmploi = page(() => import('@/modules/emploi/candidat/pages/OffresEmploi'), 'OffresEmploi')
 export const OffreEmploi = page(() => import('@/modules/emploi/candidat/pages/OffreEmploi'), 'OffreEmploi')
+export const MesPublications = page(() => import('@/modules/communaute/accueil/pages/MesPublications'), 'MesPublications')
 export const MesCandidatures = page(() => import('@/modules/emploi/candidat/pages/MesCandidatures'), 'MesCandidatures')
 export const ProfilProfessionnel = page(() => import('@/modules/emploi/candidat/pages/ProfilProfessionnel'), 'ProfilProfessionnel')
 export const MesNotifications = page(() => import('@/modules/compte/mon-espace/pages/MesNotifications'), 'MesNotifications')

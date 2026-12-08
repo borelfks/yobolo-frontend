@@ -11,7 +11,8 @@
     "nonLues": "Notifications non lues",
     "espacePro": "Mon espace professionnel",
     "mesDomaines": "Mes domaines",
-    "espaceEntreprise": "Mon espace entreprise"
+    "espaceEntreprise": "Mon espace entreprise",
+    "mesPublications": "Mes publications"
   },
   "experts": {
     "titre": "Experts",
@@ -75,7 +76,8 @@
     "commentaires_one": "{{count}} commentaire",
     "commentaires_other": "{{count}} commentaires",
     "vues_one": "{{count}} vue",
-    "vues_other": "{{count}} vues"
+    "vues_other": "{{count}} vues",
+    "modifiee": "modifiée"
   },
   "jaimes": {
     "vous": "Vous",
@@ -174,5 +176,174 @@
   "grille": {
     "gauche": "Mon compte et mes domaines",
     "droite": "Experts et sujets du moment"
+  },
+  "medias": {
+    "voirImage": "Voir l’image {{rang}} sur {{total}}",
+    "image": "Image {{rang}}",
+    "pdf": "Document PDF",
+    "ouvrir": "Ouvrir",
+    "videoIllisible": "Votre navigateur ne peut pas lire cette vidéo."
+  },
+  "publier": {
+    "invite": "Que voulez-vous partager, {{prenom}} ?",
+    "photo": "Photo",
+    "video": "Vidéo",
+    "document": "Document",
+    "attente": "Vous pourrez publier dès que YIBOLO aura vérifié votre profil.",
+    "refuse": "Votre profil n’a pas été validé par YIBOLO : vous ne pouvez pas publier.",
+    "titre": "Créer une publication",
+    "sousTitre": "Publiez-la tout de suite sur l’accueil de YIBOLO, ou gardez-la en brouillon pour la reprendre plus tard.",
+    "titreBrouillon": "Continuer le brouillon",
+    "sousTitreBrouillon": "Vous seul le voyez. Il paraîtra sur l’accueil quand vous le publierez.",
+    "titreModifier": "Modifier la publication",
+    "sousTitreModifier": "Le texte modifié remplace l’ancien ; la publication indiquera « modifiée ».",
+    "champs": {
+      "titre": "Titre",
+      "titreAide": "150 caractères au plus. Sans titre, la première phrase en tient lieu.",
+      "titreExemple": "Ex. : Loi de finances 2027 : ce qui change pour les PME",
+      "texte": "Votre publication",
+      "texteExemple": "Partagez un conseil, une analyse ou une actualité de votre domaine. Un paragraphe par bloc, séparé par une ligne vide.",
+      "compteur": "{{n}} / {{max}} caractères",
+      "domaines": "Domaines",
+      "domainesAide": "De 1 à 3. Votre publication apparaît quand un lecteur choisit l’un d’eux.",
+      "sujets": "Sujets",
+      "sujetsAide": "5 au plus. Ils deviennent les mots-dièses de la publication.",
+      "choisir": "Choisir",
+      "medias": "Images, vidéo ou document",
+      "facultatif": "(facultatif)",
+      "mediasAide": "Jusqu’à 4 images (JPG, PNG ou WebP, 10 Mo chacune) ou une vidéo (MP4 ou WebM, 50 Mo), et un document PDF (10 Mo). La première image sert de visuel.",
+      "titrePlaceholder": "Titre (facultatif)",
+      "textePlaceholder": "Un conseil, une analyse, une actualité de votre domaine, {{prenom}} ?"
+    },
+    "ajouterImages": "Ajouter des images",
+    "ajouterVideo": "Ajouter une vidéo",
+    "ajouterDocument": "Ajouter un document PDF",
+    "aLaUne": "À la une",
+    "retirer": "Retirer {{nom}}",
+    "annuler": "Annuler",
+    "enregistrerBrouillon": "Enregistrer le brouillon",
+    "envoyer": "Publier",
+    "enregistrer": "Enregistrer",
+    "publiee": "Publication en ligne.",
+    "brouillonEnregistre": "Brouillon enregistré.",
+    "modifiee": "Publication modifiée.",
+    "echec": "La publication n’a pas pu être enregistrée. Réessayez.",
+    "modifierMenu": "Modifier la publication",
+    "supprimerMenu": "Supprimer la publication",
+    "erreurs": {
+      "titre": "150 caractères au plus pour le titre.",
+      "texte": "Écrivez au moins 20 caractères.",
+      "brouillon": "Écrivez un titre ou quelques mots avant d’enregistrer le brouillon.",
+      "domaines": "Choisissez au moins un domaine.",
+      "domainesMax": "3 domaines au plus.",
+      "sujets": "5 sujets au plus.",
+      "imagesMax": "4 images au plus par publication.",
+      "format": {
+        "image": "Format accepté : JPG, PNG ou WebP.",
+        "video": "Format accepté : MP4 ou WebM.",
+        "document": "Format accepté : PDF."
+      },
+      "taille": {
+        "image": "10 Mo au plus par image.",
+        "video": "50 Mo au plus pour la vidéo.",
+        "document": "10 Mo au plus pour le document."
+      },
+      "texteMax": "5 000 caractères au plus.",
+      "aCorriger": "Vérifiez le texte et les domaines avant de publier."
+    },
+    "fermer": "Fermer l’éditeur",
+    "etatBrouillon": "Pas encore publiée · vous seul la voyez",
+    "etatEnLigne": "En ligne · vos changements remplacent l’ancienne version",
+    "couverture": "Ajoutez des images ou une vidéo",
+    "couvertureAide": "Jusqu’à 4 images (JPG, PNG, WebP, 10 Mo chacune) ou une vidéo (MP4, WebM, 50 Mo). La première image sert de visuel.",
+    "ajouterAutreImage": "Ajouter une image ({{reste}} de plus au plus)",
+    "reglages": "Réglages de la publication",
+    "documentTitre": "Document à télécharger",
+    "documentAide": "Un guide, une fiche pratique… en PDF (10 Mo au plus). Les lecteurs l’ouvrent sous la publication.",
+    "quiVoit": "Qui la voit ?",
+    "quiVoitTexte": "Tous les comptes de YIBOLO, sur l’accueil, dans les domaines et sujets choisis.",
+    "brouillonTexte": "Un brouillon n’est visible que de vous, dans « Mes publications ».",
+    "longueur": "{{mots}} mots · {{minutes}} min de lecture",
+    "outils": {
+      "barre": "Mise en forme",
+      "paragraphe": "Paragraphe",
+      "intertitre": "Intertitre",
+      "gras": "Gras",
+      "italique": "Italique",
+      "puces": "Liste à puces",
+      "numeros": "Liste numérotée",
+      "citation": "Citation",
+      "lien": "Lien",
+      "lienTitre": "Ajouter un lien",
+      "lienAide": "Sélectionnez d’abord le texte à relier.",
+      "lienAjouter": "Ajouter le lien"
+    },
+    "retour": "Retour",
+    "ajouterA": "Ajouter à votre publication",
+    "documentPdf": "Document PDF",
+    "classement": {
+      "titre": "Domaines et sujets",
+      "texte": "Votre publication apparaît quand un lecteur choisit l’un de ses domaines ; les sujets deviennent ses mots-dièses.",
+      "compteur": "{{n}} / {{max}}",
+      "termine": "Terminé",
+      "choisir": "Choisir les domaines"
+    }
+  },
+  "mesPublications": {
+    "titre": "Mes publications",
+    "texte": "Ce que vous publiez sur l’accueil de YIBOLO. Une publication paraît dès que vous la publiez ; un brouillon n’est visible que de vous.",
+    "creer": "Créer une publication",
+    "filtres": "Filtrer mes publications",
+    "etats": {
+      "toutes_one": "Toutes ({{count}})",
+      "toutes_other": "Toutes ({{count}})",
+      "enLigne_one": "En ligne ({{count}})",
+      "enLigne_other": "En ligne ({{count}})",
+      "brouillon_one": "Brouillons ({{count}})",
+      "brouillon_other": "Brouillons ({{count}})",
+      "masquee_one": "Masquées par YIBOLO ({{count}})",
+      "masquee_other": "Masquées par YIBOLO ({{count}})"
+    },
+    "rechercher": "Rechercher une publication",
+    "aucune": "Aucune publication ne correspond.",
+    "videTitre": "Aucune publication",
+    "videTexte": "Votre première publication paraîtra sur l’accueil de YIBOLO dès son envoi.",
+    "attenteTitre": "Vous ne pouvez pas encore publier",
+    "attenteTexte": "Vous pourrez publier dès que YIBOLO aura vérifié votre profil.",
+    "sansTitre": "Sans titre",
+    "badges": {
+      "brouillon": "Brouillon",
+      "enLigne": "En ligne",
+      "masquee": "Masquée par YIBOLO",
+      "images_one": "{{count}} image",
+      "images_other": "{{count}} images",
+      "video": "Vidéo",
+      "document": "PDF"
+    },
+    "publieeLe": "Publiée le {{date}}",
+    "enregistreLe": "Enregistré le {{date}}",
+    "modifiee": "modifiée",
+    "chiffres": {
+      "lectures_one": "{{count}} lecture",
+      "lectures_other": "{{count}} lectures",
+      "jaimes_one": "{{count}} j’aime",
+      "jaimes_other": "{{count}} j’aime",
+      "commentaires_one": "{{count}} commentaire",
+      "commentaires_other": "{{count}} commentaires"
+    },
+    "actions": {
+      "publier": "Publier",
+      "continuer": "Continuer",
+      "voir": "Voir sur l’accueil",
+      "modifier": "Modifier",
+      "supprimer": "Supprimer"
+    },
+    "masqueeMotif": "YIBOLO a masqué cette publication : {{motif}}. Elle n’est plus visible sur l’accueil.",
+    "masqueeSansMotif": "YIBOLO a masqué cette publication. Elle n’est plus visible sur l’accueil.",
+    "publiee": "Publication en ligne.",
+    "supprimee": "Publication supprimée.",
+    "confirmerTitre": "Supprimer cette publication ?",
+    "confirmerTexte": "Elle disparaît de l’accueil de YIBOLO, avec ses j’aime et ses commentaires. Cette action est définitive.",
+    "annuler": "Annuler"
   }
 }

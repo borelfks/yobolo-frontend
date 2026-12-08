@@ -1,3 +1,9 @@
+import { toast } from 'sonner'
+import { PenLine, Trash2 } from 'lucide-react'
+import { data } from '@/data'
+import { EditeurPublication } from '@/modules/communaute/accueil/components/Publier'
+import { useMaFiche } from '@/modules/communaute/accueil/hooks/useMaFiche'
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { useState, type ComponentProps, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Bookmark, Ellipsis, Flag, MessageCircle, Send, ThumbsUp } from 'lucide-react'
@@ -24,6 +30,11 @@ export function EnTetePublication({ publication, auteur }: { publication: Public
   const { t } = useTranslation('accueil')
   const { signalee, annuler } = useSignalement(publication.id)
   const [fenetre, setFenetre] = useState(false)
+  const [modifier, setModifier] = useState(false)
+  const [supprimer, setSupprimer] = useState(false)
+  // Sa propre publication (consultant) : Modifier, Supprimer, à la place de Signaler.
+  const { fiche } = useMaFiche()
+  const mienne = publication.auteurType === 'expert' && !!fiche && publication.auteurId === fiche.id
   return (
     <>
       <header className="flex gap-2 px-4 pt-3">
@@ -35,7 +46,8 @@ export function EnTetePublication({ publication, auteur }: { publication: Public
             <time dateTime={publication.publieeLe} title={dateHeureDuFil(publication.publieeLe)}>
               {dateRelativeDuFil(publication.publieeLe)}
             </time>{' '}
-            · {t('publication.public')}
+            · {publication.modifieeLe ? `${t('publication.modifiee')} · ` : ''}
+            {t('publication.public')}
           </span>
         </div>
         <DropdownMenu modal={false}>
@@ -45,13 +57,27 @@ export function EnTetePublication({ publication, auteur }: { publication: Public
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="min-w-60">
-            <DropdownMenuItem className="min-h-11 items-center gap-2.5 text-sm text-foreground" onSelect={() => (signalee ? void annuler() : setFenetre(true))}>
-              <Flag className="size-5 text-foreground" strokeWidth={1.8} aria-hidden />
-              <span className="flex flex-col gap-px">
-                <span>{signalee ? t('signalement.annulerMenu') : t('signalement.menu')}</span>
-                <span className="text-xs font-medium text-muted-foreground">{signalee ? t('signalement.annulerAide') : t('signalement.aide')}</span>
-              </span>
-            </DropdownMenuItem>
+            {fiche && mienne && (
+              <>
+                <DropdownMenuItem className="min-h-11 items-center gap-2.5 text-sm text-foreground" onSelect={() => setModifier(true)}>
+                  <PenLine className="size-5" strokeWidth={1.8} aria-hidden />
+                  {t('publier.modifierMenu')}
+                </DropdownMenuItem>
+                <DropdownMenuItem variant="destructive" className="min-h-11 items-center gap-2.5 text-sm" onSelect={() => setSupprimer(true)}>
+                  <Trash2 className="size-5" strokeWidth={1.8} aria-hidden />
+                  {t('publier.supprimerMenu')}
+                </DropdownMenuItem>
+              </>
+            )}
+            {!mienne && (
+              <DropdownMenuItem className="min-h-11 items-center gap-2.5 text-sm text-foreground" onSelect={() => (signalee ? void annuler() : setFenetre(true))}>
+                <Flag className="size-5 text-foreground" strokeWidth={1.8} aria-hidden />
+                <span className="flex flex-col gap-px">
+                  <span>{signalee ? t('signalement.annulerMenu') : t('signalement.menu')}</span>
+                  <span className="text-xs font-medium text-muted-foreground">{signalee ? t('signalement.annulerAide') : t('signalement.aide')}</span>
+                </span>
+              </DropdownMenuItem>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
       </header>
@@ -61,6 +87,29 @@ export function EnTetePublication({ publication, auteur }: { publication: Public
         </p>
       )}
       <ModaleSignalement ouverte={fenetre} publicationId={publication.id} onFermer={() => setFenetre(false)} />
+      {fiche && mienne && modifier && <EditeurPublication fiche={fiche} publication={publication} onFermer={() => setModifier(false)} />}
+      <AlertDialog open={supprimer} onOpenChange={setSupprimer}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-xl font-extrabold">{t('mesPublications.confirmerTitre')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('mesPublications.confirmerTexte')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('mesPublications.annuler')}</AlertDialogCancel>
+            <Button
+              variant="destructive-solid"
+              onClick={() =>
+                void data.remove('publications', publication.id).then(() => {
+                  setSupprimer(false)
+                  toast.success(t('mesPublications.supprimee'))
+                })
+              }
+            >
+              {t('mesPublications.actions.supprimer')}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   )
 }
@@ -68,14 +117,7 @@ export function EnTetePublication({ publication, auteur }: { publication: Public
 /** Un bouton de la barre d'actions : icône et libellé côte à côte (ordinateur), l'un sous l'autre (téléphone). */
 function Action({ icone, libelle, actif, ...props }: { icone: ReactNode; libelle: string; actif?: boolean } & Omit<ComponentProps<typeof Button>, 'children'>) {
   return (
-    <Button
-      variant="ghost"
-      className={cn(
-        'h-14 min-w-0 flex-1 flex-col gap-0.5 rounded-sm px-1 text-caption3 font-semibold lg:h-11 lg:flex-row lg:gap-1.5 lg:text-meta [&_svg]:size-5',
-        actif && 'text-primary hover:text-primary',
-      )}
-      {...props}
-    >
+    <Button variant="ghost" className={cn('h-14 min-w-0 flex-1 flex-col gap-0.5 rounded-sm px-1 text-caption3 font-semibold lg:h-11 lg:flex-row lg:gap-1.5 lg:text-meta [&_svg]:size-5', actif && 'text-primary hover:text-primary')} {...props}>
       {icone}
       <span className="truncate">{libelle}</span>
     </Button>
@@ -95,14 +137,7 @@ export function ActionsPublication({ publication, onCommenter }: { publication: 
   const [partagee, setPartagee] = useState(false)
   return (
     <div className="flex px-2 py-1">
-      <Action
-        icone={<ThumbsUp strokeWidth={1.8} fill={jaime.aime ? 'currentColor' : 'none'} aria-hidden />}
-        libelle={t('actions.jaime')}
-        actif={jaime.aime}
-        aria-pressed={jaime.aime}
-        disabled={jaime.enCours}
-        onClick={() => void jaime.basculer()}
-      />
+      <Action icone={<ThumbsUp strokeWidth={1.8} fill={jaime.aime ? 'currentColor' : 'none'} aria-hidden />} libelle={t('actions.jaime')} actif={jaime.aime} aria-pressed={jaime.aime} disabled={jaime.enCours} onClick={() => void jaime.basculer()} />
       <Action icone={<MessageCircle strokeWidth={1.8} aria-hidden />} libelle={t('actions.commenter')} onClick={onCommenter} />
       <Action
         icone={<Send strokeWidth={1.8} aria-hidden />}

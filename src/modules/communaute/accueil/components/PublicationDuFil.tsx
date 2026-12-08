@@ -3,6 +3,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { useSujetsPublication } from '@/data/hooks'
 import { extraitDe, motDiese } from '@/modules/communaute/accueil/accueilFil'
 import { Carte } from '@/modules/communaute/accueil/components/Carte'
+import { MediasDuFil } from '@/modules/communaute/accueil/components/MediasPublication'
 import { ActionsPublication, EnTetePublication, JaimesPublication } from '@/modules/communaute/accueil/components/ElementsPublication'
 import { useNombreDeCommentaires, useVues } from '@/modules/communaute/accueil/hooks/useCompteursPublication'
 import { Button } from '@/shared/shadcn/button'
@@ -38,11 +39,7 @@ export function PublicationDuFil({ publication, auteur }: { publication: Publica
         )}
       </p>
       {motsDieses && <p className="px-4 pb-2 text-sm font-semibold whitespace-pre text-primary">{motsDieses}</p>}
-      {publication.image && (
-        <Lien to={vers} aria-label={t('publication.ouvrir')} className="block bg-border">
-          <img src={publication.image} alt="" className="block max-h-60 w-full object-cover lg:max-h-[340px]" />
-        </Lien>
-      )}
+      <MediasDuFil publication={publication} vers={vers} />
       <div className="mx-4 flex min-h-[34px] items-center justify-between gap-2 border-b border-border text-xs text-muted-foreground">
         <JaimesPublication publication={publication} />
         <Button asChild variant="link-muted" className="text-xs font-medium">

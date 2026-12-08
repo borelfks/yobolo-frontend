@@ -11,7 +11,8 @@
     "nonLues": "Unread notifications",
     "espacePro": "My professional space",
     "mesDomaines": "My fields",
-    "espaceEntreprise": "My company space"
+    "espaceEntreprise": "My company space",
+    "mesPublications": "My posts"
   },
   "experts": {
     "titre": "Experts",
@@ -75,7 +76,8 @@
     "commentaires_one": "{{count}} comment",
     "commentaires_other": "{{count}} comments",
     "vues_one": "{{count}} view",
-    "vues_other": "{{count}} views"
+    "vues_other": "{{count}} views",
+    "modifiee": "edited"
   },
   "jaimes": {
     "vous": "You",
@@ -174,5 +176,174 @@
   "grille": {
     "gauche": "My account and my fields",
     "droite": "Experts and trending topics"
+  },
+  "medias": {
+    "voirImage": "View image {{rang}} of {{total}}",
+    "image": "Image {{rang}}",
+    "pdf": "PDF document",
+    "ouvrir": "Open",
+    "videoIllisible": "Your browser cannot play this video."
+  },
+  "publier": {
+    "invite": "What would you like to share, {{prenom}}?",
+    "photo": "Photo",
+    "video": "Video",
+    "document": "Document",
+    "attente": "You can post as soon as YIBOLO has verified your profile.",
+    "refuse": "Your profile was not approved by YIBOLO: you cannot post.",
+    "titre": "Create a post",
+    "sousTitre": "Post it straight away on the YIBOLO home page, or keep it as a draft to finish later.",
+    "titreBrouillon": "Continue the draft",
+    "sousTitreBrouillon": "Only you can see it. It will appear on the home page when you post it.",
+    "titreModifier": "Edit the post",
+    "sousTitreModifier": "The new text replaces the old one; the post will show “edited”.",
+    "champs": {
+      "titre": "Title",
+      "titreAide": "150 characters at most. Without a title, the first sentence is used.",
+      "titreExemple": "E.g. 2027 finance law: what changes for SMEs",
+      "texte": "Your post",
+      "texteExemple": "Share advice, an analysis or news from your field. One paragraph per block, separated by an empty line.",
+      "compteur": "{{n}} / {{max}} characters",
+      "domaines": "Areas",
+      "domainesAide": "From 1 to 3. Your post appears when a reader picks one of them.",
+      "sujets": "Topics",
+      "sujetsAide": "5 at most. They become the post’s hashtags.",
+      "choisir": "Choose",
+      "medias": "Images, video or document",
+      "facultatif": "(optional)",
+      "mediasAide": "Up to 4 images (JPG, PNG or WebP, 10 MB each) or one video (MP4 or WebM, 50 MB), and one PDF document (10 MB). The first image is the cover.",
+      "titrePlaceholder": "Title (optional)",
+      "textePlaceholder": "Advice, an analysis, news from your field, {{prenom}}?"
+    },
+    "ajouterImages": "Add images",
+    "ajouterVideo": "Add a video",
+    "ajouterDocument": "Add a PDF document",
+    "aLaUne": "Cover",
+    "retirer": "Remove {{nom}}",
+    "annuler": "Cancel",
+    "enregistrerBrouillon": "Save draft",
+    "envoyer": "Post",
+    "enregistrer": "Save",
+    "publiee": "Post published.",
+    "brouillonEnregistre": "Draft saved.",
+    "modifiee": "Post updated.",
+    "echec": "The post could not be saved. Try again.",
+    "modifierMenu": "Edit the post",
+    "supprimerMenu": "Delete the post",
+    "erreurs": {
+      "titre": "150 characters at most for the title.",
+      "texte": "Write at least 20 characters.",
+      "brouillon": "Write a title or a few words before saving the draft.",
+      "domaines": "Choose at least one area.",
+      "domainesMax": "3 areas at most.",
+      "sujets": "5 topics at most.",
+      "imagesMax": "4 images at most per post.",
+      "format": {
+        "image": "Accepted format: JPG, PNG or WebP.",
+        "video": "Accepted format: MP4 or WebM.",
+        "document": "Accepted format: PDF."
+      },
+      "taille": {
+        "image": "10 MB at most per image.",
+        "video": "50 MB at most for the video.",
+        "document": "10 MB at most for the document."
+      },
+      "texteMax": "5,000 characters at most.",
+      "aCorriger": "Check the text and areas before posting."
+    },
+    "fermer": "Close the editor",
+    "etatBrouillon": "Not posted yet · only you can see it",
+    "etatEnLigne": "Live · your changes replace the previous version",
+    "couverture": "Add images or a video",
+    "couvertureAide": "Up to 4 images (JPG, PNG, WebP, 10 MB each) or one video (MP4, WebM, 50 MB). The first image is the cover.",
+    "ajouterAutreImage": "Add an image (up to {{reste}} more)",
+    "reglages": "Post settings",
+    "documentTitre": "Downloadable document",
+    "documentAide": "A guide, a factsheet… as a PDF (10 MB at most). Readers open it below the post.",
+    "quiVoit": "Who sees it?",
+    "quiVoitTexte": "Every YIBOLO account, on the home page, under the chosen areas and topics.",
+    "brouillonTexte": "A draft is visible only to you, in “My posts”.",
+    "longueur": "{{mots}} words · {{minutes}} min read",
+    "outils": {
+      "barre": "Formatting",
+      "paragraphe": "Paragraph",
+      "intertitre": "Heading",
+      "gras": "Bold",
+      "italique": "Italic",
+      "puces": "Bulleted list",
+      "numeros": "Numbered list",
+      "citation": "Quote",
+      "lien": "Link",
+      "lienTitre": "Add a link",
+      "lienAide": "Select the text to link first.",
+      "lienAjouter": "Add the link"
+    },
+    "retour": "Back",
+    "ajouterA": "Add to your post",
+    "documentPdf": "PDF document",
+    "classement": {
+      "titre": "Areas and topics",
+      "texte": "Your post appears when a reader picks one of its areas; topics become its hashtags.",
+      "compteur": "{{n}} / {{max}}",
+      "termine": "Done",
+      "choisir": "Choose areas"
+    }
+  },
+  "mesPublications": {
+    "titre": "My posts",
+    "texte": "What you post on the YIBOLO home page. A post appears as soon as you publish it; a draft is visible only to you.",
+    "creer": "Create a post",
+    "filtres": "Filter my posts",
+    "etats": {
+      "toutes_one": "All ({{count}})",
+      "toutes_other": "All ({{count}})",
+      "enLigne_one": "Live ({{count}})",
+      "enLigne_other": "Live ({{count}})",
+      "brouillon_one": "Drafts ({{count}})",
+      "brouillon_other": "Drafts ({{count}})",
+      "masquee_one": "Hidden by YIBOLO ({{count}})",
+      "masquee_other": "Hidden by YIBOLO ({{count}})"
+    },
+    "rechercher": "Search a post",
+    "aucune": "No post matches.",
+    "videTitre": "No posts",
+    "videTexte": "Your first post will appear on the YIBOLO home page as soon as you send it.",
+    "attenteTitre": "You cannot post yet",
+    "attenteTexte": "You can post as soon as YIBOLO has verified your profile.",
+    "sansTitre": "Untitled",
+    "badges": {
+      "brouillon": "Draft",
+      "enLigne": "Live",
+      "masquee": "Hidden by YIBOLO",
+      "images_one": "{{count}} image",
+      "images_other": "{{count}} images",
+      "video": "Video",
+      "document": "PDF"
+    },
+    "publieeLe": "Posted on {{date}}",
+    "enregistreLe": "Saved on {{date}}",
+    "modifiee": "edited",
+    "chiffres": {
+      "lectures_one": "{{count}} read",
+      "lectures_other": "{{count}} reads",
+      "jaimes_one": "{{count}} like",
+      "jaimes_other": "{{count}} likes",
+      "commentaires_one": "{{count}} comment",
+      "commentaires_other": "{{count}} comments"
+    },
+    "actions": {
+      "publier": "Post",
+      "continuer": "Continue",
+      "voir": "View on the home page",
+      "modifier": "Edit",
+      "supprimer": "Delete"
+    },
+    "masqueeMotif": "YIBOLO hid this post: {{motif}}. It is no longer visible on the home page.",
+    "masqueeSansMotif": "YIBOLO hid this post. It is no longer visible on the home page.",
+    "publiee": "Post published.",
+    "supprimee": "Post deleted.",
+    "confirmerTitre": "Delete this post?",
+    "confirmerTexte": "It disappears from the YIBOLO home page, with its likes and comments. This cannot be undone.",
+    "annuler": "Cancel"
   }
 }

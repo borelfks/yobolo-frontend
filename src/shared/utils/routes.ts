@@ -31,6 +31,7 @@ export const ROUTES = {
   offre: (id: string, tab?: string) => withTab(`/emploi/offres/${encodeURIComponent(id)}`, tab),
   /** Les candidatures envoyées par une personne (menu du compte). */
   candidatures: '/candidatures',
+  mesPublications: '/mes-publications',
   /** Le profil professionnel d'une personne, en deux onglets (« parcours » : Parcours, diplômes et CV). */
   profilPro: (tab?: string) => withTab('/profil-professionnel', tab),
   /** Formations en ligne et bibliothèque (cartes de la landing) : pas encore réalisées. */
@@ -137,6 +138,7 @@ export const ROUTE_PATTERNS = {
   profil: 'profil',
   offre: 'emploi/offres/$id/{-$tab}',
   candidatures: 'candidatures',
+  mesPublications: 'mes-publications',
   profilPro: 'profil-professionnel/{-$tab}',
   parametres: 'parametres',
   espacePreinscription: 'mon-espace/preinscriptions/$id',

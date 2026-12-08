@@ -18,11 +18,12 @@ import { useDetailPubliees } from '@/modules/admin/utilisateurs/hooks/useTypeCon
 import type { FicheConsultantDonnees } from '@/modules/admin/utilisateurs/consultant/hooks/useFicheConsultant'
 import type { ExperienceConsultant } from '@/shared/utils/consultation'
 import { formaterDate } from '@/shared/utils/dates'
+import { texteBrut } from '@/shared/utils/texteEnrichi'
 import type { NATIONALITES } from '@/shared/utils/personne'
 
 /** Le titre d'une publication : son titre, sinon la première ligne de son texte, coupé à 90 caractères. */
 const titreDe = (p: Publication) => {
-  const texte = p.titre ?? p.texte.split('\n')[0] ?? ''
+  const texte = p.titre?.trim() || texteBrut(p.texte).trim().split('\n')[0] || ''
   return texte.length > 90 ? `${texte.slice(0, 90).trimEnd()}…` : texte
 }
 const date = (d: string) => formaterDate(d, 'abregee')

@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, FileText, Heart, IdCard, LayoutDashboard, LogOut, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
+import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, FileText, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
 import { POUR_TOUS, useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
@@ -100,7 +100,7 @@ export function ClocheNotifications({ className }: { className?: string }) {
   )
 }
 
-type Entree = { icone: LucideIcon; cle: 'notifications' | 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures'; vers: string }
+type Entree = { icone: LucideIcon; cle: 'notifications' | 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures' | 'mesPublications'; vers: string }
 
 /**
  * Le menu du compte du canevas (clic sur la photo) : photo, nom, rôle,
@@ -115,6 +115,7 @@ export function MenuCompte() {
   if (!r) return null
   const entrees: Entree[] = r.estConsultant
     ? [
+        { icone: Megaphone, cle: 'mesPublications', vers: ROUTES.mesPublications },
         { icone: FileText, cle: 'mesCandidatures', vers: ROUTES.candidatures },
         { icone: Heart, cle: 'favoris', vers: ROUTES.favorites },
         { icone: Bell, cle: 'notifications', vers: ROUTES.notifications },

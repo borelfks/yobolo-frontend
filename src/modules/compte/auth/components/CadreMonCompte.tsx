@@ -7,7 +7,7 @@ import { CadreCompte } from '@/shared/blocs/CadreCompte'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Les pages du menu « Mon compte » d'une personne, dans l'ordre du canevas. */
-export type PageMonCompte = 'profil' | 'profilPro' | 'candidatures' | 'favoris' | 'notifications' | 'parametres'
+export type PageMonCompte = 'profil' | 'profilPro' | 'publications' | 'candidatures' | 'favoris' | 'notifications' | 'parametres'
 
 /**
  * Le cadre « Mon compte » d'une personne physique (canevas : Mon profil,
@@ -25,6 +25,7 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
   const liens: { cle: PageMonCompte; vers: string }[] = [
     { cle: 'profil', vers: ROUTES.profil },
     { cle: 'profilPro', vers: ROUTES.profilPro() },
+    { cle: 'publications', vers: ROUTES.mesPublications },
     { cle: 'candidatures', vers: ROUTES.candidatures },
     { cle: 'favoris', vers: ROUTES.favorites },
     { cle: 'notifications', vers: ROUTES.notifications },
@@ -38,7 +39,7 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     <CadreCompte
       compte={{ nom: account.name, photo: account.avatar || undefined, role: account.ville ? `${role} · ${account.ville}` : role }}
       titreMenu={t('menu')}
-      liens={(consultant ? liens.filter((l) => l.cle === 'candidatures' || l.cle === 'favoris' || l.cle === 'notifications') : liens).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
+      liens={(consultant ? liens.filter((l) => l.cle === 'publications' || l.cle === 'candidatures' || l.cle === 'favoris' || l.cle === 'notifications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
       sortie={{
         libelle: t('deconnexion'),
         onClick: () => {

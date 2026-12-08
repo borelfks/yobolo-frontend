@@ -72,6 +72,11 @@ export function CarteMoi() {
           </LigneRaccourci>
         ) : (
           <>
+            {moi.estConsultant && (
+              <LigneRaccourci vers={ROUTES.mesPublications} chiffre="→">
+                {t('moi.mesPublications')}
+              </LigneRaccourci>
+            )}
             <LigneRaccourci vers={ROUTES.favorites} chiffre={moi.nbFavoris}>
               {t('moi.favoris')}
             </LigneRaccourci>

@@ -4,7 +4,9 @@ import { useLocation } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
 import { useSujetsPublication } from '@/data/hooks'
 import { dateRelativeDuFil } from '@/modules/communaute/accueil/accueilDates'
-import { CHAMP_COMMENTAIRE, motDiese, premiereLigne, texteDe } from '@/modules/communaute/accueil/accueilFil'
+import { MediasLus } from '@/modules/communaute/accueil/components/MediasPublication'
+import { TexteEnrichi } from '@/modules/communaute/accueil/components/TexteEnrichi'
+import { CHAMP_COMMENTAIRE, motDiese, premiereLigne } from '@/modules/communaute/accueil/accueilFil'
 import { Carte } from '@/modules/communaute/accueil/components/Carte'
 import { CommentairesPublication } from '@/modules/communaute/accueil/components/commentaires/CommentairesPublication'
 import { ActionsPublication, EnTetePublication } from '@/modules/communaute/accueil/components/ElementsPublication'
@@ -61,8 +63,9 @@ export function DetailPublication({ publication, auteur }: { publication: Public
   return (
     <Carte element="article" className="overflow-hidden">
       <EnTetePublication publication={publication} auteur={auteur} />
-      {publication.image && <img src={publication.image} alt="" className="mt-3 block max-h-[260px] w-full object-cover lg:max-h-[420px]" />}
-      <p className="px-4 pt-3.5 pb-2 text-sm leading-relaxed whitespace-pre-line">{texteDe(publication)}</p>
+      <MediasLus publication={publication} />
+      {publication.titre && <h1 className="px-4 pt-4 text-titre-sm leading-tight font-extrabold text-foreground lg:text-2xl">{publication.titre}</h1>}
+      <TexteEnrichi texte={publication.texte} className="px-4 pt-3.5 pb-2" />
       <div className="flex flex-wrap gap-x-2.5 gap-y-1 px-4 pb-3">
         {publication.sujets.map((id) => (
           <Button key={id} variant="link" onClick={() => seulement({ sujets: [id] })}>

@@ -1,4 +1,5 @@
 import { nomsDesDomaines } from '@/data/hooks'
+import { texteBrut } from '@/shared/utils/texteEnrichi'
 import type { DomaineExpertise, Expert, Publication } from '@/shared/types'
 
 /**
@@ -42,7 +43,7 @@ const LONGUEUR_EXTRAIT = 200
 
 /** Le texte entier d'une publication : son titre (s'il y en a un) en première ligne. */
 export function texteDe(publication: Pick<Publication, 'titre' | 'texte'>) {
-  const texte = publication.texte.trim()
+  const texte = texteBrut(publication.texte).trim()
   return publication.titre?.trim() ? `${publication.titre.trim()}\n${texte}` : texte
 }
 

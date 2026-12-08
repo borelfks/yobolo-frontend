@@ -8,6 +8,7 @@ import { LigneDeTri, SuiteDuFil } from '@/modules/communaute/accueil/components/
 import { GrilleAccueil, SqueletteAccueil } from '@/modules/communaute/accueil/components/GrilleAccueil'
 import { ListeDeChoix } from '@/modules/communaute/accueil/components/ListeDeChoix'
 import { PublicationDuFil } from '@/modules/communaute/accueil/components/PublicationDuFil'
+import { CartePublier } from '@/modules/communaute/accueil/components/Publier'
 import { useAuteurs } from '@/modules/communaute/accueil/hooks/useAuteur'
 import { useEcranLarge } from '@/modules/communaute/accueil/hooks/useEcranLarge'
 import { useFilDAccueil } from '@/modules/communaute/accueil/hooks/useFilDAccueil'
@@ -52,6 +53,7 @@ function FilAccueil() {
         <ListeDeChoix filtre={ouvert} total={fil.total} pleinEcran onFermer={() => setOuvert(null)} />
       ) : (
         <>
+          <CartePublier />
           <BarreDeFiltres ouvert={ouvert} onOuvrir={setOuvert} total={fil.total} />
           <LigneDeTri />
           {fil.total === 0 ? (

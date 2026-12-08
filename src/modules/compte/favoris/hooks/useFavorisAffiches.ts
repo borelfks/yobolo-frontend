@@ -8,6 +8,7 @@ import { useFavorites } from '@/shared/hooks/useFavorites'
 import type { ModeCours, PermisCode } from '@/shared/types'
 import { fcfa, num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
+import { texteBrut } from '@/shared/utils/texteEnrichi'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 
@@ -43,7 +44,7 @@ const quand = (date: string) => dateRelative(date, { unite: 'day' })
 const MODES: Record<ModeCours, 'jour' | 'soir' | 'jourSoir'> = { Jour: 'jour', Soir: 'soir', 'Jour & Soir': 'jourSoir' }
 
 /** Le titre d'une publication : son titre, sinon la première ligne de son texte. */
-const premiereLigne = (texte: string, titre?: string) => (titre?.trim() || texte.trim().split('\n')[0] || '').trim()
+const premiereLigne = (texte: string, titre?: string) => (titre?.trim() || texteBrut(texte).trim().split('\n')[0] || '').trim()
 
 /**
  * Les favoris du compte, dans l'ordre du canevas : formations et permis,
