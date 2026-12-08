@@ -17,8 +17,8 @@ import { ROUTES } from '@/shared/utils/routes'
 /**
  * « Mes favoris » (canevas : 1. Tous les favoris, 2. Formations,
  * 3. Établissements, 4. Publications) : le filtre est dans l'adresse
- * (`/favoris?type=formations`). Pour une personne physique ou une école
- * (offres d'emploi gardées, décision du 2026-12-04).
+ * (`/favoris?type=formations`). Pour une personne physique, un consultant ou
+ * une école (offres d'emploi gardées, décision du 2026-12-04).
  */
 export function Favoris() {
   const { account } = useSession()
@@ -27,7 +27,7 @@ export function Favoris() {
   // Une école lit ses favoris dans son espace pro (FavorisEspacePro) : elle y est menée, avec son filtre.
   if (account.ecoleId) return <Navigate to={`${ROUTES.pro.favoris}${recherche}`} replace />
   // Les autres comptes (entreprise) retournent à l'accueil.
-  if (account.role !== 'utilisateur') return <Navigate to={ROUTES.accueil} replace />
+  if (account.role !== 'utilisateur' && account.role !== 'consultant') return <Navigate to={ROUTES.accueil} replace />
   return (
     <CadreMonCompte page="favoris">
       <ListeAvecChargement />

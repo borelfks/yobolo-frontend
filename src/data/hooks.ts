@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { addDays, format, isSameDay, startOfDay, subDays } from 'date-fns'
-import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Compte, Entreprise, Etablissement, Evenement, Formation, InscriptionAutoEcole, Offre, PermisCode, ProfilPro, ProvenanceVisite, TypeSlug } from '@/shared/types'
+import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Candidature, Compte, Entreprise, Etablissement, Evenement, Formation, InscriptionAutoEcole, Offre, PermisCode, ProfilPro, ProvenanceVisite, TypeSlug } from '@/shared/types'
 import { consultantVisible } from '@/shared/utils/consultation'
 import { etatOffre, type EtatOffre } from '@/shared/utils/emploi'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
@@ -665,6 +665,19 @@ export function useAvisTalent(talentId?: string) {
 /** La répartition des étoiles des avis sur un talent (5 à 1, en %). */
 export function useRepartitionTalent(talentId?: string) {
   return repartition(useAvisTalent(talentId).map((a) => a.note))
+}
+
+/**
+ * « Profil vérifié » d'une candidature : pour une personne, ce qui était vrai à
+ * l'envoi (profil professionnel validé) ; pour un consultant, sa vérification
+ * par YIBOLO aujourd'hui (validé après avoir postulé, il porte la mention).
+ */
+export function useCandidatureVerifiee() {
+  const experts = useCollection('experts')
+  return (c: Pick<Candidature, 'compteId' | 'profilVerifie'>) => {
+    const consultant = c.compteId ? experts.find((e) => e.compteId === c.compteId) : undefined
+    return consultant ? consultantVisible(consultant) : !!c.profilVerifie
+  }
 }
 
 /** Les langues proposées dans l'Emploi : celles que l'admin garde actives, dans son ordre (Référentiels › Emploi). */

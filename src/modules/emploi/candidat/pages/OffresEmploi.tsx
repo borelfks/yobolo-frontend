@@ -54,8 +54,8 @@ function ListeOffres() {
   const q = qBrut.trim().toLowerCase()
   const tri = parmi(params.get('tri'), TRIS_OFFRES)
   const { account } = useSession()
-  // « Mon espace emploi » : pour une personne ; une école lit les offres (décision du 2026-12-04).
-  const candidat = account?.role === 'utilisateur'
+  // « Mon espace emploi » : pour une personne ou un consultant ; une école lit les offres (décision du 2026-12-04).
+  const candidat = account?.role === 'utilisateur' || account?.role === 'consultant'
   const envoyees = new Set(useCandidaturesCompte(account?.id).map((c) => c.offreId))
 
   const passe = (o: OffreResumee, sauf?: FiltreOffre) =>

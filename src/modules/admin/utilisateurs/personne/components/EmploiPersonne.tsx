@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap } from 'lucide-react'
 import { useCollection } from '@/data'
-import { useCandidaturesCompte, useNomsDomaines, useProfilPro } from '@/data/hooks'
+import { useCandidaturesCompte, useCandidatureVerifiee, useNomsDomaines, useProfilPro } from '@/data/hooks'
 import { BoutonsDecision } from '@/modules/admin/utilisateurs/components/BoutonsDecision'
 import { useValidationProfilPro } from '@/modules/admin/utilisateurs/hooks/useValidationProfilPro'
 import { BadgeCandidature, BadgeVerifie } from '@/shared/blocs/BadgesEmploi'
@@ -111,6 +111,7 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
 export function CandidaturesPersonne({ compteId }: { compteId: string }) {
   const { t } = useTranslation('admin-utilisateurs', { keyPrefix: 'profilPro' })
   const candidatures = useCandidaturesCompte(compteId)
+  const verifiee = useCandidatureVerifiee()
   const offres = useCollection('offres')
   const entreprises = useCollection('entreprises')
   return (
@@ -128,7 +129,7 @@ export function CandidaturesPersonne({ compteId }: { compteId: string }) {
               detail={[e?.nom, formaterDate(c.le, 'abregee'), c.motif && t('motif', { motif: c.motif })].filter(Boolean).join(' · ')}
               fin={
                 <span className="flex flex-wrap gap-1.5">
-                  {c.profilVerifie && <BadgeVerifie />}
+                  {verifiee(c) && <BadgeVerifie />}
                   <BadgeCandidature statut={c.statut} />
                 </span>
               }

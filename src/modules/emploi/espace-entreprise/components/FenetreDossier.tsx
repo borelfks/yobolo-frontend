@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { FileText } from 'lucide-react'
 import { parseISO } from 'date-fns'
 import { useCollection } from '@/data'
-import { useProfilPro } from '@/data/hooks'
+import { useCandidatureVerifiee, useProfilPro } from '@/data/hooks'
 import { BadgeCandidature, BadgeVerifie } from '@/shared/blocs/BadgesEmploi'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Button } from '@/shared/shadcn/button'
@@ -37,6 +37,7 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
   const compte = useCollection('comptes').find((c) => c.id === candidature?.compteId)
   const fichiers = useCollection('fichiers')
   const profil = useProfilPro(candidature?.compteId)
+  const verifiee = useCandidatureVerifiee()
   const c = candidature
   const email = compte?.identifiant.includes('@') ? compte.identifiant : ''
   const telephone = compte ? [compte.telephone, compte.whatsapp ? t('dossier.whatsapp') : ''].filter(Boolean).join(' · ') : ''
@@ -69,7 +70,7 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
         <>
           <div className="-mt-3 flex flex-wrap items-center gap-2">
             <BadgeCandidature statut={c.statut} />
-            {c.profilVerifie && <BadgeVerifie long />}
+            {verifiee(c) && <BadgeVerifie long />}
             {profil && profilVerifie(profil) && profil.visibilite.profil && c.compteId && (
               <Lien to={ROUTES.entreprise.talent(c.compteId)} className="text-sm font-bold">
                 {t('dossier.voirProfil')}

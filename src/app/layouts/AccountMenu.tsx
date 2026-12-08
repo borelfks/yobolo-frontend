@@ -116,6 +116,7 @@ export function MenuCompte() {
   const entrees: Entree[] = r.estConsultant
     ? [
         { icone: FileText, cle: 'mesCandidatures', vers: ROUTES.candidatures },
+        { icone: Heart, cle: 'favoris', vers: ROUTES.favorites },
         { icone: Bell, cle: 'notifications', vers: ROUTES.notifications },
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
       ]

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { BriefcaseBusiness } from 'lucide-react'
 import { toast } from 'sonner'
 import { data } from '@/data'
-import { useCandidaturesCompte, useOffresResumees } from '@/data/hooks'
+import { useCandidaturesCompte, useCandidatureVerifiee, useOffresResumees } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
@@ -55,6 +55,7 @@ function ListeCandidatures() {
   const [parametres] = useParametresRecherche()
   const { contrat } = useLibellesEmploi()
   const candidatures = useCandidaturesCompte(account?.id)
+  const verifiee = useCandidatureVerifiee()
   const offres = useOffresResumees({ fermees: true })
   const [aRetirer, setARetirer] = useState<Candidature | null>(null)
   const filtre: Filtre = FILTRES.find((f) => f === parametres.get('statut')) ?? 'toutes'
@@ -87,7 +88,7 @@ function ListeCandidatures() {
         <div>
           {affichees.map((c) => {
             const o = offreDe(c)
-            const envoyee = c.profilVerifie ? t('candidatures.envoyeeVerifie', { quand: dateRelative(c.le) }) : t('candidatures.envoyee', { quand: dateRelative(c.le) })
+            const envoyee = verifiee(c) ? t('candidatures.envoyeeVerifie', { quand: dateRelative(c.le) }) : t('candidatures.envoyee', { quand: dateRelative(c.le) })
             return (
               <LigneCompte
                 key={c.id}

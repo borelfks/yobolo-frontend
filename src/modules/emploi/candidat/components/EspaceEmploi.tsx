@@ -18,10 +18,10 @@ const ETATS = {
 } as const
 
 /**
- * « Mon espace emploi », à droite de la liste des offres (personne) : le
- * profil professionnel et son état, les candidatures et les offres gardées
- * avec leur nombre ; tant que le profil n'est pas validé, un encadré qui
- * invite à le compléter.
+ * « Mon espace emploi », à droite de la liste des offres (personne,
+ * consultant) : le profil professionnel et son état (personne seulement), les
+ * candidatures et les offres gardées avec leur nombre ; tant que le profil
+ * d'une personne n'est pas validé, un encadré qui invite à le compléter.
  */
 export function EspaceEmploi() {
   const { t } = useTranslation('candidat')
@@ -30,14 +30,18 @@ export function EspaceEmploi() {
   const candidatures = useCandidaturesCompte(account?.id).length
   const favoris = useFavorites().favorites.filter((f) => f.kind === 'offre').length
   const etat = profil?.statut ? ETATS[profil.statut] : undefined
+  // Un consultant n'a pas de profil professionnel (demande du 2026-12-08).
+  const personne = account?.role === 'utilisateur'
   return (
     <>
       <Carte as="div" className="gap-1 p-3 sm:p-3">
         <TitreCarte className="px-2 pt-1 pb-2">{t('espace.titre')}</TitreCarte>
         <nav aria-label={t('espace.titre')} className="flex flex-col">
-          <LigneEspace to={ROUTES.profilPro()} icone={<UserRound />} libelle={t('espace.profil')}>
-            <Badge variant={etat?.ton ?? 'gray'}>{t(`espace.etats.${etat?.cle ?? 'vide'}`)}</Badge>
-          </LigneEspace>
+          {personne && (
+            <LigneEspace to={ROUTES.profilPro()} icone={<UserRound />} libelle={t('espace.profil')}>
+              <Badge variant={etat?.ton ?? 'gray'}>{t(`espace.etats.${etat?.cle ?? 'vide'}`)}</Badge>
+            </LigneEspace>
+          )}
           <LigneEspace to={ROUTES.candidatures} icone={<FileText />} libelle={t('espace.candidatures')}>
             {candidatures > 0 && <Badge variant="blue">{candidatures}</Badge>}
           </LigneEspace>
@@ -46,7 +50,7 @@ export function EspaceEmploi() {
           </LigneEspace>
         </nav>
       </Carte>
-      {profil?.statut !== 'Validé' && (
+      {personne && profil?.statut !== 'Validé' && (
         <Carte as="div" className="gap-2 bg-primary-soft sm:border-primary-tint">
           <TitreCarte niveau={3} className="text-primary-strong">
             {t('espace.conseilTitre')}

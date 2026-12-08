@@ -8,7 +8,7 @@ Code : `modules/emploi/candidat/` (namespace `candidat` : offres, Postuler, prof
 | Compte | Dans l'Emploi |
 |---|---|
 | **Personne physique** | lit les offres, les garde en favori, les partage, **postule** ; remplit son **profil professionnel** ; suit **Mes candidatures** |
-| **Consultant** (décision du 2026-12-08) | lit les offres, les partage, **postule sans profil professionnel** (vérifié par YIBOLO : « Profil vérifié » et son titre professionnel sur la candidature) ; suit **Mes candidatures** ; pas de favori, pas de « Votre profil et cette offre » |
+| **Consultant** (décision du 2026-12-08) | lit les offres, les partage, **postule sans profil professionnel** (vérifié par YIBOLO : « Profil vérifié » et son titre professionnel sur la candidature) ; suit **Mes candidatures** ; garde des offres en favori ; « Mon espace emploi » (candidatures, offres enregistrées) ; pas de « Votre profil et cette offre » ; « Profil vérifié » suit sa vérification par YIBOLO (`useCandidatureVerifiee`) |
 | **École** (IPES, CFP, Autre, auto-école) | **lit** les offres (liste et fiche), les **partage**, les garde en favori (« Mes favoris » de son espace pro) ; **ne postule pas** (« Seuls les personnes et les consultants peuvent postuler aux offres. ») ; pas de « Votre profil et cette offre » ; ses vues ne comptent pas pour l'entreprise ; candidatures et profil professionnel : « Bientôt » (`GardeEmploi ecoles`) |
 | **Entreprise** | « Emploi » ouvre **son espace** (`/pro/entreprise`) ; publie les offres, reçoit les candidatures, cherche des talents |
 | **Admin** | valide les **entreprises** et les **profils professionnels**, modère les offres, voit les statistiques de l'Emploi |

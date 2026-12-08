@@ -1,3 +1,4 @@
+import { useCandidatureVerifiee } from '@/data/hooks'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -47,6 +48,7 @@ function Candidatures() {
   const [tri, setTri] = useState<Tri>('verifies')
   const [ouverte, setOuverte] = useState<string | null>(null)
   const [aRefuser, setARefuser] = useState<Candidature | null>(null)
+  const verifiee = useCandidatureVerifiee()
   if (!entreprise) return <MessagePage type="404" />
 
   const offre = recherche.get('offre') ?? 'toutes'
@@ -55,8 +57,8 @@ function Candidatures() {
   const nombre = (s: StatutCandidature) => deLOffre.filter((c) => c.statut === s).length
   // « Profils vérifiés d’abord » (canevas) : à date égale, les plus récentes en premier.
   const visibles = deLOffre
-    .filter((c) => filtre === 'toutes' || (filtre === 'verifies' ? c.profilVerifie : c.statut === filtre))
-    .sort((a, b) => (tri === 'verifies' ? Number(!!b.profilVerifie) - Number(!!a.profilVerifie) : 0) || b.le.localeCompare(a.le))
+    .filter((c) => filtre === 'toutes' || (filtre === 'verifies' ? verifiee(c) : c.statut === filtre))
+    .sort((a, b) => (tri === 'verifies' ? Number(verifiee(b)) - Number(verifiee(a)) : 0) || b.le.localeCompare(a.le))
   const choisirOffre = (v: string) => setRecherche(v === 'toutes' ? new URLSearchParams() : new URLSearchParams({ offre: v }), { replace: true })
 
   const decider = async (c: Candidature, statut: StatutCandidature, motif?: string, message?: string) => {
@@ -100,7 +102,7 @@ function Candidatures() {
         puces={
           <ToggleGroup type="single" variant="outline" value={filtre} onValueChange={(v) => v && setFiltre(v as Filtre)} aria-label={t('colonnes.statut')} className="flex-wrap">
             <ToggleGroupItem value="toutes">{t('toutes', { count: deLOffre.length })}</ToggleGroupItem>
-            <ToggleGroupItem value="verifies">{t('verifies', { count: deLOffre.filter((c) => c.profilVerifie).length })}</ToggleGroupItem>
+            <ToggleGroupItem value="verifies">{t('verifies', { count: deLOffre.filter(verifiee).length })}</ToggleGroupItem>
             <ToggleGroupItem value="nouvelle">{t('nouvelles', { count: nombre('nouvelle') })}</ToggleGroupItem>
             <ToggleGroupItem value="retenue">{t('retenues', { count: nombre('retenue') })}</ToggleGroupItem>
             <ToggleGroupItem value="refusee">{t('refusees', { count: nombre('refusee') })}</ToggleGroupItem>
@@ -117,7 +119,7 @@ function Candidatures() {
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="flex flex-wrap items-center gap-1.5">
                     <b className="text-ui text-foreground">{c.nom}</b>
-                    {c.profilVerifie && <BadgeVerifie />}
+                    {verifiee(c) && <BadgeVerifie />}
                   </span>
                   <span className="text-meta text-muted-foreground">{[c.ville, c.profil].filter(Boolean).join(' · ')}</span>
                 </span>
