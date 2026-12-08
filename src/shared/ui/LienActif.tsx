@@ -2,6 +2,7 @@ import type { ComponentProps, ReactNode } from 'react'
 import { useLocation } from '@tanstack/react-router'
 import { cible } from '@/shared/utils/cible'
 import { Lien } from './Lien'
+import { usePrefixeLien } from './liensApercu'
 
 type Etat = { isActive: boolean }
 type Props = Omit<ComponentProps<typeof Lien>, 'to' | 'className' | 'children'> & {
@@ -20,7 +21,7 @@ type Props = Omit<ComponentProps<typeof Lien>, 'to' | 'className' | 'children'> 
  */
 export function LienActif({ to, end = false, className, children, ...props }: Props) {
   const { pathname } = useLocation()
-  const chemin = cible(to).to
+  const chemin = cible(usePrefixeLien(to)).to
   const isActive = end ? pathname === chemin : pathname === chemin || pathname.startsWith(`${chemin.replace(/\/$/, '')}/`)
   const etat = { isActive }
   return (

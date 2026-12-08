@@ -21,7 +21,9 @@ Profil « École » (pas « École / IPES ») → Infos (**type d'établissement
 - **Galerie** : **en albums**, un par titre (choisi dans une **liste**, obligatoire, dès l'ajout) ; la visionneuse plein écran.
 - Badge « Établissement vérifié » (accords enregistrés), « Agréée » pour une auto-école (agrément du ministère des Transports).
 
-## « Voir ma page publique » : un aperçu
+## « Voir ma page publique » : un aperçu (aussi pour l'admin)
+Le même aperçu sert à l'équipe YIBOLO (« Voir la page publique » de l'admin, dans le cadre de l'admin, sans « Répondre ») ; voir [administration.md](administration.md).
+
 L'école voit sa fiche et ses formations **comme un visiteur**, avec le bandeau « Aperçu de votre page publique » et « Retour à mon espace » ; **aucune action** (favori, Contacter, Partager, Appeler, WhatsApp, Donner mon avis, Utile, Signaler, carte cliquable, Télécharger) ; pas d'« Autres IPES / CFP / Autres », ni « À propos de l'établissement », ni « Autres formations » ; elle ne voit que ce qui est à elle et garde **« Répondre »** sous ses avis.
 
 ## Formation

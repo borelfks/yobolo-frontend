@@ -1,6 +1,6 @@
 import { useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { ADRESSE_SITE } from '@/app/layouts/admin/navigation'
+import { APERCU_ADMIN } from '@/app/layouts/admin/navigation'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
@@ -18,6 +18,8 @@ import { InfosAutoEcole } from '@/modules/admin/utilisateurs/auto-ecole/componen
 import { AvisEtablissementAdmin, DocumentsEtablissement, PermisAutoEcole, PlanningAutoEcole } from '@/modules/admin/utilisateurs/components/OngletsEcoleAdmin'
 import { useCollection } from '@/data'
 import { useFicheAutoEcole } from '@/modules/admin/utilisateurs/auto-ecole/hooks/useFicheAutoEcole'
+import { Lien } from '@/shared/ui/Lien'
+import { saveSession } from '@/shared/utils/storage'
 
 /** 6. Fiche d'une auto-école (planches « AdminAutoEcole… ») : informations, statistiques, contenus, signalements, historique. */
 export function FicheAutoEcole() {
@@ -42,7 +44,7 @@ function Contenu() {
   const aTraiter = suivi.signalements.filter((s) => s.statut === 'a-traiter').length
   const codes = f.permis.map((p) => p.id).join(', ')
   const nbContenus = f.permis.length + f.photos.length + f.videos.length
-  const lien = lienPublic(ADRESSE_SITE, { type: 'Auto-école', id: a.id })
+  const lien = lienPublic(APERCU_ADMIN, { type: 'Auto-école', id: a.id })
   const note = f.avis.note === undefined ? t('note.aucune') : t('note.sur5', { note: num(f.avis.note) })
   const nomsOnglets = { documents: t('fiche.onglets.documents'), permis: t('fiche.onglets.permis'), planning: t('fiche.onglets.planning'), avis: t('fiche.onglets.avis'), statistiques: t('fiche.onglets.statistiques'), contenus: t('fiche.onglets.contenus'), signalements: t('fiche.onglets.signalements'), historique: t('fiche.onglets.historique') }
 
@@ -105,9 +107,10 @@ function Contenu() {
         actions={
           <>
             <Button asChild variant="secondary" className="flex-[1_1_100%] md:flex-none">
-              <a href={lien} target="_blank" rel="noreferrer">
+              {/* Dans la même page, comme l'aperçu d'une école ; « Retour à l'administration » ramène ici. */}
+              <Lien to={lien} onClick={() => saveSession('retour-admin', window.location.pathname)}>
                 {t('actions.pagePublique')}
-              </a>
+              </Lien>
             </Button>
             <BoutonStatutCompte cible={{ type: 'auto-ecole', id: a.id, nom: a.nom, nomCourt }} statut={suivi.statut} />
           </>

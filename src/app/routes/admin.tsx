@@ -1,8 +1,11 @@
-import { lazy } from 'react'
+import { lazy, type ComponentType } from 'react'
 import { createRoute, redirect } from '@tanstack/react-router'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { load, loadSession } from '@/shared/utils/storage'
-import { ROUTES } from '@/shared/utils/routes'
+import { ROUTE_PATTERNS, ROUTES } from '@/shared/utils/routes'
+import { PrefixeLiens } from '@/shared/ui/PrefixeLiens'
+import { APERCU_ADMIN } from '@/app/layouts/admin/navigation'
+import { AutoEcoleProfil, EcoleProfil, FormationDetail, PermisDetail } from './pages'
 import { racine } from './racine'
 import { RouteOutlet } from './RouteOutlet'
 
@@ -52,6 +55,22 @@ const cadre = createRoute({
 
 const dans = (path: string, nom: keyof PagesAdmin) => createRoute({ getParentRoute: () => cadre, path, component: page(nom) })
 
+/**
+ * « Voir la page publique » : la fiche d'une école, d'une formation, d'une
+ * auto-école ou d'un permis, telle que les visiteurs la voient, dans le cadre de
+ * l'administration (son menu reste) ; en lecture seule (aperçu) ; ses liens y restent.
+ */
+const apercu = (path: string, Page: ComponentType) =>
+  createRoute({
+    getParentRoute: () => cadre,
+    path: `apercu/${path}`,
+    component: () => (
+      <PrefixeLiens prefixe={APERCU_ADMIN}>
+        <Page />
+      </PrefixeLiens>
+    ),
+  })
+
 export const routesAdmin = admin.addChildren([
   cadre.addChildren([
     dans('/', 'AdminVueEnsemble'),
@@ -70,5 +89,9 @@ export const routesAdmin = admin.addChildren([
     dans('fonctionnalites', 'AdminFonctionnalites'),
     dans('equipe', 'AdminEquipe'),
     dans('parametres/{-$onglet}', 'AdminParametres'),
+    apercu(ROUTE_PATTERNS.training, FormationDetail),
+    apercu(ROUTE_PATTERNS.license, PermisDetail),
+    apercu(ROUTE_PATTERNS.drivingSchool, AutoEcoleProfil),
+    apercu(ROUTE_PATTERNS.school, EcoleProfil),
   ]),
 ])

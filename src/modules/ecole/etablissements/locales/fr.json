@@ -745,7 +745,9 @@
     },
     "apercuPublic": {
       "texte": "Aperçu de votre page publique : c’est ce que voient les visiteurs.",
-      "retour": "Retour à mon espace"
+      "retour": "Retour à mon espace",
+      "texteAdmin": "Aperçu de la page publique, telle que les visiteurs la voient : vous la lisez sans y agir.",
+      "retourAdmin": "Retour à l’administration"
     },
     "actualite": {
       "lire": "Lire l’actualité : {{titre}}",

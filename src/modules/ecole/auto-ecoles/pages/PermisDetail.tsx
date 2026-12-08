@@ -41,7 +41,8 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
   // Une vue du permis, pour les statistiques de l'auto-école (pas la sienne).
   useMesureALaVue(a && account?.ecoleId !== a.id ? { type: 'vueFormation', etablissementId: a.id, formationId: `${a.id}:${code}` } : null, `vue-${id}-${code}`)
   if (!a) return <MessagePage type="404" />
-  const apercu = account?.ecoleId === a.id
+  // Lecture seule : l'école sur sa propre page, ou l'équipe YIBOLO depuis l'administration.
+  const apercu = account?.ecoleId === a.id || account?.role === 'administrateur'
   // Un permis que l'auto-école ne propose pas : retour à sa fiche.
   if (!a.permis.includes(code as PermisCode)) return <Navigate to={ROUTES.drivingSchool(a.id, 'formations')} replace />
   const c = code as PermisCode

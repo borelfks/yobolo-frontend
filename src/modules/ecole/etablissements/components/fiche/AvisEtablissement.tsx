@@ -32,7 +32,9 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
   const [signales, setSignales] = useState<string[]>([])
   // Sa propre page (aperçu) : pas de « Donner mon avis » ; « Répondre » reste.
   const maPage = account?.ecoleId === e.id
-  const ouvrirAvis = maPage ? undefined : () => setDonner(true)
+  // L'équipe YIBOLO lit les avis (administration) sans y agir.
+  const lecture = account?.role === 'administrateur'
+  const ouvrirAvis = maPage || lecture ? undefined : () => setDonner(true)
   const liste = [...avis].sort((a, b) => (tri === 'mieuxNotes' ? b.note - a.note : b.le.localeCompare(a.le)))
   return (
     <Carte>
@@ -52,7 +54,7 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
             }
           />
           {liste.map((a) => (
-            <LigneAvis key={a.id} a={a} ecole={e.sigle || e.nom} peutRepondre={maPage} signale={signales.includes(a.id)} onSignaler={() => setSignaler(a.id)} />
+            <LigneAvis key={a.id} a={a} ecole={e.sigle || e.nom} peutRepondre={maPage} lecture={lecture} signale={signales.includes(a.id)} onSignaler={() => setSignaler(a.id)} />
           ))}
         </>
       )}
@@ -63,7 +65,7 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
 }
 
 /** Un avis d'établissement : Utile, Partager, Signaler pour les visiteurs ; Répondre / Modifier / Retirer pour l'établissement sur sa page. */
-function LigneAvis({ a, ecole, peutRepondre, signale, onSignaler }: { a: Avis; ecole: string; peutRepondre: boolean; signale: boolean; onSignaler: () => void }) {
+function LigneAvis({ a, ecole, peutRepondre, lecture, signale, onSignaler }: { a: Avis; ecole: string; peutRepondre: boolean; lecture: boolean; signale: boolean; onSignaler: () => void }) {
   const { t } = useTranslation('schools')
   const reponse = useReponseAvis(a, 'avisEtablissements', ecole)
   return (
@@ -73,7 +75,7 @@ function LigneAvis({ a, ecole, peutRepondre, signale, onSignaler }: { a: Avis; e
       meta={quandAvis(a.le)}
       note={a.note}
       texte={a.texte}
-      actions={peutRepondre ? <ActionsReponse reponse={reponse} /> : <ActionsAvis avisId={a.id} table="avisEtablissements" utile={a.utile ?? 0} titrePartage={ecole} signale={signale} onSignaler={onSignaler} />}
+      actions={peutRepondre ? <ActionsReponse reponse={reponse} /> : lecture ? null : <ActionsAvis avisId={a.id} table="avisEtablissements" utile={a.utile ?? 0} titrePartage={ecole} signale={signale} onSignaler={onSignaler} />}
     >
       {a.reponse && !reponse.ouverte && <ReponseAvis titre={t('ecoleProfil.avis.reply.from')} date={a.reponse.le} texte={a.reponse.texte} />}
       <FormulaireReponse reponse={reponse} />

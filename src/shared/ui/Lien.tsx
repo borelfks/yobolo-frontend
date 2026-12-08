@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react'
 import { Link } from '@tanstack/react-router'
 import { cible } from '@/shared/utils/cible'
+import { usePrefixeLien } from './liensApercu'
 
 type Props = Omit<ComponentProps<typeof Link>, 'to' | 'search' | 'hash'> & {
   /** Adresse de ROUTES ; elle peut contenir une recherche (« ?sujet=… ») ou une ancre (« #securite »). */
@@ -15,7 +16,8 @@ type Props = Omit<ComponentProps<typeof Link>, 'to' | 'search' | 'hash'> & {
  * Pour un menu ou des onglets actifs aussi sur leurs sous-pages : LienActif.
  */
 export function Lien({ to, ...props }: Props) {
-  const { to: chemin, search, hash } = cible(to)
+  // Dans l'aperçu de l'administration, les liens vers une fiche y restent.
+  const { to: chemin, search, hash } = cible(usePrefixeLien(to))
   return (
     <Link
       activeOptions={{ exact: true }}

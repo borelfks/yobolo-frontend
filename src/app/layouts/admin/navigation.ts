@@ -41,3 +41,6 @@ export const GROUPES_MENU: { id: 'pilotage' | 'comptes' | 'contenus' | 'platefor
 
 /** Adresse du site public (« Voir le site YIBOLO ») : le même site, l'administration étant sous /admin. */
 export const ADRESSE_SITE = ''
+
+/** L'aperçu d'une fiche publique dans l'administration (« Voir la page publique ») : `/admin/apercu/ecoles/…`. */
+export const APERCU_ADMIN = '/admin/apercu'

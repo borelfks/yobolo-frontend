@@ -54,7 +54,8 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
   // Une vue de la fiche, pour les statistiques de l'établissement (pas celle de l'établissement lui-même).
   useMesureALaVue(account?.ecoleId === e.id ? null : { type: 'vue', etablissementId: e.id }, `vue-${e.id}`)
   // Sa propre page, ouverte par « Voir ma page publique » : un aperçu sans actions.
-  const apercu = account?.ecoleId === e.id
+  // Lecture seule : l'école sur sa propre page, ou l'équipe YIBOLO depuis l'administration.
+  const apercu = account?.ecoleId === e.id || account?.role === 'administrateur'
   // Ce que l'établissement montre (Paramètres › Préférences › Visibilité).
   const visible = useVisibilite(e.id)
   const slug = slugOfType(e.type)

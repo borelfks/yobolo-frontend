@@ -58,7 +58,8 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   // Une vue de la formation, pour les statistiques de l'établissement.
   useMesureALaVue(account?.ecoleId === e.id ? null : { type: 'vueFormation', etablissementId: e.id, formationId: f.id }, `formation-${f.id}`)
   // Une formation de sa propre page (aperçu) : sans Contacter ni favori.
-  const apercu = account?.ecoleId === e.id
+  // Lecture seule : l'école sur sa propre page, ou l'équipe YIBOLO depuis l'administration.
+  const apercu = account?.ecoleId === e.id || account?.role === 'administrateur'
   // Ses contacts masqués (Paramètres › Préférences) : pas de « Contacter l'établissement ».
   const { contacts } = useVisibilite(e.id)
   const base = ROUTES.training(f.id)

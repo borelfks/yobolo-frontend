@@ -21,6 +21,8 @@ import { formaterDate, horodatage } from '@/shared/utils/dates'
 import { telecharger } from '@/shared/utils/fichiers'
 import { fcfa, num } from '@/shared/utils/format'
 import { notifierEcole } from '@/shared/utils/notifications'
+import { Lien } from '@/shared/ui/Lien'
+import { saveSession } from '@/shared/utils/storage'
 
 /** Masquer ou rétablir un contenu d'une école (formation, avis) ; l'action est notée au journal de l'équipe. */
 function useMasquer() {
@@ -212,9 +214,9 @@ export function FormationsEtablissement({ e, lienFormation }: { e: Pick<Etabliss
       actions={(f) => (
         <>
           <Button asChild variant="secondary" size="sm">
-            <a href={lienFormation(f.id)} target="_blank" rel="noreferrer">
+            <Lien to={lienFormation(f.id)} onClick={() => saveSession('retour-admin', window.location.pathname)}>
               {t('voir')}
-            </a>
+            </Lien>
           </Button>
           <Button variant="outline" size="sm" onClick={() => void m.basculer('formations', f.id, f.nom)}>
             {m.masque('formations', f.id) ? t('retablir') : t('masquer')}

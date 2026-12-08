@@ -40,6 +40,7 @@
 | Photos et vidéos en grand | `VisionneuseMedias` (`Visionneuse.tsx`) |
 | Une fiche (site et admin) : carte, titre de carte, fait, logo, établissement ou entreprise | `Carte`, `TitreCarte`, `Fait`, `LogoEcole`, `EtablissementDeFormation` (`Fiche.tsx` ; réexportés par leurs anciens fichiers de l'École) |
 | Une offre d'emploi (site et admin, un seul code) | `EnTeteOffre` (bannière, entreprise, poste, badges, faits ; `children` selon le lecteur), `CorpsOffre` (détails et profil recherché), `FaitsOffre`, `DetailsOffre`, `ProfilOffre`, `LimiteOffre` (`Offre.tsx`, textes `candidat`) |
+| Les liens d'une fiche publique ouverte dans l'admin (aperçu) | `PrefixeLiens` (`shared/ui/PrefixeLiens.tsx`) : `Lien` et `LienActif` préfixent les adresses `/ecoles/…` par `/admin/apercu` |
 | Une publication (site et admin, un seul code) | `TexteEnrichi` (texte enrichi affiché), `MediasDuFil` (mosaïque du fil, « +N »), `MediasLus` (mosaïque qui ouvre la visionneuse, document PDF), `ApercuPublication` (la publication entière avec ses domaines et sujets : « Voir » de l'admin) (`Publication.tsx`) ; titre, vues, médias, mots-dièses : `shared/utils/publications.ts` ; texte enrichi : `shared/utils/texteEnrichi.ts` |
 | Carte d'un quartier (Google Maps intégré, sans clé) | `CarteLieu` (`CarteLieu.tsx`, propre au front) : profil › Coordonnées et page publique (Contact & localisation) |
 | Langue | `ChoixLangue` (`auth` : écrans de connexion ; `compact` : globe seul) |

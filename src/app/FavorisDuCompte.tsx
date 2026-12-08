@@ -14,7 +14,7 @@ const GENRES_ECOLE: FavoriteKind[] = ['offre']
 export function FavorisDuCompte({ children }: { children: ReactNode }) {
   const { account } = useSession()
   return (
-    <FavoritesProvider compteId={account?.id} genres={account?.ecoleId ? GENRES_ECOLE : undefined}>
+    <FavoritesProvider compteId={account?.id} genres={account?.role === 'administrateur' ? [] : account?.ecoleId ? GENRES_ECOLE : undefined}>
       {children}
     </FavoritesProvider>
   )

@@ -12,7 +12,9 @@ import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
 import { partager } from '@/shared/utils/liens'
 import { ROUTES } from '@/shared/utils/routes'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
+import { loadSession } from '@/shared/utils/storage'
 
 /** Un onglet de fiche (un segment de l'adresse ; `fin` : actif sur son adresse exacte seulement). */
 export type OngletFiche = { to: string; label: string; fin?: boolean }
@@ -174,11 +176,15 @@ export function SqueletteFiche() {
  */
 export function BandeauApercu() {
   const { t } = useTranslation('schools')
+  const { account } = useSession()
+  // L'équipe YIBOLO (administration) : la page telle que les visiteurs la voient.
+  const admin = account?.role === 'administrateur'
   return (
     <Encadre ton="info" icone={Eye} className="rounded-md max-sm:mx-4">
-      {t('fiche.apercuPublic.texte')}{' '}
-      <Lien to={ROUTES.pro.root} className="font-bold whitespace-nowrap text-primary">
-        {t('fiche.apercuPublic.retour')}
+      {t(admin ? 'fiche.apercuPublic.texteAdmin' : 'fiche.apercuPublic.texte')}{' '}
+      {/* L'équipe revient à la fiche de l'administration d'où elle a ouvert l'aperçu. */}
+      <Lien to={admin ? loadSession('retour-admin', ROUTES.admin) : ROUTES.pro.root} className="font-bold whitespace-nowrap text-primary">
+        {t(admin ? 'fiche.apercuPublic.retourAdmin' : 'fiche.apercuPublic.retour')}
       </Lien>
     </Encadre>
   )

@@ -31,7 +31,9 @@ export function AvisAutoEcole({ a }: { a: AutoEcole }) {
   const { account } = useSession()
   // Sa propre page (aperçu) : pas de « Donner mon avis » ni d'Utile / Partager / Signaler ; « Répondre » à la place.
   const maPage = account?.ecoleId === a.id
-  const ouvrirAvis = maPage ? undefined : () => setDonner(true)
+  // L'équipe YIBOLO lit les avis (administration) sans y agir.
+  const lecture = account?.role === 'administrateur'
+  const ouvrirAvis = maPage || lecture ? undefined : () => setDonner(true)
   const liste = [...avis].sort((x, y) => (tri === 'mieuxNotes' ? y.note - x.note : y.le.localeCompare(x.le)))
   return (
     <Carte>
@@ -55,7 +57,7 @@ export function AvisAutoEcole({ a }: { a: AutoEcole }) {
             }
           />
           {liste.map((r) => (
-            <LigneAvis key={r.id} r={r} nom={a.nom} maPage={maPage} signale={signales.includes(r.id)} onSignaler={() => setSignaler(r.id)} />
+            <LigneAvis key={r.id} r={r} nom={a.nom} maPage={maPage} lecture={lecture} signale={signales.includes(r.id)} onSignaler={() => setSignaler(r.id)} />
           ))}
         </>
       )}
@@ -66,7 +68,7 @@ export function AvisAutoEcole({ a }: { a: AutoEcole }) {
 }
 
 /** Un avis d'auto-école : Utile, Partager, Signaler (Répondre pour l'auto-école sur sa page) ; puis sa réponse, s'il y en a une. */
-function LigneAvis({ r, nom, maPage, signale, onSignaler }: { r: Avis; nom: string; maPage: boolean; signale: boolean; onSignaler: () => void }) {
+function LigneAvis({ r, nom, maPage, lecture, signale, onSignaler }: { r: Avis; nom: string; maPage: boolean; lecture: boolean; signale: boolean; onSignaler: () => void }) {
   const { t } = useTranslation('driving-schools')
   const reponse = useReponseAvis(r, 'avisAutoEcoles', nom)
   return (
@@ -76,7 +78,7 @@ function LigneAvis({ r, nom, maPage, signale, onSignaler }: { r: Avis; nom: stri
       meta={quandAvis(r.le)}
       note={r.note}
       texte={r.texte}
-      actions={maPage ? <ActionsReponse reponse={reponse} /> : <ActionsAvis avisId={r.id} table="avisAutoEcoles" utile={r.utile ?? 0} titrePartage={nom} signale={signale} onSignaler={onSignaler} />}
+      actions={maPage ? <ActionsReponse reponse={reponse} /> : lecture ? null : <ActionsAvis avisId={r.id} table="avisAutoEcoles" utile={r.utile ?? 0} titrePartage={nom} signale={signale} onSignaler={onSignaler} />}
     >
       {r.reponse && !reponse.ouverte && <ReponseAvis titre={t('profile.reviews.replyFrom')} date={r.reponse.le} texte={r.reponse.texte} />}
       <FormulaireReponse reponse={reponse} />

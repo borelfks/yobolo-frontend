@@ -45,7 +45,8 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
   useMesureALaVue(a && account?.ecoleId !== a.id ? { type: 'vue', etablissementId: a.id } : null, `vue-${id}`)
   if (!a) return <MessagePage type="404" />
   // Sa propre page, ouverte par « Voir ma page publique » : un aperçu sans actions.
-  const apercu = account?.ecoleId === a.id
+  // Lecture seule : l'école sur sa propre page, ou l'équipe YIBOLO depuis l'administration.
+  const apercu = account?.ecoleId === a.id || account?.role === 'administrateur'
   const base = ROUTES.drivingSchool(a.id)
   if (!(ONGLETS_AUTO_ECOLE as readonly string[]).includes(tab) || (tab === 'avis' && !visible.avis)) return <Navigate to={base} replace />
   const onglet = tab as OngletAutoEcole

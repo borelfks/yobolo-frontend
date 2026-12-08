@@ -1,6 +1,6 @@
 import { useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { ADRESSE_SITE } from '@/app/layouts/admin/navigation'
+import { APERCU_ADMIN } from '@/app/layouts/admin/navigation'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
@@ -17,6 +17,8 @@ import { CLE_TYPE, lienPublic } from '@/modules/admin/utilisateurs/utilisateursR
 import { InfosEcole } from '@/modules/admin/utilisateurs/ecole/components/InfosEcole'
 import { AvisEtablissementAdmin, DocumentsEtablissement, EquipeEtablissement, FormationsEtablissement } from '@/modules/admin/utilisateurs/components/OngletsEcoleAdmin'
 import { useFicheEcole } from '@/modules/admin/utilisateurs/ecole/hooks/useFicheEcole'
+import { Lien } from '@/shared/ui/Lien'
+import { saveSession } from '@/shared/utils/storage'
 
 /** 5. Fiche d'une école (planches « AdminEcole… ») : informations, documents (badge), formations, contenus, avis, équipe, statistiques, signalements, historique. */
 export function FicheEcole() {
@@ -39,7 +41,7 @@ function Contenu() {
   const nomCourt = e.sigle || e.nom
   const aTraiter = suivi.signalements.filter((s) => s.statut === 'a-traiter').length
   const nbContenus = f.formations.total + f.actualites.total + f.photos.length + f.videos.length
-  const lien = lienPublic(ADRESSE_SITE, e)
+  const lien = lienPublic(APERCU_ADMIN, e)
   const note = f.avis.note === undefined ? t('note.aucune') : t('note.sur5', { note: num(f.avis.note) })
   // Un centre linguistique : ses formations sont des « Cours ».
   const nomFormations = e.type === 'Centre linguistique' ? t('fiche.onglets.cours') : t('fiche.onglets.formations')
@@ -105,9 +107,10 @@ function Contenu() {
         actions={
           <>
             <Button asChild variant="secondary" className="flex-[1_1_100%] md:flex-none">
-              <a href={lien} target="_blank" rel="noreferrer">
+              {/* Dans la même page, comme l'aperçu d'une école ; « Retour à l'administration » ramène ici. */}
+              <Lien to={lien} onClick={() => saveSession('retour-admin', window.location.pathname)}>
                 {t('actions.pagePublique')}
-              </a>
+              </Lien>
             </Button>
             <BoutonStatutCompte cible={{ type: 'ecole', id: e.id, nom: e.nom, nomCourt }} statut={suivi.statut} />
           </>
@@ -146,7 +149,7 @@ function Contenu() {
       />
       {onglet === undefined && <InfosEcole f={f} tuiles={tuilesInfos} />}
       {onglet === 'documents' && <DocumentsEtablissement e={e} />}
-      {onglet === 'formations' && <FormationsEtablissement e={e} lienFormation={(fid) => `${ADRESSE_SITE}/ecoles/formations/${fid}`} />}
+      {onglet === 'formations' && <FormationsEtablissement e={e} lienFormation={(fid) => `${APERCU_ADMIN}/ecoles/formations/${fid}`} />}
       {onglet === 'avis' && <AvisEtablissementAdmin id={e.id} />}
       {onglet === 'equipe' && <EquipeEtablissement e={e} />}
       {onglet === 'statistiques' && <StatistiquesEtablissement tuiles={tuilesStats} />}
