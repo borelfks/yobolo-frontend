@@ -141,7 +141,7 @@ export function LigneCompte({ image, badges, titre, sous, details, actions }: { 
       {typeof image === 'string' ? <img src={image} alt="" className={cn(vignette, 'object-cover')} /> : image ? <span className={cn(vignette, 'overflow-hidden')}>{image}</span> : <span className={cn(vignette, 'bg-secondary')} aria-hidden />}
       <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-1">
         <span className="flex flex-wrap gap-1.5">{badges}</span>
-        <b className="text-base leading-snug">{titre}</b>
+        <b className="text-base leading-snug [overflow-wrap:anywhere]">{titre}</b>
         {sous && <span className="text-meta text-muted-foreground">{sous}</span>}
         {details && <span className="text-meta text-foreground-soft">{details}</span>}
         <span className="mt-1.5 flex flex-wrap gap-2">{actions}</span>

@@ -30,7 +30,7 @@ export function PublicationDuFil({ publication, auteur }: { publication: Publica
   return (
     <Carte element="article" className="overflow-hidden">
       <EnTetePublication publication={publication} auteur={auteur} />
-      <p className="px-4 pt-2.5 pb-1.5 text-sm leading-normal whitespace-pre-line text-foreground">
+      <p className="px-4 pt-2.5 pb-1.5 text-sm leading-normal whitespace-pre-line [overflow-wrap:anywhere] text-foreground">
         {extrait}
         {suite && (
           <Button asChild variant="link-muted" className="ml-1 align-baseline font-bold">
@@ -38,7 +38,7 @@ export function PublicationDuFil({ publication, auteur }: { publication: Publica
           </Button>
         )}
       </p>
-      {motsDieses && <p className="px-4 pb-2 text-sm font-semibold whitespace-pre text-primary">{motsDieses}</p>}
+      {motsDieses && <p className="px-4 pb-2 text-sm font-semibold whitespace-pre-wrap [overflow-wrap:anywhere] text-primary">{motsDieses}</p>}
       <MediasDuFil publication={publication} vers={vers} />
       <div className="mx-4 flex min-h-[34px] items-center justify-between gap-2 border-b border-border text-xs text-muted-foreground">
         <JaimesPublication publication={publication} />

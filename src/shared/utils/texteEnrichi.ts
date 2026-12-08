@@ -155,4 +155,4 @@ export function lireEditeur(racine: HTMLElement): string {
 
 /** Les styles d'un texte enrichi, communs à l'affichage et à l'éditeur. */
 export const STYLES_TEXTE =
-  'block [&>*+*]:mt-4 text-base leading-relaxed text-foreground-soft break-words [&_h2]:mt-2 [&_h2]:text-xl [&_h2]:leading-snug [&_h2]:font-extrabold [&_h2]:text-foreground [&_blockquote]:border-l-4 [&_blockquote]:border-primary-tint [&_blockquote]:pl-4 [&_blockquote]:italic [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_li]:pl-1 [&_li]:mt-1.5 [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_strong]:font-bold [&_strong]:text-foreground'
+  'block [&>*+*]:mt-4 text-base leading-relaxed text-foreground-soft [overflow-wrap:anywhere] [&_h2]:mt-2 [&_h2]:text-xl [&_h2]:leading-snug [&_h2]:font-extrabold [&_h2]:text-foreground [&_blockquote]:border-l-4 [&_blockquote]:border-primary-tint [&_blockquote]:pl-4 [&_blockquote]:italic [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-6 [&_ol]:pl-6 [&_li]:pl-1 [&_li]:mt-1.5 [&_a]:font-semibold [&_a]:text-primary [&_a]:underline [&_strong]:font-bold [&_strong]:text-foreground'

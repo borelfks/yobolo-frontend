@@ -64,7 +64,7 @@ export function DetailPublication({ publication, auteur }: { publication: Public
     <Carte element="article" className="overflow-hidden">
       <EnTetePublication publication={publication} auteur={auteur} />
       <MediasLus publication={publication} />
-      {publication.titre && <h1 className="px-4 pt-4 text-titre-sm leading-tight font-extrabold text-foreground lg:text-2xl">{publication.titre}</h1>}
+      {publication.titre && <h1 className="px-4 pt-4 text-titre-sm leading-tight font-extrabold [overflow-wrap:anywhere] text-foreground lg:text-2xl">{publication.titre}</h1>}
       <TexteEnrichi texte={publication.texte} className="px-4 pt-3.5 pb-2" />
       <div className="flex flex-wrap gap-x-2.5 gap-y-1 px-4 pb-3">
         {publication.sujets.map((id) => (
@@ -94,7 +94,7 @@ export function AutresPublications({ publication, nom }: { publication: Publicat
       <h2 className="px-4 pt-3.5 pb-1.5 text-base font-bold">{t('detail.autres', { nom })}</h2>
       {autres.map((p) => (
         <Lien key={p.id} to={ROUTES.publication(p.id)} className="flex flex-col gap-1 border-t border-border px-4 py-3 text-foreground no-underline hover:bg-row-hover">
-          <span className="line-clamp-2 text-sm leading-snug font-semibold">{premiereLigne(p)}</span>
+          <span className="line-clamp-2 text-sm leading-snug font-semibold [overflow-wrap:anywhere]">{premiereLigne(p)}</span>
           <span className="text-xs text-muted-foreground">
             {dateRelativeDuFil(p.publieeLe)} · {t('publication.commentaires', { count: nombreDeCommentaires(p) })}
           </span>

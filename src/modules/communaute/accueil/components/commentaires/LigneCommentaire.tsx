@@ -128,7 +128,7 @@ export function LigneCommentaire({ commentaire, reponses }: { commentaire: Comme
               </time>
             </div>
             <span className="block text-xs text-muted-foreground">{auteur.role}</span>
-            <p className="mt-2 text-sm leading-normal break-words whitespace-pre-line">{commentaire.texte}</p>
+            <p className="mt-2 text-sm leading-normal whitespace-pre-line [overflow-wrap:anywhere]">{commentaire.texte}</p>
           </div>
         )}
 
