@@ -115,7 +115,7 @@
       "infos": "{{domaine}} · {{taille}} · {{ville}}"
     },
     "autres": "Autres offres de l’entreprise",
-    "reserveePersonnes": "Seules les personnes peuvent postuler aux offres.",
+    "reserveePersonnes": "Seuls les personnes et les consultants peuvent postuler aux offres.",
     "profilRecherche": "Profil recherché",
     "descriptionApprentissage": "Présentation de l’apprentissage",
     "apprendre": "Ce que vous apprendrez",
@@ -173,7 +173,9 @@
       "completer": "Compléter mon profil",
       "voir": "Voir mon profil professionnel"
     },
-    "facultatif": "Facultatif pour un apprentissage"
+    "facultatif": "Facultatif pour un apprentissage",
+    "consultantVerifieTitre": "✓ Consultant vérifié par YIBOLO",
+    "recoitConsultant": "L’entreprise reçoit vos coordonnées, votre titre de consultant et les pièces qu’elle demande : {{pieces}}."
   },
   "candidatures": {
     "titre": "Mes candidatures",

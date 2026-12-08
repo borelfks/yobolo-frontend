@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { statutConsultant } from '@/shared/utils/consultation'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { BadgeCheck, FileText, Info, UserRound } from 'lucide-react'
@@ -12,7 +13,7 @@ import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { BoutonJoindre } from '@/modules/emploi/candidat/components/BoutonJoindre'
 import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { ProfilPro } from '@/shared/types'
+import type { Expert, ProfilPro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate, horodatage } from '@/shared/utils/dates'
 import { cvFacultatif, piecesDemandees, postesRecherches, profilVerifie, type PieceDemandee } from '@/shared/utils/emploi'
@@ -39,13 +40,15 @@ function MentionDefinitive() {
  * profil, demande du 2026-12-04) ; avec un profil vérifié, la candidature porte
  * la mention « Profil vérifié ». L'entreprise est prévenue.
  */
-export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre: OffreResumee; profil?: ProfilPro; ouverte: boolean; onFermer: () => void }) {
+export function FenetrePostuler({ offre: o, profil, consultant, ouverte, onFermer }: { offre: OffreResumee; profil?: ProfilPro; consultant?: Expert; ouverte: boolean; onFermer: () => void }) {
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
   const { account } = useSession()
   const navigate = useNavigate()
   const comptes = useCollection('comptes')
   const verifie = profilVerifie(profil)
+  // Un consultant vérifié par YIBOLO : sa candidature porte aussi la mention « Profil vérifié »
+  const consultantVerifie = !!consultant && statutConsultant(consultant) === 'Validé'
   const [suite, setSuite] = useState(false)
   const [fichiers, setFichiers] = useState<Partial<Record<PieceDemandee, File>>>({})
   const [message, setMessage] = useState('')
@@ -98,10 +101,11 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
           compteId: account.id,
           nom: account.name,
           ville: account.ville,
-          profil: profil?.metiers.length ? [postesRecherches(profil), profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)].filter(Boolean).join(' · ') : undefined,
+          // Un consultant : son titre professionnel, et « vérifié » s'il l'est par YIBOLO (pas de profil professionnel)
+          profil: consultant ? consultant.titre : profil?.metiers.length ? [postesRecherches(profil), profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)].filter(Boolean).join(' · ') : undefined,
           message: message.trim() || undefined,
           pieces: jointes,
-          profilVerifie: verifie || undefined,
+          profilVerifie: (consultant ? consultantVerifie : verifie) || undefined,
           statut: 'nouvelle',
           le: new Date().toISOString(),
         },
@@ -122,8 +126,8 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
     }
   }
 
-  // 1. Sans profil vérifié : la fenêtre « profil requis » d'abord.
-  if (!verifie && !suite) {
+  // 1. Sans profil vérifié : la fenêtre « profil requis » d'abord (pas pour un consultant, qui n'a pas de profil professionnel).
+  if (!verifie && !suite && !consultant) {
     const cas = !profil?.metiers.length ? 'vide' : profil.statut === 'En attente' ? 'attente' : profil.statut === 'Refusé' ? 'refuse' : 'brouillon'
     const titre = cas === 'attente' ? t('postuler.requis.titreAttente') : cas === 'refuse' ? t('postuler.requis.titreRefuse') : t('postuler.requis.titreVide')
     const texte =
@@ -190,13 +194,13 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
         </>
       }
     >
-      {verifie && (
+      {(verifie || consultantVerifie) && (
         <Encadre ton="succes" icone={BadgeCheck}>
-          <b className="block">{t('postuler.verifieTitre')}</b>
+          <b className="block">{consultant ? t('postuler.consultantVerifieTitre') : t('postuler.verifieTitre')}</b>
           {t('postuler.verifieTexte')}
         </Encadre>
       )}
-      <p className="text-sm text-foreground-soft">{t(verifie ? 'postuler.recoitProfil' : 'postuler.recoitCoordonnees', { pieces: listePieces })}</p>
+      <p className="text-sm text-foreground-soft">{t(consultant ? 'postuler.recoitConsultant' : verifie ? 'postuler.recoitProfil' : 'postuler.recoitCoordonnees', { pieces: listePieces })}</p>
       <div>
         {verifie && profil && (
           <Rangee
@@ -220,7 +224,7 @@ export function FenetrePostuler({ offre: o, profil, ouverte, onFermer }: { offre
       <Champ id="postuler-message" label={t('postuler.message')} facultatif>
         <Textarea id="postuler-message" rows={3} maxLength={1000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t('postuler.messageExemple')} />
       </Champ>
-      {!verifie && (
+      {!verifie && !consultant && (
         <p className="flex flex-wrap gap-1 text-xs text-muted-foreground">
           {t('postuler.sansMention')}{' '}
           <Button variant="link" className="h-auto p-0 text-xs font-bold" onClick={allerAuProfil}>

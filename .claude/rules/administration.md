@@ -28,7 +28,7 @@ Le porteur du projet veut que l'admin voie **toutes** les informations, document
 - **École** : Informations (tout ce que l'école a saisi à l'inscription et dans son profil), **Documents** (accords « À vérifier » → « Marquer vérifié » ou « Demander une correction » qui prévient l'école ; certificat du NIU ; badge « Établissement vérifié » à retirer ou rendre), Formations (masquer, rétablir), Contenus, Avis (masquer), Équipe (retirer un accès), Statistiques, Signalements, Historique.
 - **Auto-école** : Documents, Permis & tarifs, Planning, Contenus, Avis, Statistiques.
 - **Entreprise** : Informations (domaines, coordonnées, validation), Documents (RCCM, NIU), Offres, Candidatures, Historique ; Valider / Refuser (motif), Suspendre dans l'en-tête.
-- **Consultant** (expert) : Informations (un ou plusieurs domaines ; pour un consultant inscrit, tout ce qu'il a saisi), **Documents** (consultant inscrit : pièce d'identité ou RCCM, CV, diplômes / certifications, NIU ; Valider / Refuser avec motif dans l'en-tête), Publications, Historique. Liste : colonne « Vérification », carte « À vérifier », « Examiner » ouvre ses documents.
+- **Consultant** (expert) : Informations (un ou plusieurs domaines ; pour un consultant inscrit, tout ce qu'il a saisi), **Documents** (consultant inscrit : pièce d'identité ou RCCM, CV, diplômes / certifications, NIU ; Valider / Refuser avec motif dans l'en-tête), Publications, **Candidatures** (ses candidatures aux offres, comme une personne), Historique. Liste : colonne « Vérification », carte « À vérifier », « Examiner » ouvre ses documents.
 - « Voir » d'une liste ouvre la fiche (jamais l'onglet de la liste gardé dans l'adresse).
 
 ## Les décisions qui agissent sur le site

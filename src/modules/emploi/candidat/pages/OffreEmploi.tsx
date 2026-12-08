@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { CircleCheck } from 'lucide-react'
+import { useCollection } from '@/data'
 import { useCandidaturesCompte, useOffresResumees, useProfilPro, type OffreResumee } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane, BoutonFavori, Carte, CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
@@ -63,8 +64,10 @@ function FicheOffre({ offre: o, autres }: { offre: OffreResumee; autres: OffreRe
   const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === o.id)
   const { lieu } = useLibellesEmploi()
   const [postuler, setPostuler] = useState(false)
-  // Seule une personne postule ; une école lit l'offre, la partage et la garde en favori (décision du 2026-12-04).
-  const candidat = account?.role === 'utilisateur'
+  // Une personne ou un consultant postule ; une école lit l'offre, la partage et la garde en favori (décision du 2026-12-04).
+  const personne = account?.role === 'utilisateur'
+  const candidat = personne || account?.role === 'consultant'
+  const consultant = useCollection('experts').find((e) => !!account?.consultantId && e.id === account.consultantId)
   // Une vue de l'offre, pour les statistiques de l'entreprise (celle d'une école ne compte pas).
   useMesureALaVue(candidat ? { type: 'vueOffre', etablissementId: o.entrepriseId, offreId: o.id } : null, `offre-${o.id}`)
   const ouverte = o.etat !== 'fermee'
@@ -72,7 +75,7 @@ function FicheOffre({ offre: o, autres }: { offre: OffreResumee; autres: OffreRe
   return (
     <>
       <Ariane items={[{ label: t('liste.ariane'), to: ROUTES.emploi }, { label: t('liste.arianeOffres'), to: ROUTES.emploi }, { label: o.titre }]} />
-      <GrilleFiche aside={<AsideOffre offre={o} profil={profil} autres={autres} envoyee={!!envoi} ouverte={ouverte} candidat={candidat} onPostuler={() => setPostuler(true)} />}>
+      <GrilleFiche aside={<AsideOffre offre={o} profil={profil} autres={autres} envoyee={!!envoi} ouverte={ouverte} candidat={candidat} correspondance={personne} onPostuler={() => setPostuler(true)} />}>
         <section className="flex flex-col gap-3 overflow-hidden border-y border-border bg-card px-5 pt-[18px] pb-5 sm:rounded-lg sm:border">
           {o.entreprise.banniere && <img src={o.entreprise.banniere} alt="" className="-mx-5 -mt-[18px] mb-1 block h-28 w-[calc(100%+2.5rem)] max-w-none object-cover sm:h-40" />}
           <EtablissementDeFormation e={o.entreprise} infos={infos} />
@@ -129,7 +132,7 @@ function FicheOffre({ offre: o, autres }: { offre: OffreResumee; autres: OffreRe
         {(envoi || (candidat && ouverte)) && <CoeurFavori id={o.id} kind="offre" className="size-11 shrink-0 border border-border shadow-none" />}
         <BoutonPartager titre={o.titre} icone className="size-11 shrink-0" />
       </BarreActionMobile>
-      {candidat && ouverte && !envoi && <FenetrePostuler offre={o} profil={profil} ouverte={postuler} onFermer={() => setPostuler(false)} />}
+      {candidat && ouverte && !envoi && <FenetrePostuler offre={o} profil={personne ? profil : undefined} consultant={consultant} ouverte={postuler} onFermer={() => setPostuler(false)} />}
     </>
   )
 }

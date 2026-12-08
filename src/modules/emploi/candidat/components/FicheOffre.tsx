@@ -191,7 +191,7 @@ function Correspondance({ offre: o, profil }: { offre: OffreResumee; profil?: Pr
  * « Candidature envoyée ✓ »), la correspondance avec le profil professionnel,
  * l'entreprise, ses autres offres.
  */
-export function AsideOffre({ offre: o, profil, autres, envoyee, ouverte, candidat, onPostuler }: { offre: OffreResumee; profil?: ProfilPro; autres: OffreResumee[]; envoyee: boolean; ouverte: boolean; candidat: boolean; onPostuler: () => void }) {
+export function AsideOffre({ offre: o, profil, autres, envoyee, ouverte, candidat, correspondance, onPostuler }: { offre: OffreResumee; profil?: ProfilPro; autres: OffreResumee[]; envoyee: boolean; ouverte: boolean; candidat: boolean; correspondance: boolean; onPostuler: () => void }) {
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
   return (
@@ -212,7 +212,7 @@ export function AsideOffre({ offre: o, profil, autres, envoyee, ouverte, candida
           )
         )}
       </Carte>
-      {candidat && <Correspondance offre={o} profil={profil} />}
+      {correspondance && <Correspondance offre={o} profil={profil} />}
       <Carte className="p-4">
         <TitreCarte className="text-base">{t('offre.entreprise.titre')}</TitreCarte>
         <span className="flex flex-col gap-0.5">

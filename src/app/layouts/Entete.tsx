@@ -21,11 +21,12 @@ function useUnivers() {
   const ecole = !!account?.ecoleId
   const entreprise = account?.role === 'entreprise'
   const personne = account?.role === 'utilisateur'
+  const consultant = account?.role === 'consultant'
   const vers = (to: string) => (to === ROUTES.home ? accueil : ecole && to === ROUTES.schools ? ROUTES.pro.root : entreprise && to === ROUTES.emploi ? ROUTES.entreprise.root : to)
   // Consultation et Emploi (« Bientôt ») ne sont montrés qu'aux comptes connectés.
   const univers = publicNav
     .filter((l) => !l.bientot || !!account)
-    .map((l) => ({ ...l, to: vers(l.to), bientot: l.bientot && !((entreprise || personne || ecole) && l.to === ROUTES.emploi) }))
+    .map((l) => ({ ...l, to: vers(l.to), bientot: l.bientot && !((entreprise || personne || ecole || consultant) && l.to === ROUTES.emploi) }))
   return { accueil, univers }
 }
 

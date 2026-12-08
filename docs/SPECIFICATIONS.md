@@ -198,7 +198,7 @@ Une école ne garde en favori **que des offres d'emploi** (pas d'établissements
 | **Profil professionnel** | `/profil-professionnel/:onglet?` | encadré court (état et visibilité, « Gérer la visibilité ») ; **Poste recherché** (un ou plusieurs métiers, domaines, spécialités ; contrats, disponibilité, villes, mode, salaire) · **Parcours, diplômes et CV** (`parcours` : niveau, expérience, diplômes / certifications avec document, expériences avec description, compétences, langues, CV) ; envoyé à YIBOLO, validé ou refusé ; un changement de métier, de diplôme ou de CV le renvoie en vérification |
 | **Mes candidatures** | `/candidatures` | Envoyée, Retenue, Non retenue (motif) ; retirer une candidature en cours |
 
-**Une école** lit la liste et les fiches, partage, garde en favori ; **pas de « Postuler »** ni de « Votre profil et cette offre » (encadré « Seules les personnes peuvent postuler aux offres. ») ; ses vues ne comptent pas.
+**Une école** lit la liste et les fiches, partage, garde en favori ; **pas de « Postuler »** ni de « Votre profil et cette offre » (encadré « Seuls les personnes et les consultants peuvent postuler aux offres. ») ; ses vues ne comptent pas.
 
 ---
 

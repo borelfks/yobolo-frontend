@@ -115,7 +115,7 @@
       "infos": "{{domaine}} · {{taille}} · {{ville}}"
     },
     "autres": "Other offers from this company",
-    "reserveePersonnes": "Only individuals can apply for job offers.",
+    "reserveePersonnes": "Only individuals and consultants can apply for jobs.",
     "profilRecherche": "Profile sought",
     "descriptionApprentissage": "About the apprenticeship",
     "apprendre": "What you will learn",
@@ -173,7 +173,9 @@
       "completer": "Complete my profile",
       "voir": "See my professional profile"
     },
-    "facultatif": "Optional for an apprenticeship"
+    "facultatif": "Optional for an apprenticeship",
+    "consultantVerifieTitre": "✓ Consultant verified by YIBOLO",
+    "recoitConsultant": "The company receives your contact details, your consultant title and the documents it asks for: {{pieces}}."
   },
   "candidatures": {
     "titre": "My applications",
