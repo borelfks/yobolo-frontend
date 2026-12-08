@@ -33,7 +33,7 @@ export function ApercuContenu({ ouverte, onOpenChange, titre, qui, texte, detail
           <div className="min-h-0 flex-1 overflow-y-auto bg-background">
             <div className={cn('mx-auto flex w-full flex-col gap-3 pt-4 pb-10 sm:px-4 sm:pt-6', pleinePage === 'offre' ? 'max-w-[880px]' : 'max-w-[720px]')}>
               <DialogDescription className="sr-only">{qui}</DialogDescription>
-              {details}
+              {details && <div className="px-4 sm:px-0">{details}</div>}
               {children}
             </div>
           </div>
