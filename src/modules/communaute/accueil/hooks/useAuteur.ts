@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { nomsDesDomaines, useComptes, useDomainesExpertise, useExperts } from '@/data/hooks'
+import { useComptes, useDomainesExpertise, useExperts } from '@/data/hooks'
+import { ligneExpert } from '@/modules/communaute/accueil/accueilFil'
 
 /**
  * Qui a écrit (une publication, un commentaire) : un expert (table `experts`)
@@ -14,11 +15,11 @@ export function useAuteurs() {
 
   return (id: string, repli?: { nom: string; photo?: string }): { nom: string; photo?: string; role: string } => {
     const expert = experts.find((e) => e.id === id)
-    if (expert) {
-      const domaine = nomsDesDomaines(domaines, expert.domaines).join(', ')
-      return { nom: expert.nom, photo: expert.photo, role: [domaine, expert.ville].filter(Boolean).join(' · ') }
-    }
+    if (expert) return { nom: expert.nom, photo: expert.photo, role: ligneExpert(expert, domaines) }
     const compte = comptes.find((c) => c.id === id)
+    // Un consultant qui écrit avec son compte : la ligne de sa fiche d'expert (titre professionnel, ville)
+    const fiche = compte?.consultantId ? experts.find((e) => e.id === compte.consultantId) : undefined
+    if (compte && fiche) return { nom: compte.name, photo: compte.avatar || fiche.photo || undefined, role: ligneExpert(fiche, domaines) }
     const role = compte?.role === 'utilisateur' ? t('auteur.personne') : compte?.role === 'consultant' ? t('auteur.consultant') : compte?.role === 'entreprise' ? t('auteur.entreprise') : t('auteur.ecole')
     return {
       nom: compte?.name ?? repli?.nom ?? t('auteur.inconnu'),

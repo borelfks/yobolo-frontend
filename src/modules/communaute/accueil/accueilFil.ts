@@ -1,4 +1,5 @@
-import type { Publication } from '@/shared/types'
+import { nomsDesDomaines } from '@/data/hooks'
+import type { DomaineExpertise, Expert, Publication } from '@/shared/types'
 
 /**
  * Le fil de l'accueil connecté, tel que le canevas le montre (planche
@@ -7,6 +8,12 @@ import type { Publication } from '@/shared/types'
  */
 
 export type TriDuFil = 'recentes' | 'commentees'
+
+/**
+ * La ligne sous le nom d'un expert : son titre professionnel (saisi à son
+ * inscription de consultant), sinon ses domaines, puis sa ville.
+ */
+export const ligneExpert = (e: Pick<Expert, 'titre' | 'domaines' | 'ville'>, domaines: DomaineExpertise[]) => [e.titre || nomsDesDomaines(domaines, e.domaines).join(', '), e.ville].filter(Boolean).join(' · ')
 
 export const TRIS_DU_FIL: TriDuFil[] = ['recentes', 'commentees']
 

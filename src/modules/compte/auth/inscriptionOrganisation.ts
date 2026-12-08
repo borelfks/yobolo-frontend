@@ -1,5 +1,5 @@
 import { data } from '@/data'
-import type { Compte } from '@/shared/types'
+import type { Compte, PieceIdentite } from '@/shared/types'
 import { enregistrerAccord, NATURES, type AccordSaisi } from '@/shared/utils/accords'
 import { joindreFichier, tailleFichier } from '@/shared/utils/fichiers'
 
@@ -21,10 +21,10 @@ export type DiplomeSaisi = { intitule: string; organisme: string; annee: string;
  * certificat ; la pièce d'identité d'un indépendant, le registre du commerce d'un cabinet.
  */
 export type JustificatifsConsultantSaisis = {
-  identite: File | null
+  piece: { type: PieceIdentite; numero: string; expiration: string; fichier: File }
   cv: File
   diplomes: DiplomeSaisi[]
-  rccm?: { numero: string; date: string; extrait: File }
+  attestation: File | null
   niu: string
   certificat: File
 }
@@ -115,12 +115,13 @@ export async function creerConsultant(brouillon: Compte, j: JustificatifsConsult
       ville: brouillon.ville ?? '',
       compteId: brouillon.id,
       statut: 'En attente',
-      genre: brouillon.genreConsultant ?? 'independant',
+      civilite: brouillon.civilite,
+      nationalite: brouillon.nationalite,
       titre: brouillon.titre,
       experience: brouillon.experience,
-      sigle: brouillon.sigle || undefined,
-      responsable: brouillon.responsable || undefined,
-      fonction: brouillon.fonction || undefined,
+      prestations: brouillon.prestations,
+      langues: brouillon.langues,
+      apropos: brouillon.apropos || undefined,
       telephone: brouillon.telephone,
       whatsapp: brouillon.whatsapp,
       email: brouillon.identifiant,
@@ -129,12 +130,13 @@ export async function creerConsultant(brouillon: Compte, j: JustificatifsConsult
       arrondissement: brouillon.arrondissement,
       quartier: brouillon.quartier,
       adresse: brouillon.adresse || undefined,
-      identiteFichierId: j.identite ? await joindre(j.identite) : undefined,
+      pieceType: j.piece.type,
+      pieceNumero: j.piece.numero,
+      pieceExpiration: j.piece.expiration,
+      identiteFichierId: await joindre(j.piece.fichier),
       cvFichierId: await joindre(j.cv),
       diplomes,
-      rccm: j.rccm?.numero,
-      dateRccm: j.rccm?.date,
-      rccmFichierId: j.rccm ? await joindre(j.rccm.extrait) : undefined,
+      attestationFichierId: j.attestation ? await joindre(j.attestation) : undefined,
       niu: j.niu,
       niuFichierId: await joindre(j.certificat),
       le: new Date().toISOString(),

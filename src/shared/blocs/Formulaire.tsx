@@ -154,21 +154,24 @@ export function Encadre({ ton, icone: Icone = CircleAlert, children, className }
   )
 }
 
-const COLONNES: Record<number, string> = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' }
+const COLONNES: Record<number, string> = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4', 5: 'grid-cols-5', 6: 'grid-cols-6' }
 
 /**
  * Les étapes d'un parcours : une barre de 6 px par étape (bleue jusqu'à
- * l'étape en cours) et, si `noms` est donné, « 1. Profil » dessous.
+ * l'étape en cours) et, si `noms` est donné, « 1. Profil » dessous ; sur
+ * téléphone, au-delà de 4 étapes, une seule ligne « Étape 4 sur 6 : Votre accès ».
  */
 export function BarreEtapes({ nombre, courante, noms }: { nombre: number; courante: number; noms?: string[] }) {
   const { t } = useTranslation()
+  const resume = !!noms && nombre > 4
   return (
+    <div className="flex flex-col gap-2">
     <ol aria-label={t('formulaire.etapes.aria')} className={cn('grid', COLONNES[nombre] ?? 'grid-cols-4', noms ? 'gap-2' : 'gap-1.5')}>
       {Array.from({ length: nombre }, (_, k) => (
         <li key={k} aria-current={k === courante ? 'step' : undefined} className="flex flex-col gap-2">
           <span className={cn('block h-1.5 rounded-full', k <= courante ? 'bg-primary' : 'bg-track')} />
           {noms && (
-            <span className={cn('text-xs font-bold', k === courante ? 'text-primary-strong' : k < courante ? 'text-foreground' : 'text-muted-foreground')}>
+            <span className={cn('text-xs font-bold', resume && 'max-sm:sr-only', k === courante ? 'text-primary-strong' : k < courante ? 'text-foreground' : 'text-muted-foreground')}>
               {k + 1}. {noms[k]}
             </span>
           )}
@@ -176,6 +179,12 @@ export function BarreEtapes({ nombre, courante, noms }: { nombre: number; couran
         </li>
       ))}
     </ol>
+    {resume && (
+      <p aria-hidden className="text-xs font-bold text-primary-strong sm:hidden">
+        {t('formulaire.etapes.etapeNom', { n: courante + 1, total: nombre, nom: noms[courante] })}
+      </p>
+    )}
+    </div>
   )
 }
 

@@ -282,10 +282,12 @@ export type Compte = Account & {
   /** Entreprise en cours d'inscription : ses domaines d'activité et sa taille. */
   domaines?: string[]
   taille?: TailleEntreprise
-  /** Consultant en cours d'inscription : indépendant ou cabinet, titre et années d'expérience. */
-  genreConsultant?: GenreConsultant
+  /** Consultant en cours d'inscription : titre, années d'expérience, prestations proposées, langues de travail, présentation. */
   titre?: string
   experience?: string
+  prestations?: PrestationConsultant[]
+  langues?: string[]
+  apropos?: string
   sigle?: string
   responsable?: string
   fonction?: string
@@ -494,8 +496,10 @@ export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string
 /** Un domaine d'expertise (colonne de gauche, filtre du fil). `id` = slug (« conseil-juridique »). */
 export type DomaineExpertise = { id: string; nom: string }
 
-/** Un consultant indépendant ou un cabinet de conseil. */
-export type GenreConsultant = 'independant' | 'cabinet'
+/** Ce qu'un consultant propose (« Disponible pour » des images du client). */
+export type PrestationConsultant = 'enLigne' | 'presentiel'
+/** La pièce d'identité d'un consultant. */
+export type PieceIdentite = 'cni' | 'passeport' | 'sejour'
 /** La vérification d'un consultant par YIBOLO (absente : validé, comme les experts de départ). */
 export type StatutConsultant = 'En attente' | 'Validé' | 'Refusé'
 /** Un diplôme ou une certification d'un consultant, avec son document (vu seulement par YIBOLO). */
@@ -516,15 +520,19 @@ export type Expert = {
   /** Le compte qui le gère (consultant inscrit). */
   compteId?: string
   statut?: StatutConsultant
-  genre?: GenreConsultant
+  /** Un consultant est une personne (décision du 2026-12-07) : civilité et nationalité, comme à l'inscription d'une personne. */
+  civilite?: 'Monsieur' | 'Madame' | 'Mademoiselle'
+  nationalite?: string
   /** « Consultant en finance et fiscalité ». */
   titre?: string
   /** Années d'expérience (clé de `EXPERIENCES_CONSULTANT`). */
   experience?: string
-  sigle?: string
-  /** Le responsable d'un cabinet et sa fonction. */
-  responsable?: string
-  fonction?: string
+  /** « Disponible pour » : consultation en ligne, en présentiel. */
+  prestations?: PrestationConsultant[]
+  /** Langues de travail (liste des langues de l'admin). */
+  langues?: string[]
+  /** « À propos de moi ». */
+  apropos?: string
   telephone?: string
   whatsapp?: boolean
   email?: string
@@ -533,14 +541,15 @@ export type Expert = {
   arrondissement?: string
   quartier?: string
   adresse?: string
-  /** Pièce d'identité (consultant indépendant), CV, diplômes et certifications. */
+  /** Pièce d'identité (type, numéro, fin de validité, document), CV, diplômes et certifications, attestation d'expérience. */
+  pieceType?: PieceIdentite
+  pieceNumero?: string
+  pieceExpiration?: string
   identiteFichierId?: string
   cvFichierId?: string
   diplomes?: DiplomeConsultant[]
-  /** Registre du commerce (cabinet) et NIU. */
-  rccm?: string
-  dateRccm?: string
-  rccmFichierId?: string
+  attestationFichierId?: string
+  /** NIU et son certificat. */
   niu?: string
   niuFichierId?: string
   /** Inscription, décision de l'équipe YIBOLO (ISO) et motif d'un refus. */

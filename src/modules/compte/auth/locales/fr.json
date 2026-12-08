@@ -40,7 +40,8 @@
       "verification": "Documents",
       "vous": "Vous",
       "acces": "Votre accès",
-      "code": "Code"
+      "code": "Code",
+      "activite": "Activité"
     },
     "profiles": {
       "ecole": {
@@ -160,6 +161,10 @@
       "code": {
         "titre": "Vérification du téléphone",
         "texte": "Plus qu’une étape : confirmez votre numéro."
+      },
+      "activite": {
+        "titre": "Votre activité",
+        "texte": "Ce que les clients verront sur votre profil."
       }
     },
     "recevoirCode": "Recevoir le code",
@@ -223,10 +228,6 @@
       }
     },
     "consultant": {
-      "genre": "Vous êtes",
-      "raison": "Raison sociale",
-      "raisonExemple": "Ex. : Cabinet Nkoulou & Associés",
-      "sigleExemple": "Ex. : CNA",
       "prenomExemple": "Ex. : Alain",
       "nomExemple": "Ex. : Tchana",
       "titre": "Titre professionnel",
@@ -235,13 +236,13 @@
       "domaines": "Domaines d’expertise",
       "experience": "Années d’expérience",
       "choisirExperience": "Choisir",
-      "emailExemple": "Ex. : contact@cabinet.cm",
-      "lieu": "Où exercez-vous ?",
+      "emailExemple": "Ex. : alain.tchana@exemple.cm",
+      "lieu": "Où êtes-vous situé ?",
       "etapeJustificatifs": "Justificatifs",
       "justificatifsTitre": "Vos justificatifs",
       "justificatifsTexte": "YIBOLO les vérifie avant de montrer votre profil aux clients.",
       "identiteTitre": "Votre identité",
-      "identiteAide": "Carte nationale d’identité ou passeport, en cours de validité.",
+      "identiteAide": "Carte nationale d’identité, passeport ou carte de séjour, en cours de validité.",
       "identite": "Pièce d’identité",
       "parcoursTitre": "Votre parcours",
       "parcoursAide": "Votre CV et au moins un diplôme ou une certification, avec son document.",
@@ -267,8 +268,28 @@
         "organisme": "Indiquez l’établissement ou l’organisme.",
         "annee": "Choisissez l’année.",
         "document": "Joignez le document.",
-        "certifie": "Cochez la case pour certifier vos informations."
-      }
+        "certifie": "Cochez la case pour certifier vos informations.",
+        "prestations": "Cochez au moins une prestation.",
+        "langues": "Choisissez au moins une langue.",
+        "pieceType": "Choisissez le type de pièce.",
+        "pieceNumero": "Indiquez le numéro de la pièce.",
+        "pieceExpiration": "Indiquez la date de fin de validité.",
+        "pieceExpiree": "Cette pièce n’est plus valable : joignez une pièce en cours de validité."
+      },
+      "prestations": "Disponible pour",
+      "langues": "Langues de travail",
+      "choisirLangues": "Choisir les langues",
+      "apropos": "À propos de moi",
+      "aproposAide": "{{n}} / {{max}} caractères",
+      "aproposExemple": "Ex. : J’accompagne les PME dans leur gestion financière, leur conformité fiscale et l’amélioration de leur performance.",
+      "pieceType": "Type de pièce",
+      "choisirPiece": "Choisir",
+      "pieceNumero": "Numéro de la pièce",
+      "pieceNumeroExemple": "Ex. : 112233445",
+      "pieceExpiration": "Valable jusqu’au",
+      "experienceTitre": "Votre expérience",
+      "experienceAide": "Une attestation de travail ou une lettre de recommandation : YIBOLO confirme ainsi votre expérience.",
+      "attestation": "Attestation de travail ou de mission"
     }
   },
   "otp": {

@@ -40,7 +40,8 @@
       "verification": "Documents",
       "vous": "You",
       "acces": "Your access",
-      "code": "Code"
+      "code": "Code",
+      "activite": "Activity"
     },
     "profiles": {
       "ecole": {
@@ -160,6 +161,10 @@
       "code": {
         "titre": "Phone verification",
         "texte": "One last step: confirm your number."
+      },
+      "activite": {
+        "titre": "Your activity",
+        "texte": "What clients will see on your profile."
       }
     },
     "recevoirCode": "Get the code",
@@ -223,10 +228,6 @@
       }
     },
     "consultant": {
-      "genre": "You are",
-      "raison": "Company name",
-      "raisonExemple": "E.g. Cabinet Nkoulou & Associés",
-      "sigleExemple": "E.g. CNA",
       "prenomExemple": "E.g. Alain",
       "nomExemple": "E.g. Tchana",
       "titre": "Professional title",
@@ -235,13 +236,13 @@
       "domaines": "Areas of expertise",
       "experience": "Years of experience",
       "choisirExperience": "Choose",
-      "emailExemple": "E.g. contact@firm.cm",
-      "lieu": "Where do you work?",
+      "emailExemple": "E.g. alain.tchana@example.cm",
+      "lieu": "Where are you based?",
       "etapeJustificatifs": "Credentials",
       "justificatifsTitre": "Your credentials",
       "justificatifsTexte": "YIBOLO checks them before showing your profile to clients.",
       "identiteTitre": "Your identity",
-      "identiteAide": "National identity card or passport, currently valid.",
+      "identiteAide": "National identity card, passport or residence permit, still valid.",
       "identite": "Identity document",
       "parcoursTitre": "Your background",
       "parcoursAide": "Your CV and at least one diploma or certification, with its document.",
@@ -267,8 +268,28 @@
         "organisme": "Enter the institution or body.",
         "annee": "Choose the year.",
         "document": "Attach the document.",
-        "certifie": "Tick the box to certify your information."
-      }
+        "certifie": "Tick the box to certify your information.",
+        "prestations": "Tick at least one service.",
+        "langues": "Choose at least one language.",
+        "pieceType": "Choose the document type.",
+        "pieceNumero": "Enter the document number.",
+        "pieceExpiration": "Enter the expiry date.",
+        "pieceExpiree": "This document has expired: attach a valid one."
+      },
+      "prestations": "Available for",
+      "langues": "Working languages",
+      "choisirLangues": "Choose languages",
+      "apropos": "About me",
+      "aproposAide": "{{n}} / {{max}} characters",
+      "aproposExemple": "E.g. I help SMEs with financial management, tax compliance and improving their performance.",
+      "pieceType": "Document type",
+      "choisirPiece": "Choose",
+      "pieceNumero": "Document number",
+      "pieceNumeroExemple": "E.g. 112233445",
+      "pieceExpiration": "Valid until",
+      "experienceTitre": "Your experience",
+      "experienceAide": "A certificate of employment or a reference letter: YIBOLO uses it to confirm your experience.",
+      "attestation": "Certificate of employment or assignment"
     }
   },
   "otp": {

@@ -24,7 +24,8 @@ export function useMoi() {
   const estEntreprise = account.role === 'entreprise'
   const estConsultant = account.role === 'consultant'
   const estEcole = account.role !== 'utilisateur' && !estEntreprise && !estConsultant
-  const role = estEntreprise ? t('auteur.entreprise') : estConsultant ? t('auteur.consultant') : estEcole ? t('auteur.roleEcole', { type: ecole?.type ?? 'IPES' }) : t('auteur.personne')
+  // Un consultant : son titre professionnel, saisi à l'inscription
+  const role = estEntreprise ? t('auteur.entreprise') : estConsultant ? account.titre || t('auteur.consultant') : estEcole ? t('auteur.roleEcole', { type: ecole?.type ?? 'IPES' }) : t('auteur.personne')
   const ville = ecole?.ville ?? entreprise?.ville ?? account.ville
   return {
     id: account.id,

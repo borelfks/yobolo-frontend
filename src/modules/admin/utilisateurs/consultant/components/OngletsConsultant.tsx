@@ -18,7 +18,7 @@ import { useDetailPubliees } from '@/modules/admin/utilisateurs/hooks/useTypeCon
 import type { FicheConsultantDonnees } from '@/modules/admin/utilisateurs/consultant/hooks/useFicheConsultant'
 import type { ExperienceConsultant } from '@/shared/utils/consultation'
 import { formaterDate } from '@/shared/utils/dates'
-import type { FONCTIONS_ENTREPRISE } from '@/shared/utils/emploi'
+import type { NATIONALITES } from '@/shared/utils/personne'
 
 /** Le titre d'une publication : son titre, sinon la première ligne de son texte, coupé à 90 caractères. */
 const titreDe = (p: Publication) => {
@@ -55,10 +55,12 @@ export function InfosConsultant({ f }: { f: FicheConsultantDonnees }) {
             { cle: 'nom', libelle: t('consultant.creation.nom'), valeur: f.x.nom },
             ...(f.x.compteId
               ? [
-                  { cle: 'genre', libelle: t('consultant.creation.genre'), valeur: tc(`consultation.genres.${f.x.genre ?? 'independant'}`) },
+                  { cle: 'civilite', libelle: t('consultant.creation.civilite'), valeur: f.x.civilite ? tc(`personne.civilites.${f.x.civilite}`) : nr },
+                  { cle: 'nationalite', libelle: t('consultant.creation.nationalite'), valeur: f.x.nationalite ? tc(`personne.nationalites.${f.x.nationalite as (typeof NATIONALITES)[number]}`) : nr },
                   { cle: 'titre', libelle: t('consultant.creation.titrePro'), valeur: f.x.titre || nr },
-                  ...(f.x.genre === 'cabinet' ? [{ cle: 'responsable', libelle: t('consultant.creation.responsable'), valeur: [f.x.responsable, f.x.fonction && tc(`emploi.fonctions.${f.x.fonction as (typeof FONCTIONS_ENTREPRISE)[number]}`)].filter(Boolean).join(' · ') || nr }] : []),
                   { cle: 'experience', libelle: t('consultant.creation.experience'), valeur: f.x.experience ? tc(`consultation.experiences.${f.x.experience as ExperienceConsultant}`) : nr },
+                  { cle: 'prestations', libelle: t('consultant.creation.prestations'), valeur: (f.x.prestations ?? []).map((p) => tc(`consultation.prestations.${p}`)).join(', ') || nr },
+                  { cle: 'langues', libelle: t('consultant.creation.langues'), valeur: (f.x.langues ?? []).join(', ') || nr },
                 ]
               : []),
             { cle: 'domaine', libelle: t('consultant.creation.domaine'), valeur: f.domaine ?? nr },
@@ -67,6 +69,7 @@ export function InfosConsultant({ f }: { f: FicheConsultantDonnees }) {
               ? [
                   { cle: 'telephone', libelle: t('consultant.creation.telephone'), valeur: f.x.telephone || nr },
                   { cle: 'email', libelle: t('consultant.creation.email'), valeur: f.x.email || nr },
+                  { cle: 'apropos', libelle: t('consultant.creation.apropos'), valeur: f.x.apropos || nr },
                 ]
               : []),
           ]}

@@ -329,7 +329,8 @@
     },
     "etapes": {
       "aria": "Étapes",
-      "etape": "Étape {{n}} sur {{total}}"
+      "etape": "Étape {{n}} sur {{total}}",
+      "etapeNom": "Étape {{n}} sur {{total}} : {{nom}}"
     },
     "pieces": {
       "importer": "Importer",
@@ -538,10 +539,6 @@
     }
   },
   "consultation": {
-    "genres": {
-      "independant": "Consultant indépendant",
-      "cabinet": "Cabinet de conseil"
-    },
     "experiences": {
       "moins2": "Moins de 2 ans",
       "2-5": "2 à 5 ans",
@@ -552,6 +549,15 @@
       "enAttente": "En attente de vérification",
       "valide": "Consultant vérifié",
       "refuse": "Non validé"
+    },
+    "prestations": {
+      "enLigne": "Consultation en ligne",
+      "presentiel": "Consultation en présentiel"
+    },
+    "pieces": {
+      "cni": "Carte nationale d’identité",
+      "passeport": "Passeport",
+      "sejour": "Carte de séjour"
     }
   }
 }

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Champ, ChampTexte, PieceAJoindre } from '@/shared/blocs/Formulaire'
 import { tailleFichier } from '@/shared/utils/fichiers'
 
-/** « Registre du commerce » de l'étape Documents (entreprise, cabinet de conseil) : numéro, date d'immatriculation et extrait. */
+/** « Registre du commerce » de l'étape Documents (entreprise) : numéro, date d'immatriculation et extrait. */
 export function SectionRccm({
   numero,
   date,

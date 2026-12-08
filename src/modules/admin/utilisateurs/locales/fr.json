@@ -553,12 +553,15 @@
       "domaine": "Domaine d’activité",
       "ville": "Ville",
       "sousInscrit": "Ce que le consultant a saisi à l’inscription.",
-      "genre": "Type",
       "titrePro": "Titre professionnel",
-      "responsable": "Responsable",
       "experience": "Expérience",
       "telephone": "Téléphone",
-      "email": "E-mail"
+      "email": "E-mail",
+      "civilite": "Civilité",
+      "nationalite": "Nationalité",
+      "prestations": "Disponible pour",
+      "langues": "Langues de travail",
+      "apropos": "À propos de moi"
     },
     "profil": {
       "titre": "Profil public",
@@ -596,7 +599,9 @@
       "cv": "CV",
       "diplomeDetail": "{{organisme}} · {{annee}}",
       "visible": "Son profil est montré sur YIBOLO.",
-      "cache": "Son profil n’est pas montré sur YIBOLO."
+      "cache": "Son profil n’est pas montré sur YIBOLO.",
+      "pieceDetail": "N° {{numero}} · valable jusqu’au {{date}}",
+      "attestation": "Attestation de travail ou de mission"
     },
     "historique": {
       "inscrit": "Inscription : justificatifs envoyés",

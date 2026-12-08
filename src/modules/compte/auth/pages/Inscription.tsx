@@ -60,7 +60,7 @@ export function Inscription() {
   const navigate = useNavigate()
   const { arrondissements } = useDecoupage()
   const [envoi, setEnvoi] = useState(false)
-  const etapes = ETAPES[profil === 'personne' ? 'personne' : 'ecole']
+  const etapes = ETAPES[profil === 'personne' ? 'personne' : consultant ? 'consultant' : 'ecole']
   const rang = etapes.indexOf(etape)
   const reglesType = PAR_TYPE[typeEtab]
   // Le compte en cours de création (le sien) ne compte pas comme « déjà utilisé ».
@@ -241,24 +241,24 @@ export function Inscription() {
   const enregistrerConsultant = async (v: InfosConsultantSaisies) => {
     setEnvoi(true)
     try {
-      const cabinet = v.genre === 'cabinet'
       await enregistrerBrouillon({
         identifiant: v.email.trim(),
         telephone: formaterNumero(v.telephone),
         role: 'consultant',
         subtitle: 'Consultant',
         home: ROUTES.accueil,
-        name: cabinet ? v.raison.trim() : `${v.prenom.trim()} ${v.nom.trim()}`,
-        prenom: cabinet ? undefined : v.prenom.trim(),
-        nom: cabinet ? undefined : v.nom.trim(),
+        name: `${v.prenom.trim()} ${v.nom.trim()}`,
+        prenom: v.prenom.trim(),
+        nom: v.nom.trim(),
+        civilite: v.civilite,
+        nationalite: v.nationalite,
         avatar: '',
-        genreConsultant: v.genre,
         titre: v.titre.trim(),
         domaines: v.domaines,
         experience: v.experience,
-        sigle: cabinet ? v.sigle : undefined,
-        responsable: cabinet ? v.responsable : undefined,
-        fonction: cabinet ? v.fonction : undefined,
+        prestations: v.prestations,
+        langues: v.langues,
+        apropos: v.apropos.trim(),
         adresse: v.adresse,
         whatsapp: v.whatsapp,
         region: v.region,
@@ -428,13 +428,14 @@ export function Inscription() {
           </form>
         )}
 
-        {/* --- Consultant : « Infos » --- */}
-        {etape === 'infos' && consultant && (
+        {/* --- Consultant : « Infos » puis « Activité » (un seul formulaire, gardé d'une étape à l'autre) --- */}
+        {consultant && (etape === 'infos' || etape === 'activite') && (
           <InfosConsultant
+            partie={etape}
+            onPartie={setEtape}
             brouillon={brouillon}
             envoi={envoi}
             dejaPris={(v) => ({ telephone: numeroPris(v.telephone) ? t('inscription.errors.phoneTaken') : undefined, email: emailPris(v.email) ? t('inscription.errors.emailTaken') : undefined })}
-            onRetour={() => setEtape('profil')}
             onValider={(v) => void enregistrerConsultant(v)}
           />
         )}
@@ -535,9 +536,8 @@ export function Inscription() {
         {etape === 'verification' &&
           (consultant ? (
             <JustificatifsConsultant
-              genre={brouillon?.genreConsultant ?? 'independant'}
               envoi={envoi}
-              onRetour={() => setEtape('infos')}
+              onRetour={() => setEtape('activite')}
               onValider={(j) => void terminer((b) => creerConsultant(b, j), () => t('inscription.consultant.cree'), ROUTES.accueil)}
             />
           ) : entreprise ? (

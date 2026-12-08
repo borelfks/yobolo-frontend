@@ -10,9 +10,11 @@ import type { Autorite } from '@/shared/utils/accords'
 export const PROFILS = ['personne', 'ecole', 'consultant', 'entreprise'] as const
 export type Profil = (typeof PROFILS)[number]
 
-export type Etape = 'profil' | 'vous' | 'acces' | 'infos' | 'code' | 'verification'
-export const ETAPES: Record<'personne' | 'ecole', Etape[]> = {
+export type Etape = 'profil' | 'vous' | 'activite' | 'acces' | 'infos' | 'code' | 'verification'
+export const ETAPES: Record<'personne' | 'ecole' | 'consultant', Etape[]> = {
   personne: ['profil', 'vous', 'acces', 'code'],
+  // Un consultant : une étape « Activité » après ses informations
+  consultant: ['profil', 'infos', 'activite', 'code', 'verification'],
   ecole: ['profil', 'infos', 'code', 'verification'],
 }
 

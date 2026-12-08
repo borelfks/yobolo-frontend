@@ -1,12 +1,15 @@
-import type { Expert, GenreConsultant, StatutConsultant } from '@/shared/types'
+import type { Expert, PieceIdentite, PrestationConsultant, StatutConsultant } from '@/shared/types'
 
 /*
  * L'univers Consultation : les listes fixes du consultant (libellés : common,
  * clé `consultation`), communes à l'inscription, au site et à l'admin.
  */
 
-/** Consultant indépendant ou cabinet de conseil. */
-export const GENRES_CONSULTANT: readonly GenreConsultant[] = ['independant', 'cabinet']
+/** « Disponible pour » (images du client) : au moins une à l'inscription. */
+export const PRESTATIONS_CONSULTANT: readonly PrestationConsultant[] = ['enLigne', 'presentiel']
+
+/** Les pièces d'identité acceptées. */
+export const PIECES_IDENTITE: readonly PieceIdentite[] = ['cni', 'passeport', 'sejour']
 
 /** Les années d'expérience proposées à l'inscription. */
 export const EXPERIENCES_CONSULTANT = ['moins2', '2-5', '5-10', '10+'] as const

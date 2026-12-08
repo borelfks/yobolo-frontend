@@ -30,6 +30,7 @@ export function SectionFormulaires() {
         <ChoixLangue auth />
       </Rangee>
       <BarreEtapes nombre={4} courante={1} noms={['Profil', 'Vous', 'Votre accès', 'Code']} />
+      <BarreEtapes nombre={5} courante={2} noms={['Profil', 'Infos', 'Activité', 'Code', 'Justificatifs']} />
       <BarreEtapes nombre={3} courante={0} />
       <div className="grid gap-3.5 sm:grid-cols-2">
         <Champ id="ds-prenom" label="Prénom" requis>

@@ -553,12 +553,15 @@
       "domaine": "Area of expertise",
       "ville": "City",
       "sousInscrit": "What the consultant entered when signing up.",
-      "genre": "Type",
       "titrePro": "Professional title",
-      "responsable": "Manager",
       "experience": "Experience",
       "telephone": "Phone",
-      "email": "Email"
+      "email": "Email",
+      "civilite": "Title",
+      "nationalite": "Nationality",
+      "prestations": "Available for",
+      "langues": "Working languages",
+      "apropos": "About me"
     },
     "profil": {
       "titre": "Public profile",
@@ -596,7 +599,9 @@
       "cv": "CV",
       "diplomeDetail": "{{organisme}} · {{annee}}",
       "visible": "Their profile is shown on YIBOLO.",
-      "cache": "Their profile is not shown on YIBOLO."
+      "cache": "Their profile is not shown on YIBOLO.",
+      "pieceDetail": "No. {{numero}} · valid until {{date}}",
+      "attestation": "Certificate of employment or assignment"
     },
     "historique": {
       "inscrit": "Sign-up: credentials sent",

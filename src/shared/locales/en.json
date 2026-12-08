@@ -329,7 +329,8 @@
     },
     "etapes": {
       "aria": "Steps",
-      "etape": "Step {{n}} of {{total}}"
+      "etape": "Step {{n}} of {{total}}",
+      "etapeNom": "Step {{n}} of {{total}}: {{nom}}"
     },
     "pieces": {
       "importer": "Upload",
@@ -538,10 +539,6 @@
     }
   },
   "consultation": {
-    "genres": {
-      "independant": "Independent consultant",
-      "cabinet": "Consulting firm"
-    },
     "experiences": {
       "moins2": "Less than 2 years",
       "2-5": "2 to 5 years",
@@ -552,6 +549,15 @@
       "enAttente": "Awaiting verification",
       "valide": "Verified consultant",
       "refuse": "Not approved"
+    },
+    "prestations": {
+      "enLigne": "Online consultation",
+      "presentiel": "In-person consultation"
+    },
+    "pieces": {
+      "cni": "National identity card",
+      "passeport": "Passport",
+      "sejour": "Residence permit"
     }
   }
 }

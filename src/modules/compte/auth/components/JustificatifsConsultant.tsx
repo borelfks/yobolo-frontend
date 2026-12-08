@@ -7,11 +7,13 @@ import { getYear } from 'date-fns'
 import { ShieldCheck } from 'lucide-react'
 import { NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscription'
 import { SectionNiu } from '@/modules/compte/auth/components/SectionNiu'
-import { SectionRccm } from '@/modules/compte/auth/components/SectionRccm'
+import { SectionInscription } from '@/modules/compte/auth/components/SectionInscription'
 import type { JustificatifsConsultantSaisis } from '@/modules/compte/auth/inscriptionOrganisation'
 import { CaseACocher, Champ, ChampTexte, Encadre, ListeDeroulante, PieceAJoindre } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
-import type { GenreConsultant } from '@/shared/types'
+import type { PieceIdentite } from '@/shared/types'
+import { PIECES_IDENTITE } from '@/shared/utils/consultation'
+import { jourISO } from '@/shared/utils/dates'
 import { tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
 type Diplome = { intitule: string; organisme: string; annee: string; document: File | null }
@@ -22,21 +24,28 @@ const nomDuFichier = (f: File | null) => (f ? `${f.name} · ${tailleFichier(f.si
 
 /**
  * Étape « Justificatifs » d'un consultant (décision du 2026-12-07) : la pièce
- * d'identité (indépendant) ou le registre du commerce (cabinet), le CV, au
- * moins un diplôme ou une certification avec son document, le NIU et son
- * certificat, et la déclaration sur l'honneur. YIBOLO vérifie le tout avant de
- * montrer le consultant ; les documents ne sont vus que par l'équipe.
+ * d'identité (type, numéro, fin de validité, document), le CV, au moins un
+ * diplôme ou une certification avec son document, une attestation
+ * d'expérience (facultative), le NIU et son certificat, et la déclaration sur
+ * l'honneur. YIBOLO vérifie le tout avant de montrer le consultant (« Identité
+ * vérifiée », « Diplômes vérifiés », « Expérience confirmée » des images du
+ * client) ; les documents ne sont vus que par l'équipe.
  */
-export function JustificatifsConsultant({ genre, envoi, onRetour, onValider }: { genre: GenreConsultant; envoi: boolean; onRetour: () => void; onValider: (j: JustificatifsConsultantSaisis) => void }) {
+export function JustificatifsConsultant({ envoi, onRetour, onValider }: { envoi: boolean; onRetour: () => void; onValider: (j: JustificatifsConsultantSaisis) => void }) {
   const { t } = useTranslation('auth', { keyPrefix: 'inscription' })
   const { t: tc } = useTranslation()
-  const cabinet = genre === 'cabinet'
   const schema = useMemo(() => {
     const fichier = (message: string) => z.custom<File | null>((v) => v instanceof File, message).refine((f) => !f || f.size <= TAILLE_MAX_DOCUMENT, tc('accords.erreurs.tropLourd'))
     const facultatif = z.custom<File | null>((v) => v === null || v instanceof File).refine((f) => !f || f.size <= TAILLE_MAX_DOCUMENT, tc('accords.erreurs.tropLourd'))
     return z
       .object({
-        identite: cabinet ? facultatif : fichier(t('consultant.erreurs.identite')),
+        pieceType: z.string().min(1, t('consultant.erreurs.pieceType')),
+        pieceNumero: z.string().trim().min(4, t('consultant.erreurs.pieceNumero')),
+        pieceExpiration: z
+          .string()
+          .min(1, t('consultant.erreurs.pieceExpiration'))
+          .refine((d) => d >= jourISO(new Date()), t('consultant.erreurs.pieceExpiree')),
+        identite: fichier(t('consultant.erreurs.identite')),
         cv: fichier(t('consultant.erreurs.cv')),
         diplomes: z
           .array(
@@ -48,20 +57,15 @@ export function JustificatifsConsultant({ genre, envoi, onRetour, onValider }: {
             }),
           )
           .min(1),
-        rccm: z.string().trim(),
-        dateRccm: z.string(),
-        extrait: facultatif,
+        attestation: facultatif,
         niu: z.string().trim().min(1, t('verification.errors.niu')),
         certificat: fichier(t('verification.errors.certificat')),
         certifie: z.boolean().refine((v) => v, t('consultant.erreurs.certifie')),
       })
-      .refine((v) => !cabinet || v.rccm.length >= 4, { path: ['rccm'], message: t('entreprise.erreurs.rccm') })
-      .refine((v) => !cabinet || !!v.dateRccm, { path: ['dateRccm'], message: t('entreprise.erreurs.dateRccm') })
-      .refine((v) => !cabinet || !!v.extrait, { path: ['extrait'], message: t('entreprise.erreurs.extrait') })
-  }, [t, tc, cabinet])
+  }, [t, tc])
   const { register, watch, setValue, handleSubmit, formState } = useForm({
     resolver: zodResolver(schema),
-    defaultValues: { identite: null as File | null, cv: null as File | null, diplomes: [diplomeVide()], rccm: '', dateRccm: '', extrait: null as File | null, niu: '', certificat: null as File | null, certifie: false },
+    defaultValues: { pieceType: '', pieceNumero: '', pieceExpiration: '', identite: null as File | null, cv: null as File | null, diplomes: [diplomeVide()], attestation: null as File | null, niu: '', certificat: null as File | null, certifie: false },
   })
   const e = formState.errors
   const valider = formState.isSubmitted
@@ -78,44 +82,41 @@ export function JustificatifsConsultant({ genre, envoi, onRetour, onValider }: {
       noValidate
       className="flex flex-col gap-5"
       onSubmit={handleSubmit((v) => {
-        if (!v.cv || !v.certificat) return
+        if (!v.identite || !v.cv || !v.certificat) return
         onValider({
-          identite: v.identite,
+          piece: { type: v.pieceType as PieceIdentite, numero: v.pieceNumero.trim(), expiration: v.pieceExpiration, fichier: v.identite },
           cv: v.cv,
           diplomes: v.diplomes.flatMap((d) => (d.document ? [{ intitule: d.intitule.trim(), organisme: d.organisme.trim(), annee: d.annee, document: d.document }] : [])),
-          rccm: cabinet && v.extrait ? { numero: v.rccm.trim(), date: v.dateRccm, extrait: v.extrait } : undefined,
+          attestation: v.attestation,
           niu: v.niu.trim(),
           certificat: v.certificat,
         })
       })}
     >
-      {cabinet ? (
-        <SectionRccm
-          numero={register('rccm')}
-          date={register('dateRccm')}
-          extrait={watch('extrait')}
-          erreurs={{ numero: e.rccm?.message, date: e.dateRccm?.message, extrait: e.extrait?.message }}
-          onExtrait={(f) => setValue('extrait', f, { shouldValidate: valider })}
-        />
-      ) : (
-        <section className="flex flex-col gap-2.5" aria-labelledby="titre-identite">
-          <div className="flex flex-col gap-0.5">
-            <h3 id="titre-identite" className="text-base font-bold text-foreground">
-              {t('consultant.identiteTitre')}
-            </h3>
-            <p className="text-xs font-medium text-muted-foreground">{t('consultant.identiteAide')}</p>
-          </div>
-          <PieceAJoindre titre={t('consultant.identite')} aide={tc('accords.champs.formats')} nomFichier={nomDuFichier(watch('identite'))} erreur={e.identite?.message} onFichier={(f) => setValue('identite', f, { shouldValidate: valider })} />
-        </section>
-      )}
-
-      <section className="flex flex-col gap-2.5 border-t border-border pt-3.5" aria-labelledby="titre-parcours">
-        <div className="flex flex-col gap-0.5">
-          <h3 id="titre-parcours" className="text-base font-bold text-foreground">
-            {t('consultant.parcoursTitre')}
-          </h3>
-          <p className="text-xs font-medium text-muted-foreground">{t('consultant.parcoursAide')}</p>
+      <SectionInscription id="titre-identite" titre={t('consultant.identiteTitre')} aide={t('consultant.identiteAide')} premiere>
+        <div className="grid items-start gap-3.5 sm:grid-cols-3">
+          <Champ id="insc-piece-type" label={t('consultant.pieceType')} requis erreur={e.pieceType?.message}>
+            <ListeDeroulante
+              id="insc-piece-type"
+              grand
+              valeur={watch('pieceType')}
+              onChange={(v) => setValue('pieceType', v, { shouldValidate: valider })}
+              placeholder={t('consultant.choisirPiece')}
+              invalide={!!e.pieceType}
+              options={PIECES_IDENTITE.map((p) => ({ value: p, label: tc(`consultation.pieces.${p}`) }))}
+            />
+          </Champ>
+          <Champ id="insc-piece-numero" label={t('consultant.pieceNumero')} requis erreur={e.pieceNumero?.message}>
+            <ChampTexte id="insc-piece-numero" placeholder={t('consultant.pieceNumeroExemple')} aria-invalid={!!e.pieceNumero || undefined} {...register('pieceNumero')} />
+          </Champ>
+          <Champ id="insc-piece-expiration" label={t('consultant.pieceExpiration')} requis erreur={e.pieceExpiration?.message}>
+            <ChampTexte id="insc-piece-expiration" type="date" aria-invalid={!!e.pieceExpiration || undefined} {...register('pieceExpiration')} />
+          </Champ>
         </div>
+        <PieceAJoindre titre={t('consultant.identite')} aide={tc('accords.champs.formats')} nomFichier={nomDuFichier(watch('identite'))} erreur={e.identite?.message} onFichier={(f) => setValue('identite', f, { shouldValidate: valider })} />
+      </SectionInscription>
+
+      <SectionInscription id="titre-parcours" titre={t('consultant.parcoursTitre')} aide={t('consultant.parcoursAide')}>
         <PieceAJoindre titre={t('consultant.cv')} aide={tc('accords.champs.formats')} nomFichier={nomDuFichier(watch('cv'))} erreur={e.cv?.message} onFichier={(f) => setValue('cv', f, { shouldValidate: valider })} />
         {diplomes.map((d, i) => {
           const err = e.diplomes?.[i]
@@ -159,7 +160,11 @@ export function JustificatifsConsultant({ genre, envoi, onRetour, onValider }: {
         <Button type="button" variant="link" className="self-start" onClick={() => setValue('diplomes', [...diplomes, diplomeVide()])}>
           + {t('consultant.ajouterDiplome')}
         </Button>
-      </section>
+      </SectionInscription>
+
+      <SectionInscription id="titre-experience" titre={t('consultant.experienceTitre')} aide={t('consultant.experienceAide')}>
+        <PieceAJoindre titre={t('consultant.attestation')} requis={false} aide={tc('accords.champs.formats')} nomFichier={nomDuFichier(watch('attestation'))} erreur={e.attestation?.message} onFichier={(f) => setValue('attestation', f, { shouldValidate: valider })} />
+      </SectionInscription>
 
       <SectionNiu champ={register('niu')} erreur={e.niu?.message} certificat={watch('certificat')} erreurCertificat={e.certificat?.message} onCertificat={(f) => setValue('certificat', f, { shouldValidate: valider })} />
 
