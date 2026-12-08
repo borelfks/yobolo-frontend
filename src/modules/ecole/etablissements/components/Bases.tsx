@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Heart, ShieldCheck } from 'lucide-react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/shared/shadcn/breadcrumb'
@@ -9,6 +9,9 @@ import { Lien } from '@/shared/ui/Lien'
 import type { FavoriteKind } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
+import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
+
+export { Carte, TitreCarte }
 
 /*
  * Les petits éléments des écrans de l'univers École (canevas) : fil d'Ariane,
@@ -37,28 +40,6 @@ export function Ariane({ items, className }: { items: { label: string; to?: stri
         ))}
       </BreadcrumbList>
     </Breadcrumb>
-  )
-}
-
-/**
- * Une carte de page : blanche, bordée et arrondie sur ordinateur ; sur
- * téléphone, sur toute la largeur avec un filet en haut et en bas (canevas).
- */
-export function Carte({ children, className, as: Balise = 'section', ...props }: { children: ReactNode; className?: string; as?: 'section' | 'div' | 'aside'; id?: string; 'aria-labelledby'?: string; 'aria-label'?: string }) {
-  return (
-    <Balise className={cn('flex flex-col gap-3 border-y border-border bg-card p-5 sm:rounded-lg sm:border', className)} {...props}>
-      {children}
-    </Balise>
-  )
-}
-
-/** Titre d'une carte (18 px, en gras). */
-export function TitreCarte({ children, className, id, niveau = 2 }: { children: ReactNode; className?: string; id?: string; niveau?: 2 | 3 }) {
-  const Balise = niveau === 2 ? 'h2' : 'h3'
-  return (
-    <Balise id={id} className={cn(niveau === 2 ? 'text-lg font-bold' : 'text-base font-bold', 'text-foreground', className)}>
-      {children}
-    </Balise>
   )
 }
 

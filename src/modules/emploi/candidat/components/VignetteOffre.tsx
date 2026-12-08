@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { BadgeCheck, BriefcaseBusiness, CalendarClock, CalendarDays, Clock, GraduationCap, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { OffreResumee } from '@/data/hooks'
@@ -11,23 +11,10 @@ import { Skeleton } from '@/shared/shadcn/skeleton'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
-import { joursRestants } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
+import { LimiteOffre } from '@/shared/blocs/Offre'
 
-/**
- * La date limite d'une offre, dite clairement : « Date limite : 16 déc. 2026 » ;
- * quand elle approche, les jours qui restent (« … · plus que 3 jours »,
- * « Date limite : aujourd’hui ») ; « Fermée ».
- */
-export function LimiteOffre({ offre: o }: { offre: OffreResumee }) {
-  const { t } = useTranslation('candidat')
-  const [aujourdhui] = useState(() => new Date())
-  const date = formaterDate(o.dateLimite, 'moyenne')
-  if (o.etat === 'fermee') return <>{t('vignette.fermee')}</>
-  if (o.etat !== 'bientot') return <>{t('vignette.limite', { date })}</>
-  const jours = joursRestants(o, aujourdhui)
-  return <>{jours <= 0 ? t('vignette.aujourdhui') : t('vignette.bientot', { date, count: jours })}</>
-}
+export { LimiteOffre }
 
 /** La couleur de l'argent d'une offre : le salaire en vert, le coût d'un apprentissage en ambre (à ne pas confondre), « Gratuit » en bleu. */
 const FOND_ARGENT = { salaire: 'bg-success-soft text-success', cout: 'bg-warning-soft text-warning-strong', gratuit: 'bg-primary-tint text-primary-strong' } as const

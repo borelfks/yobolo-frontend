@@ -124,12 +124,12 @@
     "retablir": "Restore",
     "supprimer": "Delete",
     "voirPublication": "View the post",
-    "voirSurLaPage": "View on the page",
     "annuler": "Cancel",
     "voirAvis": "View the review",
     "voirCommentaire": "View the comment",
     "voirContenu": "View the content",
-    "voir": "View"
+    "voir": "View",
+    "voirOffre": "View the offer"
   },
   "masquer": {
     "titre": "Hide the content",
@@ -170,7 +170,10 @@
     "enReponseA": "Replying to {{auteur}}",
     "masqueMotif": "Hidden by YIBOLO: {{motif}}",
     "masque": "Hidden by YIBOLO.",
-    "surEtablissement": "On {{nom}}"
+    "surEtablissement": "On {{nom}}",
+    "offreTitre": "Job offer",
+    "offre_one": "Posted on {{publiee}} · closing date: {{limite}} · {{count}} application",
+    "offre_other": "Posted on {{publiee}} · closing date: {{limite}} · {{count}} applications"
   },
   "toasts": {
     "masque": "Content hidden: it is no longer visible to the public.",

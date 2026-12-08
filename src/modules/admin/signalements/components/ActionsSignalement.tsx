@@ -34,7 +34,7 @@ function ApercuSignalement({ ligne, ouverte, onOpenChange }: { ligne: LigneSigna
       qui={contenu?.qui ?? `${libelles.type(s.type)} · ${s.auteur}`}
       details={<p className="text-sm text-muted-foreground">{t('apercu.details', { motif: libelles.motif(s.motif), count: s.nombre, quand: s.quand })}</p>}
       texte={contenu?.texte ?? s.contenu}
-      large={ligne.cible?.table === 'publications'}
+      pleinePage={ligne.cible?.table === 'publications' ? 'publication' : ligne.cible?.table === 'offres' ? 'offre' : undefined}
     >
       {ligne.cible && ouverte && <ApercuDuContenu cible={ligne.cible} texte={contenu?.texte ?? s.contenu} />}
     </ApercuContenu>

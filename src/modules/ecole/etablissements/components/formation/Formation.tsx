@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, CircleCheck, Clock, GraduationCap, Languages, Layers } from 'lucide-react'
 import { Badge } from '@/shared/shadcn/badge'
@@ -9,36 +8,12 @@ import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import { Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
-import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { LigneInfo } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
 import { estCoursDeLangue, niveauxDuCours } from '@/shared/utils/coursLangue'
+import { EtablissementDeFormation, Fait } from '@/shared/blocs/Fiche'
 
-/** Une tuile « fait » : petit libellé gris, valeur en gras ; une icône facultative dans un carré blanc. */
-export function Fait({ libelle, valeur, icone, className }: { libelle?: string; valeur: ReactNode; icone?: ReactNode; className?: string }) {
-  return (
-    <div className={cn('flex items-center gap-2.5 rounded-md bg-muted p-3', className)}>
-      {icone && <span className="grid size-9 flex-none place-items-center rounded-md bg-card text-primary [&_svg]:size-[18px]">{icone}</span>}
-      <span className="flex flex-col gap-0.5 text-xs font-semibold text-muted-foreground">
-        {libelle}
-        <b className="text-sm text-foreground">{valeur}</b>
-      </span>
-    </div>
-  )
-}
-
-/** L'établissement d'une formation (ou l'entreprise d'une offre) : logo, nom, type et lieu. */
-export function EtablissementDeFormation({ e, infos, taille = 'sm' }: { e: Pick<Etablissement, 'nom' | 'logo' | 'vignette'>; infos: string; taille?: 'sm' | 'md' }) {
-  return (
-    <span className="flex items-center gap-2.5">
-      <LogoEcole src={e.logo ?? e.vignette} nom={e.nom} className={cn('flex-none rounded-md border border-border text-xs', taille === 'sm' ? 'size-10' : 'size-12')} />
-      <span className="flex flex-col gap-0.5">
-        <b className="text-sm leading-[1.3] text-foreground">{e.nom}</b>
-        <span className={cn('text-muted-foreground', taille === 'sm' ? 'text-meta' : 'text-xs')}>{infos}</span>
-      </span>
-    </span>
-  )
-}
+export { EtablissementDeFormation, Fait }
 
 /** Une partie d'onglet que l'établissement n'a pas encore renseignée. */
 function PasRenseigne() {

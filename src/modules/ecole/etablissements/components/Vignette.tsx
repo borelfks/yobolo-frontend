@@ -4,21 +4,12 @@ import { Skeleton } from '@/shared/shadcn/skeleton'
 import { SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
-import { initials } from '@/shared/utils/format'
 import { CoeurFavori, MentionVerifie, NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
 import { resumeFilieres, type EcoleResumee } from '@/modules/ecole/etablissements/schoolListing'
 import { demoDate } from '@/shared/utils/dates'
+import { LogoEcole } from '@/shared/blocs/Fiche'
 
-/** Le logo d'une école : son image, sinon ses initiales sur fond bleu pâle. */
-export function LogoEcole({ src, nom, alt, className }: { src?: string; nom: string; /** Texte de remplacement (décoratif s'il est absent). */ alt?: string; className?: string }) {
-  return src ? (
-    <img src={src} alt={alt ?? ''} className={cn('bg-card object-cover', className)} />
-  ) : (
-    <span role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} className={cn('grid place-items-center bg-primary-tint font-extrabold text-primary-strong', className)}>
-      {initials(nom)}
-    </span>
-  )
-}
+export { LogoEcole }
 
 /**
  * La vignette d'une école (page École, listes, auto-écoles) : photo, cœur des

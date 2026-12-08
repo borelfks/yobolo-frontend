@@ -124,12 +124,12 @@
     "retablir": "Rétablir",
     "supprimer": "Supprimer",
     "voirPublication": "Voir la publication",
-    "voirSurLaPage": "Voir sur la page",
     "annuler": "Annuler",
     "voirAvis": "Voir l’avis",
     "voirCommentaire": "Voir le commentaire",
     "voirContenu": "Voir le contenu",
-    "voir": "Voir"
+    "voir": "Voir",
+    "voirOffre": "Voir l’offre"
   },
   "masquer": {
     "titre": "Masquer le contenu",
@@ -170,7 +170,10 @@
     "enReponseA": "En réponse à {{auteur}}",
     "masqueMotif": "Masqué par YIBOLO : {{motif}}",
     "masque": "Masqué par YIBOLO.",
-    "surEtablissement": "Sur {{nom}}"
+    "surEtablissement": "Sur {{nom}}",
+    "offreTitre": "Offre d’emploi",
+    "offre_one": "Publiée le {{publiee}} · date limite : {{limite}} · {{count}} candidature",
+    "offre_other": "Publiée le {{publiee}} · date limite : {{limite}} · {{count}} candidatures"
   },
   "toasts": {
     "masque": "Contenu masqué : il n’est plus visible du public.",

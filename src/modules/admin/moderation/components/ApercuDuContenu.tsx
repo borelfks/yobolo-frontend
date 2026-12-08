@@ -1,14 +1,16 @@
 import { useTranslation } from 'react-i18next'
 import { FileText, Star } from 'lucide-react'
 import { useCollection } from '@/data'
-import { useLectures } from '@/data/hooks'
+import { useLectures, useOffresResumees } from '@/data/hooks'
 import { cleCible, type Cible } from '@/modules/admin/moderation/moderationRegles'
+import { CorpsOffre, EnTeteOffre } from '@/shared/blocs/Offre'
 import { ApercuPublication } from '@/shared/blocs/Publication'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
 import { telecharger } from '@/shared/utils/fichiers'
 import { cn } from '@/shared/utils/cn'
+import { initials } from '@/shared/utils/format'
 import { nombreDeVues, titreDe } from '@/shared/utils/publications'
 
 /** Une note en étoiles pleines et vides (5). */
@@ -48,6 +50,9 @@ export function ApercuDuContenu({ cible, texte }: { cible: Cible; texte?: string
   const avisAuto = useCollection('avisAutoEcoles')
   const etablissements = useCollection('etablissements')
   const commentaires = useCollection('commentaires')
+  const experts = useCollection('experts')
+  const offres = useOffresResumees({ fermees: true, toutes: true })
+  const candidatures = useCollection('candidatures')
   const masque = useCollection('moderations').find((m) => m.id === cleCible(cible))
   const introuvable = <p className="text-sm text-muted-foreground">{t('introuvable')}</p>
 
@@ -56,14 +61,22 @@ export function ApercuDuContenu({ cible, texte }: { cible: Cible; texte?: string
       case 'publications': {
         const p = publications.find((x) => x.id === cible.id)
         if (!p) return introuvable
+        const auteur = experts.find((e) => e.id === p.auteurId)
         return (
-          <>
+          <article className="flex flex-col gap-3 border-y border-border bg-card p-4 sm:rounded-lg sm:border">
+            <span className="flex items-center gap-2.5">
+              {auteur?.photo ? <img src={auteur.photo} alt="" className="size-11 rounded-full object-cover" /> : <span aria-hidden className="grid size-11 place-items-center rounded-full bg-primary-tint text-sm font-extrabold text-primary-strong">{initials(auteur?.nom ?? '?')}</span>}
+              <span className="flex min-w-0 flex-col">
+                <b className="text-sm text-foreground">{auteur?.nom ?? '—'}</b>
+                <span className="text-xs text-muted-foreground">{[auteur?.titre, formaterDate(p.publieeLe, 'moyenneHeure')].filter(Boolean).join(' · ')}</span>
+              </span>
+            </span>
             <ApercuPublication publication={p} />
             <p className="border-t border-border pt-3 text-xs text-muted-foreground">
               {[t('chiffres.vues', { count: nombreDeVues(p, lectures) }), t('chiffres.jaimes', { count: p.jaimes }), t('chiffres.commentaires', { count: p.commentaires + commentaires.filter((c) => c.publicationId === p.id && !c.supprime).length })].join(' · ')}
               {p.modifieeLe && ` · ${t('modifiee', { date: formaterDate(p.modifieeLe, 'moyenneHeure') })}`}
             </p>
-          </>
+          </article>
         )
       }
       case 'actualites': {
@@ -150,6 +163,18 @@ export function ApercuDuContenu({ cible, texte }: { cible: Cible; texte?: string
               </div>
             )}
             <Texte>{c.texte}</Texte>
+          </>
+        )
+      }
+      case 'offres': {
+        const o = offres.find((x) => x.id === cible.id)
+        if (!o) return introuvable
+        return (
+          <>
+            <EnTeteOffre offre={o}>
+              <p className="text-sm text-muted-foreground">{t('offre', { publiee: formaterDate(o.le, 'moyenne'), limite: formaterDate(o.dateLimite, 'moyenne'), count: candidatures.filter((c) => c.offreId === o.id).length })}</p>
+            </EnTeteOffre>
+            <CorpsOffre offre={o} />
           </>
         )
       }

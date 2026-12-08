@@ -6,6 +6,7 @@ import { BadgeCandidature, BadgeEtatOffre } from '@/shared/blocs/BadgesEmploi'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
+import { VoirContenu } from '@/modules/admin/moderation/components/VoirContenu'
 import { CelluleIdentite } from '@/modules/admin/utilisateurs/components/Blocs'
 import type { CandidatureFiche, OffreFiche } from '@/modules/admin/utilisateurs/entreprise/hooks/useFicheEntreprise'
 
@@ -40,6 +41,8 @@ export function OffresDeLEntreprise({ offres }: { offres: OffreFiche[] }) {
         { id: 'limite', entete: t('colonnes.limite'), largeur: '110px', cellule: (o) => formaterDate(parseISO(o.dateLimite), 'abregee') },
         { id: 'etat', entete: t('colonnes.etat'), largeur: '140px', cellule: (o) => <BadgeEtatOffre etat={o.etat} /> },
       ]}
+      actions={(o) => <VoirContenu cible={{ table: 'offres', id: o.id }} qui={t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') })} />}
+      largeurActions="80px"
       vide={{ titre: t('vide') }}
     />
   )

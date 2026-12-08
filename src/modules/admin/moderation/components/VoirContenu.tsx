@@ -6,11 +6,12 @@ import { ApercuDuContenu } from './ApercuDuContenu'
 import { ApercuContenu } from './Fenetres'
 
 /** Le titre de la fenêtre selon le contenu visé. */
-const TITRE: Partial<Record<Cible['table'], 'apercu.publication' | 'apercu.avis' | 'apercu.commentaire'>> = {
+const TITRE: Partial<Record<Cible['table'], 'apercu.publication' | 'apercu.avis' | 'apercu.commentaire' | 'apercu.offreTitre'>> = {
   publications: 'apercu.publication',
   avisEtablissements: 'apercu.avis',
   avisAutoEcoles: 'apercu.avis',
   commentaires: 'apercu.commentaire',
+  offres: 'apercu.offreTitre',
 }
 
 /**
@@ -26,7 +27,7 @@ export function VoirContenu({ cible, qui }: { cible: Cible; qui: string }) {
       <Button variant="secondary" size="sm" className="text-meta" onClick={() => setOuverte(true)}>
         {t('actions.voir')}
       </Button>
-      <ApercuContenu ouverte={ouverte} onOpenChange={setOuverte} titre={t(TITRE[cible.table] ?? 'apercu.contenu')} qui={qui} large={cible.table === 'publications'}>
+      <ApercuContenu ouverte={ouverte} onOpenChange={setOuverte} titre={t(TITRE[cible.table] ?? 'apercu.contenu')} qui={qui} pleinePage={cible.table === 'publications' ? 'publication' : cible.table === 'offres' ? 'offre' : undefined}>
         {ouverte && <ApercuDuContenu cible={cible} />}
       </ApercuContenu>
     </>

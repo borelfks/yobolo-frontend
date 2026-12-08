@@ -31,7 +31,7 @@ export function ListeOffres({ lignes }: { lignes: LigneOffre[] }) {
         { id: 'candidatures', entete: t('offres.colonnes.candidatures'), largeur: 'minmax(0, 0.7fr)', cellule: (l) => <CelluleTexte>{num(l.candidatures)}</CelluleTexte> },
         { id: 'statut', entete: t('offres.colonnes.statut'), largeur: 'minmax(0, 0.8fr)', cellule: (l) => <BadgeStatut statut={l.statut} /> },
       ]}
-      actions={(l) => <ActionsModeration ligne={l} voir="page" />}
+      actions={(l) => <ActionsModeration ligne={l} voir="offre" />}
       largeurActions="170px"
       vide={{ titre: t('vide') }}
       unite={t('offres.unite')}

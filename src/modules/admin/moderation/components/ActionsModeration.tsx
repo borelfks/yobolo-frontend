@@ -23,7 +23,7 @@ const VOIR = {
   avis: { action: 'actions.voirAvis', titre: 'apercu.avis' },
   commentaire: { action: 'actions.voirCommentaire', titre: 'apercu.commentaire' },
   contenu: { action: 'actions.voirContenu', titre: 'apercu.contenu' },
-  page: { action: 'actions.voirSurLaPage', titre: 'apercu.contenu' },
+  offre: { action: 'actions.voirOffre', titre: 'apercu.offreTitre' },
 } as const
 
 export function ActionsModeration({ ligne, voir }: { ligne: LigneModeration; voir?: keyof typeof VOIR }) {
@@ -67,7 +67,7 @@ export function ActionsModeration({ ligne, voir }: { ligne: LigneModeration; voi
 
       <FenetreMasquer ouverte={fenetre === 'masquer'} onOpenChange={ouvrir('masquer')} qui={ligne.qui} texte={couper(ligne.texte.replace(/\s+/g, ' '), 140)} onMasquer={(motif, traiter) => actions.masquer(ligne, motif, traiter)} />
       {voir && (
-        <ApercuContenu ouverte={fenetre === 'voir'} onOpenChange={ouvrir('voir')} titre={t(VOIR[voir].titre)} qui={ligne.qui} large={voir === 'publication'}>
+        <ApercuContenu ouverte={fenetre === 'voir'} onOpenChange={ouvrir('voir')} titre={t(VOIR[voir].titre)} qui={ligne.qui} pleinePage={voir === 'publication' ? 'publication' : voir === 'offre' ? 'offre' : undefined}>
           <ApercuDuContenu cible={ligne.cible} texte={ligne.texte} />
         </ApercuContenu>
       )}

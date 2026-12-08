@@ -5,23 +5,19 @@ import { CircleCheck } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useCandidaturesCompte, useOffresResumees, useProfilPro, type OffreResumee } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { Ariane, BoutonFavori, Carte, CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
+import { Ariane, BoutonFavori, CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
 import { BoutonPartager, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { EtablissementDeFormation } from '@/modules/ecole/etablissements/components/formation/Formation'
-import { AsideOffre, DetailsOffre, FaitsOffre, ProfilOffre } from '@/modules/emploi/candidat/components/FicheOffre'
+import { AsideOffre } from '@/modules/emploi/candidat/components/FicheOffre'
 import { FenetrePostuler } from '@/modules/emploi/candidat/components/FenetrePostuler'
-import { LimiteOffre } from '@/modules/emploi/candidat/components/VignetteOffre'
 import { BarreActionMobile } from '@/shared/blocs/BarreActionMobile'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { Encadre } from '@/shared/blocs/Formulaire'
-import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
+import { CorpsOffre, EnTeteOffre } from '@/shared/blocs/Offre'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
-import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
-import { TON_ETAT_OFFRE } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
 
 
@@ -58,11 +54,9 @@ function OffreOuIntrouvable({ id, tab }: { id: string; tab: string }) {
 
 function FicheOffre({ offre: o, autres }: { offre: OffreResumee; autres: OffreResumee[] }) {
   const { t } = useTranslation('candidat')
-  const { t: tc } = useTranslation()
   const { account } = useSession()
   const profil = useProfilPro(account?.id)
   const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === o.id)
-  const { lieu } = useLibellesEmploi()
   const [postuler, setPostuler] = useState(false)
   // Une personne ou un consultant postule ; une école lit l'offre, la partage et la garde en favori (décision du 2026-12-04).
   const personne = account?.role === 'utilisateur'
@@ -71,23 +65,11 @@ function FicheOffre({ offre: o, autres }: { offre: OffreResumee; autres: OffreRe
   // Une vue de l'offre, pour les statistiques de l'entreprise (celle d'une école ne compte pas).
   useMesureALaVue(candidat ? { type: 'vueOffre', etablissementId: o.entrepriseId, offreId: o.id } : null, `offre-${o.id}`)
   const ouverte = o.etat !== 'fermee'
-  const infos = [o.domainesNoms.join(', '), lieu(o.entreprise)].filter(Boolean).join(' · ')
   return (
     <>
       <Ariane items={[{ label: t('liste.ariane'), to: ROUTES.emploi }, { label: t('liste.arianeOffres'), to: ROUTES.emploi }, { label: o.titre }]} />
       <GrilleFiche aside={<AsideOffre offre={o} profil={profil} autres={autres} envoyee={!!envoi} ouverte={ouverte} candidat={candidat} correspondance={personne} onPostuler={() => setPostuler(true)} />}>
-        <section className="flex flex-col gap-3 overflow-hidden border-y border-border bg-card px-5 pt-[18px] pb-5 sm:rounded-lg sm:border">
-          {o.entreprise.banniere && <img src={o.entreprise.banniere} alt="" className="-mx-5 -mt-[18px] mb-1 block h-28 w-[calc(100%+2.5rem)] max-w-none object-cover sm:h-40" />}
-          <EtablissementDeFormation e={o.entreprise} infos={infos} />
-          <h1 className="text-2xl leading-[1.2] font-extrabold tracking-[-0.01em] text-foreground sm:text-titre">{o.titre}</h1>
-          <div className="flex flex-wrap gap-1.5">
-            <Badge variant="blue">{tc(`emploi.contrats.${o.contrat}`)}</Badge>
-            <Badge variant="gray">{tc(`emploi.modes.${o.mode}`)}</Badge>
-            <Badge variant={TON_ETAT_OFFRE[o.etat]}>
-              <LimiteOffre offre={o} />
-            </Badge>
-          </div>
-          <FaitsOffre offre={o} />
+        <EnTeteOffre offre={o}>
           {envoi && (
             <Encadre ton="succes" icone={CircleCheck}>
               <b className="block">{t('offre.envoyee.titre', { date: formaterDate(envoi.le, 'moyenne') })}</b>
@@ -110,12 +92,8 @@ function FicheOffre({ offre: o, autres }: { offre: OffreResumee; autres: OffreRe
               <BoutonPartager titre={o.titre} />
             </div>
           </div>
-        </section>
-        <Carte className="gap-3.5 p-5">
-          <DetailsOffre offre={o} />
-          <h2 className="border-t border-border pt-4 text-lg font-extrabold text-foreground">{t('offre.profilRecherche')}</h2>
-          <ProfilOffre offre={o} />
-        </Carte>
+        </EnTeteOffre>
+        <CorpsOffre offre={o} />
       </GrilleFiche>
       <BarreActionMobile>
         {envoi ? (

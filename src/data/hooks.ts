@@ -607,8 +607,11 @@ export const nomsDesDomaines = (domaines: { id: string; nom: string }[], ids: st
  * avec leur entreprise et leur état du jour (`fermees` : aussi celles dont la
  * date limite est passée ou que l'entreprise a fermées).
  */
-export function useOffresResumees({ fermees = false } = {}): OffreResumee[] {
-  const offres = useOffresPubliees()
+export function useOffresResumees({ fermees = false, toutes = false } = {}): OffreResumee[] {
+  const publiees = useOffresPubliees()
+  // L'administration lit toutes les offres (masquées, d'une entreprise non validée ou suspendue).
+  const toutesLesOffres = useCollection('offres')
+  const offres = toutes ? toutesLesOffres : publiees
   const entreprises = useCollection('entreprises')
   const noms = useNomsDomaines()
   const [aujourdhui] = useState(() => new Date())

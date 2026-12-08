@@ -170,7 +170,7 @@ export function PublicationsConsultant({ f }: { f: FicheConsultantDonnees }) {
         vide={{ titre: t('consultant.publications.vide'), texte: t('filtres.videTexteRecherche') }}
         unite={t('consultant.publications.unite')}
       />
-      <ApercuContenu ouverte={aVoir !== null} onOpenChange={(o) => !o && setAVoir(null)} titre={tm('apercu.publication')} qui={aVoir ? `${f.x.nom} · ${date(aVoir.publieeLe)}` : ''} large>
+      <ApercuContenu ouverte={aVoir !== null} onOpenChange={(o) => !o && setAVoir(null)} titre={tm('apercu.publication')} qui={aVoir ? `${f.x.nom} · ${date(aVoir.publieeLe)}` : ''} pleinePage="publication">
         {aVoir && <ApercuDuContenu cible={{ table: 'publications', id: aVoir.id }} />}
       </ApercuContenu>
       <AlertDialog open={aSupprimer !== null} onOpenChange={(o) => !o && setASupprimer(null)}>
