@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Download, FileText, Play } from 'lucide-react'
-import { mediasDe } from '@/modules/communaute/accueil/accueilPublier'
 import { VisionneuseMedias } from '@/shared/blocs/Visionneuse'
 import { Button } from '@/shared/shadcn/button'
 import type { MediaPublication, Publication } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { tailleFichier } from '@/shared/utils/fichiers'
+import { mediasDe } from '@/shared/utils/publications'
 
-/** La place de chaque image d'une mosaïque (1 à 4 images), comme sur yibolo-client. */
+/** La place de chaque case d'une mosaïque (1 à 4 cases), comme sur Facebook. */
 const MOSAIQUE: Record<number, string[]> = {
   1: ['col-span-2 row-span-2'],
   2: ['row-span-2', 'row-span-2'],
@@ -17,21 +17,50 @@ const MOSAIQUE: Record<number, string[]> = {
   4: ['', '', '', ''],
 }
 
-/** Les images d'une publication en mosaïque : 1 grande, 2 côte à côte, 1 + 2 empilées, ou 2 × 2. */
-function Mosaique({ images, onOuvrir, haute }: { images: MediaPublication[]; onOuvrir?: (i: number) => void; haute?: boolean }) {
+/** Une case : la photo, ou la vidéo (son affiche ou sa première image) avec ▶. */
+function Case({ m, sansLecture }: { m: MediaPublication; /** La case porte « +3 » : pas de ▶ par-dessus. */ sansLecture?: boolean }) {
+  if (m.type === 'image') return <img src={m.src} alt="" className="size-full object-cover" />
+  return (
+    <span className="relative block size-full bg-foreground">
+      {m.affiche ? <img src={m.affiche} alt="" className="size-full object-cover opacity-90" /> : <video src={m.src || undefined} muted preload="metadata" className="size-full object-cover" aria-hidden />}
+      <span aria-hidden className={cn('absolute inset-0 grid place-items-center', sansLecture && 'hidden')}>
+        <span className="grid size-14 place-items-center rounded-full bg-card/90 text-foreground shadow-thumb">
+          <Play className="ml-0.5 size-6 fill-current" />
+        </span>
+      </span>
+    </span>
+  )
+}
+
+/**
+ * Les photos et les vidéos d'une publication en mosaïque : 1 grande, 2 côte à
+ * côte, 1 + 2 empilées, ou 2 × 2 ; au-delà de 4, la dernière case dit « +3 ».
+ */
+function Mosaique({ visuels, onOuvrir, haute }: { visuels: MediaPublication[]; onOuvrir?: (i: number) => void; haute?: boolean }) {
   const { t } = useTranslation('accueil')
-  const places = MOSAIQUE[Math.min(images.length, 4)] ?? MOSAIQUE[4]!
+  const montres = visuels.slice(0, 4)
+  const places = MOSAIQUE[montres.length] ?? MOSAIQUE[4]!
+  const reste = visuels.length - montres.length
   return (
     <div className={cn('grid grid-cols-2 grid-rows-2 gap-0.5 bg-border', haute ? 'h-72 lg:h-[420px]' : 'h-60 lg:h-[340px]')}>
-      {images.slice(0, 4).map((m, i) =>
-        onOuvrir ? (
-          <button key={i} type="button" onClick={() => onOuvrir(i)} aria-label={t('medias.voirImage', { rang: i + 1, total: images.length })} className={cn('overflow-hidden', places[i])}>
-            <img src={m.src} alt="" className="size-full object-cover" />
+      {montres.map((m, i) => {
+        const plus = reste > 0 && i === montres.length - 1 && (
+          <span aria-hidden className="absolute inset-0 grid place-items-center bg-foreground/55 text-titre font-extrabold text-card">
+            +{reste}
+          </span>
+        )
+        return onOuvrir ? (
+          <button key={i} type="button" onClick={() => onOuvrir(i)} aria-label={t(m.type === 'video' ? 'medias.voirVideo' : 'medias.voirImage', { rang: i + 1, total: visuels.length })} className={cn('relative overflow-hidden', places[i])}>
+            <Case m={m} sansLecture={!!plus} />
+            {plus}
           </button>
         ) : (
-          <img key={i} src={m.src} alt="" className={cn('size-full object-cover', places[i])} />
-        ),
-      )}
+          <span key={i} className={cn('relative overflow-hidden', places[i])}>
+            <Case m={m} sansLecture={!!plus} />
+            {plus}
+          </span>
+        )
+      })}
     </div>
   )
 }
@@ -58,63 +87,45 @@ function DocumentPublication({ m }: { m: MediaPublication }) {
   )
 }
 
-/**
- * Les médias d'une publication dans le fil : la mosaïque des images (ou
- * l'affiche de la vidéo, avec ▶), qui ouvre la publication ; le document PDF
- * à ouvrir.
- */
+/** Les photos et vidéos d'une publication (sans le document). */
+const visuelsDe = (p: Publication) => mediasDe(p).filter((m) => m.type !== 'document')
+
+/** Les médias d'une publication dans le fil : la mosaïque, qui ouvre la publication ; le document PDF à ouvrir. */
 export function MediasDuFil({ publication, vers }: { publication: Publication; vers: string }) {
   const { t } = useTranslation('accueil')
-  const medias = mediasDe(publication)
-  const images = medias.filter((m) => m.type === 'image')
-  const video = medias.find((m) => m.type === 'video')
-  const document = medias.find((m) => m.type === 'document')
+  const visuels = visuelsDe(publication)
+  const document = mediasDe(publication).find((m) => m.type === 'document')
   return (
     <>
       {document && <DocumentPublication m={document} />}
-      {(images.length > 0 || video) && (
+      {visuels.length > 0 && (
         <Lien to={vers} aria-label={t('publication.ouvrir')} className="relative block bg-border">
-          {video ? (
-            <span className="relative block h-60 bg-foreground lg:h-[340px]">
-              {video.affiche && <img src={video.affiche} alt="" className="size-full object-cover opacity-90" />}
-              <span aria-hidden className="absolute inset-0 grid place-items-center">
-                <span className="grid size-14 place-items-center rounded-full bg-card/90 text-foreground shadow-thumb">
-                  <Play className="ml-0.5 size-6 fill-current" />
-                </span>
-              </span>
-            </span>
-          ) : (
-            <Mosaique images={images} />
-          )}
+          <Mosaique visuels={visuels} />
         </Lien>
       )}
     </>
   )
 }
 
-/** Les médias sur la page de la publication : la vidéo à lire, la mosaïque qui ouvre la visionneuse, le document. */
+/** Les médias sur la page de la publication : la mosaïque ouvre la visionneuse (photos et vidéos à lire) ; le document. */
 export function MediasLus({ publication }: { publication: Publication }) {
   const { t } = useTranslation('accueil')
   const [ouverte, setOuverte] = useState<number | null>(null)
-  const medias = mediasDe(publication)
-  const images = medias.filter((m) => m.type === 'image')
-  const video = medias.find((m) => m.type === 'video')
-  const document = medias.find((m) => m.type === 'document')
+  const visuels = visuelsDe(publication)
+  const document = mediasDe(publication).find((m) => m.type === 'document')
   return (
     <>
-      {video ? (
-        <video controls preload="metadata" poster={video.affiche} src={video.src || undefined} className="mt-3 block max-h-[70vh] w-full bg-foreground">
-          {t('medias.videoIllisible')}
-        </video>
-      ) : (
-        images.length > 0 && (
-          <div className="mt-3">
-            <Mosaique images={images} onOuvrir={setOuverte} haute />
-          </div>
-        )
+      {visuels.length > 0 && (
+        <div className="mt-3">
+          <Mosaique visuels={visuels} onOuvrir={setOuverte} haute />
+        </div>
       )}
       {document && <DocumentPublication m={document} />}
-      <VisionneuseMedias medias={images.map((m, i) => ({ src: m.src, alt: t('medias.image', { rang: i + 1 }) }))} index={ouverte} onClose={() => setOuverte(null)} />
+      <VisionneuseMedias
+        medias={visuels.map((m, i) => (m.type === 'video' ? { src: m.src, alt: t('medias.video', { rang: i + 1 }), video: true, poster: m.affiche } : { src: m.src, alt: t('medias.image', { rang: i + 1 }) }))}
+        index={ouverte}
+        onClose={() => setOuverte(null)}
+      />
     </>
   )
 }

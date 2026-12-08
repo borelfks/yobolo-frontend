@@ -9,6 +9,7 @@ import type { ModeCours, PermisCode } from '@/shared/types'
 import { fcfa, num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import { texteBrut } from '@/shared/utils/texteEnrichi'
+import { vignetteDe } from '@/shared/utils/publications'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 
@@ -179,7 +180,7 @@ export function useFavorisAffiches() {
       badge: t('badges.publication'),
       dossier: t('dossiers.enregistree'),
       verifie: false,
-      image: p.image,
+      image: vignetteDe(p),
       titre: premiereLigne(p.texte, p.titre),
       sous: [expert?.nom, domaine].filter(Boolean).join(' · '),
       details: t('ligne.publiee', { quand: quand(p.publieeLe) }),

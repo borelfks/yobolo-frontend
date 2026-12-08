@@ -24,7 +24,7 @@ export function useListeComptes() {
   const formations = useCollection('formations')
   const avisEtab = useCollection('avisEtablissements')
   const avisAuto = useCollection('avisAutoEcoles')
-  const publications = useCollection('publications')
+  const publications = useCollection('publications').filter((p) => p.statut === 'publiee')
   const domaines = useCollection('domainesExpertise')
   const comptes = useCollection('comptes')
   const regionDe = useRegionDeVille()

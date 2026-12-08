@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useEnregistrements, useEntreprise, useEtablissements, useNotificationsCompte } from '@/data/hooks'
+import { usePublicationsDuFil } from '@/modules/communaute/accueil/hooks/useFilDAccueil'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useFavorites } from '@/shared/hooks/useFavorites'
 import { ROUTES } from '@/shared/utils/routes'
@@ -15,7 +16,9 @@ export function useMoi() {
   const { account } = useSession()
   const etablissements = useEtablissements()
   const entreprise = useEntreprise(account?.entrepriseId)
-  const enregistrees = useEnregistrements(account?.id)
+  // Les enregistrées encore lisibles (une publication supprimée, masquée ou d'un consultant suspendu ne compte plus).
+  const { publications } = usePublicationsDuFil()
+  const enregistrees = useEnregistrements(account?.id).filter((e) => publications.some((p) => p.id === e.publicationId))
   const notifications = useNotificationsCompte(account?.id)
   const { favorites } = useFavorites()
   if (!account) return null

@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { Eye, FileText, Heart, Megaphone, MessageCircle, Play, Plus, Search } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { extraitDe } from '@/modules/communaute/accueil/accueilFil'
-import { FILTRES_PUBLICATIONS, mediasDe, vignetteDe, type EtatPublication, type FiltrePublications } from '@/modules/communaute/accueil/accueilPublier'
+import { FILTRES_PUBLICATIONS, type EtatPublication, type FiltrePublications } from '@/modules/communaute/accueil/accueilPublier'
 import { EditeurPublication } from '@/modules/communaute/accueil/components/Publier'
 import { useNombreDeCommentaires, useVues } from '@/modules/communaute/accueil/hooks/useCompteursPublication'
 import { useJaime } from '@/modules/communaute/accueil/hooks/useJaime'
@@ -24,6 +24,7 @@ import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
 import { ROUTES } from '@/shared/utils/routes'
 import { texteBrut } from '@/shared/utils/texteEnrichi'
+import { mediasDe, vignetteDe } from '@/shared/utils/publications'
 
 /**
  * « Mes publications » d'un consultant (décision du 2026-12-08, inspirée de

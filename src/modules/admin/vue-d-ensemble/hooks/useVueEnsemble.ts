@@ -29,7 +29,8 @@ export function useVueEnsemble(periode: Periode) {
   const ecoles = useEtablissements({ avecSuspendus: true })
   const autoEcoles = useAutoEcoles({ avecSuspendus: true })
   const experts = useCollection('experts')
-  const publications = useCollection('publications')
+  // Les brouillons ne sont pas sur le site : on compte les publications publiées.
+  const publications = useCollection('publications').filter((p) => p.statut === 'publiee')
   const formations = useCollection('formations')
   const domainesExpertise = useCollection('domainesExpertise')
   const stats = useCollection('statistiquesJournalieres')
