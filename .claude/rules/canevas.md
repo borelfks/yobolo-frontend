@@ -51,3 +51,7 @@ Une correction ou un ajout qu'il demande directement dans l'application (« impl
 
 ## Incohérences
 Une incohérence entre deux planches se **corrige** (la version la plus fréquente ou celle du composant partagé) et se **signale** dans la réponse (décision du 2026-11-27).
+
+## Canevas de la Consultation : mise à jour du 2026-12-08
+- Toutes les planches de l'application recopiées des vrais écrans (version 23) : inscription en 5 étapes, connexion, accueil, menu du compte (Mes candidatures, Mes favoris, Notifications, Aide), notifications ; admin (« À traiter », liste, fiche : Informations, Documents, **Candidatures**, refus) ; École, offres avec « Mon espace emploi », offre, « Postuler », Mes candidatures, la candidature chez l'entreprise, **« Mes favoris »** du consultant.
+- Les planches des **publications** (page 2, rangée 1) restent des planches du canevas : pas encore dans l'application.
