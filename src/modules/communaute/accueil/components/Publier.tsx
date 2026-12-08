@@ -126,7 +126,7 @@ export function EditeurPublication({ fiche, publication, choisir, onFermer }: { 
       }),
     [t],
   )
-  const depart = { titre: publication?.titre ?? '', texte: publication?.texte ?? '', domaines: publication?.domaines ?? fiche.domaines.slice(0, DOMAINES_MAX), sujets: publication?.sujets ?? [] }
+  const depart = { titre: publication?.titre ?? '', texte: publication?.texte ?? '', domaines: publication?.domaines ?? [], sujets: publication?.sujets ?? [] }
   const { register, watch, setValue, handleSubmit, getValues, setError, formState } = useForm({ resolver: zodResolver(schema), defaultValues: depart })
   const [medias, setMedias] = useState<MediaPublication[]>(publication?.medias ?? [])
   const [erreurMedia, setErreurMedia] = useState('')
