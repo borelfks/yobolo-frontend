@@ -8,7 +8,9 @@ Le canevas (https://claude.ai/artifact/NjiiJZFXZ9LH5jKMFLJU7a) est la **référe
   1. **Inscription et connexion du consultant** : Profil · Infos · Activité · Code · Justificatifs (et « envoi à vide »), connexion, « Confirmez votre numéro », accueil, menu du compte, notification ; admin : « À traiter », liste, fiche (Informations, Documents), refus.
   2. **Le consultant : École et Emploi** (dans l'application) : École ; offres et « Mon espace emploi », offre, « Postuler », Mes candidatures, la candidature vue par l'entreprise, « Mes favoris ».
   3. **Publications du consultant** (canevas le 2026-12-08, puis dans l'application le même jour ; planches recopiées de l'application, version 38 : formulaire en deux colonnes, domaines et sujets en listes, photos et vidéos mélangées, et une rangée « 4. Dans l'administration » : modération, « Voir la publication » en pleine page, signalements, fiche du consultant) : publier (fenêtre, images, vidéo, document, brouillon, envoi à vide, consultante en attente), dans le fil (publication parue, sa page, visionneuse, vidéo, document, menu de l'auteur, un lecteur), gérer (« Mes publications », modifier, supprimer, menu du compte).
-  La page « Page 2 » (planche « Artboard 1 ») est celle du porteur du projet : ne pas y toucher.
+  4 à 9. **L'univers Consultation entier** (lots 1 à 7, canevas seulement) : trouver un consultant ; son espace ; demander, réserver, payer ; rendez-vous et salle ; la mission ; clients, revenus, réputation, administration (voir [consultation.md](consultation.md)).
+  Les pages « Page 1 », « Page 2 » et « Page 6 » (planches « Artboard 1 ») sont celles du porteur du projet : ne pas y toucher.
+  Sources des pages 4 à 9 : une copie temporaire de l'application avec le module `consultation` (dossier temporaire `proto/`, port 5198), scripts `cc2/gen/` (lots 1 à 6) et `lot7/gen/` (lot 7).
   Sources de travail : dossier temporaire `canevas-consultation/` (`gen/capturer.cjs`, `gen/ranger*.py`).
 
 ## Jusqu'à nouvel ordre : le canevas d'abord (décision du 2026-12-07)
@@ -56,3 +58,8 @@ Une incohérence entre deux planches se **corrige** (la version la plus fréquen
 ## Canevas de la Consultation : mise à jour du 2026-12-08
 - Toutes les planches de l'application recopiées des vrais écrans (version 23) : inscription en 5 étapes, connexion, accueil, menu du compte (Mes candidatures, Mes favoris, Notifications, Aide), notifications ; admin (« À traiter », liste, fiche : Informations, Documents, **Candidatures**, refus) ; École, offres avec « Mon espace emploi », offre, « Postuler », Mes candidatures, la candidature chez l'entreprise, **« Mes favoris »** du consultant.
 - Les planches des **publications** (page 3) ont été faites avant l'application ; elles sont dans l'application depuis le 2026-12-08.
+
+## Canevas de la Consultation : lot 7 (2026-12-10)
+- Les écrans des images du client qui manquaient (version 63) : étapes 2 et 4 de « Ajouter une expertise », « Ajouter une expérience », « Ajouter un document », « Créer un pack » ; étape 3 « Documents » d'une demande ; « Pièces jointes » d'une proposition ; ajustements d'un livrable, rendez-vous planifié dans une mission, fin de mission (marquer terminée, confirmer, évaluer) ; « Répondre » à un avis ; devis comparatif ; notifications « Consultations » ; admin : fiche du consultant › Services, Statistiques › Consultation.
+- Recopiées parce qu'elles changeaient : la fiche du consultant dans l'admin (onglet Services), revenus, tableau de bord, clients, missions et paiements de l'admin, « Comparer ».
+- Non dessinés, par décision : cadrage, convention, signature et versions ; brouillons de services ; assistant IA ; collections de favoris.

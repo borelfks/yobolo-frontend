@@ -42,7 +42,25 @@ Faites d'abord dans le canevas (page 3, inspirées de yibolo-client), puis dans 
 - un brouillon n'est pas montré à l'admin (rien à modérer) ; une publication masquée l'est avec le motif de l'admin ;
 - **« Mes publications »** (`/mes-publications`, menu du compte, colonne de l'accueil) : Toutes · En ligne · Brouillons · Masquées par YIBOLO (avec le motif), recherche ; lectures, j'aime, commentaires ; publier un brouillon, continuer, voir, modifier, supprimer (confirmation).
 
-## En attente (le porteur du projet décidera)
-1. **Paramètres** du consultant (mot de passe, photo, téléphone, notifications SMS / e-mail).
-2. Son **profil** à ouvrir (« Mon profil », page publique des images du client).
-3. Son **espace** (11 menus des images : Tableau de bord, Mon profil, Mes services, Agenda et rendez-vous, Salle de consultation, Demandes de prestations, Mes clients, Revenus et paiements, Avis et réputation, Statistiques, Paramètres) et le parcours d'une mission côté client. Choix à trancher : paiement dans l'application, visio, IA, comparaison, brouillons de services.
+## Dans le canevas, pas encore dans l'application (pages 4 à 9, lots 1 à 7 ; à valider)
+Tout l'univers est dessiné dans le canevas de la Consultation ; rien de cela n'est encore dans l'application (« vas-y implémente » attendu, partie par partie).
+
+| Page du canevas | Ce qu'elle montre |
+|---|---|
+| 4. Trouver un consultant | « Consultation » ouvert à tous les comptes : Consultants et Formations, filtre « Mode d'intervention » ; page publique (Profil, Services & Tarifs, Expérience, Réalisations, Avis, Publications) ; « Comparer » (3 au plus) ; **devis comparatif** (la même demande à 3 consultants, chacun répond par un devis, le client en choisit un) |
+| 5. L'espace du consultant (`/pro/consultant`) | 11 rubriques et « Mes consultations » ; tableau de bord ; Mon profil (Informations, Expertises vérifiées par YIBOLO en 4 étapes, Expériences, Documents, avec « Ajouter ») ; Mes services (consultations ; formations : séminaire, conférence, atelier ; **packs**), disponibilités, paramètres |
+| 6. Demander, réserver, payer | réserver un service, une formation ou un pack (créneau libre, mode d'intervention, paiement) ; demander une consultation en 4 étapes (Besoin, Modalités, Documents, Confirmation) ; « Demandes de prestations » du consultant (accepter un créneau, en proposer un autre, proposer une mission, refuser) ; « Mes consultations » d'une personne, d'une entreprise, d'une école, d'un consultant |
+| 7. Rendez-vous et salle | rendez-vous du client (rejoindre, reporter, annuler) ; agenda du consultant ; salle de consultation |
+| 8. La mission | proposition en 4 étapes (contenu, étapes payées une à une, pièces jointes, envoi) ; le client accepte, demande une modification ou refuse ; livrables (valider, demander des ajustements) ; rendez-vous planifié dans la mission ; **fin de mission** : le consultant la marque terminée, le client confirme puis évalue la prestation |
+| 9. Clients, revenus, réputation, admin | clients et leur dossier, revenus et retrait, factures, avis (et « Répondre »), statistiques ; notifications « Consultations » (consultant et client) ; admin : Consultations (demandes, rendez-vous, missions, paiements, avis), fiche du consultant › Services, Statistiques › Consultation |
+
+Décisions prises dans le canevas (notes des pages) :
+- les **clients** : personne, entreprise, école ou consultant ; chacun a « Mes consultations » dans son compte ou son espace ;
+- les **formations** (séminaire, conférence, atelier ; prix pour le groupe) restent dans les services, à côté des consultations et des packs ; un service est **publié tout de suite** (pas de brouillon) ;
+- **paiement simulé** (MTN Mobile Money, Orange Money, carte) : YIBOLO prélève **10 %** ; annulation gratuite jusqu'à 24 h avant (remboursé) ; une mission se paie **étape par étape** ;
+- la **salle de consultation** est simulée en attendant LiveKit ;
+- la **proposition acceptée tient lieu de convention** : pas de cadrage, de convention ni de signature ;
+- **comparer** 3 consultants au plus ; **devis comparatif** ;
+- l'**avis** d'un client : note globale et commentaire (sans notes par critère), publié après vérification par YIBOLO ;
+- **pas d'assistant IA** ;
+- l'étape « Activité » de l'inscription dit ce qu'il propose (consultations, formations) et son **mode d'intervention** (en ligne, en présentiel, sur site) ; l'application a encore « Disponible pour ».
