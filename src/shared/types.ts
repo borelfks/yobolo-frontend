@@ -535,6 +535,10 @@ export type Expert = {
   prestations?: PrestationConsultant[]
   /** Son mode d'intervention : en ligne, en présentiel, sur site. */
   modes?: ModeIntervention[]
+  /** Paramètres › Encaissement : où YIBOLO lui verse ses gains (Mobile Money). */
+  encaissement?: { moyen: MoyenPaiement; compte: string }
+  /** Paramètres › Préférences : les valeurs proposées quand il crée un service. */
+  preferences?: { duree: number; modes: ModeIntervention[]; factureAuto: boolean }
   /** Langues de travail (liste des langues de l'admin). */
   langues?: string[]
   /** « À propos de moi ». */
@@ -634,7 +638,7 @@ export type ExperienceConsultant = { id: string; expertId: string; poste: string
 /** Une mission réalisée, montrée sur la page publique (onglet « Réalisations »). */
 export type RealisationConsultant = { id: string; expertId: string; titre: string; client: string; secteur: string; annee: string; description: string; resultats: string[] }
 /** Un avis de client sur un consultant (note globale et commentaire), avec sa réponse ; donné à la fin d'un rendez-vous (`rendezVousId`). */
-export type AvisConsultant = { id: string; expertId: string; compteId?: string; rendezVousId?: string; nom: string; avatar: string; note: number; texte: string; service?: string; le: string; reponse?: { texte: string; le: string } }
+export type AvisConsultant = { id: string; expertId: string; compteId?: string; rendezVousId?: string; missionId?: string; nom: string; avatar: string; note: number; texte: string; service?: string; le: string; reponse?: { texte: string; le: string } }
 /** Les disponibilités du consultant (une ligne par consultant, `id` = son identifiant) : jours ouverts (1 = lundi), heures, durée d'un créneau (minutes), délai de réservation et annulation gratuite (heures), jours fermés. */
 export type DisponibiliteConsultant = { id: string; jours: number[]; debut: string; fin: string; pause: boolean; creneau: number; delai: number; annulation: number; fermes: string[] }
 /** Un document ajouté par le consultant après son inscription (diplôme, attestation…), vérifié par YIBOLO. */
@@ -655,7 +659,8 @@ export type DocumentConsultant = {
 
 /** Le client d'un consultant : une personne, une entreprise, une école ou un autre consultant. */
 export type TypeClient = 'personne' | 'entreprise' | 'ecole' | 'consultant'
-export type StatutDemande = 'envoyee' | 'acceptee' | 'refusee'
+/** « Mission proposée » : le consultant a répondu par une proposition de mission (`missionId`). */
+export type StatutDemande = 'envoyee' | 'acceptee' | 'mission' | 'refusee'
 /** Une demande de consultation (« Demander une consultation ») : un besoin décrit, sans paiement ; le consultant accepte un créneau ou refuse. */
 export type DemandeConsultation = {
   id: string
@@ -676,6 +681,7 @@ export type DemandeConsultation = {
   statut: StatutDemande
   motif?: string
   rendezVousId?: string
+  missionId?: string
   le: string
   repondueLe?: string
 }
@@ -699,6 +705,8 @@ export type RendezVous = {
   /** Présentiel : l'adresse du consultant ; sur site : celle du client. */
   adresse?: string
   montant: number
+  /** Un point d'étape d'une mission (rien à payer). */
+  missionId?: string
   statut: StatutRendezVous
   paiementId?: string
   message?: string
@@ -718,7 +726,10 @@ export type PaiementConsultation = {
   clientCompteId: string
   clientNom: string
   expertId: string
-  rendezVousId: string
+  /** Un rendez-vous payé, ou une étape d'une mission (`missionId`, `etapeId`). */
+  rendezVousId?: string
+  missionId?: string
+  etapeId?: string
   libelle: string
   montant: number
   commission: number
@@ -730,7 +741,100 @@ export type PaiementConsultation = {
   rembourseLe?: string
 }
 /** Un message de la salle de consultation (conversation), avec un document partagé éventuel. */
-export type MessageConsultation = { id: string; rendezVousId: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
+/** Un message de la salle de consultation (`rendezVousId`) ou d'une mission (`missionId`), avec un document partagé éventuel. */
+export type MessageConsultation = { id: string; rendezVousId?: string; missionId?: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
+
+/* --- Consultation : la mission, le devis comparatif, les retraits (lots 5 à 7, 2026-12-10) --- */
+
+/**
+ * Une mission : la proposition du consultant (« Proposer une mission », en
+ * réponse à une demande, ou un devis comparatif choisi) ; acceptée, elle tient
+ * lieu de convention. « Proposée » → « Modification demandée » ou « Refusée »,
+ * ou « En cours » (l'étape 1 est payée) → « Fin à confirmer » (le consultant
+ * l'a marquée terminée) → « Terminée » (le client confirme, puis évalue).
+ */
+export type StatutMission = 'proposee' | 'modification' | 'refusee' | 'enCours' | 'aConfirmer' | 'terminee'
+/** Une étape payée à son tour (montant, échéance « 2026-12-20 ») ; payée : `paiementId`. */
+export type EtapeMission = { id: string; titre: string; montant: number; echeance: string; paiementId?: string }
+/** Un livrable déposé par le consultant : à valider, validé, ou des ajustements demandés (motif). */
+export type LivrableMission = { id: string; titre: string; fichier: PieceConsultant; le: string; statut: 'aValider' | 'valide' | 'ajustement'; motif?: string }
+export type Mission = {
+  id: string
+  reference: string
+  clientCompteId: string
+  clientNom: string
+  clientType: TypeClient
+  expertId: string
+  /** La demande (ou la demande de devis) d'où elle vient. */
+  demandeId?: string
+  devisId?: string
+  titre: string
+  contexte: string
+  objectifs: string[]
+  /** Les livrables prévus (la liste de la proposition). */
+  livrables: string[]
+  etapes: EtapeMission[]
+  pieces: PieceConsultant[]
+  /** Les livrables déposés. */
+  livres: LivrableMission[]
+  statut: StatutMission
+  /** Ce que le client veut changer (cases cochées, détail, date souhaitée). */
+  modification?: { points: string[]; detail: string; souhaitee?: string; le: string }
+  /** Le motif du refus du client (une des raisons proposées) et sa précision. */
+  refus?: { motif: string; detail?: string }
+  /** Le message du consultant quand il marque la mission terminée. */
+  messageFin?: string
+  avisId?: string
+  /** Envoi (ou nouvelle version) de la proposition. */
+  le: string
+  accepteeLe?: string
+  termineeLe?: string
+  confirmeeLe?: string
+}
+
+/**
+ * Une demande de devis comparatif (référence « DVC-… ») : la même demande à
+ * 3 consultants au plus ; chacun répond par un devis ; le client en choisit un
+ * (il tient lieu de convention : une mission commence) et les autres sont prévenus.
+ */
+export type DemandeDevis = {
+  id: string
+  reference: string
+  clientCompteId: string
+  clientNom: string
+  clientType: TypeClient
+  titre: string
+  domaine: string
+  prestation: string
+  besoin: string
+  /** Délai souhaité (clé de `DELAIS_DEVIS`) et budget estimatif (clé de `BUDGETS_DEVIS`). */
+  delai: string
+  budget?: string
+  mode: ModeIntervention
+  pieces: PieceConsultant[]
+  expertIds: string[]
+  statut: 'ouverte' | 'choisie'
+  choisi?: string
+  missionId?: string
+  le: string
+}
+/** Le devis d'un consultant pour une demande de devis comparatif. */
+export type DevisConsultant = {
+  id: string
+  demandeDevisId: string
+  expertId: string
+  statut: 'aEnvoyer' | 'envoye' | 'refuse' | 'retenu' | 'nonRetenu'
+  montant?: number
+  /** Délai de réalisation, en semaines. */
+  semaines?: number
+  livrables: string[]
+  modes: ModeIntervention[]
+  message?: string
+  envoyeLe?: string
+  le: string
+}
+/** Un retrait des gains d'un consultant (simulé) vers son Mobile Money. */
+export type RetraitConsultant = { id: string; expertId: string; montant: number; moyen: MoyenPaiement; compte: string; le: string }
 
 /** Une publication du fil : écrite par un expert (table `experts`) ou par un compte (table `comptes`). */
 export type Publication = {

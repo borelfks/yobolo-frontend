@@ -27,23 +27,22 @@ export function TuileSalle({ nom, photo, sousTitre, muet, grande }: { nom: strin
   )
 }
 
-/** La conversation de la salle (gardée avec le rendez-vous) et les documents partagés. */
-export function ConversationSalle({ r, moi, nomMoi }: { r: RendezVous; moi: Compte; nomMoi: string }) {
+/** Une conversation et ses documents partagés, gardés avec le rendez-vous (salle) ou la mission. `ouvert` : on peut encore écrire. */
+export function Conversation({ fil, ouvert, moi, nomMoi }: { fil: { rendezVousId: string } | { missionId: string }; ouvert: boolean; moi: Compte; nomMoi: string }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'salle' })
   const { t: tc } = useTranslation()
   const messages = useCollection('messagesConsultation')
-    .filter((m) => m.rendezVousId === r.id)
+    .filter((m) => ('missionId' in fil ? m.missionId === fil.missionId : m.rendezVousId === fil.rendezVousId))
     .sort((a, b) => a.le.localeCompare(b.le))
   const [texte, setTexte] = useState('')
   const [envoi, setEnvoi] = useState(false)
-  const ouvert = r.statut === 'confirme'
   const envoyer = async (piece?: File) => {
     if (!piece && !texte.trim()) return
     if (piece && piece.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('tropLourd'))
     setEnvoi(true)
     try {
       const joint = piece ? await joindreFichier(piece) : undefined
-      await data.create('messagesConsultation', { rendezVousId: r.id, auteurCompteId: moi.id, auteurNom: nomMoi, texte: piece ? '' : texte.trim(), piece: joint && piece ? { nom: piece.name, fichierId: joint.id } : undefined, le: new Date().toISOString() }, 'msg')
+      await data.create('messagesConsultation', { ...fil, auteurCompteId: moi.id, auteurNom: nomMoi, texte: piece ? '' : texte.trim(), piece: joint && piece ? { nom: piece.name, fichierId: joint.id } : undefined, le: new Date().toISOString() }, 'msg')
       if (!piece) setTexte('')
     } catch (e) {
       console.error(e)

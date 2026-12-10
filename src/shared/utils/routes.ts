@@ -37,6 +37,10 @@ export const ROUTES = {
   salle: (rendezVous: string) => `/consultation/salle/${encodeURIComponent(rendezVous)}`,
   /** « Mes consultations » d'une personne ou d'un consultant (comme client) : demandes, rendez-vous, paiements. */
   mesConsultations: '/mes-consultations',
+  /** Comparer des consultants (3 au plus), côte à côte. */
+  comparer: (ids: string[] = []) => `/consultation/comparer${ids.length ? `?ids=${ids.map(encodeURIComponent).join(',')}` : ''}`,
+  /** Demander un devis comparatif : la même demande à 3 consultants au plus. */
+  devisComparatif: (ids: string[] = []) => `/consultation/devis${ids.length ? `?ids=${ids.map(encodeURIComponent).join(',')}` : ''}`,
   /** L'univers Emploi : la liste des offres pour une personne (l'espace entreprise pour une entreprise). */
   emploi: '/emploi',
   /** La fiche d'une offre d'emploi, avec son onglet (« profil » : Profil recherché). */
@@ -158,6 +162,21 @@ export const ROUTES = {
     agenda: (tab?: string) => withTab('/pro/consultant/agenda', tab),
     rendezVous: (id: string) => `/pro/consultant/agenda/rendez-vous/${encodeURIComponent(id)}`,
     salle: '/pro/consultant/salle',
+    /** Les missions, une mission, la proposition (en réponse à une demande, ou une nouvelle version). */
+    missions: '/pro/consultant/missions',
+    mission: (id: string) => `/pro/consultant/missions/${encodeURIComponent(id)}`,
+    proposition: (demande: string) => `/pro/consultant/demandes/${encodeURIComponent(demande)}/proposition`,
+    nouvelleVersion: (mission: string) => `/pro/consultant/missions/${encodeURIComponent(mission)}/proposition`,
+    /** Une demande de devis comparatif reçue. */
+    devis: (id: string) => `/pro/consultant/devis/${encodeURIComponent(id)}`,
+    clients: '/pro/consultant/clients',
+    client: (compte: string) => `/pro/consultant/clients/${encodeURIComponent(compte)}`,
+    revenus: '/pro/consultant/revenus',
+    facture: (paiement: string) => `/pro/consultant/revenus/facture/${encodeURIComponent(paiement)}`,
+    avis: '/pro/consultant/avis',
+    statistiques: '/pro/consultant/statistiques',
+    /** Paramètres (« notifications », « encaissement », « preferences »). */
+    parametres: (tab?: string) => withTab('/pro/consultant/parametres', tab),
   },
 } as const
 
@@ -221,6 +240,8 @@ export const ROUTE_PATTERNS = {
   reserver: 'consultation/consultants/$id/reserver',
   demander: 'consultation/consultants/$id/demander',
   salle: 'consultation/salle/$id',
+  comparer: 'consultation/comparer',
+  devisComparatif: 'consultation/devis',
   mesConsultations: 'mes-consultations/{-$tab}',
   mesConsultationsDetail: 'mes-consultations/$tab/$id',
   /** Les consultations d'une école ou d'une entreprise, dans son espace. */
@@ -239,5 +260,17 @@ export const ROUTE_PATTERNS = {
     agenda: 'agenda/{-$tab}',
     rendezVous: 'agenda/rendez-vous/$id',
     salle: 'salle',
+    missions: 'missions',
+    mission: 'missions/$id',
+    proposition: 'demandes/$id/proposition',
+    nouvelleVersion: 'missions/$id/proposition',
+    devis: 'devis/$id',
+    clients: 'clients',
+    client: 'clients/$id',
+    revenus: 'revenus',
+    facture: 'revenus/facture/$id',
+    avis: 'avis',
+    statistiques: 'statistiques',
+    parametres: 'parametres/{-$tab}',
   },
 } as const

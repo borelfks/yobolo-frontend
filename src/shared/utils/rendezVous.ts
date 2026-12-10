@@ -16,17 +16,18 @@ import { ROUTES } from '@/shared/utils/routes'
  * données). Un seul code pour le site, l'espace du consultant et l'admin.
  */
 
-const fr = () => i18next.getFixedT('fr', 'common', 'consultation.notif')
+/** Les textes des notifications, en français comme les données. */
+export const fr = () => i18next.getFixedT('fr', 'common', 'consultation.notif')
 
 /** Prévient un compte : une école dans son espace pro, les autres dans « Mes notifications ». */
-async function prevenir(compteId: string, titre: string, texte: string, vers: string) {
+export async function prevenir(compteId: string, titre: string, texte: string, vers: string) {
   const compte = (await data.list('comptes')).find((c) => c.id === compteId)
   if (!compte) return
   if (compte.ecoleId) await notifierEcole(compte.ecoleId, { type: 'consultation', titre, texte, date: dateDesDonnees() })
   else await notifier(compte.id, { type: 'consultation', titre, texte, quand: horodatage(), vers })
 }
 /** Le compte d'un consultant. */
-const compteDuConsultant = async (expertId: string) => (await data.list('comptes')).find((c) => c.consultantId === expertId)
+export const compteDuConsultant = async (expertId: string) => (await data.list('comptes')).find((c) => c.consultantId === expertId)
 /** Où un client retrouve ses consultations (une école ou une entreprise : dans son espace). */
 export const mesConsultationsDe = (c: Pick<Compte, 'role' | 'ecoleId'>, tab?: string, id?: string) => {
   const base = c.role === 'entreprise' ? ROUTES.entreprise.consultations : c.ecoleId ? ROUTES.pro.consultations : ROUTES.mesConsultations
@@ -131,10 +132,12 @@ export async function terminer(r: RendezVous, notes?: string) {
   if (client) await prevenir(client.id, fr()('termineTitre'), fr()('termineTexte', { titre: r.titre }), mesConsultationsDe(client, 'rendez-vous', r.id))
 }
 
-/** L'avis du client après un rendez-vous terminé (note globale et commentaire) ; le consultant est prévenu. */
-export async function donnerAvis(r: RendezVous, auteur: { compteId: string; nom: string; avatar?: string }, note: number, texte: string) {
-  const avis = await data.create('avisConsultants', { expertId: r.expertId, compteId: auteur.compteId, rendezVousId: r.id, nom: auteur.nom, avatar: auteur.avatar ?? '', note, texte: texte.trim(), service: r.titre, le: new Date().toISOString() }, 'avc')
-  await data.update('rendezVous', r.id, { avisId: avis.id })
+/** L'avis du client après un rendez-vous terminé ou une mission terminée (`mission`) (note globale et commentaire) ; le consultant est prévenu. */
+export async function donnerAvis(r: Pick<RendezVous, 'id' | 'expertId' | 'titre'> & { mission?: boolean }, auteur: { compteId: string; nom: string; avatar?: string }, note: number, texte: string) {
+  const lien = r.mission ? { missionId: r.id } : { rendezVousId: r.id }
+  const avis = await data.create('avisConsultants', { expertId: r.expertId, compteId: auteur.compteId, ...lien, nom: auteur.nom, avatar: auteur.avatar ?? '', note, texte: texte.trim(), service: r.titre, le: new Date().toISOString() }, 'avc')
+  if (r.mission) await data.update('missions', r.id, { avisId: avis.id })
+  else await data.update('rendezVous', r.id, { avisId: avis.id })
   const consultant = await compteDuConsultant(r.expertId)
   if (consultant) await prevenir(consultant.id, fr()('avisTitre'), fr()('avisTexte', { client: auteur.nom, note }), ROUTES.consultant(r.expertId, 'avis'))
 }

@@ -113,6 +113,7 @@ export const consultantNav: ProNavItem[] = [
     ],
   },
   { labelKey: 'consultant.nav.demandes', to: ROUTES.espaceConsultant.demandes, icon: Inbox },
+  { labelKey: 'consultant.nav.missions', to: ROUTES.espaceConsultant.missions, icon: Briefcase },
   { labelKey: 'consultant.nav.agenda', to: ROUTES.espaceConsultant.agenda(), icon: CalendarDays },
   { labelKey: 'consultant.nav.salle', to: ROUTES.espaceConsultant.salle, icon: Video },
   { labelKey: 'consultant.nav.disponibilites', to: ROUTES.espaceConsultant.disponibilites, icon: CalendarClock },

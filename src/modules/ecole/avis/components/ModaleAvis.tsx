@@ -37,7 +37,7 @@ function SaisieEtoiles({ valeur, onChange, grande, libelle }: { valeur: number; 
  * moins. L'avis est enregistré : la note et le nombre d'avis, calculés,
  * suivent ; l'établissement est prévenu.
  */
-export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendezVous }: { genre: 'etablissement' | 'auto-ecole' | 'talent' | 'consultant'; id: string; nom: string; open: boolean; onClose: () => void; /** L'entreprise qui donne son avis sur un talent. */ entrepriseId?: string; /** Le rendez-vous terminé noté (avis sur un consultant). */ rendezVous?: RendezVous }) {
+export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendezVous }: { genre: 'etablissement' | 'auto-ecole' | 'talent' | 'consultant'; id: string; nom: string; open: boolean; onClose: () => void; /** L'entreprise qui donne son avis sur un talent. */ entrepriseId?: string; /** Le rendez-vous terminé, ou la mission terminée (`mission`), noté (avis sur un consultant). */ rendezVous?: Pick<RendezVous, 'id' | 'expertId' | 'titre'> & { mission?: boolean } }) {
   const { t } = useTranslation('reviews')
   const { account } = useSession()
   const ae = genre === 'auto-ecole'

@@ -149,7 +149,8 @@
       "disponibilites": "My availability",
       "demandes": "Service requests",
       "agenda": "Diary",
-      "salle": "Consultation room"
+      "salle": "Consultation room",
+      "missions": "Assignments"
     }
   }
 }

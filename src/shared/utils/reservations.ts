@@ -23,7 +23,7 @@ export const MOYENS_PAIEMENT: readonly MoyenPaiement[] = ['mtn', 'orange', 'cart
 export const JOURS_RESERVABLES = 21
 
 /** Une référence lisible (« RDV-2026-4821 »). */
-export const reference = (prefixe: 'RDV' | 'YB' | 'DEM') => `${prefixe}-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`
+export const reference = (prefixe: 'RDV' | 'YB' | 'DEM' | 'MIS' | 'DVC') => `${prefixe}-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`
 
 /** Le type de client d'un compte. */
 export const typeClientDe = (c: Pick<Compte, 'role'>): TypeClient => (c.role === 'entreprise' ? 'entreprise' : c.role === 'consultant' ? 'consultant' : c.role === 'utilisateur' ? 'personne' : 'ecole')
@@ -79,7 +79,7 @@ export function compteMasque(moyen: MoyenPaiement, valeur: string) {
 
 /** La couleur du badge d'un rendez-vous, d'une demande, d'un paiement. */
 export const TON_RDV = { aPayer: 'amber', confirme: 'blue', termine: 'green', annule: 'gray' } as const satisfies Record<StatutRendezVous, string>
-export const TON_DEMANDE = { envoyee: 'blue', acceptee: 'green', refusee: 'gray' } as const satisfies Record<StatutDemande, string>
+export const TON_DEMANDE = { envoyee: 'blue', acceptee: 'green', mission: 'violet', refusee: 'gray' } as const satisfies Record<StatutDemande, string>
 export const TON_PAIEMENT = { paye: 'green', rembourse: 'gray' } as const satisfies Record<PaiementConsultation['statut'], string>
 
 /** « 12 décembre 2026, 10:00 » : la date et l'heure d'un rendez-vous, dans la langue choisie. */
@@ -100,3 +100,7 @@ export function disponibiliteDe(dispo: DisponibiliteConsultant | undefined, rend
   if (isSameWeek(premier, addDays(maintenant, 7), { weekStartsOn: 1 })) return 'semaineProchaine'
   return undefined
 }
+
+/** Le délai souhaité et le budget estimatif d'une demande de devis comparatif. */
+export const DELAIS_DEVIS = ['semaine1', 'semaines2', 'semaines4', 'mois2', 'plus'] as const
+export const BUDGETS_DEVIS = ['moins200', 'de200a500', 'de500a1000', 'plus1000'] as const

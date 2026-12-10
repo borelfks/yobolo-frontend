@@ -294,7 +294,8 @@
       "titre": "Pay for the appointment",
       "annuler": "Cancel",
       "payer": "Pay {{montant}}",
-      "fait": "Payment received: your appointment is confirmed."
+      "fait": "Payment received: your appointment is confirmed.",
+      "accord": "Tick the box to continue."
     },
     "reporter": {
       "titre": "Reschedule the appointment",
@@ -326,7 +327,8 @@
     "puces": {
       "rendez-vous": "Appointments ({{count}})",
       "demandes": "Requests ({{count}})",
-      "paiements": "Payments ({{count}})"
+      "paiements": "Payments ({{count}})",
+      "missions": "Assignments ({{count}})"
     },
     "aVenir_one": "Upcoming ({{count}})",
     "aVenir_other": "Upcoming ({{count}})",
@@ -351,7 +353,9 @@
       "demandes": "No requests",
       "demandesTexte": "Describe your need to a consultant: they accept a slot or decline.",
       "paiements": "No payments",
-      "paiementsTexte": "Your appointment payments will appear here."
+      "paiementsTexte": "Your appointment payments will appear here.",
+      "missions": "No assignments",
+      "missionsTexte": "When a consultant proposes an assignment, it appears here."
     },
     "astuce": {
       "titre": "Good to know:",
@@ -395,7 +399,19 @@
       "rembourse": "Refunded on {{quand}}",
       "total": "Total amount",
       "mention": "Simulated payment: no money was taken. Receipt issued by YIBOLO."
-    }
+    },
+    "retourMissions": "My assignments",
+    "voirMission": "View the assignment",
+    "devisComparatif": "Comparative quote",
+    "devisChoisi": "Quote chosen",
+    "devisOuvert": "In progress",
+    "devisConsultants_one": "Sent to {{count}} consultant",
+    "devisConsultants_other": "Sent to {{count}} consultants",
+    "comparerDevis": "Compare the quotes",
+    "devisDemande": "Comparative quote request · {{reference}}",
+    "devisDelai": "Preferred timeframe",
+    "etapesPayees_one": "{{count}} of {{total}} stage paid",
+    "etapesPayees_other": "{{count}} of {{total}} stages paid"
   },
   "salle": {
     "titre": "Consultation room",
@@ -444,6 +460,181 @@
       "texteConsultant": "The appointment with {{nom}} has ended. The client is invited to give a review.",
       "merci": "Thank you for your review.",
       "avis": "Give my review"
+    }
+  },
+  "mission": {
+    "suivi": {
+      "titre": "Tracking my request",
+      "etude": "Review",
+      "proposition": "Proposal",
+      "validation": "Approval",
+      "paiement": "Payment",
+      "realisation": "Delivery and follow-up"
+    },
+    "avec": "Assignment with {{consultant}}",
+    "objectifs": "Objectives",
+    "livrablesPrevus": "Planned deliverables",
+    "echeance": "Due: {{date}}",
+    "total": "Assignment total",
+    "depose": "{{fichier}} · submitted on {{date}}",
+    "motifAjustement": "Changes requested: {{motif}}",
+    "ouvrir": "Open",
+    "aucunPaiement": "No payments yet.",
+    "dontYibolo": "of which {{montant}} for YIBOLO",
+    "laProposition": "The proposal",
+    "laMission": "The assignment",
+    "etapesTitre": "Stages and payments · {{montant}}",
+    "livrablesTitre": "Deliverables",
+    "aucunLivrable": "No deliverables submitted yet.",
+    "paiementsTitre": "Assignment payments",
+    "pieces": "Attachments",
+    "messages": "Messages",
+    "etat": {
+      "proposee": "{{consultant}} sent you a proposal on {{date}}. Once accepted, it serves as the agreement.",
+      "modification": "You asked for a change: {{consultant}} is preparing a new version.",
+      "refusee": "You declined this proposal. Reason: {{motif}}",
+      "enCours": "The assignment is in progress: pay each stage in turn and review the submitted deliverables.",
+      "aConfirmer": "{{consultant}} has finished the assignment: every stage is paid and every deliverable approved. Confirm the end, then give your review.",
+      "terminee": "Assignment finished on {{date}}. Give your review to help other clients.",
+      "termineeAvis": "Assignment finished. Thank you for your review."
+    },
+    "actions": {
+      "accepter": "Accept the proposal",
+      "modifier": "Ask for a change",
+      "refuser": "Decline",
+      "confirmer": "Confirm the end of the assignment",
+      "signaler": "Report a problem",
+      "evaluer": "Review the service",
+      "payerEtape": "Pay this stage",
+      "examiner": "Review"
+    },
+    "accepter": {
+      "titre": "Accept the proposal",
+      "sousTitre": "The assignment starts; stage 1 ({{montant}}) is paid now, the next ones in turn.",
+      "total": "Total amount",
+      "maintenant": "Stage 1 (deposit), now",
+      "ensuite": "Then",
+      "etapes_one": "{{count}} stage, paid in turn",
+      "etapes_other": "{{count}} stages, paid in turn",
+      "accord": "I accept the proposal: it serves as the assignment agreement between the consultant and me.",
+      "bouton": "Accept and pay {{montant}}",
+      "fait": "Proposal accepted: the assignment starts."
+    },
+    "payer": {
+      "titre": "Pay the stage",
+      "fait": "Stage paid: the consultant has been told."
+    },
+    "modifier": {
+      "titre": "Ask for a change",
+      "sousTitre": "Tell the consultant what to change; they will send you a new version.",
+      "points": {
+        "titre": "Changes wanted",
+        "tarif": "Adjust the price / financial proposal",
+        "delai": "Change the timeframe",
+        "contenu": "Complete or clarify the content (scope, deliverables, methods…)",
+        "autre": "Other changes (please specify)"
+      },
+      "detail": "Details of your request",
+      "date": "New version wanted by",
+      "annuler": "Cancel",
+      "envoyer": "Send the change request",
+      "erreurPoints": "Tick at least one change.",
+      "erreurDetail": "Describe your request (at least 10 characters).",
+      "fait": "Change request sent."
+    },
+    "refuser": {
+      "titre": "Decline the proposal?",
+      "sousTitre": "The consultant is told; the request is closed.",
+      "motif": "Reason",
+      "motifs": {
+        "budget": "The price does not fit my budget",
+        "delai": "The timeframe does not suit me",
+        "besoin": "The proposal does not fully meet my need",
+        "comparer": "I want to compare with other consultants",
+        "autre": "Other reason"
+      },
+      "detail": "Details",
+      "retour": "Back",
+      "confirmer": "Confirm the refusal",
+      "erreurMotif": "Choose a reason.",
+      "erreurDetail": "Give details (at least 5 characters).",
+      "fait": "Proposal declined: the consultant has been told."
+    },
+    "examiner": {
+      "sousTitre": "Open the document, then approve it or ask for changes.",
+      "ouvrir": "Open",
+      "decision": "Your decision",
+      "valider": "Approve the deliverable: it meets the brief",
+      "ajuster": "Ask for changes: corrections, additions or clarifications",
+      "motif": "What needs changing",
+      "erreurMotif": "Describe the changes (at least 10 characters).",
+      "annuler": "Cancel",
+      "boutonValider": "Approve the deliverable",
+      "boutonAjuster": "Send the change request",
+      "valide": "Deliverable approved: the consultant has been told.",
+      "ajustementEnvoye": "Change request sent."
+    },
+    "confirmer": {
+      "titre": "Confirm the end of the assignment",
+      "sousTitre": "The assignment is closed; you keep its deliverables on this page.",
+      "etapes": "Stages paid",
+      "livrables": "Deliverables approved",
+      "surTotal": "{{n}} of {{total}} · {{montant}}",
+      "sur": "{{n}} of {{total}}",
+      "message": "Consultant’s message",
+      "accord": "I confirm the assignment is finished and the deliverables meet the brief.",
+      "probleme": "A problem? “Report a problem” tells YIBOLO, which helps you sort it out with the consultant.",
+      "retour": "Back",
+      "bouton": "Confirm and review",
+      "erreur": "Tick the box to confirm.",
+      "fait": "Assignment finished: thank you!"
+    }
+  },
+  "devis": {
+    "etapes": {
+      "demande": "Your request",
+      "consultants": "Consultants",
+      "envoi": "Send",
+      "comparer": "Compare quotes"
+    },
+    "semaines_one": "{{count}} week",
+    "semaines_other": "{{count}} weeks",
+    "delai_one": "Timeframe: {{count}} week",
+    "delai_other": "Timeframe: {{count}} weeks",
+    "recuLe": "Received {{quand}}",
+    "voirProfil": "View profile",
+    "comparer": {
+      "titre": "Compare the quotes",
+      "reference": "Reference {{reference}}",
+      "choisi": "You chose a quote: the assignment has started.",
+      "moinsCher": "Cheapest",
+      "ecart": "Price gap",
+      "plusRapide": "Fastest",
+      "leMoinsCher": "Cheapest",
+      "choisir": "Choose this quote",
+      "voirMission": "View the assignment",
+      "attente": "Waiting for the quote",
+      "attenteTexte": "The consultant has not replied yet. You can choose another quote without waiting.",
+      "decline": "Declined",
+      "declineTexte": "The consultant will not quote for this request.",
+      "relancer": "Remind the consultant",
+      "relance": "{{consultant}} has been reminded.",
+      "info": "By choosing a quote you accept that consultant’s proposal: it serves as the agreement; you pay the deposit and the assignment starts. The other consultants are told their quote was not selected.",
+      "recus_one": "{{count}} of {{total}} quote received. Choose the one that suits you: the assignment starts with that consultant.",
+      "recus_other": "{{count}} of {{total}} quotes received. Choose the one that suits you: the assignment starts with that consultant."
+    },
+    "choix": {
+      "titre": "Choose {{consultant}}’s quote?",
+      "sousTitre": "It serves as the agreement: you pay the first stage and the assignment starts.",
+      "montant": "Quote amount",
+      "delai": "Timeframe",
+      "acompte": "Stage 1 (deposit, 50%), now",
+      "solde": "Stage 2, on delivery",
+      "accord": "I accept {{consultant}}’s quote: it serves as the assignment agreement.",
+      "autres_one": "The other consultant is told their quote was not selected.",
+      "autres_other": "The {{count}} other consultants are told their quote was not selected.",
+      "bouton": "Choose and pay {{montant}}",
+      "fait": "Quote chosen: the assignment starts."
     }
   }
 }

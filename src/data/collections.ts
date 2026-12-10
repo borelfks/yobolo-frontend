@@ -75,6 +75,10 @@ import type {
   RendezVous,
   PaiementConsultation,
   MessageConsultation,
+  Mission,
+  DemandeDevis,
+  DevisConsultant,
+  RetraitConsultant,
 } from '@/shared/types'
 
 /**
@@ -131,6 +135,10 @@ export type Collections = {
   rendezVous: RendezVous
   paiementsConsultation: PaiementConsultation
   messagesConsultation: MessageConsultation
+  missions: Mission
+  demandesDevis: DemandeDevis
+  devisConsultant: DevisConsultant
+  retraits: RetraitConsultant
   publications: Publication
   enregistrements: Enregistrement
   jaimes: Jaime
@@ -214,6 +222,10 @@ export const COLLECTIONS = [
   'rendezVous',
   'paiementsConsultation',
   'messagesConsultation',
+  'missions',
+  'demandesDevis',
+  'devisConsultant',
+  'retraits',
   'publications',
   'enregistrements',
   'jaimes',

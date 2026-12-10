@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { CalendarDays, Clock, CreditCard, Hash, MapPin, Video, Wallet } from 'lucide-react'
@@ -10,10 +10,10 @@ import { useTextesService } from '@/modules/consultation/consultants/hooks/useTe
 import { erreursPaiement, numeroDuPaiement, SAISIE_VIDE, type SaisiePaiement } from '@/modules/consultation/consultants/paiementClient'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Fait } from '@/shared/blocs/Fiche'
-import { Champ, Encadre } from '@/shared/blocs/Formulaire'
+import { CaseACocher, Champ, Encadre } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { PaiementConsultation, RendezVous } from '@/shared/types'
+import type { MoyenPaiement, PaiementConsultation, RendezVous } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
 import { annuler, payer, reporter } from '@/shared/utils/rendezVous'
@@ -47,13 +47,17 @@ export function FaitsRendezVous({ r, paiement }: { r: RendezVous; paiement?: Pai
   )
 }
 
-/** Payer un rendez-vous accepté par le consultant (« À payer ») : le moyen, puis le paiement simulé. */
-export function FenetrePayer({ r, ouverte, onFermer }: { r: RendezVous; ouverte: boolean; onFermer: () => void }) {
+/**
+ * La fenêtre d'un paiement simulé (un rendez-vous, une étape de mission, l'acompte
+ * d'un devis) : le moyen, le numéro ou la carte ; `details` au-dessus (montant,
+ * étapes) ; `accord` : une case à cocher obligatoire (« J’accepte la proposition… »).
+ */
+export function FenetrePaiement({ titre, sousTitre, montant, details, accord, libelleBouton, ouverte, onFermer, onPayer }: { titre: string; sousTitre?: string; montant: number; details?: ReactNode; accord?: string; libelleBouton?: string; ouverte: boolean; onFermer: () => void; onPayer: (moyen: MoyenPaiement, numero: string) => Promise<void> }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'rdv.payer' })
   const { t: tr } = useTranslation('consultation')
   const { t: tc } = useTranslation()
-  const { account } = useSession()
   const [saisie, setSaisie] = useState<SaisiePaiement>(SAISIE_VIDE)
+  const [coche, setCoche] = useState(false)
   const [essai, setEssai] = useState(false)
   const [envoi, setEnvoi] = useState(false)
   const [maintenant] = useState(() => new Date())
@@ -61,11 +65,10 @@ export function FenetrePayer({ r, ouverte, onFermer }: { r: RendezVous; ouverte:
   const montrees = essai ? Object.fromEntries(Object.entries(erreurs).map(([k, v]) => [k, tr(`paiement.erreurs.${v}`)])) : {}
   const envoyer = async () => {
     setEssai(true)
-    if (!account || Object.keys(erreurs).length > 0) return
+    if (Object.keys(erreurs).length > 0 || (accord && !coche)) return void (accord && !coche && toast.error(t('accord')))
     setEnvoi(true)
     try {
-      await payer(r, saisie.moyen, numeroDuPaiement(saisie), account)
-      toast.success(t('fait'))
+      await onPayer(saisie.moyen, numeroDuPaiement(saisie))
       onFermer()
     } catch (e) {
       console.error(e)
@@ -78,8 +81,8 @@ export function FenetrePayer({ r, ouverte, onFermer }: { r: RendezVous; ouverte:
     <Fenetre
       ouverte={ouverte}
       onFermer={onFermer}
-      titre={t('titre')}
-      sousTitre={`${r.titre} · ${dateEtHeure(r.quand)}`}
+      titre={titre}
+      sousTitre={sousTitre}
       pleinEcranMobile
       pied={
         <>
@@ -87,13 +90,35 @@ export function FenetrePayer({ r, ouverte, onFermer }: { r: RendezVous; ouverte:
             {t('annuler')}
           </Button>
           <Button loading={envoi} onClick={() => void envoyer()}>
-            {t('payer', { montant: fcfa(r.montant) })}
+            {libelleBouton ?? t('payer', { montant: fcfa(montant) })}
           </Button>
         </>
       }
     >
+      {details}
       <ChampsPaiement valeur={saisie} onChange={setSaisie} erreurs={montrees} />
+      {accord && <CaseACocher label={accord} checked={coche} onCheckedChange={(v) => setCoche(v === true)} />}
     </Fenetre>
+  )
+}
+
+/** Payer un rendez-vous accepté par le consultant (« À payer ») : le moyen, puis le paiement simulé. */
+export function FenetrePayer({ r, ouverte, onFermer }: { r: RendezVous; ouverte: boolean; onFermer: () => void }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'rdv.payer' })
+  const { account } = useSession()
+  return (
+    <FenetrePaiement
+      titre={t('titre')}
+      sousTitre={`${r.titre} · ${dateEtHeure(r.quand)}`}
+      montant={r.montant}
+      ouverte={ouverte}
+      onFermer={onFermer}
+      onPayer={async (moyen, numero) => {
+        if (!account) return
+        await payer(r, moyen, numero, account)
+        toast.success(t('fait'))
+      }}
+    />
   )
 }
 

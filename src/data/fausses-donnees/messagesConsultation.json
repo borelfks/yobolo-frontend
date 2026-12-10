@@ -1,4 +1,9 @@
 [
   {"id":"msg-1","rendezVousId":"rdv-jean-passe","auteurCompteId":"compte-tchana","auteurNom":"Alain Tchana","texte":"Bonjour Jean, pouvez-vous partager votre dernier bilan ?","le":"J-8 10:02"},
-  {"id":"msg-2","rendezVousId":"rdv-jean-passe","auteurCompteId":"compte-jean-dupont","auteurNom":"Jean Dupont","texte":"Le voici.","piece":{"nom":"Bilan-2025.pdf"},"le":"J-8 10:04"}
+  {"id":"msg-2","rendezVousId":"rdv-jean-passe","auteurCompteId":"compte-jean-dupont","auteurNom":"Jean Dupont","texte":"Le voici.","piece":{"nom":"Bilan-2025.pdf"},"le":"J-8 10:04"},
+  {"id":"msg-m1","missionId":"mis-scd","auteurCompteId":"compte-scd","auteurNom":"Société Camerounaise de Distribution","texte":"Bonjour, pouvez-vous commencer avant la fin du mois ?","le":"J-4 09:10"},
+  {"id":"msg-m2","missionId":"mis-scd","auteurCompteId":"compte-tchana","auteurNom":"Alain Tchana","texte":"Oui, je vous envoie une proposition en trois étapes avec une réunion de cadrage.","le":"J-4 10:02"},
+  {"id":"msg-m3","missionId":"mis-jean","auteurCompteId":"compte-tchana","auteurNom":"Alain Tchana","texte":"J’ai déposé le dossier d’immatriculation : merci de le vérifier avant mon passage au CFCE.","le":"J-1 18:00"},
+  {"id":"msg-m4","missionId":"mis-jean","auteurCompteId":"compte-jean-dupont","auteurNom":"Jean Dupont","texte":"Merci, je le lis ce soir. Faut-il la signature de mon frère ?","le":"J-1 19:12"},
+  {"id":"msg-m5","missionId":"mis-jean","auteurCompteId":"compte-tchana","auteurNom":"Alain Tchana","texte":"Oui, les deux associés signent la page 4.","le":"J-0 08:30"}
 ]

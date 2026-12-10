@@ -6,6 +6,8 @@ import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { FaitsRendezVous, FenetreAnnuler, FenetrePayer, FenetreReporter } from '@/modules/consultation/consultants/components/mes/BlocsRendezVous'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
+import { ComparaisonDevis } from '@/modules/consultation/consultants/components/devis/ComparaisonDevis'
+import { DetailMission, ListeMissions } from '@/modules/consultation/consultants/components/mes/MissionsClient'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
 import { BadgeDemande, BadgePaiement, BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
 import { AstuceCompte, CarteCompte, EnTeteCompte, LigneCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
@@ -17,7 +19,7 @@ import { RangeePiece } from '@/shared/blocs/RangeePiece'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import type { Compte, DemandeConsultation, Expert, PaiementConsultation, RendezVous } from '@/shared/types'
+import type { Compte, DemandeConsultation, DemandeDevis, Expert, Mission, PaiementConsultation, RendezVous } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
@@ -25,8 +27,8 @@ import { mesConsultationsDe } from '@/shared/utils/rendezVous'
 import { dateEtHeure, occupe } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
-type Onglet = 'rendez-vous' | 'demandes' | 'paiements'
-const ONGLETS: Onglet[] = ['rendez-vous', 'demandes', 'paiements']
+type Onglet = 'rendez-vous' | 'demandes' | 'missions' | 'paiements'
+const ONGLETS: Onglet[] = ['rendez-vous', 'demandes', 'missions', 'paiements']
 type FenetreOuverte = { genre: 'payer' | 'reporter' | 'annuler' | 'avis'; r: RendezVous } | null
 
 /**
@@ -42,21 +44,32 @@ export function ConsultationsClient() {
   const rendezVous = useCollection('rendezVous').filter((r) => r.clientCompteId === account?.id)
   const demandes = useCollection('demandesConsultation').filter((d) => d.clientCompteId === account?.id)
   const paiements = useCollection('paiementsConsultation').filter((p) => p.clientCompteId === account?.id)
+  const missions = useCollection('missions').filter((m) => m.clientCompteId === account?.id)
+  const devis = useCollection('demandesDevis').filter((d) => d.clientCompteId === account?.id)
   if (!account) return null
   if (id && tab === 'recu') {
     const p = paiements.find((x) => x.id === id)
     return p ? <RecuPaiement p={p} compte={account} /> : <MessagePage type="404" />
+  }
+  // Une demande de devis comparatif (pas un onglet : elle est rangée dans « Demandes »).
+  if (id && tab === 'devis') {
+    const dd = devis.find((x) => x.id === id)
+    return dd ? <DetailDevis dd={dd} compte={account} /> : <MessagePage type="404" />
   }
   const onglet: Onglet = ONGLETS.find((o) => o === tab) ?? 'rendez-vous'
   if (id && onglet === 'rendez-vous') {
     const r = rendezVous.find((x) => x.id === id)
     return r ? <DetailRendezVous r={r} compte={account} /> : <MessagePage type="404" />
   }
+  if (id && tab === 'missions') {
+    const m = missions.find((x) => x.id === id)
+    return m ? <DetailMission m={m} compte={account} /> : <MessagePage type="404" />
+  }
   if (id && onglet === 'demandes') {
     const d = demandes.find((x) => x.id === id)
     return d ? <DetailDemande d={d} compte={account} /> : <MessagePage type="404" />
   }
-  return <Listes onglet={onglet} compte={account} rendezVous={rendezVous} demandes={demandes} />
+  return <Listes onglet={onglet} compte={account} rendezVous={rendezVous} demandes={demandes} missions={missions} devis={devis} />
 }
 
 /** Le consultant d'un rendez-vous ou d'une demande (même suspendu ensuite : son nom reste). */
@@ -65,10 +78,10 @@ function useExpertDe() {
   return (id: string) => experts.find((e) => e.id === id)
 }
 
-function Listes({ onglet, compte, rendezVous, demandes }: { onglet: Onglet; compte: Compte; rendezVous: RendezVous[]; demandes: DemandeConsultation[] }) {
+function Listes({ onglet, compte, rendezVous, demandes, missions, devis }: { onglet: Onglet; compte: Compte; rendezVous: RendezVous[]; demandes: DemandeConsultation[]; missions: Mission[]; devis: DemandeDevis[] }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mes' })
   const paiements = useCollection('paiementsConsultation').filter((p) => p.clientCompteId === compte.id)
-  const nombres = { 'rendez-vous': rendezVous.length, demandes: demandes.length, paiements: paiements.length }
+  const nombres = { 'rendez-vous': rendezVous.length, demandes: demandes.length + devis.length, missions: missions.length, paiements: paiements.length }
   const base = mesConsultationsDe(compte)
   return (
     <CarteCompte>
@@ -83,7 +96,8 @@ function Listes({ onglet, compte, rendezVous, demandes }: { onglet: Onglet; comp
       />
       <PucesCompte titre={t('onglets')} puces={ONGLETS.map((o) => ({ cle: o, vers: o === 'rendez-vous' ? base : mesConsultationsDe(compte, o), libelle: t(`puces.${o}`, { count: nombres[o] }), actif: o === onglet }))} />
       {onglet === 'rendez-vous' && <ListeRendezVous compte={compte} rendezVous={rendezVous} />}
-      {onglet === 'demandes' && <ListeDemandes compte={compte} demandes={demandes} />}
+      {onglet === 'demandes' && <ListeDemandes compte={compte} demandes={demandes} devis={devis} />}
+      {onglet === 'missions' && <ListeMissions compte={compte} missions={missions} />}
       {onglet === 'paiements' && <ListePaiements paiements={paiements} compte={compte} />}
       <AstuceCompte titre={t('astuce.titre')} texte={t('astuce.texte')} />
     </CarteCompte>
@@ -190,13 +204,35 @@ function Fenetres({ fenetre, onFermer, expertDe }: { fenetre: FenetreOuverte; on
   return <ModaleAvis genre="consultant" id={r.expertId} nom={expertDe(r.expertId)?.nom ?? r.titre} rendezVous={r} open onClose={onFermer} />
 }
 
-function ListeDemandes({ compte, demandes }: { compte: Compte; demandes: DemandeConsultation[] }) {
+function ListeDemandes({ compte, demandes, devis }: { compte: Compte; demandes: DemandeConsultation[]; devis: DemandeDevis[] }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mes' })
   const { t: tc } = useTranslation()
   const expertDe = useExpertDe()
-  if (demandes.length === 0) return <Vide icone={Send} titre={t('vide.demandes')} texte={t('vide.demandesTexte')} />
+  if (demandes.length + devis.length === 0) return <Vide icone={Send} titre={t('vide.demandes')} texte={t('vide.demandesTexte')} />
   return (
     <div>
+      {[...devis]
+        .sort((a, b) => b.le.localeCompare(a.le))
+        .map((dd) => (
+          <LigneCompte
+            key={dd.id}
+            image={<LogoEcole nom={dd.titre} className="size-full text-2xl" />}
+            badges={
+              <>
+                <Badge variant="violet">{t('devisComparatif')}</Badge>
+                <Badge variant={dd.statut === 'choisie' ? 'green' : 'blue'}>{dd.statut === 'choisie' ? t('devisChoisi') : t('devisOuvert')}</Badge>
+              </>
+            }
+            titre={dd.titre}
+            sous={t('devisConsultants', { count: dd.expertIds.length })}
+            details={`${t('envoyeeLe', { quand: formaterDate(dd.le, 'abregee') })} · ${dd.reference}`}
+            actions={
+              <Button asChild variant="secondary" size="md">
+                <Lien to={mesConsultationsDe(compte, 'devis', dd.id)}>{t('comparerDevis')}</Lien>
+              </Button>
+            }
+          />
+        ))}
       {[...demandes]
         .sort((a, b) => b.le.localeCompare(a.le))
         .map((d) => {
@@ -222,6 +258,11 @@ function ListeDemandes({ compte, demandes }: { compte: Compte; demandes: Demande
                   {d.rendezVousId && (
                     <Button asChild size="md">
                       <Lien to={mesConsultationsDe(compte, 'rendez-vous', d.rendezVousId)}>{t('voirRdv')}</Lien>
+                    </Button>
+                  )}
+                  {d.missionId && (
+                    <Button asChild size="md">
+                      <Lien to={mesConsultationsDe(compte, 'missions', d.missionId)}>{t('voirMission')}</Lien>
                     </Button>
                   )}
                 </>
@@ -440,6 +481,25 @@ function RecuPaiement({ p, compte }: { p: PaiementConsultation; compte: Compte }
         </div>
       </dl>
       <p className="text-xs text-muted-foreground">{t('mention')}</p>
+    </CarteCompte>
+  )
+}
+
+/** Une demande de devis comparatif : ce qui a été demandé, puis les devis à comparer. */
+function DetailDevis({ dd, compte }: { dd: DemandeDevis; compte: Compte }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'mes' })
+  const { t: tc } = useTranslation()
+  return (
+    <CarteCompte>
+      <Retour vers={mesConsultationsDe(compte, 'demandes')} />
+      <EnTeteCompte titre={dd.titre} texte={t('devisDemande', { reference: dd.reference })} action={<Badge variant="violet">{t('devisComparatif')}</Badge>} />
+      <p className="text-sm whitespace-pre-line text-foreground [overflow-wrap:anywhere]">{dd.besoin}</p>
+      <div className="grid gap-2.5 sm:grid-cols-3">
+        <Fait libelle={t('detail.mode')} valeur={tc(`consultation.modes.${dd.mode}`)} />
+        <Fait libelle={t('devisDelai')} valeur={tc(`consultation.delaisDevis.${dd.delai as 'semaines4'}`)} />
+        {dd.budget && <Fait libelle={t('detail.budget')} valeur={tc(`consultation.budgetsDevis.${dd.budget as 'moins200'}`)} />}
+      </div>
+      <ComparaisonDevis dd={dd} />
     </CarteCompte>
   )
 }

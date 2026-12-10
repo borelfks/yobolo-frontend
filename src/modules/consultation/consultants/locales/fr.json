@@ -294,7 +294,8 @@
       "titre": "Payer le rendez-vous",
       "annuler": "Annuler",
       "payer": "Payer {{montant}}",
-      "fait": "Paiement reçu : votre rendez-vous est confirmé."
+      "fait": "Paiement reçu : votre rendez-vous est confirmé.",
+      "accord": "Cochez la case pour continuer."
     },
     "reporter": {
       "titre": "Reporter le rendez-vous",
@@ -326,7 +327,8 @@
     "puces": {
       "rendez-vous": "Rendez-vous ({{count}})",
       "demandes": "Demandes ({{count}})",
-      "paiements": "Paiements ({{count}})"
+      "paiements": "Paiements ({{count}})",
+      "missions": "Missions ({{count}})"
     },
     "aVenir_one": "À venir ({{count}})",
     "aVenir_other": "À venir ({{count}})",
@@ -351,7 +353,9 @@
       "demandes": "Aucune demande",
       "demandesTexte": "Décrivez votre besoin à un consultant : il accepte un créneau ou refuse.",
       "paiements": "Aucun paiement",
-      "paiementsTexte": "Vos paiements de rendez-vous s’afficheront ici."
+      "paiementsTexte": "Vos paiements de rendez-vous s’afficheront ici.",
+      "missions": "Aucune mission",
+      "missionsTexte": "Quand un consultant vous propose une mission, elle s’affiche ici."
     },
     "astuce": {
       "titre": "Bon à savoir :",
@@ -395,7 +399,19 @@
       "rembourse": "Remboursé le {{quand}}",
       "total": "Montant total",
       "mention": "Paiement simulé : aucun argent n’a été prélevé. Reçu établi par YIBOLO."
-    }
+    },
+    "retourMissions": "Mes missions",
+    "voirMission": "Voir la mission",
+    "devisComparatif": "Devis comparatif",
+    "devisChoisi": "Devis choisi",
+    "devisOuvert": "En cours",
+    "devisConsultants_one": "Envoyée à {{count}} consultant",
+    "devisConsultants_other": "Envoyée à {{count}} consultants",
+    "comparerDevis": "Comparer les devis",
+    "devisDemande": "Demande de devis comparatif · {{reference}}",
+    "devisDelai": "Délai souhaité",
+    "etapesPayees_one": "{{count}} étape payée sur {{total}}",
+    "etapesPayees_other": "{{count}} étapes payées sur {{total}}"
   },
   "salle": {
     "titre": "Salle de consultation",
@@ -444,6 +460,181 @@
       "texteConsultant": "Le rendez-vous avec {{nom}} est terminé. Le client est invité à donner son avis.",
       "merci": "Merci pour votre avis.",
       "avis": "Donner mon avis"
+    }
+  },
+  "mission": {
+    "suivi": {
+      "titre": "Suivi de ma demande",
+      "etude": "Étude",
+      "proposition": "Proposition",
+      "validation": "Validation",
+      "paiement": "Paiement",
+      "realisation": "Réalisation et suivi"
+    },
+    "avec": "Mission avec {{consultant}}",
+    "objectifs": "Objectifs",
+    "livrablesPrevus": "Livrables prévus",
+    "echeance": "Échéance : {{date}}",
+    "total": "Total de la mission",
+    "depose": "{{fichier}} · déposé le {{date}}",
+    "motifAjustement": "Ajustements demandés : {{motif}}",
+    "ouvrir": "Ouvrir",
+    "aucunPaiement": "Aucun paiement pour l’instant.",
+    "dontYibolo": "dont {{montant}} pour YIBOLO",
+    "laProposition": "La proposition",
+    "laMission": "La mission",
+    "etapesTitre": "Étapes et paiements · {{montant}}",
+    "livrablesTitre": "Livrables",
+    "aucunLivrable": "Aucun livrable déposé pour l’instant.",
+    "paiementsTitre": "Paiements de la mission",
+    "pieces": "Pièces jointes",
+    "messages": "Messages",
+    "etat": {
+      "proposee": "{{consultant}} vous a envoyé une proposition le {{date}}. Une fois acceptée, elle tient lieu de convention.",
+      "modification": "Vous avez demandé une modification : {{consultant}} prépare une nouvelle version.",
+      "refusee": "Vous avez refusé cette proposition. Motif : {{motif}}",
+      "enCours": "La mission est en cours : payez chaque étape à son tour et examinez les livrables déposés.",
+      "aConfirmer": "{{consultant}} a terminé la mission : toutes les étapes sont payées et tous les livrables validés. Confirmez la fin, puis donnez votre avis.",
+      "terminee": "Mission terminée le {{date}}. Donnez votre avis pour aider les autres clients.",
+      "termineeAvis": "Mission terminée. Merci pour votre avis."
+    },
+    "actions": {
+      "accepter": "Accepter la proposition",
+      "modifier": "Demander une modification",
+      "refuser": "Refuser",
+      "confirmer": "Confirmer la fin de la mission",
+      "signaler": "Signaler un problème",
+      "evaluer": "Évaluer la prestation",
+      "payerEtape": "Payer cette étape",
+      "examiner": "Examiner"
+    },
+    "accepter": {
+      "titre": "Accepter la proposition",
+      "sousTitre": "La mission commence ; l’étape 1 ({{montant}}) est payée maintenant, les suivantes à leur tour.",
+      "total": "Montant total",
+      "maintenant": "Étape 1 (acompte), maintenant",
+      "ensuite": "Ensuite",
+      "etapes_one": "{{count}} étape, payée à son tour",
+      "etapes_other": "{{count}} étapes, payées à leur tour",
+      "accord": "J’accepte la proposition : elle tient lieu de convention de mission entre le consultant et moi.",
+      "bouton": "Accepter et payer {{montant}}",
+      "fait": "Proposition acceptée : la mission commence."
+    },
+    "payer": {
+      "titre": "Payer l’étape",
+      "fait": "Étape payée : le consultant est prévenu."
+    },
+    "modifier": {
+      "titre": "Demander une modification",
+      "sousTitre": "Dites au consultant ce qu’il faut changer ; il vous enverra une nouvelle version.",
+      "points": {
+        "titre": "Modifications souhaitées",
+        "tarif": "Ajuster le tarif / la proposition financière",
+        "delai": "Modifier le délai de réalisation",
+        "contenu": "Compléter ou préciser le contenu (périmètre, livrables, méthodes…)",
+        "autre": "Autres modifications (à préciser)"
+      },
+      "detail": "Détail de votre demande",
+      "date": "Nouvelle version souhaitée pour le",
+      "annuler": "Annuler",
+      "envoyer": "Envoyer la demande de modification",
+      "erreurPoints": "Cochez au moins une modification.",
+      "erreurDetail": "Précisez votre demande (10 caractères au moins).",
+      "fait": "Demande de modification envoyée."
+    },
+    "refuser": {
+      "titre": "Refuser la proposition ?",
+      "sousTitre": "Le consultant est prévenu ; la demande est close.",
+      "motif": "Motif du refus",
+      "motifs": {
+        "budget": "Le tarif ne correspond pas à mon budget",
+        "delai": "Le délai de réalisation ne me convient pas",
+        "besoin": "La proposition ne répond pas entièrement à mon besoin",
+        "comparer": "Je souhaite comparer avec d’autres consultants",
+        "autre": "Autre motif"
+      },
+      "detail": "Précision",
+      "retour": "Retour",
+      "confirmer": "Confirmer le refus",
+      "erreurMotif": "Choisissez un motif.",
+      "erreurDetail": "Précisez le motif (5 caractères au moins).",
+      "fait": "Proposition refusée : le consultant est prévenu."
+    },
+    "examiner": {
+      "sousTitre": "Ouvrez le document, puis validez-le ou demandez des ajustements.",
+      "ouvrir": "Ouvrir",
+      "decision": "Votre décision",
+      "valider": "Valider le livrable : il est conforme",
+      "ajuster": "Demander des ajustements : corrections, compléments ou précisions",
+      "motif": "Ce qu’il faut ajuster",
+      "erreurMotif": "Précisez les ajustements (10 caractères au moins).",
+      "annuler": "Annuler",
+      "boutonValider": "Valider le livrable",
+      "boutonAjuster": "Envoyer la demande d’ajustement",
+      "valide": "Livrable validé : le consultant est prévenu.",
+      "ajustementEnvoye": "Demande d’ajustement envoyée."
+    },
+    "confirmer": {
+      "titre": "Confirmer la fin de la mission",
+      "sousTitre": "La mission est close ; vous gardez ses livrables dans cette page.",
+      "etapes": "Étapes payées",
+      "livrables": "Livrables validés",
+      "surTotal": "{{n}} sur {{total}} · {{montant}}",
+      "sur": "{{n}} sur {{total}}",
+      "message": "Message du consultant",
+      "accord": "Je confirme que la mission est terminée et que les livrables sont conformes.",
+      "probleme": "Un problème ? « Signaler un problème » prévient YIBOLO, qui vous aide à le régler avec le consultant.",
+      "retour": "Retour",
+      "bouton": "Confirmer et évaluer",
+      "erreur": "Cochez la case pour confirmer.",
+      "fait": "Mission terminée : merci !"
+    }
+  },
+  "devis": {
+    "etapes": {
+      "demande": "Votre demande",
+      "consultants": "Consultants",
+      "envoi": "Envoi",
+      "comparer": "Comparer les devis"
+    },
+    "semaines_one": "{{count}} semaine",
+    "semaines_other": "{{count}} semaines",
+    "delai_one": "Délai : {{count}} semaine",
+    "delai_other": "Délai : {{count}} semaines",
+    "recuLe": "Reçu {{quand}}",
+    "voirProfil": "Voir le profil",
+    "comparer": {
+      "titre": "Comparez les devis",
+      "reference": "Référence {{reference}}",
+      "choisi": "Vous avez choisi un devis : la mission a commencé.",
+      "moinsCher": "Le moins cher",
+      "ecart": "Écart de prix",
+      "plusRapide": "Le plus rapide",
+      "leMoinsCher": "Le moins cher",
+      "choisir": "Choisir ce devis",
+      "voirMission": "Voir la mission",
+      "attente": "En attente du devis",
+      "attenteTexte": "Le consultant n’a pas encore répondu. Vous pouvez choisir un autre devis sans l’attendre.",
+      "decline": "Décliné",
+      "declineTexte": "Le consultant ne répond pas à cette demande.",
+      "relancer": "Relancer le consultant",
+      "relance": "{{consultant}} est relancé.",
+      "info": "En choisissant un devis, vous acceptez la proposition de ce consultant : elle tient lieu de convention ; vous payez l’acompte et la mission démarre. Les autres consultants sont prévenus que leur devis n’est pas retenu.",
+      "recus_one": "{{count}} devis reçu sur {{total}}. Choisissez celui qui vous convient : la mission démarre avec ce consultant.",
+      "recus_other": "{{count}} devis reçus sur {{total}}. Choisissez celui qui vous convient : la mission démarre avec ce consultant."
+    },
+    "choix": {
+      "titre": "Choisir le devis de {{consultant}} ?",
+      "sousTitre": "Il tient lieu de convention : vous payez la première étape et la mission commence.",
+      "montant": "Montant du devis",
+      "delai": "Délai",
+      "acompte": "Étape 1 (acompte, 50 %), maintenant",
+      "solde": "Étape 2, à la remise des livrables",
+      "accord": "J’accepte le devis de {{consultant}} : il tient lieu de convention de mission.",
+      "autres_one": "L’autre consultant est prévenu que son devis n’est pas retenu.",
+      "autres_other": "Les {{count}} autres consultants sont prévenus que leur devis n’est pas retenu.",
+      "bouton": "Choisir et payer {{montant}}",
+      "fait": "Devis choisi : la mission commence."
     }
   }
 }

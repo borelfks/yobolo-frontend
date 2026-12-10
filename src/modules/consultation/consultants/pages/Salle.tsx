@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { CircleCheck, Mic, MicOff, MonitorUp, PhoneOff, Video, VideoOff } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { ConversationSalle, NotesSalle, TuileSalle } from '@/modules/consultation/consultants/components/salle/BlocsSalle'
+import { Conversation, NotesSalle, TuileSalle } from '@/modules/consultation/consultants/components/salle/BlocsSalle'
 import { useClient } from '@/modules/consultation/consultants/hooks/useClient'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -190,7 +190,7 @@ function Appel({
             {estConsultant && <TabsTrigger value="notes">{t('notes')}</TabsTrigger>}
           </TabsList>
           <TabsContent value="conversation">
-            <ConversationSalle r={r} moi={account} nomMoi={moi.nom} />
+            <Conversation fil={{ rendezVousId: r.id }} ouvert={r.statut === 'confirme'} moi={account} nomMoi={moi.nom} />
           </TabsContent>
           {estConsultant && (
             <TabsContent value="notes">

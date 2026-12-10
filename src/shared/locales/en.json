@@ -648,7 +648,8 @@
     "statutsDemande": {
       "envoyee": "Sent",
       "acceptee": "Accepted",
-      "refusee": "Declined"
+      "refusee": "Declined",
+      "mission": "Assignment proposed"
     },
     "statutsPaiement": {
       "paye": "Paid",
@@ -693,7 +694,79 @@
       "avisTexte": "{{client}} gave you {{note}} stars.",
       "rembourseTitre": "Payment refunded by YIBOLO",
       "rembourseTexte": "{{montant}} is refunded to you for “{{titre}}”. {{motif}}",
-      "rembourseConsultant": "{{client}}’s payment for “{{titre}}” is refunded by YIBOLO. {{motif}}"
+      "rembourseConsultant": "{{client}}’s payment for “{{titre}}” is refunded by YIBOLO. {{motif}}",
+      "propositionTitre": "New proposal",
+      "propositionTexte": "{{consultant}} proposes the assignment “{{titre}}” ({{montant}}): accept it, ask for a change or decline.",
+      "missionAccepteeTitre": "Proposal accepted",
+      "missionAccepteeTexte": "{{client}} accepted “{{titre}}” and paid stage 1 ({{montant}}): the assignment starts.",
+      "modificationTitre": "Change requested",
+      "modificationTexte": "{{client}} asks for a change to “{{titre}}”: send a new version.",
+      "missionRefuseeTitre": "Proposal declined",
+      "missionRefuseeTexte": "{{client}} declined “{{titre}}”. Reason: {{motif}}",
+      "paiementRecuTitre": "Payment received",
+      "paiementRecuTexte": "{{client}} paid {{montant}}; you receive {{net}}.",
+      "livrableDeposeTitre": "Deliverable submitted",
+      "livrableDeposeTexte": "{{consultant}} submitted “{{titre}}”: review it in your assignment “{{mission}}”.",
+      "livrableValideTitre": "Deliverable approved",
+      "livrableValideTexte": "{{client}} approved “{{titre}}”.",
+      "ajustementTitre": "Changes requested",
+      "ajustementTexte": "{{client}} asks for changes to “{{titre}}”: {{motif}}",
+      "pointEtapeTitre": "Progress meeting scheduled",
+      "pointEtapeTexte": "{{consultant}} invites you to a progress meeting for “{{mission}}” on {{quand}}.",
+      "finTitre": "Assignment finished",
+      "finTexte": "“{{titre}}” is finished: confirm the end, then give your review.",
+      "finConfirmeeTitre": "End of assignment confirmed",
+      "finConfirmeeTexte": "{{client}} confirmed the end of “{{titre}}”.",
+      "devisDemandeTitre": "Quote request",
+      "devisDemandeTexte": "{{client}} asks you for a quote for “{{titre}}” ({{n}} consultants compared).",
+      "devisRecuTitre": "Quote received",
+      "devisRecuTexte": "{{consultant}} sent a quote for “{{titre}}”: {{montant}}.",
+      "devisDeclineTitre": "Quote declined",
+      "devisDeclineTexte": "{{consultant}} will not quote for “{{titre}}”.",
+      "relanceTitre": "Reminder from the client",
+      "relanceTexte": "{{client}} is waiting for your quote for “{{titre}}”.",
+      "devisNonRetenuTitre": "Quote not selected",
+      "devisNonRetenuTexte": "{{client}} chose another consultant for “{{titre}}”.",
+      "etapeAcompte": "Deposit (50%)",
+      "etapeSolde": "Balance, on delivery"
+    },
+    "statutsMission": {
+      "proposee": "Proposal to approve",
+      "modification": "Change requested",
+      "refusee": "Declined",
+      "enCours": "In progress",
+      "aConfirmer": "End to confirm",
+      "terminee": "Finished"
+    },
+    "statutsEtape": {
+      "payee": "Paid",
+      "aPayer": "To pay",
+      "aVenir": "Upcoming"
+    },
+    "statutsLivrable": {
+      "aValider": "To approve",
+      "valide": "Approved",
+      "ajustement": "Changes requested"
+    },
+    "statutsDevis": {
+      "aEnvoyer": "Quote to send",
+      "envoye": "Quote sent",
+      "refuse": "Declined",
+      "retenu": "Quote selected",
+      "nonRetenu": "Quote not selected"
+    },
+    "delaisDevis": {
+      "semaine1": "Within a week",
+      "semaines2": "Within 2 weeks",
+      "semaines4": "Within 4 weeks",
+      "mois2": "Within 2 months",
+      "plus": "No rush"
+    },
+    "budgetsDevis": {
+      "moins200": "Under 200,000 FCFA",
+      "de200a500": "200,000 to 500,000 FCFA",
+      "de500a1000": "500,000 to 1,000,000 FCFA",
+      "plus1000": "Over 1,000,000 FCFA"
     }
   },
   "publication": {

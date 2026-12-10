@@ -18,7 +18,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  */
 
 /** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
-export const VERSION_DONNEES = '96'
+export const VERSION_DONNEES = '97'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -81,6 +81,10 @@ function datesDeLaCopie(ligne: unknown, maintenant: Date): unknown {
   // Un rendez-vous et les créneaux souhaités d'une demande (« J+2 10:00 ») ; un horodatage « J-0 08:30 » d'aujourd'hui.
   if ('quand' in l) l.quand = moment(l.quand, maintenant)
   if (Array.isArray(l.creneaux)) l.creneaux = (l.creneaux as unknown[]).map((c) => moment(c, maintenant))
+  // Une mission : ses étapes (échéance « J+10 »), ses livrables déposés, ses dates ; un devis envoyé.
+  for (const k of ['envoyeLe', 'accepteeLe', 'termineeLe', 'confirmeeLe', 'repondueLe']) if (k in l) l[k] = horodatage(l[k], maintenant)
+  if (Array.isArray(l.etapes)) l.etapes = (l.etapes as Record<string, unknown>[]).map((e) => ({ ...e, echeance: jour(e.echeance, maintenant, false) }))
+  if (Array.isArray(l.livres)) l.livres = (l.livres as Record<string, unknown>[]).map((x) => ({ ...x, le: horodatage(x.le, maintenant) }))
   return l
 }
 

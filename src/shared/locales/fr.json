@@ -648,7 +648,8 @@
     "statutsDemande": {
       "envoyee": "Envoyée",
       "acceptee": "Acceptée",
-      "refusee": "Refusée"
+      "refusee": "Refusée",
+      "mission": "Mission proposée"
     },
     "statutsPaiement": {
       "paye": "Payé",
@@ -693,7 +694,79 @@
       "avisTexte": "{{client}} vous a donné {{note}} étoiles.",
       "rembourseTitre": "Paiement remboursé par YIBOLO",
       "rembourseTexte": "{{montant}} vous sont remboursés pour « {{titre}} ». {{motif}}",
-      "rembourseConsultant": "Le paiement de {{client}} pour « {{titre}} » est remboursé par YIBOLO. {{motif}}"
+      "rembourseConsultant": "Le paiement de {{client}} pour « {{titre}} » est remboursé par YIBOLO. {{motif}}",
+      "propositionTitre": "Nouvelle proposition",
+      "propositionTexte": "{{consultant}} vous propose la mission « {{titre}} » ({{montant}}) : acceptez-la, demandez une modification ou refusez.",
+      "missionAccepteeTitre": "Proposition acceptée",
+      "missionAccepteeTexte": "{{client}} a accepté « {{titre}} » et payé l’étape 1 ({{montant}}) : la mission commence.",
+      "modificationTitre": "Modification demandée",
+      "modificationTexte": "{{client}} demande une modification de « {{titre}} » : envoyez une nouvelle version.",
+      "missionRefuseeTitre": "Proposition refusée",
+      "missionRefuseeTexte": "{{client}} a refusé « {{titre}} ». Motif : {{motif}}",
+      "paiementRecuTitre": "Paiement reçu",
+      "paiementRecuTexte": "{{client}} a payé {{montant}} ; vous recevez {{net}}.",
+      "livrableDeposeTitre": "Livrable déposé",
+      "livrableDeposeTexte": "{{consultant}} a déposé « {{titre}} » : examinez-le dans votre mission « {{mission}} ».",
+      "livrableValideTitre": "Livrable validé",
+      "livrableValideTexte": "{{client}} a validé « {{titre}} ».",
+      "ajustementTitre": "Ajustements demandés",
+      "ajustementTexte": "{{client}} demande des ajustements sur « {{titre}} » : {{motif}}",
+      "pointEtapeTitre": "Point d’étape planifié",
+      "pointEtapeTexte": "{{consultant}} vous invite à un point d’étape de « {{mission}} » le {{quand}}.",
+      "finTitre": "Mission terminée",
+      "finTexte": "« {{titre}} » est terminée : confirmez la fin, puis donnez votre avis.",
+      "finConfirmeeTitre": "Fin de mission confirmée",
+      "finConfirmeeTexte": "{{client}} a confirmé la fin de « {{titre}} ».",
+      "devisDemandeTitre": "Demande de devis",
+      "devisDemandeTexte": "{{client}} vous demande un devis pour « {{titre}} » ({{n}} consultants comparés).",
+      "devisRecuTitre": "Devis reçu",
+      "devisRecuTexte": "{{consultant}} a envoyé son devis pour « {{titre}} » : {{montant}}.",
+      "devisDeclineTitre": "Devis décliné",
+      "devisDeclineTexte": "{{consultant}} ne répond pas à « {{titre}} ».",
+      "relanceTitre": "Relance du client",
+      "relanceTexte": "{{client}} attend votre devis pour « {{titre}} ».",
+      "devisNonRetenuTitre": "Devis non retenu",
+      "devisNonRetenuTexte": "{{client}} a choisi un autre consultant pour « {{titre}} ».",
+      "etapeAcompte": "Acompte (50 %)",
+      "etapeSolde": "Solde, à la remise des livrables"
+    },
+    "statutsMission": {
+      "proposee": "Proposition à valider",
+      "modification": "Modification demandée",
+      "refusee": "Refusée",
+      "enCours": "En cours",
+      "aConfirmer": "Fin à confirmer",
+      "terminee": "Terminée"
+    },
+    "statutsEtape": {
+      "payee": "Payée",
+      "aPayer": "À payer",
+      "aVenir": "À venir"
+    },
+    "statutsLivrable": {
+      "aValider": "À valider",
+      "valide": "Validé",
+      "ajustement": "Ajustements demandés"
+    },
+    "statutsDevis": {
+      "aEnvoyer": "Devis à envoyer",
+      "envoye": "Devis envoyé",
+      "refuse": "Décliné",
+      "retenu": "Devis retenu",
+      "nonRetenu": "Devis non retenu"
+    },
+    "delaisDevis": {
+      "semaine1": "Sous une semaine",
+      "semaines2": "Sous 2 semaines",
+      "semaines4": "Sous 4 semaines",
+      "mois2": "Sous 2 mois",
+      "plus": "Pas d’urgence"
+    },
+    "budgetsDevis": {
+      "moins200": "Moins de 200 000 FCFA",
+      "de200a500": "200 000 à 500 000 FCFA",
+      "de500a1000": "500 000 à 1 000 000 FCFA",
+      "plus1000": "Plus de 1 000 000 FCFA"
     }
   },
   "publication": {

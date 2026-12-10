@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
 import { Inbox } from 'lucide-react'
@@ -26,11 +26,14 @@ import { ROUTES } from '@/shared/utils/routes'
 
 const FILTRES = ['envoyee', 'acceptee', 'refusee', 'toutes'] as const
 type Filtre = (typeof FILTRES)[number]
+/** Une ligne de la liste : une demande de consultation ou une demande de devis comparatif. */
+type Ligne = { id: string; vers: string; filtre: Filtre; badges: ReactNode; titre: string; sous: string; le: string }
 
 /**
  * « Demandes de prestations » (canevas, page 6) : les demandes de
- * consultation reçues (à traiter d'abord), puis le détail d'une demande :
- * accepter un créneau (le client paie pour confirmer) ou refuser avec un motif.
+ * consultation et de devis comparatif reçues (à traiter d'abord), puis le
+ * détail d'une demande : accepter un créneau (le client paie pour confirmer),
+ * proposer une mission, ou refuser avec un motif.
  */
 export function DemandesConsultant() {
   return (
@@ -48,6 +51,8 @@ function Demandes() {
   const demandes = useCollection('demandesConsultation')
     .filter((d) => d.expertId === moi?.id)
     .toSorted((a, b) => b.le.localeCompare(a.le))
+  const devis = useCollection('devisConsultant').filter((d) => d.expertId === moi?.id)
+  const demandesDevis = useCollection('demandesDevis')
   const [params, setParams] = useParametresRecherche()
   if (!moi) return <MessagePage type="404" />
   if (id) {
@@ -55,8 +60,46 @@ function Demandes() {
     return d ? <DetailDemande d={d} /> : <MessagePage type="404" />
   }
   const filtre: Filtre = FILTRES.find((f) => f === params.get('statut')) ?? 'envoyee'
-  const nombre = (f: Filtre) => (f === 'toutes' ? demandes.length : demandes.filter((d) => d.statut === f).length)
-  const liste = demandes.filter((d) => filtre === 'toutes' || d.statut === filtre)
+  // Les demandes de consultation et les demandes de devis comparatif, dans une seule liste.
+  const lignes: Ligne[] = [
+    ...demandes.map((d) => ({
+      id: d.id,
+      vers: ROUTES.espaceConsultant.demande(d.id),
+      filtre: (d.statut === 'mission' ? 'acceptee' : d.statut) as Filtre,
+      badges: (
+        <>
+          <BadgeDemande statut={d.statut} />
+          <Badge variant="gray">{tc(`consultation.typesClient.${d.clientType}`)}</Badge>
+          <Badge variant="gray">{tc(`consultation.modesCourts.${d.mode}`)}</Badge>
+        </>
+      ),
+      titre: d.objet,
+      sous: [d.clientNom, t('recue', { quand: dateRelative(d.le) }), d.budget && tc(`consultation.budgets.${d.budget as 'moins50'}`)].filter(Boolean).join(' · '),
+      le: d.le,
+    })),
+    ...devis.flatMap((v) => {
+      const dd = demandesDevis.find((x) => x.id === v.demandeDevisId)
+      if (!dd) return []
+      return [
+        {
+          id: v.id,
+          vers: ROUTES.espaceConsultant.devis(dd.id),
+          filtre: (v.statut === 'aEnvoyer' ? 'envoyee' : v.statut === 'envoye' || v.statut === 'retenu' ? 'acceptee' : 'refusee') as Filtre,
+          badges: (
+            <>
+              <Badge variant="violet">{t('devisComparatif', { count: dd.expertIds.length })}</Badge>
+              <Badge variant={v.statut === 'aEnvoyer' ? 'amber' : v.statut === 'retenu' ? 'green' : v.statut === 'envoye' ? 'blue' : 'gray'}>{tc(`consultation.statutsDevis.${v.statut}`)}</Badge>
+            </>
+          ),
+          titre: dd.titre,
+          sous: [dd.clientNom, t('recue', { quand: dateRelative(dd.le) }), dd.budget && tc(`consultation.budgetsDevis.${dd.budget as 'moins200'}`)].filter(Boolean).join(' · '),
+          le: dd.le,
+        },
+      ]
+    }),
+  ].sort((a, b) => b.le.localeCompare(a.le))
+  const nombre = (f: Filtre) => (f === 'toutes' ? lignes.length : lignes.filter((l) => l.filtre === f).length)
+  const liste = lignes.filter((l) => filtre === 'toutes' || l.filtre === filtre)
   return (
     <div className="flex flex-col gap-2">
       <BandeauVerification moi={moi} />
@@ -67,19 +110,13 @@ function Demandes() {
           <EmptyState icone={Inbox} titre={filtre === 'envoyee' ? t('videATraiter') : t('vide')} texte={t('videTexte')} className="border-x-0 border-b-0 bg-transparent" />
         ) : (
           <ul>
-            {liste.map((d) => (
-              <li key={d.id} className="border-t border-border">
-                <Lien to={ROUTES.espaceConsultant.demande(d.id)} className="flex flex-wrap items-center gap-3 py-3.5 hover:bg-row-hover sm:flex-nowrap">
+            {liste.map((l) => (
+              <li key={l.id} className="border-t border-border">
+                <Lien to={l.vers} className="flex flex-wrap items-center gap-3 py-3.5 hover:bg-row-hover sm:flex-nowrap">
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="flex flex-wrap items-center gap-1.5">
-                      <BadgeDemande statut={d.statut} />
-                      <Badge variant="gray">{tc(`consultation.typesClient.${d.clientType}`)}</Badge>
-                      <Badge variant="gray">{tc(`consultation.modesCourts.${d.mode}`)}</Badge>
-                    </span>
-                    <b className="text-base break-words text-foreground">{d.objet}</b>
-                    <span className="text-meta text-muted-foreground">
-                      {[d.clientNom, t('recue', { quand: dateRelative(d.le) }), d.budget && tc(`consultation.budgets.${d.budget as 'moins50'}`)].filter(Boolean).join(' · ')}
-                    </span>
+                    <span className="flex flex-wrap items-center gap-1.5">{l.badges}</span>
+                    <b className="text-base break-words text-foreground">{l.titre}</b>
+                    <span className="text-meta text-muted-foreground">{l.sous}</span>
                   </span>
                   <span className="text-sm font-bold text-primary">{t('voir')}</span>
                 </Lien>
@@ -103,6 +140,7 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
   const etat: Record<StatutDemande, { ton: 'info' | 'succes' | 'attention'; texte: string }> = {
     envoyee: { ton: 'info', texte: t('detail.aTraiter', { client: d.clientNom }) },
     acceptee: { ton: 'succes', texte: r ? t('detail.acceptee', { quand: dateEtHeure(r.quand), montant: fcfa(r.montant), statut: tc(`consultation.statutsRdv.${r.statut}`) }) : t('detail.accepteeSeule') },
+    mission: { ton: 'succes', texte: t('detail.mission') },
     refusee: { ton: 'attention', texte: t('detail.refusee', { motif: d.motif ?? '—' }) },
   }
   return (
@@ -117,6 +155,9 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
               <Button variant="destructive" onClick={() => setFenetre('refuser')}>
                 {t('refuser.bouton')}
               </Button>
+              <Button asChild variant="secondary">
+                <Lien to={ROUTES.espaceConsultant.proposition(d.id)}>{t('proposerMission')}</Lien>
+              </Button>
               <Button onClick={() => setFenetre('accepter')}>{t('accepter.bouton')}</Button>
             </span>
           )
@@ -124,6 +165,11 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
       />
       <CartePro titre={t('detail.besoin')} action={<BadgeDemande statut={d.statut} />}>
         <Encadre ton={etat[d.statut].ton}>{etat[d.statut].texte}</Encadre>
+        {d.missionId && (
+          <Button asChild variant="secondary" className="self-start">
+            <Lien to={ROUTES.espaceConsultant.mission(d.missionId)}>{t('detail.voirMission')}</Lien>
+          </Button>
+        )}
         {r && (
           <Button asChild variant="secondary" className="self-start">
             <Lien to={ROUTES.espaceConsultant.rendezVous(r.id)}>{t('detail.voirRdv')}</Lien>
