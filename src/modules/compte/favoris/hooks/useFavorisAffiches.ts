@@ -194,7 +194,9 @@ export function useFavorisAffiches() {
   }
   // Les consultants d'abord, puis les formations, les établissements, les offres (ordre du canevas).
   const rang = { consultants: 0, formations: 1, etablissements: 2, offres: 3, publications: 4 } as const
-  lignes.sort((a, b) => rang[a.genre] - rang[b.genre])
+  // Dans « Consultants » : les consultants, puis leurs formations.
+  const formationDeConsultant = (l: FavoriAffiche) => (l.cle.startsWith('formationConsultant-') ? 1 : 0)
+  lignes.sort((a, b) => rang[a.genre] - rang[b.genre] || formationDeConsultant(a) - formationDeConsultant(b))
 
   const retirerPublication = async (id: string) => {
     try {
