@@ -14,7 +14,7 @@ type AvisRepondu = { id: string; reponse?: ReponseAvis; compteId?: string }
  * Répondre / Modifier, Publier, Retirer. Enregistrée sur l'avis ; l'auteur
  * est prévenu de la première réponse s'il a un compte.
  */
-export function useReponseAvis(avis: AvisRepondu, table: 'avisEtablissements' | 'avisAutoEcoles', nomEcole: string) {
+export function useReponseAvis(avis: AvisRepondu, table: 'avisEtablissements' | 'avisAutoEcoles' | 'avisConsultants', nomEcole: string) {
   const { t } = useTranslation('reviews', { keyPrefix: 'reponse' })
   const [ouverte, setOuverte] = useState(false)
   const [texte, setTexte] = useState(avis.reponse?.texte ?? '')

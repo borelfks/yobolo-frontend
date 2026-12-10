@@ -6,7 +6,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { BarreEtapes } from '@/shared/blocs/Formulaire'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
-import type { EtapeMission, LivrableMission, Mission, StatutMission } from '@/shared/types'
+import type { EtapeMission, LivrableMission, Mission } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
 import { telecharger } from '@/shared/utils/fichiers'
@@ -20,15 +20,8 @@ import { etatEtape, totalMission } from '@/shared/utils/missions'
  * déposés, les paiements reçus.
  */
 
-const TON_MISSION = { proposee: 'amber', modification: 'amber', refusee: 'gray', enCours: 'blue', aConfirmer: 'violet', terminee: 'green' } as const satisfies Record<StatutMission, string>
 const TON_ETAPE = { payee: 'green', aPayer: 'amber', aVenir: 'gray' } as const
 const TON_LIVRABLE = { aValider: 'amber', valide: 'green', ajustement: 'red' } as const
-
-/** Le statut d'une mission : « Proposition à valider », « En cours », « Fin à confirmer »… */
-export function BadgeMission({ statut }: { statut: StatutMission }) {
-  const { t } = useTranslation()
-  return <Badge variant={TON_MISSION[statut]}>{t(`consultation.statutsMission.${statut}`)}</Badge>
-}
 
 /** Une section d'une mission : un titre, puis son contenu (dans une carte de compte ou de l'espace). */
 export function SectionMission({ titre, action, children }: { titre: string; action?: ReactNode; children: ReactNode }) {

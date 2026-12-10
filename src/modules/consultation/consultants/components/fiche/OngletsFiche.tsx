@@ -18,7 +18,7 @@ import { ROUTES } from '@/shared/utils/routes'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import type { ServiceConsultant, TypeService } from '@/shared/types'
 import { MODES_INTERVENTION, TYPES_SERVICE, type AnneesExperience } from '@/shared/utils/consultation'
-import { dateRelative, formaterDate } from '@/shared/utils/dates'
+import { dateRelative, formaterDate, dateReponse } from '@/shared/utils/dates'
 import { fcfa, num } from '@/shared/utils/format'
 
 /** Un mois des données (« 2016-01 ») écrit dans la langue choisie (« janv. 2016 »). */
@@ -219,7 +219,7 @@ export function OngletAvis({ c }: { c: ConsultantResume }) {
       <ResumeAvis note={c.note} nombre={t('nombreAvis', { count: c.nbAvis })} repartition={repartition} />
       {c.avis.map((a) => (
         <ArticleAvis key={a.id} avatar={a.avatar} nom={a.nom} meta={[a.service, dateRelative(a.le)].filter(Boolean).join(' · ')} note={a.note} texte={a.texte}>
-          {a.reponse && <ReponseAvis titre={t('reponse', { nom: c.nom })} date={dateRelative(a.reponse.le)} texte={a.reponse.texte} />}
+          {a.reponse && <ReponseAvis titre={t('reponse', { nom: c.nom })} date={dateReponse(a.reponse.le)} texte={a.reponse.texte} />}
         </ArticleAvis>
       ))}
     </Carte>

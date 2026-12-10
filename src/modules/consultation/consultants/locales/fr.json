@@ -398,7 +398,12 @@
       "statut": "Statut",
       "rembourse": "Remboursé le {{quand}}",
       "total": "Montant total",
-      "mention": "Paiement simulé : aucun argent n’a été prélevé. Reçu établi par YIBOLO."
+      "mention": "Paiement simulé : aucun argent n’a été prélevé. Reçu établi par YIBOLO.",
+      "factureA": "Facturé à",
+      "retourRevenus": "Revenus & paiements",
+      "telechargerFacture": "Télécharger la facture (PDF)",
+      "titreFacture": "Facture",
+      "mentionFacture": "Facture émise par YIBOLO pour le compte du consultant. Paiement simulé : aucun argent n’a été prélevé."
     },
     "retourMissions": "Mes missions",
     "voirMission": "Voir la mission",

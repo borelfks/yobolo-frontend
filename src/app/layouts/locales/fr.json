@@ -150,7 +150,12 @@
       "demandes": "Demandes de prestations",
       "agenda": "Agenda",
       "salle": "Salle de consultation",
-      "missions": "Missions"
+      "missions": "Missions",
+      "clients": "Mes clients",
+      "revenus": "Revenus & paiements",
+      "avis": "Avis & réputation",
+      "statistiques": "Statistiques",
+      "parametres": "Paramètres"
     }
   }
 }

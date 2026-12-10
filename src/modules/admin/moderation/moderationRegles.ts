@@ -12,7 +12,7 @@ export type OngletModeration = (typeof ONGLETS_MODERATION)[number]
  * identifiant. Un contenu masqué a sa ligne dans `moderations` (clé
  * « table:id »), et le site ne l'affiche plus.
  */
-export type TableModeree = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias' | 'offres' | 'formations' | 'servicesConsultant'
+export type TableModeree = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias' | 'offres' | 'formations' | 'servicesConsultant' | 'avisConsultants'
 export type Cible = { table: TableModeree; id: string }
 
 export const cleCible = (c: Cible) => `${c.table}:${c.id}`

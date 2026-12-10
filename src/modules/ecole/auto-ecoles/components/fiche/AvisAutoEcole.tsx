@@ -11,6 +11,7 @@ import type { AutoEcole, AvisAutoEcole as Avis } from '@/shared/types'
 import { Carte } from '@/modules/ecole/etablissements/components/Bases'
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { quandAvis } from '@/modules/ecole/avis/avisDates'
+import { dateReponse } from '@/shared/utils/dates'
 
 type Tri = 'recents' | 'mieuxNotes'
 
@@ -80,7 +81,7 @@ function LigneAvis({ r, nom, maPage, lecture, signale, onSignaler }: { r: Avis; 
       texte={r.texte}
       actions={maPage ? <ActionsReponse reponse={reponse} /> : lecture ? null : <ActionsAvis avisId={r.id} table="avisAutoEcoles" utile={r.utile ?? 0} titrePartage={nom} signale={signale} onSignaler={onSignaler} />}
     >
-      {r.reponse && !reponse.ouverte && <ReponseAvis titre={t('profile.reviews.replyFrom')} date={r.reponse.le} texte={r.reponse.texte} />}
+      {r.reponse && !reponse.ouverte && <ReponseAvis titre={t('profile.reviews.replyFrom')} date={dateReponse(r.reponse.le)} texte={r.reponse.texte} />}
       <FormulaireReponse reponse={reponse} />
     </ArticleAvis>
   )

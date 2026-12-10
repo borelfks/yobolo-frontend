@@ -1,6 +1,6 @@
 import { addDays, addMinutes, areIntervalsOverlapping, differenceInHours, format, getISODay, isSameDay, isSameWeek, parseISO, setHours, setMinutes, startOfDay } from 'date-fns'
 import { formaterDate } from '@/shared/utils/dates'
-import type { Compte, DisponibiliteConsultant, MoyenPaiement, PaiementConsultation, RendezVous, ServiceConsultant, StatutDemande, StatutRendezVous, TypeClient } from '@/shared/types'
+import type { Compte, DisponibiliteConsultant, MoyenPaiement, PaiementConsultation, RendezVous, ServiceConsultant, StatutDemande, StatutMission, StatutRendezVous, TypeClient } from '@/shared/types'
 
 /*
  * L'univers Consultation, lots 3 et 4 (2026-12-10) : les créneaux libres d'un
@@ -80,6 +80,7 @@ export function compteMasque(moyen: MoyenPaiement, valeur: string) {
 /** La couleur du badge d'un rendez-vous, d'une demande, d'un paiement. */
 export const TON_RDV = { aPayer: 'amber', confirme: 'blue', termine: 'green', annule: 'gray' } as const satisfies Record<StatutRendezVous, string>
 export const TON_DEMANDE = { envoyee: 'blue', acceptee: 'green', mission: 'violet', refusee: 'gray' } as const satisfies Record<StatutDemande, string>
+export const TON_MISSION = { proposee: 'amber', modification: 'amber', refusee: 'gray', enCours: 'blue', aConfirmer: 'violet', terminee: 'green' } as const satisfies Record<StatutMission, string>
 export const TON_PAIEMENT = { paye: 'green', rembourse: 'gray' } as const satisfies Record<PaiementConsultation['statut'], string>
 
 /** « 12 décembre 2026, 10:00 » : la date et l'heure d'un rendez-vous, dans la langue choisie. */

@@ -8,7 +8,8 @@
     "ecole": "School",
     "accueil": "Home",
     "comptes": "Accounts",
-    "emploi": "Jobs"
+    "emploi": "Jobs",
+    "consultation": "Consultation"
   },
   "chiffres": {
     "aria": "Figures for the period",
@@ -226,5 +227,30 @@
       "attente": "Pending",
       "refusees": "Declined"
     }
+  },
+  "consultation": {
+    "consultants": "Verified consultants",
+    "demandes": "Requests",
+    "aTraiter_one": "{{count}} to handle",
+    "aTraiter_other": "{{count}} to handle",
+    "rendezVous": "Appointments",
+    "annules_one": "{{count}} cancelled",
+    "annules_other": "{{count}} cancelled",
+    "missions": "Assignments",
+    "enCours_one": "{{count}} in progress",
+    "enCours_other": "{{count}} in progress",
+    "paye": "Paid by clients",
+    "part": "YIBOLO’s share (10%)",
+    "services": "Published services",
+    "note": "Average rating",
+    "avis_one": "{{count}} review",
+    "avis_other": "{{count}} reviews",
+    "clients": "Clients, by account type",
+    "modes": "Appointments, by mode of delivery",
+    "rdvUnite": "appointments",
+    "servicesType": "Services, by type",
+    "servicesUnite": "services",
+    "plusDemandes": "Most requested consultants",
+    "aucun": "No requests over the period"
   }
 }

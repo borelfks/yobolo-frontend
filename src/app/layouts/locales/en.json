@@ -150,7 +150,12 @@
       "demandes": "Service requests",
       "agenda": "Diary",
       "salle": "Consultation room",
-      "missions": "Assignments"
+      "missions": "Assignments",
+      "clients": "My clients",
+      "revenus": "Income & payments",
+      "avis": "Reviews & reputation",
+      "statistiques": "Statistics",
+      "parametres": "Settings"
     }
   }
 }

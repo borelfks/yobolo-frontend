@@ -11,6 +11,7 @@ import { quandAvis } from '@/modules/ecole/avis/avisDates'
 import type { AvisEtablissement as Avis, Etablissement } from '@/shared/types'
 import { Carte } from '@/modules/ecole/etablissements/components/Bases'
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
+import { dateReponse } from '@/shared/utils/dates'
 
 type Tri = 'recents' | 'mieuxNotes'
 
@@ -77,7 +78,7 @@ function LigneAvis({ a, ecole, peutRepondre, lecture, signale, onSignaler }: { a
       texte={a.texte}
       actions={peutRepondre ? <ActionsReponse reponse={reponse} /> : lecture ? null : <ActionsAvis avisId={a.id} table="avisEtablissements" utile={a.utile ?? 0} titrePartage={ecole} signale={signale} onSignaler={onSignaler} />}
     >
-      {a.reponse && !reponse.ouverte && <ReponseAvis titre={t('ecoleProfil.avis.reply.from')} date={a.reponse.le} texte={a.reponse.texte} />}
+      {a.reponse && !reponse.ouverte && <ReponseAvis titre={t('ecoleProfil.avis.reply.from')} date={dateReponse(a.reponse.le)} texte={a.reponse.texte} />}
       <FormulaireReponse reponse={reponse} />
     </ArticleAvis>
   )

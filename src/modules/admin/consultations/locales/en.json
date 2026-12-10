@@ -1,11 +1,13 @@
 {
   "fil": "Administration",
   "titre": "Consultations",
-  "sousTitre": "Appointments, requests and payments between clients and consultants.",
+  "sousTitre": "Appointments, requests, assignments, payments and reviews between clients and consultants.",
   "onglets": {
     "rendez-vous": "Appointments ({{count}})",
     "demandes": "Requests ({{count}})",
-    "paiements": "Payments ({{count}})"
+    "paiements": "Payments ({{count}})",
+    "missions": "Assignments ({{count}})",
+    "avis": "Reviews ({{count}})"
   },
   "recherche": "Search (reference, client, consultant…)",
   "colonnes": {
@@ -17,19 +19,31 @@
     "quand": "Date",
     "envoyeeLe": "Sent on",
     "montant": "Amount",
-    "statut": "Status"
+    "statut": "Status",
+    "mission": "Assignment",
+    "avis": "Review"
   },
   "rdv": {
     "titre": "Appointments",
     "unite": "appointments",
     "vide": "No appointments yet.",
-    "tuiles": { "aVenir": "Confirmed", "aPayer": "To be paid", "termines": "Finished", "annules": "Cancelled" }
+    "tuiles": {
+      "aVenir": "Confirmed",
+      "aPayer": "To be paid",
+      "termines": "Finished",
+      "annules": "Cancelled"
+    }
   },
   "demandes": {
     "titre": "Consultation requests",
     "unite": "requests",
     "vide": "No requests yet.",
-    "tuiles": { "envoyees": "Awaiting reply", "acceptees": "Accepted", "refusees": "Declined", "taux": "Acceptance rate" }
+    "tuiles": {
+      "envoyees": "Awaiting reply",
+      "acceptees": "Accepted",
+      "refusees": "Declined",
+      "taux": "Acceptance rate"
+    }
   },
   "paiements": {
     "titre": "Payments",
@@ -37,7 +51,12 @@
     "vide": "No payments yet.",
     "commission": "of which YIBOLO: {{montant}}",
     "rembourser": "Refund",
-    "tuiles": { "encaisse": "Collected", "commission": "YIBOLO’s share (10%)", "consultants": "Paid to consultants", "rembourses": "Refunded" },
+    "tuiles": {
+      "encaisse": "Collected",
+      "commission": "YIBOLO’s share (10%)",
+      "consultants": "Paid to consultants",
+      "rembourses": "Refunded"
+    },
     "fenetre": {
       "titre": "Refund the payment",
       "texte": "{{client}} will be refunded {{montant}}. If the appointment is still upcoming, it is cancelled. The client and the consultant are told.",
@@ -51,6 +70,43 @@
     "journal": {
       "action": "refunded a consultation payment",
       "objet": "{{reference}} · {{client}} · {{montant}}"
+    }
+  },
+  "missions": {
+    "titre": "Assignments",
+    "unite": "assignments",
+    "vide": "No assignments yet.",
+    "etapes": "{{n}}/{{total}} stages paid",
+    "tuiles": {
+      "propositions": "Proposals to approve",
+      "enCours": "In progress",
+      "terminees": "Finished",
+      "montant": "Value of assignments"
+    }
+  },
+  "avis": {
+    "titre": "Reviews of consultants",
+    "unite": "reviews",
+    "vide": "No reviews yet.",
+    "masquer": "Hide",
+    "retablir": "Restore",
+    "masque": "Review hidden: it no longer shows on the consultant’s page.",
+    "retabli": "Review restored.",
+    "motif": "Inappropriate content",
+    "etats": {
+      "masque": "Hidden",
+      "visible": "Visible"
+    },
+    "tuiles": {
+      "total": "Reviews",
+      "moyenne": "Average rating",
+      "visibles": "Visible",
+      "masques": "Hidden"
+    },
+    "journal": {
+      "masque": "hid a review of a consultant",
+      "retabli": "restored a review of a consultant",
+      "objet": "Review by {{auteur}}"
     }
   }
 }

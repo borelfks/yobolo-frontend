@@ -1,11 +1,13 @@
 {
   "fil": "Administration",
   "titre": "Consultations",
-  "sousTitre": "Les rendez-vous, les demandes et les paiements entre les clients et les consultants.",
+  "sousTitre": "Les rendez-vous, les demandes, les missions, les paiements et les avis entre les clients et les consultants.",
   "onglets": {
     "rendez-vous": "Rendez-vous ({{count}})",
     "demandes": "Demandes ({{count}})",
-    "paiements": "Paiements ({{count}})"
+    "paiements": "Paiements ({{count}})",
+    "missions": "Missions ({{count}})",
+    "avis": "Avis ({{count}})"
   },
   "recherche": "Rechercher (référence, client, consultant…)",
   "colonnes": {
@@ -17,19 +19,31 @@
     "quand": "Date",
     "envoyeeLe": "Envoyée le",
     "montant": "Montant",
-    "statut": "Statut"
+    "statut": "Statut",
+    "mission": "Mission",
+    "avis": "Avis"
   },
   "rdv": {
     "titre": "Rendez-vous",
     "unite": "rendez-vous",
     "vide": "Aucun rendez-vous pour l’instant.",
-    "tuiles": { "aVenir": "Confirmés", "aPayer": "À payer", "termines": "Terminés", "annules": "Annulés" }
+    "tuiles": {
+      "aVenir": "Confirmés",
+      "aPayer": "À payer",
+      "termines": "Terminés",
+      "annules": "Annulés"
+    }
   },
   "demandes": {
     "titre": "Demandes de consultation",
     "unite": "demandes",
     "vide": "Aucune demande pour l’instant.",
-    "tuiles": { "envoyees": "En attente de réponse", "acceptees": "Acceptées", "refusees": "Refusées", "taux": "Taux d’acceptation" }
+    "tuiles": {
+      "envoyees": "En attente de réponse",
+      "acceptees": "Acceptées",
+      "refusees": "Refusées",
+      "taux": "Taux d’acceptation"
+    }
   },
   "paiements": {
     "titre": "Paiements",
@@ -37,7 +51,12 @@
     "vide": "Aucun paiement pour l’instant.",
     "commission": "dont YIBOLO : {{montant}}",
     "rembourser": "Rembourser",
-    "tuiles": { "encaisse": "Encaissé", "commission": "Part de YIBOLO (10 %)", "consultants": "Reversé aux consultants", "rembourses": "Remboursés" },
+    "tuiles": {
+      "encaisse": "Encaissé",
+      "commission": "Part de YIBOLO (10 %)",
+      "consultants": "Reversé aux consultants",
+      "rembourses": "Remboursés"
+    },
     "fenetre": {
       "titre": "Rembourser le paiement",
       "texte": "{{client}} sera remboursé de {{montant}}. Si le rendez-vous est encore à venir, il est annulé. Le client et le consultant sont prévenus.",
@@ -51,6 +70,43 @@
     "journal": {
       "action": "a remboursé un paiement de consultation",
       "objet": "{{reference}} · {{client}} · {{montant}}"
+    }
+  },
+  "missions": {
+    "titre": "Missions",
+    "unite": "missions",
+    "vide": "Aucune mission pour l’instant.",
+    "etapes": "{{n}}/{{total}} étapes payées",
+    "tuiles": {
+      "propositions": "Propositions à valider",
+      "enCours": "En cours",
+      "terminees": "Terminées",
+      "montant": "Montant des missions"
+    }
+  },
+  "avis": {
+    "titre": "Avis sur les consultants",
+    "unite": "avis",
+    "vide": "Aucun avis pour l’instant.",
+    "masquer": "Masquer",
+    "retablir": "Rétablir",
+    "masque": "Avis masqué : il n’est plus montré sur la page du consultant.",
+    "retabli": "Avis rétabli.",
+    "motif": "Contenu inapproprié",
+    "etats": {
+      "masque": "Masqué",
+      "visible": "Visible"
+    },
+    "tuiles": {
+      "total": "Avis",
+      "moyenne": "Note moyenne",
+      "visibles": "Visibles",
+      "masques": "Masqués"
+    },
+    "journal": {
+      "masque": "a masqué un avis sur un consultant",
+      "retabli": "a rétabli un avis sur un consultant",
+      "objet": "Avis de {{auteur}}"
     }
   }
 }

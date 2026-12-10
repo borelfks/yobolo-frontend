@@ -98,3 +98,12 @@ export function demoDate(valeur: string) {
   if (!d) return valeur
   return formaterDate(d, valeur.split(' ')[1]?.endsWith('.') ? 'abregee' : 'longue')
 }
+
+/**
+ * La date d'une réponse à un avis : un horodatage (données de départ) se lit
+ * « il y a 5 jours » ; une date écrite en français (`dateDesDonnees`) se
+ * montre dans la langue choisie.
+ */
+export function dateReponse(valeur: string) {
+  return /^\d{4}-\d{2}-\d{2}T/.test(valeur) ? dateRelative(valeur) : demoDate(valeur)
+}

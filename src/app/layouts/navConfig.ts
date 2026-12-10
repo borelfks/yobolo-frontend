@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { Briefcase, Building2, CalendarClock, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Handshake, Heart, House, Inbox, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Users, Video } from 'lucide-react'
+import { Briefcase, Building2, CalendarClock, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Handshake, Heart, House, Inbox, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Star, Users, Video, Wallet } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -116,6 +116,10 @@ export const consultantNav: ProNavItem[] = [
   { labelKey: 'consultant.nav.missions', to: ROUTES.espaceConsultant.missions, icon: Briefcase },
   { labelKey: 'consultant.nav.agenda', to: ROUTES.espaceConsultant.agenda(), icon: CalendarDays },
   { labelKey: 'consultant.nav.salle', to: ROUTES.espaceConsultant.salle, icon: Video },
+  { labelKey: 'consultant.nav.clients', to: ROUTES.espaceConsultant.clients, icon: Users },
+  { labelKey: 'consultant.nav.revenus', to: ROUTES.espaceConsultant.revenus, icon: Wallet },
+  { labelKey: 'consultant.nav.avis', to: ROUTES.espaceConsultant.avis, icon: Star },
+  { labelKey: 'consultant.nav.statistiques', to: ROUTES.espaceConsultant.statistiques, icon: ChartColumn },
   { labelKey: 'consultant.nav.disponibilites', to: ROUTES.espaceConsultant.disponibilites, icon: CalendarClock },
 ]
 

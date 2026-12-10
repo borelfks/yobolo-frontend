@@ -8,7 +8,8 @@
     "ecole": "École",
     "accueil": "Accueil",
     "comptes": "Comptes",
-    "emploi": "Emploi"
+    "emploi": "Emploi",
+    "consultation": "Consultation"
   },
   "chiffres": {
     "aria": "Chiffres de la période",
@@ -226,5 +227,30 @@
       "attente": "En attente",
       "refusees": "Refusées"
     }
+  },
+  "consultation": {
+    "consultants": "Consultants vérifiés",
+    "demandes": "Demandes",
+    "aTraiter_one": "{{count}} à traiter",
+    "aTraiter_other": "{{count}} à traiter",
+    "rendezVous": "Rendez-vous",
+    "annules_one": "{{count}} annulé",
+    "annules_other": "{{count}} annulés",
+    "missions": "Missions",
+    "enCours_one": "{{count}} en cours",
+    "enCours_other": "{{count}} en cours",
+    "paye": "Payé par les clients",
+    "part": "Part de YIBOLO (10 %)",
+    "services": "Services publiés",
+    "note": "Note moyenne",
+    "avis_one": "{{count}} avis",
+    "avis_other": "{{count}} avis",
+    "clients": "Les clients, par type de compte",
+    "modes": "Rendez-vous, par mode d’intervention",
+    "rdvUnite": "rendez-vous",
+    "servicesType": "Services, par type",
+    "servicesUnite": "services",
+    "plusDemandes": "Consultants les plus demandés",
+    "aucun": "Aucune demande sur la période"
   }
 }

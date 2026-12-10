@@ -398,7 +398,12 @@
       "statut": "Status",
       "rembourse": "Refunded on {{quand}}",
       "total": "Total amount",
-      "mention": "Simulated payment: no money was taken. Receipt issued by YIBOLO."
+      "mention": "Simulated payment: no money was taken. Receipt issued by YIBOLO.",
+      "factureA": "Billed to",
+      "retourRevenus": "Income & payments",
+      "telechargerFacture": "Download the invoice (PDF)",
+      "titreFacture": "Invoice",
+      "mentionFacture": "Invoice issued by YIBOLO on behalf of the consultant. Simulated payment: no money was taken."
     },
     "retourMissions": "My assignments",
     "voirMission": "View the assignment",

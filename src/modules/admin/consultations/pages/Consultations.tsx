@@ -6,25 +6,29 @@ import { useCollection } from '@/data'
 import { CelluleContenu, CelluleTexte } from '@/modules/admin/moderation/components/CelluleContenu'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { ajouterAuJournal } from '@/modules/admin/journal'
-import { BadgeDemande, BadgePaiement, BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
+import { BadgeDemande, BadgeMission, BadgePaiement, BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
 import { Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Champ, Encadre } from '@/shared/blocs/Formulaire'
 import { ElementFil, OngletLien } from '@/shared/blocs/liensPage'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
+import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { PaiementConsultation } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
 import { fcfa, num, pct } from '@/shared/utils/format'
 import { rembourserParYibolo } from '@/shared/utils/rendezVous'
+import { totalMission } from '@/shared/utils/missions'
+import { ecrireStatut } from '@/modules/admin/moderation/moderationEcritures'
 
-export type OngletConsultations = 'rendez-vous' | 'demandes' | 'paiements'
+export type OngletConsultations = 'rendez-vous' | 'demandes' | 'missions' | 'paiements' | 'avis'
 
 /**
  * Consultations (canevas, page 9) : tout ce qui se passe entre les clients et
- * les consultants : rendez-vous, demandes, paiements (YIBOLO prélève 10 %).
+ * les consultants : rendez-vous, demandes, missions, paiements (YIBOLO prélève
+ * 10 %), avis (à masquer).
  * L'équipe peut rembourser un paiement (le rendez-vous à venir est annulé ;
  * le client et le consultant sont prévenus ; l'action est notée au journal).
  */
@@ -33,6 +37,8 @@ export function Consultations({ onglet }: { onglet: OngletConsultations }) {
   const rendezVous = useCollection('rendezVous')
   const demandes = useCollection('demandesConsultation')
   const paiements = useCollection('paiementsConsultation')
+  const missions = useCollection('missions')
+  const avis = useCollection('avisConsultants')
   const segment = (o: OngletConsultations) => (o === 'rendez-vous' ? undefined : o)
   return (
     <>
@@ -51,9 +57,9 @@ export function Consultations({ onglet }: { onglet: OngletConsultations }) {
         sousTitre={t('sousTitre')}
         onglets={
           <OngletsPage>
-            {(['rendez-vous', 'demandes', 'paiements'] as const).map((o) => (
+            {(['rendez-vous', 'demandes', 'missions', 'paiements', 'avis'] as const).map((o) => (
               <OngletLien key={o} to="/admin/consultations/{-$onglet}" params={{ onglet: segment(o) }} activeOptions={{ exact: true }}>
-                {t(`onglets.${o}`, { count: { 'rendez-vous': rendezVous.length, demandes: demandes.length, paiements: paiements.length }[o] })}
+                {t(`onglets.${o}`, { count: { 'rendez-vous': rendezVous.length, demandes: demandes.length, missions: missions.length, paiements: paiements.length, avis: avis.length }[o] })}
               </OngletLien>
             ))}
           </OngletsPage>
@@ -61,7 +67,9 @@ export function Consultations({ onglet }: { onglet: OngletConsultations }) {
       />
       {onglet === 'rendez-vous' && <ListeRendezVous />}
       {onglet === 'demandes' && <ListeDemandes />}
+      {onglet === 'missions' && <ListeMissions />}
       {onglet === 'paiements' && <ListePaiements />}
+      {onglet === 'avis' && <ListeAvisConsultants />}
     </>
   )
 }
@@ -234,5 +242,89 @@ function FenetreRembourser({ p, onFermer }: { p: PaiementConsultation; onFermer:
         <Textarea id="remb-motif" rows={3} maxLength={300} value={motif} onChange={(e) => setMotif(e.target.value)} aria-invalid={!!erreur || undefined} />
       </Champ>
     </Fenetre>
+  )
+}
+
+function ListeMissions() {
+  const { t } = useTranslation('admin-consultations')
+  const nom = useNomConsultant()
+  const lignes = useCollection('missions').toSorted((a, b) => b.le.localeCompare(a.le))
+  return (
+    <TableauDonnees
+      label={t('missions.titre')}
+      donnees={lignes}
+      getId={(m) => m.id}
+      tuiles={
+        <Grille colonnes="quatre">
+          <TuileChiffre nom={t('missions.tuiles.propositions')} valeur={num(lignes.filter((m) => m.statut === 'proposee' || m.statut === 'modification').length)} />
+          <TuileChiffre nom={t('missions.tuiles.enCours')} valeur={num(lignes.filter((m) => m.statut === 'enCours' || m.statut === 'aConfirmer').length)} />
+          <TuileChiffre nom={t('missions.tuiles.terminees')} valeur={num(lignes.filter((m) => m.statut === 'terminee').length)} />
+          <TuileChiffre nom={t('missions.tuiles.montant')} valeur={fcfa(lignes.filter((m) => m.statut !== 'refusee').reduce((n, m) => n + totalMission(m), 0))} />
+        </Grille>
+      }
+      recherche={{ placeholder: t('recherche'), texte: (m) => `${m.reference} ${m.titre} ${m.clientNom} ${nom(m.expertId)}` }}
+      colonnes={[
+        { id: 'mission', entete: t('colonnes.mission'), largeur: 'minmax(0, 2fr)', cellule: (m) => <CelluleContenu titre={m.titre} sous={`${m.reference} · ${formaterDate(m.le, 'moyenne')}`} /> },
+        { id: 'client', entete: t('colonnes.client'), largeur: 'minmax(0, 1.3fr)', cellule: (m) => <CelluleTexte>{m.clientNom}</CelluleTexte> },
+        { id: 'consultant', entete: t('colonnes.consultant'), largeur: 'minmax(0, 1fr)', cellule: (m) => <CelluleTexte>{nom(m.expertId)}</CelluleTexte> },
+        { id: 'montant', entete: t('colonnes.montant'), largeur: 'minmax(0, 0.9fr)', cellule: (m) => <CelluleContenu titre={fcfa(totalMission(m))} sous={t('missions.etapes', { n: m.etapes.filter((e) => e.paiementId).length, total: m.etapes.length })} /> },
+        { id: 'statut', entete: t('colonnes.statut'), largeur: 'minmax(0, 0.9fr)', cellule: (m) => <BadgeMission statut={m.statut} /> },
+      ]}
+      vide={{ titre: t('missions.vide') }}
+      unite={t('missions.unite')}
+    />
+  )
+}
+
+/** Les avis des clients sur les consultants : l'équipe peut en masquer un (il disparaît de la page du consultant). */
+function ListeAvisConsultants() {
+  const { t } = useTranslation('admin-consultations')
+  const { t: tc } = useTranslation()
+  const nom = useNomConsultant()
+  const moi = useAdministrateur()
+  const lignes = useCollection('avisConsultants').toSorted((a, b) => b.le.localeCompare(a.le))
+  const masques = new Set(useCollection('moderations').map((m) => m.id))
+  const masque = (id: string) => masques.has(`avisConsultants:${id}`)
+  const basculer = async (id: string, auteur: string, masquer: boolean) => {
+    try {
+      await ecrireStatut({ table: 'avisConsultants', id }, masquer, masquer ? t('avis.motif') : '', moi?.nom ?? '')
+      const fr = i18n.getFixedT('fr', 'admin-consultations', 'avis.journal')
+      await ajouterAuJournal({ qui: moi?.nom ?? '', action: masquer ? fr('masque') : fr('retabli'), objet: fr('objet', { auteur }), ton: masquer ? 'gray' : 'green' })
+      toast.success(masquer ? t('avis.masque') : t('avis.retabli'))
+    } catch (e) {
+      console.error(e)
+      toast.error(tc('errors.save'))
+    }
+  }
+  const etoiles = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n)
+  return (
+    <TableauDonnees
+      label={t('avis.titre')}
+      donnees={lignes}
+      getId={(a) => a.id}
+      tuiles={
+        <Grille colonnes="quatre">
+          <TuileChiffre nom={t('avis.tuiles.total')} valeur={num(lignes.length)} />
+          <TuileChiffre nom={t('avis.tuiles.moyenne')} valeur={lignes.length ? `${num(Math.round((lignes.reduce((n, a) => n + a.note, 0) / lignes.length) * 10) / 10)} / 5` : '—'} />
+          <TuileChiffre nom={t('avis.tuiles.visibles')} valeur={num(lignes.filter((a) => !masque(a.id)).length)} />
+          <TuileChiffre nom={t('avis.tuiles.masques')} valeur={num(lignes.filter((a) => masque(a.id)).length)} />
+        </Grille>
+      }
+      recherche={{ placeholder: t('recherche'), texte: (a) => `${a.nom} ${a.texte} ${nom(a.expertId)}` }}
+      colonnes={[
+        { id: 'avis', entete: t('colonnes.avis'), largeur: 'minmax(0, 2.2fr)', cellule: (a) => <CelluleContenu titre={`${etoiles(a.note)} · ${a.nom}`} sous={<span className="block whitespace-normal [overflow-wrap:anywhere]">{a.texte}</span>} /> },
+        { id: 'consultant', entete: t('colonnes.consultant'), largeur: 'minmax(0, 1fr)', cellule: (a) => <CelluleTexte>{nom(a.expertId)}</CelluleTexte> },
+        { id: 'le', entete: t('colonnes.quand'), largeur: 'minmax(0, 0.8fr)', cellule: (a) => <CelluleTexte>{formaterDate(a.le, 'moyenne')}</CelluleTexte> },
+        { id: 'statut', entete: t('colonnes.statut'), largeur: 'minmax(0, 0.7fr)', cellule: (a) => (masque(a.id) ? <Badge variant="red">{t('avis.etats.masque')}</Badge> : <Badge variant="green">{t('avis.etats.visible')}</Badge>) },
+      ]}
+      actions={(a) => (
+        <Button size="sm" variant={masque(a.id) ? 'secondary' : 'outline'} className="text-meta" onClick={() => void basculer(a.id, a.nom, !masque(a.id))}>
+          {masque(a.id) ? t('avis.retablir') : t('avis.masquer')}
+        </Button>
+      )}
+      largeurActions="110px"
+      vide={{ titre: t('avis.vide') }}
+      unite={t('avis.unite')}
+    />
   )
 }
