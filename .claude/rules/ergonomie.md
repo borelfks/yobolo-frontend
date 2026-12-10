@@ -35,7 +35,7 @@ Les façons de faire décidées avec le porteur du projet, valables **sur tous l
 2. Filtres, tri, recherche et page **dans l'adresse** (`useParametresRecherche`) : une liste filtrée se partage et revient au retour arrière.
 3. Liste vide ou recherche sans résultat : `EmptyState` avec une action (« Réinitialiser les filtres »).
 4. Les vignettes d'une même liste ont **la même taille**, aussi sur téléphone.
-5. Pas de prix sur les vignettes des listes ; les prix (permis des auto-écoles) sont dans les fiches.
+5. Pas de prix sur les vignettes des listes ; les prix (permis des auto-écoles, services des consultants) sont dans les fiches. Exception voulue : « Mes favoris » d'un consultant ou d'une formation de consultant garde son prix (décision du 2026-12-10).
 6. Les textes longs **passent à la ligne** et ne débordent jamais d'une carte (présentation, points forts, informations clés, noms longs).
 
 ## Notifications

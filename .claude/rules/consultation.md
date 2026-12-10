@@ -60,7 +60,8 @@ Décisions prises dans le canevas (notes des pages) :
 - **paiement simulé** (MTN Mobile Money, Orange Money, carte) : YIBOLO prélève **10 %** ; annulation gratuite jusqu'à 24 h avant (remboursé) ; une mission se paie **étape par étape** ;
 - la **salle de consultation** est simulée en attendant LiveKit ;
 - la **proposition acceptée tient lieu de convention** : pas de cadrage, de convention ni de signature ;
-- **comparer** 3 consultants au plus ; **devis comparatif** ;
+- **comparer** 3 consultants au plus (depuis sa page publique ou « Mes favoris » ; tableau côte à côte, critères à cocher, « Choisir ce consultant ») ; **devis comparatif** : la même demande à 3 consultants, chacun répond par son devis (montant, délai, livrables, modes, message), le client en choisit un (il tient lieu de convention, acompte payé), les autres sont prévenus « Devis non retenu » ;
+- **pas de prix sur les vignettes** des listes de consultants et de formations (comme sur l'image du client) ; **« Mes favoris » garde le prix** (« À partir de … », « … pour le groupe »), comme sur son image (décision du 2026-12-10) ; le prix est sur la page publique et dans la comparaison ;
 - l'**avis** d'un client : note globale et commentaire (sans notes par critère), publié après vérification par YIBOLO ;
 - **pas d'assistant IA** ;
 - l'étape « Activité » de l'inscription dit ce qu'il propose (consultations, formations) et son **mode d'intervention** (en ligne, en présentiel, sur site) : **dans l'application depuis le 2026-12-10** (page 1 du canevas, inscription et connexion, implémentée).
