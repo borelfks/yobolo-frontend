@@ -143,7 +143,8 @@
       "formation": "Book a date",
       "forfait": "Book",
       "reserver": "Book"
-    }
+    },
+    "comparer": "Compare with other consultants"
   },
   "creneau": {
     "aucun": "No free slot in the next 3 weeks. Send a consultation request: the consultant will suggest a date.",
@@ -640,6 +641,97 @@
       "autres_other": "The {{count}} other consultants are told their quote was not selected.",
       "bouton": "Choose and pay {{montant}}",
       "fait": "Quote chosen: the assignment starts."
+    },
+    "demande": {
+      "titre": "Request competing quotes",
+      "sousTitre": "Send the same request to several consultants: each replies with a quote (price, timeframe, deliverables), and you choose the best.",
+      "domaine": "Area",
+      "prestation": "Type of service",
+      "choisir": "Choose",
+      "titreDemande": "Title of the request",
+      "titreExemple": "E.g.: Tax audit and cash flow for our 4 branches",
+      "besoin": "Your need",
+      "besoinAide": "The context, the goal, the expected results ({{n}}/1,000 characters).",
+      "delai": "Desired timeframe",
+      "budget": "Estimated budget",
+      "mode": "Preferred mode of delivery",
+      "documents": "Useful documents",
+      "facultatif": "(optional)",
+      "ajouterDocument": "Add a file",
+      "retirerDocument": "Remove {{nom}}",
+      "nbDocuments_one": "{{count}} document",
+      "nbDocuments_other": "{{count}} documents",
+      "consultantsTitre": "Choose the consultants ({{max}} at most)",
+      "consultantsAide": "Those you were comparing are already chosen; you can remove or add some.",
+      "envoyeeA": "Sent to",
+      "auNomDe": "On behalf of",
+      "info_one": "Each consultant receives your request and sees they are compared with {{count}} other. You will be told of each quote received.",
+      "info_other": "Each consultant receives your request and sees they are compared with {{count}} others. You will be told of each quote received.",
+      "conditions": "I accept the YIBOLO Terms of Use.",
+      "precedent": "Previous",
+      "annuler": "Cancel",
+      "retourComparaison": "Back to the comparison",
+      "suivantConsultants": "Next: Consultants",
+      "suivantEnvoi": "Next: Send",
+      "envoyer_one": "Send my request to the consultant",
+      "envoyer_other": "Send my request to the {{count}} consultants",
+      "envoyee_one": "Request sent to the consultant.",
+      "envoyee_other": "Request sent to the {{count}} consultants.",
+      "selection": "Selected consultants ({{n}}/{{max}})",
+      "aucun": "No consultant chosen.",
+      "comment": {
+        "titre": "How does it work?",
+        "un": "You send a single request to the chosen consultants.",
+        "deux": "Each one usually replies with a quote within 24 hours.",
+        "trois": "You compare the quotes and choose one.",
+        "quatre": "The assignment starts; the other consultants are told.",
+        "rien": "Nothing is paid before you choose a quote."
+      },
+      "erreurs": {
+        "domaine": "Choose the area.",
+        "prestation": "Choose the type of service.",
+        "titre": "Give your request a title (at least 5 characters).",
+        "besoin": "Describe your need (at least 30 characters).",
+        "delai": "Choose the desired timeframe.",
+        "mode": "Choose the mode of delivery.",
+        "consultants": "Choose at least 2 consultants.",
+        "tropLourd": "The file is larger than 3 MB.",
+        "conditions": "Accept the Terms of Use to send."
+      }
+    }
+  },
+  "comparer": {
+    "titre": "Compare consultants",
+    "sousTitre": "Look at their offers, prices and reviews, then choose the consultant who best fits your need.",
+    "aComparer": "Consultants to compare ({{n}}/{{max}})",
+    "retirer": "Remove {{nom}} from the comparison",
+    "ajouter": "Add a consultant",
+    "criteres": "Comparison criteria",
+    "critere": "Criteria",
+    "lignes": {
+      "domaines": "Areas of expertise",
+      "experience": "Experience",
+      "tarifs": "Prices (from)",
+      "disponibilite": "Availability",
+      "modes": "Mode of delivery",
+      "formations": "Training",
+      "avis": "Client ratings",
+      "certifications": "Certifications",
+      "langues": "Languages",
+      "ville": "City"
+    },
+    "choisir": "Choose this consultant",
+    "services": "See their services",
+    "vide": {
+      "titre": "No consultants to compare",
+      "texte": "Add up to 3 consultants from their page or from “My favourites”.",
+      "voir": "Find a consultant"
+    },
+    "devis": {
+      "titre": "A wider need?",
+      "texte_one": "Send the same request to this consultant and others: each replies with a quote, you choose.",
+      "texte_other": "Send the same request to these {{count}} consultants: each replies with a quote, you choose.",
+      "bouton": "Request competing quotes"
     }
   }
 }

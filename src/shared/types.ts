@@ -538,7 +538,7 @@ export type Expert = {
   /** Paramètres › Encaissement : où YIBOLO lui verse ses gains (Mobile Money). */
   encaissement?: { moyen: MoyenPaiement; compte: string }
   /** Paramètres › Préférences : les valeurs proposées quand il crée un service. */
-  preferences?: { duree: number; modes: ModeIntervention[]; factureAuto: boolean }
+  preferences?: { duree: number; modes: ModeIntervention[] }
   /** Langues de travail (liste des langues de l'admin). */
   langues?: string[]
   /** « À propos de moi ». */

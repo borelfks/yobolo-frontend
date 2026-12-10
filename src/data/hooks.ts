@@ -335,7 +335,7 @@ export function usePermisCatalogue() {
 }
 
 /** Les rôles d'une équipe ; `pour` : ceux d'une école ou d'une entreprise. */
-export function useRoles(pour?: 'ecole' | 'entreprise') {
+export function useRoles(pour?: 'ecole' | 'entreprise' | 'consultant') {
   return useCollection('roles').filter((r) => !pour || !r.pour || r.pour === pour)
 }
 

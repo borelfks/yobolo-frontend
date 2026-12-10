@@ -63,7 +63,7 @@ export function useMonEcole() {
 }
 
 /**
- * L'organisation dont le compte gère l'espace : son école ou son entreprise.
+ * L'organisation dont le compte gère l'espace : son école, son entreprise ou sa fiche de consultant.
  * Les paramètres de l'espace (réglages, utilisateurs, invitation) sont les
  * mêmes pour les deux ; seuls l'identifiant, les adresses et les rôles changent.
  */
@@ -71,6 +71,9 @@ export function useOrganisation() {
   const { account } = useSession()
   const { ecole } = useMonEcole()
   const entreprise = account?.role === 'entreprise'
+  // Un consultant n'a ni école ni entreprise : ses réglages (sécurité) sont rangés sous sa fiche.
+  if (account?.role === 'consultant')
+    return { id: account.consultantId ?? account.id, genre: 'consultant' as const, parametres: (section?: string) => ROUTES.espaceConsultant.parametres(section), inviter: ROUTES.espaceConsultant.root, racine: ROUTES.espaceConsultant.root }
   return {
     id: entreprise ? (account?.entrepriseId ?? '') : ecole.id,
     genre: entreprise ? ('entreprise' as const) : ('ecole' as const),

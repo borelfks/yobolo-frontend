@@ -861,5 +861,40 @@
     "clients": "Your clients, by type",
     "clientsUnite": "client(s)",
     "aucunClient": "No clients"
+  },
+  "parametres": {
+    "titre": "Settings",
+    "sousTitre": "Your account, notifications, payouts and consultation preferences.",
+    "onglets": {
+      "compte": "Account",
+      "securite": "Security",
+      "notifications": "Notifications",
+      "encaissement": "Payouts",
+      "preferences": "Preferences"
+    },
+    "voirNotifications": "See my notifications",
+    "encaissement": {
+      "titre": "Payouts",
+      "description": "Where YIBOLO pays your earnings.",
+      "moyen": "Payout method",
+      "numero": "Mobile Money number",
+      "info": "It is suggested when you withdraw your earnings (Earnings & payments). Simulated payout: no money is paid.",
+      "erreurNumero": "Enter a valid Cameroonian number.",
+      "annuler": "Cancel",
+      "enregistrer": "Save",
+      "enregistre": "Payout details saved."
+    },
+    "preferences": {
+      "titre": "Consultation preferences",
+      "description": "The values suggested by default when you create a service.",
+      "duree": "Length of consultations",
+      "modes": "Mode of delivery",
+      "erreurModes": "Choose at least one mode of delivery.",
+      "reservations": "Booking notice and free cancellation are set with your hours.",
+      "voirDisponibilites": "My availability",
+      "annuler": "Cancel",
+      "enregistrer": "Save",
+      "enregistre": "Preferences saved."
+    }
   }
 }

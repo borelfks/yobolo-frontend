@@ -143,7 +143,8 @@
       "formation": "Réserver une date",
       "forfait": "Réserver",
       "reserver": "Réserver"
-    }
+    },
+    "comparer": "Comparer avec d’autres consultants"
   },
   "creneau": {
     "aucun": "Aucun créneau libre dans les 3 prochaines semaines. Faites une demande de consultation : le consultant vous proposera une date.",
@@ -640,6 +641,97 @@
       "autres_other": "Les {{count}} autres consultants sont prévenus que leur devis n’est pas retenu.",
       "bouton": "Choisir et payer {{montant}}",
       "fait": "Devis choisi : la mission commence."
+    },
+    "demande": {
+      "titre": "Demander un devis comparatif",
+      "sousTitre": "Envoyez la même demande à plusieurs consultants : chacun vous répond par un devis (prix, délai, livrables), et vous choisissez le meilleur.",
+      "domaine": "Domaine",
+      "prestation": "Type de prestation",
+      "choisir": "Choisir",
+      "titreDemande": "Titre de la demande",
+      "titreExemple": "Ex. : Audit fiscal et trésorerie de nos 4 agences",
+      "besoin": "Votre besoin",
+      "besoinAide": "Le contexte, l’objectif, les résultats attendus ({{n}}/1 000 caractères).",
+      "delai": "Délai souhaité",
+      "budget": "Budget estimatif",
+      "mode": "Mode d’intervention souhaité",
+      "documents": "Documents utiles",
+      "facultatif": "(facultatif)",
+      "ajouterDocument": "Ajouter un fichier",
+      "retirerDocument": "Retirer {{nom}}",
+      "nbDocuments_one": "{{count}} document",
+      "nbDocuments_other": "{{count}} documents",
+      "consultantsTitre": "Choisissez les consultants ({{max}} au plus)",
+      "consultantsAide": "Ceux que vous compariez sont déjà choisis ; vous pouvez en retirer ou en ajouter.",
+      "envoyeeA": "Envoyée à",
+      "auNomDe": "Au nom de",
+      "info_one": "Chaque consultant reçoit votre demande et voit qu’il est comparé à {{count}} autre. Vous serez prévenu à chaque devis reçu.",
+      "info_other": "Chaque consultant reçoit votre demande et voit qu’il est comparé à {{count}} autres. Vous serez prévenu à chaque devis reçu.",
+      "conditions": "J’accepte les Conditions générales d’utilisation de YIBOLO.",
+      "precedent": "Précédent",
+      "annuler": "Annuler",
+      "retourComparaison": "Retour à la comparaison",
+      "suivantConsultants": "Suivant : Consultants",
+      "suivantEnvoi": "Suivant : Envoi",
+      "envoyer_one": "Envoyer ma demande au consultant",
+      "envoyer_other": "Envoyer ma demande aux {{count}} consultants",
+      "envoyee_one": "Demande envoyée au consultant.",
+      "envoyee_other": "Demande envoyée aux {{count}} consultants.",
+      "selection": "Consultants sélectionnés ({{n}}/{{max}})",
+      "aucun": "Aucun consultant choisi.",
+      "comment": {
+        "titre": "Comment ça se passe ?",
+        "un": "Vous envoyez une seule demande aux consultants choisis.",
+        "deux": "Chacun répond par un devis sous 24 h en général.",
+        "trois": "Vous comparez les devis et en choisissez un.",
+        "quatre": "La mission démarre ; les autres consultants sont prévenus.",
+        "rien": "Rien n’est payé avant d’avoir choisi un devis."
+      },
+      "erreurs": {
+        "domaine": "Choisissez le domaine.",
+        "prestation": "Choisissez le type de prestation.",
+        "titre": "Donnez un titre à votre demande (5 caractères au moins).",
+        "besoin": "Décrivez votre besoin (30 caractères au moins).",
+        "delai": "Choisissez le délai souhaité.",
+        "mode": "Choisissez le mode d’intervention.",
+        "consultants": "Choisissez au moins 2 consultants.",
+        "tropLourd": "Le fichier dépasse 3 Mo.",
+        "conditions": "Acceptez les Conditions générales pour envoyer."
+      }
+    }
+  },
+  "comparer": {
+    "titre": "Comparer des consultants",
+    "sousTitre": "Analysez leurs offres, leurs tarifs et leurs avis, puis choisissez le consultant le plus adapté à votre besoin.",
+    "aComparer": "Consultants à comparer ({{n}}/{{max}})",
+    "retirer": "Retirer {{nom}} de la comparaison",
+    "ajouter": "Ajouter un consultant",
+    "criteres": "Critères de comparaison",
+    "critere": "Critères",
+    "lignes": {
+      "domaines": "Domaines d’expertise",
+      "experience": "Expérience",
+      "tarifs": "Tarifs (à partir de)",
+      "disponibilite": "Disponibilité",
+      "modes": "Mode d’intervention",
+      "formations": "Formations",
+      "avis": "Évaluations clients",
+      "certifications": "Certifications",
+      "langues": "Langues",
+      "ville": "Ville"
+    },
+    "choisir": "Choisir ce consultant",
+    "services": "Voir ses services",
+    "vide": {
+      "titre": "Aucun consultant à comparer",
+      "texte": "Ajoutez jusqu’à 3 consultants depuis leur page ou depuis « Mes favoris ».",
+      "voir": "Trouver un consultant"
+    },
+    "devis": {
+      "titre": "Un besoin plus large ?",
+      "texte_one": "Envoyez la même demande à ce consultant et à d’autres : chacun répond par un devis, vous choisissez.",
+      "texte_other": "Envoyez la même demande à ces {{count}} consultants : chacun répond par un devis, vous choisissez.",
+      "bouton": "Demander un devis comparatif"
     }
   }
 }

@@ -109,7 +109,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
     domaine: service?.domaine ?? moi.domaines[0] ?? '',
     titre: service?.titre ?? '',
     description: service?.description ?? '',
-    duree: String(service?.type === 'pack' ? (service.dureeMois ?? 3) : (service?.duree ?? (typeDepart === 'formation' ? 420 : typeDepart === 'pack' ? 3 : 60))),
+    duree: String(service?.type === 'pack' ? (service.dureeMois ?? 3) : (service?.duree ?? (typeDepart === 'formation' ? 420 : typeDepart === 'pack' ? 3 : (moi.preferences?.duree ?? 60)))),
     tarification: service?.tarification ?? 'heure',
     tarif: champMontant(service?.tarif),
     forfait: !!service?.forfait,
@@ -118,7 +118,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
     livrables: service?.livrables ?? [],
     participants: String(service?.participants ?? 20),
     attestation: service?.attestation ?? true,
-    modes: (service?.modes ?? moi.modes ?? []) as ModeIntervention[],
+    modes: (service?.modes ?? moi.preferences?.modes ?? moi.modes ?? []) as ModeIntervention[],
     adresse: service?.adresse ?? adresseConnue,
     actif: service?.actif ?? true,
   })
@@ -183,7 +183,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
                   if (!x) return
                   setValue('type', x as TypeService, { shouldDirty: true })
                   // La durée par défaut du nouveau type (une séance, une journée de formation, trois mois de pack).
-                  setValue('duree', x === 'formation' ? '420' : x === 'pack' ? '3' : '60')
+                  setValue('duree', x === 'formation' ? '420' : x === 'pack' ? '3' : String(moi.preferences?.duree ?? 60))
                 }} className="flex-wrap justify-start gap-2" aria-label={t('champs.type')}>
                 {TYPES_SERVICE.map((x) => (
                   <ToggleGroupItem key={x} value={x}>

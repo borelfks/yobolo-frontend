@@ -1,7 +1,7 @@
 import { createRoute, type RouteComponent } from '@tanstack/react-router'
 import { ConsultantLayout } from '@/app/layouts/ConsultantLayout'
 import { ROUTE_PATTERNS as P } from '@/shared/utils/routes'
-import { AgendaConsultant, AjouterExpertise, ClientsConsultant, DemandesConsultant, ReputationConsultant, RevenusConsultant, StatistiquesConsultant, DevisRecu, MissionsConsultant, PropositionMission, DisponibilitesConsultant, EditionService, ProfilConsultant, RendezVousConsultant, SalleConsultant, ServicesConsultant, TableauConsultant } from './pages'
+import { AgendaConsultant, AjouterExpertise, ClientsConsultant, DemandesConsultant, ReputationConsultant, RevenusConsultant, StatistiquesConsultant, ParametresConsultant, DevisRecu, MissionsConsultant, PropositionMission, DisponibilitesConsultant, EditionService, ProfilConsultant, RendezVousConsultant, SalleConsultant, ServicesConsultant, TableauConsultant } from './pages'
 import { racine } from './racine'
 
 /** L'espace du consultant (univers Consultation) : son menu, la barre du haut, réservé à un compte consultant (ConsultantLayout). */
@@ -30,6 +30,7 @@ export const routesConsultant = cadre.addChildren([
   page(P.espaceConsultant.facture, RevenusConsultant),
   page(P.espaceConsultant.avis, ReputationConsultant),
   page(P.espaceConsultant.statistiques, StatistiquesConsultant),
+  page(P.espaceConsultant.parametres, ParametresConsultant),
   page(P.espaceConsultant.rendezVous, RendezVousConsultant),
   page(P.espaceConsultant.agenda, AgendaConsultant),
   page(P.espaceConsultant.salle, SalleConsultant),

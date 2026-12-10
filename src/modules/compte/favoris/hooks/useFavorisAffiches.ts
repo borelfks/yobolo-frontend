@@ -36,6 +36,8 @@ export type FavoriAffiche = {
   details: string
   action: string
   vers: string
+  /** Un consultant gardé : son identifiant (« Comparer mes consultants »). */
+  consultantId?: string
   retirer: () => void
 }
 
@@ -92,6 +94,7 @@ export function useFavorisAffiches() {
         details: [c.domainesNoms.join(', '), c.prixMin ? t('ligne.aPartirDe', { prix: fcfa(c.prixMin) }) : undefined].filter(Boolean).join(' · '),
         action: t('ligne.voirProfil'),
         vers: ROUTES.consultant(c.id),
+        consultantId: c.id,
       })
     } else if (fav.kind === 'formationConsultant') {
       const c = consultants.find((x) => x.services.some((s) => s.id === fav.id))

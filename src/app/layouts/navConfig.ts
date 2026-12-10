@@ -121,6 +121,7 @@ export const consultantNav: ProNavItem[] = [
   { labelKey: 'consultant.nav.avis', to: ROUTES.espaceConsultant.avis, icon: Star },
   { labelKey: 'consultant.nav.statistiques', to: ROUTES.espaceConsultant.statistiques, icon: ChartColumn },
   { labelKey: 'consultant.nav.disponibilites', to: ROUTES.espaceConsultant.disponibilites, icon: CalendarClock },
+  { labelKey: 'consultant.nav.parametres', to: ROUTES.espaceConsultant.parametres(), icon: SlidersVertical },
 ]
 
 /** Le menu de l'espace pro selon l'établissement géré. */

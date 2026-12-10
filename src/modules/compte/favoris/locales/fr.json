@@ -69,5 +69,7 @@
     "texte": "Ajoutez des formations, des établissements et des offres d’emploi à vos favoris pour les retrouver facilement.",
     "texteEcole": "Ajoutez des offres d’emploi à vos favoris pour les retrouver facilement."
   },
-  "texteEcole": "Retrouvez ici les offres d’emploi et les publications que vous avez enregistrées."
+  "texteEcole": "Retrouvez ici les offres d’emploi et les publications que vous avez enregistrées.",
+  "comparer_one": "Comparer mes consultants ({{count}})",
+  "comparer_other": "Comparer mes consultants ({{count}})"
 }

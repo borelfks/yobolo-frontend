@@ -7,6 +7,8 @@ import type { Compte, NotificationCompte, NotificationPro, PreferenceNotificatio
 export const SUJETS_NOTIFICATION: SujetNotification[] = ['review', 'message', 'candidature', 'profilPro', 'consultation', 'info']
 /** Les sujets dont une entreprise est prévenue (Paramètres › Notifications de l'espace entreprise). */
 export const SUJETS_NOTIFICATION_ENTREPRISE = ['candidature', 'offre', 'info', 'message'] as const satisfies readonly SujetNotification[]
+/** Les sujets dont un consultant est prévenu (Paramètres › Notifications de son espace). */
+export const SUJETS_NOTIFICATION_CONSULTANT = ['consultation', 'candidature', 'message', 'info'] as const satisfies readonly SujetNotification[]
 
 /**
  * Les canaux réglables : SMS et e-mail. Une notification arrive toujours dans

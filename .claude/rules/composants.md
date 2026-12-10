@@ -77,6 +77,8 @@
 | Réserver, demander : créneaux libres (un ou plusieurs), paiement simulé, colonne récapitulative | `ChoixCreneau`, `ChampsPaiement`, `RecapReservation` |
 | Un rendez-vous (client et consultant, un seul code) : ses faits, payer, reporter, annuler | `FaitsRendezVous`, `FenetrePayer`, `FenetreReporter`, `FenetreAnnuler` (`components/mes/BlocsRendezVous.tsx`) ; « Mes consultations » : `ConsultationsClient` |
 | La salle de consultation : une personne, la conversation et les documents, les notes du consultant | `TuileSalle`, `ConversationSalle`, `NotesSalle` (`components/salle/BlocsSalle.tsx`) |
+| La mission (client et consultant, un seul code) : sections, suivi, proposition, étapes, livrables, paiements ; fenêtres du client (accepter, payer une étape, modification, refus, examiner un livrable, confirmer la fin) ; un paiement, son reçu ou sa facture | `SectionMission`, `SuiviMission`, `PropositionMission`, `EtapesMission`, `LivrablesMission`, `PaiementsMission` (`components/mission/BlocsMission.tsx`), `FenetresClient.tsx` ; `FenetrePaiement` (`BlocsRendezVous.tsx`) ; `DocumentPaiement` (`components/mes/`) |
+| Devis comparatif : la comparaison des devis, le choix | `ComparaisonDevis` (`components/devis/`) |
 | Agenda et demandes du consultant : une ligne de rendez-vous, accepter, refuser | `LigneRdv`, `FenetreAccepter`, `FenetreRefuser` (`espace-consultant/components/BlocsAgenda.tsx`) |
 
 `EnteteFiche` accepte une fiche sans photo de couverture (bande de couleur) et une photo ronde (`rond`, une personne) ; `RangeePuces` prend `ariaLabel` quand elle n'a pas de libellé visible.

@@ -36,7 +36,7 @@ const COLONNES = 'grid grid-cols-[minmax(0,1fr)_repeat(2,56px)] items-center gap
  * Chaque bascule s'enregistre aussitôt dans `comptes`. `entreprise` : les sujets
  * d'une entreprise (Paramètres › Notifications de son espace).
  */
-export function ReglagesNotifications({ entreprise = false }: { entreprise?: boolean }) {
+export function ReglagesNotifications({ entreprise = false, sujets }: { entreprise?: boolean; sujets?: readonly SujetNotification[] }) {
   const { t } = useTranslation('espace')
   const { account } = useSession()
   if (!account) return null
@@ -65,7 +65,7 @@ export function ReglagesNotifications({ entreprise = false }: { entreprise?: boo
             </span>
           ))}
         </div>
-        {(entreprise ? SUJETS_NOTIFICATION_ENTREPRISE : SUJETS_NOTIFICATION).map((sujet) => {
+        {(entreprise ? SUJETS_NOTIFICATION_ENTREPRISE : (sujets ?? SUJETS_NOTIFICATION)).map((sujet) => {
           const pref = preferenceDe(account, sujet)
           const titre = entreprise ? t(`parametres.notifications.sujetsEntreprise.${sujet as (typeof SUJETS_NOTIFICATION_ENTREPRISE)[number]}.titre`) : t(`parametres.notifications.sujets.${sujet}.titre`)
           return (

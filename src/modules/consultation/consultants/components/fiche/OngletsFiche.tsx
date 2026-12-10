@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { BadgeCheck, Briefcase, CalendarCheck, CircleCheck, MessageSquareText, Trophy } from 'lucide-react'
+import { BadgeCheck, Briefcase, CalendarCheck, CircleCheck, MessageSquareText, Scale, Trophy } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
@@ -290,6 +290,13 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
                 </Lien>
               </Button>
             </span>
+          )}
+          {!apercu && (
+            <Button asChild variant="link" className="self-start px-0">
+              <Lien to={ROUTES.comparer([c.id])}>
+                <Scale aria-hidden /> {t('comparer')}
+              </Lien>
+            </Button>
           )}
         </Carte>
       )}

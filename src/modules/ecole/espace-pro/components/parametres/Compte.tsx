@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { useOrganisation, useSession } from '@/modules/compte/auth/hooks/useSession'
 import { numeroPropre, numeroValide } from '@/shared/utils/telephone'
 import { data } from '@/data'
 import { Champ, ChampTelephone, PiedFormulaire } from '@/shared/blocs/Formulaire'
@@ -11,7 +11,6 @@ import { Input } from '@/shared/shadcn/input'
 import { Lien } from '@/shared/ui/Lien'
 import { initials } from '@/shared/utils/format'
 import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
-import { ROUTES } from '@/shared/utils/routes'
 import { CartePro, LigneReglage } from '@/shared/blocs/BlocsPro'
 import { sansIndicatif } from '@/modules/ecole/espace-pro/proData'
 import { aChange } from '@/shared/utils/modifications'
@@ -24,6 +23,9 @@ export function Compte() {
   const { t: tp } = useTranslation('pro')
   const id = useId()
   const { account } = useSession()
+  const organisation = useOrganisation()
+  // Le nom d'un consultant est celui de sa pièce d'identité, vérifiée par YIBOLO : il ne se change pas ici.
+  const consultant = organisation.genre === 'consultant'
   const [saisie, setSaisie] = useState<{ nom?: string; telephone?: string; email?: string }>({})
   const [erreurs, setErreurs] = useState<{ nom?: string; telephone?: string; email?: string }>({})
   const [enCours, setEnCours] = useState(false)
@@ -71,7 +73,7 @@ export function Compte() {
         </div>
         <div className="grid gap-3.5 lg:grid-cols-2">
           <Champ id={`${id}-nom`} label={t('nom')} erreur={erreurs.nom}>
-            <Input id={`${id}-nom`} value={nom} onChange={(e) => setSaisie((s) => ({ ...s, nom: e.target.value }))} aria-invalid={!!erreurs.nom || undefined} />
+            <Input id={`${id}-nom`} value={nom} readOnly={consultant} className={consultant ? 'bg-muted' : undefined} onChange={(e) => setSaisie((s) => ({ ...s, nom: e.target.value }))} aria-invalid={!!erreurs.nom || undefined} />
           </Champ>
           <Champ id={`${id}-tel`} label={t('telephone')} erreur={erreurs.telephone}>
             <ChampTelephone taille="md" id={`${id}-tel`} value={telephone} onChange={(e) => setSaisie((s) => ({ ...s, telephone: e.target.value }))} aria-invalid={!!erreurs.telephone || undefined} />
@@ -79,16 +81,18 @@ export function Compte() {
           <Champ id={`${id}-email`} label={t('email')} erreur={erreurs.email}>
             <Input id={`${id}-email`} type="email" value={email} onChange={(e) => setSaisie((s) => ({ ...s, email: e.target.value }))} aria-invalid={!!erreurs.email || undefined} />
           </Champ>
-          <Champ id={`${id}-role`} label={t('role')}>
-            <Input id={`${id}-role`} value={tp('roles.admin.nom')} readOnly className="bg-muted" />
-          </Champ>
+          {!consultant && (
+            <Champ id={`${id}-role`} label={t('role')}>
+              <Input id={`${id}-role`} value={tp('roles.admin.nom')} readOnly className="bg-muted" />
+            </Champ>
+          )}
         </div>
       </CartePro>
       <CartePro titre={t('securite')}>
         <div>
           <LigneReglage titre={t('motDePasse')} aide={t('motDePasseAide')}>
             <Button asChild variant="secondary" size="sm" className="h-[34px] px-3.5">
-              <Lien to={ROUTES.pro.settings('securite')}>{tp('commun.modifier')}</Lien>
+              <Lien to={organisation.parametres('securite')}>{tp('commun.modifier')}</Lien>
             </Button>
           </LigneReglage>
         </div>

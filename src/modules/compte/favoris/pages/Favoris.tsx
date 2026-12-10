@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Navigate, useRouterState } from '@tanstack/react-router'
-import { Heart } from 'lucide-react'
+import { Heart, Scale } from 'lucide-react'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { AstuceFavoris, LigneFavori } from '@/modules/compte/favoris/components/LigneFavori'
 import { FILTRES_FAVORIS, useFavorisAffiches, type FiltreFavoris } from '@/modules/compte/favoris/hooks/useFavorisAffiches'
@@ -70,6 +70,8 @@ function ListeFavoris() {
   const filtre: FiltreFavoris = filtres.find((f) => f === parametres.get('type')) ?? 'tous'
   const { lignes, nombre, toutSupprimer } = useFavorisAffiches()
   const affiches = lignes.filter((l) => filtre === 'tous' || l.genre === filtre)
+  // Comparer les consultants gardés (3 au plus, les premiers de la liste).
+  const aComparer = affiches.flatMap((l) => (l.consultantId ? [l.consultantId] : [])).slice(0, 3)
 
   return (
     <CarteCompte>
@@ -93,6 +95,13 @@ function ListeFavoris() {
           actif: f === filtre,
         }))}
       />
+      {aComparer.length >= 2 && (
+        <Button asChild variant="secondary" size="md" className="self-start">
+          <Lien to={ROUTES.comparer(aComparer)}>
+            <Scale aria-hidden /> {t('comparer', { count: aComparer.length })}
+          </Lien>
+        </Button>
+      )}
       {affiches.length > 0 ? (
         <div>
           {affiches.map((l) => (

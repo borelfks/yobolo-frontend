@@ -861,5 +861,40 @@
     "clients": "Vos clients, par type",
     "clientsUnite": "client(s)",
     "aucunClient": "Aucun client"
+  },
+  "parametres": {
+    "titre": "Paramètres",
+    "sousTitre": "Votre compte, vos notifications, vos encaissements et vos préférences de consultation.",
+    "onglets": {
+      "compte": "Compte",
+      "securite": "Sécurité",
+      "notifications": "Notifications",
+      "encaissement": "Encaissement",
+      "preferences": "Préférences"
+    },
+    "voirNotifications": "Voir mes notifications",
+    "encaissement": {
+      "titre": "Encaissement",
+      "description": "Où YIBOLO vous verse vos gains.",
+      "moyen": "Moyen d’encaissement",
+      "numero": "Numéro Mobile Money",
+      "info": "Il est proposé quand vous retirez vos gains (Revenus & paiements). Versement simulé : aucun argent n’est versé.",
+      "erreurNumero": "Saisissez un numéro camerounais valide.",
+      "annuler": "Annuler",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Encaissement enregistré."
+    },
+    "preferences": {
+      "titre": "Préférences de consultation",
+      "description": "Les valeurs proposées par défaut quand vous créez un service.",
+      "duree": "Durée des consultations",
+      "modes": "Mode d’intervention",
+      "erreurModes": "Choisissez au moins un mode d’intervention.",
+      "reservations": "Le délai de réservation et l’annulation gratuite se règlent avec vos horaires.",
+      "voirDisponibilites": "Mes disponibilités",
+      "annuler": "Annuler",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Préférences enregistrées."
+    }
   }
 }
