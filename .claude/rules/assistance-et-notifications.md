@@ -47,6 +47,9 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 | Consultant validé / refusé (avec le motif) | le consultant |
 | Profil professionnel validé / refusé | la personne |
 | Correction d'un accord demandée par l'admin | l'école |
+| Réservation payée, demande de consultation reçue, rendez-vous annulé ou reporté par le client, avis reçu | le consultant |
+| Demande acceptée ou refusée, rendez-vous confirmé, annulé par le consultant, consultation terminée | le client (personne, consultant ; école dans sa cloche ; entreprise) |
+| Paiement remboursé par YIBOLO | le client et le consultant |
 
 - **Pas** de notification pour une formation publiée par l'école elle-même, ni pour des fonctions masquées (préinscription, session de permis).
 - Écrire une notification : `notifier` (compte) / `notifierEcole` (`src/shared/utils/notifications.ts`), tables `notificationsCompte` et `notifications`.

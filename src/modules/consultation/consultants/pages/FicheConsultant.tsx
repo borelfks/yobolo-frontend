@@ -9,12 +9,15 @@ import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { usePublications } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
+import { BarreActionMobile } from '@/shared/blocs/BarreActionMobile'
 import { MessagePage } from '@/shared/blocs/Etats'
+import { Button } from '@/shared/shadcn/button'
 import { Encadre } from '@/shared/blocs/Formulaire'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { Lien } from '@/shared/ui/Lien'
 import { consultantVisible } from '@/shared/utils/consultation'
-import { num } from '@/shared/utils/format'
+import { fcfa, num } from '@/shared/utils/format'
+import { reservable } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
 const ONGLETS = ['services', 'experience', 'realisations', 'avis', 'publications'] as const
@@ -102,14 +105,26 @@ function Fiche() {
         actions={apercu ? undefined : <BoutonPartager titre={c.nom} />}
         onglets={onglets}
       />
-      <GrilleFiche aside={<ColonneConsultant c={c} />}>
+      <GrilleFiche aside={<ColonneConsultant c={c} apercu={apercu} />}>
         {onglet === 'profil' && <OngletProfil c={c} />}
-        {onglet === 'services' && <OngletServices c={c} />}
+        {onglet === 'services' && <OngletServices c={c} apercu={apercu} />}
         {onglet === 'experience' && <OngletExperience c={c} />}
         {onglet === 'realisations' && <OngletRealisations c={c} />}
         {onglet === 'avis' && <OngletAvis c={c} />}
         {onglet === 'publications' && <OngletPublications c={c} />}
       </GrilleFiche>
+      {!apercu && (
+        <BarreActionMobile>
+          {c.services.some(reservable) && (
+            <Button asChild size="lg" className="flex-1">
+              <Lien to={ROUTES.reserver(c.id)}>{c.prixMin > 0 ? t('reserverDes', { prix: fcfa(c.prixMin) }) : t('reserver')}</Lien>
+            </Button>
+          )}
+          <Button asChild size="lg" variant="secondary" className={c.services.some(reservable) ? undefined : 'flex-1'}>
+            <Lien to={ROUTES.demander(c.id)}>{t('demanderCourt')}</Lien>
+          </Button>
+        </BarreActionMobile>
+      )}
     </>
   )
 }

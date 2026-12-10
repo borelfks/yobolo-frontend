@@ -21,7 +21,8 @@
     "placeholder": {
       "autoEcole": "Décrivez brièvement votre expérience (ex. : qualité de la formation, moniteurs, organisation, véhicules, etc.).",
       "ecole": "Décrivez brièvement votre expérience (ex. : qualité de la formation, enseignants, organisation, équipements, etc.).",
-      "talent": "Décrivez brièvement votre expérience (ex. : sérieux, compétences, ponctualité, travail en équipe, etc.)."
+      "talent": "Décrivez brièvement votre expérience (ex. : sérieux, compétences, ponctualité, travail en équipe, etc.).",
+      "consultant": "Décrivez brièvement votre expérience (ex. : écoute, conseils utiles, ponctualité, résultats, etc.)."
     },
     "annuler": "Annuler",
     "publier": "Publier mon avis",
@@ -44,7 +45,8 @@
       "texte": "{{name}} a laissé un avis {{note}}★ sur votre établissement."
     },
     "compteur": "{{n}} / 500",
-    "introTalent": "Partagez votre expérience avec ce talent pour aider les autres entreprises."
+    "introTalent": "Partagez votre expérience avec ce talent pour aider les autres entreprises.",
+    "introConsultant": "Partagez votre expérience de cette consultation pour aider les autres clients."
   },
   "blocs": {
     "noteGlobale": "Note globale",

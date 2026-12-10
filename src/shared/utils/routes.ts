@@ -29,6 +29,14 @@ export const ROUTES = {
   consultationFormations: '/consultation?vue=formations',
   /** La page publique d'un consultant, avec son onglet (« services », « experience », « realisations », « avis », « publications »). */
   consultant: (id: string, tab?: string) => withTab(`/consultation/consultants/${encodeURIComponent(id)}`, tab),
+  /** Réserver un créneau chez un consultant (un service choisi d'avance si `service`). */
+  reserver: (id: string, service?: string) => `/consultation/consultants/${encodeURIComponent(id)}/reserver${service ? `?service=${encodeURIComponent(service)}` : ''}`,
+  /** Demander une consultation (un besoin décrit, sans paiement). */
+  demander: (id: string, service?: string) => `/consultation/consultants/${encodeURIComponent(id)}/demander${service ? `?service=${encodeURIComponent(service)}` : ''}`,
+  /** La salle de consultation d'un rendez-vous en ligne. */
+  salle: (rendezVous: string) => `/consultation/salle/${encodeURIComponent(rendezVous)}`,
+  /** « Mes consultations » d'une personne ou d'un consultant (comme client) : demandes, rendez-vous, paiements. */
+  mesConsultations: '/mes-consultations',
   /** L'univers Emploi : la liste des offres pour une personne (l'espace entreprise pour une entreprise). */
   emploi: '/emploi',
   /** La fiche d'une offre d'emploi, avec son onglet (« profil » : Profil recherché). */
@@ -110,6 +118,8 @@ export const ROUTES = {
     planning: '/pro/ecole/planning',
     settings: (section?: string) => withTab('/pro/ecole/parametres', section),
     inviteUser: '/pro/ecole/parametres/utilisateurs/inviter',
+    /** Les consultations de l'école, comme cliente d'un consultant. */
+    consultations: '/pro/ecole/consultations',
   },
 
   // -- Espace entreprise (univers Emploi) --------------------------------------
@@ -127,6 +137,8 @@ export const ROUTES = {
     statistiques: '/pro/entreprise/statistiques',
     parametres: (section?: string) => withTab('/pro/entreprise/parametres', section),
     inviter: '/pro/entreprise/parametres/utilisateurs/inviter',
+    /** Les consultations de l'entreprise, comme cliente d'un consultant. */
+    consultations: '/pro/entreprise/consultations',
   },
 
   // -- Espace du consultant (univers Consultation) ----------------------------
@@ -140,6 +152,12 @@ export const ROUTES = {
     nouveauService: (type?: 'formation' | 'pack') => (type ? `/pro/consultant/services/nouveau?type=${type}` : '/pro/consultant/services/nouveau'),
     modifierService: (id: string) => `/pro/consultant/services/${encodeURIComponent(id)}/modifier`,
     disponibilites: '/pro/consultant/disponibilites',
+    demandes: '/pro/consultant/demandes',
+    demande: (id: string) => `/pro/consultant/demandes/${encodeURIComponent(id)}`,
+    /** L'agenda (« liste » : tous les rendez-vous). */
+    agenda: (tab?: string) => withTab('/pro/consultant/agenda', tab),
+    rendezVous: (id: string) => `/pro/consultant/agenda/rendez-vous/${encodeURIComponent(id)}`,
+    salle: '/pro/consultant/salle',
   },
 } as const
 
@@ -200,6 +218,14 @@ export const ROUTE_PATTERNS = {
     parametres: 'parametres/{-$section}',
   },
   consultant: 'consultation/consultants/$id/{-$tab}',
+  reserver: 'consultation/consultants/$id/reserver',
+  demander: 'consultation/consultants/$id/demander',
+  salle: 'consultation/salle/$id',
+  mesConsultations: 'mes-consultations/{-$tab}',
+  mesConsultationsDetail: 'mes-consultations/$tab/$id',
+  /** Les consultations d'une école ou d'une entreprise, dans son espace. */
+  consultations: 'consultations/{-$tab}',
+  consultationsDetail: 'consultations/$tab/$id',
   espaceConsultant: {
     root: '/pro/consultant',
     profil: 'profil/{-$tab}',
@@ -208,5 +234,10 @@ export const ROUTE_PATTERNS = {
     nouveauService: 'services/nouveau',
     modifierService: 'services/$id/modifier',
     disponibilites: 'disponibilites',
+    demandes: 'demandes',
+    demande: 'demandes/$id',
+    agenda: 'agenda/{-$tab}',
+    rendezVous: 'agenda/rendez-vous/$id',
+    salle: 'salle',
   },
 } as const

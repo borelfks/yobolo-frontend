@@ -42,9 +42,10 @@
 | « Se déconnecter » | → `/connexion` |
 
 - Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école).
-  - Personne : Profil professionnel · Mes candidatures · Mes favoris · Paramètres · Aide et contact · Se déconnecter.
-  - École : Profil de l'établissement · Statistiques · Mes favoris (`/pro/ecole/favoris`) · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter.
-  - Entreprise : Mon espace entreprise · Offres d'emploi · Candidatures · Aide et contact · Se déconnecter.
+  - Personne : Profil professionnel · Mes consultations · Mes candidatures · Mes favoris · Paramètres · Aide et contact · Se déconnecter.
+  - École : Profil de l'établissement · Statistiques · Mes favoris (`/pro/ecole/favoris`) · Consultations (`/pro/ecole/consultations`) · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter.
+  - Entreprise : Mon espace entreprise · Offres d'emploi · Candidatures · Consultations (`/pro/entreprise/consultations`) · Aide et contact · Se déconnecter.
+  - Consultant : voir ci-dessous ; « Mes consultations » (`/mes-consultations`) y est aussi : un consultant peut être client d'un autre consultant.
   - On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).
 - « Voir ma page publique » ouvre un **aperçu** de la fiche de l'école : sans actions, seulement la navigation et « Répondre » aux avis (voir [avis-et-favoris.md](avis-et-favoris.md)).
 - Il n'y a pas de vraie sécurité (pas encore d'API) : ces gardes servent la démonstration. Ne pas ajouter de logique d'authentification réelle.

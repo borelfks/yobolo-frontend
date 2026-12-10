@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { BadgeCheck, Briefcase, CircleCheck, Trophy } from 'lucide-react'
+import { BadgeCheck, Briefcase, CalendarCheck, CircleCheck, MessageSquareText, Trophy } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
@@ -10,8 +11,12 @@ import { ArticleAvis, AucunAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole
 import { RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
 import { Carte, Fait, TitreCarte } from '@/shared/blocs/Fiche'
 import { Badge } from '@/shared/shadcn/badge'
+import { Button } from '@/shared/shadcn/button'
+import { Lien } from '@/shared/ui/Lien'
+import { creneauxLibres, dateEtHeure, reservable } from '@/shared/utils/reservations'
+import { ROUTES } from '@/shared/utils/routes'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
-import type { TypeService } from '@/shared/types'
+import type { ServiceConsultant, TypeService } from '@/shared/types'
 import { MODES_INTERVENTION, TYPES_SERVICE, type AnneesExperience } from '@/shared/utils/consultation'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { fcfa, num } from '@/shared/utils/format'
@@ -84,7 +89,7 @@ export function OngletProfil({ c }: { c: ConsultantResume }) {
 const FILTRES_SERVICES = ['tous', ...TYPES_SERVICE] as const
 
 /** Onglet « Services & Tarifs » : les services en ligne, filtrés par type (dans l'adresse). */
-export function OngletServices({ c }: { c: ConsultantResume }) {
+export function OngletServices({ c, apercu = false }: { c: ConsultantResume; apercu?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
   const [params, setParams] = useParametresRecherche()
   const filtre = FILTRES_SERVICES.find((f) => f === params.get('type')) ?? 'tous'
@@ -102,10 +107,37 @@ export function OngletServices({ c }: { c: ConsultantResume }) {
         {c.services
           .filter((s) => filtre === 'tous' || s.type === (filtre as TypeService))
           .map((s) => (
-            <CarteService key={s.id} s={s} />
+            <CarteService key={s.id} s={s} action={!apercu && <ActionService c={c} s={s} />} />
           ))}
       </div>
+      {!apercu && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+          <span className="flex min-w-0 flex-col">
+            <b className="text-base text-foreground">{t('surMesure.titre')}</b>
+            <span className="text-sm text-muted-foreground">{t('surMesure.texte', { nom: c.nom })}</span>
+          </span>
+          <Button asChild variant="secondary">
+            <Lien to={ROUTES.demander(c.id)}>{t('surMesure.bouton')}</Lien>
+          </Button>
+        </div>
+      )}
     </Carte>
+  )
+}
+
+/** L'action d'un service sur la page publique : le réserver (un créneau, une date, un pack), ou demander un devis. */
+function ActionService({ c, s }: { c: ConsultantResume; s: ServiceConsultant }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche.actionService' })
+  if (!reservable(s))
+    return (
+      <Button asChild size="sm" variant="secondary">
+        <Lien to={ROUTES.demander(c.id, s.id)}>{t('devis')}</Lien>
+      </Button>
+    )
+  return (
+    <Button asChild size="sm">
+      <Lien to={ROUTES.reserver(c.id, s.id)}>{s.type === 'pack' ? t('pack') : s.type === 'formation' ? t('formation') : s.forfait ? t('forfait') : t('reserver')}</Lien>
+    </Button>
   )
 }
 
@@ -218,17 +250,47 @@ function useDuConsultant(id: string) {
 }
 
 /** La colonne de droite : le prix de départ, et « En bref » (expérience, ce qu'il propose, modes, langues, ville). */
-export function ColonneConsultant({ c }: { c: ConsultantResume }) {
+export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; apercu?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
   const { t: tc } = useTranslation()
+  const dispo = useCollection('disponibilitesConsultant').find((d) => d.id === c.id)
+  const rendezVous = useCollection('rendezVous').filter((r) => r.expertId === c.id)
+  const [maintenant] = useState(() => new Date())
+  // Le prochain créneau libre d'une heure (ses disponibilités, moins ses rendez-vous).
+  const prochain = creneauxLibres(dispo, rendezVous, 60, maintenant)[0]?.heures[0]
+  const peutReserver = c.services.some(reservable)
   const types = TYPES_SERVICE.filter((x) => c.services.some((s) => s.type === x))
   const modes = MODES_INTERVENTION.filter((m) => (c.modes ?? []).includes(m) || c.services.some((s) => s.modes.includes(m)))
   return (
     <>
-      {c.prixMin > 0 && (
-        <Carte className="gap-1 p-4">
-          <span className="text-sm text-muted-foreground">{t('aPartirDe')}</span>
-          <b className="text-xl font-extrabold text-foreground">{fcfa(c.prixMin)}</b>
+      {(c.prixMin > 0 || !apercu) && (
+        <Carte className="gap-3 p-4">
+          {c.prixMin > 0 && (
+            <span className="flex flex-col gap-0.5">
+              <span className="text-sm text-muted-foreground">{t('aPartirDe')}</span>
+              <b className="text-xl font-extrabold text-foreground">{fcfa(c.prixMin)}</b>
+            </span>
+          )}
+          {prochain && (
+            <span className="flex items-center gap-2 text-sm font-semibold text-success">
+              <CalendarCheck className="size-4 shrink-0" aria-hidden />
+              {t('prochain', { quand: dateEtHeure(prochain.toISOString()) })}
+            </span>
+          )}
+          {!apercu && (
+            <span className="flex flex-col gap-2 max-lg:hidden">
+              {peutReserver && (
+                <Button asChild>
+                  <Lien to={ROUTES.reserver(c.id)}>{t('reserver')}</Lien>
+                </Button>
+              )}
+              <Button asChild variant="secondary">
+                <Lien to={ROUTES.demander(c.id)}>
+                  <MessageSquareText aria-hidden /> {t('demander')}
+                </Lien>
+              </Button>
+            </span>
+          )}
         </Carte>
       )}
       <Carte className="gap-2 p-4">

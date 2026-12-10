@@ -19,6 +19,8 @@ function MenuConsultant({ onNavigate, enTete }: { onNavigate?: () => void; enTet
   const { t } = useTranslation()
   const { account } = useSession()
   const moi = useCollectionWhenReady('experts')?.find((e) => e.id === account?.consultantId)
+  // Les demandes de consultation à traiter, en pastille rouge sur « Demandes de prestations ».
+  const aTraiter = useCollectionWhenReady('demandesConsultation')?.filter((d) => d.expertId === moi?.id && d.statut === 'envoyee').length ?? 0
   if (!moi) return null
   const cle = CLE_STATUT_CONSULTANT[statutConsultant(moi)]
   const Icone = ICONES_STATUT[cle]
@@ -43,7 +45,7 @@ function MenuConsultant({ onNavigate, enTete }: { onNavigate?: () => void; enTet
         onNavigate={onNavigate}
         enTete={enTete}
       />
-      <NavPro items={consultantNav} onNavigate={onNavigate} />
+      <NavPro items={consultantNav.map((i) => (i.to === ROUTES.espaceConsultant.demandes ? { ...i, compteur: aTraiter } : i))} onNavigate={onNavigate} />
     </>
   )
 }

@@ -1,6 +1,7 @@
 import { useParams } from '@tanstack/react-router'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { Assistance } from '@/modules/admin/assistance/pages/Assistance'
+import { Consultations } from '@/modules/admin/consultations/pages/Consultations'
 import { Equipe } from '@/modules/admin/equipe/pages/Equipe'
 import { Fonctionnalites } from '@/modules/admin/fonctionnalites/pages/Fonctionnalites'
 import { ONGLETS_MODERATION, type OngletModeration } from '@/modules/admin/moderation/moderationRegles'
@@ -101,6 +102,13 @@ export function AdminAssistance() {
   const onglet = useOnglet()
   if (onglet !== undefined && onglet !== 'traitees') return <Introuvable />
   return <Assistance onglet={onglet === 'traitees' ? 'traitees' : 'a-traiter'} />
+}
+
+/** Consultations : rendez-vous (sans segment), demandes, paiements. */
+export function AdminConsultations() {
+  const onglet = useOnglet()
+  if (onglet !== undefined && onglet !== 'demandes' && onglet !== 'paiements') return <Introuvable />
+  return <Consultations onglet={onglet ?? 'rendez-vous'} />
 }
 
 /** 10. Référentiels : les listes. */

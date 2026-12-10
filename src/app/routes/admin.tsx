@@ -84,6 +84,7 @@ export const routesAdmin = admin.addChildren([
     dans('moderation/{-$onglet}', 'AdminModeration'),
     dans('signalements/{-$onglet}', 'AdminSignalements'),
     dans('assistance/{-$onglet}', 'AdminAssistance'),
+    dans('consultations/{-$onglet}', 'AdminConsultations'),
     dans('referentiels/decoupage-geographique', 'AdminDecoupage'),
     dans('referentiels/{-$onglet}', 'AdminReferentiels'),
     dans('fonctionnalites', 'AdminFonctionnalites'),

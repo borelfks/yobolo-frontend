@@ -31,7 +31,8 @@
       "profileCentre": "Profil du centre",
       "trainingsCentre": "Cours de langue",
       "manageCourses": "Gérer les cours",
-      "newCourse": "Créer un cours"
+      "newCourse": "Créer un cours",
+      "consultations": "Consultations"
     },
     "menuMobile": "Menu de l’espace pro",
     "pagePublique": "Voir ma page publique →",
@@ -109,7 +110,9 @@
     "roleConsultant": "Consultant",
     "notifications": "Notifications",
     "mesPublications": "Mes publications",
-    "espaceConsultant": "Mon espace consultant"
+    "espaceConsultant": "Mon espace consultant",
+    "mesConsultations": "Mes consultations",
+    "consultations": "Consultations"
   },
   "pied": {
     "aideLegal": "Aide et légal",
@@ -131,7 +134,8 @@
       "candidatures": "Candidatures",
       "talents": "Talents",
       "statistiques": "Statistiques",
-      "parametres": "Paramètres"
+      "parametres": "Paramètres",
+      "consultations": "Consultations"
     }
   },
   "consultant": {
@@ -142,7 +146,10 @@
       "services": "Mes services",
       "gererServices": "Gérer mes services",
       "creerService": "Créer un service",
-      "disponibilites": "Mes disponibilités"
+      "disponibilites": "Mes disponibilités",
+      "demandes": "Demandes de prestations",
+      "agenda": "Agenda",
+      "salle": "Salle de consultation"
     }
   }
 }

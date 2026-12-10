@@ -17,7 +17,9 @@
       "note": "Client rating",
       "sansAvis": "No reviews yet",
       "avis_one": "{{count}} review",
-      "avis_other": "{{count}} reviews"
+      "avis_other": "{{count}} reviews",
+      "aVenir": "Upcoming appointments",
+      "demandes": "Requests to handle"
     },
     "aFaire": {
       "expertise_one": "{{count}} expertise being checked",
@@ -35,7 +37,11 @@
       "disponibilitesTexte": "The days and hours when clients can book you.",
       "voir": "View",
       "creer": "Create",
-      "indiquer": "Set"
+      "indiquer": "Set",
+      "demandes_one": "{{count}} request to handle",
+      "demandes_other": "{{count}} requests to handle",
+      "demandesTexte": "Accept a slot or decline: the client is waiting for your answer.",
+      "repondre": "Reply"
     },
     "completude": {
       "texte": "A complete profile builds trust with future clients.",
@@ -52,6 +58,11 @@
       "creerPack": "Create a package",
       "disponibilites": "My availability",
       "voirPage": "View my public page"
+    },
+    "rdv": {
+      "titre": "Next appointments",
+      "voir": "See the diary",
+      "vide": "No upcoming appointments."
     }
   },
   "profil": {
@@ -414,5 +425,131 @@
       "heures": "The end time comes after the start time.",
       "ferme": "Choose a future date."
     }
+  },
+  "demandes": {
+    "titre": "Service requests",
+    "sousTitre": "Your clients’ consultation requests: accept a slot or decline.",
+    "filtreAria": "Filter requests",
+    "filtres": {
+      "envoyee": "To handle ({{n}})",
+      "acceptee": "Accepted ({{n}})",
+      "refusee": "Declined ({{n}})",
+      "toutes": "All ({{n}})"
+    },
+    "recue": "received {{quand}}",
+    "voir": "View",
+    "videATraiter": "No requests to handle",
+    "vide": "No requests",
+    "videTexte": "Your clients’ consultation requests arrive here. You are also told in your notifications.",
+    "detail": {
+      "sousTitre": "Request from {{client}} · {{reference}}",
+      "besoin": "The client’s need",
+      "aTraiter": "{{client}} is waiting for your answer: accept a slot (the client pays to confirm) or decline.",
+      "acceptee": "Accepted: appointment on {{quand}} for {{montant}} ({{statut}}).",
+      "accepteeSeule": "Accepted.",
+      "refusee": "Declined: {{motif}}",
+      "voirRdv": "View the appointment",
+      "client": "Client",
+      "recue": "Received on",
+      "mode": "Mode of delivery",
+      "budget": "Budget",
+      "service": "Service",
+      "creneaux": "Preferred slots",
+      "aucunCreneau": "The client did not suggest a slot: suggest one.",
+      "documents_one": "Attached document ({{count}})",
+      "documents_other": "Attached documents ({{count}})"
+    },
+    "accepter": {
+      "bouton": "Accept",
+      "titre": "Accept the request",
+      "annuler": "Cancel",
+      "valider": "Accept and tell the client",
+      "creneau": "Slot",
+      "souhaite": "{{quand}} (preferred by the client)",
+      "autre": "Suggest another slot",
+      "pris_one": "{{count}} preferred slot is no longer free.",
+      "pris_other": "{{count}} preferred slots are no longer free.",
+      "duree": "Duration",
+      "montant": "Price (FCFA)",
+      "montantAide": "You will receive {{net}} (YIBOLO takes 10%).",
+      "adresseCabinet": "Your office address",
+      "adresseClient": "Client’s address",
+      "info": "Mode: {{mode}}. The client is told and pays to confirm the appointment.",
+      "fait": "Request accepted: {{client}} has been told.",
+      "erreurs": {
+        "creneau": "Choose a slot.",
+        "montant": "Enter a price of at least 1,000 FCFA.",
+        "adresse": "Enter the address."
+      }
+    },
+    "refuser": {
+      "bouton": "Decline",
+      "titre": "Decline the request",
+      "annuler": "Cancel",
+      "valider": "Decline",
+      "motif": "Reason",
+      "aide": "It is sent to the client.",
+      "erreur": "Give the reason (at least 5 characters).",
+      "fait": "Request declined: the client has been told."
+    }
+  },
+  "agenda": {
+    "titre": "Diary",
+    "sousTitre": "Your appointments with your clients.",
+    "onglets": {
+      "semaine": "Week",
+      "liste": "All appointments"
+    },
+    "semaine": "Week of {{debut}} to {{fin}}",
+    "nbSemaine_one": "{{count}} appointment",
+    "nbSemaine_other": "{{count}} appointments",
+    "precedente": "Previous week",
+    "suivante": "Next week",
+    "cetteSemaine": "This week",
+    "aujourdhui": "Today",
+    "libre": "No appointments",
+    "filtreAria": "Filter appointments",
+    "filtres": {
+      "aVenir": "Upcoming ({{n}})",
+      "aPayer": "To be paid ({{n}})",
+      "termine": "Finished ({{n}})",
+      "annule": "Cancelled ({{n}})",
+      "tous": "All ({{n}})"
+    },
+    "vide": "No appointments",
+    "videTexte": "Your clients book your free slots or send you a request."
+  },
+  "rdv": {
+    "agenda": "Diary",
+    "sousTitre": "With {{client}} ({{type}})",
+    "titre": "The appointment",
+    "annuler": "Cancel the appointment",
+    "salle": "Open the room",
+    "voirDemande": "View the request",
+    "net": "What you receive",
+    "netValeur": "{{net}} (YIBOLO takes {{commission}})",
+    "message": "Client’s message",
+    "notes": "My notes",
+    "avisRecu": "The client’s review",
+    "etat": {
+      "aPayer": "Waiting for {{client}}’s payment: the appointment will be confirmed once paid.",
+      "confirme": "Appointment confirmed and paid.",
+      "confirmeEnLigne": "Appointment confirmed and paid. Open the room at the time of the appointment.",
+      "termine": "Consultation finished. The client is invited to give a review.",
+      "avis": "Consultation finished. The client gave a review ({{note}}/5).",
+      "annuleParVous": "You cancelled: {{motif}}. The client is refunded.",
+      "annuleParClient": "Cancelled by the client: {{motif}}",
+      "annuleYibolo": "Cancelled by YIBOLO: {{motif}}. The client is refunded."
+    }
+  },
+  "salle": {
+    "titre": "Consultation room",
+    "sousTitre": "Your confirmed online appointments.",
+    "aVenir_one": "Upcoming ({{count}})",
+    "aVenir_other": "Upcoming ({{count}})",
+    "voir": "View",
+    "entrer": "Enter",
+    "vide": "No online appointments",
+    "videTexte": "Your confirmed online appointments will appear here."
   }
 }

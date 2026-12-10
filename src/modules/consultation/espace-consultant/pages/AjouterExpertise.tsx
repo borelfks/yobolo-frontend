@@ -93,7 +93,7 @@ function Ajout() {
       <EnteteEspace titre={t('titre')} sousTitre={t('sousTitre')} miettes={[{ label: tp('titre'), to: ROUTES.espaceConsultant.profil('expertises') }, { label: t('titre') }]} />
       <form noValidate onSubmit={(ev) => void (etape === 3 ? envoyer(ev) : (ev.preventDefault(), suivant()))}>
         <CartePro>
-          <BarreEtapes nombre={4} courante={etape + 1} noms={ETAPES.map((x) => t(`etapes.${x}`))} />
+          <BarreEtapes nombre={4} courante={etape} noms={ETAPES.map((x) => t(`etapes.${x}`))} />
           {etape === 0 && (
             <div className="grid gap-4 sm:grid-cols-2">
               <Champ id="x-titre" label={t('champs.titre')} requis erreur={e.titre?.message} className="sm:col-span-2">

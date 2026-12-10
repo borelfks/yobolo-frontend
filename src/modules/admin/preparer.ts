@@ -13,6 +13,8 @@ import adminSignalementsFr from '@/modules/admin/signalements/locales/fr.json'
 import adminSignalementsEn from '@/modules/admin/signalements/locales/en.json'
 import adminAssistanceFr from '@/modules/admin/assistance/locales/fr.json'
 import adminAssistanceEn from '@/modules/admin/assistance/locales/en.json'
+import adminConsultationsFr from '@/modules/admin/consultations/locales/fr.json'
+import adminConsultationsEn from '@/modules/admin/consultations/locales/en.json'
 import adminReferentielsFr from '@/modules/admin/referentiels/locales/fr.json'
 import adminReferentielsEn from '@/modules/admin/referentiels/locales/en.json'
 import adminFonctionnalitesFr from '@/modules/admin/fonctionnalites/locales/fr.json'
@@ -37,6 +39,7 @@ const TEXTES = {
   'admin-moderation': adminModerationFr,
   'admin-signalements': adminSignalementsFr,
   'admin-assistance': adminAssistanceFr,
+  'admin-consultations': adminConsultationsFr,
   'admin-referentiels': adminReferentielsFr,
   'admin-fonctionnalites': adminFonctionnalitesFr,
   'admin-equipe': adminEquipeFr,
@@ -50,6 +53,7 @@ const TEXTES = {
   'admin-moderation': adminModerationEn,
   'admin-signalements': adminSignalementsEn,
   'admin-assistance': adminAssistanceEn,
+  'admin-consultations': adminConsultationsEn,
   'admin-referentiels': adminReferentielsEn,
   'admin-fonctionnalites': adminFonctionnalitesEn,
   'admin-equipe': adminEquipeEn,

@@ -21,6 +21,7 @@ import type adminUtilisateursFr from '@/modules/admin/utilisateurs/locales/fr.js
 import type adminModerationFr from '@/modules/admin/moderation/locales/fr.json'
 import type adminSignalementsFr from '@/modules/admin/signalements/locales/fr.json'
 import type adminAssistanceFr from '@/modules/admin/assistance/locales/fr.json'
+import type adminConsultationsFr from '@/modules/admin/consultations/locales/fr.json'
 import type adminReferentielsFr from '@/modules/admin/referentiels/locales/fr.json'
 import type adminFonctionnalitesFr from '@/modules/admin/fonctionnalites/locales/fr.json'
 import type adminEquipeFr from '@/modules/admin/equipe/locales/fr.json'
@@ -53,6 +54,7 @@ declare module 'i18next' {
       'admin-moderation': typeof adminModerationFr
       'admin-signalements': typeof adminSignalementsFr
       'admin-assistance': typeof adminAssistanceFr
+      'admin-consultations': typeof adminConsultationsFr
       'admin-referentiels': typeof adminReferentielsFr
       'admin-fonctionnalites': typeof adminFonctionnalitesFr
       'admin-equipe': typeof adminEquipeFr

@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { Briefcase, Building2, CalendarClock, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Heart, House, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Users } from 'lucide-react'
+import { Briefcase, Building2, CalendarClock, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Handshake, Heart, House, Inbox, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Users, Video } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -54,6 +54,7 @@ export const proNav: ProNavItem[] = [
   },
   { labelKey: 'pro.nav.statistics', to: ROUTES.pro.statistics, icon: ChartColumn },
   { labelKey: 'pro.nav.favoris', to: ROUTES.pro.favoris, icon: Heart },
+  { labelKey: 'pro.nav.consultations', to: ROUTES.pro.consultations, icon: Handshake },
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
 ]
 
@@ -65,6 +66,7 @@ export const proNavAutoEcole: ProNavItem[] = [
   { labelKey: 'pro.nav.planning', to: ROUTES.pro.planning, icon: CalendarDays },
   { labelKey: 'pro.nav.statistics', to: ROUTES.pro.statistics, icon: ChartColumn },
   { labelKey: 'pro.nav.favoris', to: ROUTES.pro.favoris, icon: Heart },
+  { labelKey: 'pro.nav.consultations', to: ROUTES.pro.consultations, icon: Handshake },
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
 ]
 
@@ -93,6 +95,7 @@ export const entrepriseNav: ProNavItem[] = [
   { labelKey: 'entreprise.nav.candidatures', to: ROUTES.entreprise.candidatures(), icon: UserCheck },
   { labelKey: 'entreprise.nav.talents', to: ROUTES.entreprise.talents, icon: Users },
   { labelKey: 'entreprise.nav.statistiques', to: ROUTES.entreprise.statistiques, icon: ChartColumn },
+  { labelKey: 'entreprise.nav.consultations', to: ROUTES.entreprise.consultations, icon: Handshake },
   { labelKey: 'entreprise.nav.parametres', to: ROUTES.entreprise.parametres(), icon: SlidersVertical },
 ]
 
@@ -109,6 +112,9 @@ export const consultantNav: ProNavItem[] = [
       { labelKey: 'consultant.nav.creerService', to: ROUTES.espaceConsultant.nouveauService() },
     ],
   },
+  { labelKey: 'consultant.nav.demandes', to: ROUTES.espaceConsultant.demandes, icon: Inbox },
+  { labelKey: 'consultant.nav.agenda', to: ROUTES.espaceConsultant.agenda(), icon: CalendarDays },
+  { labelKey: 'consultant.nav.salle', to: ROUTES.espaceConsultant.salle, icon: Video },
   { labelKey: 'consultant.nav.disponibilites', to: ROUTES.espaceConsultant.disponibilites, icon: CalendarClock },
 ]
 

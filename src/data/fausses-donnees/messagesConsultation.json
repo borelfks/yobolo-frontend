@@ -1,0 +1,4 @@
+[
+  {"id":"msg-1","rendezVousId":"rdv-jean-passe","auteurCompteId":"compte-tchana","auteurNom":"Alain Tchana","texte":"Bonjour Jean, pouvez-vous partager votre dernier bilan ?","le":"J-8 10:02"},
+  {"id":"msg-2","rendezVousId":"rdv-jean-passe","auteurCompteId":"compte-jean-dupont","auteurNom":"Jean Dupont","texte":"Le voici.","piece":{"nom":"Bilan-2025.pdf"},"le":"J-8 10:04"}
+]

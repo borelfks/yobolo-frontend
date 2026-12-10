@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO, subDays } from 'date-fns'
-import { BadgeCheck, CalendarClock, Eye, FileCheck2, FileWarning, MessagesSquare, Package, Plus, Presentation } from 'lucide-react'
+import { BadgeCheck, CalendarClock, Eye, FileCheck2, FileWarning, Inbox, MessagesSquare, Package, Plus, Presentation } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useVisibles } from '@/data/hooks'
+import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { BandeauVerification } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
@@ -13,13 +14,15 @@ import { MessagePage } from '@/shared/blocs/Etats'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { num } from '@/shared/utils/format'
+import { occupe } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * Le tableau de bord du consultant (canevas, page 5) : sa vérification, ses
  * chiffres (vues de sa page mesurées, services en ligne, expertises vérifiées,
  * note de ses clients), « À faire », la complétude de son profil et les
- * actions rapides. Les rendez-vous et les revenus viendront avec les lots suivants.
+ * actions rapides ; les demandes à traiter et les prochains rendez-vous. Les
+ * revenus viendront avec les lots suivants.
  */
 export function TableauConsultant() {
   return (
@@ -38,6 +41,10 @@ function Tableau() {
   const documents = useCollection('documentsConsultant').filter((d) => d.expertId === moi?.id)
   const dispo = useCollection('disponibilitesConsultant').find((d) => d.id === moi?.id)
   const avis = useVisibles('avisConsultants').filter((a) => a.expertId === moi?.id)
+  const demandes = useCollection('demandesConsultation').filter((d) => d.expertId === moi?.id && d.statut === 'envoyee')
+  const aVenir = useCollection('rendezVous')
+    .filter((r) => r.expertId === moi?.id && occupe(r))
+    .toSorted((a, b) => a.quand.localeCompare(b.quand))
   // Le début de la période de 30 jours, fixé à l'ouverture de la page.
   const [depuis] = useState(() => subDays(new Date(), 30))
   const vues = useCollection('evenements').filter((e) => e.type === 'vueConsultant' && e.etablissementId === moi?.id && parseISO(e.le) >= depuis).length
@@ -59,6 +66,7 @@ function Tableau() {
   ]
 
   const taches: Tache[] = []
+  if (demandes.length) taches.push({ id: 'demandes', icone: Inbox, ton: 'bleu', titre: t('aFaire.demandes', { count: demandes.length }), texte: t('aFaire.demandesTexte'), action: t('aFaire.repondre'), to: ROUTES.espaceConsultant.demandes, principale: true })
   if (refusees.length) taches.push({ id: 'refusees', icone: FileWarning, ton: 'rouge', titre: t('aFaire.refusee', { count: refusees.length }), texte: t('aFaire.refuseeTexte'), action: t('aFaire.voir'), to: ROUTES.espaceConsultant.profil('expertises'), principale: true })
   if (services.length === 0) taches.push({ id: 'service', icone: MessagesSquare, ton: 'bleu', titre: t('aFaire.service'), texte: t('aFaire.serviceTexte'), action: t('aFaire.creer'), to: ROUTES.espaceConsultant.nouveauService(), principale: true })
   if (!dispo) taches.push({ id: 'dispo', icone: CalendarClock, ton: 'bleu', titre: t('aFaire.disponibilites'), texte: t('aFaire.disponibilitesTexte'), action: t('aFaire.indiquer'), to: ROUTES.espaceConsultant.disponibilites })
@@ -95,6 +103,24 @@ function Tableau() {
           <BandeauChiffres colonnes={4} colonnesMobile={2} chiffres={chiffres} />
         </CartePro>
         <CarteAFaire taches={taches} />
+        <CartePro
+          titre={t('rdv.titre')}
+          action={
+            <Button asChild variant="link" size="sm" className="px-0">
+              <Lien to={ROUTES.espaceConsultant.agenda()}>{t('rdv.voir')}</Lien>
+            </Button>
+          }
+        >
+          {aVenir.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t('rdv.vide')}</p>
+          ) : (
+            <ul>
+              {aVenir.slice(0, 4).map((r) => (
+                <LigneRdv key={r.id} r={r} avecJour />
+              ))}
+            </ul>
+          )}
+        </CartePro>
         <CarteCompletude
           texte={t('completude.texte')}
           completude={Math.round(((etapes.length - restantes.length) / etapes.length) * 100)}

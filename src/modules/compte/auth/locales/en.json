@@ -341,6 +341,7 @@
     "parametres": "Settings",
     "deconnexion": "Sign out",
     "roleConsultant": "Consultant",
-    "publications": "My posts"
+    "publications": "My posts",
+    "consultations": "My consultations"
   }
 }

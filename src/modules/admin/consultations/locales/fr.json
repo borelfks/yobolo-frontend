@@ -1,0 +1,56 @@
+{
+  "fil": "Administration",
+  "titre": "Consultations",
+  "sousTitre": "Les rendez-vous, les demandes et les paiements entre les clients et les consultants.",
+  "onglets": {
+    "rendez-vous": "Rendez-vous ({{count}})",
+    "demandes": "Demandes ({{count}})",
+    "paiements": "Paiements ({{count}})"
+  },
+  "recherche": "Rechercher (référence, client, consultant…)",
+  "colonnes": {
+    "rdv": "Rendez-vous",
+    "objet": "Demande",
+    "paiement": "Paiement",
+    "client": "Client",
+    "consultant": "Consultant",
+    "quand": "Date",
+    "envoyeeLe": "Envoyée le",
+    "montant": "Montant",
+    "statut": "Statut"
+  },
+  "rdv": {
+    "titre": "Rendez-vous",
+    "unite": "rendez-vous",
+    "vide": "Aucun rendez-vous pour l’instant.",
+    "tuiles": { "aVenir": "Confirmés", "aPayer": "À payer", "termines": "Terminés", "annules": "Annulés" }
+  },
+  "demandes": {
+    "titre": "Demandes de consultation",
+    "unite": "demandes",
+    "vide": "Aucune demande pour l’instant.",
+    "tuiles": { "envoyees": "En attente de réponse", "acceptees": "Acceptées", "refusees": "Refusées", "taux": "Taux d’acceptation" }
+  },
+  "paiements": {
+    "titre": "Paiements",
+    "unite": "paiements",
+    "vide": "Aucun paiement pour l’instant.",
+    "commission": "dont YIBOLO : {{montant}}",
+    "rembourser": "Rembourser",
+    "tuiles": { "encaisse": "Encaissé", "commission": "Part de YIBOLO (10 %)", "consultants": "Reversé aux consultants", "rembourses": "Remboursés" },
+    "fenetre": {
+      "titre": "Rembourser le paiement",
+      "texte": "{{client}} sera remboursé de {{montant}}. Si le rendez-vous est encore à venir, il est annulé. Le client et le consultant sont prévenus.",
+      "motif": "Motif",
+      "aide": "Il est transmis au client et au consultant.",
+      "erreur": "Indiquez le motif (5 caractères au moins).",
+      "annuler": "Annuler",
+      "valider": "Rembourser {{montant}}",
+      "fait": "Paiement remboursé : le client et le consultant sont prévenus."
+    },
+    "journal": {
+      "action": "a remboursé un paiement de consultation",
+      "objet": "{{reference}} · {{client}} · {{montant}}"
+    }
+  }
+}

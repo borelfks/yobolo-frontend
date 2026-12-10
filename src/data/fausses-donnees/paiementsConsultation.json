@@ -1,0 +1,6 @@
+[
+  {"id":"pay-jean","reference":"YB-2026-0412","clientCompteId":"compte-jean-dupont","clientNom":"Jean Dupont","expertId":"expert-tchana","rendezVousId":"rdv-jean","libelle":"Diagnostic financier de PME","montant":35000,"commission":3500,"moyen":"mtn","compte":"+237 6•• •• 34 56","statut":"paye","le":"J-1 10:05"},
+  {"id":"pay-ipc","reference":"YB-2026-0408","clientCompteId":"compte-ipc","clientNom":"Institut Professionnel du Centre (IPC)","expertId":"expert-tchana","rendezVousId":"rdv-ipc","libelle":"Séminaire : la loi de finances 2027 pour les PME","montant":250000,"commission":25000,"moyen":"orange","compte":"+237 6•• •• 21 09","statut":"paye","le":"J-4 15:20"},
+  {"id":"pay-jean-passe","reference":"YB-2026-0371","clientCompteId":"compte-jean-dupont","clientNom":"Jean Dupont","expertId":"expert-tchana","rendezVousId":"rdv-jean-passe","libelle":"Diagnostic financier de PME","montant":35000,"commission":3500,"moyen":"mtn","compte":"+237 6•• •• 34 56","statut":"paye","le":"J-12 09:00"},
+  {"id":"pay-jean-mbarga","reference":"YB-2026-0418","clientCompteId":"compte-jean-dupont","clientNom":"Jean Dupont","expertId":"expert-mbarga","rendezVousId":"rdv-jean-mbarga","libelle":"Consultation juridique","montant":40000,"commission":4000,"moyen":"carte","compte":"•••• 4242","statut":"paye","le":"J-2 18:10"}
+]

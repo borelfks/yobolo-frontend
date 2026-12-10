@@ -1,0 +1,56 @@
+{
+  "fil": "Administration",
+  "titre": "Consultations",
+  "sousTitre": "Appointments, requests and payments between clients and consultants.",
+  "onglets": {
+    "rendez-vous": "Appointments ({{count}})",
+    "demandes": "Requests ({{count}})",
+    "paiements": "Payments ({{count}})"
+  },
+  "recherche": "Search (reference, client, consultant…)",
+  "colonnes": {
+    "rdv": "Appointment",
+    "objet": "Request",
+    "paiement": "Payment",
+    "client": "Client",
+    "consultant": "Consultant",
+    "quand": "Date",
+    "envoyeeLe": "Sent on",
+    "montant": "Amount",
+    "statut": "Status"
+  },
+  "rdv": {
+    "titre": "Appointments",
+    "unite": "appointments",
+    "vide": "No appointments yet.",
+    "tuiles": { "aVenir": "Confirmed", "aPayer": "To be paid", "termines": "Finished", "annules": "Cancelled" }
+  },
+  "demandes": {
+    "titre": "Consultation requests",
+    "unite": "requests",
+    "vide": "No requests yet.",
+    "tuiles": { "envoyees": "Awaiting reply", "acceptees": "Accepted", "refusees": "Declined", "taux": "Acceptance rate" }
+  },
+  "paiements": {
+    "titre": "Payments",
+    "unite": "payments",
+    "vide": "No payments yet.",
+    "commission": "of which YIBOLO: {{montant}}",
+    "rembourser": "Refund",
+    "tuiles": { "encaisse": "Collected", "commission": "YIBOLO’s share (10%)", "consultants": "Paid to consultants", "rembourses": "Refunded" },
+    "fenetre": {
+      "titre": "Refund the payment",
+      "texte": "{{client}} will be refunded {{montant}}. If the appointment is still upcoming, it is cancelled. The client and the consultant are told.",
+      "motif": "Reason",
+      "aide": "It is sent to the client and the consultant.",
+      "erreur": "Give the reason (at least 5 characters).",
+      "annuler": "Cancel",
+      "valider": "Refund {{montant}}",
+      "fait": "Payment refunded: the client and the consultant have been told."
+    },
+    "journal": {
+      "action": "refunded a consultation payment",
+      "objet": "{{reference}} · {{client}} · {{montant}}"
+    }
+  }
+}

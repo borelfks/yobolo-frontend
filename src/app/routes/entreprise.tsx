@@ -1,7 +1,7 @@
 import { createRoute, type RouteComponent } from '@tanstack/react-router'
 import { EntrepriseLayout } from '@/app/layouts/EntrepriseLayout'
 import { ROUTE_PATTERNS as P } from '@/shared/utils/routes'
-import { CandidaturesEntreprise, EditionOffre, FicheTalent, InviterUtilisateur, OffresEntreprise, ParametresEntreprise, ProfilEntreprise, StatistiquesEntreprise, TableauEntreprise, Talents } from './pages'
+import { CandidaturesEntreprise, ConsultationsEspace, EditionOffre, FicheTalent, InviterUtilisateur, OffresEntreprise, ParametresEntreprise, ProfilEntreprise, StatistiquesEntreprise, TableauEntreprise, Talents } from './pages'
 import { racine } from './racine'
 
 /** L'espace entreprise (univers Emploi) : menu de l'entreprise, barre du haut, garde d'accès (EntrepriseLayout). */
@@ -19,6 +19,8 @@ export const routesEntreprise = cadre.addChildren([
   page(P.entreprise.talents, Talents),
   page(P.entreprise.talent, FicheTalent),
   page(P.entreprise.statistiques, StatistiquesEntreprise),
+  page(P.consultations, ConsultationsEspace),
+  page(P.consultationsDetail, ConsultationsEspace),
   page(P.entreprise.inviter, InviterUtilisateur),
   page(P.entreprise.parametres, ParametresEntreprise),
 ])

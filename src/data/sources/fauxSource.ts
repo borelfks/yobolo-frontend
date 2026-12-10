@@ -18,7 +18,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  */
 
 /** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
-export const VERSION_DONNEES = '94'
+export const VERSION_DONNEES = '95'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -36,15 +36,24 @@ const FICHIERS = import.meta.glob<unknown[]>('../fausses-donnees/*.json', { impo
  * - `dateLimite`, `dateDebut` (début d'un apprentissage) : « J+6 » = dans 6 jours (« 2026-12-07 »).
  * - `rentree`, `debut` (session d'auto-école) : « J+40 » = dans 40 jours, au format des données (« 10 janv. 2027 »).
  * - `reponse.le` (réponse à un avis), `fermes` (jours fermés d'un consultant, « J+10 » = « 2026-12-20 »).
+ * - `quand` (un rendez-vous), `creneaux` (créneaux souhaités) : « J+2 10:00 » = dans 2 jours à 10 h (ISO).
  */
 const HORODATAGE_RELATIF = /^J-(\d+) (\d{2}):(\d{2})$/
 const JOUR_RELATIF = /^J([+-]\d+)$/
+const MOMENT_RELATIF = /^J([+-]\d+) (\d{2}):(\d{2})$/
 
 function horodatage(valeur: unknown, maintenant: Date): unknown {
   const m = typeof valeur === 'string' ? HORODATAGE_RELATIF.exec(valeur) : null
   if (!m) return valeur
   const d = setMinutes(setHours(subDays(startOfDay(maintenant), Number(m[1])), Number(m[2])), Number(m[3]))
   return (d > maintenant ? maintenant : d).toISOString()
+}
+
+/** « J+2 10:00 » : dans 2 jours à 10 h (un rendez-vous, un créneau), en ISO ; avant ou après aujourd'hui. */
+function moment(valeur: unknown, maintenant: Date): unknown {
+  const m = typeof valeur === 'string' ? MOMENT_RELATIF.exec(valeur) : null
+  if (!m) return valeur
+  return setMinutes(setHours(addDays(startOfDay(maintenant), Number(m[1])), Number(m[2])), Number(m[3])).toISOString()
 }
 
 function jour(valeur: unknown, maintenant: Date, enTexte: boolean): unknown {
@@ -69,6 +78,9 @@ function datesDeLaCopie(ligne: unknown, maintenant: Date): unknown {
   // La réponse d'un consultant à un avis, et les jours fermés de ses disponibilités (« J+10 »).
   if (l.reponse && typeof l.reponse === 'object') l.reponse = { ...(l.reponse as Record<string, unknown>), le: horodatage((l.reponse as Record<string, unknown>).le, maintenant) }
   if (Array.isArray(l.fermes)) l.fermes = (l.fermes as unknown[]).map((f) => jour(f, maintenant, false))
+  // Un rendez-vous et les créneaux souhaités d'une demande (« J+2 10:00 ») ; un horodatage « J-0 08:30 » d'aujourd'hui.
+  if ('quand' in l) l.quand = moment(l.quand, maintenant)
+  if (Array.isArray(l.creneaux)) l.creneaux = (l.creneaux as unknown[]).map((c) => moment(c, maintenant))
   return l
 }
 

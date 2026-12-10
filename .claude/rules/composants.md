@@ -50,7 +50,8 @@
 | Fenêtre d'un formulaire court (560 px, titre, sous-titre, boutons en pied) | `Fenetre` (`Fenetre.tsx`) : « Donner mon avis », « Postuler », diplôme, expérience, refus d'une candidature ; `pleinEcranMobile` : toute la page sur téléphone, boutons collés en bas (« Postuler ») |
 | « Vous n’avez pas encore de site web ? » (école, entreprise) | `ModaleSiteWeb` (`ModaleSiteWeb.tsx`) et `useProposerSiteWeb` (`shared/hooks/`) |
 | Statuts de l'Emploi | `BadgeEtatOffre`, `BadgeCandidature`, `BadgeEntreprise`, « ✓ Profil vérifié » `BadgeVerifie` (`BadgesEmploi.tsx`) |
-| Vérification d'un consultant (« En attente de vérification », « Consultant vérifié », « Non validé ») | `BadgeConsultant` (`BadgesConsultation.tsx`) ; listes et libellés : `shared/utils/consultation.ts`, `common`, clé `consultation` |
+| Une pièce jointe (nom, taille, « Voir » ; site et admin, un seul code) | `RangeePiece` (`RangeePiece.tsx`) : documents d'une demande de consultation, de la salle, pièces de l'admin |
+| Vérification d'un consultant (« En attente de vérification », « Consultant vérifié », « Non validé ») ; statut d'un rendez-vous, d'une demande, d'un paiement de consultation | `BadgeConsultant`, `BadgeRendezVous`, `BadgeDemande`, `BadgePaiement` (`BadgesConsultation.tsx`) ; listes et libellés : `shared/utils/consultation.ts`, `common`, clé `consultation` |
 | Conseil (encadré bleu pâle, titre facultatif) · pied d'un formulaire | `Conseil` · `PiedFormulaire` (`Formulaire.tsx`) : **collé en bas de l'écran** pendant que le formulaire défile (comme le `FormFooter` d'Autopia, demande du 2026-12-04) ; jamais en carte : une bande blanche légère et un filet seulement quand il flotte (`useColleEnBas`), rien que les boutons à sa place ; boutons à droite sur ordinateur, pleine largeur sur téléphone ; `debut` pour un message à gauche. Tout formulaire met ses boutons dedans |
 | Cadre d'un espace de gestion (école, entreprise) · haut et rubriques de son menu | `CadrePro` (`app/layouts/CadrePro.tsx`) · `EnteteMenuPro`, `NavPro` (`MenuPro.tsx`) |
 | Cartes et en-tête de l'espace pro et de l'espace entreprise | `CartePro`, `EntetePro` (`racine` : début du fil), `BandeauChiffres`, `MenuPlus`, `ListeLibre`, `SquelettePro`, `BoutonFichier` (`shared/blocs/BlocsPro.tsx`) ; tableau de bord : `CarteAFaire`, `CarteCompletude`, `ActionsRapides` (`shared/blocs/BlocsTableau.tsx`) |
@@ -64,7 +65,7 @@
 | En-tête de fiche (couverture, logo, onglets) · grille fiche + colonne · partager | `EnteteFiche` · `GrilleFiche` · `BoutonPartager` (`fiche/Fiche.tsx`) |
 | Galerie | `TuileAlbum` (un album : couverture, nom, nombre), `TuilePhoto`, `TuileVideo` (`fiche/Fiche.tsx`) |
 | Listes (IPES, CFP, Autres, auto-écoles, offres d'emploi) | `EnteteListe` (`pilules` : celles d'une autre liste), `RangeePilules`, `RechercheListe`, `FiltreListe`, `FiltreBascule`, `BarreResultats`, `MenuTri`, `PaginationListe` (`liste/`), `VignetteEcole`, `GrilleVignettes` (`Vignette.tsx`) |
-| Avis (`modules/ecole/avis/components/`) | `ResumeAvis`, `ArticleAvis`, `ActionAvis`, `ReponseAvis`, `AucunAvis`, `Etoiles`, fenêtre `ModaleAvis` ; Utile · Partager · Signaler : `ActionsAvis` et la fenêtre `FenetreSignalement` (`ActionsAvis.tsx`) |
+| Avis (`modules/ecole/avis/components/`) | `ResumeAvis`, `ArticleAvis`, `ActionAvis`, `ReponseAvis`, `AucunAvis`, `Etoiles`, fenêtre `ModaleAvis` (aussi l'avis d'un client sur un consultant, `genre="consultant"`) ; Utile · Partager · Signaler : `ActionsAvis` et la fenêtre `FenetreSignalement` (`ActionsAvis.tsx`) |
 
 ## Métier de la Consultation (`modules/consultation/consultants/components/`)
 | Besoin | Composant |
@@ -73,6 +74,10 @@
 | Un service (page publique, « Mes services ») | `CarteService` |
 | Vignettes de la liste « Consultation » (sans prix) | `VignetteConsultant`, `VignetteFormation`, `SqueletteConsultants` (`Vignettes.tsx`) |
 | Espace du consultant : en-tête, bandeau de vérification, retrait confirmé, vérification d'une expertise ou d'un document | `EnteteEspace`, `BandeauVerification`, `ConfirmerRetrait`, `BadgeVerification` (`espace-consultant/components/BlocsEspace.tsx`) |
+| Réserver, demander : créneaux libres (un ou plusieurs), paiement simulé, colonne récapitulative | `ChoixCreneau`, `ChampsPaiement`, `RecapReservation` |
+| Un rendez-vous (client et consultant, un seul code) : ses faits, payer, reporter, annuler | `FaitsRendezVous`, `FenetrePayer`, `FenetreReporter`, `FenetreAnnuler` (`components/mes/BlocsRendezVous.tsx`) ; « Mes consultations » : `ConsultationsClient` |
+| La salle de consultation : une personne, la conversation et les documents, les notes du consultant | `TuileSalle`, `ConversationSalle`, `NotesSalle` (`components/salle/BlocsSalle.tsx`) |
+| Agenda et demandes du consultant : une ligne de rendez-vous, accepter, refuser | `LigneRdv`, `FenetreAccepter`, `FenetreRefuser` (`espace-consultant/components/BlocsAgenda.tsx`) |
 
 `EnteteFiche` accepte une fiche sans photo de couverture (bande de couleur) et une photo ronde (`rond`, une personne) ; `RangeePuces` prend `ariaLabel` quand elle n'a pas de libellé visible.
 

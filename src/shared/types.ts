@@ -632,8 +632,8 @@ export type ExpertiseConsultant = {
 export type ExperienceConsultant = { id: string; expertId: string; poste: string; organisation: string; ville: string; debut: string; fin?: string; description: string }
 /** Une mission réalisée, montrée sur la page publique (onglet « Réalisations »). */
 export type RealisationConsultant = { id: string; expertId: string; titre: string; client: string; secteur: string; annee: string; description: string; resultats: string[] }
-/** Un avis de client sur un consultant (note globale et commentaire), avec sa réponse. */
-export type AvisConsultant = { id: string; expertId: string; compteId?: string; nom: string; avatar: string; note: number; texte: string; service?: string; le: string; reponse?: { texte: string; le: string } }
+/** Un avis de client sur un consultant (note globale et commentaire), avec sa réponse ; donné à la fin d'un rendez-vous (`rendezVousId`). */
+export type AvisConsultant = { id: string; expertId: string; compteId?: string; rendezVousId?: string; nom: string; avatar: string; note: number; texte: string; service?: string; le: string; reponse?: { texte: string; le: string } }
 /** Les disponibilités du consultant (une ligne par consultant, `id` = son identifiant) : jours ouverts (1 = lundi), heures, durée d'un créneau (minutes), délai de réservation et annulation gratuite (heures), jours fermés. */
 export type DisponibiliteConsultant = { id: string; jours: number[]; debut: string; fin: string; pause: boolean; creneau: number; delai: number; annulation: number; fermes: string[] }
 /** Un document ajouté par le consultant après son inscription (diplôme, attestation…), vérifié par YIBOLO. */
@@ -649,6 +649,87 @@ export type DocumentConsultant = {
   motif?: string
   le: string
 }
+
+/* --- Consultation : demander, réserver, payer ; rendez-vous et salle (lots 3 et 4, 2026-12-10) --- */
+
+/** Le client d'un consultant : une personne, une entreprise, une école ou un autre consultant. */
+export type TypeClient = 'personne' | 'entreprise' | 'ecole' | 'consultant'
+export type StatutDemande = 'envoyee' | 'acceptee' | 'refusee'
+/** Une demande de consultation (« Demander une consultation ») : un besoin décrit, sans paiement ; le consultant accepte un créneau ou refuse. */
+export type DemandeConsultation = {
+  id: string
+  reference: string
+  clientCompteId: string
+  clientNom: string
+  clientType: TypeClient
+  expertId: string
+  serviceId?: string
+  objet: string
+  besoin: string
+  mode: ModeIntervention
+  /** Tranche du budget indicatif (clé de `BUDGETS_DEMANDE`). */
+  budget?: string
+  /** Les créneaux souhaités par le client (ISO). */
+  creneaux: string[]
+  pieces: PieceConsultant[]
+  statut: StatutDemande
+  motif?: string
+  rendezVousId?: string
+  le: string
+  repondueLe?: string
+}
+/** « À payer » : accepté par le consultant, le client paie pour le confirmer ; « Confirmé » : payé ; « Terminé » ; « Annulé ». */
+export type StatutRendezVous = 'aPayer' | 'confirme' | 'termine' | 'annule'
+export type RendezVous = {
+  id: string
+  reference: string
+  clientCompteId: string
+  clientNom: string
+  clientType: TypeClient
+  expertId: string
+  serviceId?: string
+  demandeId?: string
+  titre: string
+  /** Début (ISO). */
+  quand: string
+  /** Durée en minutes. */
+  duree: number
+  mode: ModeIntervention
+  /** Présentiel : l'adresse du consultant ; sur site : celle du client. */
+  adresse?: string
+  montant: number
+  statut: StatutRendezVous
+  paiementId?: string
+  message?: string
+  /** Les notes privées du consultant (salle de consultation). */
+  notes?: string
+  avisId?: string
+  /** Qui a annulé : le client, le consultant, ou l'équipe YIBOLO (remboursement). */
+  annulePar?: 'client' | 'consultant' | 'yibolo'
+  motifAnnulation?: string
+  le: string
+}
+export type MoyenPaiement = 'mtn' | 'orange' | 'carte'
+/** Un paiement simulé (aucun argent n'est débité) : YIBOLO prélève 10 % (`commission`). */
+export type PaiementConsultation = {
+  id: string
+  reference: string
+  clientCompteId: string
+  clientNom: string
+  expertId: string
+  rendezVousId: string
+  libelle: string
+  montant: number
+  commission: number
+  moyen: MoyenPaiement
+  /** Le numéro ou la carte, masqué (« +237 6•• •• 34 56 », « •••• 4242 »). */
+  compte: string
+  statut: 'paye' | 'rembourse'
+  le: string
+  rembourseLe?: string
+}
+/** Un message de la salle de consultation (conversation), avec un document partagé éventuel. */
+export type MessageConsultation = { id: string; rendezVousId: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
 
 /** Une publication du fil : écrite par un expert (table `experts`) ou par un compte (table `comptes`). */
 export type Publication = {

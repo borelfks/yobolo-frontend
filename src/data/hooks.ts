@@ -476,7 +476,8 @@ function useResumer() {
   return (e: Expert): ConsultantResume => {
     const s = services.filter((x) => x.expertId === e.id)
     const a = avis.filter((x) => x.expertId === e.id).toSorted((x, y) => y.le.localeCompare(x.le))
-    const note = a.length ? a.reduce((t, x) => t + x.note, 0) / a.length : 0
+    // Arrondie au dixième, comme partout (« 4,8 »).
+    const note = a.length ? Math.round((a.reduce((t, x) => t + x.note, 0) / a.length) * 10) / 10 : 0
     return { ...e, services: s, avis: a, note, nbAvis: a.length, prixMin: prixDeDepart(s), domainesNoms: nomsDesDomaines(domaines, e.domaines) }
   }
 }

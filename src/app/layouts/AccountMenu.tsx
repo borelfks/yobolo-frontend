@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, FileText, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
+import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, FileText, Handshake, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
 import { POUR_TOUS, useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
@@ -100,7 +100,7 @@ export function ClocheNotifications({ className }: { className?: string }) {
   )
 }
 
-type Entree = { icone: LucideIcon; cle: 'espaceConsultant' | 'notifications' | 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures' | 'mesPublications'; vers: string }
+type Entree = { icone: LucideIcon; cle: 'espaceConsultant' | 'notifications' | 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures' | 'mesPublications' | 'mesConsultations' | 'consultations'; vers: string }
 
 /**
  * Le menu du compte du canevas (clic sur la photo) : photo, nom, rôle,
@@ -117,6 +117,7 @@ export function MenuCompte() {
     ? [
         { icone: LayoutDashboard, cle: 'espaceConsultant', vers: ROUTES.espaceConsultant.root },
         { icone: Megaphone, cle: 'mesPublications', vers: ROUTES.mesPublications },
+        { icone: Handshake, cle: 'mesConsultations', vers: ROUTES.mesConsultations },
         { icone: FileText, cle: 'mesCandidatures', vers: ROUTES.candidatures },
         { icone: Heart, cle: 'favoris', vers: ROUTES.favorites },
         { icone: Bell, cle: 'notifications', vers: ROUTES.notifications },
@@ -127,6 +128,7 @@ export function MenuCompte() {
         { icone: LayoutDashboard, cle: 'espaceEntreprise', vers: ROUTES.entreprise.root },
         { icone: Briefcase, cle: 'offres', vers: ROUTES.entreprise.offres },
         { icone: UserCheck, cle: 'candidatures', vers: ROUTES.entreprise.candidatures() },
+        { icone: Handshake, cle: 'consultations', vers: ROUTES.entreprise.consultations },
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
       ]
     : r.estEcole
@@ -134,11 +136,13 @@ export function MenuCompte() {
         { icone: Building2, cle: r.centre ? 'profilCentre' : 'profilEtablissement', vers: ROUTES.pro.profile() },
         { icone: ChartColumn, cle: 'statistiques', vers: ROUTES.pro.statistics },
         { icone: Heart, cle: 'favoris', vers: ROUTES.pro.favoris },
+        { icone: Handshake, cle: 'consultations', vers: ROUTES.pro.consultations },
         { icone: SlidersVertical, cle: 'parametres', vers: ROUTES.pro.settings() },
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
       ]
     : [
         { icone: IdCard, cle: 'profilPro', vers: ROUTES.profilPro() },
+        { icone: Handshake, cle: 'mesConsultations', vers: ROUTES.mesConsultations },
         { icone: FileText, cle: 'mesCandidatures', vers: ROUTES.candidatures },
         { icone: Heart, cle: 'favoris', vers: ROUTES.favorites },
         { icone: SlidersVertical, cle: 'parametres', vers: ROUTES.parametres() },

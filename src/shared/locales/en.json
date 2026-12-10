@@ -637,6 +637,62 @@
       "5": "Friday",
       "6": "Saturday",
       "7": "Sunday"
+    },
+    "statutsRdv": {
+      "aPayer": "To pay",
+      "confirme": "Confirmed",
+      "termine": "Completed",
+      "annule": "Cancelled"
+    },
+    "statutsDemande": {
+      "envoyee": "Sent",
+      "acceptee": "Accepted",
+      "refusee": "Declined"
+    },
+    "statutsPaiement": {
+      "paye": "Paid",
+      "rembourse": "Refunded"
+    },
+    "budgets": {
+      "moins50": "Under 50,000 FCFA",
+      "de50a200": "50,000 to 200,000 FCFA",
+      "de200a500": "200,000 to 500,000 FCFA",
+      "plus500": "Over 500,000 FCFA"
+    },
+    "moyens": {
+      "mtn": "MTN Mobile Money",
+      "orange": "Orange Money",
+      "carte": "Bank card"
+    },
+    "typesClient": {
+      "personne": "Individual",
+      "entreprise": "Company",
+      "ecole": "School",
+      "consultant": "Consultant"
+    },
+    "notif": {
+      "reservationTitre": "New appointment",
+      "reservationTexte": "{{client}} booked and paid “{{titre}}” on {{quand}}.",
+      "confirmeTitre": "Appointment confirmed",
+      "confirmeTexte": "“{{titre}}” on {{quand}}: your payment has been received.",
+      "demandeTitre": "New request",
+      "demandeTexte": "{{client}} is asking you for a consultation: “{{objet}}”.",
+      "accepteeTitre": "Request accepted",
+      "accepteeTexte": "{{consultant}} accepts “{{objet}}” on {{quand}}: pay to confirm the appointment.",
+      "refuseeTitre": "Request declined",
+      "refuseeTexte": "{{consultant}} cannot take on “{{objet}}”. Reason: {{motif}}",
+      "annuleTitre": "Appointment cancelled",
+      "annuleParClient": "{{client}} cancelled “{{titre}}” on {{quand}}.",
+      "annuleParConsultant": "The consultant cancelled “{{titre}}” on {{quand}}; you have been refunded. {{motif}}",
+      "reporteTitre": "Appointment moved",
+      "reporteTexte": "{{client}} moved “{{titre}}” to {{quand}}.",
+      "termineTitre": "Consultation completed",
+      "termineTexte": "“{{titre}}” is over: leave a review.",
+      "avisTitre": "New review",
+      "avisTexte": "{{client}} gave you {{note}} stars.",
+      "rembourseTitre": "Payment refunded by YIBOLO",
+      "rembourseTexte": "{{montant}} is refunded to you for “{{titre}}”. {{motif}}",
+      "rembourseConsultant": "{{client}}’s payment for “{{titre}}” is refunded by YIBOLO. {{motif}}"
     }
   },
   "publication": {
@@ -647,5 +703,9 @@
     "pdf": "PDF document",
     "ouvrir": "Open",
     "ouvrirPublication": "Open the post"
+  },
+  "piece": {
+    "voir": "View",
+    "sansDocument": "No document"
   }
 }

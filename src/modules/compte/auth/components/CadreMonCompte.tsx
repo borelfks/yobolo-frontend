@@ -7,7 +7,7 @@ import { CadreCompte } from '@/shared/blocs/CadreCompte'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Les pages du menu « Mon compte » d'une personne, dans l'ordre du canevas. */
-export type PageMonCompte = 'profil' | 'profilPro' | 'publications' | 'candidatures' | 'favoris' | 'notifications' | 'parametres'
+export type PageMonCompte = 'profil' | 'profilPro' | 'publications' | 'consultations' | 'candidatures' | 'favoris' | 'notifications' | 'parametres'
 
 /**
  * Le cadre « Mon compte » d'une personne physique (canevas : Mon profil,
@@ -26,12 +26,13 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     { cle: 'profil', vers: ROUTES.profil },
     { cle: 'profilPro', vers: ROUTES.profilPro() },
     { cle: 'publications', vers: ROUTES.mesPublications },
+    { cle: 'consultations', vers: ROUTES.mesConsultations },
     { cle: 'candidatures', vers: ROUTES.candidatures },
     { cle: 'favoris', vers: ROUTES.favorites },
     { cle: 'notifications', vers: ROUTES.notifications },
     { cle: 'parametres', vers: ROUTES.parametres() },
   ]
-  // Un consultant : ses candidatures, ses favoris et ses notifications (son espace viendra avec la Consultation).
+  // Un consultant : ses publications, ses consultations (comme client), ses candidatures, ses favoris et ses notifications.
   const consultant = account.role === 'consultant'
   // Un consultant : son titre professionnel (comme sur l'accueil)
   const role = consultant ? account.titre || t('roleConsultant') : t('role')
@@ -39,7 +40,7 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     <CadreCompte
       compte={{ nom: account.name, photo: account.avatar || undefined, role: account.ville ? `${role} · ${account.ville}` : role }}
       titreMenu={t('menu')}
-      liens={(consultant ? liens.filter((l) => l.cle === 'publications' || l.cle === 'candidatures' || l.cle === 'favoris' || l.cle === 'notifications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
+      liens={(consultant ? liens.filter((l) => l.cle === 'publications' || l.cle === 'consultations' || l.cle === 'candidatures' || l.cle === 'favoris' || l.cle === 'notifications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
       sortie={{
         libelle: t('deconnexion'),
         onClick: () => {

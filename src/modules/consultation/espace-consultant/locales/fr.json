@@ -17,7 +17,9 @@
       "note": "Note des clients",
       "sansAvis": "Pas encore d’avis",
       "avis_one": "{{count}} avis",
-      "avis_other": "{{count}} avis"
+      "avis_other": "{{count}} avis",
+      "aVenir": "Rendez-vous à venir",
+      "demandes": "Demandes à traiter"
     },
     "aFaire": {
       "expertise_one": "{{count}} expertise en cours de vérification",
@@ -35,7 +37,11 @@
       "disponibilitesTexte": "Les jours et les heures où vos clients pourront vous réserver.",
       "voir": "Voir",
       "creer": "Créer",
-      "indiquer": "Indiquer"
+      "indiquer": "Indiquer",
+      "demandes_one": "{{count}} demande à traiter",
+      "demandes_other": "{{count}} demandes à traiter",
+      "demandesTexte": "Acceptez un créneau ou refusez : le client attend votre réponse.",
+      "repondre": "Répondre"
     },
     "completude": {
       "texte": "Un profil complet inspire confiance à vos futurs clients.",
@@ -52,6 +58,11 @@
       "creerPack": "Créer un pack",
       "disponibilites": "Mes disponibilités",
       "voirPage": "Voir ma page publique"
+    },
+    "rdv": {
+      "titre": "Prochains rendez-vous",
+      "voir": "Voir l’agenda",
+      "vide": "Aucun rendez-vous à venir."
     }
   },
   "profil": {
@@ -414,5 +425,131 @@
       "heures": "L’heure de fin vient après l’heure de début.",
       "ferme": "Choisissez une date à venir."
     }
+  },
+  "demandes": {
+    "titre": "Demandes de prestations",
+    "sousTitre": "Les demandes de consultation de vos clients : acceptez un créneau ou refusez.",
+    "filtreAria": "Filtrer les demandes",
+    "filtres": {
+      "envoyee": "À traiter ({{n}})",
+      "acceptee": "Acceptées ({{n}})",
+      "refusee": "Refusées ({{n}})",
+      "toutes": "Toutes ({{n}})"
+    },
+    "recue": "reçue {{quand}}",
+    "voir": "Voir",
+    "videATraiter": "Aucune demande à traiter",
+    "vide": "Aucune demande",
+    "videTexte": "Les demandes de consultation de vos clients arrivent ici. Vous êtes aussi prévenu dans vos notifications.",
+    "detail": {
+      "sousTitre": "Demande de {{client}} · {{reference}}",
+      "besoin": "Le besoin du client",
+      "aTraiter": "{{client}} attend votre réponse : acceptez un créneau (le client paie pour confirmer) ou refusez.",
+      "acceptee": "Acceptée : rendez-vous le {{quand}} pour {{montant}} ({{statut}}).",
+      "accepteeSeule": "Acceptée.",
+      "refusee": "Refusée : {{motif}}",
+      "voirRdv": "Voir le rendez-vous",
+      "client": "Client",
+      "recue": "Reçue le",
+      "mode": "Mode d’intervention",
+      "budget": "Budget",
+      "service": "Service",
+      "creneaux": "Créneaux souhaités",
+      "aucunCreneau": "Le client n’a pas proposé de créneau : proposez-en un.",
+      "documents_one": "Document joint ({{count}})",
+      "documents_other": "Documents joints ({{count}})"
+    },
+    "accepter": {
+      "bouton": "Accepter",
+      "titre": "Accepter la demande",
+      "annuler": "Annuler",
+      "valider": "Accepter et prévenir le client",
+      "creneau": "Créneau",
+      "souhaite": "{{quand}} (souhaité par le client)",
+      "autre": "Proposer un autre créneau",
+      "pris_one": "{{count}} créneau souhaité n’est plus libre.",
+      "pris_other": "{{count}} créneaux souhaités ne sont plus libres.",
+      "duree": "Durée",
+      "montant": "Prix (FCFA)",
+      "montantAide": "Vous recevrez {{net}} (YIBOLO prélève 10 %).",
+      "adresseCabinet": "Adresse de vos locaux",
+      "adresseClient": "Adresse du client",
+      "info": "Mode : {{mode}}. Le client est prévenu et paie pour confirmer le rendez-vous.",
+      "fait": "Demande acceptée : {{client}} est prévenu.",
+      "erreurs": {
+        "creneau": "Choisissez un créneau.",
+        "montant": "Indiquez un prix de 1 000 FCFA au moins.",
+        "adresse": "Indiquez l’adresse."
+      }
+    },
+    "refuser": {
+      "bouton": "Refuser",
+      "titre": "Refuser la demande",
+      "annuler": "Annuler",
+      "valider": "Refuser",
+      "motif": "Motif",
+      "aide": "Il est transmis au client.",
+      "erreur": "Indiquez le motif (5 caractères au moins).",
+      "fait": "Demande refusée : le client est prévenu."
+    }
+  },
+  "agenda": {
+    "titre": "Agenda",
+    "sousTitre": "Vos rendez-vous avec vos clients.",
+    "onglets": {
+      "semaine": "Semaine",
+      "liste": "Tous les rendez-vous"
+    },
+    "semaine": "Semaine du {{debut}} au {{fin}}",
+    "nbSemaine_one": "{{count}} rendez-vous",
+    "nbSemaine_other": "{{count}} rendez-vous",
+    "precedente": "Semaine précédente",
+    "suivante": "Semaine suivante",
+    "cetteSemaine": "Cette semaine",
+    "aujourdhui": "Aujourd’hui",
+    "libre": "Aucun rendez-vous",
+    "filtreAria": "Filtrer les rendez-vous",
+    "filtres": {
+      "aVenir": "À venir ({{n}})",
+      "aPayer": "À payer ({{n}})",
+      "termine": "Terminés ({{n}})",
+      "annule": "Annulés ({{n}})",
+      "tous": "Tous ({{n}})"
+    },
+    "vide": "Aucun rendez-vous",
+    "videTexte": "Vos clients réservent vos créneaux libres ou vous envoient une demande."
+  },
+  "rdv": {
+    "agenda": "Agenda",
+    "sousTitre": "Avec {{client}} ({{type}})",
+    "titre": "Le rendez-vous",
+    "annuler": "Annuler le rendez-vous",
+    "salle": "Ouvrir la salle",
+    "voirDemande": "Voir la demande",
+    "net": "Ce que vous recevez",
+    "netValeur": "{{net}} (YIBOLO prélève {{commission}})",
+    "message": "Message du client",
+    "notes": "Mes notes",
+    "avisRecu": "L’avis du client",
+    "etat": {
+      "aPayer": "En attente du paiement de {{client}} : le rendez-vous sera confirmé une fois payé.",
+      "confirme": "Rendez-vous confirmé et payé.",
+      "confirmeEnLigne": "Rendez-vous confirmé et payé. Ouvrez la salle à l’heure du rendez-vous.",
+      "termine": "Consultation terminée. Le client est invité à donner son avis.",
+      "avis": "Consultation terminée. Le client a donné son avis ({{note}}/5).",
+      "annuleParVous": "Vous avez annulé : {{motif}}. Le client est remboursé.",
+      "annuleParClient": "Annulé par le client : {{motif}}",
+      "annuleYibolo": "Annulé par YIBOLO : {{motif}}. Le client est remboursé."
+    }
+  },
+  "salle": {
+    "titre": "Salle de consultation",
+    "sousTitre": "Vos rendez-vous en ligne confirmés.",
+    "aVenir_one": "À venir ({{count}})",
+    "aVenir_other": "À venir ({{count}})",
+    "voir": "Voir",
+    "entrer": "Entrer",
+    "vide": "Aucun rendez-vous en ligne",
+    "videTexte": "Vos rendez-vous en ligne confirmés s’afficheront ici."
   }
 }

@@ -637,6 +637,62 @@
       "5": "vendredi",
       "6": "samedi",
       "7": "dimanche"
+    },
+    "statutsRdv": {
+      "aPayer": "À payer",
+      "confirme": "Confirmé",
+      "termine": "Terminé",
+      "annule": "Annulé"
+    },
+    "statutsDemande": {
+      "envoyee": "Envoyée",
+      "acceptee": "Acceptée",
+      "refusee": "Refusée"
+    },
+    "statutsPaiement": {
+      "paye": "Payé",
+      "rembourse": "Remboursé"
+    },
+    "budgets": {
+      "moins50": "Moins de 50 000 FCFA",
+      "de50a200": "50 000 à 200 000 FCFA",
+      "de200a500": "200 000 à 500 000 FCFA",
+      "plus500": "Plus de 500 000 FCFA"
+    },
+    "moyens": {
+      "mtn": "MTN Mobile Money",
+      "orange": "Orange Money",
+      "carte": "Carte bancaire"
+    },
+    "typesClient": {
+      "personne": "Personne",
+      "entreprise": "Entreprise",
+      "ecole": "École",
+      "consultant": "Consultant"
+    },
+    "notif": {
+      "reservationTitre": "Nouveau rendez-vous",
+      "reservationTexte": "{{client}} a réservé et payé « {{titre}} » le {{quand}}.",
+      "confirmeTitre": "Rendez-vous confirmé",
+      "confirmeTexte": "« {{titre}} » le {{quand}} : votre paiement est reçu.",
+      "demandeTitre": "Nouvelle demande",
+      "demandeTexte": "{{client}} vous demande une consultation : « {{objet}} ».",
+      "accepteeTitre": "Demande acceptée",
+      "accepteeTexte": "{{consultant}} accepte « {{objet}} » le {{quand}} : payez pour confirmer le rendez-vous.",
+      "refuseeTitre": "Demande refusée",
+      "refuseeTexte": "{{consultant}} ne peut pas donner suite à « {{objet}} ». Motif : {{motif}}",
+      "annuleTitre": "Rendez-vous annulé",
+      "annuleParClient": "{{client}} a annulé « {{titre}} » du {{quand}}.",
+      "annuleParConsultant": "Le consultant a annulé « {{titre}} » du {{quand}} ; vous êtes remboursé. {{motif}}",
+      "reporteTitre": "Rendez-vous reporté",
+      "reporteTexte": "{{client}} a reporté « {{titre}} » au {{quand}}.",
+      "termineTitre": "Consultation terminée",
+      "termineTexte": "« {{titre}} » est terminée : donnez votre avis.",
+      "avisTitre": "Nouvel avis",
+      "avisTexte": "{{client}} vous a donné {{note}} étoiles.",
+      "rembourseTitre": "Paiement remboursé par YIBOLO",
+      "rembourseTexte": "{{montant}} vous sont remboursés pour « {{titre}} ». {{motif}}",
+      "rembourseConsultant": "Le paiement de {{client}} pour « {{titre}} » est remboursé par YIBOLO. {{motif}}"
     }
   },
   "publication": {
@@ -647,5 +703,9 @@
     "pdf": "Document PDF",
     "ouvrir": "Ouvrir",
     "ouvrirPublication": "Ouvrir la publication"
+  },
+  "piece": {
+    "voir": "Voir",
+    "sansDocument": "Pas de document"
   }
 }

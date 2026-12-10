@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Bell, Download, Heart, Plus, Search, Trash2 } from 'lucide-react'
-import { BadgeConsultant } from '@/shared/blocs/BadgesConsultation'
+import { BadgeConsultant, BadgeDemande, BadgePaiement, BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Checkbox } from '@/shared/shadcn/checkbox'
@@ -122,6 +122,17 @@ export function SectionBadges() {
         <BadgeConsultant statut="En attente" />
         <BadgeConsultant statut="Validé" />
         <BadgeConsultant statut="Refusé" />
+      </Rangee>
+      <Rangee nom="Consultation : rendez-vous, demande, paiement (BadgeRendezVous, BadgeDemande, BadgePaiement)">
+        <BadgeRendezVous statut="aPayer" />
+        <BadgeRendezVous statut="confirme" />
+        <BadgeRendezVous statut="termine" />
+        <BadgeRendezVous statut="annule" />
+        <BadgeDemande statut="envoyee" />
+        <BadgeDemande statut="acceptee" />
+        <BadgeDemande statut="refusee" />
+        <BadgePaiement statut="paye" />
+        <BadgePaiement statut="rembourse" />
       </Rangee>
       <Rangee nom="Puces">
         <ToggleGroup type="single" defaultValue="tous" variant="outline" aria-label="Filtre">
