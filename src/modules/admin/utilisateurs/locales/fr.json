@@ -559,7 +559,8 @@
       "email": "E-mail",
       "civilite": "Civilité",
       "nationalite": "Nationalité",
-      "prestations": "Disponible pour",
+      "prestations": "Propose",
+      "modes": "Mode d’intervention",
       "langues": "Langues de travail",
       "apropos": "À propos de moi"
     },

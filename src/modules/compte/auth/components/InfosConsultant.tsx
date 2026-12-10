@@ -9,8 +9,8 @@ import { CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, JaugeM
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { Compte, Lieu, PrestationConsultant } from '@/shared/types'
-import { EXPERIENCES_CONSULTANT, PRESTATIONS_CONSULTANT } from '@/shared/utils/consultation'
+import type { Compte, Lieu, ModeIntervention, PrestationConsultant } from '@/shared/types'
+import { EXPERIENCES_CONSULTANT, MODES_INTERVENTION, PRESTATIONS_CONSULTANT } from '@/shared/utils/consultation'
 import { CIVILITES, NATIONALITES } from '@/shared/utils/personne'
 import { chiffresDuNumero, numeroValide } from '@/shared/utils/telephone'
 
@@ -31,6 +31,7 @@ export type InfosConsultantSaisies = {
   domaines: string[]
   experience: string
   prestations: PrestationConsultant[]
+  modes: ModeIntervention[]
   langues: string[]
   apropos: string
   telephone: string
@@ -44,7 +45,7 @@ export type InfosConsultantSaisies = {
  * Les étapes « Infos » et « Activité » d'un consultant, qui est une personne
  * (décision du 2026-12-07) : un seul formulaire, gardé d'une étape à l'autre.
  * Infos : nom, civilité, nationalité, lieu, téléphone, e-mail et mot de passe ;
- * Activité : titre, domaines, expérience, « Disponible pour », langues de
+ * Activité : titre, domaines, expérience, ce qu'il propose, mode d'intervention, langues de
  * travail, « À propos de moi » (son profil dans les images du client), puis le
  * code. Une reprise repart du compte déjà enregistré.
  */
@@ -84,6 +85,7 @@ export function InfosConsultant({
           domaines: z.array(z.string()).min(1, t('consultant.erreurs.domaine')),
           experience: z.string().min(1, t('consultant.erreurs.experience')),
           prestations: z.array(z.enum(PRESTATIONS_CONSULTANT)).min(1, t('consultant.erreurs.prestations')),
+          modes: z.array(z.enum(MODES_INTERVENTION)).min(1, t('consultant.erreurs.modes')),
           langues: z.array(z.string()).min(1, t('consultant.erreurs.langues')),
           apropos: z.string().trim().max(APROPOS_MAX),
           telephone: z.string().refine(numeroValide, t('errors.phoneFormat')),
@@ -116,6 +118,7 @@ export function InfosConsultant({
       domaines: reprise?.domaines ?? [],
       experience: reprise?.experience ?? '',
       prestations: reprise?.prestations ?? [],
+      modes: reprise?.modes ?? [],
       langues: reprise?.langues ?? [],
       apropos: reprise?.apropos ?? '',
       telephone: reprise ? chiffresDuNumero(reprise.telephone).slice(-9) : '',
@@ -139,6 +142,7 @@ export function InfosConsultant({
     quartier: watch('quartier'),
   }
   const prestations = watch('prestations')
+  const modes = watch('modes')
   const apropos = watch('apropos')
 
   /** Le numéro ou l'e-mail déjà pris : le message sous le champ, et l'on reste sur « Infos ». */
@@ -292,6 +296,28 @@ export function InfosConsultant({
               ))}
             </div>
             {e.prestations && <p className="text-xs font-semibold text-destructive">{e.prestations.message}</p>}
+          </fieldset>
+          <fieldset className="flex flex-col gap-1.5" aria-invalid={!!e.modes || undefined}>
+            <legend className="mb-1.5 text-sm font-bold text-foreground">
+              {t('consultant.modes')} <span className="text-destructive">*</span>
+            </legend>
+            <div className="flex flex-wrap gap-x-6 gap-y-2.5">
+              {MODES_INTERVENTION.map((m) => (
+                <CaseACocher
+                  key={m}
+                  label={tc(`consultation.modes.${m}`)}
+                  checked={modes.includes(m)}
+                  onCheckedChange={(coche) =>
+                    setValue(
+                      'modes',
+                      MODES_INTERVENTION.filter((x) => (x === m ? coche === true : modes.includes(x))),
+                      { shouldValidate: valider },
+                    )
+                  }
+                />
+              ))}
+            </div>
+            {e.modes && <p className="text-xs font-semibold text-destructive">{e.modes.message}</p>}
           </fieldset>
           <Champ id="insc-langues" label={t('consultant.langues')} requis erreur={e.langues?.message}>
             <ListeMultiple

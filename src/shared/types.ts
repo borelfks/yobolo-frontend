@@ -282,10 +282,11 @@ export type Compte = Account & {
   /** Entreprise en cours d'inscription : ses domaines d'activité et sa taille. */
   domaines?: string[]
   taille?: TailleEntreprise
-  /** Consultant en cours d'inscription : titre, années d'expérience, prestations proposées, langues de travail, présentation. */
+  /** Consultant en cours d'inscription : titre, années d'expérience, ce qu'il propose, mode d'intervention, langues de travail, présentation. */
   titre?: string
   experience?: string
   prestations?: PrestationConsultant[]
+  modes?: ModeIntervention[]
   langues?: string[]
   apropos?: string
   sigle?: string
@@ -496,8 +497,10 @@ export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string
 /** Un domaine d'expertise (colonne de gauche, filtre du fil). `id` = slug (« conseil-juridique »). */
 export type DomaineExpertise = { id: string; nom: string }
 
-/** Ce qu'un consultant propose (« Disponible pour » des images du client). */
-export type PrestationConsultant = 'enLigne' | 'presentiel'
+/** Ce qu'un consultant propose : des consultations (conseil, audit, accompagnement), des formations (séminaires, conférences, ateliers). */
+export type PrestationConsultant = 'consultation' | 'formation'
+/** Comment il intervient (images du client) : en ligne, en présentiel (dans ses locaux), sur site (chez le client). */
+export type ModeIntervention = 'enLigne' | 'presentiel' | 'surSite'
 /** La pièce d'identité d'un consultant. */
 export type PieceIdentite = 'cni' | 'passeport' | 'sejour'
 /** La vérification d'un consultant par YIBOLO (absente : validé, comme les experts de départ). */
@@ -527,8 +530,10 @@ export type Expert = {
   titre?: string
   /** Années d'expérience (clé de `EXPERIENCES_CONSULTANT`). */
   experience?: string
-  /** « Disponible pour » : consultation en ligne, en présentiel. */
+  /** Ce qu'il propose : consultations, formations. */
   prestations?: PrestationConsultant[]
+  /** Son mode d'intervention : en ligne, en présentiel, sur site. */
+  modes?: ModeIntervention[]
   /** Langues de travail (liste des langues de l'admin). */
   langues?: string[]
   /** « À propos de moi ». */

@@ -559,7 +559,8 @@
       "email": "Email",
       "civilite": "Title",
       "nationalite": "Nationality",
-      "prestations": "Available for",
+      "prestations": "Offers",
+      "modes": "How they work",
       "langues": "Working languages",
       "apropos": "About me"
     },

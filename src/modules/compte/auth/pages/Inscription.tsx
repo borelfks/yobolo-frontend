@@ -257,6 +257,7 @@ export function Inscription() {
         domaines: v.domaines,
         experience: v.experience,
         prestations: v.prestations,
+        modes: v.modes,
         langues: v.langues,
         apropos: v.apropos.trim(),
         adresse: v.adresse,

@@ -551,8 +551,13 @@
       "refuse": "Non validé"
     },
     "prestations": {
-      "enLigne": "Consultation en ligne",
-      "presentiel": "Consultation en présentiel"
+      "consultation": "Consultations (conseil, audit, accompagnement)",
+      "formation": "Formations (séminaires, conférences, ateliers)"
+    },
+    "modes": {
+      "enLigne": "En ligne (visioconférence)",
+      "presentiel": "En présentiel (dans mes locaux)",
+      "surSite": "Sur site (chez le client)"
     },
     "pieces": {
       "cni": "Carte nationale d’identité",

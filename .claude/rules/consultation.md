@@ -13,10 +13,10 @@ Profil « Consultant » → **Infos** → **Activité** → Code → **Justifica
 | Étape | Ce qu'on saisit |
 |---|---|
 | Infos | prénom, nom, civilité, nationalité (comme une personne), « Où êtes-vous situé ? » (région → quartier), adresse, téléphone (et WhatsApp), e-mail, mot de passe |
-| Activité | titre professionnel (« Il s'affiche sous votre nom »), domaines d'expertise (plusieurs, `domainesExpertise`), années d'expérience, **« Disponible pour »** (Consultation en ligne, Consultation en présentiel ; au moins une ; plus de « Séminaires & Conférences »), langues de travail (`languesEmploi`), « À propos de moi » (facultatif, 600 caractères) ; « Recevoir le code » enregistre le compte |
+| Activité | titre professionnel (« Il s'affiche sous votre nom »), domaines d'expertise (plusieurs, `domainesExpertise`), années d'expérience, **ce qu’il propose** (Consultations : conseil, audit, accompagnement ; Formations : séminaires, conférences, ateliers ; au moins un), **mode d’intervention** (En ligne, En présentiel dans ses locaux, Sur site chez le client ; au moins un ; demande du 2026-12-10), langues de travail (`languesEmploi`), « À propos de moi » (facultatif, 600 caractères) ; « Recevoir le code » enregistre le compte |
 | Justificatifs | pièce d'identité (carte nationale d'identité, passeport ou carte de séjour ; numéro ; fin de validité, refusée si passée ; document), CV, au moins un diplôme / certification avec son document, attestation de travail (facultative, « Expérience confirmée »), NIU et son certificat, déclaration sur l'honneur |
 
-Code : `InfosConsultant` (Infos et Activité, un seul formulaire gardé d'une étape à l'autre), `JustificatifsConsultant`, `SectionInscription`, `creerConsultant` ; listes `PRESTATIONS_CONSULTANT`, `PIECES_IDENTITE`, `EXPERIENCES_CONSULTANT` ; libellés : `common`, clé `consultation`.
+Code : `InfosConsultant` (Infos et Activité, un seul formulaire gardé d'une étape à l'autre), `JustificatifsConsultant`, `SectionInscription`, `creerConsultant` ; listes `PRESTATIONS_CONSULTANT`, `MODES_INTERVENTION`, `PIECES_IDENTITE`, `EXPERIENCES_CONSULTANT` ; libellés : `common`, clé `consultation`.
 
 ## Vérification par YIBOLO
 - Le consultant arrive « En attente » : dans « À traiter » de la Vue d'ensemble et sur le compteur « Utilisateurs ». Fiche de l'admin : Informations (tout ce qu'il a saisi), **Documents** (Valider, ou Refuser avec un motif), Publications, **Candidatures**, Historique.
@@ -63,4 +63,4 @@ Décisions prises dans le canevas (notes des pages) :
 - **comparer** 3 consultants au plus ; **devis comparatif** ;
 - l'**avis** d'un client : note globale et commentaire (sans notes par critère), publié après vérification par YIBOLO ;
 - **pas d'assistant IA** ;
-- l'étape « Activité » de l'inscription dit ce qu'il propose (consultations, formations) et son **mode d'intervention** (en ligne, en présentiel, sur site) ; l'application a encore « Disponible pour ».
+- l'étape « Activité » de l'inscription dit ce qu'il propose (consultations, formations) et son **mode d'intervention** (en ligne, en présentiel, sur site) : **dans l'application depuis le 2026-12-10** (page 1 du canevas, inscription et connexion, implémentée).

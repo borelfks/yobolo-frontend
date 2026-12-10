@@ -120,6 +120,7 @@ export async function creerConsultant(brouillon: Compte, j: JustificatifsConsult
       titre: brouillon.titre,
       experience: brouillon.experience,
       prestations: brouillon.prestations,
+      modes: brouillon.modes,
       langues: brouillon.langues,
       apropos: brouillon.apropos || undefined,
       telephone: brouillon.telephone,

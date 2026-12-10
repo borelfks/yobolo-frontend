@@ -551,8 +551,13 @@
       "refuse": "Not approved"
     },
     "prestations": {
-      "enLigne": "Online consultation",
-      "presentiel": "In-person consultation"
+      "consultation": "Consultations (advice, audit, support)",
+      "formation": "Training (seminars, conferences, workshops)"
+    },
+    "modes": {
+      "enLigne": "Online (video call)",
+      "presentiel": "In person (at my office)",
+      "surSite": "On site (at the client’s)"
     },
     "pieces": {
       "cni": "National identity card",

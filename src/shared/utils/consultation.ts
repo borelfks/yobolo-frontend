@@ -1,12 +1,15 @@
-import type { Expert, PieceIdentite, PrestationConsultant, StatutConsultant } from '@/shared/types'
+import type { Expert, ModeIntervention, PieceIdentite, PrestationConsultant, StatutConsultant } from '@/shared/types'
 
 /*
  * L'univers Consultation : les listes fixes du consultant (libellés : common,
  * clé `consultation`), communes à l'inscription, au site et à l'admin.
  */
 
-/** « Disponible pour » (images du client) : au moins une à l'inscription. */
-export const PRESTATIONS_CONSULTANT: readonly PrestationConsultant[] = ['enLigne', 'presentiel']
+/** « Ce que vous proposez » : au moins un à l'inscription. */
+export const PRESTATIONS_CONSULTANT: readonly PrestationConsultant[] = ['consultation', 'formation']
+
+/** « Mode d'intervention » (images du client) : au moins un à l'inscription. */
+export const MODES_INTERVENTION: readonly ModeIntervention[] = ['enLigne', 'presentiel', 'surSite']
 
 /** Les pièces d'identité acceptées. */
 export const PIECES_IDENTITE: readonly PieceIdentite[] = ['cni', 'passeport', 'sejour']
