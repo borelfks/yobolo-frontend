@@ -1,4 +1,4 @@
-import { addDays, addMinutes, areIntervalsOverlapping, differenceInHours, format, getISODay, parseISO, setHours, setMinutes, startOfDay } from 'date-fns'
+import { addDays, addMinutes, areIntervalsOverlapping, differenceInHours, format, getISODay, isSameDay, isSameWeek, parseISO, setHours, setMinutes, startOfDay } from 'date-fns'
 import { formaterDate } from '@/shared/utils/dates'
 import type { Compte, DisponibiliteConsultant, MoyenPaiement, PaiementConsultation, RendezVous, ServiceConsultant, StatutDemande, StatutRendezVous, TypeClient } from '@/shared/types'
 
@@ -89,3 +89,14 @@ export const dateEtHeure = (iso: string) => `${formaterDate(iso, 'longue')}, ${f
 export const reservable = (s: Pick<ServiceConsultant, 'tarif' | 'tarification'>) => s.tarif !== undefined && s.tarification !== 'devis'
 /** Le montant d'une réservation : le prix à l'heure fois la durée réservée, sinon le prix du forfait, de la formation ou du pack. */
 export const montantDe = (s: Pick<ServiceConsultant, 'type' | 'tarif' | 'tarification' | 'duree'>) => (s.tarification === 'heure' && s.type === 'consultation' ? Math.round(((s.tarif ?? 0) * dureeReservee(s)) / 60) : (s.tarif ?? 0))
+
+/** Quand un consultant a son prochain créneau libre : aujourd'hui, cette semaine, la semaine prochaine (sinon plus tard ou jamais). */
+export type Disponibilite = 'aujourdhui' | 'semaine' | 'semaineProchaine'
+export function disponibiliteDe(dispo: DisponibiliteConsultant | undefined, rendezVous: RendezVous[], maintenant: Date): Disponibilite | undefined {
+  const premier = creneauxLibres(dispo, rendezVous, 60, maintenant, 14)[0]?.heures[0]
+  if (!premier) return undefined
+  if (isSameDay(premier, maintenant)) return 'aujourdhui'
+  if (isSameWeek(premier, maintenant, { weekStartsOn: 1 })) return 'semaine'
+  if (isSameWeek(premier, addDays(maintenant, 7), { weekStartsOn: 1 })) return 'semaineProchaine'
+  return undefined
+}

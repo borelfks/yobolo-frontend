@@ -28,6 +28,7 @@ const folderKeys = {
   'Mes établissements': 'favorites.folders.institutions',
   'À comparer': 'favorites.folders.compare',
   'Mes offres': 'favorites.folders.offres',
+  'Mes consultants': 'favorites.folders.consultants',
 } as const
 
 const FavoritesContext = createContext<FavoritesValue | null>(null)
@@ -57,7 +58,7 @@ export function FavoritesProvider({ compteId, genres, children }: { compteId?: s
   }
   const value: FavoritesValue = {
     favorites,
-    folders: ['Mes formations', 'Mes établissements', 'Mes offres', 'À comparer'],
+    folders: ['Mes consultants', 'Mes formations', 'Mes établissements', 'Mes offres', 'À comparer'],
     isFavorite,
     peutGarder,
     add,

@@ -1,10 +1,12 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { BadgeCheck, Clock, MapPin, Users } from 'lucide-react'
+import { BadgeCheck, CalendarDays, Clock, MapPin, Users } from 'lucide-react'
 import type { ConsultantResume } from '@/data/hooks'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ModesIntervention, PaveService, PhotoConsultant, TypeService } from '@/modules/consultation/consultants/components/BlocsConsultant'
 import { modesDuConsultant } from '@/modules/consultation/consultants/consultantsListing'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
-import { NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
+import { CoeurFavori, NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
 import { SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -12,14 +14,17 @@ import { Skeleton } from '@/shared/shadcn/skeleton'
 import type { ServiceConsultant } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import type { AnneesExperience } from '@/shared/utils/consultation'
+import type { Disponibilite } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * Un consultant dans la liste (image du client « Trouvez un expert ») : photo,
  * nom avec la coche de YIBOLO, titre, note, expérience, domaines en étiquettes,
- * lieu et modes d'intervention, « Voir le profil ». Pas de prix sur une vignette.
+ * lieu, modes d'intervention et disponibilité (son prochain créneau libre), le
+ * cœur des favoris, « Voir le profil » et « Demander une consultation ». Pas de
+ * prix sur une vignette.
  */
-export function VignetteConsultant({ c }: { c: ConsultantResume }) {
+export function VignetteConsultant({ c, dispo }: { c: ConsultantResume; dispo?: Disponibilite }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'vignette' })
   const { t: tc } = useTranslation()
   const formations = c.services.filter((s) => s.type === 'formation').length
@@ -28,14 +33,17 @@ export function VignetteConsultant({ c }: { c: ConsultantResume }) {
       <div className="flex gap-3 sm:gap-4">
         <PhotoConsultant src={c.photo || undefined} nom={c.nom} className="size-14 text-base sm:size-20 sm:text-xl" />
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          <div className="min-w-0">
-            <h3 className="flex flex-wrap items-center gap-1.5 text-base leading-[1.3] font-extrabold sm:text-lg">
-              <Lien to={ROUTES.consultant(c.id)} className="break-words text-foreground hover:text-primary hover:underline">
-                {c.nom}
-              </Lien>
-              <BadgeCheck role="img" aria-label={t('verifie')} className="size-[18px] shrink-0 text-primary" />
-            </h3>
-            {c.titre && <p className="text-sm font-semibold break-words text-foreground-soft">{c.titre}</p>}
+          <div className="flex items-start gap-3">
+            <div className="min-w-0 flex-1">
+              <h3 className="flex flex-wrap items-center gap-1.5 text-base leading-[1.3] font-extrabold sm:text-lg">
+                <Lien to={ROUTES.consultant(c.id)} className="break-words text-foreground hover:text-primary hover:underline">
+                  {c.nom}
+                </Lien>
+                <BadgeCheck role="img" aria-label={t('verifie')} className="size-[18px] shrink-0 text-primary" />
+              </h3>
+              {c.titre && <p className="text-sm font-semibold break-words text-foreground-soft">{c.titre}</p>}
+            </div>
+            <CoeurFavori id={c.id} kind="consultant" className="shrink-0" />
           </div>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-muted-foreground">
             <NoteCourte note={c.note} nbAvis={c.nbAvis} />
@@ -61,13 +69,24 @@ export function VignetteConsultant({ c }: { c: ConsultantResume }) {
             <li>
               <ModesIntervention modes={modesDuConsultant(c)} />
             </li>
+            {dispo && (
+              <li className="flex items-center gap-1.5 font-semibold text-success">
+                <CalendarDays className="size-4" aria-hidden />
+                {t(`dispo.${dispo}`)}
+              </li>
+            )}
           </ul>
         </div>
       </div>
-      <div className="flex justify-end border-t border-border pt-3">
+      <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border pt-3">
         <Button asChild variant="secondary" size="md">
           <Lien to={ROUTES.consultant(c.id)}>{t('voirProfil')}</Lien>
         </Button>
+        <CommeClient expertId={c.id}>
+          <Button asChild size="md">
+            <Lien to={ROUTES.demander(c.id)}>{t('demander')}</Lien>
+          </Button>
+        </CommeClient>
       </div>
     </article>
   )
@@ -81,7 +100,8 @@ export function VignetteFormation({ s, c }: { s: ServiceConsultant; c: Consultan
     <article className="group relative flex gap-3 rounded-lg border border-border bg-card p-4 transition-shadow hover:shadow-card-hover sm:gap-4 sm:p-5">
       <PaveService type="formation" className="size-14 sm:size-20 [&_svg]:sm:size-9" />
       <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <div className="flex min-w-0 flex-col gap-0.5">
+        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <TypeService s={s} />
           <h3 className="text-base leading-[1.3] font-extrabold break-words sm:text-lg">
             <Lien to={ROUTES.consultant(c.id, 'services')} className="text-foreground no-underline group-hover:text-primary group-hover:underline after:absolute after:inset-0 after:rounded-lg">
@@ -94,6 +114,8 @@ export function VignetteFormation({ s, c }: { s: ServiceConsultant; c: Consultan
             <BadgeCheck role="img" aria-label={t('verifie')} className="size-4 text-primary" />
             {c.domainesNoms[0] && <span className="font-normal text-muted-foreground">· {c.domainesNoms[0]}</span>}
           </p>
+        </div>
+        <CoeurFavori id={s.id} kind="formationConsultant" className="relative z-10 shrink-0" />
         </div>
         <p className="line-clamp-2 text-sm text-muted-foreground">{s.description}</p>
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-meta text-muted-foreground">
@@ -132,4 +154,10 @@ export function SqueletteConsultants() {
       ))}
     </SkeletonZone>
   )
+}
+
+/** Ce qui ne s'affiche qu'à un client possible : pas au consultant lui-même. */
+function CommeClient({ expertId, children }: { expertId: string; children: ReactNode }) {
+  const { account } = useSession()
+  return account?.consultantId === expertId ? null : children
 }

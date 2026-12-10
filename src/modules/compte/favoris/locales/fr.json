@@ -1,6 +1,6 @@
 {
   "titre": "Mes favoris",
-  "texte": "Retrouvez ici les formations, établissements, offres et publications que vous avez enregistrés.",
+  "texte": "Retrouvez ici les consultants, formations, établissements, offres et publications que vous avez enregistrés.",
   "toutSupprimer": "Tout supprimer",
   "retirer": "Retirer des favoris",
   "publicationRetiree": "Retirée de vos favoris",
@@ -8,6 +8,7 @@
   "filtres": {
     "titre": "Filtrer les favoris",
     "tous": "Tous les favoris ({{count}})",
+    "consultants": "Consultants ({{count}})",
     "formations": "Formations ({{count}})",
     "etablissements": "Établissements ({{count}})",
     "offres": "Offres ({{count}})",
@@ -18,13 +19,16 @@
     "etablissement": "Établissement",
     "publication": "Publication",
     "verifie": "Établissement vérifié",
-    "offre": "Offre d’emploi"
+    "offre": "Offre d’emploi",
+    "consultant": "Consultant vérifié",
+    "formationConsultant": "Formation d’un consultant"
   },
   "dossiers": {
     "formations": "Mes formations",
     "etablissements": "Mes établissements",
     "comparer": "À comparer",
-    "enregistree": "Enregistrée"
+    "enregistree": "Enregistrée",
+    "consultants": "Mes consultants"
   },
   "ligne": {
     "mois_one": "{{count}} mois",
@@ -47,7 +51,11 @@
     "lire": "Lire",
     "voirOffre": "Voir l’offre",
     "limite": "Date limite : {{date}}",
-    "fermee": "Offre fermée"
+    "fermee": "Offre fermée",
+    "aPartirDe": "À partir de {{prix}}",
+    "prixGroupe": "{{prix}} pour le groupe",
+    "surDevis": "Sur devis",
+    "voirProfil": "Voir le profil"
   },
   "vide": {
     "titre": "Aucun favori pour le moment",

@@ -52,7 +52,8 @@
       "formations": "No training course matches your search."
     },
     "reinitialiser": "Reset filters",
-    "toutEffacer": "Clear all"
+    "toutEffacer": "Clear all",
+    "dispoSemaine": "Available this week"
   },
   "vignette": {
     "verifie": "Consultant checked by YIBOLO",
@@ -61,7 +62,13 @@
     "lieu": "Cameroon › {{ville}}",
     "voirProfil": "View profile",
     "participants_one": "Up to {{count}} participant",
-    "participants_other": "Up to {{count}} participants"
+    "participants_other": "Up to {{count}} participants",
+    "dispo": {
+      "aujourdhui": "Available today",
+      "semaine": "Available this week",
+      "semaineProchaine": "Available next week"
+    },
+    "demander": "Request a consultation"
   },
   "service": {
     "heure": "{{prix}} / hour",
@@ -217,7 +224,8 @@
       "lieu": "Place",
       "montant": "Amount",
       "paye": "Paid by",
-      "voir": "See my consultations"
+      "voir": "See my consultations",
+      "telecharger": "Download the receipt"
     }
   },
   "demander": {
@@ -372,6 +380,21 @@
       "creneaux": "Preferred slots",
       "documents": "Attached documents",
       "annuleYibolo": "Cancelled by YIBOLO: {{motif}}. You are refunded."
+    },
+    "recuCourt": "Receipt",
+    "recu": {
+      "titre": "Payment receipt",
+      "telecharger": "Download the receipt (PDF)",
+      "date": "Payment date",
+      "client": "Client",
+      "consultant": "Consultant",
+      "prestation": "Service",
+      "rendezVous": "Appointment",
+      "moyen": "Payment method",
+      "statut": "Status",
+      "rembourse": "Refunded on {{quand}}",
+      "total": "Total amount",
+      "mention": "Simulated payment: no money was taken. Receipt issued by YIBOLO."
     }
   },
   "salle": {

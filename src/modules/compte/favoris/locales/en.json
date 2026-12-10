@@ -1,6 +1,6 @@
 {
   "titre": "My favourites",
-  "texte": "Find here the programmes, institutions, offers and posts you have saved.",
+  "texte": "Find here the consultants, programmes, institutions, offers and posts you have saved.",
   "toutSupprimer": "Delete all",
   "retirer": "Remove from favourites",
   "publicationRetiree": "Removed from your favourites",
@@ -8,6 +8,7 @@
   "filtres": {
     "titre": "Filter favourites",
     "tous": "All favourites ({{count}})",
+    "consultants": "Consultants ({{count}})",
     "formations": "Programmes ({{count}})",
     "etablissements": "Institutions ({{count}})",
     "offres": "Offers ({{count}})",
@@ -18,13 +19,16 @@
     "etablissement": "Institution",
     "publication": "Post",
     "verifie": "Verified institution",
-    "offre": "Job offer"
+    "offre": "Job offer",
+    "consultant": "Verified consultant",
+    "formationConsultant": "A consultant’s training"
   },
   "dossiers": {
     "formations": "My programmes",
     "etablissements": "My institutions",
     "comparer": "To compare",
-    "enregistree": "Saved"
+    "enregistree": "Saved",
+    "consultants": "My consultants"
   },
   "ligne": {
     "mois_one": "{{count}} month",
@@ -47,7 +51,11 @@
     "lire": "Read",
     "voirOffre": "See the offer",
     "limite": "Closing date: {{date}}",
-    "fermee": "Offer closed"
+    "fermee": "Offer closed",
+    "aPartirDe": "From {{prix}}",
+    "prixGroupe": "{{prix}} for the group",
+    "surDevis": "On quotation",
+    "voirProfil": "View profile"
   },
   "vide": {
     "titre": "No favourites yet",

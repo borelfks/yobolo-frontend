@@ -313,7 +313,22 @@
     "vide": "You have no service yet.",
     "videTexte": "Create a consultation, a training course or a package: it appears on your page straight away.",
     "videFiltre": "No service of this type.",
-    "enAttente": "Clients will see your services once YIBOLO has checked your profile."
+    "enAttente": "Clients will see your services once YIBOLO has checked your profile.",
+    "chiffres": {
+      "titre": "My figures",
+      "reservations": "Bookings (30 days)",
+      "formations": "Training sessions booked (30 days)",
+      "revenus": "Income (30 days)",
+      "revenusDetail": "net, after YIBOLO’s 10%",
+      "satisfaction": "Satisfaction",
+      "avis_one": "{{count}} review",
+      "avis_other": "{{count}} reviews",
+      "sansAvis": "No reviews yet"
+    },
+    "reservations_one": "{{count}} booking",
+    "reservations_other": "{{count}} bookings",
+    "sessionsReservees_one": "{{count}} session booked",
+    "sessionsReservees_other": "{{count}} sessions booked"
   },
   "edition": {
     "titres": {

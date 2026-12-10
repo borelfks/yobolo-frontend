@@ -313,7 +313,22 @@
     "vide": "Vous n’avez pas encore de service.",
     "videTexte": "Créez une consultation, une formation ou un pack : il paraît tout de suite sur votre page.",
     "videFiltre": "Aucun service de ce type.",
-    "enAttente": "Vos services seront visibles des clients quand YIBOLO aura vérifié votre profil."
+    "enAttente": "Vos services seront visibles des clients quand YIBOLO aura vérifié votre profil.",
+    "chiffres": {
+      "titre": "Mes chiffres",
+      "reservations": "Réservations (30 jours)",
+      "formations": "Formations réservées (30 jours)",
+      "revenus": "Revenus (30 jours)",
+      "revenusDetail": "net, après les 10 % de YIBOLO",
+      "satisfaction": "Satisfaction",
+      "avis_one": "{{count}} avis",
+      "avis_other": "{{count}} avis",
+      "sansAvis": "Pas encore d’avis"
+    },
+    "reservations_one": "{{count}} réservation",
+    "reservations_other": "{{count}} réservations",
+    "sessionsReservees_one": "{{count}} session réservée",
+    "sessionsReservees_other": "{{count}} sessions réservées"
   },
   "edition": {
     "titres": {

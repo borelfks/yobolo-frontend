@@ -35,8 +35,8 @@ export function CadreCompte({
     .slice(0, 2)
     .toUpperCase()
   return (
-    <div className="flex flex-col gap-2 pb-4 lg:mx-auto lg:grid lg:w-full lg:max-w-page lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:px-4 lg:pt-6 lg:pb-10">
-      <aside className="border-b border-border bg-card lg:sticky lg:top-4 lg:overflow-hidden lg:rounded-lg lg:border">
+    <div className="flex flex-col gap-2 pb-4 lg:mx-auto lg:grid lg:w-full lg:max-w-page lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:px-4 lg:pt-6 lg:pb-10 print:block">
+      <aside data-imprimer="non" className="border-b border-border bg-card lg:sticky lg:top-4 lg:overflow-hidden lg:rounded-lg lg:border">
         <div className="hidden items-center gap-2.5 border-b border-border p-4 lg:flex">
           <Avatar className="size-12">
             {compte.photo && <AvatarImage src={compte.photo} alt="" className="object-cover" />}

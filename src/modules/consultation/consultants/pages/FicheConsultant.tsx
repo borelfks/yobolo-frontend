@@ -5,7 +5,7 @@ import { useConsultantPublic } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ColonneConsultant, OngletAvis, OngletExperience, OngletProfil, OngletPublications, OngletRealisations, OngletServices } from '@/modules/consultation/consultants/components/fiche/OngletsFiche'
 import { Etoiles } from '@/modules/ecole/avis/components/BlocsAvis'
-import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
+import { Ariane, BoutonFavori } from '@/modules/ecole/etablissements/components/Bases'
 import { BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { usePublications } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -102,7 +102,14 @@ function Fiche() {
             )}
           </>
         }
-        actions={apercu ? undefined : <BoutonPartager titre={c.nom} />}
+        actions={
+          apercu ? undefined : (
+            <>
+              <BoutonFavori id={c.id} kind="consultant" />
+              <BoutonPartager titre={c.nom} />
+            </>
+          )
+        }
         onglets={onglets}
       />
       <GrilleFiche aside={<ColonneConsultant c={c} apercu={apercu} />}>

@@ -52,7 +52,8 @@
       "formations": "Aucune formation ne correspond à votre recherche."
     },
     "reinitialiser": "Réinitialiser les filtres",
-    "toutEffacer": "Tout effacer"
+    "toutEffacer": "Tout effacer",
+    "dispoSemaine": "Disponible cette semaine"
   },
   "vignette": {
     "verifie": "Consultant vérifié par YIBOLO",
@@ -61,7 +62,13 @@
     "lieu": "Cameroun › {{ville}}",
     "voirProfil": "Voir le profil",
     "participants_one": "{{count}} participant au plus",
-    "participants_other": "{{count}} participants au plus"
+    "participants_other": "{{count}} participants au plus",
+    "dispo": {
+      "aujourdhui": "Disponible aujourd’hui",
+      "semaine": "Disponible cette semaine",
+      "semaineProchaine": "Disponible la semaine prochaine"
+    },
+    "demander": "Demander une consultation"
   },
   "service": {
     "heure": "{{prix}} / heure",
@@ -217,7 +224,8 @@
       "lieu": "Lieu",
       "montant": "Montant",
       "paye": "Payé par",
-      "voir": "Voir mes consultations"
+      "voir": "Voir mes consultations",
+      "telecharger": "Télécharger le reçu"
     }
   },
   "demander": {
@@ -372,6 +380,21 @@
       "creneaux": "Créneaux souhaités",
       "documents": "Documents joints",
       "annuleYibolo": "Annulé par YIBOLO : {{motif}}. Vous êtes remboursé."
+    },
+    "recuCourt": "Reçu",
+    "recu": {
+      "titre": "Reçu de paiement",
+      "telecharger": "Télécharger le reçu (PDF)",
+      "date": "Date du paiement",
+      "client": "Client",
+      "consultant": "Consultant",
+      "prestation": "Prestation",
+      "rendezVous": "Rendez-vous",
+      "moyen": "Moyen de paiement",
+      "statut": "Statut",
+      "rembourse": "Remboursé le {{quand}}",
+      "total": "Montant total",
+      "mention": "Paiement simulé : aucun argent n’a été prélevé. Reçu établi par YIBOLO."
     }
   },
   "salle": {

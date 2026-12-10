@@ -162,6 +162,11 @@ function Reservation() {
             <Button asChild>
               <Lien to={mesConsultationsDe(client.compte, 'rendez-vous', recu.r.id)}>{t('recu.voir')}</Lien>
             </Button>
+            {p && (
+              <Button asChild variant="secondary">
+                <Lien to={mesConsultationsDe(client.compte, 'recu', p.id)}>{t('recu.telecharger')}</Lien>
+              </Button>
+            )}
             <Button asChild variant="secondary">
               <Lien to={ROUTES.consultant(c.id)}>{t('retourPage')}</Lien>
             </Button>

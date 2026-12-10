@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { data } from '@/data'
-import { nomsDesDomaines, useAutoEcoles, useDomainesExpertise, useEnregistrements, useEtablissements, useExperts, useFormations, useOffresResumees, usePermisCatalogue, usePublications } from '@/data/hooks'
+import { nomsDesDomaines, useAutoEcoles, useConsultants, useDomainesExpertise, useEnregistrements, useEtablissements, useExperts, useFormations, useOffresResumees, usePermisCatalogue, usePublications } from '@/data/hooks'
 import { ecoleUrl, formationUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useFavorites } from '@/shared/hooks/useFavorites'
@@ -13,9 +13,9 @@ import { vignetteDe } from '@/shared/utils/publications'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 
-/** Les filtres de « Mes favoris » (canevas : Tous les favoris, Formations, Établissements, Offres, Publications). */
-export type FiltreFavoris = 'tous' | 'formations' | 'etablissements' | 'offres' | 'publications'
-export const FILTRES_FAVORIS: FiltreFavoris[] = ['tous', 'formations', 'etablissements', 'offres', 'publications']
+/** Les filtres de « Mes favoris » (canevas : Tous les favoris, Consultants, Formations, Établissements, Offres, Publications). */
+export type FiltreFavoris = 'tous' | 'consultants' | 'formations' | 'etablissements' | 'offres' | 'publications'
+export const FILTRES_FAVORIS: FiltreFavoris[] = ['tous', 'consultants', 'formations', 'etablissements', 'offres', 'publications']
 
 type Genre = Exclude<FiltreFavoris, 'tous'>
 
@@ -66,6 +66,7 @@ export function useFavorisAffiches() {
   const experts = useExperts()
   const domaines = useDomainesExpertise()
   const offres = useOffresResumees({ fermees: true })
+  const consultants = useConsultants()
   const { contrat } = useLibellesEmploi()
 
   const dossier = (folder: string) => (folder === 'Mes formations' ? t('dossiers.formations') : folder === 'Mes établissements' ? t('dossiers.etablissements') : folder === 'À comparer' ? t('dossiers.comparer') : folder)
@@ -74,7 +75,41 @@ export function useFavorisAffiches() {
   const lignes: FavoriAffiche[] = []
   for (const fav of favorites) {
     const commun = { cle: `${fav.kind}-${fav.id}`, dossier: dossier(fav.folder), retirer: () => remove(fav.id) }
-    if (fav.kind === 'formation') {
+    if (fav.kind === 'consultant') {
+      // Un consultant (vérifié par YIBOLO : un consultant retiré du site disparaît de la liste).
+      const c = consultants.find((x) => x.id === fav.id)
+      if (!c) continue
+      lignes.push({
+        ...commun,
+        genre: 'consultants',
+        badge: t('badges.consultant'),
+        verifie: false,
+        image: c.photo || undefined,
+        logo: c.nom,
+        titre: c.nom,
+        sous: [c.titre, c.ville].filter(Boolean).join(' · '),
+        // « Mes favoris » garde le prix de départ (décision du 2026-12-10).
+        details: [c.domainesNoms.join(', '), c.prixMin ? t('ligne.aPartirDe', { prix: fcfa(c.prixMin) }) : undefined].filter(Boolean).join(' · '),
+        action: t('ligne.voirProfil'),
+        vers: ROUTES.consultant(c.id),
+      })
+    } else if (fav.kind === 'formationConsultant') {
+      const c = consultants.find((x) => x.services.some((s) => s.id === fav.id))
+      const s = c?.services.find((x) => x.id === fav.id)
+      if (!c || !s) continue
+      lignes.push({
+        ...commun,
+        genre: 'consultants',
+        badge: t('badges.formationConsultant'),
+        verifie: false,
+        logo: s.titre,
+        titre: s.titre,
+        sous: `${c.nom} · ${c.ville}`,
+        details: s.tarif !== undefined && s.tarification !== 'devis' ? t('ligne.prixGroupe', { prix: fcfa(s.tarif) }) : t('ligne.surDevis'),
+        action: t('ligne.voirDetails'),
+        vers: ROUTES.consultant(c.id, 'services'),
+      })
+    } else if (fav.kind === 'formation') {
       const f = formations.find((x) => x.id === fav.id)
       if (!f) continue
       const e = etablissements.find((x) => x.id === f.etablissementId)
@@ -157,8 +192,8 @@ export function useFavorisAffiches() {
       })
     }
   }
-  // Les formations d'abord, puis les établissements, puis les offres (ordre du canevas).
-  const rang = { formations: 0, etablissements: 1, offres: 2, publications: 3 } as const
+  // Les consultants d'abord, puis les formations, les établissements, les offres (ordre du canevas).
+  const rang = { consultants: 0, formations: 1, etablissements: 2, offres: 3, publications: 4 } as const
   lignes.sort((a, b) => rang[a.genre] - rang[b.genre])
 
   const retirerPublication = async (id: string) => {

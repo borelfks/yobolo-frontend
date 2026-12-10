@@ -225,7 +225,8 @@ export type InscriptionDraft = {
 /* --- Favoris --------------------------------------------------------------- */
 
 /** Un favori : une formation, un établissement, une auto-école ou un permis. */
-export type FavoriteKind = 'formation' | 'etablissement' | 'auto-ecole' | 'permis' | 'offre'
+/** Ce qu'on garde en favori ; `consultant` et `formationConsultant` (une formation d'un consultant) : « Mes consultants ». */
+export type FavoriteKind = 'formation' | 'etablissement' | 'auto-ecole' | 'permis' | 'offre' | 'consultant' | 'formationConsultant'
 
 export type Favorite = { id: string; kind: FavoriteKind; folder: string; /** Vignette propre au favori (sinon l'image de l'élément). */ vignette?: string }
 /** Un favori enregistré (table `favoris`) : celui d'un compte (`compteId`) ; `id` = `<compte>:<élément>`, `element` : l'identifiant de l'élément gardé. */

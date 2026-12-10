@@ -44,7 +44,7 @@ export function Ariane({ items, className }: { items: { label: string; to?: stri
 }
 
 /** Le dossier où ranger un favori. */
-const dossier = (kind: FavoriteKind) => (kind === 'formation' || kind === 'permis' ? 'Mes formations' : kind === 'offre' ? 'Mes offres' : 'Mes établissements')
+const dossier = (kind: FavoriteKind) => (kind === 'formation' || kind === 'permis' ? 'Mes formations' : kind === 'offre' ? 'Mes offres' : kind === 'consultant' || kind === 'formationConsultant' ? 'Mes consultants' : 'Mes établissements')
 
 /** Le cœur rond posé sur la photo d'une vignette : ajoute ou retire des favoris. */
 export function CoeurFavori({ id, kind, className }: { id: string; kind: FavoriteKind; className?: string }) {

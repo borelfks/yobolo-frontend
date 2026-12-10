@@ -63,7 +63,7 @@ function ListeFavoris() {
   const { account } = useSession()
   // Une école ne garde que des offres d'emploi (et ses publications enregistrées).
   const ecole = !!account?.ecoleId
-  const filtres = ecole ? FILTRES_FAVORIS.filter((f) => f !== 'formations' && f !== 'etablissements') : FILTRES_FAVORIS
+  const filtres = ecole ? FILTRES_FAVORIS.filter((f) => f !== 'consultants' && f !== 'formations' && f !== 'etablissements') : FILTRES_FAVORIS
   // Les filtres restent dans l'adresse de la page (l'espace pro pour une école).
   const adresse = ecole ? ROUTES.pro.favoris : ROUTES.favorites
   const [parametres] = useParametresRecherche()

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
-import { ArrowLeft, CalendarDays, CreditCard, Send } from 'lucide-react'
+import { ArrowLeft, CalendarDays, CreditCard, Download, Send } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { FaitsRendezVous, FenetreAnnuler, FenetrePayer, FenetreReporter } from '@/modules/consultation/consultants/components/mes/BlocsRendezVous'
@@ -12,6 +12,7 @@ import { AstuceCompte, CarteCompte, EnTeteCompte, LigneCompte, PucesCompte } fro
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { Fait, LogoEcole } from '@/shared/blocs/Fiche'
 import { Encadre } from '@/shared/blocs/Formulaire'
+import { MarqueYibolo } from '@/shared/blocs/Marque'
 import { RangeePiece } from '@/shared/blocs/RangeePiece'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
@@ -32,14 +33,20 @@ type FenetreOuverte = { genre: 'payer' | 'reporter' | 'annuler' | 'avis'; r: Ren
  * « Mes consultations » d'un client (personne, consultant, école, entreprise) :
  * ses rendez-vous, ses demandes et ses paiements, puis le détail d'un
  * rendez-vous (payer, rejoindre la salle, reporter, annuler, donner son avis)
- * ou d'une demande. Onglet et élément dans l'adresse (`/mes-consultations/demandes/dem-…`).
+ * ou d'une demande, et le reçu d'un paiement (à télécharger en PDF). Onglet et
+ * élément dans l'adresse (`/mes-consultations/demandes/dem-…`, `/mes-consultations/recu/pay-…`).
  */
 export function ConsultationsClient() {
   const { account } = useSession()
   const { tab, id } = useParams({ strict: false }) as { tab?: string; id?: string }
   const rendezVous = useCollection('rendezVous').filter((r) => r.clientCompteId === account?.id)
   const demandes = useCollection('demandesConsultation').filter((d) => d.clientCompteId === account?.id)
+  const paiements = useCollection('paiementsConsultation').filter((p) => p.clientCompteId === account?.id)
   if (!account) return null
+  if (id && tab === 'recu') {
+    const p = paiements.find((x) => x.id === id)
+    return p ? <RecuPaiement p={p} compte={account} /> : <MessagePage type="404" />
+  }
   const onglet: Onglet = ONGLETS.find((o) => o === tab) ?? 'rendez-vous'
   if (id && onglet === 'rendez-vous') {
     const r = rendezVous.find((x) => x.id === id)
@@ -77,7 +84,7 @@ function Listes({ onglet, compte, rendezVous, demandes }: { onglet: Onglet; comp
       <PucesCompte titre={t('onglets')} puces={ONGLETS.map((o) => ({ cle: o, vers: o === 'rendez-vous' ? base : mesConsultationsDe(compte, o), libelle: t(`puces.${o}`, { count: nombres[o] }), actif: o === onglet }))} />
       {onglet === 'rendez-vous' && <ListeRendezVous compte={compte} rendezVous={rendezVous} />}
       {onglet === 'demandes' && <ListeDemandes compte={compte} demandes={demandes} />}
-      {onglet === 'paiements' && <ListePaiements paiements={paiements} />}
+      {onglet === 'paiements' && <ListePaiements paiements={paiements} compte={compte} />}
       <AstuceCompte titre={t('astuce.titre')} texte={t('astuce.texte')} />
     </CarteCompte>
   )
@@ -226,7 +233,7 @@ function ListeDemandes({ compte, demandes }: { compte: Compte; demandes: Demande
   )
 }
 
-function ListePaiements({ paiements }: { paiements: PaiementConsultation[] }) {
+function ListePaiements({ paiements, compte }: { paiements: PaiementConsultation[]; compte: Compte }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mes' })
   const { t: tc } = useTranslation()
   const expertDe = useExpertDe()
@@ -244,9 +251,12 @@ function ListePaiements({ paiements }: { paiements: PaiementConsultation[] }) {
             titre={p.libelle}
             detail={[expertDe(p.expertId)?.nom, formaterDate(p.le, 'abregee'), `${tc(`consultation.moyens.${p.moyen}`)} ${p.compte}`, p.reference].filter(Boolean).join(' · ')}
             fin={
-              <span className="flex items-center gap-2">
+              <span className="flex flex-wrap items-center gap-2">
                 <b className="text-sm text-foreground">{fcfa(p.montant)}</b>
                 <BadgePaiement statut={p.statut} />
+                <Button asChild variant="outline" size="sm">
+                  <Lien to={mesConsultationsDe(compte, 'recu', p.id)}>{t('recuCourt')}</Lien>
+                </Button>
               </span>
             }
           />
@@ -315,6 +325,11 @@ function DetailRendezVous({ r, compte }: { r: RendezVous; compte: Compte }) {
             <Lien to={mesConsultationsDe(compte, 'demandes', r.demandeId)}>{t('voirDemande')}</Lien>
           </Button>
         )}
+        {paiement && (
+          <Button asChild variant="outline">
+            <Lien to={mesConsultationsDe(compte, 'recu', paiement.id)}>{t('recuCourt')}</Lien>
+          </Button>
+        )}
         {x && (
           <Button asChild variant="outline">
             <Lien to={ROUTES.consultant(x.id)}>{t('voirConsultant')}</Lien>
@@ -373,6 +388,58 @@ function DetailDemande({ d, compte }: { d: DemandeConsultation; compte: Compte }
           ))}
         </div>
       )}
+    </CarteCompte>
+  )
+}
+
+/**
+ * Le reçu d'un paiement (paiement simulé) : YIBOLO, la référence, le client,
+ * le consultant, la prestation, le rendez-vous, le moyen de paiement, le
+ * montant. « Télécharger le reçu (PDF) » l'imprime seul (sans menu ni barre).
+ */
+function RecuPaiement({ p, compte }: { p: PaiementConsultation; compte: Compte }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'mes.recu' })
+  const { t: tc } = useTranslation()
+  const x = useExpertDe()(p.expertId)
+  const r = useCollection('rendezVous').find((y) => y.id === p.rendezVousId)
+  const lignes: [string, string][] = [
+    [t('date'), formaterDate(p.le, 'dateHeure')],
+    [t('client'), p.clientNom],
+    [t('consultant'), x ? [x.nom, x.titre].filter(Boolean).join(' · ') : '—'],
+    [t('prestation'), p.libelle],
+    ...(r ? ([[t('rendezVous'), `${dateEtHeure(r.quand)} · ${tc(`consultation.modes.${r.mode}`)}`]] as [string, string][]) : []),
+    [t('moyen'), `${tc(`consultation.moyens.${p.moyen}`)} · ${p.compte}`],
+    [t('statut'), p.statut === 'rembourse' ? t('rembourse', { quand: formaterDate(p.rembourseLe ?? p.le, 'abregee') }) : tc('consultation.statutsPaiement.paye')],
+  ]
+  return (
+    <CarteCompte>
+      <div data-imprimer="non" className="flex flex-wrap items-center justify-between gap-2">
+        <Retour vers={mesConsultationsDe(compte, 'paiements')} />
+        <Button onClick={() => window.print()}>
+          <Download aria-hidden />
+          {t('telecharger')}
+        </Button>
+      </div>
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
+        <MarqueYibolo />
+        <span className="flex flex-col sm:items-end sm:text-right">
+          <h1 className="text-titre-sm font-extrabold text-foreground">{t('titre')}</h1>
+          <span className="text-sm font-semibold text-muted-foreground">{p.reference}</span>
+        </span>
+      </div>
+      <dl className="flex flex-col">
+        {lignes.map(([k, v]) => (
+          <div key={k} className="flex flex-col gap-0.5 border-t border-border py-2.5 text-sm first:border-t-0 sm:flex-row sm:justify-between sm:gap-4">
+            <dt className="shrink-0 text-muted-foreground">{k}</dt>
+            <dd className="font-semibold break-words text-foreground sm:text-right">{v}</dd>
+          </div>
+        ))}
+        <div className="flex items-baseline justify-between gap-4 border-t-2 border-foreground pt-3">
+          <dt className="text-base font-extrabold text-foreground">{t('total')}</dt>
+          <dd className="text-titre-sm font-extrabold text-foreground">{fcfa(p.montant)}</dd>
+        </div>
+      </dl>
+      <p className="text-xs text-muted-foreground">{t('mention')}</p>
     </CarteCompte>
   )
 }
