@@ -216,7 +216,7 @@
       "mode": "Mode",
       "lieu": "Lieu",
       "montant": "Montant",
-      "paye": "Payé par {{moyen}}",
+      "paye": "Payé par",
       "voir": "Voir mes consultations"
     }
   },
