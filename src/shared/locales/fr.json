@@ -563,6 +563,80 @@
       "cni": "Carte nationale d’identité",
       "passeport": "Passeport",
       "sejour": "Carte de séjour"
+    },
+    "typesService": {
+      "consultation": "Consultation",
+      "formation": "Formation",
+      "pack": "Pack"
+    },
+    "typesServicePluriel": {
+      "consultation": "Consultations",
+      "formation": "Formations",
+      "pack": "Packs"
+    },
+    "prestationsService": {
+      "conseil": "Conseil / Diagnostic",
+      "audit": "Audit / Contrôle",
+      "accompagnement": "Accompagnement",
+      "outils": "Mise en place d’outils"
+    },
+    "formats": {
+      "formation": "Formation",
+      "seminaire": "Séminaire",
+      "conference": "Conférence",
+      "atelier": "Atelier"
+    },
+    "tarifications": {
+      "heure": "À l’heure",
+      "forfait": "Au forfait",
+      "devis": "Sur devis"
+    },
+    "modesCourts": {
+      "enLigne": "En ligne",
+      "presentiel": "En présentiel",
+      "surSite": "Sur site"
+    },
+    "niveaux": {
+      "intermediaire": "Intermédiaire",
+      "confirme": "Confirmé",
+      "expert": "Expert"
+    },
+    "verification": {
+      "enAttente": "En cours de vérification",
+      "validee": "Vérifiée par YIBOLO",
+      "refusee": "Refusée"
+    },
+    "typesDocument": {
+      "diplome": "Diplôme / certification",
+      "attestation": "Attestation de travail",
+      "agrement": "Agrément professionnel",
+      "autre": "Autre justificatif"
+    },
+    "duree": {
+      "minutes": "{{n}} min",
+      "heures": "{{n}} h",
+      "jours_one": "{{count}} jour",
+      "jours_other": "{{count}} jours",
+      "mois_one": "{{count}} mois",
+      "mois_other": "{{count}} mois"
+    },
+    "jours": {
+      "1": "Lun",
+      "2": "Mar",
+      "3": "Mer",
+      "4": "Jeu",
+      "5": "Ven",
+      "6": "Sam",
+      "7": "Dim"
+    },
+    "joursLongs": {
+      "1": "lundi",
+      "2": "mardi",
+      "3": "mercredi",
+      "4": "jeudi",
+      "5": "vendredi",
+      "6": "samedi",
+      "7": "dimanche"
     }
   },
   "publication": {

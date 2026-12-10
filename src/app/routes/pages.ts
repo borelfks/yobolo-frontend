@@ -36,6 +36,8 @@ export const PermisDetail = page(() => import('@/modules/ecole/auto-ecoles/pages
 /* Compte de la personne physique */
 export const Favoris = page(() => import('@/modules/compte/favoris/pages/Favoris'), 'Favoris')
 export const FavorisEspacePro = page(() => import('@/modules/compte/favoris/pages/Favoris'), 'FavorisEspacePro')
+export const Consultants = page(() => import('@/modules/consultation/consultants/pages/Consultants'), 'Consultants')
+export const FicheConsultant = page(() => import('@/modules/consultation/consultants/pages/FicheConsultant'), 'FicheConsultant')
 export const OffresEmploi = page(() => import('@/modules/emploi/candidat/pages/OffresEmploi'), 'OffresEmploi')
 export const OffreEmploi = page(() => import('@/modules/emploi/candidat/pages/OffreEmploi'), 'OffreEmploi')
 export const MesPublications = page(() => import('@/modules/communaute/accueil/pages/MesPublications'), 'MesPublications')
@@ -66,6 +68,13 @@ export const InviterUtilisateur = page(() => import('@/modules/ecole/espace-pro/
  */
 
 /* Espace entreprise (univers Emploi) */
+/* Espace du consultant (univers Consultation) */
+export const TableauConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/TableauConsultant'), 'TableauConsultant')
+export const ProfilConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/ProfilConsultant'), 'ProfilConsultant')
+export const AjouterExpertise = page(() => import('@/modules/consultation/espace-consultant/pages/AjouterExpertise'), 'AjouterExpertise')
+export const ServicesConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/ServicesConsultant'), 'ServicesConsultant')
+export const EditionService = page(() => import('@/modules/consultation/espace-consultant/pages/EditionService'), 'EditionService')
+export const DisponibilitesConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/Disponibilites'), 'Disponibilites')
 export const TableauEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/TableauEntreprise'), 'TableauEntreprise')
 export const ProfilEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/ProfilEntreprise'), 'ProfilEntreprise')
 export const OffresEntreprise = page(() => import('@/modules/emploi/espace-entreprise/pages/OffresEntreprise'), 'OffresEntreprise')

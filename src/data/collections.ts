@@ -64,6 +64,13 @@ import type {
   Publication,
   Signalement,
   BandeauAccueil,
+  ServiceConsultant,
+  ExpertiseConsultant,
+  ExperienceConsultant,
+  RealisationConsultant,
+  AvisConsultant,
+  DisponibiliteConsultant,
+  DocumentConsultant,
 } from '@/shared/types'
 
 /**
@@ -108,6 +115,14 @@ export type Collections = {
   // Accueil de l'utilisateur connecté
   domainesExpertise: DomaineExpertise
   experts: Expert
+  // Univers Consultation : l'espace du consultant et sa page publique
+  servicesConsultant: ServiceConsultant
+  expertisesConsultant: ExpertiseConsultant
+  experiencesConsultant: ExperienceConsultant
+  realisationsConsultant: RealisationConsultant
+  avisConsultants: AvisConsultant
+  disponibilitesConsultant: DisponibiliteConsultant
+  documentsConsultant: DocumentConsultant
   publications: Publication
   enregistrements: Enregistrement
   jaimes: Jaime
@@ -180,6 +195,13 @@ export const COLLECTIONS = [
   'rubriquesGalerie',
   'domainesExpertise',
   'experts',
+  'servicesConsultant',
+  'expertisesConsultant',
+  'experiencesConsultant',
+  'realisationsConsultant',
+  'avisConsultants',
+  'disponibilitesConsultant',
+  'documentsConsultant',
   'publications',
   'enregistrements',
   'jaimes',

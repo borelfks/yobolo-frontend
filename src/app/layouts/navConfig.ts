@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Heart, House, Languages, LayoutDashboard, SlidersVertical, UserCheck, Users } from 'lucide-react'
+import { Briefcase, Building2, CalendarClock, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Heart, House, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Users } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -16,7 +16,7 @@ export type PublicNavItem = { to: string; labelKey: LabelKey; icon: Icon; end?: 
 export const publicNav: PublicNavItem[] = [
   { to: ROUTES.home, labelKey: 'nav.home', icon: House, end: true },
   { to: ROUTES.schools, labelKey: 'nav.school', icon: GraduationCap },
-  { to: ROUTES.consultation, labelKey: 'nav.consultation', icon: Users, bientot: true },
+  { to: ROUTES.consultation, labelKey: 'nav.consultation', icon: Users },
   { to: ROUTES.emploi, labelKey: 'nav.employment', icon: Briefcase, bientot: true },
 ]
 
@@ -94,6 +94,22 @@ export const entrepriseNav: ProNavItem[] = [
   { labelKey: 'entreprise.nav.talents', to: ROUTES.entreprise.talents, icon: Users },
   { labelKey: 'entreprise.nav.statistiques', to: ROUTES.entreprise.statistiques, icon: ChartColumn },
   { labelKey: 'entreprise.nav.parametres', to: ROUTES.entreprise.parametres(), icon: SlidersVertical },
+]
+
+/** Le menu de l'espace du consultant (univers Consultation, lots 1 et 2) : ses rubriques s'ajoutent lot par lot. */
+export const consultantNav: ProNavItem[] = [
+  { labelKey: 'consultant.nav.tableau', to: ROUTES.espaceConsultant.root, icon: LayoutDashboard, end: true },
+  { labelKey: 'consultant.nav.profil', to: ROUTES.espaceConsultant.profil(), icon: UserRound },
+  {
+    labelKey: 'consultant.nav.services',
+    to: ROUTES.espaceConsultant.services,
+    icon: MessagesSquare,
+    children: [
+      { labelKey: 'consultant.nav.gererServices', to: ROUTES.espaceConsultant.services },
+      { labelKey: 'consultant.nav.creerService', to: ROUTES.espaceConsultant.nouveauService() },
+    ],
+  },
+  { labelKey: 'consultant.nav.disponibilites', to: ROUTES.espaceConsultant.disponibilites, icon: CalendarClock },
 ]
 
 /** Le menu de l'espace pro selon l'établissement géré. */

@@ -477,9 +477,9 @@ export type ProvenanceVisite = 'annuaire' | 'recherche' | 'favoris' | 'accueil' 
 export type Evenement = {
   id: string
   etablissementId: string
-  type: 'vue' | 'vueFormation' | 'telechargement' | 'vueOffre'
+  type: 'vue' | 'vueFormation' | 'telechargement' | 'vueOffre' | 'vueConsultant'
   formationId?: string
-  /** Une vue d'offre d'emploi : `etablissementId` porte alors l'identifiant de l'entreprise. */
+  /** Une vue d'offre d'emploi : `etablissementId` porte alors l'identifiant de l'entreprise ; une vue de la page d'un consultant (`vueConsultant`) : celui du consultant. */
   offreId?: string
   documentId?: string
   provenance?: ProvenanceVisite
@@ -562,6 +562,92 @@ export type Expert = {
   decideeLe?: string
   decideePar?: string
   motifRefus?: string
+}
+
+/* --- Univers Consultation : l'espace du consultant et sa page publique (lots 1 et 2, 2026-12-10) --- */
+
+/** Ce que propose un service : une consultation (conseil, audit…), une formation (séminaire, conférence, atelier) ou un pack de services. */
+export type TypeService = 'consultation' | 'formation' | 'pack'
+/** Le type de prestation d'une consultation (images du client). */
+export type PrestationService = 'conseil' | 'audit' | 'accompagnement' | 'outils'
+/** Le format d'une formation. */
+export type FormatFormation = 'formation' | 'seminaire' | 'conference' | 'atelier'
+/** Le mode de tarification d'une consultation : à l'heure, au forfait (la prestation entière), ou sur devis (prix sur demande). */
+export type TarificationService = 'heure' | 'forfait' | 'devis'
+/**
+ * Un service du consultant, publié tout de suite (pas de brouillon) ; `actif` faux : caché de sa page.
+ * Consultation : durée d'une séance, tarif (sauf sur devis), forfait de plusieurs séances, livrables.
+ * Formation : durée, prix pour le groupe, participants au plus, attestation. Pack : ce qu'il comprend (`livrables`), durée en mois, prix.
+ */
+export type ServiceConsultant = {
+  id: string
+  expertId: string
+  type: TypeService
+  titre: string
+  description: string
+  /** Identifiant de `domainesExpertise`. */
+  domaine?: string
+  prestation?: PrestationService
+  format?: FormatFormation
+  tarification?: TarificationService
+  /** En FCFA ; absent pour une consultation sur devis. */
+  tarif?: number
+  /** Durée en minutes (consultation, formation). */
+  duree?: number
+  /** Durée d'un pack, en mois. */
+  dureeMois?: number
+  forfait?: { seances: number; prix: number }
+  /** Consultation : les livrables ; pack : ce qu'il comprend. */
+  livrables?: string[]
+  participants?: number
+  attestation?: boolean
+  modes: ModeIntervention[]
+  /** L'adresse de ses locaux, pour le présentiel. */
+  adresse?: string
+  actif: boolean
+  le: string
+}
+/** Le niveau d'une expertise. */
+export type NiveauExpertise = 'intermediaire' | 'confirme' | 'expert'
+export type StatutVerification = 'En attente' | 'Validée' | 'Refusée'
+/** Une pièce jointe à une expertise ou un document du consultant : son nom, et son fichier quand il est joint (table `fichiers`). */
+export type PieceConsultant = { nom: string; fichierId?: string }
+/** Une expertise du consultant, vérifiée par YIBOLO avant de paraître sur sa page. */
+export type ExpertiseConsultant = {
+  id: string
+  expertId: string
+  titre: string
+  domaine: string
+  niveau: NiveauExpertise
+  annees: number
+  competences: string[]
+  description: string
+  justificatifs: PieceConsultant[]
+  statut: StatutVerification
+  motif?: string
+  le: string
+  decideeLe?: string
+}
+/** Une expérience professionnelle (page publique, onglet « Expérience »). Mois au format « 2008-01 ». */
+export type ExperienceConsultant = { id: string; expertId: string; poste: string; organisation: string; ville: string; debut: string; fin?: string; description: string }
+/** Une mission réalisée, montrée sur la page publique (onglet « Réalisations »). */
+export type RealisationConsultant = { id: string; expertId: string; titre: string; client: string; secteur: string; annee: string; description: string; resultats: string[] }
+/** Un avis de client sur un consultant (note globale et commentaire), avec sa réponse. */
+export type AvisConsultant = { id: string; expertId: string; compteId?: string; nom: string; avatar: string; note: number; texte: string; service?: string; le: string; reponse?: { texte: string; le: string } }
+/** Les disponibilités du consultant (une ligne par consultant, `id` = son identifiant) : jours ouverts (1 = lundi), heures, durée d'un créneau (minutes), délai de réservation et annulation gratuite (heures), jours fermés. */
+export type DisponibiliteConsultant = { id: string; jours: number[]; debut: string; fin: string; pause: boolean; creneau: number; delai: number; annulation: number; fermes: string[] }
+/** Un document ajouté par le consultant après son inscription (diplôme, attestation…), vérifié par YIBOLO. */
+export type DocumentConsultant = {
+  id: string
+  expertId: string
+  type: 'diplome' | 'attestation' | 'agrement' | 'autre'
+  intitule: string
+  organisme: string
+  annee: string
+  fichier: PieceConsultant
+  statut: StatutVerification
+  motif?: string
+  le: string
 }
 
 /** Une publication du fil : écrite par un expert (table `experts`) ou par un compte (table `comptes`). */
@@ -651,7 +737,7 @@ export type AccordEtablissement = {
 export type NotificationCompte = { id: string; compteId: string; type: SujetNotification; titre: string; texte: string; quand: string; lu: boolean; /** La page qu'elle ouvre (sinon : celle de son sujet). */ vers?: string }
 
 /** Le sujet d'une notification : préinscription, permis, réponse à un avis, réponse à un commentaire, nouveauté YIBOLO, réponse à une candidature, profil professionnel. */
-export type SujetNotification = 'preRegistration' | 'session' | 'review' | 'message' | 'info' | 'candidature' | 'profilPro' | 'offre'
+export type SujetNotification = 'preRegistration' | 'session' | 'review' | 'message' | 'info' | 'candidature' | 'profilPro' | 'offre' | 'consultation'
 
 /** Les canaux choisis pour un sujet (Paramètres › Notifications). */
 /** Ce qu'un compte reçoit en plus de l'application (une notification arrive toujours dans l'application). */

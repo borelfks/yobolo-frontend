@@ -40,6 +40,11 @@ export function VueEnsemble() {
   const consultantsAValider = useCollection('experts')
     .filter((x) => x.statut === 'En attente')
     .sort((a, b) => (a.le ?? '').localeCompare(b.le ?? ''))
+  // Ce que les consultants ont ajouté dans leur espace : expertises et documents à vérifier.
+  const experts = useCollection('experts')
+  const nomExpert = (id: string) => experts.find((e) => e.id === id)?.nom ?? ''
+  const expertisesAVerifier = useCollection('expertisesConsultant').filter((x) => x.statut === 'En attente')
+  const documentsAVerifier = useCollection('documentsConsultant').filter((x) => x.statut === 'En attente')
   return (
     <>
       <EntetePage
@@ -132,7 +137,7 @@ export function VueEnsemble() {
           }
         >
           <div>
-            {v.signalements.liste.length === 0 && aValider.length === 0 && profilsAValider.length === 0 && consultantsAValider.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t('aTraiter.vide')}</p>}
+            {v.signalements.liste.length === 0 && aValider.length === 0 && profilsAValider.length === 0 && consultantsAValider.length === 0 && expertisesAVerifier.length === 0 && documentsAVerifier.length === 0 && <p className="py-3 text-sm text-muted-foreground">{t('aTraiter.vide')}</p>}
             {aValider.map((e) => (
               <Rangee
                 key={e.id}
@@ -172,6 +177,36 @@ export function VueEnsemble() {
                 fin={
                   <Button asChild size="sm" className="text-meta">
                     <Link to="/admin/utilisateurs/consultants/$id/{-$onglet}" params={{ id: x.id, onglet: 'documents' }}>
+                      {t('aTraiter.examiner')}
+                    </Link>
+                  </Button>
+                }
+              />
+            ))}
+            {expertisesAVerifier.map((x) => (
+              <Rangee
+                key={x.id}
+                debut={<Pastille icone={Briefcase} ton="violet" />}
+                titre={t('aTraiter.expertise', { titre: x.titre })}
+                detail={t('aTraiter.expertiseDetail', { nom: nomExpert(x.expertId), quand: dateRelative(x.le) })}
+                fin={
+                  <Button asChild size="sm" className="text-meta">
+                    <Link to="/admin/utilisateurs/consultants/$id/{-$onglet}" params={{ id: x.expertId, onglet: 'expertises' }}>
+                      {t('aTraiter.examiner')}
+                    </Link>
+                  </Button>
+                }
+              />
+            ))}
+            {documentsAVerifier.map((x) => (
+              <Rangee
+                key={x.id}
+                debut={<Pastille icone={Briefcase} ton="violet" />}
+                titre={t('aTraiter.document', { titre: x.intitule })}
+                detail={t('aTraiter.documentDetail', { nom: nomExpert(x.expertId), quand: dateRelative(x.le) })}
+                fin={
+                  <Button asChild size="sm" className="text-meta">
+                    <Link to="/admin/utilisateurs/consultants/$id/{-$onglet}" params={{ id: x.expertId, onglet: 'documents' }}>
                       {t('aTraiter.examiner')}
                     </Link>
                   </Button>

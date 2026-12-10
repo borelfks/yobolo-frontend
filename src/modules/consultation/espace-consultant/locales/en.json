@@ -1,0 +1,418 @@
+{
+  "fil": "My space",
+  "garder": "Keep",
+  "bandeau": {
+    "enAttente": "YIBOLO is checking your documents: your public page and your services will be visible to clients once your profile is checked.",
+    "refuse": "YIBOLO has not approved your profile. Reason: {{motif}}",
+    "refuseSansMotif": "YIBOLO has not approved your profile. Write to support to find out more."
+  },
+  "tableau": {
+    "titre": "Hello, {{prenom}}!",
+    "sousTitre": "Your profile, your services and your public page at a glance.",
+    "voirPage": "View my public page",
+    "chiffres": {
+      "vues": "Views of my page (30 days)",
+      "services": "Services online",
+      "expertises": "Checked expertise",
+      "note": "Client rating",
+      "sansAvis": "No reviews yet",
+      "avis_one": "{{count}} review",
+      "avis_other": "{{count}} reviews"
+    },
+    "aFaire": {
+      "expertise_one": "{{count}} expertise being checked",
+      "expertise_other": "{{count}} expertise items being checked",
+      "expertiseTexte": "YIBOLO is checking your documents; you will be notified.",
+      "refusee_one": "{{count}} expertise not approved",
+      "refusee_other": "{{count}} expertise items not approved",
+      "refuseeTexte": "See the reason, then add it again with the right documents.",
+      "document_one": "{{count}} document being checked",
+      "document_other": "{{count}} documents being checked",
+      "documentTexte": "Only YIBOLO sees it.",
+      "service": "Create your first service",
+      "serviceTexte": "A consultation, a training course or a package: it appears on your page straight away.",
+      "disponibilites": "Set your availability",
+      "disponibilitesTexte": "The days and hours when clients can book you.",
+      "voir": "View",
+      "creer": "Create",
+      "indiquer": "Set"
+    },
+    "completude": {
+      "texte": "A complete profile builds trust with future clients.",
+      "photo": "Profile photo",
+      "apropos": "About me",
+      "expertise": "One checked expertise",
+      "experience": "One experience",
+      "service": "One service online",
+      "disponibilites": "Your availability"
+    },
+    "actions": {
+      "creerService": "Create a service",
+      "creerFormation": "Create a training course",
+      "creerPack": "Create a package",
+      "disponibilites": "My availability",
+      "voirPage": "View my public page"
+    }
+  },
+  "profil": {
+    "titre": "My profile",
+    "sousTitre": "What your future clients read on your public page.",
+    "onglets": {
+      "infos": "Details",
+      "expertises": "Expertise",
+      "experiences": "Experience",
+      "realisations": "Achievements",
+      "documents": "Documents"
+    },
+    "infos": {
+      "photo": "Profile photo",
+      "changerPhoto": "Change photo",
+      "photoAide": "JPG or PNG (max. 2 MB). Saved as soon as you choose it.",
+      "photoTropLourde": "The photo is over 2 MB: choose a lighter image.",
+      "photoEnregistree": "Your photo has been saved.",
+      "titre": "Professional title",
+      "titreAide": "It appears under your name.",
+      "experience": "Years of experience",
+      "domaines": "Fields of expertise",
+      "choisir": "Choose",
+      "propose": "What you offer",
+      "modes": "How you work",
+      "modesAide": "Each service then sets its own ways of working.",
+      "langues": "Working languages",
+      "apropos": "About me",
+      "aproposAide": "{{n}} / 600 characters",
+      "aproposExemple": "E.g. I help SMEs with financial management, tax compliance and improving their performance.",
+      "annuler": "Cancel",
+      "enregistrer": "Save",
+      "enregistre": "Your profile has been saved.",
+      "erreurs": {
+        "titre": "Enter your professional title.",
+        "experience": "Choose your years of experience.",
+        "domaines": "Choose at least one field.",
+        "prestations": "Tick at least one service.",
+        "modes": "Tick at least one way of working.",
+        "langues": "Choose at least one language.",
+        "apropos": "600 characters at most."
+      }
+    },
+    "expertises": {
+      "titre": "Expertise",
+      "description": "YIBOLO checks each expertise before it appears on your page.",
+      "ajouter": "Add an expertise",
+      "vide": "Add your first expertise: it reassures future clients.",
+      "annees_one": "{{count}} year of practice",
+      "annees_other": "{{count}} years of practice",
+      "motif": "Reason: {{motif}}",
+      "retirer": "Remove",
+      "retirerTitre": "Remove this expertise?",
+      "retirerTexte": "“{{titre}}” disappears from your profile and your public page.",
+      "retiree": "Expertise removed."
+    },
+    "experiences": {
+      "titre": "Experience",
+      "description": "Shown on your public page (“Experience” tab).",
+      "ajouter": "Add an experience",
+      "vide": "Add your jobs and long assignments.",
+      "aujourdhui": "today",
+      "periode": "{{debut}} – {{fin}}",
+      "retirer": "Remove",
+      "retirerTitre": "Remove this experience?",
+      "retirerTexte": "“{{titre}}” disappears from your public page.",
+      "retiree": "Experience removed.",
+      "ajoutee": "Experience added.",
+      "fenetre": {
+        "titre": "Add an experience",
+        "sousTitre": "A job or a long assignment: it appears on your public page.",
+        "poste": "Job or role",
+        "posteExemple": "E.g. Finance manager",
+        "organisation": "Organisation",
+        "ville": "City",
+        "debut": "Start",
+        "fin": "End",
+        "mois": "Month",
+        "annee": "Year",
+        "actuel": "I still hold this job",
+        "description": "What you did there",
+        "descriptionAide": "Your tasks and results, in two or three sentences.",
+        "annuler": "Cancel",
+        "ajouter": "Add the experience"
+      },
+      "erreurs": {
+        "poste": "Enter the job.",
+        "organisation": "Enter the organisation.",
+        "ville": "Enter the city.",
+        "debut": "Choose the start month and year.",
+        "fin": "Choose the end month and year, after the start.",
+        "description": "Describe this job in at least 10 characters."
+      }
+    },
+    "realisations": {
+      "titre": "Achievements",
+      "description": "The assignments you highlight, with their results (“Achievements” tab of your page).",
+      "ajouter": "Add an achievement",
+      "vide": "Highlight a successful assignment: future clients will read it.",
+      "retirer": "Remove",
+      "retirerTitre": "Remove this achievement?",
+      "retirerTexte": "“{{titre}}” disappears from your public page.",
+      "retiree": "Achievement removed.",
+      "ajoutee": "Achievement added.",
+      "fenetre": {
+        "titre": "Add an achievement",
+        "sousTitre": "An assignment you led and its results. Only name a client if they agree.",
+        "intitule": "Assignment title",
+        "intituleExemple": "E.g. Setting up management control",
+        "client": "Client",
+        "clientExemple": "E.g. A construction company",
+        "secteur": "Sector",
+        "annee": "Year",
+        "description": "What you did",
+        "resultats": "Results",
+        "resultatsAide": "Press Enter to add.",
+        "resultatsExemple": "E.g. +18% margin",
+        "annuler": "Cancel",
+        "ajouter": "Add the achievement"
+      },
+      "erreurs": {
+        "intitule": "Enter the assignment title.",
+        "client": "Enter the client (its name or type).",
+        "secteur": "Enter the sector.",
+        "description": "Describe the assignment in at least 10 characters."
+      }
+    },
+    "documents": {
+      "titre": "Documents",
+      "description": "Your supporting documents, seen only by YIBOLO.",
+      "ajouter": "Add a document",
+      "inscription": "Provided at sign-up",
+      "ajoutes": "Added since",
+      "piece": "{{type}} · no. {{numero}}",
+      "cv": "CV",
+      "attestation": "Employment certificate",
+      "niu": "NIU · {{niu}}",
+      "statutInscription": {
+        "enAttente": "Being checked",
+        "valide": "Checked",
+        "refuse": "Not approved"
+      },
+      "envoye": "Document sent to YIBOLO.",
+      "motif": "Reason: {{motif}}",
+      "fenetre": {
+        "titre": "Add a document",
+        "sousTitre": "YIBOLO checks it; only YIBOLO sees it.",
+        "type": "Type of document",
+        "intitule": "Title",
+        "intituleExemple": "E.g. Certificate in internal audit",
+        "organisme": "Issued by",
+        "annee": "Year",
+        "fichier": "Document",
+        "formats": "PDF, JPG or PNG (max. 3 MB)",
+        "annuler": "Cancel",
+        "envoyer": "Send to YIBOLO"
+      },
+      "erreurs": {
+        "intitule": "Enter the title.",
+        "organisme": "Enter who issued it.",
+        "annee": "Choose the year.",
+        "fichier": "Attach the document.",
+        "tropLourd": "The document is over 3 MB."
+      }
+    },
+    "verification": {
+      "enAttente": "Being checked",
+      "validee": "Checked by YIBOLO",
+      "refusee": "Declined"
+    }
+  },
+  "expertise": {
+    "titre": "Add an expertise",
+    "sousTitre": "YIBOLO checks it before it appears on your page.",
+    "etapes": {
+      "detail": "Details",
+      "competences": "Skills",
+      "justificatifs": "Documents",
+      "validation": "Review"
+    },
+    "champs": {
+      "titre": "Expertise title",
+      "titreExemple": "E.g. Business set-up",
+      "domaine": "Field",
+      "niveau": "Level",
+      "annees": "Years of practice",
+      "description": "Description",
+      "descriptionAide": "What you can do in this field, in two or three sentences.",
+      "competences": "Skills",
+      "competencesAide": "Press Enter to add; 10 at most.",
+      "competencesExemple": "E.g. Articles of association",
+      "justificatifs": "Supporting documents",
+      "justificatifsAide": "A diploma, a certificate or references proving this expertise.",
+      "formats": "PDF, JPG or PNG (max. 3 MB)",
+      "ajouterJustificatif": "Add a document",
+      "retirer": "Remove {{nom}}"
+    },
+    "recap": {
+      "expertise": "Expertise",
+      "domaineNiveau": "Field · level",
+      "annees": "Years of practice",
+      "competences": "Skills",
+      "justificatifs_one": "{{count}} file attached",
+      "justificatifs_other": "{{count}} files attached"
+    },
+    "info": "YIBOLO checks your documents; you will be notified. Once checked, the expertise appears on your public page.",
+    "annuler": "Cancel",
+    "precedent": "Back",
+    "continuer": "Continue",
+    "envoyer": "Send to YIBOLO",
+    "envoyee": "Expertise sent to YIBOLO.",
+    "erreurs": {
+      "titre": "Enter the expertise title.",
+      "domaine": "Choose the field.",
+      "niveau": "Choose the level.",
+      "annees": "Enter a number of years between 1 and 50.",
+      "description": "Describe the expertise in at least 20 characters.",
+      "competences": "Add at least one skill (10 at most).",
+      "justificatifs": "Attach at least one document.",
+      "tropLourd": "The file is over 3 MB."
+    }
+  },
+  "services": {
+    "titre": "My services",
+    "sousTitre": "Your consultations, training and packages, with their prices and ways of working. Published straight away.",
+    "creerService": "Create a service",
+    "creerFormation": "Create a training course",
+    "creerPack": "Create a package",
+    "filtreAria": "Type of service",
+    "filtres": {
+      "tous": "All ({{n}})",
+      "consultation": "Consultations ({{n}})",
+      "formation": "Training ({{n}})",
+      "pack": "Packages ({{n}})"
+    },
+    "enLigne": "Online",
+    "desactive": "Switched off",
+    "masque": "Hidden by YIBOLO",
+    "actifAria": "Put online: {{titre}}",
+    "modifier": "Edit",
+    "supprimer": "Delete",
+    "supprimerTitre": "Delete this service?",
+    "supprimerTexte": "“{{titre}}” disappears from your public page.",
+    "garder": "Keep the service",
+    "supprime": "Service deleted.",
+    "misEnLigne": "Service put online.",
+    "misHorsLigne": "Service switched off: it is hidden from your page.",
+    "vide": "You have no service yet.",
+    "videTexte": "Create a consultation, a training course or a package: it appears on your page straight away.",
+    "videFiltre": "No service of this type.",
+    "enAttente": "Clients will see your services once YIBOLO has checked your profile."
+  },
+  "edition": {
+    "titres": {
+      "consultation": "Create a service",
+      "formation": "Create a training course",
+      "pack": "Create a package",
+      "modifier": "Edit the service"
+    },
+    "sousTitre": "It appears on your public page straight away.",
+    "sousTitreModifier": "Your changes appear on your public page straight away.",
+    "champs": {
+      "type": "Type of service",
+      "prestation": "Type of service provided",
+      "format": "Format",
+      "domaine": "Field",
+      "titre": "Title",
+      "titreExemple": {
+        "consultation": "E.g. Preparing for a tax audit",
+        "formation": "E.g. SME taxation in practice",
+        "pack": "E.g. SME start-up package"
+      },
+      "description": "Description",
+      "descriptionAide": {
+        "consultation": "What the client gets, in two or three sentences.",
+        "formation": "The programme and what participants will be able to do.",
+        "pack": "What the client gets with this package."
+      },
+      "duree": {
+        "consultation": "Length of a session",
+        "formation": "Length of the training",
+        "pack": "Length of the package"
+      },
+      "tarification": "Pricing",
+      "tarif": {
+        "heure": "Hourly rate (FCFA)",
+        "forfait": "Price of the service (FCFA)",
+        "formation": "Price for the group (FCFA)",
+        "pack": "Price of the package (FCFA)"
+      },
+      "devisInfo": "On quotation: the client describes their need and you propose a price.",
+      "participants": "Maximum participants",
+      "attestation": "Certificate of attendance at the end",
+      "livrables": "Deliverables",
+      "livrablesExemple": "E.g. Diagnostic report",
+      "contenu": "What the package includes",
+      "contenuExemple": "E.g. Initial audit",
+      "ajouterAide": "Press Enter to add.",
+      "forfait": "Offer a bundle",
+      "forfaitAide": "Several sessions at a reduced price.",
+      "seances": "Number of sessions",
+      "prixForfait": "Bundle price (FCFA)",
+      "prixForfaitAide": "Instead of {{prix}}.",
+      "modes": "How you work",
+      "modesAide": "The client chooses among these.",
+      "adresse": "Your office address",
+      "adresseAide": "Given to the client when they choose in person.",
+      "surSiteInfo": "On site: you travel to the client; they give their address when they hire you.",
+      "actif": "Online",
+      "actifAide": "The service appears on your public page; switched off, it is hidden.",
+      "frais": "YIBOLO takes 10% of each payment: you receive {{net}}."
+    },
+    "annuler": "Cancel",
+    "publier": {
+      "consultation": "Publish the service",
+      "formation": "Publish the training",
+      "pack": "Publish the package"
+    },
+    "enregistrer": "Save",
+    "publie": "Service published.",
+    "enregistre": "Service saved.",
+    "erreurs": {
+      "titre": "Enter the title.",
+      "description": "Describe the service in at least 20 characters.",
+      "domaine": "Choose the field.",
+      "tarif": "Enter a price in FCFA (at least 1,000).",
+      "participants": "Enter a number of participants between 2 and 500.",
+      "contenu": "Add at least two items to the package.",
+      "modes": "Choose at least one way of working.",
+      "adresse": "Enter your office address.",
+      "seances": "Enter a number of sessions between 2 and 20.",
+      "prixForfait": "The bundle must cost less than separate sessions."
+    }
+  },
+  "disponibilites": {
+    "titre": "My availability",
+    "sousTitre": "The days and hours when clients can book you.",
+    "carte": "Your slots",
+    "carteTexte": "A booked slot is no longer offered to other clients.",
+    "jours": "Open days",
+    "de": "From",
+    "a": "To",
+    "pause": "Break from 12:00 to 13:00",
+    "creneau": "Length of a slot",
+    "delai": "Book at the latest",
+    "delaiOption": "{{n}} h before",
+    "annulation": "Free cancellation",
+    "annulationOption": "Up to {{n}} h before",
+    "fermes": "Closed days",
+    "fermesAide": "Holidays, travel: no slots on these days.",
+    "ajouterFerme": "Add",
+    "jourFerme": "Closed day",
+    "retirerFerme": "Remove {{date}}",
+    "aucunFerme": "No closed days.",
+    "annuler": "Cancel",
+    "enregistrer": "Save",
+    "enregistre": "Your availability has been saved.",
+    "erreurs": {
+      "jours": "Open at least one day.",
+      "heures": "The end time comes after the start time.",
+      "ferme": "Choose a future date."
+    }
+  }
+}

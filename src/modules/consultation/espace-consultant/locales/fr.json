@@ -1,0 +1,418 @@
+{
+  "fil": "Mon espace",
+  "garder": "Garder",
+  "bandeau": {
+    "enAttente": "YIBOLO vérifie vos justificatifs : votre page publique et vos services seront visibles des clients une fois votre profil vérifié.",
+    "refuse": "YIBOLO n’a pas validé votre profil. Motif : {{motif}}",
+    "refuseSansMotif": "YIBOLO n’a pas validé votre profil. Écrivez à l’assistance pour en savoir plus."
+  },
+  "tableau": {
+    "titre": "Bonjour, {{prenom}} !",
+    "sousTitre": "Votre profil, vos services et votre page publique en un coup d’œil.",
+    "voirPage": "Voir ma page publique",
+    "chiffres": {
+      "vues": "Vues de ma page (30 jours)",
+      "services": "Services en ligne",
+      "expertises": "Expertises vérifiées",
+      "note": "Note des clients",
+      "sansAvis": "Pas encore d’avis",
+      "avis_one": "{{count}} avis",
+      "avis_other": "{{count}} avis"
+    },
+    "aFaire": {
+      "expertise_one": "{{count}} expertise en cours de vérification",
+      "expertise_other": "{{count}} expertises en cours de vérification",
+      "expertiseTexte": "YIBOLO vérifie vos justificatifs ; vous serez prévenu.",
+      "refusee_one": "{{count}} expertise non validée",
+      "refusee_other": "{{count}} expertises non validées",
+      "refuseeTexte": "Voyez le motif, puis ajoutez-la de nouveau avec les bons justificatifs.",
+      "document_one": "{{count}} document en cours de vérification",
+      "document_other": "{{count}} documents en cours de vérification",
+      "documentTexte": "Il n’est vu que par YIBOLO.",
+      "service": "Créez votre premier service",
+      "serviceTexte": "Une consultation, une formation ou un pack : il paraît tout de suite sur votre page.",
+      "disponibilites": "Indiquez vos disponibilités",
+      "disponibilitesTexte": "Les jours et les heures où vos clients pourront vous réserver.",
+      "voir": "Voir",
+      "creer": "Créer",
+      "indiquer": "Indiquer"
+    },
+    "completude": {
+      "texte": "Un profil complet inspire confiance à vos futurs clients.",
+      "photo": "Photo de profil",
+      "apropos": "À propos de moi",
+      "expertise": "Une expertise vérifiée",
+      "experience": "Une expérience",
+      "service": "Un service en ligne",
+      "disponibilites": "Vos disponibilités"
+    },
+    "actions": {
+      "creerService": "Créer un service",
+      "creerFormation": "Créer une formation",
+      "creerPack": "Créer un pack",
+      "disponibilites": "Mes disponibilités",
+      "voirPage": "Voir ma page publique"
+    }
+  },
+  "profil": {
+    "titre": "Mon profil",
+    "sousTitre": "Ce que vos futurs clients lisent sur votre page publique.",
+    "onglets": {
+      "infos": "Informations",
+      "expertises": "Expertises",
+      "experiences": "Expériences",
+      "realisations": "Réalisations",
+      "documents": "Documents"
+    },
+    "infos": {
+      "photo": "Photo de profil",
+      "changerPhoto": "Changer la photo",
+      "photoAide": "JPG ou PNG (max. 2 Mo). Enregistrée dès qu’elle est choisie.",
+      "photoTropLourde": "La photo pèse plus de 2 Mo : choisissez une image plus légère.",
+      "photoEnregistree": "Votre photo est enregistrée.",
+      "titre": "Titre professionnel",
+      "titreAide": "Il s’affiche sous votre nom.",
+      "experience": "Années d’expérience",
+      "domaines": "Domaines d’expertise",
+      "choisir": "Choisir",
+      "propose": "Ce que vous proposez",
+      "modes": "Mode d’intervention",
+      "modesAide": "Chaque service précise ensuite ses propres modes.",
+      "langues": "Langues de travail",
+      "apropos": "À propos de moi",
+      "aproposAide": "{{n}} / 600 caractères",
+      "aproposExemple": "Ex. : J’accompagne les PME dans leur gestion financière, leur conformité fiscale et l’amélioration de leur performance.",
+      "annuler": "Annuler",
+      "enregistrer": "Enregistrer",
+      "enregistre": "Votre profil est enregistré.",
+      "erreurs": {
+        "titre": "Indiquez votre titre professionnel.",
+        "experience": "Choisissez vos années d’expérience.",
+        "domaines": "Choisissez au moins un domaine.",
+        "prestations": "Cochez au moins une prestation.",
+        "modes": "Cochez au moins un mode d’intervention.",
+        "langues": "Choisissez au moins une langue.",
+        "apropos": "600 caractères au plus."
+      }
+    },
+    "expertises": {
+      "titre": "Expertises",
+      "description": "Chaque expertise est vérifiée par YIBOLO avant de paraître sur votre page.",
+      "ajouter": "Ajouter une expertise",
+      "vide": "Ajoutez votre première expertise : elle rassure vos futurs clients.",
+      "annees_one": "{{count}} an de pratique",
+      "annees_other": "{{count}} ans de pratique",
+      "motif": "Motif : {{motif}}",
+      "retirer": "Retirer",
+      "retirerTitre": "Retirer cette expertise ?",
+      "retirerTexte": "« {{titre}} » disparaît de votre profil et de votre page publique.",
+      "retiree": "Expertise retirée."
+    },
+    "experiences": {
+      "titre": "Expériences",
+      "description": "Elles paraissent sur votre page publique (onglet « Expérience »).",
+      "ajouter": "Ajouter une expérience",
+      "vide": "Ajoutez vos postes et vos missions longues.",
+      "aujourdhui": "aujourd’hui",
+      "periode": "{{debut}} – {{fin}}",
+      "retirer": "Retirer",
+      "retirerTitre": "Retirer cette expérience ?",
+      "retirerTexte": "« {{titre}} » disparaît de votre page publique.",
+      "retiree": "Expérience retirée.",
+      "ajoutee": "Expérience ajoutée.",
+      "fenetre": {
+        "titre": "Ajouter une expérience",
+        "sousTitre": "Un poste ou une mission longue : elle paraît sur votre page publique.",
+        "poste": "Poste ou fonction",
+        "posteExemple": "Ex. : Responsable financier",
+        "organisation": "Organisation",
+        "ville": "Ville",
+        "debut": "Début",
+        "fin": "Fin",
+        "mois": "Mois",
+        "annee": "Année",
+        "actuel": "J’occupe toujours ce poste",
+        "description": "Ce que vous y avez fait",
+        "descriptionAide": "Vos missions et vos résultats, en deux ou trois phrases.",
+        "annuler": "Annuler",
+        "ajouter": "Ajouter l’expérience"
+      },
+      "erreurs": {
+        "poste": "Indiquez le poste.",
+        "organisation": "Indiquez l’organisation.",
+        "ville": "Indiquez la ville.",
+        "debut": "Choisissez le mois et l’année de début.",
+        "fin": "Choisissez le mois et l’année de fin, après le début.",
+        "description": "Décrivez ce poste en 10 caractères au moins."
+      }
+    },
+    "realisations": {
+      "titre": "Réalisations",
+      "description": "Les missions que vous mettez en avant, avec leurs résultats (onglet « Réalisations » de votre page).",
+      "ajouter": "Ajouter une réalisation",
+      "vide": "Mettez en avant une mission réussie : vos futurs clients la liront.",
+      "retirer": "Retirer",
+      "retirerTitre": "Retirer cette réalisation ?",
+      "retirerTexte": "« {{titre}} » disparaît de votre page publique.",
+      "retiree": "Réalisation retirée.",
+      "ajoutee": "Réalisation ajoutée.",
+      "fenetre": {
+        "titre": "Ajouter une réalisation",
+        "sousTitre": "Une mission que vous avez menée et ses résultats. Ne citez un client que s’il est d’accord.",
+        "intitule": "Intitulé de la mission",
+        "intituleExemple": "Ex. : Mise en place d’un contrôle de gestion",
+        "client": "Client",
+        "clientExemple": "Ex. : Une entreprise de BTP",
+        "secteur": "Secteur",
+        "annee": "Année",
+        "description": "Ce que vous avez fait",
+        "resultats": "Résultats",
+        "resultatsAide": "Entrée pour ajouter.",
+        "resultatsExemple": "Ex. : +18 % de marge",
+        "annuler": "Annuler",
+        "ajouter": "Ajouter la réalisation"
+      },
+      "erreurs": {
+        "intitule": "Indiquez l’intitulé de la mission.",
+        "client": "Indiquez le client (son nom ou son type).",
+        "secteur": "Indiquez le secteur.",
+        "description": "Décrivez la mission en 10 caractères au moins."
+      }
+    },
+    "documents": {
+      "titre": "Documents",
+      "description": "Vos justificatifs, vus par YIBOLO seulement.",
+      "ajouter": "Ajouter un document",
+      "inscription": "Fournis à l’inscription",
+      "ajoutes": "Ajoutés depuis",
+      "piece": "{{type}} · n° {{numero}}",
+      "cv": "CV",
+      "attestation": "Attestation de travail",
+      "niu": "NIU · {{niu}}",
+      "statutInscription": {
+        "enAttente": "En cours de vérification",
+        "valide": "Vérifié",
+        "refuse": "Non validé"
+      },
+      "envoye": "Document envoyé à YIBOLO.",
+      "motif": "Motif : {{motif}}",
+      "fenetre": {
+        "titre": "Ajouter un document",
+        "sousTitre": "YIBOLO le vérifie ; il n’est vu que par YIBOLO.",
+        "type": "Type de document",
+        "intitule": "Intitulé",
+        "intituleExemple": "Ex. : Certificat en audit interne",
+        "organisme": "Organisme",
+        "annee": "Année",
+        "fichier": "Document",
+        "formats": "PDF, JPG ou PNG (max. 3 Mo)",
+        "annuler": "Annuler",
+        "envoyer": "Envoyer à YIBOLO"
+      },
+      "erreurs": {
+        "intitule": "Indiquez l’intitulé.",
+        "organisme": "Indiquez l’organisme.",
+        "annee": "Choisissez l’année.",
+        "fichier": "Joignez le document.",
+        "tropLourd": "Le document pèse plus de 3 Mo."
+      }
+    },
+    "verification": {
+      "enAttente": "En cours de vérification",
+      "validee": "Vérifié par YIBOLO",
+      "refusee": "Refusé"
+    }
+  },
+  "expertise": {
+    "titre": "Ajouter une expertise",
+    "sousTitre": "YIBOLO la vérifie avant qu’elle ne paraisse sur votre page.",
+    "etapes": {
+      "detail": "Détail",
+      "competences": "Compétences",
+      "justificatifs": "Justificatifs",
+      "validation": "Validation"
+    },
+    "champs": {
+      "titre": "Intitulé de l’expertise",
+      "titreExemple": "Ex. : Création d’entreprise",
+      "domaine": "Domaine",
+      "niveau": "Niveau",
+      "annees": "Années de pratique",
+      "description": "Description",
+      "descriptionAide": "Ce que vous savez faire dans ce domaine, en deux ou trois phrases.",
+      "competences": "Compétences",
+      "competencesAide": "Entrée pour ajouter ; 10 au plus.",
+      "competencesExemple": "Ex. : Statuts",
+      "justificatifs": "Justificatifs",
+      "justificatifsAide": "Un diplôme, une attestation ou des références qui prouvent cette expertise.",
+      "formats": "PDF, JPG ou PNG (max. 3 Mo)",
+      "ajouterJustificatif": "Ajouter un justificatif",
+      "retirer": "Retirer {{nom}}"
+    },
+    "recap": {
+      "expertise": "Expertise",
+      "domaineNiveau": "Domaine · niveau",
+      "annees": "Années de pratique",
+      "competences": "Compétences",
+      "justificatifs_one": "{{count}} fichier joint",
+      "justificatifs_other": "{{count}} fichiers joints"
+    },
+    "info": "YIBOLO vérifie vos justificatifs ; vous serez prévenu. Vérifiée, l’expertise paraît sur votre page publique.",
+    "annuler": "Annuler",
+    "precedent": "Précédent",
+    "continuer": "Continuer",
+    "envoyer": "Envoyer à YIBOLO",
+    "envoyee": "Expertise envoyée à YIBOLO.",
+    "erreurs": {
+      "titre": "Indiquez l’intitulé de l’expertise.",
+      "domaine": "Choisissez le domaine.",
+      "niveau": "Choisissez le niveau.",
+      "annees": "Indiquez un nombre d’années entre 1 et 50.",
+      "description": "Décrivez l’expertise en 20 caractères au moins.",
+      "competences": "Ajoutez au moins une compétence (10 au plus).",
+      "justificatifs": "Joignez au moins un justificatif.",
+      "tropLourd": "Le fichier pèse plus de 3 Mo."
+    }
+  },
+  "services": {
+    "titre": "Mes services",
+    "sousTitre": "Vos consultations, formations et packs, avec leurs tarifs et leurs modes d’intervention. Publiés tout de suite.",
+    "creerService": "Créer un service",
+    "creerFormation": "Créer une formation",
+    "creerPack": "Créer un pack",
+    "filtreAria": "Type de service",
+    "filtres": {
+      "tous": "Tous ({{n}})",
+      "consultation": "Consultations ({{n}})",
+      "formation": "Formations ({{n}})",
+      "pack": "Packs ({{n}})"
+    },
+    "enLigne": "En ligne",
+    "desactive": "Désactivé",
+    "masque": "Masqué par YIBOLO",
+    "actifAria": "Mettre en ligne : {{titre}}",
+    "modifier": "Modifier",
+    "supprimer": "Supprimer",
+    "supprimerTitre": "Supprimer ce service ?",
+    "supprimerTexte": "« {{titre}} » disparaît de votre page publique.",
+    "garder": "Garder le service",
+    "supprime": "Service supprimé.",
+    "misEnLigne": "Service mis en ligne.",
+    "misHorsLigne": "Service désactivé : il est caché de votre page.",
+    "vide": "Vous n’avez pas encore de service.",
+    "videTexte": "Créez une consultation, une formation ou un pack : il paraît tout de suite sur votre page.",
+    "videFiltre": "Aucun service de ce type.",
+    "enAttente": "Vos services seront visibles des clients quand YIBOLO aura vérifié votre profil."
+  },
+  "edition": {
+    "titres": {
+      "consultation": "Créer un service",
+      "formation": "Créer une formation",
+      "pack": "Créer un pack",
+      "modifier": "Modifier le service"
+    },
+    "sousTitre": "Il paraît tout de suite sur votre page publique.",
+    "sousTitreModifier": "Vos changements paraissent tout de suite sur votre page publique.",
+    "champs": {
+      "type": "Type de service",
+      "prestation": "Type de prestation",
+      "format": "Format",
+      "domaine": "Domaine",
+      "titre": "Intitulé",
+      "titreExemple": {
+        "consultation": "Ex. : Préparation au contrôle fiscal",
+        "formation": "Ex. : La fiscalité des PME en pratique",
+        "pack": "Ex. : Pack démarrage PME"
+      },
+      "description": "Description",
+      "descriptionAide": {
+        "consultation": "Ce que le client obtient, en deux ou trois phrases.",
+        "formation": "Le programme et ce que les participants sauront faire.",
+        "pack": "Ce que le client obtient avec ce pack."
+      },
+      "duree": {
+        "consultation": "Durée d’une séance",
+        "formation": "Durée de la formation",
+        "pack": "Durée du pack"
+      },
+      "tarification": "Mode de tarification",
+      "tarif": {
+        "heure": "Tarif de l’heure (FCFA)",
+        "forfait": "Prix de la prestation (FCFA)",
+        "formation": "Prix pour le groupe (FCFA)",
+        "pack": "Prix du pack (FCFA)"
+      },
+      "devisInfo": "Sur devis : le client décrit son besoin et vous lui proposez un prix.",
+      "participants": "Participants au plus",
+      "attestation": "Attestation de participation à la fin",
+      "livrables": "Livrables",
+      "livrablesExemple": "Ex. : Rapport de diagnostic",
+      "contenu": "Ce que comprend le pack",
+      "contenuExemple": "Ex. : Audit de départ",
+      "ajouterAide": "Entrée pour ajouter.",
+      "forfait": "Proposer un forfait",
+      "forfaitAide": "Plusieurs séances à prix réduit.",
+      "seances": "Nombre de séances",
+      "prixForfait": "Prix du forfait (FCFA)",
+      "prixForfaitAide": "Au lieu de {{prix}}.",
+      "modes": "Mode d’intervention",
+      "modesAide": "Le client choisit parmi ces modes.",
+      "adresse": "Adresse de vos locaux",
+      "adresseAide": "Donnée au client quand il choisit le présentiel.",
+      "surSiteInfo": "Sur site : vous vous déplacez chez le client ; il donne son adresse quand il fait appel à vous.",
+      "actif": "En ligne",
+      "actifAide": "Le service paraît sur votre page publique ; désactivé, il est caché.",
+      "frais": "YIBOLO prélève 10 % sur chaque paiement : vous recevez {{net}}."
+    },
+    "annuler": "Annuler",
+    "publier": {
+      "consultation": "Publier le service",
+      "formation": "Publier la formation",
+      "pack": "Publier le pack"
+    },
+    "enregistrer": "Enregistrer",
+    "publie": "Service publié.",
+    "enregistre": "Service enregistré.",
+    "erreurs": {
+      "titre": "Indiquez l’intitulé.",
+      "description": "Décrivez le service en 20 caractères au moins.",
+      "domaine": "Choisissez le domaine.",
+      "tarif": "Indiquez un prix en FCFA (1 000 au moins).",
+      "participants": "Indiquez un nombre de participants entre 2 et 500.",
+      "contenu": "Ajoutez au moins deux éléments au pack.",
+      "modes": "Choisissez au moins un mode d’intervention.",
+      "adresse": "Indiquez l’adresse de vos locaux.",
+      "seances": "Indiquez un nombre de séances entre 2 et 20.",
+      "prixForfait": "Le forfait doit coûter moins que les séances séparées."
+    }
+  },
+  "disponibilites": {
+    "titre": "Mes disponibilités",
+    "sousTitre": "Les jours et les heures où vos clients pourront vous réserver.",
+    "carte": "Vos créneaux",
+    "carteTexte": "Un créneau réservé n’est plus proposé aux autres clients.",
+    "jours": "Jours ouverts",
+    "de": "De",
+    "a": "À",
+    "pause": "Pause de 12:00 à 13:00",
+    "creneau": "Durée d’un créneau",
+    "delai": "Réservation au plus tard",
+    "delaiOption": "{{n}} h avant",
+    "annulation": "Annulation gratuite",
+    "annulationOption": "Jusqu’à {{n}} h avant",
+    "fermes": "Jours fermés",
+    "fermesAide": "Congés, déplacements : aucun créneau ces jours-là.",
+    "ajouterFerme": "Ajouter",
+    "jourFerme": "Jour fermé",
+    "retirerFerme": "Retirer le {{date}}",
+    "aucunFerme": "Aucun jour fermé.",
+    "annuler": "Annuler",
+    "enregistrer": "Enregistrer",
+    "enregistre": "Vos disponibilités sont enregistrées.",
+    "erreurs": {
+      "jours": "Ouvrez au moins un jour.",
+      "heures": "L’heure de fin vient après l’heure de début.",
+      "ferme": "Choisissez une date à venir."
+    }
+  }
+}

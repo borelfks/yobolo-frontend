@@ -25,6 +25,7 @@ Interdit : `toLocaleDateString`, `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat
 | `longueSimple` | 5 novembre 2026 |
 | `jourMois` | 15 nov. |
 | `moisAnnee` | janv. 2023 |
+| `mois` | janvier (une liste de mois) |
 | `jourSemaine` | lundi |
 | `heure` | 09:30 |
 | `dateHeure` | 15 nov. 2026, 09:30 |

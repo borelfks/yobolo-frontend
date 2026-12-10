@@ -1,0 +1,124 @@
+{
+  "ariane": "Consultation",
+  "liste": {
+    "arianeConsultants": "Consultants",
+    "arianeFormations": "Training",
+    "titre": "Find a consultant or a training course",
+    "intro": "Consultants checked by YIBOLO: consultations and training (seminars, conferences, workshops), online, in person or on site.",
+    "pilulesAria": "Consultants or training",
+    "pilules": {
+      "consultants": "Consultants ({{n}})",
+      "formations": "Training ({{n}})"
+    },
+    "recherche": {
+      "consultants": "A name, a field, a need (e.g. tax, articles of association)…",
+      "formations": "A training topic (e.g. management control, public procurement)…"
+    },
+    "rechercher": "Search",
+    "filtres": {
+      "type": "Type of service",
+      "format": "Type of training",
+      "domaine": "Field",
+      "mode": "How they work",
+      "ville": "City",
+      "langue": "Language",
+      "prix": "Price"
+    },
+    "chercherDomaine": "Search a field",
+    "prix": {
+      "moins25": "Under 25,000 FCFA",
+      "de25a50": "25,000 to 50,000 FCFA",
+      "plus50": "Over 50,000 FCFA"
+    },
+    "resultats": {
+      "consultants_one": "{{count}} checked consultant",
+      "consultants_other": "{{count}} checked consultants",
+      "formations_one": "{{count}} training course",
+      "formations_other": "{{count}} training courses"
+    },
+    "unite": {
+      "consultants_one": "consultant",
+      "consultants_other": "consultants",
+      "formations_one": "training course",
+      "formations_other": "training courses"
+    },
+    "tris": {
+      "note": "Top rated",
+      "experience": "Most experienced",
+      "nom": "By name"
+    },
+    "vide": {
+      "consultants": "No consultant matches your search.",
+      "formations": "No training course matches your search."
+    },
+    "reinitialiser": "Reset filters",
+    "toutEffacer": "Clear all"
+  },
+  "vignette": {
+    "verifie": "Consultant checked by YIBOLO",
+    "experience": "{{duree}} of experience",
+    "formations": "Training ({{n}})",
+    "lieu": "Cameroon › {{ville}}",
+    "voirProfil": "View profile",
+    "participants_one": "Up to {{count}} participant",
+    "participants_other": "Up to {{count}} participants"
+  },
+  "service": {
+    "heure": "{{prix}} / hour",
+    "forfait": "{{prix}} fixed price",
+    "devis": "On quotation",
+    "groupe": "{{prix}} for the group",
+    "pack": "{{prix}} for the package",
+    "seance": "{{duree}} session",
+    "livrables": "Deliverables",
+    "contenu": "What the package includes",
+    "forfaitSeances": "{{seances}}-session bundle: {{prix}} (instead of {{avant}})",
+    "attestation": "Certificate of attendance"
+  },
+  "fiche": {
+    "onglets": {
+      "profil": "Profile",
+      "services": "Services & Prices",
+      "experience": "Experience",
+      "realisations": "Achievements",
+      "avis": "Client reviews ({{n}})",
+      "publications": "Posts ({{n}})"
+    },
+    "verifie": "Checked consultant",
+    "apercu": "Preview of your public page: this is what your future clients see.",
+    "apercuAttente": "Preview of your public page. Clients will see it once YIBOLO has checked your documents.",
+    "retour": "Back to my space",
+    "aPartirDe": "From",
+    "enBref": "At a glance",
+    "experience": "Experience",
+    "propose": "Offers",
+    "modes": "How they work",
+    "langues": "Languages",
+    "ville": "City",
+    "apropos": "About",
+    "domaines": "Fields of expertise",
+    "expertises": "Expertise checked by YIBOLO",
+    "anneesPratique_one": "{{count}} year of practice",
+    "anneesPratique_other": "{{count}} years of practice",
+    "aujourdhui": "today",
+    "periode": "{{debut}} – {{fin}}",
+    "resultats": "Results",
+    "filtreServices": {
+      "tous": "All ({{n}})",
+      "consultation": "Consultations ({{n}})",
+      "formation": "Training ({{n}})",
+      "pack": "Packages ({{n}})"
+    },
+    "filtreAria": "Type of service",
+    "vide": {
+      "services": "This consultant has no service online yet.",
+      "experience": "No experience listed.",
+      "realisations": "No achievements listed.",
+      "avis": "No reviews yet: they come after a consultation.",
+      "publications": "No posts yet."
+    },
+    "nombreAvis_one": "{{count}} review",
+    "nombreAvis_other": "{{count}} reviews",
+    "reponse": "Reply from {{nom}}"
+  }
+}

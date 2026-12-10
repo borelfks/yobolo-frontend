@@ -537,7 +537,9 @@
     "ligne": "{{ville}} · account created by the YIBOLO team",
     "sousTitre": "Consultant (expert) · everything about this account, their posts and their history.",
     "onglets": {
-      "publications": "Posts"
+      "publications": "Posts",
+      "expertises": "Expertise",
+      "services": "Services"
     },
     "tuiles": {
       "publications": "Posts",
@@ -608,6 +610,73 @@
       "inscrit": "Sign-up: credentials sent",
       "valide": "Consultant approved by YIBOLO",
       "refuse": "Sign-up declined by YIBOLO"
+    },
+    "verification": {
+      "statuts": {
+        "enAttente": "To check",
+        "validee": "Approved",
+        "refusee": "Declined"
+      },
+      "motif": "Reason: {{motif}}",
+      "expertise": {
+        "titre": "Expertise",
+        "aide": "An expertise appears on the consultant’s public page once approved. Open the supporting documents before deciding.",
+        "vide": "No expertise.",
+        "annees_one": "{{count}} year of practice",
+        "annees_other": "{{count}} years of practice",
+        "envoyee": "sent on {{date}}",
+        "valider": "Approve the expertise",
+        "refuser": "Decline",
+        "refusTitre": "Decline the expertise “{{titre}}”?",
+        "refusTexte": "The consultant receives the reason; they can add it again with other documents.",
+        "validee": "Expertise approved: it appears on their page.",
+        "refusee": "Expertise declined: the consultant has been notified.",
+        "notifValideeTitre": "Expertise checked",
+        "notifValideeTexte": "YIBOLO has checked your expertise “{{titre}}”: it appears on your public page.",
+        "notifRefuseeTitre": "Expertise not approved",
+        "notifRefuseeTexte": "YIBOLO has not approved your expertise “{{titre}}”. Reason: {{motif}}",
+        "journalValidee": "Consultant expertise approved",
+        "journalRefusee": "Consultant expertise declined"
+      },
+      "document": {
+        "titre": "Documents added since sign-up",
+        "valider": "Approve the document",
+        "refuser": "Decline",
+        "refusTitre": "Decline the document “{{titre}}”?",
+        "refusTexte": "The consultant receives the reason.",
+        "validee": "Document approved: the consultant has been notified.",
+        "refusee": "Document declined: the consultant has been notified.",
+        "notifValideeTitre": "Document checked",
+        "notifValideeTexte": "YIBOLO has checked your document “{{titre}}”.",
+        "notifRefuseeTitre": "Document not approved",
+        "notifRefuseeTexte": "YIBOLO has not approved your document “{{titre}}”. Reason: {{motif}}",
+        "journalValidee": "Consultant document approved",
+        "journalRefusee": "Consultant document declined"
+      },
+      "service": {
+        "titre": "Services ({{n}})",
+        "aide": "Their consultations, training and packages. A hidden service is no longer shown on the site.",
+        "vide": "No services.",
+        "unite": "services",
+        "colonnes": {
+          "service": "Service",
+          "modes": "Ways of working",
+          "prix": "Price",
+          "etat": "Status"
+        },
+        "etats": {
+          "enLigne": "Online",
+          "desactive": "Switched off by the consultant",
+          "masque": "Hidden by YIBOLO"
+        },
+        "masquer": "Hide",
+        "retablir": "Restore",
+        "masque": "Service hidden: it is no longer shown on the site.",
+        "retabli": "Service restored.",
+        "motif": "Hidden by the YIBOLO team",
+        "journalMasque": "Consultant service hidden",
+        "journalRetabli": "Consultant service restored"
+      }
     }
   },
   "entreprise": {

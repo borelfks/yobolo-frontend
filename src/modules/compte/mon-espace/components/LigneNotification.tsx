@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { BadgeCheck, Bell, BriefcaseBusiness, CalendarCheck, Hourglass, FileCheck2, GraduationCap, MessageCircle, type LucideIcon } from 'lucide-react'
+import { BadgeCheck, Bell, BriefcaseBusiness, CalendarCheck, Hourglass, FileCheck2, GraduationCap, Handshake, MessageCircle, type LucideIcon } from 'lucide-react'
 import { data } from '@/data'
 import { Button } from '@/shared/shadcn/button'
 import type { NotificationCompte, SujetNotification } from '@/shared/types'
@@ -16,6 +16,7 @@ const APPARENCE: Record<SujetNotification, { icone: LucideIcon; rond: string }> 
   candidature: { icone: BriefcaseBusiness, rond: 'bg-success-soft text-success' },
   profilPro: { icone: BadgeCheck, rond: 'bg-primary-tint text-primary' },
   offre: { icone: Hourglass, rond: 'bg-warning-soft text-warning-strong' },
+  consultation: { icone: Handshake, rond: 'bg-tone-violet-soft text-tone-violet' },
 }
 
 /**

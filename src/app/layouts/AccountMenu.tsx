@@ -61,8 +61,8 @@ function useResumeCompte() {
           .join('')
           .slice(0, 2)
           .toUpperCase(),
-    // Un consultant n'a pas encore de page publique (Consultation, lot suivant).
-    voir: estConsultant ? undefined : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.profil,
+    // Un consultant : sa page publique (son aperçu, même avant sa vérification).
+    voir: estConsultant ? (account.consultantId ? ROUTES.consultant(account.consultantId) : undefined) : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.profil,
   }
 }
 
@@ -100,7 +100,7 @@ export function ClocheNotifications({ className }: { className?: string }) {
   )
 }
 
-type Entree = { icone: LucideIcon; cle: 'notifications' | 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures' | 'mesPublications'; vers: string }
+type Entree = { icone: LucideIcon; cle: 'espaceConsultant' | 'notifications' | 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures' | 'mesPublications'; vers: string }
 
 /**
  * Le menu du compte du canevas (clic sur la photo) : photo, nom, rôle,
@@ -115,6 +115,7 @@ export function MenuCompte() {
   if (!r) return null
   const entrees: Entree[] = r.estConsultant
     ? [
+        { icone: LayoutDashboard, cle: 'espaceConsultant', vers: ROUTES.espaceConsultant.root },
         { icone: Megaphone, cle: 'mesPublications', vers: ROUTES.mesPublications },
         { icone: FileText, cle: 'mesCandidatures', vers: ROUTES.candidatures },
         { icone: Heart, cle: 'favoris', vers: ROUTES.favorites },
@@ -179,7 +180,7 @@ export function MenuCompte() {
         </div>
         {r.voir && (
           <DropdownMenuItem asChild className={cn(buttonVariants({ variant: 'secondary', size: 'md' }), 'mx-1 mb-2 min-h-9 justify-center text-primary focus:bg-primary-soft focus:text-primary')}>
-            <Lien to={r.voir}>{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole ? t('compte.voirPagePublique') : t('compte.voirProfil')}</Lien>
+            <Lien to={r.voir}>{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.voirProfil')}</Lien>
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator className="mx-1 mt-0 mb-1.5" />

@@ -276,6 +276,10 @@
         "offre": {
           "titre": "Offre bientôt fermée",
           "texte": "Trois jours avant la date limite d’une offre."
+        },
+        "consultation": {
+          "titre": "Consultations",
+          "texte": "Votre profil de consultant, vos expertises, vos documents, et plus tard vos rendez-vous et vos missions."
         }
       },
       "smsA": "Les SMS sont envoyés au {{numero}}.",

@@ -5,6 +5,7 @@ import type { Expert } from '@/shared/types'
 import { statutConsultant } from '@/shared/utils/consultation'
 import { formaterDate } from '@/shared/utils/dates'
 import { CarteDecision, RangeePiece } from '@/modules/admin/utilisateurs/components/Pieces'
+import { DocumentsAjoutes } from '@/modules/admin/utilisateurs/consultant/components/ConsultationConsultant'
 
 /**
  * Consultant › Documents : les justificatifs envoyés à l'inscription (pièce
@@ -33,6 +34,7 @@ export function DocumentsConsultant({ x }: { x: Expert }) {
           <RangeePiece titre={t('entreprise.documents.niu')} detail={x.niu} fichierId={x.niuFichierId} />
         </div>
       </CarteSection>
+      <DocumentsAjoutes x={x} />
       <CarteDecision
         badge={<BadgeConsultant statut={statut} />}
         decideeLe={x.decideeLe}

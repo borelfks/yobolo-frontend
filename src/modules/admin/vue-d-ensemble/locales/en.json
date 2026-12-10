@@ -65,7 +65,11 @@
     "profilPro": "Professional profile to validate: {{nom}}",
     "profilProDetail": "{{metier}} · sent {{quand}} · diplomas and CV to check",
     "consultant": "Consultant to approve: {{nom}}",
-    "consultantDetail": "{{ville}} · signed up {{quand}} · credentials to check"
+    "consultantDetail": "{{ville}} · signed up {{quand}} · credentials to check",
+    "expertise": "Expertise to check: {{titre}}",
+    "expertiseDetail": "{{nom}} · sent {{quand}}",
+    "document": "Consultant document to check: {{titre}}",
+    "documentDetail": "{{nom}} · sent {{quand}}"
   },
   "equipe": {
     "titre": "Team activity",

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Lien } from '@/shared/ui/Lien'
+import { ROUTES } from '@/shared/utils/routes'
 import { useDomainesExpertise, useExperts, useSujetsPublication } from '@/data/hooks'
 import { EXPERTS_EN_APERCU, ligneExpert, SUJETS_DU_MOMENT } from '@/modules/communaute/accueil/accueilFil'
 import { Carte, PhotoRonde } from '@/modules/communaute/accueil/components/Carte'
@@ -30,7 +32,9 @@ export function CarteExperts() {
           <div key={e.id} className="flex gap-2 pt-3 pb-1">
             <PhotoRonde src={e.photo} nom={e.nom} />
             <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
-              <b className="text-sm">{e.nom}</b>
+              <Lien to={ROUTES.consultant(e.id)} className="text-sm font-bold text-foreground hover:text-primary hover:underline">
+                {e.nom}
+              </Lien>
               <span className="text-xs text-muted-foreground">{ligneExpert(e, domaines)}</span>
               <Button variant="link" className="mt-1 text-meta" onClick={() => seulement({ experts: [e.id] })}>
                 {t('experts.voirSes', { count: nb })}

@@ -276,6 +276,10 @@
         "offre": {
           "titre": "Offer closing soon",
           "texte": "Three days before an offer’s deadline."
+        },
+        "consultation": {
+          "titre": "Consultations",
+          "texte": "Your consultant profile, expertise and documents, and later your appointments and assignments."
         }
       },
       "smsA": "Text messages are sent to {{numero}}.",

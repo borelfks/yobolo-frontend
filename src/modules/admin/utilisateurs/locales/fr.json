@@ -537,7 +537,9 @@
     "ligne": "{{ville}} · compte créé par l’équipe YIBOLO",
     "sousTitre": "Consultant (expert) · tout sur ce compte, ses publications et son historique.",
     "onglets": {
-      "publications": "Publications"
+      "publications": "Publications",
+      "expertises": "Expertises",
+      "services": "Services"
     },
     "tuiles": {
       "publications": "Publications",
@@ -608,6 +610,73 @@
       "inscrit": "Inscription : justificatifs envoyés",
       "valide": "Consultant validé par YIBOLO",
       "refuse": "Inscription refusée par YIBOLO"
+    },
+    "verification": {
+      "statuts": {
+        "enAttente": "À vérifier",
+        "validee": "Validé",
+        "refusee": "Refusé"
+      },
+      "motif": "Motif : {{motif}}",
+      "expertise": {
+        "titre": "Expertises",
+        "aide": "Une expertise paraît sur la page publique du consultant une fois validée. Ouvrez ses justificatifs avant de décider.",
+        "vide": "Aucune expertise.",
+        "annees_one": "{{count}} an de pratique",
+        "annees_other": "{{count}} ans de pratique",
+        "envoyee": "envoyée le {{date}}",
+        "valider": "Valider l’expertise",
+        "refuser": "Refuser",
+        "refusTitre": "Refuser l’expertise « {{titre}} » ?",
+        "refusTexte": "Le consultant reçoit le motif ; il pourra l’ajouter de nouveau avec d’autres justificatifs.",
+        "validee": "Expertise validée : elle paraît sur sa page.",
+        "refusee": "Expertise refusée : le consultant est prévenu.",
+        "notifValideeTitre": "Expertise vérifiée",
+        "notifValideeTexte": "YIBOLO a vérifié votre expertise « {{titre}} » : elle paraît sur votre page publique.",
+        "notifRefuseeTitre": "Expertise non validée",
+        "notifRefuseeTexte": "YIBOLO n’a pas validé votre expertise « {{titre}} ». Motif : {{motif}}",
+        "journalValidee": "Expertise de consultant validée",
+        "journalRefusee": "Expertise de consultant refusée"
+      },
+      "document": {
+        "titre": "Documents ajoutés depuis l’inscription",
+        "valider": "Valider le document",
+        "refuser": "Refuser",
+        "refusTitre": "Refuser le document « {{titre}} » ?",
+        "refusTexte": "Le consultant reçoit le motif.",
+        "validee": "Document validé : le consultant est prévenu.",
+        "refusee": "Document refusé : le consultant est prévenu.",
+        "notifValideeTitre": "Document vérifié",
+        "notifValideeTexte": "YIBOLO a vérifié votre document « {{titre}} ».",
+        "notifRefuseeTitre": "Document non validé",
+        "notifRefuseeTexte": "YIBOLO n’a pas validé votre document « {{titre}} ». Motif : {{motif}}",
+        "journalValidee": "Document de consultant validé",
+        "journalRefusee": "Document de consultant refusé"
+      },
+      "service": {
+        "titre": "Services ({{n}})",
+        "aide": "Ses consultations, formations et packs. Un service masqué n’est plus montré sur le site.",
+        "vide": "Aucun service.",
+        "unite": "services",
+        "colonnes": {
+          "service": "Service",
+          "modes": "Modes",
+          "prix": "Prix",
+          "etat": "État"
+        },
+        "etats": {
+          "enLigne": "En ligne",
+          "desactive": "Désactivé par le consultant",
+          "masque": "Masqué par YIBOLO"
+        },
+        "masquer": "Masquer",
+        "retablir": "Rétablir",
+        "masque": "Service masqué : il n’est plus montré sur le site.",
+        "retabli": "Service rétabli.",
+        "motif": "Masqué par l’équipe YIBOLO",
+        "journalMasque": "Service de consultant masqué",
+        "journalRetabli": "Service de consultant rétabli"
+      }
     }
   },
   "entreprise": {

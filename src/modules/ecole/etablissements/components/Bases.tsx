@@ -119,8 +119,11 @@ export function RangeePuces<V extends string>({
   onChange,
   className,
   largeurLibelle,
+  ariaLabel,
 }: {
   libelle?: string
+  /** Le nom de la rangée pour les lecteurs d'écran, quand elle n'a pas de libellé visible. */
+  ariaLabel?: string
   valeur: V
   options: { valeur: V; libelle: string }[]
   onChange: (v: V) => void
@@ -137,7 +140,7 @@ export function RangeePuces<V extends string>({
         spacing={2}
         value={valeur}
         onValueChange={(v) => v && onChange(v as V)}
-        aria-label={libelle}
+        aria-label={libelle ?? ariaLabel}
         className="flex-none sm:flex-wrap"
       >
         {options.map((o) => (

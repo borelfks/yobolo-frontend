@@ -31,7 +31,7 @@ Code : `InfosConsultant` (Infos et Activité, un seul formulaire gardé d'une é
 | Emploi | « Emploi » ouvert ; offres, « Mon espace emploi » (sans profil professionnel) ; **Postuler sans profil professionnel** (« ✓ Consultant vérifié par YIBOLO » s'il l'est ; l'entreprise voit « Profil vérifié » et son titre, mention qui suit sa vérification : `useCandidatureVerifiee`) ; Mes candidatures ; `/profil-professionnel` le mène aux offres |
 | Favoris | « Mes favoris » comme une personne (`/favoris`) |
 | Menu du compte | Mes publications · Mes candidatures · Mes favoris · Notifications · Aide et contact · Se déconnecter |
-| Consultation | « Bientôt » tant que son espace n'existe pas |
+| Consultation | « Consultation » ouvert : la liste des consultants et des formations, les pages publiques ; **son espace** (`/pro/consultant`, menu du compte « Mon espace consultant ») |
 
 ## Publications (seuls les consultants vérifiés publient ; dans l'application le 2026-12-08)
 Faites d'abord dans le canevas (page 3, inspirées de yibolo-client), puis dans l'application (« implémente tout publication »). Code : `modules/communaute/accueil/` (`CartePublier` et `EditeurPublication` dans `Publier.tsx`, `MediasPublication.tsx`, `TexteEnrichi.tsx`, `pages/MesPublications.tsx`, `accueilPublier.ts`) ; lecture et écriture du texte enrichi : `shared/utils/texteEnrichi.ts` (`texteBrut` pour l'admin, les favoris et l'extrait du fil).
@@ -42,8 +42,16 @@ Faites d'abord dans le canevas (page 3, inspirées de yibolo-client), puis dans 
 - un brouillon n'est pas montré à l'admin (rien à modérer) ; une publication masquée l'est avec le motif de l'admin ;
 - **« Mes publications »** (`/mes-publications`, menu du compte, colonne de l'accueil) : Toutes · En ligne · Brouillons · Masquées par YIBOLO (avec le motif), recherche ; lectures, j'aime, commentaires ; publier un brouillon, continuer, voir, modifier, supprimer (confirmation).
 
-## Dans le canevas, pas encore dans l'application (pages 4 à 9, lots 1 à 7 ; à valider)
-Tout l'univers est dessiné dans le canevas de la Consultation ; rien de cela n'est encore dans l'application (« vas-y implémente » attendu, partie par partie).
+## Dans l'application : lots 1 et 2 (2026-12-10, « vas 1 et 2 implémente dans l'app »)
+- **« Consultation » ouvert à tous les comptes** (`/consultation`, `Consultants`) : vues Consultants et Formations (pilules), recherche, filtres Type de service (Type de formation dans la vue Formations), Domaine, Mode d’intervention, Ville, Langue, Prix ; tri, pagination, tout dans l'adresse. **Pas de prix sur les vignettes** ; pas de disponibilité affichée (elle viendra avec les réservations) ; pas de bouton « Demander » ni « Réserver » avant le lot 3.
+- **Page publique** (`/consultation/consultants/:id/:onglet?`, `FicheConsultant`) : le gabarit de la fiche d'un établissement (bande de couleur sans photo de couverture, photo ronde), onglets Profil (à propos, domaines, **expertises vérifiées**), Services & Tarifs, Expérience, Réalisations, Avis clients (note calculée), Publications ; « En bref » et le prix de départ à droite ; « Partager ». Le consultant la voit en **aperçu**, même en attente de vérification ; un client ne voit que les consultants vérifiés. Ses vues sont **mesurées** (`vueConsultant`), sauf les siennes. Les noms de la colonne « Experts » de l'accueil y mènent.
+- **Espace du consultant** (`/pro/consultant`, `ConsultantLayout`, menu `consultantNav`) : Tableau de bord (vues de sa page sur 30 jours, services en ligne, expertises vérifiées, note ; « À faire » ; complétude ; actions rapides) · **Mon profil** (Informations : photo, titre, expérience, domaines, ce qu'il propose, modes, langues, à propos ; Expertises : « Ajouter une expertise » en 4 étapes, envoyée « En attente » ; Expériences ; Réalisations ; Documents : ceux de l'inscription et « Ajouter un document », vérifié par YIBOLO) · **Mes services** (consultations : type de prestation, tarification à l'heure / au forfait / sur devis, forfait de séances, livrables ; formations : format, prix pour le groupe, participants, attestation ; packs : ce qu'il comprend, durée en mois ; publiés tout de suite, en ligne ou désactivés, modifier, supprimer) · **Mes disponibilités** (jours, heures, pause, créneau, délai, annulation gratuite, jours fermés). Bandeau tant que son profil n'est pas vérifié.
+- **Admin** : fiche du consultant › **Expertises** (Valider, Refuser avec motif) et **Services** (Masquer, Rétablir : `moderations`, comme la Modération) ; Documents › « Documents ajoutés depuis l’inscription » (Valider, Refuser) ; « À traiter » : expertises et documents à vérifier. Le consultant est prévenu (sujet de notification **« Consultations »**, `consultation`).
+- Tables : `servicesConsultant`, `expertisesConsultant`, `experiencesConsultant`, `realisationsConsultant`, `avisConsultants`, `disponibilitesConsultant`, `documentsConsultant` ; lectures `useConsultants`, `useConsultantPublic`, `useServicesEnLigne` ; code `modules/consultation/consultants/` (namespace `consultation`) et `modules/consultation/espace-consultant/` (namespace `consultant`).
+- Les experts de départ sont des **personnes** (Paul Mbarga, Serge Nkoulou, Estelle Mballa…), avec leur titre, leurs langues et leurs modes.
+
+## Dans le canevas, pas encore dans l'application (pages 6 à 9, lots 3 à 7 ; à valider)
+Le reste de l'univers est dessiné dans le canevas de la Consultation (« vas-y implémente » attendu, partie par partie).
 
 | Page du canevas | Ce qu'elle montre |
 |---|---|

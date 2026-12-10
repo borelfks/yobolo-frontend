@@ -11,7 +11,7 @@ export type OngletListe = 'personnes' | (typeof ONGLETS_LISTE)[number]
 
 export const ONGLETS_PERSONNE = ['activite', 'profil-pro', 'candidatures', 'historique'] as const
 export const ONGLETS_ETABLISSEMENT = ['documents', 'formations', 'permis', 'planning', 'contenus', 'avis', 'equipe', 'statistiques', 'signalements', 'historique'] as const
-export const ONGLETS_CONSULTANT = ['documents', 'publications', 'candidatures', 'historique'] as const
+export const ONGLETS_CONSULTANT = ['documents', 'expertises', 'services', 'publications', 'candidatures', 'historique'] as const
 export const ONGLETS_ENTREPRISE = ['documents', 'offres', 'candidatures', 'historique'] as const
 
 /** Vrai si `valeur` (segment d'adresse) est absent ou fait partie des onglets donnés. */

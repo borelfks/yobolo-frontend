@@ -563,6 +563,80 @@
       "cni": "National identity card",
       "passeport": "Passport",
       "sejour": "Residence permit"
+    },
+    "typesService": {
+      "consultation": "Consultation",
+      "formation": "Training",
+      "pack": "Package"
+    },
+    "typesServicePluriel": {
+      "consultation": "Consultations",
+      "formation": "Training",
+      "pack": "Packages"
+    },
+    "prestationsService": {
+      "conseil": "Advice / Diagnosis",
+      "audit": "Audit / Review",
+      "accompagnement": "Support",
+      "outils": "Setting up tools"
+    },
+    "formats": {
+      "formation": "Training course",
+      "seminaire": "Seminar",
+      "conference": "Conference",
+      "atelier": "Workshop"
+    },
+    "tarifications": {
+      "heure": "Hourly",
+      "forfait": "Fixed price",
+      "devis": "On quotation"
+    },
+    "modesCourts": {
+      "enLigne": "Online",
+      "presentiel": "In person",
+      "surSite": "On site"
+    },
+    "niveaux": {
+      "intermediaire": "Intermediate",
+      "confirme": "Experienced",
+      "expert": "Expert"
+    },
+    "verification": {
+      "enAttente": "Being checked",
+      "validee": "Checked by YIBOLO",
+      "refusee": "Declined"
+    },
+    "typesDocument": {
+      "diplome": "Diploma / certification",
+      "attestation": "Employment certificate",
+      "agrement": "Professional approval",
+      "autre": "Other document"
+    },
+    "duree": {
+      "minutes": "{{n}} min",
+      "heures": "{{n}} h",
+      "jours_one": "{{count}} day",
+      "jours_other": "{{count}} days",
+      "mois_one": "{{count}} month",
+      "mois_other": "{{count}} months"
+    },
+    "jours": {
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "7": "Sun"
+    },
+    "joursLongs": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
     }
   },
   "publication": {

@@ -24,6 +24,10 @@ import accueilFr from '@/modules/communaute/accueil/locales/fr.json'
 import accueilEn from '@/modules/communaute/accueil/locales/en.json'
 import espaceFr from '@/modules/compte/mon-espace/locales/fr.json'
 import espaceEn from '@/modules/compte/mon-espace/locales/en.json'
+import consultationFr from '@/modules/consultation/consultants/locales/fr.json'
+import consultationEn from '@/modules/consultation/consultants/locales/en.json'
+import consultantFr from '@/modules/consultation/espace-consultant/locales/fr.json'
+import consultantEn from '@/modules/consultation/espace-consultant/locales/en.json'
 import pagesFr from '@/modules/pages/locales/fr.json'
 import pagesEn from '@/modules/pages/locales/en.json'
 import commonFr from '@/shared/locales/fr.json'
@@ -51,7 +55,7 @@ void i18next.use(initReactI18next).init({
   lng: langueInitiale(),
   fallbackLng: 'fr',
   defaultNS: 'common',
-  ns: ['common', 'layout', 'landing', 'auth', 'schools', 'driving-schools', 'reviews', 'favorites', 'pro', 'entreprise', 'candidat', 'accueil', 'espace', 'pages'],
+  ns: ['common', 'layout', 'landing', 'auth', 'schools', 'driving-schools', 'reviews', 'favorites', 'pro', 'entreprise', 'candidat', 'accueil', 'espace', 'pages', 'consultation', 'consultant'],
   resources: {
     fr: {
       common: commonFr,
@@ -68,6 +72,8 @@ void i18next.use(initReactI18next).init({
       accueil: accueilFr,
       espace: espaceFr,
       pages: pagesFr,
+      consultation: consultationFr,
+      consultant: consultantFr,
     },
     en: {
       common: commonEn,
@@ -84,6 +90,8 @@ void i18next.use(initReactI18next).init({
       accueil: accueilEn,
       espace: espaceEn,
       pages: pagesEn,
+      consultation: consultationEn,
+      consultant: consultantEn,
     },
   },
   interpolation: { escapeValue: false },

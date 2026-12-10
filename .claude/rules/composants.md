@@ -66,6 +66,16 @@
 | Listes (IPES, CFP, Autres, auto-écoles, offres d'emploi) | `EnteteListe` (`pilules` : celles d'une autre liste), `RangeePilules`, `RechercheListe`, `FiltreListe`, `FiltreBascule`, `BarreResultats`, `MenuTri`, `PaginationListe` (`liste/`), `VignetteEcole`, `GrilleVignettes` (`Vignette.tsx`) |
 | Avis (`modules/ecole/avis/components/`) | `ResumeAvis`, `ArticleAvis`, `ActionAvis`, `ReponseAvis`, `AucunAvis`, `Etoiles`, fenêtre `ModaleAvis` ; Utile · Partager · Signaler : `ActionsAvis` et la fenêtre `FenetreSignalement` (`ActionsAvis.tsx`) |
 
+## Métier de la Consultation (`modules/consultation/consultants/components/`)
+| Besoin | Composant |
+|---|---|
+| Photo ronde d'un consultant · modes d'intervention · type d'un service · pavé d'un service | `PhotoConsultant`, `ModesIntervention`, `TypeService`, `PaveService` (`BlocsConsultant.tsx`) ; textes d'un service (prix selon la tarification, durée) : `useTextesService` |
+| Un service (page publique, « Mes services ») | `CarteService` |
+| Vignettes de la liste « Consultation » (sans prix) | `VignetteConsultant`, `VignetteFormation`, `SqueletteConsultants` (`Vignettes.tsx`) |
+| Espace du consultant : en-tête, bandeau de vérification, retrait confirmé, vérification d'une expertise ou d'un document | `EnteteEspace`, `BandeauVerification`, `ConfirmerRetrait`, `BadgeVerification` (`espace-consultant/components/BlocsEspace.tsx`) |
+
+`EnteteFiche` accepte une fiche sans photo de couverture (bande de couleur) et une photo ronde (`rond`, une personne) ; `RangeePuces` prend `ariaLabel` quand elle n'a pas de libellé visible.
+
 Une auto-école ou un permis réutilise ces composants (`EnteteFiche`, `GrilleFiche`, `RangeePuces`…) plutôt que d'en recopier.
 
 ## Champs métier partagés (`src/shared/forms/`, propres à ce dépôt)

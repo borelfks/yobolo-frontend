@@ -11,6 +11,8 @@ import type candidatFr from '@/modules/emploi/candidat/locales/fr.json'
 import type accueilFr from '@/modules/communaute/accueil/locales/fr.json'
 import type espaceFr from '@/modules/compte/mon-espace/locales/fr.json'
 import type pagesFr from '@/modules/pages/locales/fr.json'
+import type consultationFr from '@/modules/consultation/consultants/locales/fr.json'
+import type consultantFr from '@/modules/consultation/espace-consultant/locales/fr.json'
 import type commonFr from '@/shared/locales/fr.json'
 import type adminCadreFr from '@/app/layouts/admin/locales/fr.json'
 import type adminVueEnsembleFr from '@/modules/admin/vue-d-ensemble/locales/fr.json'
@@ -42,6 +44,8 @@ declare module 'i18next' {
       accueil: typeof accueilFr
       espace: typeof espaceFr
       pages: typeof pagesFr
+      consultation: typeof consultationFr
+      consultant: typeof consultantFr
       'admin-cadre': typeof adminCadreFr
       'admin-vue-d-ensemble': typeof adminVueEnsembleFr
       'admin-statistiques': typeof adminStatistiquesFr

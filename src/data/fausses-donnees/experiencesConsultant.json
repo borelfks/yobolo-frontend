@@ -1,0 +1,5 @@
+[
+  {"id":"xp-1","expertId":"expert-tchana","poste":"Consultant indépendant en finance et fiscalité","organisation":"Alain Tchana Conseil","ville":"Yaoundé","debut":"2016-01","description":"Accompagnement de plus de 80 PME : fiscalité, finance, création d’entreprise."},
+  {"id":"xp-2","expertId":"expert-tchana","poste":"Responsable fiscal","organisation":"Cabinet Ekollo & Associés","ville":"Douala","debut":"2011-01","fin":"2016-01","description":"Déclarations et contrôles fiscaux d’un portefeuille de 40 clients."},
+  {"id":"xp-3","expertId":"expert-tchana","poste":"Auditeur junior","organisation":"Société Générale Cameroun","ville":"Douala","debut":"2008-01","fin":"2011-01","description":"Audit interne des agences."}
+]

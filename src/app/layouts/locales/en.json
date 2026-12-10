@@ -108,7 +108,8 @@
     "profilCentre": "Centre profile",
     "roleConsultant": "Consultant",
     "notifications": "Notifications",
-    "mesPublications": "My posts"
+    "mesPublications": "My posts",
+    "espaceConsultant": "My consultant space"
   },
   "pied": {
     "aideLegal": "Help and legal",
@@ -131,6 +132,17 @@
       "talents": "Talents",
       "statistiques": "Statistics",
       "parametres": "Settings"
+    }
+  },
+  "consultant": {
+    "menuMobile": "My space menu",
+    "nav": {
+      "tableau": "Dashboard",
+      "profil": "My profile",
+      "services": "My services",
+      "gererServices": "Manage my services",
+      "creerService": "Create a service",
+      "disponibilites": "My availability"
     }
   }
 }

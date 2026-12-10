@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { addDays, format, isSameDay, startOfDay, subDays } from 'date-fns'
-import type { AutoEcole, AvisAutoEcole, AvisEtablissement, Candidature, Compte, Entreprise, Etablissement, Evenement, Formation, InscriptionAutoEcole, Offre, PermisCode, ProfilPro, ProvenanceVisite, TypeSlug } from '@/shared/types'
-import { consultantVisible } from '@/shared/utils/consultation'
+import type { AutoEcole, AvisAutoEcole, AvisConsultant, AvisEtablissement, Candidature, Compte, Entreprise, Etablissement, Evenement, Expert, Formation, InscriptionAutoEcole, Offre, PermisCode, ProfilPro, ProvenanceVisite, ServiceConsultant, TypeSlug } from '@/shared/types'
+import { consultantVisible, prixDeDepart } from '@/shared/utils/consultation'
 import { etatOffre, type EtatOffre } from '@/shared/utils/emploi'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
 import { POUR_TOUS, useCollection, type Collections } from './index'
@@ -82,7 +82,7 @@ const pourCet = (cible: string) => (x: { etablissementId: string }) => x.etablis
 /* --- Ce que l'équipe YIBOLO masque ou suspend ----------------------------- */
 
 /** Les tables dont l'équipe YIBOLO peut masquer une ligne (administration › Modération). */
-type TableModerable = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias' | 'offres' | 'formations'
+type TableModerable = 'publications' | 'commentaires' | 'avisEtablissements' | 'avisAutoEcoles' | 'actualites' | 'documents' | 'medias' | 'offres' | 'formations' | 'servicesConsultant' | 'avisConsultants'
 
 /** Les lignes d'une table que le site affiche : sans celles masquées par l'équipe YIBOLO (table `moderations`, clé « table:id »). */
 export function useVisibles<K extends TableModerable>(table: K): Collections[K][] {
@@ -456,6 +456,44 @@ export function useDomainesExpertise() {
 export function useExperts() {
   const suspendus = useSuspendus()
   return useCollection('experts').filter((e) => consultantVisible(e) && !suspendus.has(e.id))
+}
+
+/* --- Consultation : les consultants, leurs services et leurs avis ------------ */
+
+/** Un consultant avec ce que montrent sa vignette et sa page : ses services en ligne, ses avis, sa note (calculée), son prix de départ, ses domaines. */
+export type ConsultantResume = Expert & { services: ServiceConsultant[]; avis: AvisConsultant[]; note: number; nbAvis: number; prixMin: number; domainesNoms: string[] }
+
+/** Les services que le site montre : actifs, et pas masqués par l'équipe YIBOLO. */
+export function useServicesEnLigne() {
+  return useVisibles('servicesConsultant').filter((s) => s.actif)
+}
+
+/** Rassemble un consultant et ce qui le concerne (services en ligne, avis visibles). */
+function useResumer() {
+  const services = useServicesEnLigne()
+  const avis = useVisibles('avisConsultants')
+  const domaines = useCollection('domainesExpertise')
+  return (e: Expert): ConsultantResume => {
+    const s = services.filter((x) => x.expertId === e.id)
+    const a = avis.filter((x) => x.expertId === e.id).toSorted((x, y) => y.le.localeCompare(x.le))
+    const note = a.length ? a.reduce((t, x) => t + x.note, 0) / a.length : 0
+    return { ...e, services: s, avis: a, note, nbAvis: a.length, prixMin: prixDeDepart(s), domainesNoms: nomsDesDomaines(domaines, e.domaines) }
+  }
+}
+
+/** Les consultants vérifiés par YIBOLO (liste « Consultation »). */
+export function useConsultants(): ConsultantResume[] {
+  const resumer = useResumer()
+  return useExperts().map(resumer)
+}
+
+/** La page publique d'un consultant : vérifié et pas suspendu ; ou le consultant connecté lui-même (son aperçu, même en attente de vérification). */
+export function useConsultantPublic(id: string, moi?: string): ConsultantResume | undefined {
+  const resumer = useResumer()
+  const visibles = useExperts()
+  const tous = useCollection('experts')
+  const e = visibles.find((x) => x.id === id) ?? (id === moi ? tous.find((x) => x.id === id) : undefined)
+  return e ? resumer(e) : undefined
 }
 
 /** Les publications du fil (sans les brouillons). */

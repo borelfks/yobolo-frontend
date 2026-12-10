@@ -37,7 +37,7 @@ export function useValidationInscription() {
           titre: valide ? fr(`${cle}.notification.valideeTitre`) : fr(`${cle}.notification.refuseeTitre`),
           texte: valide ? fr(`${cle}.notification.valideeTexte`) : fr(`${cle}.notification.refuseeTexte`, { motif: motif.trim() }),
           quand: horodatage(),
-          vers: genre === 'entreprise' ? ROUTES.entreprise.root : ROUTES.accueil,
+          vers: genre === 'entreprise' ? ROUTES.entreprise.root : ROUTES.espaceConsultant.root,
         })
       await ajouterAuJournal({ qui: moi?.nom ?? '', action: valide ? fr(`${cle}.journal.validee`) : fr(`${cle}.journal.refusee`), objet: ligne.nom, ton: valide ? 'green' : 'red' })
       toast.success(valide ? t(`${cle}.validee`, { nom: ligne.nom }) : t(`${cle}.refusee`, { nom: ligne.nom }))

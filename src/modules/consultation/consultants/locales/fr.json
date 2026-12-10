@@ -1,0 +1,124 @@
+{
+  "ariane": "Consultation",
+  "liste": {
+    "arianeConsultants": "Consultants",
+    "arianeFormations": "Formations",
+    "titre": "Trouver un consultant ou une formation",
+    "intro": "Des consultants vérifiés par YIBOLO : consultations et formations (séminaires, conférences, ateliers), en ligne, en présentiel ou sur site.",
+    "pilulesAria": "Consultants ou formations",
+    "pilules": {
+      "consultants": "Consultants ({{n}})",
+      "formations": "Formations ({{n}})"
+    },
+    "recherche": {
+      "consultants": "Un nom, un domaine, un besoin (ex. fiscalité, statuts)…",
+      "formations": "Un sujet de formation (ex. contrôle de gestion, marchés publics)…"
+    },
+    "rechercher": "Rechercher",
+    "filtres": {
+      "type": "Type de service",
+      "format": "Type de formation",
+      "domaine": "Domaine",
+      "mode": "Mode d’intervention",
+      "ville": "Ville",
+      "langue": "Langue",
+      "prix": "Prix"
+    },
+    "chercherDomaine": "Chercher un domaine",
+    "prix": {
+      "moins25": "Moins de 25 000 FCFA",
+      "de25a50": "25 000 à 50 000 FCFA",
+      "plus50": "Plus de 50 000 FCFA"
+    },
+    "resultats": {
+      "consultants_one": "{{count}} consultant vérifié",
+      "consultants_other": "{{count}} consultants vérifiés",
+      "formations_one": "{{count}} formation",
+      "formations_other": "{{count}} formations"
+    },
+    "unite": {
+      "consultants_one": "consultant",
+      "consultants_other": "consultants",
+      "formations_one": "formation",
+      "formations_other": "formations"
+    },
+    "tris": {
+      "note": "Les mieux notés",
+      "experience": "Plus d’expérience",
+      "nom": "Par nom"
+    },
+    "vide": {
+      "consultants": "Aucun consultant ne correspond à votre recherche.",
+      "formations": "Aucune formation ne correspond à votre recherche."
+    },
+    "reinitialiser": "Réinitialiser les filtres",
+    "toutEffacer": "Tout effacer"
+  },
+  "vignette": {
+    "verifie": "Consultant vérifié par YIBOLO",
+    "experience": "{{duree}} d’expérience",
+    "formations": "Formations ({{n}})",
+    "lieu": "Cameroun › {{ville}}",
+    "voirProfil": "Voir le profil",
+    "participants_one": "{{count}} participant au plus",
+    "participants_other": "{{count}} participants au plus"
+  },
+  "service": {
+    "heure": "{{prix}} / heure",
+    "forfait": "{{prix}} la prestation",
+    "devis": "Sur devis",
+    "groupe": "{{prix}} pour le groupe",
+    "pack": "{{prix}} le pack",
+    "seance": "Séance de {{duree}}",
+    "livrables": "Livrables",
+    "contenu": "Ce que comprend le pack",
+    "forfaitSeances": "Forfait {{seances}} séances : {{prix}} (au lieu de {{avant}})",
+    "attestation": "Attestation de participation"
+  },
+  "fiche": {
+    "onglets": {
+      "profil": "Profil",
+      "services": "Services & Tarifs",
+      "experience": "Expérience",
+      "realisations": "Réalisations",
+      "avis": "Avis clients ({{n}})",
+      "publications": "Publications ({{n}})"
+    },
+    "verifie": "Consultant vérifié",
+    "apercu": "Aperçu de votre page publique : c’est ce que voient vos futurs clients.",
+    "apercuAttente": "Aperçu de votre page publique. Elle sera visible des clients quand YIBOLO aura vérifié vos justificatifs.",
+    "retour": "Retour à mon espace",
+    "aPartirDe": "À partir de",
+    "enBref": "En bref",
+    "experience": "Expérience",
+    "propose": "Propose",
+    "modes": "Mode d’intervention",
+    "langues": "Langues",
+    "ville": "Ville",
+    "apropos": "À propos",
+    "domaines": "Domaines d’expertise",
+    "expertises": "Expertises vérifiées par YIBOLO",
+    "anneesPratique_one": "{{count}} an de pratique",
+    "anneesPratique_other": "{{count}} ans de pratique",
+    "aujourdhui": "aujourd’hui",
+    "periode": "{{debut}} – {{fin}}",
+    "resultats": "Résultats",
+    "filtreServices": {
+      "tous": "Tous ({{n}})",
+      "consultation": "Consultations ({{n}})",
+      "formation": "Formations ({{n}})",
+      "pack": "Packs ({{n}})"
+    },
+    "filtreAria": "Type de service",
+    "vide": {
+      "services": "Ce consultant n’a pas encore de service en ligne.",
+      "experience": "Aucune expérience renseignée.",
+      "realisations": "Aucune réalisation renseignée.",
+      "avis": "Pas encore d’avis : ils arrivent après une consultation.",
+      "publications": "Aucune publication pour le moment."
+    },
+    "nombreAvis_one": "{{count}} avis",
+    "nombreAvis_other": "{{count}} avis",
+    "reponse": "Réponse de {{nom}}"
+  }
+}

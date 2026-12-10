@@ -1,0 +1,69 @@
+import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Award, CircleCheck, Clock, Users } from 'lucide-react'
+import { ModesIntervention, TypeService } from '@/modules/consultation/consultants/components/BlocsConsultant'
+import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
+import type { ServiceConsultant } from '@/shared/types'
+import { cn } from '@/shared/utils/cn'
+import { fcfa } from '@/shared/utils/format'
+
+/**
+ * Un service tel que le client le lit (page publique › Services & Tarifs, et
+ * « Mes services » du consultant) : son type, son prix selon la tarification,
+ * son titre et sa description, ses livrables (ou ce que comprend un pack), le
+ * forfait de plusieurs séances, la durée et les modes ; `action` à droite.
+ */
+export function CarteService({ s, action, className }: { s: ServiceConsultant; action?: ReactNode; className?: string }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'service' })
+  const { t: tv } = useTranslation('consultation', { keyPrefix: 'vignette' })
+  const { prix, dureeDe } = useTextesService()
+  const pack = s.type === 'pack'
+  return (
+    <article className={cn('flex flex-col gap-2.5 rounded-lg border p-4', pack ? 'border-primary-tint bg-primary-wash' : 'border-border bg-card', className)}>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <TypeService s={s} />
+        <b className="text-base font-extrabold text-foreground">{prix(s)}</b>
+      </div>
+      <h3 className="text-base font-extrabold break-words text-foreground">{s.titre}</h3>
+      <p className="text-sm break-words text-muted-foreground">{s.description}</p>
+      {s.livrables && s.livrables.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <b className="text-meta text-foreground">{pack ? t('contenu') : t('livrables')}</b>
+          <ul className="flex flex-col gap-1">
+            {s.livrables.map((l) => (
+              <li key={l} className="flex items-start gap-1.5 text-sm break-words text-foreground-soft">
+                <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+                {l}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {s.forfait && s.tarif !== undefined && (
+        <p className="rounded-md bg-success-soft px-3 py-2 text-sm font-semibold text-success">{t('forfaitSeances', { seances: s.forfait.seances, prix: fcfa(s.forfait.prix), avant: fcfa(s.tarif * s.forfait.seances) })}</p>
+      )}
+      <div className={cn('mt-auto flex flex-wrap items-center justify-between gap-2 border-t pt-2.5', pack ? 'border-primary-tint' : 'border-border')}>
+        <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-muted-foreground">
+          <span className="flex items-center gap-1.5">
+            <Clock className="size-4" aria-hidden />
+            {dureeDe(s)}
+          </span>
+          {s.participants && (
+            <span className="flex items-center gap-1.5">
+              <Users className="size-4" aria-hidden />
+              {tv('participants', { count: s.participants })}
+            </span>
+          )}
+          {s.attestation && (
+            <span className="flex items-center gap-1.5">
+              <Award className="size-4" aria-hidden />
+              {t('attestation')}
+            </span>
+          )}
+          <ModesIntervention modes={s.modes} />
+        </span>
+        {action}
+      </div>
+    </article>
+  )
+}

@@ -15,6 +15,7 @@ import { CompteIntrouvable, SqueletteFiche } from '@/modules/admin/utilisateurs/
 import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
 import { DocumentsConsultant } from '@/modules/admin/utilisateurs/consultant/components/DocumentsConsultant'
 import { InfosConsultant, PublicationsConsultant } from '@/modules/admin/utilisateurs/consultant/components/OngletsConsultant'
+import { ExpertisesConsultant, ServicesDuConsultant } from '@/modules/admin/utilisateurs/consultant/components/ConsultationConsultant'
 import { CandidaturesPersonne } from '@/modules/admin/utilisateurs/personne/components/EmploiPersonne'
 import { BoutonsValidationConsultant } from '@/modules/admin/utilisateurs/consultant/components/ValidationConsultant'
 import { useFicheConsultant } from '@/modules/admin/utilisateurs/consultant/hooks/useFicheConsultant'
@@ -42,7 +43,7 @@ function Contenu() {
   const { x } = f
   const inscrit = !!x.compteId
   const statut = statutConsultant(x)
-  const nomOnglet = onglet === 'documents' ? t('fiche.onglets.documents') : onglet === 'publications' ? t('consultant.onglets.publications') : onglet === 'candidatures' ? t('personne.onglets.candidatures') : onglet === 'historique' ? t('fiche.onglets.historique') : undefined
+  const nomOnglet = onglet === 'documents' ? t('fiche.onglets.documents') : onglet === 'expertises' ? t('consultant.onglets.expertises') : onglet === 'services' ? t('consultant.onglets.services') : onglet === 'publications' ? t('consultant.onglets.publications') : onglet === 'candidatures' ? t('personne.onglets.candidatures') : onglet === 'historique' ? t('fiche.onglets.historique') : undefined
   const date = (iso?: string) => (iso ? formaterDate(parseISO(iso), 'abregee') : '')
   // L'historique d'un consultant inscrit : la décision de YIBOLO, puis l'inscription.
   const evenements: EvenementHistorique[] = inscrit
@@ -118,6 +119,14 @@ function Contenu() {
                 {t('fiche.onglets.documents')}
               </OngletLien>
             )}
+            {inscrit && (
+              <OngletLien to="/admin/utilisateurs/consultants/$id/{-$onglet}" params={{ id, onglet: 'expertises' }} activeOptions={{ exact: true }}>
+                {t('consultant.onglets.expertises')}
+              </OngletLien>
+            )}
+            <OngletLien to="/admin/utilisateurs/consultants/$id/{-$onglet}" params={{ id, onglet: 'services' }} activeOptions={{ exact: true }}>
+              {t('consultant.onglets.services')}
+            </OngletLien>
             <OngletLien to="/admin/utilisateurs/consultants/$id/{-$onglet}" params={{ id, onglet: 'publications' }} activeOptions={{ exact: true }}>
               {t('onglets.avecNombre', { nom: t('consultant.onglets.publications'), nombre: num(f.publications.length) })}
             </OngletLien>
@@ -134,6 +143,8 @@ function Contenu() {
       />
       {onglet === undefined && <InfosConsultant f={f} />}
       {onglet === 'documents' && <DocumentsConsultant x={x} />}
+      {onglet === 'expertises' && <ExpertisesConsultant x={x} />}
+      {onglet === 'services' && <ServicesDuConsultant x={x} />}
       {onglet === 'publications' && <PublicationsConsultant f={f} />}
       {onglet === 'candidatures' && x.compteId && <CandidaturesPersonne compteId={x.compteId} />}
       {onglet === 'historique' && <CarteHistorique evenements={sanction.historique(f.sanction, f.historique, evenements)} />}

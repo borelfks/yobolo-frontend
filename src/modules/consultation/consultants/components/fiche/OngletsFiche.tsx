@@ -1,0 +1,246 @@
+import { useTranslation } from 'react-i18next'
+import { parseISO } from 'date-fns'
+import { BadgeCheck, Briefcase, CircleCheck, Trophy } from 'lucide-react'
+import { usePublications, type ConsultantResume } from '@/data/hooks'
+import { useCollection } from '@/data'
+import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
+import { PublicationDuFil } from '@/modules/communaute/accueil/components/PublicationDuFil'
+import { ligneExpert } from '@/modules/communaute/accueil/accueilFil'
+import { ArticleAvis, AucunAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
+import { RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
+import { Carte, Fait, TitreCarte } from '@/shared/blocs/Fiche'
+import { Badge } from '@/shared/shadcn/badge'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
+import type { TypeService } from '@/shared/types'
+import { MODES_INTERVENTION, TYPES_SERVICE, type AnneesExperience } from '@/shared/utils/consultation'
+import { dateRelative, formaterDate } from '@/shared/utils/dates'
+import { fcfa, num } from '@/shared/utils/format'
+
+/** Un mois des données (« 2016-01 ») écrit dans la langue choisie (« janv. 2016 »). */
+const mois = (m: string) => formaterDate(parseISO(`${m}-01`), 'moisAnnee')
+
+/** Un bloc vide d'un onglet : une phrase, sans cadre inventé. */
+function Vide({ texte }: { texte: string }) {
+  return (
+    <Carte className="p-5">
+      <p className="text-sm text-muted-foreground">{texte}</p>
+    </Carte>
+  )
+}
+
+/** Onglet « Profil » : à propos, domaines d'expertise, expertises vérifiées par YIBOLO (niveau, années, compétences). */
+export function OngletProfil({ c }: { c: ConsultantResume }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const { t: tc } = useTranslation()
+  const expertises = useCollection('expertisesConsultant').filter((e) => e.expertId === c.id && e.statut === 'Validée')
+  const domaines = useCollection('domainesExpertise')
+  return (
+    <>
+      {c.apropos && (
+        <Carte className="gap-2 p-5">
+          <TitreCarte>{t('apropos')}</TitreCarte>
+          <p className="text-sm break-words whitespace-pre-line text-foreground-soft">{c.apropos}</p>
+        </Carte>
+      )}
+      <Carte className="gap-3 p-5">
+        <TitreCarte>{t('domaines')}</TitreCarte>
+        <ul className="flex flex-wrap gap-1.5">
+          {c.domainesNoms.map((d) => (
+            <li key={d}>
+              <Badge variant="gray">{d}</Badge>
+            </li>
+          ))}
+        </ul>
+      </Carte>
+      {expertises.length > 0 && (
+        <Carte className="gap-1 p-5">
+          <TitreCarte>{t('expertises')}</TitreCarte>
+          {expertises.map((e) => (
+            <article key={e.id} className="flex flex-col gap-1.5 border-t border-border py-3.5 first-of-type:border-t-0">
+              <span className="flex flex-wrap items-center gap-2">
+                <BadgeCheck className="size-[18px] shrink-0 text-success" aria-hidden />
+                <b className="text-base break-words text-foreground">{e.titre}</b>
+                <Badge variant="blue">{tc(`consultation.niveaux.${e.niveau}`)}</Badge>
+              </span>
+              <span className="text-meta text-muted-foreground">
+                {[domaines.find((d) => d.id === e.domaine)?.nom, t('anneesPratique', { count: e.annees })].filter(Boolean).join(' · ')}
+              </span>
+              <p className="text-sm break-words text-foreground-soft">{e.description}</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {e.competences.map((k) => (
+                  <li key={k}>
+                    <Badge variant="gray">{k}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </Carte>
+      )}
+    </>
+  )
+}
+
+const FILTRES_SERVICES = ['tous', ...TYPES_SERVICE] as const
+
+/** Onglet « Services & Tarifs » : les services en ligne, filtrés par type (dans l'adresse). */
+export function OngletServices({ c }: { c: ConsultantResume }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const [params, setParams] = useParametresRecherche()
+  const filtre = FILTRES_SERVICES.find((f) => f === params.get('type')) ?? 'tous'
+  if (c.services.length === 0) return <Vide texte={t('vide.services')} />
+  const nombre = (f: (typeof FILTRES_SERVICES)[number]) => (f === 'tous' ? c.services.length : c.services.filter((s) => s.type === f).length)
+  return (
+    <Carte className="gap-3 p-5">
+      <RangeePuces
+        ariaLabel={t('filtreAria')}
+        valeur={filtre}
+        onChange={(v) => setParams((p) => (v === 'tous' ? p.delete('type') : p.set('type', v), p))}
+        options={FILTRES_SERVICES.filter((f) => nombre(f) > 0).map((f) => ({ valeur: f, libelle: t(`filtreServices.${f}`, { n: nombre(f) }) }))}
+      />
+      <div className="grid gap-2.5 md:grid-cols-2">
+        {c.services
+          .filter((s) => filtre === 'tous' || s.type === (filtre as TypeService))
+          .map((s) => (
+            <CarteService key={s.id} s={s} />
+          ))}
+      </div>
+    </Carte>
+  )
+}
+
+/** Onglet « Expérience » : son parcours, du plus récent au plus ancien. */
+export function OngletExperience({ c }: { c: ConsultantResume }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const experiences = useCollection('experiencesConsultant')
+    .filter((x) => x.expertId === c.id)
+    .toSorted((a, b) => b.debut.localeCompare(a.debut))
+  if (experiences.length === 0) return <Vide texte={t('vide.experience')} />
+  return (
+    <Carte className="gap-1 p-5">
+      <TitreCarte>{t('experience')}</TitreCarte>
+      {experiences.map((x) => (
+        <article key={x.id} className="flex gap-3 border-t border-border py-3.5 first-of-type:border-t-0">
+          <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-wash text-primary">
+            <Briefcase className="size-5" />
+          </span>
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <b className="text-base break-words text-foreground">{x.poste}</b>
+            <span className="text-sm font-semibold break-words text-foreground-soft">
+              {x.organisation} · {x.ville}
+            </span>
+            <span className="text-meta text-muted-foreground">{t('periode', { debut: mois(x.debut), fin: x.fin ? mois(x.fin) : t('aujourdhui') })}</span>
+            <p className="text-sm break-words text-muted-foreground">{x.description}</p>
+          </span>
+        </article>
+      ))}
+    </Carte>
+  )
+}
+
+/** Onglet « Réalisations » : les missions qu'il met en avant, avec leurs résultats. */
+export function OngletRealisations({ c }: { c: ConsultantResume }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const realisations = useCollection('realisationsConsultant')
+    .filter((x) => x.expertId === c.id)
+    .toSorted((a, b) => b.annee.localeCompare(a.annee))
+  if (realisations.length === 0) return <Vide texte={t('vide.realisations')} />
+  return (
+    <div className="grid gap-2.5 md:grid-cols-2">
+      {realisations.map((r) => (
+        <Carte key={r.id} className="gap-2 p-4">
+          <span className="flex items-center gap-2 text-meta font-bold text-primary-strong">
+            <Trophy className="size-4" aria-hidden />
+            {[r.secteur, r.annee].join(' · ')}
+          </span>
+          <TitreCarte niveau={3} className="text-base">
+            {r.titre}
+          </TitreCarte>
+          <span className="text-meta text-muted-foreground">{r.client}</span>
+          <p className="text-sm break-words text-foreground-soft">{r.description}</p>
+          {r.resultats.length > 0 && (
+            <div className="flex flex-col gap-1">
+              <b className="text-meta text-foreground">{t('resultats')}</b>
+              <ul className="flex flex-col gap-1">
+                {r.resultats.map((x) => (
+                  <li key={x} className="flex items-start gap-1.5 text-sm text-foreground-soft">
+                    <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Carte>
+      ))}
+    </div>
+  )
+}
+
+/** Onglet « Avis clients » : la note (calculée), la répartition des étoiles, les avis et les réponses du consultant. */
+export function OngletAvis({ c }: { c: ConsultantResume }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  if (c.nbAvis === 0) return <AucunAvis texte={t('vide.avis')} />
+  const repartition = [5, 4, 3, 2, 1].map((e) => ({ etoiles: e, pct: Math.round((c.avis.filter((a) => a.note === e).length / c.nbAvis) * 100) }))
+  return (
+    <Carte className="gap-3 p-5">
+      <ResumeAvis note={c.note} nombre={t('nombreAvis', { count: c.nbAvis })} repartition={repartition} />
+      {c.avis.map((a) => (
+        <ArticleAvis key={a.id} avatar={a.avatar} nom={a.nom} meta={[a.service, dateRelative(a.le)].filter(Boolean).join(' · ')} note={a.note} texte={a.texte}>
+          {a.reponse && <ReponseAvis titre={t('reponse', { nom: c.nom })} date={dateRelative(a.reponse.le)} texte={a.reponse.texte} />}
+        </ArticleAvis>
+      ))}
+    </Carte>
+  )
+}
+
+/** Onglet « Publications » : ce qu'il a publié dans le fil de l'accueil. */
+export function OngletPublications({ c }: { c: ConsultantResume }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const publications = useDuConsultant(c.id)
+  const domaines = useCollection('domainesExpertise')
+  if (publications.length === 0) return <Vide texte={t('vide.publications')} />
+  const auteur = { nom: c.nom, photo: c.photo || undefined, role: ligneExpert(c, domaines) }
+  return (
+    <div className="flex flex-col gap-2.5">
+      {publications.map((p) => (
+        <PublicationDuFil key={p.id} publication={p} auteur={auteur} />
+      ))}
+    </div>
+  )
+}
+
+/** Les publications d'un consultant (publiées, visibles), de la plus récente à la plus ancienne. */
+function useDuConsultant(id: string) {
+  return usePublications()
+    .filter((p) => p.auteurType === 'expert' && p.auteurId === id)
+    .toSorted((a, b) => b.publieeLe.localeCompare(a.publieeLe))
+}
+
+/** La colonne de droite : le prix de départ, et « En bref » (expérience, ce qu'il propose, modes, langues, ville). */
+export function ColonneConsultant({ c }: { c: ConsultantResume }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const { t: tc } = useTranslation()
+  const types = TYPES_SERVICE.filter((x) => c.services.some((s) => s.type === x))
+  const modes = MODES_INTERVENTION.filter((m) => (c.modes ?? []).includes(m) || c.services.some((s) => s.modes.includes(m)))
+  return (
+    <>
+      {c.prixMin > 0 && (
+        <Carte className="gap-1 p-4">
+          <span className="text-sm text-muted-foreground">{t('aPartirDe')}</span>
+          <b className="text-xl font-extrabold text-foreground">{fcfa(c.prixMin)}</b>
+        </Carte>
+      )}
+      <Carte className="gap-2 p-4">
+        <TitreCarte className="text-base">{t('enBref')}</TitreCarte>
+        {c.experience && <Fait libelle={t('experience')} valeur={tc(`consultation.experiences.${c.experience as AnneesExperience}`)} />}
+        {types.length > 0 && <Fait libelle={t('propose')} valeur={types.map((x) => tc(`consultation.typesServicePluriel.${x}`)).join(', ')} />}
+        {modes.length > 0 && <Fait libelle={t('modes')} valeur={modes.map((m) => tc(`consultation.modesCourts.${m}`)).join(', ')} />}
+        {c.langues && c.langues.length > 0 && <Fait libelle={t('langues')} valeur={c.langues.join(', ')} />}
+        <Fait libelle={t('ville')} valeur={c.ville} />
+        {c.nbAvis > 0 && <Fait libelle={t('onglets.avis', { n: c.nbAvis })} valeur={`★ ${num(Math.round(c.note * 10) / 10)}`} />}
+      </Carte>
+    </>
+  )
+}
+

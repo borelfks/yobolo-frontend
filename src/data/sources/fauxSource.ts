@@ -18,7 +18,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  */
 
 /** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
-export const VERSION_DONNEES = '92'
+export const VERSION_DONNEES = '94'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -35,6 +35,7 @@ const FICHIERS = import.meta.glob<unknown[]>('../fausses-donnees/*.json', { impo
  * - `le`, `decideeLe`, `traitement.le` (horodatages) : « J-3 10:15 » = il y a 3 jours à 10 h 15 (ISO) ; une heure d'aujourd'hui pas encore passée devient « maintenant ».
  * - `dateLimite`, `dateDebut` (début d'un apprentissage) : « J+6 » = dans 6 jours (« 2026-12-07 »).
  * - `rentree`, `debut` (session d'auto-école) : « J+40 » = dans 40 jours, au format des données (« 10 janv. 2027 »).
+ * - `reponse.le` (réponse à un avis), `fermes` (jours fermés d'un consultant, « J+10 » = « 2026-12-20 »).
  */
 const HORODATAGE_RELATIF = /^J-(\d+) (\d{2}):(\d{2})$/
 const JOUR_RELATIF = /^J([+-]\d+)$/
@@ -65,6 +66,9 @@ function datesDeLaCopie(ligne: unknown, maintenant: Date): unknown {
   if ('dateDebut' in l) l.dateDebut = jour(l.dateDebut, maintenant, false)
   if ('rentree' in l) l.rentree = jour(l.rentree, maintenant, true)
   if ('debut' in l) l.debut = jour(l.debut, maintenant, true)
+  // La réponse d'un consultant à un avis, et les jours fermés de ses disponibilités (« J+10 »).
+  if (l.reponse && typeof l.reponse === 'object') l.reponse = { ...(l.reponse as Record<string, unknown>), le: horodatage((l.reponse as Record<string, unknown>).le, maintenant) }
+  if (Array.isArray(l.fermes)) l.fermes = (l.fermes as unknown[]).map((f) => jour(f, maintenant, false))
   return l
 }
 

@@ -108,7 +108,8 @@
     "profilCentre": "Profil du centre",
     "roleConsultant": "Consultant",
     "notifications": "Notifications",
-    "mesPublications": "Mes publications"
+    "mesPublications": "Mes publications",
+    "espaceConsultant": "Mon espace consultant"
   },
   "pied": {
     "aideLegal": "Aide et légal",
@@ -131,6 +132,17 @@
       "talents": "Talents",
       "statistiques": "Statistiques",
       "parametres": "Paramètres"
+    }
+  },
+  "consultant": {
+    "menuMobile": "Menu de mon espace",
+    "nav": {
+      "tableau": "Tableau de bord",
+      "profil": "Mon profil",
+      "services": "Mes services",
+      "gererServices": "Gérer mes services",
+      "creerService": "Créer un service",
+      "disponibilites": "Mes disponibilités"
     }
   }
 }

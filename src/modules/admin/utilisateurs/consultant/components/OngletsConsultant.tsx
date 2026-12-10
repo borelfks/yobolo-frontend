@@ -20,7 +20,7 @@ import { TuilesChiffres } from '@/modules/admin/utilisateurs/components/OngletsE
 import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
 import { useDetailPubliees } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
 import type { FicheConsultantDonnees } from '@/modules/admin/utilisateurs/consultant/hooks/useFicheConsultant'
-import type { ExperienceConsultant } from '@/shared/utils/consultation'
+import type { AnneesExperience } from '@/shared/utils/consultation'
 import { formaterDate } from '@/shared/utils/dates'
 import { texteBrut } from '@/shared/utils/texteEnrichi'
 import type { NATIONALITES } from '@/shared/utils/personne'
@@ -63,7 +63,7 @@ export function InfosConsultant({ f }: { f: FicheConsultantDonnees }) {
                   { cle: 'civilite', libelle: t('consultant.creation.civilite'), valeur: f.x.civilite ? tc(`personne.civilites.${f.x.civilite}`) : nr },
                   { cle: 'nationalite', libelle: t('consultant.creation.nationalite'), valeur: f.x.nationalite ? tc(`personne.nationalites.${f.x.nationalite as (typeof NATIONALITES)[number]}`) : nr },
                   { cle: 'titre', libelle: t('consultant.creation.titrePro'), valeur: f.x.titre || nr },
-                  { cle: 'experience', libelle: t('consultant.creation.experience'), valeur: f.x.experience ? tc(`consultation.experiences.${f.x.experience as ExperienceConsultant}`) : nr },
+                  { cle: 'experience', libelle: t('consultant.creation.experience'), valeur: f.x.experience ? tc(`consultation.experiences.${f.x.experience as AnneesExperience}`) : nr },
                   { cle: 'prestations', libelle: t('consultant.creation.prestations'), valeur: (f.x.prestations ?? []).map((p) => tc(`consultation.prestations.${p}`)).join(', ') || nr },
                   { cle: 'modes', libelle: t('consultant.creation.modes'), valeur: (f.x.modes ?? []).map((m) => tc(`consultation.modes.${m}`)).join(', ') || nr },
                   { cle: 'langues', libelle: t('consultant.creation.langues'), valeur: (f.x.langues ?? []).join(', ') || nr },

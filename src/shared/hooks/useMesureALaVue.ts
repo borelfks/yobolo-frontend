@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { Evenement } from '@/shared/types'
 import { mesurer, provenance } from '@/shared/utils/mesures'
 
-type AMesurer = { type: 'vue' | 'vueFormation' | 'vueOffre'; etablissementId: string; formationId?: string; offreId?: string }
+type AMesurer = { type: 'vue' | 'vueFormation' | 'vueOffre' | 'vueConsultant'; etablissementId: string; formationId?: string; offreId?: string }
 
 /**
  * Mesure une vue quand la page s'ouvre (une fois par `cle` : changer d'onglet

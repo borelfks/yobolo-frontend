@@ -65,7 +65,11 @@
     "profilPro": "Profil professionnel à valider : {{nom}}",
     "profilProDetail": "{{metier}} · envoyé {{quand}} · diplômes et CV à vérifier",
     "consultant": "Consultant à valider : {{nom}}",
-    "consultantDetail": "{{ville}} · inscrit {{quand}} · justificatifs à vérifier"
+    "consultantDetail": "{{ville}} · inscrit {{quand}} · justificatifs à vérifier",
+    "expertise": "Expertise à vérifier : {{titre}}",
+    "expertiseDetail": "{{nom}} · envoyée {{quand}}",
+    "document": "Document de consultant à vérifier : {{titre}}",
+    "documentDetail": "{{nom}} · envoyé {{quand}}"
   },
   "equipe": {
     "titre": "Activité de l’équipe",

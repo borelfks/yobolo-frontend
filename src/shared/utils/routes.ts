@@ -25,6 +25,10 @@ export const ROUTES = {
   /** La recherche de la barre du haut : le fil de l'accueil connecté filtré sur « q ». */
   accueilRecherche: (q: string) => `/accueil?q=${encodeURIComponent(q)}`,
   consultation: '/consultation',
+  /** La liste « Consultation » ouverte sur l'onglet Formations. */
+  consultationFormations: '/consultation?vue=formations',
+  /** La page publique d'un consultant, avec son onglet (« services », « experience », « realisations », « avis », « publications »). */
+  consultant: (id: string, tab?: string) => withTab(`/consultation/consultants/${encodeURIComponent(id)}`, tab),
   /** L'univers Emploi : la liste des offres pour une personne (l'espace entreprise pour une entreprise). */
   emploi: '/emploi',
   /** La fiche d'une offre d'emploi, avec son onglet (« profil » : Profil recherché). */
@@ -124,6 +128,19 @@ export const ROUTES = {
     parametres: (section?: string) => withTab('/pro/entreprise/parametres', section),
     inviter: '/pro/entreprise/parametres/utilisateurs/inviter',
   },
+
+  // -- Espace du consultant (univers Consultation) ----------------------------
+  espaceConsultant: {
+    root: '/pro/consultant',
+    /** Mon profil, avec son onglet (« expertises », « experiences », « realisations », « documents »). */
+    profil: (tab?: string) => withTab('/pro/consultant/profil', tab),
+    nouvelleExpertise: '/pro/consultant/profil/expertises/nouvelle',
+    services: '/pro/consultant/services',
+    /** Créer un service : une consultation, une formation (`formation`) ou un pack (`pack`). */
+    nouveauService: (type?: 'formation' | 'pack') => (type ? `/pro/consultant/services/nouveau?type=${type}` : '/pro/consultant/services/nouveau'),
+    modifierService: (id: string) => `/pro/consultant/services/${encodeURIComponent(id)}/modifier`,
+    disponibilites: '/pro/consultant/disponibilites',
+  },
 } as const
 
 /** Motifs de la table des routes (src/app/routes), syntaxe de TanStack Router : `$id` paramètre, `{-$tab}` segment facultatif. */
@@ -181,5 +198,15 @@ export const ROUTE_PATTERNS = {
     statistiques: 'statistiques',
     inviter: 'parametres/utilisateurs/inviter',
     parametres: 'parametres/{-$section}',
+  },
+  consultant: 'consultation/consultants/$id/{-$tab}',
+  espaceConsultant: {
+    root: '/pro/consultant',
+    profil: 'profil/{-$tab}',
+    nouvelleExpertise: 'profil/expertises/nouvelle',
+    services: 'services',
+    nouveauService: 'services/nouveau',
+    modifierService: 'services/$id/modifier',
+    disponibilites: 'disponibilites',
   },
 } as const

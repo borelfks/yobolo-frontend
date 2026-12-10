@@ -1,0 +1,5 @@
+[
+  {"id":"exp-fisc","expertId":"expert-tchana","titre":"Fiscalité des entreprises","domaine":"fiscalite","annees":12,"competences":["DSF","TVA","Impôt sur les sociétés","Contrôle fiscal"],"description":"Déclarations, optimisation et accompagnement lors des contrôles.","statut":"Validée","niveau":"expert","justificatifs":[{"nom":"Attestation-ONECCA.pdf"}],"le":"J-60 10:00"},
+  {"id":"exp-fin","expertId":"expert-tchana","titre":"Finance d’entreprise","domaine":"finance","annees":10,"competences":["Trésorerie","Plan de financement","Tableaux de bord"],"description":"Analyse financière, prévisions et recherche de financement.","statut":"Validée","niveau":"expert","justificatifs":[{"nom":"Master-finance.pdf"}],"le":"J-60 10:00"},
+  {"id":"exp-crea","expertId":"expert-tchana","titre":"Création d’entreprise","domaine":"gestion-d-entreprise","annees":6,"competences":["Statuts","CFCE","NIU"],"description":"Du choix du statut à l’immatriculation.","statut":"En attente","niveau":"confirme","justificatifs":[{"nom":"Attestation-CFCE.pdf"}],"le":"J-3 10:00"}
+]

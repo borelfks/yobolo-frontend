@@ -25,6 +25,8 @@ const FORMES = {
   jourMois: 'dd MMM',
   /** janv. 2023 (une expérience, « 2023-01 ») */
   moisAnnee: 'MMM yyyy',
+  /** janvier (le mois seul : une liste de mois) */
+  mois: 'LLLL',
   /** lundi */
   jourSemaine: 'EEEE',
   /** 09:30 */
