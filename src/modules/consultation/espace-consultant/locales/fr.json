@@ -8,18 +8,17 @@
   },
   "tableau": {
     "titre": "Bonjour, {{prenom}} !",
-    "sousTitre": "Votre profil, vos services et votre page publique en un coup d’œil.",
+    "sousTitre": "Vos rendez-vous, vos demandes, vos missions et vos revenus en un coup d’œil.",
     "voirPage": "Voir ma page publique",
     "chiffres": {
-      "vues": "Vues de ma page (30 jours)",
-      "services": "Services en ligne",
-      "expertises": "Expertises vérifiées",
       "note": "Note des clients",
       "sansAvis": "Pas encore d’avis",
       "avis_one": "{{count}} avis",
       "avis_other": "{{count}} avis",
       "aVenir": "Rendez-vous à venir",
-      "demandes": "Demandes à traiter"
+      "demandes": "Demandes à traiter",
+      "encaisse": "Encaissé (net)",
+      "ceMois": "dont {{montant}} ce mois"
     },
     "aFaire": {
       "expertise_one": "{{count}} expertise en cours de vérification",
@@ -41,7 +40,21 @@
       "demandes_one": "{{count}} demande à traiter",
       "demandes_other": "{{count}} demandes à traiter",
       "demandesTexte": "Acceptez un créneau ou refusez : le client attend votre réponse.",
-      "repondre": "Répondre"
+      "repondre": "Répondre",
+      "devis_one": "{{count}} devis à envoyer",
+      "devis_other": "{{count}} devis à envoyer",
+      "devisTexte": "Un client compare plusieurs consultants : envoyez votre prix, votre délai et vos livrables.",
+      "modification_one": "{{count}} proposition à revoir",
+      "modification_other": "{{count}} propositions à revoir",
+      "modificationTexte": "Le client demande une modification : envoyez une nouvelle version.",
+      "ajustement_one": "{{count}} livrable à ajuster",
+      "ajustement_other": "{{count}} livrables à ajuster",
+      "ajustementTexte": "Le client demande des ajustements : déposez une nouvelle version.",
+      "terminer_one": "{{count}} mission prête à être terminée",
+      "terminer_other": "{{count}} missions prêtes à être terminées",
+      "terminerTexte": "Tout est payé et validé : marquez-la terminée.",
+      "attente_one": "{{count}} proposition attend la réponse du client",
+      "attente_other": "{{count}} propositions attendent la réponse du client"
     },
     "completude": {
       "texte": "Un profil complet inspire confiance à vos futurs clients.",
@@ -57,12 +70,19 @@
       "creerFormation": "Créer une formation",
       "creerPack": "Créer un pack",
       "disponibilites": "Mes disponibilités",
-      "voirPage": "Voir ma page publique"
+      "voirPage": "Voir ma page publique",
+      "retirer": "Retirer mes gains"
     },
     "rdv": {
       "titre": "Prochains rendez-vous",
       "voir": "Voir l’agenda",
       "vide": "Aucun rendez-vous à venir."
+    },
+    "missions": {
+      "titre": "Missions en cours",
+      "voir": "Voir mes missions",
+      "vide": "Aucune mission en cours.",
+      "detail": "{{client}} · {{n}}/{{total}} étapes payées"
     }
   },
   "profil": {

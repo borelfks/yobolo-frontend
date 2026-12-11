@@ -8,18 +8,17 @@
   },
   "tableau": {
     "titre": "Hello, {{prenom}}!",
-    "sousTitre": "Your profile, your services and your public page at a glance.",
+    "sousTitre": "Your appointments, requests, assignments and earnings at a glance.",
     "voirPage": "View my public page",
     "chiffres": {
-      "vues": "Views of my page (30 days)",
-      "services": "Services online",
-      "expertises": "Checked expertise",
       "note": "Client rating",
       "sansAvis": "No reviews yet",
       "avis_one": "{{count}} review",
       "avis_other": "{{count}} reviews",
       "aVenir": "Upcoming appointments",
-      "demandes": "Requests to handle"
+      "demandes": "Requests to handle",
+      "encaisse": "Collected (net)",
+      "ceMois": "of which {{montant}} this month"
     },
     "aFaire": {
       "expertise_one": "{{count}} expertise being checked",
@@ -41,7 +40,21 @@
       "demandes_one": "{{count}} request to handle",
       "demandes_other": "{{count}} requests to handle",
       "demandesTexte": "Accept a slot or decline: the client is waiting for your answer.",
-      "repondre": "Reply"
+      "repondre": "Reply",
+      "devis_one": "{{count}} quote to send",
+      "devis_other": "{{count}} quotes to send",
+      "devisTexte": "A client is comparing several consultants: send your price, timeframe and deliverables.",
+      "modification_one": "{{count}} proposal to revise",
+      "modification_other": "{{count}} proposals to revise",
+      "modificationTexte": "The client asks for a change: send a new version.",
+      "ajustement_one": "{{count}} deliverable to adjust",
+      "ajustement_other": "{{count}} deliverables to adjust",
+      "ajustementTexte": "The client asks for adjustments: upload a new version.",
+      "terminer_one": "{{count}} assignment ready to finish",
+      "terminer_other": "{{count}} assignments ready to finish",
+      "terminerTexte": "Everything is paid and approved: mark it finished.",
+      "attente_one": "{{count}} proposal awaiting the client’s reply",
+      "attente_other": "{{count}} proposals awaiting the client’s reply"
     },
     "completude": {
       "texte": "A complete profile builds trust with future clients.",
@@ -57,12 +70,19 @@
       "creerFormation": "Create a training course",
       "creerPack": "Create a package",
       "disponibilites": "My availability",
-      "voirPage": "View my public page"
+      "voirPage": "View my public page",
+      "retirer": "Withdraw my earnings"
     },
     "rdv": {
       "titre": "Next appointments",
       "voir": "See the diary",
       "vide": "No upcoming appointments."
+    },
+    "missions": {
+      "titre": "Assignments in progress",
+      "voir": "See my assignments",
+      "vide": "No assignments in progress.",
+      "detail": "{{client}} · {{n}}/{{total}} stages paid"
     }
   },
   "profil": {

@@ -20,7 +20,10 @@ function MenuConsultant({ onNavigate, enTete }: { onNavigate?: () => void; enTet
   const { account } = useSession()
   const moi = useCollectionWhenReady('experts')?.find((e) => e.id === account?.consultantId)
   // Les demandes de consultation à traiter, en pastille rouge sur « Demandes de prestations ».
-  const aTraiter = useCollectionWhenReady('demandesConsultation')?.filter((d) => d.expertId === moi?.id && d.statut === 'envoyee').length ?? 0
+  // Les demandes à traiter : demandes de consultation envoyées et devis comparatifs à envoyer.
+  const demandes = useCollectionWhenReady('demandesConsultation')?.filter((d) => d.expertId === moi?.id && d.statut === 'envoyee').length ?? 0
+  const devis = useCollectionWhenReady('devisConsultant')?.filter((d) => d.expertId === moi?.id && d.statut === 'aEnvoyer').length ?? 0
+  const aTraiter = demandes + devis
   if (!moi) return null
   const cle = CLE_STATUT_CONSULTANT[statutConsultant(moi)]
   const Icone = ICONES_STATUT[cle]
