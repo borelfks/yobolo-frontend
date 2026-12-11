@@ -69,3 +69,9 @@ Une incohérence entre deux planches se **corrige** (la version la plus fréquen
 - Nouvelles planches : filtre « Disponible cette semaine », reçu d'un paiement, payer un rendez-vous accepté (une entreprise), « Rembourser » dans l'admin.
 - Restent dessinées sans application (lots suivants) : « Comparer », devis comparatif, Paramètres du consultant, la mission (page 8), clients, revenus, réputation et statistiques (page 9).
 - Outils (dossier temporaire `canevas34/`) : `gen/capturer.cjs` (comptes et actions, port 5199), `gen/ranger.py` (rangées, titres, nouvelles planches), envoi par lots de 38, `canvas.json` en dernier.
+
+## Canevas de la Consultation : pages 4 à 9 recopiées de l'application (2026-12-11)
+- Toutes les planches des pages 4 à 9 sont **recopiées des vrais écrans** (version 87, 338 planches) : la mission (page 8), clients, revenus, réputation, statistiques, notifications et admin (page 9), « Comparer » et le devis comparatif (page 4), le devis côté consultant (page 6) ; les autres planches des pages 4 à 7 aussi, parce que le menu de l'espace du consultant a changé.
+- Nouvelles planches : « Mes consultations › Missions » du client, les missions du consultant, Paramètres du consultant (Sécurité, Notifications, Encaissement, Préférences : un onglet par planche).
+- Plus rien n'est dessiné sans application dans la Consultation.
+- Outils (dossier temporaire `cc8/`) : `gen/capturer.cjs` (celui de `canevas34/` et `ajouts.cjs`), `gen/ranger.py`, envoi par lots de 38, `canvas.json` en dernier.
