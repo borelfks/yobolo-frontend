@@ -135,7 +135,7 @@ function ListeDemandes() {
       }
       recherche={{ placeholder: t('recherche'), texte: (d) => `${d.reference} ${d.objet} ${d.clientNom} ${nom(d.expertId)}` }}
       colonnes={[
-        { id: 'objet', entete: t('colonnes.objet'), largeur: 'minmax(0, 2fr)', cellule: (d) => <CelluleContenu titre={d.objet} sous={`${d.reference} · ${tc(`consultation.modesCourts.${d.mode}`)}`} /> },
+        { id: 'objet', entete: t('colonnes.objet'), largeur: 'minmax(0, 2fr)', cellule: (d) => <CelluleContenu titre={d.objet} sous={[d.reference, tc(`consultation.modesCourts.${d.mode}`), d.genre === 'devis' && tc('consultation.genresDemande.devis'), d.paiementId && t('demandes.payee')].filter(Boolean).join(' · ')} /> },
         { id: 'client', entete: t('colonnes.client'), largeur: 'minmax(0, 1.3fr)', cellule: (d) => <CelluleContenu titre={d.clientNom} sous={tc(`consultation.typesClient.${d.clientType}`)} /> },
         { id: 'consultant', entete: t('colonnes.consultant'), largeur: 'minmax(0, 1.1fr)', cellule: (d) => <CelluleTexte>{nom(d.expertId)}</CelluleTexte> },
         { id: 'le', entete: t('colonnes.envoyeeLe'), largeur: 'minmax(0, 0.9fr)', cellule: (d) => <CelluleTexte>{formaterDate(d.le, 'moyenne')}</CelluleTexte> },

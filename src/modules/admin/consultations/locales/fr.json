@@ -43,7 +43,8 @@
       "acceptees": "Acceptées",
       "refusees": "Refusées",
       "taux": "Taux d’acceptation"
-    }
+    },
+    "payee": "Payée"
   },
   "paiements": {
     "titre": "Paiements",

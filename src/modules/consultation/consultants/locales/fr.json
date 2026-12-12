@@ -68,7 +68,8 @@
       "semaine": "Disponible cette semaine",
       "semaineProchaine": "Disponible la semaine prochaine"
     },
-    "demander": "Demander une consultation"
+    "demander": "Demander une consultation",
+    "devis": "Demander un devis"
   },
   "service": {
     "heure": "{{prix}} / heure",
@@ -131,7 +132,7 @@
     "demander": "Demander une consultation",
     "surMesure": {
       "titre": "Besoin d’une offre sur mesure ?",
-      "texte": "Décrivez votre besoin : {{nom}} accepte un créneau et vous propose un prix.",
+      "texte": "Décrivez votre projet : {{nom}} vous envoie un devis détaillé (prix, étapes, délais).",
       "bouton": "Demander un devis"
     },
     "comparer": "Comparer avec d’autres consultants",
@@ -157,17 +158,23 @@
       "delai": "Délai moyen de réponse : {{delai}}"
     },
     "certifieeYibolo": "Vérifiée par YIBOLO",
-    "demanderService": "Demander"
+    "demanderService": "Demander",
+    "demanderDevis": "Demander un devis"
   },
   "creneau": {
-    "aucun": "Aucun créneau libre dans les 3 prochaines semaines. Faites une demande de consultation : le consultant vous proposera une date.",
+    "aucun": "Aucun créneau libre dans les 3 prochaines semaines.",
     "jours": "Jours disponibles",
     "choisis_one": "{{count}} choisi",
     "choisis_other": "{{count}} choisis",
     "libres_one": "{{count}} libre",
     "libres_other": "{{count}} libres",
     "heures": "Heures libres le {{jour}}",
-    "max": "{{n}} sur {{count}} créneaux choisis"
+    "max": "{{n}} sur {{count}} créneaux choisis",
+    "moisPrecedent": "Mois précédent",
+    "moisSuivant": "Mois suivant",
+    "legendeLibre": "Créneaux libres",
+    "legendeChoisi": "Jour affiché",
+    "creneauxDu": "Créneaux du {{jour}}"
   },
   "paiement": {
     "moyen": "Moyen de paiement",
@@ -196,7 +203,7 @@
   },
   "demander": {
     "titre": "Demander une consultation",
-    "sousTitre": "Décrivez votre besoin : le consultant accepte un de vos créneaux ou refuse. Vous ne payez qu’après son accord.",
+    "sousTitre": "Décrivez votre besoin et choisissez vos créneaux : le consultant en accepte un ou refuse.",
     "etapes": {
       "besoin": "Besoin",
       "modalites": "Modalités",
@@ -235,7 +242,12 @@
       "mode": "Choisissez un mode d’intervention.",
       "creneaux": "Choisissez au moins un créneau.",
       "conditions": "Cochez la case pour envoyer la demande.",
-      "tropLourd": "Le document dépasse 3 Mo."
+      "tropLourd": "Le document dépasse 3 Mo.",
+      "domaine": "Choisissez un domaine.",
+      "prestation": "Choisissez un type de prestation.",
+      "objectif": "Choisissez l’objectif principal.",
+      "periode": "Indiquez la période souhaitée (la fin après le début, à partir d’aujourd’hui).",
+      "paiement": "Vérifiez les informations du paiement."
     },
     "envoyee": {
       "titre": "Demande envoyée",
@@ -243,8 +255,45 @@
       "etape1": "{{consultant}} l’étudie et accepte un créneau, ou refuse.",
       "etape2": "Vous êtes prévenu dans vos notifications.",
       "etape3": "Accepté, vous payez pour confirmer le rendez-vous.",
-      "voir": "Voir ma demande"
-    }
+      "voir": "Voir ma demande",
+      "titreDevis": "Demande de devis envoyée",
+      "etape1Devis": "{{consultant}} étudie votre projet et vous envoie un devis, ou refuse.",
+      "etape3Devis": "Vous acceptez le devis (et payez la première étape), demandez une modification ou refusez.",
+      "etape1Paye": "{{consultant}} accepte un de vos créneaux : le rendez-vous est confirmé.",
+      "etape3Paye": "S’il refuse, vous êtes remboursé de {{montant}}."
+    },
+    "titreDevis": "Demander un devis",
+    "sousTitreDevis": "Décrivez votre projet : le consultant vous répond par un devis détaillé (prix, étapes, délais). Rien n’est payé maintenant.",
+    "recapDevis": "Votre demande de devis",
+    "domaine": "Domaine de consultation",
+    "domaineChoisir": "Choisir un domaine",
+    "prestation": "Type de prestation",
+    "prestationChoisir": "Choisir un type",
+    "description": "Description du besoin",
+    "descriptionExemple": "Contexte, ce que vous voulez obtenir, contraintes…",
+    "objectif": "Objectif principal",
+    "objectifChoisir": "Choisir un objectif",
+    "resultats": "Résultats attendus",
+    "facultatif": "(facultatif)",
+    "duree": "Durée souhaitée",
+    "dureeEstimee": "Durée estimée",
+    "dureeChoisir": "Choisir une durée",
+    "negociable": "Budget négociable",
+    "negociableCourt": "négociable",
+    "periode": "Période souhaitée",
+    "periodeDu": "Du",
+    "periodeAu": "Au",
+    "periodeValeur": "du {{du}} au {{au}}",
+    "moments": "Moments préférés",
+    "quandPayer": "Quand voulez-vous payer ?",
+    "payerMaintenant": "Payer maintenant · {{montant}}",
+    "payerMaintenantTexte": "Le rendez-vous est confirmé dès que le consultant accepte un créneau. S’il refuse, vous êtes remboursé.",
+    "payerApres": "Payer après l’accord du consultant",
+    "payerApresTexte": "Le consultant accepte un créneau, puis vous payez pour confirmer le rendez-vous.",
+    "infoPaye": "Vous payez {{montant}} maintenant. Si le consultant refuse, vous êtes remboursé.",
+    "infoDevis": "Rien n’est payé maintenant. Le consultant vous envoie un devis détaillé : vous l’acceptez (et payez la première étape), demandez une modification ou refusez.",
+    "envoyerPayer": "Payer {{montant}} et envoyer",
+    "envoyerDevis": "Envoyer la demande de devis"
   },
   "rdv": {
     "quand": "Date",
@@ -349,7 +398,12 @@
       "besoin": "Votre besoin",
       "creneaux": "Créneaux souhaités",
       "documents": "Documents joints",
-      "annuleYibolo": "Annulé par YIBOLO : {{motif}}. Vous êtes remboursé."
+      "annuleYibolo": "Annulé par YIBOLO : {{motif}}. Vous êtes remboursé.",
+      "envoyeeDevis": "{{consultant}} prépare votre devis. Vous serez prévenu dans vos notifications.",
+      "envoyeePayee": "Vous avez payé {{montant}}. {{consultant}} accepte un de vos créneaux (le rendez-vous est alors confirmé) ou refuse (vous êtes remboursé).",
+      "devisRecu": "{{consultant}} vous a envoyé son devis : acceptez-le, demandez une modification ou refusez.",
+      "missionProposee": "{{consultant}} vous propose une mission.",
+      "rembourse": "Vous êtes remboursé de {{montant}}."
     },
     "recuCourt": "Reçu",
     "recu": {
@@ -382,7 +436,9 @@
     "devisDemande": "Demande de devis comparatif · {{reference}}",
     "devisDelai": "Délai souhaité",
     "etapesPayees_one": "{{count}} étape payée sur {{total}}",
-    "etapesPayees_other": "{{count}} étapes payées sur {{total}}"
+    "etapesPayees_other": "{{count}} étapes payées sur {{total}}",
+    "payee": "Payée",
+    "voirDevis": "Voir le devis"
   },
   "salle": {
     "titre": "Salle de consultation",
@@ -700,5 +756,24 @@
     },
     "telecharger": "Télécharger le comparatif (PDF)",
     "etabliLe": "Comparatif établi sur YIBOLO le {{date}}."
+  },
+  "faitsDemande": {
+    "genre": "Type de demande",
+    "domaine": "Domaine de consultation",
+    "prestation": "Type de prestation",
+    "service": "Service",
+    "mode": "Mode d’intervention",
+    "duree": "Durée souhaitée",
+    "dureeEstimee": "Durée estimée",
+    "budget": "Budget",
+    "negociable": "négociable",
+    "objectif": "Objectif principal",
+    "resultats": "Résultats attendus",
+    "periode": "Période souhaitée",
+    "periodeValeur": "du {{du}} au {{au}}",
+    "moments": "Moments préférés",
+    "paiement": "Paiement",
+    "paye": "Payée · {{montant}} ({{moyen}})",
+    "rembourse": "Remboursée · {{montant}}"
   }
 }

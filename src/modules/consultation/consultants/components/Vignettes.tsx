@@ -21,7 +21,7 @@ import { ROUTES } from '@/shared/utils/routes'
  * Un consultant dans la liste (image du client « Trouvez un expert ») : photo,
  * nom avec la coche de YIBOLO, titre, note, expérience, domaines en étiquettes,
  * lieu, modes d'intervention et disponibilité (son prochain créneau libre), le
- * cœur des favoris, « Voir le profil » et « Demander une consultation ». Pas de
+ * cœur des favoris, « Voir le profil », « Demander un devis » et « Demander une consultation ». Pas de
  * prix sur une vignette.
  */
 export function VignetteConsultant({ c, dispo }: { c: ConsultantResume; dispo?: Disponibilite }) {
@@ -83,6 +83,9 @@ export function VignetteConsultant({ c, dispo }: { c: ConsultantResume; dispo?: 
           <Lien to={ROUTES.consultant(c.id)}>{t('voirProfil')}</Lien>
         </Button>
         <CommeClient expertId={c.id}>
+          <Button asChild variant="secondary" size="md">
+            <Lien to={ROUTES.demanderDevis(c.id)}>{t('devis')}</Lien>
+          </Button>
           <Button asChild size="md">
             <Lien to={ROUTES.demander(c.id)}>{t('demander')}</Lien>
           </Button>

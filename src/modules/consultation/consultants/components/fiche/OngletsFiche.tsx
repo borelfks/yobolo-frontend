@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { Award, BadgeCheck, Briefcase, CalendarCheck, CircleCheck, GraduationCap, MessageSquareText, Scale, Trophy } from 'lucide-react'
+import { Award, BadgeCheck, Briefcase, CalendarCheck, CircleCheck, GraduationCap, FileText, MessageSquareText, Scale, Trophy } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
@@ -266,7 +266,7 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
             <span className="text-sm text-muted-foreground">{t('surMesure.texte', { nom: c.nom })}</span>
           </span>
           <Button asChild variant="secondary">
-            <Lien to={ROUTES.demander(c.id)}>{t('surMesure.bouton')}</Lien>
+            <Lien to={ROUTES.demanderDevis(c.id)}>{t('surMesure.bouton')}</Lien>
           </Button>
         </div>
       )}
@@ -274,12 +274,12 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
   )
 }
 
-/** L'action d'un service sur la page publique : demander une consultation avec ce service déjà choisi (le consultant répond avec un créneau et un prix). */
+/** L'action d'un service sur la page publique : le demander (ce service déjà choisi) ; un service « sur devis » se demande en devis. */
 function ActionService({ c, s }: { c: ConsultantResume; s: ServiceConsultant }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
   return (
     <Button asChild size="sm">
-      <Lien to={ROUTES.demander(c.id, s.id)}>{t('demanderService')}</Lien>
+      {s.tarification === 'devis' ? <Lien to={ROUTES.demanderDevis(c.id, s.id)}>{t('demanderDevis')}</Lien> : <Lien to={ROUTES.demander(c.id, s.id)}>{t('demanderService')}</Lien>}
     </Button>
   )
 }
@@ -423,6 +423,13 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
             <Button asChild className="max-lg:hidden">
               <Lien to={ROUTES.demander(c.id)}>
                 <MessageSquareText aria-hidden /> {t('demander')}
+              </Lien>
+            </Button>
+          )}
+          {!apercu && (
+            <Button asChild variant="secondary" className="max-lg:hidden">
+              <Lien to={ROUTES.demanderDevis(c.id)}>
+                <FileText aria-hidden /> {t('demanderDevis')}
               </Lien>
             </Button>
           )}

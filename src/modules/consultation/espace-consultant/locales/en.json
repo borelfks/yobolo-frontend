@@ -494,7 +494,10 @@
       "documents_one": "Attached document ({{count}})",
       "documents_other": "Attached documents ({{count}})",
       "mission": "You replied with an assignment proposal.",
-      "voirMission": "View the assignment"
+      "voirMission": "View the assignment",
+      "aTraiterDevis": "{{client}} is asking you for a quote: reply with your proposal (price, stages, timing) or decline.",
+      "aTraiterPayee": "{{client}} has already paid {{montant}}: accept a slot and the appointment is confirmed. If you decline, the client is refunded.",
+      "rembourse": "The client has been refunded."
     },
     "accepter": {
       "bouton": "Accept",
@@ -517,7 +520,8 @@
         "creneau": "Choose a slot.",
         "montant": "Enter a price of at least 1,000 FCFA.",
         "adresse": "Enter the address."
-      }
+      },
+      "infoPayee": "Mode: {{mode}}. The client has already paid {{montant}}: the appointment is confirmed as soon as you accept."
     },
     "refuser": {
       "bouton": "Decline",
@@ -531,7 +535,9 @@
     },
     "devisComparatif_one": "Comparative quote",
     "devisComparatif_other": "Comparative quote · {{count}} consultants",
-    "proposerMission": "Propose an assignment"
+    "proposerMission": "Propose an assignment",
+    "payee": "Paid",
+    "envoyerDevis": "Send my quote"
   },
   "agenda": {
     "titre": "Diary",

@@ -1,6 +1,6 @@
 import { addDays, addMinutes, areIntervalsOverlapping, differenceInHours, format, getISODay, isSameDay, isSameWeek, parseISO, setHours, setMinutes, startOfDay } from 'date-fns'
 import { formaterDate } from '@/shared/utils/dates'
-import type { Compte, DisponibiliteConsultant, MoyenPaiement, PaiementConsultation, RendezVous, StatutDemande, StatutMission, StatutRendezVous, TypeClient } from '@/shared/types'
+import type { Compte, DisponibiliteConsultant, MoyenPaiement, PaiementConsultation, RendezVous, ServiceConsultant, StatutDemande, StatutMission, StatutRendezVous, TypeClient } from '@/shared/types'
 
 /*
  * L'univers Consultation, lots 3 et 4 (2026-12-10) : les créneaux libres d'un
@@ -84,6 +84,14 @@ export const TON_PAIEMENT = { paye: 'green', rembourse: 'gray' } as const satisf
 /** « 12 décembre 2026, 10:00 » : la date et l'heure d'un rendez-vous, dans la langue choisie. */
 export const dateEtHeure = (iso: string) => `${formaterDate(iso, 'longue')}, ${formaterDate(iso, 'heure')}`
 
+
+/**
+ * Le prix fixe d'un service, payable à l'envoi d'une demande (« Payer maintenant ») :
+ * le prix à l'heure fois sa durée, sinon le prix du forfait, de la formation ou du pack ;
+ * rien pour un service « sur devis ».
+ */
+export const prixFixe = (s?: Pick<ServiceConsultant, 'type' | 'tarif' | 'tarification' | 'duree'>) =>
+  !s || s.tarif === undefined || s.tarification === 'devis' ? undefined : s.tarification === 'heure' && s.type === 'consultation' ? Math.round((s.tarif * Math.min(s.duree ?? 60, 420)) / 60) : s.tarif
 
 /** Quand un consultant a son prochain créneau libre : aujourd'hui, cette semaine, la semaine prochaine (sinon plus tard ou jamais). */
 export type Disponibilite = 'aujourdhui' | 'semaine' | 'semaineProchaine'

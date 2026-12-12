@@ -575,6 +575,8 @@ export type Expert = {
 export type TypeService = 'consultation' | 'formation' | 'pack'
 /** Le type de prestation d'une consultation (images du client). */
 export type PrestationService = 'conseil' | 'audit' | 'accompagnement' | 'outils'
+/** Le type de prestation d'une demande (consultation, devis) : ceux d'une consultation, ou une formation. */
+export type PrestationDemande = PrestationService | 'formation'
 /** Le format d'une formation. */
 export type FormatFormation = 'formation' | 'seminaire' | 'conference' | 'atelier'
 /** Le mode de tarification d'une consultation : à l'heure, au forfait (la prestation entière), ou sur devis (prix sur demande). */
@@ -662,21 +664,45 @@ export type TypeClient = 'personne' | 'entreprise' | 'ecole' | 'consultant'
 /** « Mission proposée » : le consultant a répondu par une proposition de mission (`missionId`). */
 export type StatutDemande = 'envoyee' | 'acceptee' | 'mission' | 'refusee'
 /** Une demande de consultation (« Demander une consultation ») : un besoin décrit, sans paiement ; le consultant accepte un créneau ou refuse. */
+/** Ce que vise une demande de devis (images du client) : un conseil, un audit, un projet accompagné, une équipe formée, autre chose. */
+export type ObjectifDemande = 'conseil' | 'audit' | 'projet' | 'equipe' | 'autre'
+/** Les résultats attendus d'une demande de devis. */
+export type ResultatDemande = 'diagnostic' | 'recommandations' | 'miseEnOeuvre' | 'formation'
+/** Les moments de la journée préférés (demande de devis). */
+export type MomentJournee = 'matin' | 'apresMidi' | 'soir'
 export type DemandeConsultation = {
   id: string
   reference: string
+  /**
+   * « consultation » (défaut) : un rendez-vous, sur des créneaux choisis dans le calendrier ;
+   * « devis » : un prix détaillé, sur une période souhaitée ; le consultant répond par une proposition de mission.
+   */
+  genre?: 'consultation' | 'devis'
   clientCompteId: string
   clientNom: string
   clientType: TypeClient
   expertId: string
   serviceId?: string
+  /** Domaine de consultation (identifiant de `domainesExpertise`) et type de prestation. */
+  domaine?: string
+  prestation?: PrestationDemande
   objet: string
   besoin: string
   mode: ModeIntervention
-  /** Tranche du budget indicatif (clé de `BUDGETS_DEMANDE`). */
+  /** Tranche du budget indicatif (clé de `BUDGETS_DEMANDE`) ; « négociable » (demande de devis). */
   budget?: string
+  negociable?: boolean
+  /** Durée souhaitée (clé de `DUREES_DEMANDE`). */
+  duree?: string
+  /** Demande de devis : objectif principal, résultats attendus, période souhaitée (jours), moments préférés. */
+  objectif?: ObjectifDemande
+  resultats?: ResultatDemande[]
+  periode?: { du: string; au: string }
+  moments?: MomentJournee[]
   /** Les créneaux souhaités par le client (ISO). */
   creneaux: string[]
+  /** Payée à l'envoi (« Payer maintenant », un service à prix fixe) : remboursée si le consultant refuse. */
+  paiementId?: string
   pieces: PieceConsultant[]
   statut: StatutDemande
   motif?: string
@@ -726,8 +752,9 @@ export type PaiementConsultation = {
   clientCompteId: string
   clientNom: string
   expertId: string
-  /** Un rendez-vous payé, ou une étape d'une mission (`missionId`, `etapeId`). */
+  /** Un rendez-vous payé, une demande payée à l'envoi (`demandeId`), ou une étape d'une mission (`missionId`, `etapeId`). */
   rendezVousId?: string
+  demandeId?: string
   missionId?: string
   etapeId?: string
   libelle: string

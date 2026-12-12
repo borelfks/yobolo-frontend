@@ -579,7 +579,8 @@
       "conseil": "Advice / Diagnosis",
       "audit": "Audit / Review",
       "accompagnement": "Support",
-      "outils": "Setting up tools"
+      "outils": "Setting up tools",
+      "formation": "Training"
     },
     "formats": {
       "formation": "Training course",
@@ -728,7 +729,11 @@
       "devisNonRetenuTitre": "Quote not selected",
       "devisNonRetenuTexte": "{{client}} chose another consultant for “{{titre}}”.",
       "etapeAcompte": "Deposit (50%)",
-      "etapeSolde": "Balance, on delivery"
+      "etapeSolde": "Balance, on delivery",
+      "demandePayeeTexte": "{{client}} requests “{{objet}}” and has already paid {{montant}}: accept a slot to confirm the appointment.",
+      "devisDemandeSeulTitre": "New quote request",
+      "devisDemandeSeulTexte": "{{client}} asks you for a quote: “{{objet}}”. Reply with your proposal.",
+      "refuseeRembourseeTexte": "{{consultant}} cannot follow up on “{{objet}}”: {{motif}} You have been refunded {{montant}}."
     },
     "statutsMission": {
       "proposee": "Proposal to approve",
@@ -767,6 +772,36 @@
       "de200a500": "200,000 to 500,000 FCFA",
       "de500a1000": "500,000 to 1,000,000 FCFA",
       "plus1000": "Over 1,000,000 FCFA"
+    },
+    "genresDemande": {
+      "consultation": "Consultation",
+      "devis": "Quote"
+    },
+    "objectifs": {
+      "conseil": "Get advice or an opinion",
+      "audit": "Carry out an audit or a diagnosis",
+      "projet": "Be supported in a project",
+      "equipe": "Train a team",
+      "autre": "Other"
+    },
+    "resultats": {
+      "diagnostic": "Diagnosis / Current state",
+      "recommandations": "Recommendations / Action plan",
+      "miseEnOeuvre": "Implementation / Support",
+      "formation": "Training / Capacity building"
+    },
+    "moments": {
+      "matin": "Morning (8 am – 12 pm)",
+      "apresMidi": "Afternoon (1 pm – 5 pm)",
+      "soir": "Evening (5 pm – 8 pm)"
+    },
+    "dureesDemande": {
+      "h1": "1 hour",
+      "h2": "2 hours",
+      "demiJournee": "Half a day",
+      "journee": "A full day",
+      "jours": "Several days",
+      "semaines": "Several weeks"
     }
   },
   "publication": {
