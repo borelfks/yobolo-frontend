@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
 import { Eye } from 'lucide-react'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
-import { ApercuProfil, BandeauProfil } from '@/modules/consultation/espace-consultant/components/profil/ApercuProfil'
 import { DocumentsProfil } from '@/modules/consultation/espace-consultant/components/profil/DocumentsProfil'
 import { ExperiencesProfil } from '@/modules/consultation/espace-consultant/components/profil/ExperiencesProfil'
 import { ExpertisesProfil } from '@/modules/consultation/espace-consultant/components/profil/ExpertisesProfil'
@@ -16,13 +15,12 @@ import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
 
-const ONGLETS = ['informations', 'expertises', 'experiences', 'realisations', 'documents'] as const
+const ONGLETS = ['expertises', 'experiences', 'realisations', 'documents'] as const
 
 /**
- * « Mon profil » (image du client) : le bandeau (photo, vérification, note,
- * consultations réalisées, satisfaction, « Disponible pour »), puis six onglets
- * dans l'adresse : Aperçu, Informations, Expertises (vérifiées par YIBOLO),
- * Expériences, Réalisations, Documents (vus par YIBOLO seulement).
+ * « Mon profil » (canevas, page 5) : ce que ses futurs clients lisent sur sa
+ * page publique, en cinq onglets dans l'adresse : Informations, Expertises
+ * (vérifiées par YIBOLO), Expériences, Réalisations, Documents (vus par YIBOLO seulement).
  */
 export function ProfilConsultant() {
   return (
@@ -36,7 +34,7 @@ function Profil() {
   const { t } = useTranslation('consultant', { keyPrefix: 'profil' })
   const { t: tr } = useTranslation('consultant')
   const { tab } = useParams({ strict: false }) as { tab?: string }
-  const onglet = ONGLETS.find((o) => o === tab) ?? 'apercu'
+  const onglet = ONGLETS.find((o) => o === tab) ?? 'infos'
   const moi = useMoiConsultant()
   if (!moi) return <MessagePage type="404" />
   return (
@@ -52,14 +50,12 @@ function Profil() {
             </Lien>
           </Button>
         }
-        milieu={<BandeauProfil moi={moi} />}
         onglets={[
-          { label: t('onglets.apercu'), to: ROUTES.espaceConsultant.profil() },
-          ...ONGLETS.map((o) => ({ label: t(`onglets.${o === 'informations' ? 'infos' : o}`), to: ROUTES.espaceConsultant.profil(o) })),
+          { label: t('onglets.infos'), to: ROUTES.espaceConsultant.profil() },
+          ...ONGLETS.map((o) => ({ label: t(`onglets.${o}`), to: ROUTES.espaceConsultant.profil(o) })),
         ]}
       />
-      {onglet === 'apercu' && <ApercuProfil moi={moi} />}
-      {onglet === 'informations' && <InfosProfil key={moi.id} moi={moi} />}
+      {onglet === 'infos' && <InfosProfil key={moi.id} moi={moi} />}
       {onglet === 'expertises' && <ExpertisesProfil expertId={moi.id} />}
       {onglet === 'experiences' && <ExperiencesProfil expertId={moi.id} />}
       {onglet === 'realisations' && <RealisationsProfil expertId={moi.id} />}

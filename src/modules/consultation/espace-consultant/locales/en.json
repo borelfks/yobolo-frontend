@@ -93,8 +93,7 @@
       "expertises": "Expertise",
       "experiences": "Experience",
       "realisations": "Achievements",
-      "documents": "Documents",
-      "apercu": "Overview"
+      "documents": "Documents"
     },
     "infos": {
       "photo": "Profile photo",
@@ -253,59 +252,6 @@
       "enAttente": "Being checked",
       "validee": "Checked by YIBOLO",
       "refusee": "Declined"
-    },
-    "bandeau": {
-      "note_one": "{{note}}/5 ({{count}} review)",
-      "note_other": "{{note}}/5 ({{count}} reviews)",
-      "sansAvis": "No reviews yet",
-      "realisees_one": "{{count}} consultation completed",
-      "realisees_other": "{{count}} consultations completed",
-      "satisfaction": "Satisfaction rate: {{pct}}%",
-      "disponiblePour": "Available for:",
-      "modifier": "Edit profile",
-      "pour": {
-        "enLigne": "Online consultation",
-        "presentiel": "In-person consultation",
-        "surSite": "On-site work",
-        "formations": "Seminars and conferences"
-      }
-    },
-    "apercu": {
-      "apropos": "About me",
-      "aproposVide": "Introduce yourself in a few lines: clients read it first.",
-      "modifier": "Edit",
-      "domaines_one": "Area of expertise ({{count}})",
-      "domaines_other": "Areas of expertise ({{count}})",
-      "chiffres": {
-        "titre": "Key figures",
-        "consultations": "Consultations",
-        "services": "Active services",
-        "satisfaction": "Satisfaction"
-      },
-      "services": "My top services",
-      "servicesVide": "No services online yet.",
-      "voirTous": "See all",
-      "experience": "Professional experience",
-      "experienceVide": "Add your career: it shows on your public page.",
-      "voirDetail": "See details",
-      "aujourdhui": "Today",
-      "verification": {
-        "titre": "Verification and credibility",
-        "identite": "Identity verified",
-        "diplomes": "Diplomas verified",
-        "certifications": "Certifications approved",
-        "experience": "Experience confirmed",
-        "complet": "Profile complete",
-        "completude": "Profile completed"
-      },
-      "avis": {
-        "titre_one": "Client review ({{count}})",
-        "titre_other": "Client reviews ({{count}})",
-        "voir": "See all reviews",
-        "vide": "No reviews yet.",
-        "etoiles_one": "{{count}} star",
-        "etoiles_other": "{{count}} stars"
-      }
     }
   },
   "expertise": {
