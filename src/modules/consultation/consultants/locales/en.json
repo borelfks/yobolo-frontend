@@ -697,6 +697,8 @@
       "texte_one": "Send the same request to this consultant and others: each replies with a quote, you choose.",
       "texte_other": "Send the same request to these {{count}} consultants: each replies with a quote, you choose.",
       "bouton": "Request competing quotes"
-    }
+    },
+    "telecharger": "Download the comparison (PDF)",
+    "etabliLe": "Comparison made on YIBOLO on {{date}}."
   }
 }

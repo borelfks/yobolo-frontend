@@ -697,6 +697,8 @@
       "texte_one": "Envoyez la même demande à ce consultant et à d’autres : chacun répond par un devis, vous choisissez.",
       "texte_other": "Envoyez la même demande à ces {{count}} consultants : chacun répond par un devis, vous choisissez.",
       "bouton": "Demander un devis comparatif"
-    }
+    },
+    "telecharger": "Télécharger le comparatif (PDF)",
+    "etabliLe": "Comparatif établi sur YIBOLO le {{date}}."
   }
 }
