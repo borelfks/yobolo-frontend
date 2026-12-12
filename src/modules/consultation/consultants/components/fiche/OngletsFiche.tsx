@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { Award, BadgeCheck, Briefcase, CalendarCheck, CircleCheck, GraduationCap, Languages, MessageSquareText, Scale, Trophy } from 'lucide-react'
+import { Award, BadgeCheck, Briefcase, CalendarCheck, CircleCheck, GraduationCap, MessageSquareText, Scale, Trophy } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
@@ -38,9 +38,9 @@ function Vide({ texte }: { texte: string }) {
 
 /**
  * Onglet « Profil » (image du client « Profil du consultant ») : à propos et
- * domaines d'expertise, avec à côté sa formation, ses certifications et ses
- * langues ; puis ses disponibilités et ses tarifs côte à côte ; enfin ses
- * expertises vérifiées par YIBOLO.
+ * domaines d'expertise, puis sa formation et ses certifications (les langues
+ * sont déjà dans l'en-tête et « En bref ») ; ses disponibilités et ses tarifs
+ * côte à côte ; enfin ses expertises vérifiées par YIBOLO.
  */
 export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; apercu?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
@@ -53,7 +53,6 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
     { cle: 'formation', icone: GraduationCap, lignes: (c.diplomes ?? []).map((d) => ({ intitule: d.intitule, detail: [d.organisme, d.annee].filter(Boolean).join(' · ') })) },
     { cle: 'certifications', icone: Award, lignes: documents.map((d) => ({ intitule: d.intitule, detail: [d.organisme, d.annee].filter(Boolean).join(' · ') })) },
   ].filter((f) => f.lignes.length > 0)
-  const langues = c.langues ?? []
   const enTete = (Icone: typeof Award, titre: string, nombre: number) => (
     <dt className="flex items-center gap-2">
       <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
@@ -84,8 +83,8 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
             </ul>
           </div>
         </div>
-        {(titres.length > 0 || langues.length > 0) && (
-          <dl className="grid gap-5 border-t border-border pt-4 md:grid-cols-3">
+        {titres.length > 0 && (
+          <dl className="grid gap-5 border-t border-border pt-4 md:grid-cols-2">
             {titres.map((f) => (
               <div key={f.cle} className="flex min-w-0 flex-col gap-2.5">
                 {enTete(f.icone, t(`enBrefFaits.${f.cle as 'formation'}`), f.lignes.length)}
@@ -104,18 +103,6 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
                 ))}
               </div>
             ))}
-            {langues.length > 0 && (
-              <div className="flex min-w-0 flex-col gap-2.5">
-                {enTete(Languages, t('enBrefFaits.langues'), langues.length)}
-                <dd className="flex flex-wrap gap-1.5">
-                  {langues.map((l) => (
-                    <Badge key={l} variant="blue">
-                      {l}
-                    </Badge>
-                  ))}
-                </dd>
-              </div>
-            )}
           </dl>
         )}
       </Carte>

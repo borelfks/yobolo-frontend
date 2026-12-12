@@ -150,8 +150,7 @@
     "tousServices_other": "See the {{count}} services",
     "enBrefFaits": {
       "formation": "Education",
-      "certifications": "Certifications",
-      "langues": "Languages"
+      "certifications": "Certifications"
     },
     "dispos": {
       "titre": "Availability",
