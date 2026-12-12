@@ -165,7 +165,8 @@
       "realisees_other": "{{count}} missions réalisées",
       "satisfaits": "{{pct}} % de clients satisfaits",
       "delai": "Délai moyen de réponse : {{delai}}"
-    }
+    },
+    "certifieeYibolo": "Vérifiée par YIBOLO"
   },
   "creneau": {
     "aucun": "Aucun créneau libre dans les 3 prochaines semaines. Faites une demande de consultation : le consultant vous proposera une date.",

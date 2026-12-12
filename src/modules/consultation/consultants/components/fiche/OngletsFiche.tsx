@@ -49,14 +49,23 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
   const documents = useCollection('documentsConsultant').filter((d) => d.expertId === c.id && d.statut === 'Validée')
   const domaines = useCollection('domainesExpertise')
   // Les diplômes de l'inscription ; les certifications et agréments ajoutés depuis, vérifiés par YIBOLO.
-  const faits = [
-    { cle: 'formation', icone: GraduationCap, lignes: (c.diplomes ?? []).map((d) => d.intitule) },
-    { cle: 'certifications', icone: Award, lignes: documents.map((d) => d.intitule) },
-    { cle: 'langues', icone: Languages, lignes: c.langues ?? [] },
+  const titres = [
+    { cle: 'formation', icone: GraduationCap, lignes: (c.diplomes ?? []).map((d) => ({ intitule: d.intitule, detail: [d.organisme, d.annee].filter(Boolean).join(' · ') })) },
+    { cle: 'certifications', icone: Award, lignes: documents.map((d) => ({ intitule: d.intitule, detail: [d.organisme, d.annee].filter(Boolean).join(' · ') })) },
   ].filter((f) => f.lignes.length > 0)
+  const langues = c.langues ?? []
+  const enTete = (Icone: typeof Award, titre: string, nombre: number) => (
+    <dt className="flex items-center gap-2">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
+        <Icone className="size-4" aria-hidden />
+      </span>
+      <b className="text-sm text-foreground">{titre}</b>
+      <Badge variant="gray">{nombre}</Badge>
+    </dt>
+  )
   return (
     <>
-      <Carte className="gap-4 p-5 md:flex-row md:gap-6">
+      <Carte className="gap-4 p-5">
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           {c.apropos && (
             <div className="flex flex-col gap-2">
@@ -75,21 +84,38 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
             </ul>
           </div>
         </div>
-        {faits.length > 0 && (
-          <dl className="flex shrink-0 flex-col gap-3.5 border-border max-md:border-t max-md:pt-4 md:w-60 md:border-l md:pl-6">
-            {faits.map((f) => (
-              <div key={f.cle} className="flex gap-2.5">
-                <f.icone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-                <div className="flex min-w-0 flex-col">
-                  <dt className="text-sm font-bold text-foreground">{t(`enBrefFaits.${f.cle as 'formation'}`)}</dt>
-                  {f.lignes.map((l) => (
-                    <dd key={l} className="text-meta break-words text-muted-foreground">
-                      {l}
-                    </dd>
-                  ))}
-                </div>
+        {(titres.length > 0 || langues.length > 0) && (
+          <dl className="grid gap-5 border-t border-border pt-4 md:grid-cols-3">
+            {titres.map((f) => (
+              <div key={f.cle} className="flex min-w-0 flex-col gap-2.5">
+                {enTete(f.icone, t(`enBrefFaits.${f.cle as 'formation'}`), f.lignes.length)}
+                {f.lignes.map((l) => (
+                  <dd key={l.intitule} className="flex items-start gap-2 rounded-md border border-border bg-background px-3 py-2">
+                    {f.cle === 'certifications' ? (
+                      <BadgeCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label={t('certifieeYibolo')} />
+                    ) : (
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                    )}
+                    <span className="flex min-w-0 flex-col">
+                      <span className="text-sm leading-snug font-semibold break-words text-foreground">{l.intitule}</span>
+                      {l.detail && <span className="text-xs break-words text-muted-foreground">{l.detail}</span>}
+                    </span>
+                  </dd>
+                ))}
               </div>
             ))}
+            {langues.length > 0 && (
+              <div className="flex min-w-0 flex-col gap-2.5">
+                {enTete(Languages, t('enBrefFaits.langues'), langues.length)}
+                <dd className="flex flex-wrap gap-1.5">
+                  {langues.map((l) => (
+                    <Badge key={l} variant="blue">
+                      {l}
+                    </Badge>
+                  ))}
+                </dd>
+              </div>
+            )}
           </dl>
         )}
       </Carte>
