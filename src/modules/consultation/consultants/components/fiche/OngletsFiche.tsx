@@ -49,11 +49,11 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
   const documents = useCollection('documentsConsultant').filter((d) => d.expertId === c.id && d.statut === 'Validée')
   const domaines = useCollection('domainesExpertise')
   // Les diplômes de l'inscription ; les certifications et agréments ajoutés depuis, vérifiés par YIBOLO.
-  const titres = [
-    { cle: 'formation', icone: GraduationCap, lignes: (c.diplomes ?? []).map((d) => ({ intitule: d.intitule, detail: [d.organisme, d.annee].filter(Boolean).join(' · ') })) },
-    { cle: 'certifications', icone: Award, lignes: documents.map((d) => ({ intitule: d.intitule, detail: [d.organisme, d.annee].filter(Boolean).join(' · ') })) },
+  const faits = [
+    { cle: 'formation', icone: GraduationCap, lignes: (c.diplomes ?? []).map((d) => d.intitule) },
+    { cle: 'certifications', icone: Award, lignes: documents.map((d) => d.intitule) },
+    { cle: 'langues', icone: Languages, lignes: c.langues ?? [] },
   ].filter((f) => f.lignes.length > 0)
-  const langues = c.langues ?? []
   return (
     <>
       <Carte className="gap-4 p-5 md:flex-row md:gap-6">
@@ -75,44 +75,21 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
             </ul>
           </div>
         </div>
-        {(titres.length > 0 || langues.length > 0) && (
-          <dl className="flex shrink-0 flex-col divide-y divide-border border-border max-md:border-t md:w-72 md:border-l md:pl-6">
-            {titres.map((f) => (
-              <div key={f.cle} className="flex flex-col gap-2 py-3 first:pt-0 max-md:first:pt-4">
-                <dt className="flex items-center gap-2 text-sm font-bold text-foreground">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
-                    <f.icone className="size-4" aria-hidden />
-                  </span>
-                  {t(`enBrefFaits.${f.cle as 'formation'}`)}
-                </dt>
-                {f.lignes.map((l) => (
-                  <dd key={l.intitule} className="flex gap-2 pl-9">
-                    {f.cle === 'certifications' && <BadgeCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label={t('certifieeYibolo')} />}
-                    <span className="flex min-w-0 flex-col">
-                      <span className="text-sm leading-snug font-semibold break-words text-foreground-soft">{l.intitule}</span>
-                      {l.detail && <span className="text-xs break-words text-muted-foreground">{l.detail}</span>}
-                    </span>
-                  </dd>
-                ))}
+        {faits.length > 0 && (
+          <dl className="flex shrink-0 flex-col gap-3.5 border-border max-md:border-t max-md:pt-4 md:w-60 md:border-l md:pl-6">
+            {faits.map((f) => (
+              <div key={f.cle} className="flex gap-2.5">
+                <f.icone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                <div className="flex min-w-0 flex-col">
+                  <dt className="text-sm font-bold text-foreground">{t(`enBrefFaits.${f.cle as 'formation'}`)}</dt>
+                  {f.lignes.map((l) => (
+                    <dd key={l} className="text-meta break-words text-muted-foreground">
+                      {l}
+                    </dd>
+                  ))}
+                </div>
               </div>
             ))}
-            {langues.length > 0 && (
-              <div className="flex flex-col gap-2 py-3 last:pb-0">
-                <dt className="flex items-center gap-2 text-sm font-bold text-foreground">
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
-                    <Languages className="size-4" aria-hidden />
-                  </span>
-                  {t('enBrefFaits.langues')}
-                </dt>
-                <dd className="flex flex-wrap gap-1.5 pl-9">
-                  {langues.map((l) => (
-                    <Badge key={l} variant="gray">
-                      {l}
-                    </Badge>
-                  ))}
-                </dd>
-              </div>
-            )}
           </dl>
         )}
       </Carte>
