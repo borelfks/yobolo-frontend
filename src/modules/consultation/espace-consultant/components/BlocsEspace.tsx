@@ -22,9 +22,9 @@ export function BandeauVerification({ moi }: { moi: Expert }) {
 }
 
 /** L'en-tête d'une page de l'espace du consultant : le fil (« Mon espace › … »), le titre, les actions, les onglets. */
-export function EnteteEspace({ titre, sousTitre, miettes, actions, onglets }: { titre: string; sousTitre: string; miettes?: { label: string; to?: string }[]; actions?: ReactNode; onglets?: { label: string; to: string }[] }) {
+export function EnteteEspace({ titre, sousTitre, miettes, actions, onglets, milieu }: { titre: string; sousTitre: string; miettes?: { label: string; to?: string }[]; actions?: ReactNode; onglets?: { label: string; to: string }[]; milieu?: ReactNode }) {
   const { t } = useTranslation('consultant')
-  return <EntetePro racine={{ label: t('fil'), to: ROUTES.espaceConsultant.root }} miettes={miettes ?? [{ label: titre }]} titre={titre} sousTitre={sousTitre} actions={actions} onglets={onglets} />
+  return <EntetePro racine={{ label: t('fil'), to: ROUTES.espaceConsultant.root }} miettes={miettes ?? [{ label: titre }]} titre={titre} sousTitre={sousTitre} actions={actions} onglets={onglets} milieu={milieu} />
 }
 
 /** Confirmer le retrait d'un élément (expertise, expérience, réalisation, service) : on ne peut pas le défaire. */

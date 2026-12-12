@@ -1,3 +1,4 @@
 [
-
+  {"id":"doc-tc-ifrs","expertId":"expert-tchana","type":"diplome","intitule":"Certificat IFRS (normes comptables internationales)","organisme":"ACCA","annee":"2019","fichier":{"nom":"Certificat-IFRS.pdf"},"statut":"Validée","le":"J-30 10:00"},
+  {"id":"doc-tc-onecca","expertId":"expert-tchana","type":"agrement","intitule":"Inscription au tableau de l’Ordre des experts-comptables","organisme":"ONECCA","annee":"2012","fichier":{"nom":"Attestation-ONECCA.pdf"},"statut":"Validée","le":"J-30 10:05"}
 ]

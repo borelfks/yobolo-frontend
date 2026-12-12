@@ -93,7 +93,8 @@
       "expertises": "Expertises",
       "experiences": "Expériences",
       "realisations": "Réalisations",
-      "documents": "Documents"
+      "documents": "Documents",
+      "apercu": "Aperçu"
     },
     "infos": {
       "photo": "Photo de profil",
@@ -252,6 +253,59 @@
       "enAttente": "En cours de vérification",
       "validee": "Vérifié par YIBOLO",
       "refusee": "Refusé"
+    },
+    "bandeau": {
+      "note_one": "{{note}}/5 ({{count}} avis)",
+      "note_other": "{{note}}/5 ({{count}} avis)",
+      "sansAvis": "Pas encore d’avis",
+      "realisees_one": "{{count}} consultation réalisée",
+      "realisees_other": "{{count}} consultations réalisées",
+      "satisfaction": "Taux de satisfaction : {{pct}} %",
+      "disponiblePour": "Disponible pour :",
+      "modifier": "Modifier le profil",
+      "pour": {
+        "enLigne": "Consultation en ligne",
+        "presentiel": "Consultation en présentiel",
+        "surSite": "Intervention sur site",
+        "formations": "Séminaires et conférences"
+      }
+    },
+    "apercu": {
+      "apropos": "À propos de moi",
+      "aproposVide": "Présentez-vous en quelques lignes : vos clients le lisent en premier.",
+      "modifier": "Modifier",
+      "domaines_one": "Domaine d’expertise ({{count}})",
+      "domaines_other": "Domaines d’expertise ({{count}})",
+      "chiffres": {
+        "titre": "Chiffres clés de mon activité",
+        "consultations": "Consultations",
+        "services": "Services actifs",
+        "satisfaction": "Satisfaction"
+      },
+      "services": "Mes services phares",
+      "servicesVide": "Aucun service en ligne pour l’instant.",
+      "voirTous": "Voir tous",
+      "experience": "Expérience professionnelle",
+      "experienceVide": "Ajoutez votre parcours : il paraît sur votre page publique.",
+      "voirDetail": "Voir le détail",
+      "aujourdhui": "Aujourd’hui",
+      "verification": {
+        "titre": "Vérification et crédibilité",
+        "identite": "Identité vérifiée",
+        "diplomes": "Diplômes vérifiés",
+        "certifications": "Certifications validées",
+        "experience": "Expérience confirmée",
+        "complet": "Profil complet",
+        "completude": "Profil complété"
+      },
+      "avis": {
+        "titre_one": "Avis client ({{count}})",
+        "titre_other": "Avis clients ({{count}})",
+        "voir": "Voir tous les avis",
+        "vide": "Pas encore d’avis.",
+        "etoiles_one": "{{count}} étoile",
+        "etoiles_other": "{{count}} étoiles"
+      }
     }
   },
   "expertise": {

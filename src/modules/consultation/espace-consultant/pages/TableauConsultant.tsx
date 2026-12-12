@@ -6,6 +6,7 @@ import { useCollection } from '@/data'
 import { useVisibles } from '@/data/hooks'
 import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { BandeauVerification } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
+import { useCompletude } from '@/modules/consultation/espace-consultant/hooks/useCompletude'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
 import { BadgeMission } from '@/shared/blocs/BadgesConsultation'
@@ -40,7 +41,6 @@ function Tableau() {
   const moi = useMoiConsultant()
   const services = useVisibles('servicesConsultant').filter((s) => s.expertId === moi?.id)
   const expertises = useCollection('expertisesConsultant').filter((e) => e.expertId === moi?.id)
-  const experiences = useCollection('experiencesConsultant').filter((e) => e.expertId === moi?.id)
   const documents = useCollection('documentsConsultant').filter((d) => d.expertId === moi?.id)
   const dispo = useCollection('disponibilitesConsultant').find((d) => d.id === moi?.id)
   const avis = useVisibles('avisConsultants').filter((a) => a.expertId === moi?.id)
@@ -54,12 +54,11 @@ function Tableau() {
     .toSorted((a, b) => b.le.localeCompare(a.le))
   const paiements = useCollection('paiementsConsultation').filter((p) => p.expertId === moi?.id)
   const retraits = useCollection('retraits').filter((r) => r.expertId === moi?.id)
+  const completude = useCompletude(moi)
   // Le mois en cours, fixé à l'ouverture de la page.
   const [maintenant] = useState(() => new Date())
   if (!moi) return <MessagePage type="404" />
 
-  const enLigne = services.filter((s) => s.actif)
-  const verifiees = expertises.filter((e) => e.statut === 'Validée')
   const enAttente = expertises.filter((e) => e.statut === 'En attente')
   const refusees = expertises.filter((e) => e.statut === 'Refusée')
   const docsEnAttente = documents.filter((d) => d.statut === 'En attente')
@@ -93,16 +92,7 @@ function Tableau() {
   if (enAttente.length) taches.push({ id: 'expertises', icone: BadgeCheck, ton: 'violet', titre: t('aFaire.expertise', { count: enAttente.length }), texte: t('aFaire.expertiseTexte'), action: t('aFaire.voir'), to: ROUTES.espaceConsultant.profil('expertises') })
   if (docsEnAttente.length) taches.push({ id: 'documents', icone: FileCheck2, ton: 'violet', titre: t('aFaire.document', { count: docsEnAttente.length }), texte: t('aFaire.documentTexte'), action: t('aFaire.voir'), to: ROUTES.espaceConsultant.profil('documents') })
 
-  const etapes = [
-    { id: 'photo', faite: !!moi.photo, vers: ROUTES.espaceConsultant.profil() },
-    { id: 'apropos', faite: !!moi.apropos, vers: ROUTES.espaceConsultant.profil() },
-    { id: 'expertise', faite: verifiees.length > 0, vers: ROUTES.espaceConsultant.nouvelleExpertise },
-    { id: 'experience', faite: experiences.length > 0, vers: ROUTES.espaceConsultant.profil('experiences') },
-    { id: 'service', faite: enLigne.length > 0, vers: ROUTES.espaceConsultant.nouveauService() },
-    { id: 'disponibilites', faite: !!dispo, vers: ROUTES.espaceConsultant.disponibilites },
-  ] as const
-  const restantes = etapes.filter((e) => !e.faite)
-  const prochaine = restantes[0]
+  const { etapes, restantes, prochaine, pct } = completude
 
   return (
     <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-6">
@@ -168,7 +158,7 @@ function Tableau() {
         </CartePro>
         <CarteCompletude
           texte={t('completude.texte')}
-          completude={Math.round(((etapes.length - restantes.length) / etapes.length) * 100)}
+          completude={pct}
           etapes={etapes.map((e) => ({ id: e.id, nom: t(`completude.${e.id}`), faite: e.faite }))}
           prochaine={prochaine ? t(`completude.${prochaine.id}`) : undefined}
           restantes={restantes.length}

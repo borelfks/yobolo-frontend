@@ -67,7 +67,7 @@ export type OngletPro = { label: string; to: string; end?: boolean }
  * titre, sous-titre, boutons, puis les onglets soulignés (dans l'adresse).
  * `haut` : ce qui se pose au-dessus (bannière et logo du profil).
  */
-export function EntetePro({ miettes, titre, sousTitre, actions, onglets, haut, racine }: { miettes: Miette[]; titre: string; sousTitre: string; actions?: ReactNode; onglets?: OngletPro[]; haut?: ReactNode; /** Le début du fil (par défaut « Espace pro »). */ racine?: Miette }) {
+export function EntetePro({ miettes, titre, sousTitre, actions, onglets, haut, milieu, racine }: { miettes: Miette[]; titre: string; sousTitre: string; actions?: ReactNode; onglets?: OngletPro[]; haut?: ReactNode; /** Un bloc entre le titre et les onglets (le bandeau de « Mon profil » d'un consultant). */ milieu?: ReactNode; /** Le début du fil (par défaut « Espace pro »). */ racine?: Miette }) {
   const { t } = useTranslation()
   const fil: Miette[] = [racine ?? { label: t('espacePro.fil'), to: ROUTES.pro.root }, ...miettes]
   return (
@@ -99,6 +99,7 @@ export function EntetePro({ miettes, titre, sousTitre, actions, onglets, haut, r
           </div>
           {actions && <div className="flex flex-wrap gap-2 max-lg:w-full max-lg:*:w-full">{actions}</div>}
         </div>
+        {milieu}
         {onglets && (
           <nav aria-label={t('espacePro.onglets')} className="mt-1 flex flex-wrap gap-x-[18px] border-t border-border lg:gap-x-6">
             {onglets.map((o) => (
