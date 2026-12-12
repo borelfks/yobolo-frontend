@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { BadgeCheck, Briefcase, CalendarCheck, CircleCheck, MessageSquareText, Scale, Trophy } from 'lucide-react'
+import { Award, BadgeCheck, Briefcase, CalendarCheck, CircleCheck, GraduationCap, Languages, MessageSquareText, Scale, Trophy } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
+import { useDelaiLisible, useIndicateurs } from '@/modules/consultation/consultants/hooks/useIndicateurs'
+import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { PublicationDuFil } from '@/modules/communaute/accueil/components/PublicationDuFil'
 import { ligneExpert } from '@/modules/communaute/accueil/accueilFil'
 import { ArticleAvis, AucunAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
@@ -12,6 +14,7 @@ import { RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
 import { Carte, Fait, TitreCarte } from '@/shared/blocs/Fiche'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
+import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import { creneauxLibres, dateEtHeure, reservable } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
@@ -33,30 +36,67 @@ function Vide({ texte }: { texte: string }) {
   )
 }
 
-/** Onglet « Profil » : à propos, domaines d'expertise, expertises vérifiées par YIBOLO (niveau, années, compétences). */
-export function OngletProfil({ c }: { c: ConsultantResume }) {
+/**
+ * Onglet « Profil » (image du client « Profil du consultant ») : à propos et
+ * domaines d'expertise, avec à côté sa formation, ses certifications et ses
+ * langues ; puis ses disponibilités et ses tarifs côte à côte ; enfin ses
+ * expertises vérifiées par YIBOLO.
+ */
+export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; apercu?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
   const { t: tc } = useTranslation()
   const expertises = useCollection('expertisesConsultant').filter((e) => e.expertId === c.id && e.statut === 'Validée')
+  const documents = useCollection('documentsConsultant').filter((d) => d.expertId === c.id && d.statut === 'Validée')
   const domaines = useCollection('domainesExpertise')
+  // Les diplômes de l'inscription ; les certifications et agréments ajoutés depuis, vérifiés par YIBOLO.
+  const faits = [
+    { cle: 'formation', icone: GraduationCap, lignes: (c.diplomes ?? []).map((d) => d.intitule) },
+    { cle: 'certifications', icone: Award, lignes: documents.map((d) => d.intitule) },
+    { cle: 'langues', icone: Languages, lignes: c.langues ?? [] },
+  ].filter((f) => f.lignes.length > 0)
   return (
     <>
-      {c.apropos && (
-        <Carte className="gap-2 p-5">
-          <TitreCarte>{t('apropos')}</TitreCarte>
-          <p className="text-sm break-words whitespace-pre-line text-foreground-soft">{c.apropos}</p>
-        </Carte>
-      )}
-      <Carte className="gap-3 p-5">
-        <TitreCarte>{t('domaines')}</TitreCarte>
-        <ul className="flex flex-wrap gap-1.5">
-          {c.domainesNoms.map((d) => (
-            <li key={d}>
-              <Badge variant="gray">{d}</Badge>
-            </li>
-          ))}
-        </ul>
+      <Carte className="gap-4 p-5 md:flex-row md:gap-6">
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          {c.apropos && (
+            <div className="flex flex-col gap-2">
+              <TitreCarte>{t('apropos')}</TitreCarte>
+              <p className="text-sm break-words whitespace-pre-line text-foreground-soft">{c.apropos}</p>
+            </div>
+          )}
+          <div className="flex flex-col gap-2.5">
+            <TitreCarte>{t('domaines')}</TitreCarte>
+            <ul className="flex flex-wrap gap-1.5">
+              {c.domainesNoms.map((d) => (
+                <li key={d}>
+                  <Badge variant="gray">{d}</Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        {faits.length > 0 && (
+          <dl className="flex shrink-0 flex-col gap-3.5 border-border max-md:border-t max-md:pt-4 md:w-60 md:border-l md:pl-6">
+            {faits.map((f) => (
+              <div key={f.cle} className="flex gap-2.5">
+                <f.icone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                <div className="flex min-w-0 flex-col">
+                  <dt className="text-sm font-bold text-foreground">{t(`enBrefFaits.${f.cle as 'formation'}`)}</dt>
+                  {f.lignes.map((l) => (
+                    <dd key={l} className="text-meta break-words text-muted-foreground">
+                      {l}
+                    </dd>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </dl>
+        )}
       </Carte>
+      <div className="grid gap-2 sm:gap-3 md:grid-cols-2">
+        <Disponibilites c={c} apercu={apercu} />
+        <TarifsEnBref c={c} />
+      </div>
       {expertises.length > 0 && (
         <Carte className="gap-1 p-5">
           <TitreCarte>{t('expertises')}</TitreCarte>
@@ -83,6 +123,96 @@ export function OngletProfil({ c }: { c: ConsultantResume }) {
         </Carte>
       )}
     </>
+  )
+}
+
+/** Les tarifs en bref : trois services et leur prix, puis « Voir tous les services ». */
+function TarifsEnBref({ c }: { c: ConsultantResume }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const { prix } = useTextesService()
+  if (c.services.length === 0) return null
+  const ordre = (s: ServiceConsultant) => TYPES_SERVICE.indexOf(s.type)
+  const services = c.services.toSorted((a, b) => ordre(a) - ordre(b) || (a.tarif ?? Infinity) - (b.tarif ?? Infinity))
+  return (
+    <Carte className="gap-2 p-5">
+      <TitreCarte>{t('tarifs')}</TitreCarte>
+      <ul>
+        {services.slice(0, 3).map((s) => (
+          <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-t border-border py-2 text-sm first:border-t-0">
+            <span className="min-w-0 break-words text-foreground-soft">{s.titre}</span>
+            <b className="shrink-0 text-foreground">{prix(s)}</b>
+          </li>
+        ))}
+      </ul>
+      {c.services.length > 3 && (
+        <Button asChild variant="link" size="sm" className="self-start px-0">
+          <Lien to={ROUTES.consultant(c.id, 'services')}>{t('tousServices', { count: c.services.length })}</Lien>
+        </Button>
+      )}
+    </Carte>
+  )
+}
+
+/** Les disponibilités : les prochains jours ouverts (puces), et les créneaux libres du jour choisi (disponibilités moins rendez-vous). */
+function Disponibilites({ c, apercu }: { c: ConsultantResume; apercu: boolean }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche.dispos' })
+  const dispo = useCollection('disponibilitesConsultant').find((d) => d.id === c.id)
+  const rendezVous = useCollection('rendezVous').filter((r) => r.expertId === c.id)
+  const [maintenant] = useState(() => new Date())
+  const [choisi, setChoisi] = useState(0)
+  const jours = creneauxLibres(dispo, rendezVous, 60, maintenant).slice(0, 5)
+  if (jours.length === 0) return null
+  const jour = jours[Math.min(choisi, jours.length - 1)]
+  return (
+    <Carte className="gap-3 p-5">
+      <TitreCarte>{t('titre')}</TitreCarte>
+      <ToggleGroup type="single" variant="outline" value={String(choisi)} onValueChange={(v) => v && setChoisi(Number(v))} aria-label={t('jours')} className="flex flex-wrap justify-start gap-1.5">
+        {jours.map((j, i) => (
+          <ToggleGroupItem key={j.jour.toISOString()} value={String(i)} className="h-auto flex-col gap-0 px-2.5 py-1.5 text-xs">
+            <b className="first-letter:uppercase">{formaterDate(j.jour, 'jourSemaine').slice(0, 3)}</b>
+            <span>{formaterDate(j.jour, 'jourMois')}</span>
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <span className="text-meta text-muted-foreground">{t('creneaux')}</span>
+      <ul className="flex flex-wrap gap-1.5">
+        {jour.heures.slice(0, 6).map((h) => (
+          <li key={h.toISOString()}>
+            <Badge variant="gray">{formaterDate(h, 'heure')}</Badge>
+          </li>
+        ))}
+      </ul>
+      {!apercu && c.services.some(reservable) && (
+        <Button asChild variant="link" size="sm" className="self-start px-0">
+          <Lien to={ROUTES.reserver(c.id)}>{t('reserver')}</Lien>
+        </Button>
+      )}
+    </Carte>
+  )
+}
+
+/** Les indicateurs de performance (image du client) : missions réalisées, clients satisfaits, délai moyen de réponse. Un chiffre inconnu ne s'affiche pas. */
+function IndicateursPerformance({ expertId }: { expertId: string }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche.indicateurs' })
+  const ind = useIndicateurs(expertId)
+  const delai = useDelaiLisible()
+  const lignes = [
+    t('realisees', { count: ind.realisees }),
+    ind.satisfaits !== undefined && t('satisfaits', { pct: num(ind.satisfaits) }),
+    ind.delaiReponse !== undefined && t('delai', { delai: delai(ind.delaiReponse) }),
+  ].filter((l): l is string => !!l)
+  return (
+    <Carte className="gap-2 p-4">
+      <TitreCarte className="text-base">{t('titre')}</TitreCarte>
+      <ul className="flex flex-col gap-2">
+        {lignes.map((l) => (
+          <li key={l} className="flex items-start gap-2 text-sm text-foreground-soft">
+            <CircleCheck className="mt-0.5 size-4 shrink-0 fill-success text-card" aria-hidden />
+            {l}
+          </li>
+        ))}
+      </ul>
+    </Carte>
   )
 }
 
@@ -309,6 +439,7 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
         <Fait libelle={t('ville')} valeur={c.ville} />
         {c.nbAvis > 0 && <Fait libelle={t('onglets.avis', { n: c.nbAvis })} valeur={`★ ${num(Math.round(c.note * 10) / 10)}`} />}
       </Carte>
+      <IndicateursPerformance expertId={c.id} />
     </>
   )
 }

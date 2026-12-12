@@ -113,7 +113,7 @@ function Fiche() {
         onglets={onglets}
       />
       <GrilleFiche aside={<ColonneConsultant c={c} apercu={apercu} />}>
-        {onglet === 'profil' && <OngletProfil c={c} />}
+        {onglet === 'profil' && <OngletProfil c={c} apercu={apercu} />}
         {onglet === 'services' && <OngletServices c={c} apercu={apercu} />}
         {onglet === 'experience' && <OngletExperience c={c} />}
         {onglet === 'realisations' && <OngletRealisations c={c} />}

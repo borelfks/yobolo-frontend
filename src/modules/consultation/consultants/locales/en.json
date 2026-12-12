@@ -144,7 +144,28 @@
       "forfait": "Book",
       "reserver": "Book"
     },
-    "comparer": "Compare with other consultants"
+    "comparer": "Compare with other consultants",
+    "tarifs": "Prices",
+    "tousServices_one": "See the service",
+    "tousServices_other": "See the {{count}} services",
+    "enBrefFaits": {
+      "formation": "Education",
+      "certifications": "Certifications",
+      "langues": "Languages"
+    },
+    "dispos": {
+      "titre": "Availability",
+      "jours": "Available days",
+      "creneaux": "Available slots",
+      "reserver": "Book a slot"
+    },
+    "indicateurs": {
+      "titre": "Performance indicators",
+      "realisees_one": "{{count}} assignment completed",
+      "realisees_other": "{{count}} assignments completed",
+      "satisfaits": "{{pct}}% satisfied clients",
+      "delai": "Average response time: {{delai}}"
+    }
   },
   "creneau": {
     "aucun": "No free slot in the next 3 weeks. Send a consultation request: the consultant will suggest a date.",

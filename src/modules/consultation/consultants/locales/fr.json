@@ -144,7 +144,28 @@
       "forfait": "Réserver",
       "reserver": "Réserver"
     },
-    "comparer": "Comparer avec d’autres consultants"
+    "comparer": "Comparer avec d’autres consultants",
+    "tarifs": "Tarifs",
+    "tousServices_one": "Voir le service",
+    "tousServices_other": "Voir les {{count}} services",
+    "enBrefFaits": {
+      "formation": "Formation",
+      "certifications": "Certifications",
+      "langues": "Langues"
+    },
+    "dispos": {
+      "titre": "Disponibilités",
+      "jours": "Jours disponibles",
+      "creneaux": "Créneaux disponibles",
+      "reserver": "Réserver un créneau"
+    },
+    "indicateurs": {
+      "titre": "Indicateurs de performance",
+      "realisees_one": "{{count}} mission réalisée",
+      "realisees_other": "{{count}} missions réalisées",
+      "satisfaits": "{{pct}} % de clients satisfaits",
+      "delai": "Délai moyen de réponse : {{delai}}"
+    }
   },
   "creneau": {
     "aucun": "Aucun créneau libre dans les 3 prochaines semaines. Faites une demande de consultation : le consultant vous proposera une date.",
