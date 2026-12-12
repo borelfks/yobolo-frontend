@@ -128,21 +128,11 @@
     "nombreAvis_other": "{{count}} avis",
     "reponse": "Réponse de {{nom}}",
     "prochain": "Prochain créneau : {{quand}}",
-    "reserver": "Réserver un créneau",
     "demander": "Demander une consultation",
-    "reserverDes": "Réserver · dès {{prix}}",
-    "demanderCourt": "Demander",
     "surMesure": {
       "titre": "Besoin d’une offre sur mesure ?",
       "texte": "Décrivez votre besoin : {{nom}} accepte un créneau et vous propose un prix.",
       "bouton": "Demander un devis"
-    },
-    "actionService": {
-      "devis": "Demander un devis",
-      "pack": "Choisir ce pack",
-      "formation": "Réserver une date",
-      "forfait": "Réserver",
-      "reserver": "Réserver"
     },
     "comparer": "Comparer avec d’autres consultants",
     "tarifs": "Tarifs",
@@ -156,7 +146,8 @@
       "titre": "Disponibilités",
       "jours": "Jours disponibles",
       "creneaux": "Créneaux disponibles",
-      "reserver": "Réserver un créneau"
+      "demander": "Demander une consultation",
+      "creneauAria": "Demander une consultation le {{quand}}"
     },
     "indicateurs": {
       "titre": "Indicateurs de performance",
@@ -165,7 +156,8 @@
       "satisfaits": "{{pct}} % de clients satisfaits",
       "delai": "Délai moyen de réponse : {{delai}}"
     },
-    "certifieeYibolo": "Vérifiée par YIBOLO"
+    "certifieeYibolo": "Vérifiée par YIBOLO",
+    "demanderService": "Demander"
   },
   "creneau": {
     "aucun": "Aucun créneau libre dans les 3 prochaines semaines. Faites une demande de consultation : le consultant vous proposera une date.",
@@ -195,60 +187,12 @@
   },
   "recap": {
     "verifie": "Consultant vérifié par YIBOLO",
-    "titre": "Votre réservation",
+    "titre": "Votre demande",
     "service": "Service",
     "duree": "Durée",
     "prix": "Prix",
     "rien": "Choisissez un service.",
-    "quand": "Date",
-    "mode": "Mode",
-    "total": "Total à payer"
-  },
-  "reserver": {
-    "titre": "Réserver un créneau",
-    "sousTitre": "Choisissez un service et un créneau libre, puis payez pour confirmer.",
-    "etapes": {
-      "service": "Service",
-      "creneau": "Créneau",
-      "confirmation": "Confirmation",
-      "paiement": "Paiement"
-    },
-    "soiMeme": "Vous ne pouvez pas réserver vos propres services.",
-    "retourPage": "Retour à la page du consultant",
-    "aucunService": "Ce consultant n’a pas de service à réserver. Faites une demande de consultation.",
-    "choisirCreneau": "Choisissez un créneau",
-    "annulation": "Annulation gratuite jusqu’à {{n}} h avant le rendez-vous.",
-    "mode": "Mode d’intervention",
-    "adresseConsultant": "Le rendez-vous a lieu au cabinet du consultant : {{adresse}}.",
-    "enLigneInfo": "Le lien de la salle de consultation sera dans « Mes consultations ».",
-    "adresse": "Adresse du lieu",
-    "adresseAide": "Le consultant viendra à cette adresse.",
-    "message": "Message au consultant",
-    "messageAide": "Ce que vous attendez du rendez-vous.",
-    "conditions": "J’accepte les conditions : annulation gratuite jusqu’à {{n}} h avant le rendez-vous.",
-    "precedent": "Précédent",
-    "annuler": "Annuler",
-    "continuer": "Continuer",
-    "payer": "Payer {{montant}}",
-    "erreurs": {
-      "service": "Choisissez un service.",
-      "creneau": "Choisissez un créneau.",
-      "confirmation": "Choisissez le mode et acceptez les conditions.",
-      "paiement": "Vérifiez le paiement."
-    },
-    "recu": {
-      "titre": "Rendez-vous confirmé",
-      "texte": "{{consultant}} est prévenu. Vous retrouvez votre rendez-vous dans « Mes consultations ».",
-      "reference": "Référence",
-      "service": "Service",
-      "quand": "Date",
-      "mode": "Mode",
-      "lieu": "Lieu",
-      "montant": "Montant",
-      "paye": "Payé par",
-      "voir": "Voir mes consultations",
-      "telecharger": "Télécharger le reçu"
-    }
+    "mode": "Mode"
   },
   "demander": {
     "titre": "Demander une consultation",
@@ -371,7 +315,7 @@
     "retour": "Mes consultations",
     "vide": {
       "rdv": "Aucun rendez-vous",
-      "rdvTexte": "Réservez un créneau ou demandez une consultation depuis la page d’un consultant.",
+      "rdvTexte": "Demandez une consultation depuis la page d’un consultant : le rendez-vous paraît ici quand il l’accepte.",
       "demandes": "Aucune demande",
       "demandesTexte": "Décrivez votre besoin à un consultant : il accepte un créneau ou refuse.",
       "paiements": "Aucun paiement",

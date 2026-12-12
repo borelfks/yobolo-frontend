@@ -6,7 +6,7 @@ import { CircleCheck, FileText, X } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useConsultantPublic } from '@/data/hooks'
 import { ChoixCreneau } from '@/modules/consultation/consultants/components/ChoixCreneau'
-import { RecapReservation } from '@/modules/consultation/consultants/components/RecapReservation'
+import { RecapDemande } from '@/modules/consultation/consultants/components/RecapDemande'
 import { useClient } from '@/modules/consultation/consultants/hooks/useClient'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
@@ -65,7 +65,8 @@ function Demande() {
   const [besoin, setBesoin] = useState('')
   const [mode, setMode] = useState<ModeIntervention | ''>('')
   const [budget, setBudget] = useState('')
-  const [creneaux, setCreneaux] = useState<string[]>([])
+  // Un créneau choisi dans « Disponibilités » de la page publique arrive déjà coché.
+  const [creneaux, setCreneaux] = useState<string[]>(() => (params.get('creneau') ? [params.get('creneau')!] : []))
   const [pieces, setPieces] = useState<File[]>([])
   const [accepte, setAccepte] = useState(false)
   const [essai, setEssai] = useState(false)
@@ -145,7 +146,7 @@ function Demande() {
   return (
     <>
       {ariane}
-      <GrilleFiche aside={<RecapReservation c={c} service={service} mode={mode || undefined} titre={t('recap')} />}>
+      <GrilleFiche aside={<RecapDemande c={c} service={service} mode={mode || undefined} titre={t('recap')} />}>
         <Carte className="gap-4 p-5">
           <div className="flex flex-col gap-1">
             <h1 className="text-titre-sm font-extrabold text-foreground">{t('titre')}</h1>

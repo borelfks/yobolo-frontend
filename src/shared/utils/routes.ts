@@ -29,10 +29,11 @@ export const ROUTES = {
   consultationFormations: '/consultation?vue=formations',
   /** La page publique d'un consultant, avec son onglet (« services », « experience », « realisations », « avis », « publications »). */
   consultant: (id: string, tab?: string) => withTab(`/consultation/consultants/${encodeURIComponent(id)}`, tab),
-  /** Réserver un créneau chez un consultant (un service choisi d'avance si `service`). */
-  reserver: (id: string, service?: string) => `/consultation/consultants/${encodeURIComponent(id)}/reserver${service ? `?service=${encodeURIComponent(service)}` : ''}`,
   /** Demander une consultation (un besoin décrit, sans paiement). */
-  demander: (id: string, service?: string) => `/consultation/consultants/${encodeURIComponent(id)}/demander${service ? `?service=${encodeURIComponent(service)}` : ''}`,
+  demander: (id: string, service?: string, creneau?: string) => {
+    const q = [service && `service=${encodeURIComponent(service)}`, creneau && `creneau=${encodeURIComponent(creneau)}`].filter(Boolean).join('&')
+    return `/consultation/consultants/${encodeURIComponent(id)}/demander${q ? `?${q}` : ''}`
+  },
   /** La salle de consultation d'un rendez-vous en ligne. */
   salle: (rendezVous: string) => `/consultation/salle/${encodeURIComponent(rendezVous)}`,
   /** « Mes consultations » d'une personne ou d'un consultant (comme client) : demandes, rendez-vous, paiements. */
@@ -237,7 +238,6 @@ export const ROUTE_PATTERNS = {
     parametres: 'parametres/{-$section}',
   },
   consultant: 'consultation/consultants/$id/{-$tab}',
-  reserver: 'consultation/consultants/$id/reserver',
   demander: 'consultation/consultants/$id/demander',
   salle: 'consultation/salle/$id',
   comparer: 'consultation/comparer',

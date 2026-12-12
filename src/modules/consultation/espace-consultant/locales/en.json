@@ -33,7 +33,7 @@
       "service": "Create your first service",
       "serviceTexte": "A consultation, a training course or a package: it appears on your page straight away.",
       "disponibilites": "Set your availability",
-      "disponibilitesTexte": "The days and hours when clients can book you.",
+      "disponibilitesTexte": "The days and hours clients can choose in their request.",
       "voir": "View",
       "creer": "Create",
       "indiquer": "Set",
@@ -336,8 +336,8 @@
     "enAttente": "Clients will see your services once YIBOLO has checked your profile.",
     "chiffres": {
       "titre": "My figures",
-      "reservations": "Bookings (30 days)",
-      "formations": "Training sessions booked (30 days)",
+      "reservations": "Appointments (30 days)",
+      "formations": "Training sessions (30 days)",
       "revenus": "Income (30 days)",
       "revenusDetail": "net, after YIBOLO’s 10%",
       "satisfaction": "Satisfaction",
@@ -345,10 +345,10 @@
       "avis_other": "{{count}} reviews",
       "sansAvis": "No reviews yet"
     },
-    "reservations_one": "{{count}} booking",
-    "reservations_other": "{{count}} bookings",
-    "sessionsReservees_one": "{{count}} session booked",
-    "sessionsReservees_other": "{{count}} sessions booked"
+    "reservations_one": "{{count}} appointment",
+    "reservations_other": "{{count}} appointments",
+    "sessionsReservees_one": "{{count}} session",
+    "sessionsReservees_other": "{{count}} sessions"
   },
   "edition": {
     "titres": {
@@ -434,15 +434,15 @@
   },
   "disponibilites": {
     "titre": "My availability",
-    "sousTitre": "The days and hours when clients can book you.",
+    "sousTitre": "The days and hours clients can choose in their request.",
     "carte": "Your slots",
-    "carteTexte": "A booked slot is no longer offered to other clients.",
+    "carteTexte": "A slot taken by an appointment is no longer offered to other clients.",
     "jours": "Open days",
     "de": "From",
     "a": "To",
     "pause": "Break from 12:00 to 13:00",
     "creneau": "Length of a slot",
-    "delai": "Book at the latest",
+    "delai": "Notice before an appointment",
     "delaiOption": "{{n}} h before",
     "annulation": "Free cancellation",
     "annulationOption": "Up to {{n}} h before",
@@ -557,7 +557,7 @@
       "tous": "All ({{n}})"
     },
     "vide": "No appointments",
-    "videTexte": "Your clients book your free slots or send you a request."
+    "videTexte": "Your appointments show here once you accept a request."
   },
   "rdv": {
     "agenda": "Diary",
@@ -786,7 +786,7 @@
     "titre": "My clients",
     "sousTitre": "Everyone who consulted you: people, companies, schools and consultants.",
     "vide": "No clients yet",
-    "videTexte": "Your clients appear here from their first request or booking.",
+    "videTexte": "Your clients appear here from their first request.",
     "nbRdv_one": "{{count}} appointment",
     "nbRdv_other": "{{count}} appointments",
     "nbMissions_one": "{{count}} assignment",
@@ -873,9 +873,9 @@
     "note": "Average rating",
     "avis_one": "{{count}} review",
     "avis_other": "{{count}} reviews",
-    "plusReserves": "Most booked services",
-    "reservations": "booking(s)",
-    "aucuneReservation": "No bookings over the period",
+    "plusReserves": "Most requested services",
+    "reservations": "appointment(s)",
+    "aucuneReservation": "No appointments over the period",
     "repartition": "Income breakdown",
     "missions": "Assignments",
     "clients": "Your clients, by type",
@@ -910,7 +910,7 @@
       "duree": "Length of consultations",
       "modes": "Mode of delivery",
       "erreurModes": "Choose at least one mode of delivery.",
-      "reservations": "Booking notice and free cancellation are set with your hours.",
+      "reservations": "Notice before an appointment and free cancellation are set with your hours.",
       "voirDisponibilites": "My availability",
       "annuler": "Cancel",
       "enregistrer": "Save",

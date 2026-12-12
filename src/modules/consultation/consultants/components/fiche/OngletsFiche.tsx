@@ -16,7 +16,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
-import { creneauxLibres, dateEtHeure, reservable } from '@/shared/utils/reservations'
+import { creneauxLibres, dateEtHeure } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import type { ServiceConsultant, TypeService } from '@/shared/types'
@@ -166,7 +166,7 @@ function TarifsEnBref({ c }: { c: ConsultantResume }) {
   )
 }
 
-/** Les disponibilités : les prochains jours ouverts (puces), et les créneaux libres du jour choisi (disponibilités moins rendez-vous). */
+/** Les disponibilités : les prochains jours ouverts (puces), et les créneaux libres du jour choisi (disponibilités moins rendez-vous) ; un créneau ouvre « Demander une consultation » avec ce créneau coché. */
 function Disponibilites({ c, apercu }: { c: ConsultantResume; apercu: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche.dispos' })
   const dispo = useCollection('disponibilitesConsultant').find((d) => d.id === c.id)
@@ -191,13 +191,19 @@ function Disponibilites({ c, apercu }: { c: ConsultantResume; apercu: boolean })
       <ul className="flex flex-wrap gap-1.5">
         {jour.heures.slice(0, 6).map((h) => (
           <li key={h.toISOString()}>
-            <Badge variant="gray">{formaterDate(h, 'heure')}</Badge>
+            {apercu ? (
+              <Badge variant="gray">{formaterDate(h, 'heure')}</Badge>
+            ) : (
+              <Lien to={ROUTES.demander(c.id, undefined, h.toISOString())} aria-label={t('creneauAria', { quand: dateEtHeure(h.toISOString()) })} className="inline-flex rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-foreground-soft hover:bg-primary-soft hover:text-primary">
+                {formaterDate(h, 'heure')}
+              </Lien>
+            )}
           </li>
         ))}
       </ul>
-      {!apercu && c.services.some(reservable) && (
+      {!apercu && (
         <Button asChild variant="link" size="sm" className="self-start px-0">
-          <Lien to={ROUTES.reserver(c.id)}>{t('reserver')}</Lien>
+          <Lien to={ROUTES.demander(c.id)}>{t('demander')}</Lien>
         </Button>
       )}
     </Carte>
@@ -268,18 +274,12 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
   )
 }
 
-/** L'action d'un service sur la page publique : le réserver (un créneau, une date, un pack), ou demander un devis. */
+/** L'action d'un service sur la page publique : demander une consultation avec ce service déjà choisi (le consultant répond avec un créneau et un prix). */
 function ActionService({ c, s }: { c: ConsultantResume; s: ServiceConsultant }) {
-  const { t } = useTranslation('consultation', { keyPrefix: 'fiche.actionService' })
-  if (!reservable(s))
-    return (
-      <Button asChild size="sm" variant="secondary">
-        <Lien to={ROUTES.demander(c.id, s.id)}>{t('devis')}</Lien>
-      </Button>
-    )
+  const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
   return (
     <Button asChild size="sm">
-      <Lien to={ROUTES.reserver(c.id, s.id)}>{s.type === 'pack' ? t('pack') : s.type === 'formation' ? t('formation') : s.forfait ? t('forfait') : t('reserver')}</Lien>
+      <Lien to={ROUTES.demander(c.id, s.id)}>{t('demanderService')}</Lien>
     </Button>
   )
 }
@@ -401,7 +401,6 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
   const [maintenant] = useState(() => new Date())
   // Le prochain créneau libre d'une heure (ses disponibilités, moins ses rendez-vous).
   const prochain = creneauxLibres(dispo, rendezVous, 60, maintenant)[0]?.heures[0]
-  const peutReserver = c.services.some(reservable)
   const types = TYPES_SERVICE.filter((x) => c.services.some((s) => s.type === x))
   const modes = MODES_INTERVENTION.filter((m) => (c.modes ?? []).includes(m) || c.services.some((s) => s.modes.includes(m)))
   return (
@@ -421,18 +420,11 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
             </span>
           )}
           {!apercu && (
-            <span className="flex flex-col gap-2 max-lg:hidden">
-              {peutReserver && (
-                <Button asChild>
-                  <Lien to={ROUTES.reserver(c.id)}>{t('reserver')}</Lien>
-                </Button>
-              )}
-              <Button asChild variant="secondary">
-                <Lien to={ROUTES.demander(c.id)}>
-                  <MessageSquareText aria-hidden /> {t('demander')}
-                </Lien>
-              </Button>
-            </span>
+            <Button asChild className="max-lg:hidden">
+              <Lien to={ROUTES.demander(c.id)}>
+                <MessageSquareText aria-hidden /> {t('demander')}
+              </Lien>
+            </Button>
           )}
           {!apercu && (
             <Button asChild variant="link" className="self-start px-0">

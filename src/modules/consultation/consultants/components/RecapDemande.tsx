@@ -6,12 +6,9 @@ import { useTextesService } from '@/modules/consultation/consultants/hooks/useTe
 import { NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
 import { Carte, Fait, TitreCarte } from '@/shared/blocs/Fiche'
 import type { ModeIntervention, ServiceConsultant } from '@/shared/types'
-import { formaterDate } from '@/shared/utils/dates'
-import { fcfa } from '@/shared/utils/format'
-import { montantDe, reservable } from '@/shared/utils/reservations'
 
-/** La colonne de « Réserver » et de « Demander une consultation » : le consultant (vérifié), puis ce qui est déjà choisi. */
-export function RecapReservation({ c, service, quand, mode, titre }: { c: ConsultantResume; service?: ServiceConsultant; quand?: string; mode?: ModeIntervention; titre?: string }) {
+/** La colonne de « Demander une consultation » : le consultant (vérifié), puis ce qui est déjà choisi (service, mode). */
+export function RecapDemande({ c, service, mode, titre }: { c: ConsultantResume; service?: ServiceConsultant; mode?: ModeIntervention; titre?: string }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'recap' })
   const { t: tc } = useTranslation()
   const textes = useTextesService()
@@ -41,9 +38,7 @@ export function RecapReservation({ c, service, quand, mode, titre }: { c: Consul
         ) : (
           <p className="text-sm text-muted-foreground">{t('rien')}</p>
         )}
-        {quand && <Fait libelle={t('quand')} valeur={`${formaterDate(quand, 'longue')}, ${formaterDate(quand, 'heure')}`} />}
         {mode && <Fait libelle={t('mode')} valeur={tc(`consultation.modes.${mode}`)} />}
-        {quand && service && reservable(service) && <Fait libelle={t('total')} valeur={fcfa(montantDe(service))} />}
       </Carte>
     </>
   )

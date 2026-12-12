@@ -49,13 +49,6 @@ export async function payer(r: RendezVous, moyen: MoyenPaiement, numero: string,
   return paiement
 }
 
-/** Réserver un créneau : le rendez-vous est créé « à payer », puis payé tout de suite. */
-export async function reserver(champs: Omit<RendezVous, 'id' | 'reference' | 'statut' | 'le'>, moyen: MoyenPaiement, numero: string, client: Compte) {
-  const r = await data.create('rendezVous', { ...champs, reference: reference('RDV'), statut: 'aPayer', le: new Date().toISOString() }, 'rdv')
-  await payer(r, moyen, numero, client)
-  return r
-}
-
 /** Demander une consultation : rien n'est payé ; le consultant est prévenu. */
 export async function demander(champs: Omit<DemandeConsultation, 'id' | 'reference' | 'statut' | 'le'>) {
   const d = await data.create('demandesConsultation', { ...champs, reference: reference('DEM'), statut: 'envoyee', le: new Date().toISOString() }, 'dem')

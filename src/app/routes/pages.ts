@@ -38,7 +38,6 @@ export const Favoris = page(() => import('@/modules/compte/favoris/pages/Favoris
 export const FavorisEspacePro = page(() => import('@/modules/compte/favoris/pages/Favoris'), 'FavorisEspacePro')
 export const Consultants = page(() => import('@/modules/consultation/consultants/pages/Consultants'), 'Consultants')
 export const FicheConsultant = page(() => import('@/modules/consultation/consultants/pages/FicheConsultant'), 'FicheConsultant')
-export const Reserver = page(() => import('@/modules/consultation/consultants/pages/Reserver'), 'Reserver')
 export const Comparer = page(() => import('@/modules/consultation/consultants/pages/Comparer'), 'Comparer')
 export const DevisComparatif = page(() => import('@/modules/consultation/consultants/pages/DevisComparatif'), 'DevisComparatif')
 export const Demander = page(() => import('@/modules/consultation/consultants/pages/Demander'), 'Demander')

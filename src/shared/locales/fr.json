@@ -673,8 +673,8 @@
       "consultant": "Consultant"
     },
     "notif": {
-      "reservationTitre": "Nouveau rendez-vous",
-      "reservationTexte": "{{client}} a réservé et payé « {{titre}} » le {{quand}}.",
+      "reservationTitre": "Rendez-vous payé",
+      "reservationTexte": "{{client}} a payé « {{titre}} » : le rendez-vous du {{quand}} est confirmé.",
       "confirmeTitre": "Rendez-vous confirmé",
       "confirmeTexte": "« {{titre}} » le {{quand}} : votre paiement est reçu.",
       "demandeTitre": "Nouvelle demande",

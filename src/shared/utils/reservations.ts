@@ -1,6 +1,6 @@
 import { addDays, addMinutes, areIntervalsOverlapping, differenceInHours, format, getISODay, isSameDay, isSameWeek, parseISO, setHours, setMinutes, startOfDay } from 'date-fns'
 import { formaterDate } from '@/shared/utils/dates'
-import type { Compte, DisponibiliteConsultant, MoyenPaiement, PaiementConsultation, RendezVous, ServiceConsultant, StatutDemande, StatutMission, StatutRendezVous, TypeClient } from '@/shared/types'
+import type { Compte, DisponibiliteConsultant, MoyenPaiement, PaiementConsultation, RendezVous, StatutDemande, StatutMission, StatutRendezVous, TypeClient } from '@/shared/types'
 
 /*
  * L'univers Consultation, lots 3 et 4 (2026-12-10) : les créneaux libres d'un
@@ -63,8 +63,6 @@ export function creneauxLibres(dispo: DisponibiliteConsultant | undefined, rende
   return resultat
 }
 
-/** La durée qu'occupe une réservation dans l'agenda : une formation, une journée au plus ; un pack, son premier rendez-vous (1 h). */
-export const dureeReservee = (s: { type: string; duree?: number }) => (s.type === 'pack' ? 60 : Math.min(s.duree ?? 60, 420))
 
 /** Le client peut-il encore annuler (ou reporter) sans frais ? Jusqu'à l'annulation gratuite du consultant (24 h par défaut). */
 export const annulationGratuite = (r: Pick<RendezVous, 'quand'>, heures: number, maintenant: Date) => differenceInHours(parseISO(r.quand), maintenant) >= heures
@@ -86,10 +84,6 @@ export const TON_PAIEMENT = { paye: 'green', rembourse: 'gray' } as const satisf
 /** « 12 décembre 2026, 10:00 » : la date et l'heure d'un rendez-vous, dans la langue choisie. */
 export const dateEtHeure = (iso: string) => `${formaterDate(iso, 'longue')}, ${formaterDate(iso, 'heure')}`
 
-/** Un service se réserve (et se paie) directement s'il a un prix ; « sur devis », il se demande. */
-export const reservable = (s: Pick<ServiceConsultant, 'tarif' | 'tarification'>) => s.tarif !== undefined && s.tarification !== 'devis'
-/** Le montant d'une réservation : le prix à l'heure fois la durée réservée, sinon le prix du forfait, de la formation ou du pack. */
-export const montantDe = (s: Pick<ServiceConsultant, 'type' | 'tarif' | 'tarification' | 'duree'>) => (s.tarification === 'heure' && s.type === 'consultation' ? Math.round(((s.tarif ?? 0) * dureeReservee(s)) / 60) : (s.tarif ?? 0))
 
 /** Quand un consultant a son prochain créneau libre : aujourd'hui, cette semaine, la semaine prochaine (sinon plus tard ou jamais). */
 export type Disponibilite = 'aujourdhui' | 'semaine' | 'semaineProchaine'

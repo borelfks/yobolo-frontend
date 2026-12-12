@@ -16,8 +16,7 @@ import { Encadre } from '@/shared/blocs/Formulaire'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { Lien } from '@/shared/ui/Lien'
 import { consultantVisible } from '@/shared/utils/consultation'
-import { fcfa, num } from '@/shared/utils/format'
-import { reservable } from '@/shared/utils/reservations'
+import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 
 const ONGLETS = ['services', 'experience', 'realisations', 'avis', 'publications'] as const
@@ -122,13 +121,8 @@ function Fiche() {
       </GrilleFiche>
       {!apercu && (
         <BarreActionMobile>
-          {c.services.some(reservable) && (
-            <Button asChild size="lg" className="flex-1">
-              <Lien to={ROUTES.reserver(c.id)}>{c.prixMin > 0 ? t('reserverDes', { prix: fcfa(c.prixMin) }) : t('reserver')}</Lien>
-            </Button>
-          )}
-          <Button asChild size="lg" variant="secondary" className={c.services.some(reservable) ? undefined : 'flex-1'}>
-            <Lien to={ROUTES.demander(c.id)}>{t('demanderCourt')}</Lien>
+          <Button asChild size="lg" className="flex-1">
+            <Lien to={ROUTES.demander(c.id)}>{t('demander')}</Lien>
           </Button>
         </BarreActionMobile>
       )}

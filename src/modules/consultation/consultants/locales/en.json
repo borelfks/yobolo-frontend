@@ -128,21 +128,11 @@
     "nombreAvis_other": "{{count}} reviews",
     "reponse": "Reply from {{nom}}",
     "prochain": "Next slot: {{quand}}",
-    "reserver": "Book a slot",
     "demander": "Request a consultation",
-    "reserverDes": "Book · from {{prix}}",
-    "demanderCourt": "Request",
     "surMesure": {
       "titre": "Need a tailored offer?",
       "texte": "Describe your need: {{nom}} accepts a slot and suggests a price.",
       "bouton": "Request a quote"
-    },
-    "actionService": {
-      "devis": "Request a quote",
-      "pack": "Choose this pack",
-      "formation": "Book a date",
-      "forfait": "Book",
-      "reserver": "Book"
     },
     "comparer": "Compare with other consultants",
     "tarifs": "Prices",
@@ -156,7 +146,8 @@
       "titre": "Availability",
       "jours": "Available days",
       "creneaux": "Available slots",
-      "reserver": "Book a slot"
+      "demander": "Request a consultation",
+      "creneauAria": "Request a consultation on {{quand}}"
     },
     "indicateurs": {
       "titre": "Performance indicators",
@@ -165,7 +156,8 @@
       "satisfaits": "{{pct}}% satisfied clients",
       "delai": "Average response time: {{delai}}"
     },
-    "certifieeYibolo": "Verified by YIBOLO"
+    "certifieeYibolo": "Verified by YIBOLO",
+    "demanderService": "Request"
   },
   "creneau": {
     "aucun": "No free slot in the next 3 weeks. Send a consultation request: the consultant will suggest a date.",
@@ -195,60 +187,12 @@
   },
   "recap": {
     "verifie": "Consultant verified by YIBOLO",
-    "titre": "Your booking",
+    "titre": "Your request",
     "service": "Service",
     "duree": "Duration",
     "prix": "Price",
     "rien": "Choose a service.",
-    "quand": "Date",
-    "mode": "Mode",
-    "total": "Total to pay"
-  },
-  "reserver": {
-    "titre": "Book a slot",
-    "sousTitre": "Choose a service and a free slot, then pay to confirm.",
-    "etapes": {
-      "service": "Service",
-      "creneau": "Slot",
-      "confirmation": "Confirmation",
-      "paiement": "Payment"
-    },
-    "soiMeme": "You cannot book your own services.",
-    "retourPage": "Back to the consultant’s page",
-    "aucunService": "This consultant has no service to book. Send a consultation request.",
-    "choisirCreneau": "Choose a slot",
-    "annulation": "Free cancellation up to {{n}} h before the appointment.",
-    "mode": "Mode of delivery",
-    "adresseConsultant": "The appointment takes place at the consultant’s office: {{adresse}}.",
-    "enLigneInfo": "The consultation room link will be in “My consultations”.",
-    "adresse": "Address",
-    "adresseAide": "The consultant will come to this address.",
-    "message": "Message to the consultant",
-    "messageAide": "What you expect from the appointment.",
-    "conditions": "I accept the terms: free cancellation up to {{n}} h before the appointment.",
-    "precedent": "Previous",
-    "annuler": "Cancel",
-    "continuer": "Continue",
-    "payer": "Pay {{montant}}",
-    "erreurs": {
-      "service": "Choose a service.",
-      "creneau": "Choose a slot.",
-      "confirmation": "Choose the mode and accept the terms.",
-      "paiement": "Check the payment."
-    },
-    "recu": {
-      "titre": "Appointment confirmed",
-      "texte": "{{consultant}} has been notified. Your appointment is in “My consultations”.",
-      "reference": "Reference",
-      "service": "Service",
-      "quand": "Date",
-      "mode": "Mode",
-      "lieu": "Place",
-      "montant": "Amount",
-      "paye": "Paid by",
-      "voir": "See my consultations",
-      "telecharger": "Download the receipt"
-    }
+    "mode": "Mode"
   },
   "demander": {
     "titre": "Request a consultation",
@@ -371,7 +315,7 @@
     "retour": "My consultations",
     "vide": {
       "rdv": "No appointments",
-      "rdvTexte": "Book a slot or request a consultation from a consultant’s page.",
+      "rdvTexte": "Request a consultation from a consultant’s page: the appointment shows here once they accept.",
       "demandes": "No requests",
       "demandesTexte": "Describe your need to a consultant: they accept a slot or decline.",
       "paiements": "No payments",
