@@ -90,7 +90,7 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
               <div key={f.cle} className="flex min-w-0 flex-col gap-2.5">
                 {enTete(f.icone, t(`enBrefFaits.${f.cle as 'formation'}`), f.lignes.length)}
                 {f.lignes.map((l) => (
-                  <dd key={l.intitule} className="flex items-start gap-2 rounded-md border border-border bg-background px-3 py-2">
+                  <dd key={l.intitule} className="flex items-start gap-2">
                     {f.cle === 'certifications' ? (
                       <BadgeCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label={t('certifieeYibolo')} />
                     ) : (
