@@ -165,7 +165,8 @@
       "realisees_other": "{{count}} assignments completed",
       "satisfaits": "{{pct}}% satisfied clients",
       "delai": "Average response time: {{delai}}"
-    }
+    },
+    "certifieeYibolo": "Verified by YIBOLO"
   },
   "creneau": {
     "aucun": "No free slot in the next 3 weeks. Send a consultation request: the consultant will suggest a date.",
