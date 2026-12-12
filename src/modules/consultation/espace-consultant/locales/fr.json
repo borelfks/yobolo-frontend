@@ -494,10 +494,7 @@
       "documents_one": "Document joint ({{count}})",
       "documents_other": "Documents joints ({{count}})",
       "mission": "Vous avez répondu par une proposition de mission.",
-      "voirMission": "Voir la mission",
-      "aTraiterDevis": "{{client}} vous demande un devis : répondez par votre proposition (prix, étapes, délais) ou refusez.",
-      "aTraiterPayee": "{{client}} a déjà payé {{montant}} : acceptez un créneau, le rendez-vous est confirmé. Si vous refusez, le client est remboursé.",
-      "rembourse": "Le client a été remboursé."
+      "voirMission": "Voir la mission"
     },
     "accepter": {
       "bouton": "Accepter",
@@ -520,8 +517,7 @@
         "creneau": "Choisissez un créneau.",
         "montant": "Indiquez un prix de 1 000 FCFA au moins.",
         "adresse": "Indiquez l’adresse."
-      },
-      "infoPayee": "Mode : {{mode}}. Le client a déjà payé {{montant}} : le rendez-vous est confirmé dès votre accord."
+      }
     },
     "refuser": {
       "bouton": "Refuser",
@@ -535,9 +531,7 @@
     },
     "devisComparatif_one": "Devis comparatif",
     "devisComparatif_other": "Devis comparatif · {{count}} consultants",
-    "proposerMission": "Proposer une mission",
-    "payee": "Payée",
-    "envoyerDevis": "Envoyer mon devis"
+    "proposerMission": "Proposer une mission"
   },
   "agenda": {
     "titre": "Agenda",

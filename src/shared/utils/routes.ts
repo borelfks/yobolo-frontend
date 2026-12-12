@@ -29,11 +29,9 @@ export const ROUTES = {
   consultationFormations: '/consultation?vue=formations',
   /** La page publique d'un consultant, avec son onglet (« services », « experience », « realisations », « avis », « publications »). */
   consultant: (id: string, tab?: string) => withTab(`/consultation/consultants/${encodeURIComponent(id)}`, tab),
-  /** Demander une consultation (un rendez-vous) ; `devis` : demander un devis (un prix détaillé, sans créneau). */
-  demanderDevis: (id: string, service?: string) => `/consultation/consultants/${encodeURIComponent(id)}/demander?type=devis${service ? `&service=${encodeURIComponent(service)}` : ''}`,
-  /** Demander une consultation (un besoin décrit ; payée à l'envoi ou après l'accord du consultant). */
-  demander: (id: string, service?: string, creneau?: string, devis = false) => {
-    const q = [devis && 'type=devis', service && `service=${encodeURIComponent(service)}`, creneau && `creneau=${encodeURIComponent(creneau)}`].filter(Boolean).join('&')
+  /** Demander une consultation (un besoin décrit, sans paiement). */
+  demander: (id: string, service?: string, creneau?: string) => {
+    const q = [service && `service=${encodeURIComponent(service)}`, creneau && `creneau=${encodeURIComponent(creneau)}`].filter(Boolean).join('&')
     return `/consultation/consultants/${encodeURIComponent(id)}/demander${q ? `?${q}` : ''}`
   },
   /** La salle de consultation d'un rendez-vous en ligne. */

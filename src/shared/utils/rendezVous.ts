@@ -49,66 +49,32 @@ export async function payer(r: RendezVous, moyen: MoyenPaiement, numero: string,
   return paiement
 }
 
-/**
- * Demander une consultation ou un devis : le consultant est prévenu. Avec `paiement`
- * (« Payer maintenant », un service à prix fixe), la demande part payée ; elle est
- * remboursée si le consultant refuse.
- */
-export async function demander(champs: Omit<DemandeConsultation, 'id' | 'reference' | 'statut' | 'le'>, paiement?: { montant: number; libelle: string; moyen: MoyenPaiement; numero: string }) {
-  let d = await data.create('demandesConsultation', { ...champs, reference: reference('DEM'), statut: 'envoyee', le: new Date().toISOString() }, 'dem')
-  const f = fr()
-  if (paiement) {
-    const p = await data.create(
-      'paiementsConsultation',
-      { reference: reference('YB'), clientCompteId: d.clientCompteId, clientNom: d.clientNom, expertId: d.expertId, demandeId: d.id, libelle: paiement.libelle, montant: paiement.montant, commission: commissionDe(paiement.montant), moyen: paiement.moyen, compte: compteMasque(paiement.moyen, paiement.numero), statut: 'paye', le: new Date().toISOString() },
-      'pay',
-    )
-    await data.update('demandesConsultation', d.id, { paiementId: p.id })
-    d = { ...d, paiementId: p.id }
-  }
+/** Demander une consultation : rien n'est payé ; le consultant est prévenu. */
+export async function demander(champs: Omit<DemandeConsultation, 'id' | 'reference' | 'statut' | 'le'>) {
+  const d = await data.create('demandesConsultation', { ...champs, reference: reference('DEM'), statut: 'envoyee', le: new Date().toISOString() }, 'dem')
   const consultant = await compteDuConsultant(d.expertId)
-  const texte = d.genre === 'devis' ? f('devisDemandeSeulTexte', { client: d.clientNom, objet: d.objet }) : paiement ? f('demandePayeeTexte', { client: d.clientNom, objet: d.objet, montant: fcfa(paiement.montant) }) : f('demandeTexte', { client: d.clientNom, objet: d.objet })
-  if (consultant) await prevenir(consultant.id, d.genre === 'devis' ? f('devisDemandeSeulTitre') : f('demandeTitre'), texte, ROUTES.espaceConsultant.demande(d.id))
+  if (consultant) await prevenir(consultant.id, fr()('demandeTitre'), fr()('demandeTexte', { client: d.clientNom, objet: d.objet }), ROUTES.espaceConsultant.demande(d.id))
   return d
 }
 
-/**
- * Le consultant accepte la demande sur un créneau, à un prix : un rendez-vous « à payer » ;
- * une demande déjà payée (« Payer maintenant ») donne un rendez-vous confirmé, au prix payé.
- * Le client est prévenu.
- */
+/** Le consultant accepte la demande sur un créneau, à un prix : un rendez-vous « à payer » ; le client est prévenu. */
 export async function accepterDemande(d: DemandeConsultation, moi: Expert, creneau: string, duree: number, montant: number, adresse?: string) {
-  const paiement = d.paiementId ? (await data.list('paiementsConsultation')).find((p) => p.id === d.paiementId && p.statut === 'paye') : undefined
   const r = await data.create(
     'rendezVous',
-    {
-      reference: reference('RDV'), clientCompteId: d.clientCompteId, clientNom: d.clientNom, clientType: d.clientType, expertId: moi.id, serviceId: d.serviceId, demandeId: d.id, titre: d.objet, quand: creneau, duree, mode: d.mode, adresse,
-      montant: paiement ? paiement.montant : montant, statut: paiement ? 'confirme' : 'aPayer', paiementId: paiement?.id, message: d.besoin, le: new Date().toISOString(),
-    },
+    { reference: reference('RDV'), clientCompteId: d.clientCompteId, clientNom: d.clientNom, clientType: d.clientType, expertId: moi.id, serviceId: d.serviceId, demandeId: d.id, titre: d.objet, quand: creneau, duree, mode: d.mode, adresse, montant, statut: 'aPayer', message: d.besoin, le: new Date().toISOString() },
     'rdv',
   )
-  if (paiement) await data.update('paiementsConsultation', paiement.id, { rendezVousId: r.id })
   await data.update('demandesConsultation', d.id, { statut: 'acceptee', rendezVousId: r.id, repondueLe: new Date().toISOString() })
   const client = (await data.list('comptes')).find((c) => c.id === d.clientCompteId)
-  const f = fr()
-  if (client) await prevenir(client.id, paiement ? f('confirmeTitre') : f('accepteeTitre'), paiement ? f('confirmeTexte', { titre: d.objet, quand: dateEtHeure(creneau) }) : f('accepteeTexte', { consultant: moi.nom, objet: d.objet, quand: dateEtHeure(creneau) }), mesConsultationsDe(client, 'rendez-vous', r.id))
+  if (client) await prevenir(client.id, fr()('accepteeTitre'), fr()('accepteeTexte', { consultant: moi.nom, objet: d.objet, quand: dateEtHeure(creneau) }), mesConsultationsDe(client, 'rendez-vous', r.id))
   return r
 }
 
-/** Le consultant refuse la demande, avec un motif transmis au client ; une demande payée est remboursée. */
+/** Le consultant refuse la demande, avec un motif transmis au client. */
 export async function refuserDemande(d: DemandeConsultation, moi: Expert, motif: string) {
   await data.update('demandesConsultation', d.id, { statut: 'refusee', motif: motif.trim(), repondueLe: new Date().toISOString() })
-  const paiement = d.paiementId ? (await data.list('paiementsConsultation')).find((p) => p.id === d.paiementId && p.statut === 'paye') : undefined
-  if (paiement) await rembourser(paiement.id)
   const client = (await data.list('comptes')).find((c) => c.id === d.clientCompteId)
-  const f = fr()
-  if (client)
-    await prevenir(
-      client.id,
-      f('refuseeTitre'),
-      paiement ? f('refuseeRembourseeTexte', { consultant: moi.nom, objet: d.objet, motif: motif.trim(), montant: fcfa(paiement.montant) }) : f('refuseeTexte', { consultant: moi.nom, objet: d.objet, motif: motif.trim() }),
-      mesConsultationsDe(client, 'demandes', d.id),
-    )
+  if (client) await prevenir(client.id, fr()('refuseeTitre'), fr()('refuseeTexte', { consultant: moi.nom, objet: d.objet, motif: motif.trim() }), mesConsultationsDe(client, 'demandes', d.id))
 }
 
 /** Rembourse un paiement (annulation à temps, annulation par le consultant, décision de l'équipe). */
@@ -128,7 +94,7 @@ export async function rembourserParYibolo(p: PaiementConsultation, motif: string
   const client = (await data.list('comptes')).find((c) => c.id === p.clientCompteId)
   if (client) await prevenir(client.id, f('rembourseTitre'), f('rembourseTexte', { montant: fcfa(p.montant), titre: p.libelle, motif: motif.trim() }), mesConsultationsDe(client, 'paiements'))
   const consultant = await compteDuConsultant(p.expertId)
-  if (consultant) await prevenir(consultant.id, f('rembourseTitre'), f('rembourseConsultant', { client: p.clientNom, titre: p.libelle, motif: motif.trim() }), r ? ROUTES.espaceConsultant.rendezVous(r.id) : p.demandeId ? ROUTES.espaceConsultant.demande(p.demandeId) : ROUTES.espaceConsultant.agenda('liste'))
+  if (consultant) await prevenir(consultant.id, f('rembourseTitre'), f('rembourseConsultant', { client: p.clientNom, titre: p.libelle, motif: motif.trim() }), r ? ROUTES.espaceConsultant.rendezVous(r.id) : ROUTES.espaceConsultant.agenda('liste'))
 }
 
 /** Annule un rendez-vous : remboursé s'il est annulé par le consultant, ou par le client à temps. L'autre partie est prévenue. */

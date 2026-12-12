@@ -579,8 +579,7 @@
       "conseil": "Conseil / Diagnostic",
       "audit": "Audit / Contrôle",
       "accompagnement": "Accompagnement",
-      "outils": "Mise en place d’outils",
-      "formation": "Formation"
+      "outils": "Mise en place d’outils"
     },
     "formats": {
       "formation": "Formation",
@@ -729,11 +728,7 @@
       "devisNonRetenuTitre": "Devis non retenu",
       "devisNonRetenuTexte": "{{client}} a choisi un autre consultant pour « {{titre}} ».",
       "etapeAcompte": "Acompte (50 %)",
-      "etapeSolde": "Solde, à la remise des livrables",
-      "demandePayeeTexte": "{{client}} vous demande « {{objet}} » et a déjà payé {{montant}} : acceptez un créneau pour confirmer le rendez-vous.",
-      "devisDemandeSeulTitre": "Nouvelle demande de devis",
-      "devisDemandeSeulTexte": "{{client}} vous demande un devis : « {{objet}} ». Répondez par votre proposition.",
-      "refuseeRembourseeTexte": "{{consultant}} ne peut pas donner suite à « {{objet}} » : {{motif}} Vous êtes remboursé de {{montant}}."
+      "etapeSolde": "Solde, à la remise des livrables"
     },
     "statutsMission": {
       "proposee": "Proposition à valider",
@@ -772,36 +767,6 @@
       "de200a500": "200 000 à 500 000 FCFA",
       "de500a1000": "500 000 à 1 000 000 FCFA",
       "plus1000": "Plus de 1 000 000 FCFA"
-    },
-    "genresDemande": {
-      "consultation": "Consultation",
-      "devis": "Devis"
-    },
-    "objectifs": {
-      "conseil": "Obtenir un conseil ou un avis",
-      "audit": "Réaliser un audit ou un diagnostic",
-      "projet": "Être accompagné dans un projet",
-      "equipe": "Former une équipe",
-      "autre": "Autre"
-    },
-    "resultats": {
-      "diagnostic": "Diagnostic / État des lieux",
-      "recommandations": "Recommandations / Plan d’actions",
-      "miseEnOeuvre": "Mise en œuvre / Accompagnement",
-      "formation": "Formation / Renforcement de capacités"
-    },
-    "moments": {
-      "matin": "Matin (8 h – 12 h)",
-      "apresMidi": "Après-midi (13 h – 17 h)",
-      "soir": "Soir (17 h – 20 h)"
-    },
-    "dureesDemande": {
-      "h1": "1 heure",
-      "h2": "2 heures",
-      "demiJournee": "Une demi-journée",
-      "journee": "Une journée",
-      "jours": "Plusieurs jours",
-      "semaines": "Plusieurs semaines"
     }
   },
   "publication": {

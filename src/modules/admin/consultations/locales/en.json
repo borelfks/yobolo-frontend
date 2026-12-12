@@ -43,8 +43,7 @@
       "acceptees": "Accepted",
       "refusees": "Declined",
       "taux": "Acceptance rate"
-    },
-    "payee": "Paid"
+    }
   },
   "paiements": {
     "titre": "Payments",

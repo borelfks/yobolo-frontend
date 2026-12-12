@@ -18,7 +18,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  */
 
 /** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
-export const VERSION_DONNEES = '103'
+export const VERSION_DONNEES = '102'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -37,7 +37,6 @@ const FICHIERS = import.meta.glob<unknown[]>('../fausses-donnees/*.json', { impo
  * - `rentree`, `debut` (session d'auto-école) : « J+40 » = dans 40 jours, au format des données (« 10 janv. 2027 »).
  * - `reponse.le` (réponse à un avis), `fermes` (jours fermés d'un consultant, « J+10 » = « 2026-12-20 »).
  * - `quand` (un rendez-vous), `creneaux` (créneaux souhaités) : « J+2 10:00 » = dans 2 jours à 10 h (ISO).
- * - `periode` d'une demande de devis (« J+20 » au « J+45 ») ; `rembourseLe` d'un paiement remboursé (« J-3 08:30 »).
  */
 const HORODATAGE_RELATIF = /^J-(\d+) (\d{2}):(\d{2})$/
 const JOUR_RELATIF = /^J([+-]\d+)$/
@@ -83,12 +82,7 @@ function datesDeLaCopie(ligne: unknown, maintenant: Date): unknown {
   if ('quand' in l) l.quand = moment(l.quand, maintenant)
   if (Array.isArray(l.creneaux)) l.creneaux = (l.creneaux as unknown[]).map((c) => moment(c, maintenant))
   // Une mission : ses étapes (échéance « J+10 »), ses livrables déposés, ses dates ; un devis envoyé.
-  for (const k of ['envoyeLe', 'accepteeLe', 'termineeLe', 'confirmeeLe', 'repondueLe', 'rembourseLe']) if (k in l) l[k] = horodatage(l[k], maintenant)
-  // La période souhaitée d'une demande de devis (« J+20 » au « J+45 »).
-  if (l.periode && typeof l.periode === 'object') {
-    const p = l.periode as Record<string, unknown>
-    l.periode = { du: jour(p.du, maintenant, false), au: jour(p.au, maintenant, false) }
-  }
+  for (const k of ['envoyeLe', 'accepteeLe', 'termineeLe', 'confirmeeLe', 'repondueLe']) if (k in l) l[k] = horodatage(l[k], maintenant)
   if (Array.isArray(l.etapes)) l.etapes = (l.etapes as Record<string, unknown>[]).map((e) => ({ ...e, echeance: jour(e.echeance, maintenant, false) }))
   if (Array.isArray(l.livres)) l.livres = (l.livres as Record<string, unknown>[]).map((x) => ({ ...x, le: horodatage(x.le, maintenant) }))
   return l

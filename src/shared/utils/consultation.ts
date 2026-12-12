@@ -1,4 +1,4 @@
-import type { DocumentConsultant, Expert, FormatFormation, ModeIntervention, MomentJournee, NiveauExpertise, ObjectifDemande, PieceIdentite, PrestationDemande, ResultatDemande, PrestationConsultant, PrestationService, ServiceConsultant, StatutConsultant, StatutVerification, TarificationService, TypeService } from '@/shared/types'
+import type { DocumentConsultant, Expert, FormatFormation, ModeIntervention, NiveauExpertise, PieceIdentite, PrestationConsultant, PrestationService, ServiceConsultant, StatutConsultant, StatutVerification, TarificationService, TypeService } from '@/shared/types'
 
 /*
  * L'univers Consultation : les listes fixes du consultant (libellés : common,
@@ -34,8 +34,6 @@ export const consultantVisible = (x: Pick<Expert, 'statut'>) => statutConsultant
 export const TYPES_SERVICE: readonly TypeService[] = ['consultation', 'formation', 'pack']
 /** Le type de prestation d'une consultation. */
 export const PRESTATIONS_SERVICE: readonly PrestationService[] = ['conseil', 'audit', 'accompagnement', 'outils']
-/** Les types de prestation proposés dans une demande (consultation, devis, devis comparatif) : ceux d'une consultation et la formation. */
-export const PRESTATIONS_DEMANDE: readonly PrestationDemande[] = [...PRESTATIONS_SERVICE, 'formation']
 /** Le format d'une formation. */
 export const FORMATS_FORMATION: readonly FormatFormation[] = ['formation', 'seminaire', 'conference', 'atelier']
 /** Le mode de tarification d'une consultation. */
@@ -52,15 +50,6 @@ export const DUREES_PACK = [1, 2, 3, 6, 12] as const
 export const HEURES_DISPONIBILITE = ['07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'] as const
 export const CRENEAUX = [30, 45, 60, 90, 120] as const
 export const DELAIS_RESERVATION = [2, 12, 24, 48] as const
-
-/* --- Demander une consultation, demander un devis (images du client, 2026-12-12) --- */
-
-/** Objectif principal, résultats attendus et moments préférés d'une demande de devis. */
-export const OBJECTIFS_DEMANDE: readonly ObjectifDemande[] = ['conseil', 'audit', 'projet', 'equipe', 'autre']
-export const RESULTATS_DEMANDE: readonly ResultatDemande[] = ['diagnostic', 'recommandations', 'miseEnOeuvre', 'formation']
-export const MOMENTS_JOURNEE: readonly MomentJournee[] = ['matin', 'apresMidi', 'soir']
-/** La durée souhaitée d'une consultation, ou estimée d'un devis. */
-export const DUREES_DEMANDE = ['h1', 'h2', 'demiJournee', 'journee', 'jours', 'semaines'] as const
 
 /** Couleur du badge et clé du libellé d'une vérification (expertise, document). */
 export const TON_VERIFICATION = { 'En attente': 'amber', Validée: 'green', Refusée: 'red' } as const satisfies Record<StatutVerification, string>

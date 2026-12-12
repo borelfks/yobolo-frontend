@@ -4,7 +4,6 @@ import { useParams } from '@tanstack/react-router'
 import { ArrowLeft, CalendarDays, CreditCard, Send } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { FaitsDemande } from '@/modules/consultation/consultants/components/FaitsDemande'
 import { FaitsRendezVous, FenetreAnnuler, FenetrePayer, FenetreReporter } from '@/modules/consultation/consultants/components/mes/BlocsRendezVous'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { ComparaisonDevis } from '@/modules/consultation/consultants/components/devis/ComparaisonDevis'
@@ -245,8 +244,6 @@ function ListeDemandes({ compte, demandes, devis }: { compte: Compte; demandes: 
               badges={
                 <>
                   <BadgeDemande statut={d.statut} />
-                  {d.genre === 'devis' && <Badge variant="violet">{tc('consultation.genresDemande.devis')}</Badge>}
-                  {d.paiementId && <Badge variant="green">{t('payee')}</Badge>}
                   <Badge variant="gray">{tc(`consultation.modesCourts.${d.mode}`)}</Badge>
                 </>
               }
@@ -387,44 +384,30 @@ function DetailRendezVous({ r, compte }: { r: RendezVous; compte: Compte }) {
 
 function DetailDemande({ d, compte }: { d: DemandeConsultation; compte: Compte }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mes' })
+  const { t: tc } = useTranslation()
   const x = useExpertDe()(d.expertId)
+  const service = useCollection('servicesConsultant').find((s) => s.id === d.serviceId)
   const r = useCollection('rendezVous').find((y) => y.id === d.rendezVousId)
-  const paiement = useCollection('paiementsConsultation').find((p) => p.id === d.paiementId)
   const nom = x?.nom ?? ''
-  const devis = d.genre === 'devis'
-  const texte =
-    d.statut === 'envoyee'
-      ? devis
-        ? t('detail.envoyeeDevis', { consultant: nom })
-        : paiement
-          ? t('detail.envoyeePayee', { consultant: nom, montant: fcfa(paiement.montant) })
-          : t('detail.envoyee', { consultant: nom })
-      : d.statut === 'acceptee'
-        ? t('detail.acceptee', { consultant: nom, quand: r ? dateEtHeure(r.quand) : '—' })
-        : d.statut === 'mission'
-          ? devis
-            ? t('detail.devisRecu', { consultant: nom })
-            : t('detail.missionProposee', { consultant: nom })
-          : t('detail.refusee', { consultant: nom, motif: d.motif ?? '—' }) + (paiement ? ` ${t('detail.rembourse', { montant: fcfa(paiement.montant) })}` : '')
   return (
     <CarteCompte>
       <Retour vers={mesConsultationsDe(compte, 'demandes')} />
       <EnTeteCompte titre={d.objet} texte={x ? t('detail.a', { consultant: [x.nom, x.titre].filter(Boolean).join(' · ') }) : undefined} action={<BadgeDemande statut={d.statut} />} />
-      <Encadre ton={d.statut === 'refusee' ? 'attention' : d.statut === 'envoyee' ? 'info' : 'succes'}>{texte}</Encadre>
-      {d.missionId && (
-        <Button asChild className="self-start">
-          <Lien to={mesConsultationsDe(compte, 'missions', d.missionId)}>{devis ? t('voirDevis') : t('voirMission')}</Lien>
-        </Button>
-      )}
+      <Encadre ton={d.statut === 'refusee' ? 'attention' : d.statut === 'acceptee' ? 'succes' : 'info'}>
+        {d.statut === 'envoyee' ? t('detail.envoyee', { consultant: nom }) : d.statut === 'acceptee' ? t('detail.acceptee', { consultant: nom, quand: r ? dateEtHeure(r.quand) : '—' }) : t('detail.refusee', { consultant: nom, motif: d.motif ?? '—' })}
+      </Encadre>
       {r && (
         <Button asChild className="self-start">
           <Lien to={mesConsultationsDe(compte, 'rendez-vous', r.id)}>{r.statut === 'aPayer' ? t('payerMontant', { montant: fcfa(r.montant) }) : t('voirRdv')}</Lien>
         </Button>
       )}
-      <FaitsDemande d={d}>
+      <div className="grid gap-2.5 sm:grid-cols-2">
         <Fait libelle={t('detail.reference')} valeur={d.reference} />
         <Fait libelle={t('detail.envoyee_le')} valeur={formaterDate(d.le, 'abregee')} />
-      </FaitsDemande>
+        <Fait libelle={t('detail.mode')} valeur={tc(`consultation.modes.${d.mode}`)} />
+        {d.budget && <Fait libelle={t('detail.budget')} valeur={tc(`consultation.budgets.${d.budget as 'moins50'}`)} />}
+        {service && <Fait libelle={t('detail.service')} valeur={service.titre} />}
+      </div>
       <Fait libelle={t('detail.besoin')} valeur={<span className="font-normal whitespace-pre-line">{d.besoin}</span>} />
       {d.creneaux.length > 0 && (
         <div className="flex flex-col gap-2">

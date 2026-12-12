@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
 import { Inbox } from 'lucide-react'
 import { useCollection } from '@/data'
-import { FaitsDemande } from '@/modules/consultation/consultants/components/FaitsDemande'
 import { FenetreAccepter, FenetreRefuser } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
@@ -70,8 +69,6 @@ function Demandes() {
       badges: (
         <>
           <BadgeDemande statut={d.statut} />
-          {d.genre === 'devis' && <Badge variant="violet">{tc('consultation.genresDemande.devis')}</Badge>}
-          {d.paiementId && <Badge variant="green">{t('payee')}</Badge>}
           <Badge variant="gray">{tc(`consultation.typesClient.${d.clientType}`)}</Badge>
           <Badge variant="gray">{tc(`consultation.modesCourts.${d.mode}`)}</Badge>
         </>
@@ -136,16 +133,15 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'demandes' })
   const { t: tc } = useTranslation()
   const moi = useMoiConsultant()
+  const service = useCollection('servicesConsultant').find((s) => s.id === d.serviceId)
   const r = useCollection('rendezVous').find((x) => x.id === d.rendezVousId)
-  const paiement = useCollection('paiementsConsultation').find((p) => p.id === d.paiementId)
   const [fenetre, setFenetre] = useState<'accepter' | 'refuser' | null>(null)
   if (!moi) return null
-  const devis = d.genre === 'devis'
   const etat: Record<StatutDemande, { ton: 'info' | 'succes' | 'attention'; texte: string }> = {
-    envoyee: { ton: 'info', texte: devis ? t('detail.aTraiterDevis', { client: d.clientNom }) : paiement ? t('detail.aTraiterPayee', { client: d.clientNom, montant: fcfa(paiement.montant) }) : t('detail.aTraiter', { client: d.clientNom }) },
+    envoyee: { ton: 'info', texte: t('detail.aTraiter', { client: d.clientNom }) },
     acceptee: { ton: 'succes', texte: r ? t('detail.acceptee', { quand: dateEtHeure(r.quand), montant: fcfa(r.montant), statut: tc(`consultation.statutsRdv.${r.statut}`) }) : t('detail.accepteeSeule') },
     mission: { ton: 'succes', texte: t('detail.mission') },
-    refusee: { ton: 'attention', texte: t('detail.refusee', { motif: d.motif ?? '—' }) + (paiement ? ` ${t('detail.rembourse')}` : '') },
+    refusee: { ton: 'attention', texte: t('detail.refusee', { motif: d.motif ?? '—' }) },
   }
   return (
     <div className="flex flex-col gap-2">
@@ -159,21 +155,10 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
               <Button variant="destructive" onClick={() => setFenetre('refuser')}>
                 {t('refuser.bouton')}
               </Button>
-              {/* Un devis se répond par une proposition (le devis) ; une demande payée, par un créneau. */}
-              {devis ? (
-                <Button asChild>
-                  <Lien to={ROUTES.espaceConsultant.proposition(d.id)}>{t('envoyerDevis')}</Lien>
-                </Button>
-              ) : (
-                <>
-                  {!paiement && (
-                    <Button asChild variant="secondary">
-                      <Lien to={ROUTES.espaceConsultant.proposition(d.id)}>{t('proposerMission')}</Lien>
-                    </Button>
-                  )}
-                  <Button onClick={() => setFenetre('accepter')}>{t('accepter.bouton')}</Button>
-                </>
-              )}
+              <Button asChild variant="secondary">
+                <Lien to={ROUTES.espaceConsultant.proposition(d.id)}>{t('proposerMission')}</Lien>
+              </Button>
+              <Button onClick={() => setFenetre('accepter')}>{t('accepter.bouton')}</Button>
             </span>
           )
         }
@@ -191,12 +176,14 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
           </Button>
         )}
         <p className="text-sm whitespace-pre-line text-foreground [overflow-wrap:anywhere]">{d.besoin}</p>
-        <FaitsDemande d={d} className="lg:grid-cols-3">
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           <Fait libelle={t('detail.client')} valeur={`${d.clientNom} · ${tc(`consultation.typesClient.${d.clientType}`)}`} />
           <Fait libelle={t('detail.recue')} valeur={formaterDate(d.le, 'dateHeure')} />
-        </FaitsDemande>
+          <Fait libelle={t('detail.mode')} valeur={tc(`consultation.modes.${d.mode}`)} />
+          {d.budget && <Fait libelle={t('detail.budget')} valeur={tc(`consultation.budgets.${d.budget as 'moins50'}`)} />}
+          {service && <Fait libelle={t('detail.service')} valeur={service.titre} />}
+        </div>
       </CartePro>
-      {!devis && (
       <CartePro titre={t('detail.creneaux')}>
         {d.creneaux.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t('detail.aucunCreneau')}</p>
@@ -210,7 +197,6 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
           </ul>
         )}
       </CartePro>
-      )}
       {d.pieces.length > 0 && (
         <CartePro titre={t('detail.documents', { count: d.pieces.length })}>
           <div>

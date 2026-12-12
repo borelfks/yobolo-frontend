@@ -61,8 +61,6 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
   const service = useCollection('servicesConsultant').find((s) => s.id === d.serviceId)
   const dispo = useCollection('disponibilitesConsultant').find((x) => x.id === moi.id)
   const rendezVous = useCollection('rendezVous').filter((r) => r.expertId === moi.id && occupe(r))
-  // Une demande payée à l'envoi : le prix est celui que le client a payé, le rendez-vous est confirmé.
-  const paiement = useCollection('paiementsConsultation').find((p) => p.id === d.paiementId && p.statut === 'paye')
   const [maintenant] = useState(() => new Date())
   const [duree, setDuree] = useState(() => String(service?.duree && service.type !== 'pack' ? service.duree : 60))
   const minutes = Number(duree)
@@ -75,7 +73,7 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
   const [essai, setEssai] = useState(false)
   const [envoi, setEnvoi] = useState(false)
   const creneau = choix === AUTRE ? autre[0] : choix
-  const prix = paiement ? paiement.montant : Number(montant.replace(/\s/g, ''))
+  const prix = Number(montant.replace(/\s/g, ''))
   const erreurs = {
     creneau: !creneau ? t('erreurs.creneau') : undefined,
     montant: !Number.isInteger(prix) || prix < 1000 ? t('erreurs.montant') : undefined,
@@ -136,8 +134,8 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
         <Champ id="acc-duree" label={t('duree')} requis>
           <ListeDeroulante id="acc-duree" valeur={duree} onChange={setDuree} options={durees.map((m) => ({ value: String(m), label: libelleDuree(m) }))} grand />
         </Champ>
-        <Champ id="acc-montant" label={t('montant')} requis aide={(paiement || montant) && !montrees.montant ? t('montantAide', { net: fcfa(prix - commissionDe(prix)) }) : undefined} erreur={montrees.montant}>
-          <ChampTexte id="acc-montant" inputMode="numeric" placeholder="35000" value={paiement ? String(paiement.montant) : montant} readOnly={!!paiement} onChange={(e) => setMontant(e.target.value.replace(/[^\d\s]/g, ''))} aria-invalid={!!montrees.montant || undefined} />
+        <Champ id="acc-montant" label={t('montant')} requis aide={montant && !montrees.montant ? t('montantAide', { net: fcfa(prix - commissionDe(prix)) }) : undefined} erreur={montrees.montant}>
+          <ChampTexte id="acc-montant" inputMode="numeric" placeholder="35000" value={montant} onChange={(e) => setMontant(e.target.value.replace(/[^\d\s]/g, ''))} aria-invalid={!!montrees.montant || undefined} />
         </Champ>
       </div>
       {d.mode !== 'enLigne' && (
@@ -145,7 +143,7 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
           <ChampTexte id="acc-adresse" maxLength={200} value={adresse} onChange={(e) => setAdresse(e.target.value)} aria-invalid={!!montrees.adresse || undefined} />
         </Champ>
       )}
-      <Encadre ton="info">{paiement ? t('infoPayee', { mode: tc(`consultation.modes.${d.mode}`), montant: fcfa(paiement.montant) }) : t('info', { mode: tc(`consultation.modes.${d.mode}`) })}</Encadre>
+      <Encadre ton="info">{t('info', { mode: tc(`consultation.modes.${d.mode}`) })}</Encadre>
     </Fenetre>
   )
 }

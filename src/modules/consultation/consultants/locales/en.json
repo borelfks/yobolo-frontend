@@ -68,8 +68,7 @@
       "semaine": "Available this week",
       "semaineProchaine": "Available next week"
     },
-    "demander": "Request a consultation",
-    "devis": "Request a quote"
+    "demander": "Request a consultation"
   },
   "service": {
     "heure": "{{prix}} / hour",
@@ -132,7 +131,7 @@
     "demander": "Request a consultation",
     "surMesure": {
       "titre": "Need a tailored offer?",
-      "texte": "Describe your project: {{nom}} sends you a detailed quote (price, stages, timing).",
+      "texte": "Describe your need: {{nom}} accepts a slot and suggests a price.",
       "bouton": "Request a quote"
     },
     "comparer": "Compare with other consultants",
@@ -158,23 +157,17 @@
       "delai": "Average response time: {{delai}}"
     },
     "certifieeYibolo": "Verified by YIBOLO",
-    "demanderService": "Request",
-    "demanderDevis": "Request a quote"
+    "demanderService": "Request"
   },
   "creneau": {
-    "aucun": "No free slot in the next 3 weeks.",
+    "aucun": "No free slot in the next 3 weeks. Send a consultation request: the consultant will suggest a date.",
     "jours": "Available days",
     "choisis_one": "{{count}} chosen",
     "choisis_other": "{{count}} chosen",
     "libres_one": "{{count}} free",
     "libres_other": "{{count}} free",
     "heures": "Free times on {{jour}}",
-    "max": "{{n}} of {{count}} slots chosen",
-    "moisPrecedent": "Previous month",
-    "moisSuivant": "Next month",
-    "legendeLibre": "Free slots",
-    "legendeChoisi": "Day shown",
-    "creneauxDu": "Slots on {{jour}}"
+    "max": "{{n}} of {{count}} slots chosen"
   },
   "paiement": {
     "moyen": "Payment method",
@@ -203,7 +196,7 @@
   },
   "demander": {
     "titre": "Request a consultation",
-    "sousTitre": "Describe your need and choose your slots: the consultant accepts one or declines.",
+    "sousTitre": "Describe your need: the consultant accepts one of your slots or declines. You only pay once they agree.",
     "etapes": {
       "besoin": "Need",
       "modalites": "Terms",
@@ -242,12 +235,7 @@
       "mode": "Choose a mode of delivery.",
       "creneaux": "Choose at least one slot.",
       "conditions": "Tick the box to send the request.",
-      "tropLourd": "The document is over 3 MB.",
-      "domaine": "Choose a field.",
-      "prestation": "Choose a type of service.",
-      "objectif": "Choose the main objective.",
-      "periode": "Enter the preferred period (end after start, from today).",
-      "paiement": "Check the payment details."
+      "tropLourd": "The document is over 3 MB."
     },
     "envoyee": {
       "titre": "Request sent",
@@ -255,45 +243,8 @@
       "etape1": "{{consultant}} reviews it and accepts a slot, or declines.",
       "etape2": "You are told in your notifications.",
       "etape3": "Once accepted, you pay to confirm the appointment.",
-      "voir": "See my request",
-      "titreDevis": "Quote request sent",
-      "etape1Devis": "{{consultant}} studies your project and sends you a quote, or declines.",
-      "etape3Devis": "You accept the quote (and pay the first stage), ask for a change or decline.",
-      "etape1Paye": "{{consultant}} accepts one of your slots: the appointment is confirmed.",
-      "etape3Paye": "If they decline, you are refunded {{montant}}."
-    },
-    "titreDevis": "Request a quote",
-    "sousTitreDevis": "Describe your project: the consultant replies with a detailed quote (price, stages, timing). Nothing is paid now.",
-    "recapDevis": "Your quote request",
-    "domaine": "Consulting field",
-    "domaineChoisir": "Choose a field",
-    "prestation": "Type of service",
-    "prestationChoisir": "Choose a type",
-    "description": "Description of the need",
-    "descriptionExemple": "Context, what you want to achieve, constraints…",
-    "objectif": "Main objective",
-    "objectifChoisir": "Choose an objective",
-    "resultats": "Expected results",
-    "facultatif": "(optional)",
-    "duree": "Preferred duration",
-    "dureeEstimee": "Estimated duration",
-    "dureeChoisir": "Choose a duration",
-    "negociable": "Budget negotiable",
-    "negociableCourt": "negotiable",
-    "periode": "Preferred period",
-    "periodeDu": "From",
-    "periodeAu": "To",
-    "periodeValeur": "from {{du}} to {{au}}",
-    "moments": "Preferred times",
-    "quandPayer": "When would you like to pay?",
-    "payerMaintenant": "Pay now · {{montant}}",
-    "payerMaintenantTexte": "The appointment is confirmed as soon as the consultant accepts a slot. If they decline, you are refunded.",
-    "payerApres": "Pay after the consultant agrees",
-    "payerApresTexte": "The consultant accepts a slot, then you pay to confirm the appointment.",
-    "infoPaye": "You pay {{montant}} now. If the consultant declines, you are refunded.",
-    "infoDevis": "Nothing is paid now. The consultant sends you a detailed quote: you accept it (and pay the first stage), ask for a change or decline.",
-    "envoyerPayer": "Pay {{montant}} and send",
-    "envoyerDevis": "Send the quote request"
+      "voir": "See my request"
+    }
   },
   "rdv": {
     "quand": "Date",
@@ -398,12 +349,7 @@
       "besoin": "Your need",
       "creneaux": "Preferred slots",
       "documents": "Attached documents",
-      "annuleYibolo": "Cancelled by YIBOLO: {{motif}}. You are refunded.",
-      "envoyeeDevis": "{{consultant}} is preparing your quote. You will be notified.",
-      "envoyeePayee": "You have paid {{montant}}. {{consultant}} accepts one of your slots (the appointment is then confirmed) or declines (you are refunded).",
-      "devisRecu": "{{consultant}} has sent you a quote: accept it, ask for a change or decline.",
-      "missionProposee": "{{consultant}} is proposing a project to you.",
-      "rembourse": "You have been refunded {{montant}}."
+      "annuleYibolo": "Cancelled by YIBOLO: {{motif}}. You are refunded."
     },
     "recuCourt": "Receipt",
     "recu": {
@@ -436,9 +382,7 @@
     "devisDemande": "Comparative quote request · {{reference}}",
     "devisDelai": "Preferred timeframe",
     "etapesPayees_one": "{{count}} of {{total}} stage paid",
-    "etapesPayees_other": "{{count}} of {{total}} stages paid",
-    "payee": "Paid",
-    "voirDevis": "View the quote"
+    "etapesPayees_other": "{{count}} of {{total}} stages paid"
   },
   "salle": {
     "titre": "Consultation room",
@@ -756,24 +700,5 @@
     },
     "telecharger": "Download the comparison (PDF)",
     "etabliLe": "Comparison made on YIBOLO on {{date}}."
-  },
-  "faitsDemande": {
-    "genre": "Type of request",
-    "domaine": "Consulting field",
-    "prestation": "Type of service",
-    "service": "Service",
-    "mode": "Mode of delivery",
-    "duree": "Preferred duration",
-    "dureeEstimee": "Estimated duration",
-    "budget": "Budget",
-    "negociable": "negotiable",
-    "objectif": "Main objective",
-    "resultats": "Expected results",
-    "periode": "Preferred period",
-    "periodeValeur": "from {{du}} to {{au}}",
-    "moments": "Preferred times",
-    "paiement": "Payment",
-    "paye": "Paid · {{montant}} ({{moyen}})",
-    "rembourse": "Refunded · {{montant}}"
   }
 }
