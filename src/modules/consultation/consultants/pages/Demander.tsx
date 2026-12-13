@@ -76,7 +76,8 @@ function Demande() {
   const [objectif, setObjectif] = useState('')
   const [resultats, setResultats] = useState<ResultatDemande[]>([])
   const [mode, setMode] = useState<ModeIntervention | ''>('')
-  const [duree, setDuree] = useState<string>(() => dureeDemandeDe(depart))
+  // Un créneau de la page publique : un rendez-vous d'une heure, sauf si le service dit autre chose.
+  const [duree, setDuree] = useState<string>(() => dureeDemandeDe(depart) || (params.get('creneau') ? 'h1' : ''))
   const [budget, setBudget] = useState('')
   const [du, setDu] = useState('')
   const [au, setAu] = useState('')

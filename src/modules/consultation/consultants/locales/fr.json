@@ -131,7 +131,7 @@
     "demander": "Demander une consultation",
     "surMesure": {
       "titre": "Besoin d’une offre sur mesure ?",
-      "texte": "Décrivez votre besoin : {{nom}} accepte un créneau et vous propose un prix.",
+      "texte": "Décrivez votre besoin : {{nom}} vous propose un rendez-vous ou une mission.",
       "bouton": "Demander un devis"
     },
     "comparer": "Comparer avec d’autres consultants",
@@ -167,7 +167,6 @@
     "libres_one": "{{count}} libre",
     "libres_other": "{{count}} libres",
     "heures": "Heures libres le {{jour}}",
-    "max": "{{n}} sur {{count}} créneaux choisis",
     "moisPrecedent": "Mois précédent",
     "moisSuivant": "Mois suivant",
     "legendeLibre": "Créneaux libres",

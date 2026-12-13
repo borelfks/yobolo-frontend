@@ -137,8 +137,10 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
   const r = useCollection('rendezVous').find((x) => x.id === d.rendezVousId)
   const [fenetre, setFenetre] = useState<'accepter' | 'refuser' | null>(null)
   if (!moi) return null
+  // Une mission de plusieurs jours (une période, pas de créneau) : on y répond d'abord par une proposition de mission.
+  const mission = d.creneaux.length === 0 && !!d.periode
   const etat: Record<StatutDemande, { ton: 'info' | 'succes' | 'attention'; texte: string }> = {
-    envoyee: { ton: 'info', texte: t('detail.aTraiter', { client: d.clientNom }) },
+    envoyee: { ton: 'info', texte: mission && d.periode ? t('detail.aTraiterMission', { client: d.clientNom, du: formaterDate(d.periode.du, 'abregee'), au: formaterDate(d.periode.au, 'abregee') }) : t('detail.aTraiter', { client: d.clientNom }) },
     acceptee: { ton: 'succes', texte: r ? t('detail.acceptee', { quand: dateEtHeure(r.quand), montant: fcfa(r.montant), statut: tc(`consultation.statutsRdv.${r.statut}`) }) : t('detail.accepteeSeule') },
     mission: { ton: 'succes', texte: t('detail.mission') },
     refusee: { ton: 'attention', texte: t('detail.refusee', { motif: d.motif ?? '—' }) },
@@ -155,10 +157,12 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
               <Button variant="destructive" onClick={() => setFenetre('refuser')}>
                 {t('refuser.bouton')}
               </Button>
-              <Button asChild variant="secondary">
+              <Button asChild variant={mission ? 'default' : 'secondary'}>
                 <Lien to={ROUTES.espaceConsultant.proposition(d.id)}>{t('proposerMission')}</Lien>
               </Button>
-              <Button onClick={() => setFenetre('accepter')}>{t('accepter.bouton')}</Button>
+              <Button variant={mission ? 'secondary' : 'default'} onClick={() => setFenetre('accepter')}>
+                {t('accepter.bouton')}
+              </Button>
             </span>
           )
         }
@@ -181,19 +185,21 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
           <Fait libelle={t('detail.recue')} valeur={formaterDate(d.le, 'dateHeure')} />
         </FaitsDemande>
       </CartePro>
-      <CartePro titre={t('detail.creneaux')}>
-        {d.creneaux.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{t('detail.aucunCreneau')}</p>
-        ) : (
-          <ul className="flex flex-wrap gap-2">
-            {d.creneaux.map((c) => (
-              <li key={c}>
-                <Badge variant={r?.quand === c ? 'green' : 'outline'}>{dateEtHeure(c)}</Badge>
-              </li>
-            ))}
-          </ul>
-        )}
-      </CartePro>
+      {!mission && (
+        <CartePro titre={t('detail.creneaux')}>
+          {d.creneaux.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t('detail.aucunCreneau')}</p>
+          ) : (
+            <ul className="flex flex-wrap gap-2">
+              {d.creneaux.map((c) => (
+                <li key={c}>
+                  <Badge variant={r?.quand === c ? 'green' : 'outline'}>{dateEtHeure(c)}</Badge>
+                </li>
+              ))}
+            </ul>
+          )}
+        </CartePro>
+      )}
       {d.pieces.length > 0 && (
         <CartePro titre={t('detail.documents', { count: d.pieces.length })}>
           <div>

@@ -62,6 +62,8 @@ export const RESULTATS_DEMANDE: readonly ResultatDemande[] = ['diagnostic', 'rec
 export const DUREES_DEMANDE = ['h1', 'h2', 'demiJournee', 'journee', 'jours', 'semaines'] as const
 /** Les durées d'un rendez-vous (un créneau dans le calendrier) ; au-delà, une mission (une période souhaitée). */
 export const DUREES_RENDEZ_VOUS: readonly string[] = ['h1', 'h2', 'demiJournee', 'journee']
+/** La durée estimée d'une demande, en minutes, pour le rendez-vous que le consultant accepte (une journée de travail : 7 h). */
+export const MINUTES_DUREE_DEMANDE: Partial<Record<(typeof DUREES_DEMANDE)[number], number>> = { h1: 60, h2: 120, demiJournee: 240, journee: 420 }
 /** La durée estimée qui correspond à un service (sa durée en minutes ; un pack dure des semaines). */
 export const dureeDemandeDe = (s?: Pick<ServiceConsultant, 'type' | 'duree'>): (typeof DUREES_DEMANDE)[number] | '' => {
   if (!s) return ''

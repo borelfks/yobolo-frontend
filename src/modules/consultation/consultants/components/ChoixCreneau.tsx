@@ -9,13 +9,13 @@ import { formaterDate } from '@/shared/utils/dates'
 const JOURS = ['1', '2', '3', '4', '5', '6', '7'] as const
 
 /**
- * Choisir un créneau libre (ou plusieurs, `max`) dans un calendrier du mois
+ * Choisir un créneau libre dans un calendrier du mois
  * (images du client) : les jours qui ont des créneaux libres sont marqués, on
- * clique un jour, puis une ou plusieurs heures de ce jour. Demander une
+ * clique un jour, puis une heure de ce jour. Demander une
  * consultation (le créneau souhaité), reporter, accepter une demande,
  * planifier un point d'étape. `vide` : le texte quand aucun créneau n'est libre.
  */
-export function ChoixCreneau({ creneaux, valeur, onChange, max = 1, invalide, vide }: { creneaux: { jour: Date; heures: Date[] }[]; valeur: string[]; onChange: (v: string[]) => void; max?: number; invalide?: boolean; vide?: string }) {
+export function ChoixCreneau({ creneaux, valeur, onChange, invalide, vide }: { creneaux: { jour: Date; heures: Date[] }[]; valeur: string[]; onChange: (v: string[]) => void; invalide?: boolean; vide?: string }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'creneau' })
   const { t: tc } = useTranslation()
   const premierChoisi = creneaux.find((c) => valeur.some((v) => isSameDay(new Date(v), c.jour)))
@@ -34,8 +34,7 @@ export function ChoixCreneau({ creneaux, valeur, onChange, max = 1, invalide, vi
   const dernier = startOfMonth(creneaux[creneaux.length - 1]!.jour)
   const jours = eachDayOfInterval({ start: startOfWeek(mois, { weekStartsOn: 1 }), end: endOfWeek(endOfMonth(mois), { weekStartsOn: 1 }) })
   const choisir = (iso: string) => {
-    if (valeur.includes(iso)) return onChange(valeur.filter((v) => v !== iso))
-    onChange(max === 1 ? [iso] : valeur.length < max ? [...valeur, iso] : valeur)
+    onChange(valeur.includes(iso) ? [] : [iso])
   }
   return (
     <div className={cn('grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]', invalide && 'rounded-md ring-2 ring-destructive ring-offset-2')}>
@@ -103,7 +102,6 @@ export function ChoixCreneau({ creneaux, valeur, onChange, max = 1, invalide, vi
             )
           })}
         </div>
-        {max > 1 && <p className="text-xs text-muted-foreground">{t('max', { count: max, n: valeur.length })}</p>}
       </div>
     </div>
   )

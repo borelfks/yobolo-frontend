@@ -14,7 +14,7 @@ import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { DemandeConsultation, Expert, RendezVous } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { DUREES_FORMATION, DUREES_SEANCE } from '@/shared/utils/consultation'
+import { DUREES_FORMATION, DUREES_SEANCE, MINUTES_DUREE_DEMANDE } from '@/shared/utils/consultation'
 import { formaterDate } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
 import { accepterDemande, refuserDemande } from '@/shared/utils/rendezVous'
@@ -62,7 +62,8 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
   const dispo = useCollection('disponibilitesConsultant').find((x) => x.id === moi.id)
   const rendezVous = useCollection('rendezVous').filter((r) => r.expertId === moi.id && occupe(r))
   const [maintenant] = useState(() => new Date())
-  const [duree, setDuree] = useState(() => String(service?.duree && service.type !== 'pack' ? service.duree : 60))
+  // La durée du service, sinon la durée estimée par le client.
+  const [duree, setDuree] = useState(() => String(service?.duree && service.type !== 'pack' ? service.duree : (MINUTES_DUREE_DEMANDE[d.duree as keyof typeof MINUTES_DUREE_DEMANDE] ?? 60)))
   const minutes = Number(duree)
   const libre = (iso: string) => parseISO(iso) > maintenant && !rendezVous.some((r) => areIntervalsOverlapping({ start: parseISO(iso), end: addMinutes(parseISO(iso), minutes) }, { start: parseISO(r.quand), end: addMinutes(parseISO(r.quand), r.duree) }))
   const souhaites = d.creneaux.filter(libre)

@@ -60,8 +60,9 @@ function Formulaire({ moi, demande, mission }: { moi: Expert; demande?: DemandeC
   const [contexte, setContexte] = useState(mission?.contexte ?? demande?.besoin ?? '')
   const [objectifs, setObjectifs] = useState<string[]>(mission?.objectifs ?? [])
   const [livrables, setLivrables] = useState<string[]>(mission?.livrables ?? [])
+  // Une demande de mission : la première échéance est la fin de la période souhaitée par le client.
   const [etapes, setEtapes] = useState<EtapeSaisie[]>(() =>
-    mission ? mission.etapes.map((e) => ({ id: e.id, titre: e.titre, montant: String(e.montant), echeance: e.echeance })) : [{ id: 'e1', titre: '', montant: '', echeance: echeanceParDefaut(0) }],
+    mission ? mission.etapes.map((e) => ({ id: e.id, titre: e.titre, montant: String(e.montant), echeance: e.echeance })) : [{ id: 'e1', titre: '', montant: '', echeance: demande?.periode?.au ?? echeanceParDefaut(0) }],
   )
   const [pieces, setPieces] = useState<PieceConsultant[]>(mission?.pieces ?? [])
   const [essai, setEssai] = useState(false)

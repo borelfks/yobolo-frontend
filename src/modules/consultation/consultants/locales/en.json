@@ -131,7 +131,7 @@
     "demander": "Request a consultation",
     "surMesure": {
       "titre": "Need a tailored offer?",
-      "texte": "Describe your need: {{nom}} accepts a slot and suggests a price.",
+      "texte": "Describe your need: {{nom}} suggests an appointment or a project.",
       "bouton": "Request a quote"
     },
     "comparer": "Compare with other consultants",
@@ -167,7 +167,6 @@
     "libres_one": "{{count}} free",
     "libres_other": "{{count}} free",
     "heures": "Free times on {{jour}}",
-    "max": "{{n}} of {{count}} slots chosen",
     "moisPrecedent": "Previous month",
     "moisSuivant": "Next month",
     "legendeLibre": "Free slots",

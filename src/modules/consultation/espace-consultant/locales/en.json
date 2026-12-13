@@ -491,7 +491,8 @@
       "documents_one": "Attached document ({{count}})",
       "documents_other": "Attached documents ({{count}})",
       "mission": "You replied with an assignment proposal.",
-      "voirMission": "View the assignment"
+      "voirMission": "View the assignment",
+      "aTraiterMission": "{{client}} would like a project from {{du}} to {{au}}: propose a project (content, stages, price) or decline."
     },
     "accepter": {
       "bouton": "Accept",

@@ -491,7 +491,8 @@
       "documents_one": "Document joint ({{count}})",
       "documents_other": "Documents joints ({{count}})",
       "mission": "Vous avez répondu par une proposition de mission.",
-      "voirMission": "Voir la mission"
+      "voirMission": "Voir la mission",
+      "aTraiterMission": "{{client}} souhaite une mission du {{du}} au {{au}} : proposez une mission (contenu, étapes, prix) ou refusez."
     },
     "accepter": {
       "bouton": "Accepter",
