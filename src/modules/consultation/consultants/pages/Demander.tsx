@@ -19,9 +19,9 @@ import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import { RadioGroup, RadioGroupCard, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { DemandeConsultation, ModeIntervention, MomentJournee, ObjectifDemande, PrestationDemande, ResultatDemande } from '@/shared/types'
+import type { DemandeConsultation, ModeIntervention, ObjectifDemande, PrestationDemande, ResultatDemande } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { DUREES_DEMANDE, MODES_INTERVENTION, MOMENTS_JOURNEE, OBJECTIFS_DEMANDE, PRESTATIONS_DEMANDE, RESULTATS_DEMANDE } from '@/shared/utils/consultation'
+import { DUREES_DEMANDE, DUREES_RENDEZ_VOUS, dureeDemandeDe, MODES_INTERVENTION, OBJECTIFS_DEMANDE, PRESTATIONS_DEMANDE, RESULTATS_DEMANDE } from '@/shared/utils/consultation'
 import { formaterDate, jourISO } from '@/shared/utils/dates'
 import { joindreFichier, TAILLE_MAX_DOCUMENT, tailleFichier } from '@/shared/utils/fichiers'
 import { demander, mesConsultationsDe } from '@/shared/utils/rendezVous'
@@ -36,9 +36,10 @@ type Duree = (typeof DUREES_DEMANDE)[number]
  * « Demander une consultation » (images du client) : un besoin plus large qu'un
  * service, ou un service sur devis, en 4 étapes. Besoin (domaine, type de prestation,
  * service, objet, besoin, objectif principal, résultats attendus) · Modalités (mode,
- * durée estimée, budget, période souhaitée, créneaux préférés, puis jusqu'à 3 créneaux
- * choisis dans les disponibilités de l'expert) · Documents · Confirmation. Rien n'est
- * payé : le consultant accepte un des créneaux (le client paie alors pour confirmer) ou refuse.
+ * durée estimée, budget ; une consultation courte se fixe sur **un créneau** du calendrier
+ * des disponibilités de l'expert, une mission de plusieurs jours sur une **période souhaitée**)
+ * · Documents · Confirmation. Rien n'est payé : le consultant accepte le créneau (ou en
+ * propose un autre ; le client paie alors pour confirmer), propose une mission, ou refuse.
  */
 export function Demander() {
   return (
@@ -64,7 +65,7 @@ function Demande() {
   const navigate = useNavigate()
   const [maintenant] = useState(() => new Date())
   const depart = c?.services.find((s) => s.id === params.get('service'))
-  // Un créneau choisi dans « Disponibilités » de la page publique arrive déjà coché, et la période commence ce jour-là.
+  // Un créneau choisi dans « Disponibilités » de la page publique arrive déjà coché.
   const creneauDepart = params.get('creneau')
   const [etape, setEtape] = useState(0)
   const [serviceId, setServiceId] = useState(depart?.id ?? AUCUN)
@@ -75,11 +76,10 @@ function Demande() {
   const [objectif, setObjectif] = useState('')
   const [resultats, setResultats] = useState<ResultatDemande[]>([])
   const [mode, setMode] = useState<ModeIntervention | ''>('')
-  const [duree, setDuree] = useState('')
+  const [duree, setDuree] = useState<string>(() => dureeDemandeDe(depart))
   const [budget, setBudget] = useState('')
-  const [du, setDu] = useState(() => (creneauDepart ? jourISO(new Date(creneauDepart)) : ''))
+  const [du, setDu] = useState('')
   const [au, setAu] = useState('')
-  const [moments, setMoments] = useState<MomentJournee[]>([])
   const [creneaux, setCreneaux] = useState<string[]>(() => (creneauDepart ? [creneauDepart] : []))
   const [pieces, setPieces] = useState<File[]>([])
   const [accepte, setAccepte] = useState(false)
@@ -102,13 +102,13 @@ function Demande() {
   const service = c.services.find((s) => s.id === serviceId)
   const aujourdhui = jourISO(maintenant)
   const periodeValide = !!du && !!au && du >= aujourdhui && au >= du
-  // Les disponibilités de l'expert dans la période souhaitée ; les créneaux choisis hors de la période ne comptent plus.
-  const dansPeriode = (d: Date) => periodeValide && jourISO(d) >= du && jourISO(d) <= au
-  const libres = creneauxLibres(dispo, rendezVous, 60, maintenant).filter((x) => dansPeriode(x.jour))
-  const choisis = creneaux.filter((x) => dansPeriode(new Date(x)))
+  // Une consultation courte : un créneau du calendrier ; une mission de plusieurs jours : une période.
+  const rendezVousCourt = !!duree && DUREES_RENDEZ_VOUS.includes(duree)
+  const mission = !!duree && !rendezVousCourt
+  const libres = creneauxLibres(dispo, rendezVous, 60, maintenant)
   const fautes: Record<string, boolean>[] = [
     { domaine: !domaine, prestation: !prestation, objet: objet.trim().length < 5, besoin: besoin.trim().length < 30, objectif: !objectif },
-    { mode: !mode, duree: !duree, periode: !periodeValide, creneaux: periodeValide && choisis.length === 0 && libres.length > 0 },
+    { mode: !mode, duree: !duree, periode: mission && !periodeValide, creneaux: rendezVousCourt && creneaux.length === 0 && libres.length > 0 },
     {},
     { conditions: !accepte },
   ]
@@ -125,6 +125,7 @@ function Demande() {
     if (!objet) setObjet(s.titre)
     if (!domaine && s.domaine) setDomaine(s.domaine)
     if (!prestation) setPrestation(s.type === 'formation' ? 'formation' : (s.prestation ?? ''))
+    if (!duree) setDuree(dureeDemandeDe(s))
   }
   const basculer = <T,>(liste: T[], v: T, oui: boolean) => (oui ? [...liste, v] : liste.filter((x) => x !== v))
   const suivant = async () => {
@@ -150,9 +151,8 @@ function Demande() {
         mode: mode as ModeIntervention,
         duree,
         budget: budget || undefined,
-        periode: { du, au },
-        moments,
-        creneaux: choisis,
+        periode: mission ? { du, au } : undefined,
+        creneaux: rendezVousCourt ? creneaux : [],
         pieces: joints,
       })
       setEnvoyee(d)
@@ -202,9 +202,9 @@ function Demande() {
     [t('mode'), mode ? tc(`consultation.modes.${mode}`) : ''],
     [t('duree'), duree ? tc(`consultation.dureesDemande.${duree as Duree}`) : ''],
     ...(budget ? [[t('budget'), tc(`consultation.budgets.${budget as (typeof BUDGETS_DEMANDE)[number]}`)] as [string, string]] : []),
-    [t('periode'), periodeValide ? t('periodeValeur', { du: formaterDate(du, 'abregee'), au: formaterDate(au, 'abregee') }) : ''],
-    ...(moments.length ? [[t('moments'), moments.map((m) => tc(`consultation.moments.${m}`)).join(' · ')] as [string, string]] : []),
-    [t('creneaux'), choisis.map((x) => `${formaterDate(x, 'jourMois')} ${formaterDate(x, 'heure')}`).join(' · ')],
+    mission
+      ? [t('periode'), periodeValide ? t('periodeValeur', { du: formaterDate(du, 'abregee'), au: formaterDate(au, 'abregee') }) : '']
+      : [t('creneaux'), creneaux.map((x) => `${formaterDate(x, 'jourMois')} ${formaterDate(x, 'heure')}`).join(' · ')],
     [t('etapes.documents'), t('nbDocuments', { count: pieces.length })],
   ]
 
@@ -285,12 +285,13 @@ function Demande() {
                   <ListeDeroulante id="d-budget" valeur={budget} onChange={setBudget} options={BUDGETS_DEMANDE.map((b) => ({ value: b, label: tc(`consultation.budgets.${b}`) }))} placeholder={t('budgetChoisir')} grand />
                 </Champ>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              {!duree && <p className="rounded-md border border-border bg-muted px-3 py-3 text-sm text-muted-foreground">{t('quandAide')}</p>}
+              {mission && (
                 <fieldset className="flex flex-col gap-2">
                   <legend className="mb-1.5 text-sm font-bold text-foreground">
                     {t('periode')} <span className="text-destructive">*</span>
                   </legend>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <Champ id="d-du" label={t('periodeDu')}>
                       <ChampTexte id="d-du" type="date" min={aujourdhui} value={du} onChange={(e) => setDu(e.target.value)} aria-invalid={!!erreur('periode') || undefined} />
                     </Champ>
@@ -298,31 +299,19 @@ function Demande() {
                       <ChampTexte id="d-au" type="date" min={du || aujourdhui} value={au} onChange={(e) => setAu(e.target.value)} aria-invalid={!!erreur('periode') || undefined} />
                     </Champ>
                   </div>
-                  {erreur('periode') && <p className="text-xs font-semibold text-destructive">{erreur('periode')}</p>}
+                  {erreur('periode') ? <p className="text-xs font-semibold text-destructive">{erreur('periode')}</p> : <p className="text-xs text-muted-foreground">{t('periodeAide')}</p>}
                 </fieldset>
-                <fieldset className="flex flex-col gap-2.5">
-                  <legend className="mb-1.5 text-sm font-bold text-foreground">
-                    {t('moments')} <span className="font-normal text-muted-foreground">{t('facultatif')}</span>
-                  </legend>
-                  {MOMENTS_JOURNEE.map((m) => (
-                    <CaseACocher key={m} label={tc(`consultation.moments.${m}`)} checked={moments.includes(m)} onCheckedChange={(v) => setMoments(basculer(moments, m, v === true))} />
-                  ))}
-                </fieldset>
-              </div>
-              <div className="flex flex-col gap-2">
-                <b className="text-sm text-foreground">
-                  {t('disponibilites')} {periodeValide && libres.length > 0 && <span className="text-destructive">*</span>}
-                </b>
-                {periodeValide ? (
-                  <>
-                    {libres.length > 0 && <p className="text-xs text-muted-foreground">{t('creneauxAide')}</p>}
-                    <ChoixCreneau key={`${du}-${au}`} creneaux={libres} valeur={choisis} onChange={setCreneaux} max={3} invalide={!!erreur('creneaux')} vide={t('aucunDansPeriode')} />
-                    {erreur('creneaux') && <p className="text-xs font-semibold text-destructive">{erreur('creneaux')}</p>}
-                  </>
-                ) : (
-                  <p className="rounded-md border border-border bg-muted px-3 py-3 text-sm text-muted-foreground">{t('disponibilitesAide')}</p>
-                )}
-              </div>
+              )}
+              {rendezVousCourt && (
+                <div className="flex flex-col gap-2">
+                  <b className="text-sm text-foreground">
+                    {t('creneaux')} {libres.length > 0 && <span className="text-destructive">*</span>}
+                  </b>
+                  {libres.length > 0 && <p className="text-xs text-muted-foreground">{t('creneauxAide')}</p>}
+                  <ChoixCreneau creneaux={libres} valeur={creneaux} onChange={setCreneaux} invalide={!!erreur('creneaux')} vide={t('aucunCreneau')} />
+                  {erreur('creneaux') && <p className="text-xs font-semibold text-destructive">{erreur('creneaux')}</p>}
+                </div>
+              )}
             </div>
           )}
           {etape === 2 && (

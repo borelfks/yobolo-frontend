@@ -201,7 +201,7 @@
   },
   "demander": {
     "titre": "Request a consultation",
-    "sousTitre": "Describe your need: the consultant accepts one of your slots or declines. You only pay once they agree.",
+    "sousTitre": "Describe your need: the consultant accepts your slot or declines. You only pay once they agree.",
     "etapes": {
       "besoin": "Need",
       "modalites": "Terms",
@@ -221,8 +221,8 @@
     "budget": "Budget",
     "budgetAide": "To help the consultant suggest a price.",
     "budgetChoisir": "Choose a budget",
-    "creneaux": "Preferred slots",
-    "creneauxAide": "Choose up to 3 slots within the period: the consultant accepts one.",
+    "creneaux": "Preferred slot",
+    "creneauxAide": "Choose the day, then the time, from the expert’s availability.",
     "documentsAide": "Attach anything that helps explain your need (optional): up to 5 documents, 3 MB each.",
     "ajouterDocument": "Add a document",
     "retirer": "Remove {{nom}}",
@@ -238,7 +238,7 @@
       "objet": "The subject has at least 5 characters.",
       "besoin": "Describe your need in at least 30 characters.",
       "mode": "Choose a mode of delivery.",
-      "creneaux": "Choose at least one slot.",
+      "creneaux": "Choose a slot.",
       "conditions": "Tick the box to send the request.",
       "tropLourd": "The document is over 3 MB.",
       "domaine": "Choose a field.",
@@ -250,7 +250,7 @@
     "envoyee": {
       "titre": "Request sent",
       "texte": "{{consultant}} has received your request {{reference}}.",
-      "etape1": "{{consultant}} reviews it and accepts a slot, or declines.",
+      "etape1": "{{consultant}} reviews it and accepts your slot (or suggests another), or declines.",
       "etape2": "You are told in your notifications.",
       "etape3": "Once accepted, you pay to confirm the appointment.",
       "voir": "See my request"
@@ -268,10 +268,9 @@
     "periodeDu": "From",
     "periodeAu": "To",
     "periodeValeur": "from {{du}} to {{au}}",
-    "moments": "Preferred times",
-    "disponibilites": "Expert’s availability",
-    "disponibilitesAide": "Enter the preferred period to see the expert’s availability.",
-    "aucunDansPeriode": "No free slot in this period: the consultant will suggest a date."
+    "quandAide": "Choose the estimated duration first: a consultation is set on a slot, a project over several days on a period.",
+    "periodeAide": "The consultant will suggest dates within this period.",
+    "aucunCreneau": "No free slot in the next 3 weeks: the consultant will suggest a date."
   },
   "rdv": {
     "quand": "Date",
@@ -374,7 +373,7 @@
       "budget": "Budget",
       "service": "Service",
       "besoin": "Your need",
-      "creneaux": "Preferred slots",
+      "creneaux": "Preferred slot",
       "documents": "Attached documents",
       "annuleYibolo": "Cancelled by YIBOLO: {{motif}}. You are refunded."
     },
@@ -738,7 +737,6 @@
     "duree": "Estimated duration",
     "budget": "Budget",
     "periode": "Preferred period",
-    "periodeValeur": "from {{du}} to {{au}}",
-    "moments": "Preferred times"
+    "periodeValeur": "from {{du}} to {{au}}"
   }
 }

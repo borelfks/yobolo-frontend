@@ -50,7 +50,7 @@ export function LigneRdv({ r, avecJour = false }: { r: RendezVous; avecJour?: bo
 }
 
 /**
- * Accepter une demande : un des créneaux souhaités par le client (encore
+ * Accepter une demande : le créneau souhaité par le client (encore
  * libre) ou un autre créneau, la durée, le prix, le lieu. Le client est
  * prévenu et paie pour confirmer.
  */

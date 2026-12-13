@@ -667,8 +667,6 @@ export type StatutDemande = 'envoyee' | 'acceptee' | 'mission' | 'refusee'
 export type ObjectifDemande = 'conseil' | 'audit' | 'projet' | 'equipe' | 'autre'
 /** Les résultats attendus d'une demande. */
 export type ResultatDemande = 'diagnostic' | 'recommandations' | 'miseEnOeuvre' | 'formation'
-/** Les créneaux préférés d'une demande : matin, après-midi, soir. */
-export type MomentJournee = 'matin' | 'apresMidi' | 'soir'
 /** Une demande de consultation (« Demander une consultation ») : un besoin décrit, sans paiement ; le consultant accepte un créneau ou refuse. */
 export type DemandeConsultation = {
   id: string
@@ -691,10 +689,9 @@ export type DemandeConsultation = {
   duree?: string
   /** Tranche du budget indicatif (clé de `BUDGETS_DEMANDE`). */
   budget?: string
-  /** Période souhaitée (jours « 2026-12-20 ») et créneaux préférés de la journée. */
+  /** Une mission de plusieurs jours : la période souhaitée (jours « 2026-12-20 ») ; le consultant propose ses dates. */
   periode?: { du: string; au: string }
-  moments?: MomentJournee[]
-  /** Les créneaux souhaités par le client (ISO), choisis dans le calendrier des disponibilités. */
+  /** Une consultation courte : le créneau souhaité (ISO, un seul), choisi dans le calendrier des disponibilités ; vide pour une mission. */
   creneaux: string[]
   pieces: PieceConsultant[]
   statut: StatutDemande

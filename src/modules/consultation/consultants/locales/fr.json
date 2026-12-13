@@ -201,7 +201,7 @@
   },
   "demander": {
     "titre": "Demander une consultation",
-    "sousTitre": "Décrivez votre besoin : le consultant accepte un de vos créneaux ou refuse. Vous ne payez qu’après son accord.",
+    "sousTitre": "Décrivez votre besoin : le consultant accepte votre créneau ou refuse. Vous ne payez qu’après son accord.",
     "etapes": {
       "besoin": "Besoin",
       "modalites": "Modalités",
@@ -221,8 +221,8 @@
     "budget": "Budget",
     "budgetAide": "Pour aider le consultant à proposer un tarif.",
     "budgetChoisir": "Choisir un budget",
-    "creneaux": "Créneaux souhaités",
-    "creneauxAide": "Choisissez jusqu’à 3 créneaux dans la période : le consultant en accepte un.",
+    "creneaux": "Créneau souhaité",
+    "creneauxAide": "Choisissez le jour, puis l’heure, parmi les disponibilités de l’expert.",
     "documentsAide": "Joignez ce qui aide à comprendre votre besoin (facultatif) : 5 documents au plus, 3 Mo chacun.",
     "ajouterDocument": "Ajouter un document",
     "retirer": "Retirer {{nom}}",
@@ -238,7 +238,7 @@
       "objet": "L’objet compte au moins 5 caractères.",
       "besoin": "Décrivez votre besoin en 30 caractères au moins.",
       "mode": "Choisissez un mode d’intervention.",
-      "creneaux": "Choisissez au moins un créneau.",
+      "creneaux": "Choisissez un créneau.",
       "conditions": "Cochez la case pour envoyer la demande.",
       "tropLourd": "Le document dépasse 3 Mo.",
       "domaine": "Choisissez un domaine.",
@@ -250,7 +250,7 @@
     "envoyee": {
       "titre": "Demande envoyée",
       "texte": "{{consultant}} a reçu votre demande {{reference}}.",
-      "etape1": "{{consultant}} l’étudie et accepte un créneau, ou refuse.",
+      "etape1": "{{consultant}} l’étudie et accepte votre créneau (ou en propose un autre), ou refuse.",
       "etape2": "Vous êtes prévenu dans vos notifications.",
       "etape3": "Accepté, vous payez pour confirmer le rendez-vous.",
       "voir": "Voir ma demande"
@@ -268,10 +268,9 @@
     "periodeDu": "Du",
     "periodeAu": "Au",
     "periodeValeur": "du {{du}} au {{au}}",
-    "moments": "Créneaux préférés",
-    "disponibilites": "Disponibilités de l’expert",
-    "disponibilitesAide": "Indiquez la période souhaitée pour voir les disponibilités de l’expert.",
-    "aucunDansPeriode": "Aucun créneau libre dans cette période : le consultant vous proposera une date."
+    "quandAide": "Choisissez d’abord la durée estimée : une consultation se fixe sur un créneau, une mission de plusieurs jours sur une période.",
+    "periodeAide": "Le consultant vous proposera ses dates dans cette période.",
+    "aucunCreneau": "Aucun créneau libre dans les 3 prochaines semaines : le consultant vous proposera une date."
   },
   "rdv": {
     "quand": "Date",
@@ -374,7 +373,7 @@
       "budget": "Budget",
       "service": "Service",
       "besoin": "Votre besoin",
-      "creneaux": "Créneaux souhaités",
+      "creneaux": "Créneau souhaité",
       "documents": "Documents joints",
       "annuleYibolo": "Annulé par YIBOLO : {{motif}}. Vous êtes remboursé."
     },
@@ -738,7 +737,6 @@
     "duree": "Durée estimée",
     "budget": "Budget",
     "periode": "Période souhaitée",
-    "periodeValeur": "du {{du}} au {{au}}",
-    "moments": "Créneaux préférés"
+    "periodeValeur": "du {{du}} au {{au}}"
   }
 }

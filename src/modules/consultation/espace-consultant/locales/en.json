@@ -486,7 +486,7 @@
       "voirRdv": "View the appointment",
       "client": "Client",
       "recue": "Received on",
-      "creneaux": "Preferred slots",
+      "creneaux": "Preferred slot",
       "aucunCreneau": "The client did not suggest a slot: suggest one.",
       "documents_one": "Attached document ({{count}})",
       "documents_other": "Attached documents ({{count}})",

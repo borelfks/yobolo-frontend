@@ -12,7 +12,7 @@ import type { BUDGETS_DEMANDE } from '@/shared/utils/reservations'
 /**
  * Ce que dit une demande de consultation (client et consultant, un seul code) : domaine,
  * type de prestation, service, objectif, résultats attendus, mode, durée estimée, budget,
- * période souhaitée et créneaux préférés. `children` : les faits propres au lecteur
+ * période souhaitée (une mission). `children` : les faits propres au lecteur
  * (référence, client, date), en tête.
  */
 export function FaitsDemande({ d, children, className }: { d: DemandeConsultation; children?: ReactNode; className?: string }) {
@@ -32,7 +32,6 @@ export function FaitsDemande({ d, children, className }: { d: DemandeConsultatio
       {d.duree && <Fait libelle={t('duree')} valeur={tc(`consultation.dureesDemande.${d.duree as (typeof DUREES_DEMANDE)[number]}`)} />}
       {d.budget && <Fait libelle={t('budget')} valeur={tc(`consultation.budgets.${d.budget as (typeof BUDGETS_DEMANDE)[number]}`)} />}
       {d.periode && <Fait libelle={t('periode')} valeur={t('periodeValeur', { du: formaterDate(d.periode.du, 'abregee'), au: formaterDate(d.periode.au, 'abregee') })} />}
-      {d.moments && d.moments.length > 0 && <Fait libelle={t('moments')} valeur={d.moments.map((m) => tc(`consultation.moments.${m}`)).join(' · ')} />}
     </div>
   )
 }

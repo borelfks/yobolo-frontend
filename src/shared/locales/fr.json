@@ -782,11 +782,6 @@
       "miseEnOeuvre": "Mise en œuvre / Accompagnement",
       "formation": "Formation / Renforcement de capacités"
     },
-    "moments": {
-      "matin": "Matin (8 h – 12 h)",
-      "apresMidi": "Après-midi (13 h – 17 h)",
-      "soir": "Soir (17 h – 20 h)"
-    },
     "dureesDemande": {
       "h1": "1 heure",
       "h2": "2 heures",

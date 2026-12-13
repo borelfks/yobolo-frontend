@@ -12,7 +12,7 @@ const JOURS = ['1', '2', '3', '4', '5', '6', '7'] as const
  * Choisir un créneau libre (ou plusieurs, `max`) dans un calendrier du mois
  * (images du client) : les jours qui ont des créneaux libres sont marqués, on
  * clique un jour, puis une ou plusieurs heures de ce jour. Demander une
- * consultation (jusqu'à 3 créneaux souhaités), reporter, accepter une demande,
+ * consultation (le créneau souhaité), reporter, accepter une demande,
  * planifier un point d'étape. `vide` : le texte quand aucun créneau n'est libre.
  */
 export function ChoixCreneau({ creneaux, valeur, onChange, max = 1, invalide, vide }: { creneaux: { jour: Date; heures: Date[] }[]; valeur: string[]; onChange: (v: string[]) => void; max?: number; invalide?: boolean; vide?: string }) {

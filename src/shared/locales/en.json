@@ -782,11 +782,6 @@
       "miseEnOeuvre": "Implementation / Support",
       "formation": "Training / Capacity building"
     },
-    "moments": {
-      "matin": "Morning (8 am – 12 pm)",
-      "apresMidi": "Afternoon (1 pm – 5 pm)",
-      "soir": "Evening (5 pm – 8 pm)"
-    },
     "dureesDemande": {
       "h1": "1 hour",
       "h2": "2 hours",

@@ -36,8 +36,8 @@ const FICHIERS = import.meta.glob<unknown[]>('../fausses-donnees/*.json', { impo
  * - `dateLimite`, `dateDebut` (début d'un apprentissage) : « J+6 » = dans 6 jours (« 2026-12-07 »).
  * - `rentree`, `debut` (session d'auto-école) : « J+40 » = dans 40 jours, au format des données (« 10 janv. 2027 »).
  * - `reponse.le` (réponse à un avis), `fermes` (jours fermés d'un consultant, « J+10 » = « 2026-12-20 »).
- * - `quand` (un rendez-vous), `creneaux` (créneaux souhaités) : « J+2 10:00 » = dans 2 jours à 10 h (ISO).
- * - `periode` d'une demande de consultation (« J+20 » au « J+45 »).
+ * - `quand` (un rendez-vous), `creneaux` (créneau souhaité) : « J+2 10:00 » = dans 2 jours à 10 h (ISO).
+ * - `periode` d'une demande de mission (« J+20 » au « J+45 »).
  */
 const HORODATAGE_RELATIF = /^J-(\d+) (\d{2}):(\d{2})$/
 const JOUR_RELATIF = /^J([+-]\d+)$/
@@ -79,12 +79,12 @@ function datesDeLaCopie(ligne: unknown, maintenant: Date): unknown {
   // La réponse d'un consultant à un avis, et les jours fermés de ses disponibilités (« J+10 »).
   if (l.reponse && typeof l.reponse === 'object') l.reponse = { ...(l.reponse as Record<string, unknown>), le: horodatage((l.reponse as Record<string, unknown>).le, maintenant) }
   if (Array.isArray(l.fermes)) l.fermes = (l.fermes as unknown[]).map((f) => jour(f, maintenant, false))
-  // Un rendez-vous et les créneaux souhaités d'une demande (« J+2 10:00 ») ; un horodatage « J-0 08:30 » d'aujourd'hui.
+  // Un rendez-vous et le créneau souhaité d'une demande (« J+2 10:00 ») ; un horodatage « J-0 08:30 » d'aujourd'hui.
   if ('quand' in l) l.quand = moment(l.quand, maintenant)
   if (Array.isArray(l.creneaux)) l.creneaux = (l.creneaux as unknown[]).map((c) => moment(c, maintenant))
   // Une mission : ses étapes (échéance « J+10 »), ses livrables déposés, ses dates ; un devis envoyé.
   for (const k of ['envoyeLe', 'accepteeLe', 'termineeLe', 'confirmeeLe', 'repondueLe']) if (k in l) l[k] = horodatage(l[k], maintenant)
-  // La période souhaitée d'une demande de consultation (« J+20 » au « J+45 »).
+  // La période souhaitée d'une demande de mission (« J+20 » au « J+45 »).
   if (l.periode && typeof l.periode === 'object') {
     const p = l.periode as Record<string, unknown>
     l.periode = { du: jour(p.du, maintenant, false), au: jour(p.au, maintenant, false) }

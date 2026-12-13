@@ -486,7 +486,7 @@
       "voirRdv": "Voir le rendez-vous",
       "client": "Client",
       "recue": "Reçue le",
-      "creneaux": "Créneaux souhaités",
+      "creneaux": "Créneau souhaité",
       "aucunCreneau": "Le client n’a pas proposé de créneau : proposez-en un.",
       "documents_one": "Document joint ({{count}})",
       "documents_other": "Documents joints ({{count}})",

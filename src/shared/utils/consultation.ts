@@ -1,4 +1,4 @@
-import type { DocumentConsultant, Expert, FormatFormation, ModeIntervention, MomentJournee, NiveauExpertise, ObjectifDemande, PieceIdentite, PrestationDemande, ResultatDemande, PrestationConsultant, PrestationService, ServiceConsultant, StatutConsultant, StatutVerification, TarificationService, TypeService } from '@/shared/types'
+import type { DocumentConsultant, Expert, FormatFormation, ModeIntervention, NiveauExpertise, ObjectifDemande, PieceIdentite, PrestationDemande, ResultatDemande, PrestationConsultant, PrestationService, ServiceConsultant, StatutConsultant, StatutVerification, TarificationService, TypeService } from '@/shared/types'
 
 /*
  * L'univers Consultation : les listes fixes du consultant (libellés : common,
@@ -55,12 +55,20 @@ export const DELAIS_RESERVATION = [2, 12, 24, 48] as const
 
 /* --- Demander une consultation (images du client, 2026-12-13) --- */
 
-/** Objectif principal, résultats attendus et créneaux préférés d'une demande de consultation. */
+/** Objectif principal et résultats attendus d'une demande de consultation. */
 export const OBJECTIFS_DEMANDE: readonly ObjectifDemande[] = ['conseil', 'audit', 'projet', 'equipe', 'autre']
 export const RESULTATS_DEMANDE: readonly ResultatDemande[] = ['diagnostic', 'recommandations', 'miseEnOeuvre', 'formation']
-export const MOMENTS_JOURNEE: readonly MomentJournee[] = ['matin', 'apresMidi', 'soir']
 /** La durée estimée d'une demande de consultation. */
 export const DUREES_DEMANDE = ['h1', 'h2', 'demiJournee', 'journee', 'jours', 'semaines'] as const
+/** Les durées d'un rendez-vous (un créneau dans le calendrier) ; au-delà, une mission (une période souhaitée). */
+export const DUREES_RENDEZ_VOUS: readonly string[] = ['h1', 'h2', 'demiJournee', 'journee']
+/** La durée estimée qui correspond à un service (sa durée en minutes ; un pack dure des semaines). */
+export const dureeDemandeDe = (s?: Pick<ServiceConsultant, 'type' | 'duree'>): (typeof DUREES_DEMANDE)[number] | '' => {
+  if (!s) return ''
+  if (s.type === 'pack') return 'semaines'
+  const m = s.duree ?? 0
+  return !m ? '' : m <= 60 ? 'h1' : m <= 120 ? 'h2' : m <= 240 ? 'demiJournee' : m <= 480 ? 'journee' : 'jours'
+}
 
 /** Couleur du badge et clé du libellé d'une vérification (expertise, document). */
 export const TON_VERIFICATION = { 'En attente': 'amber', Validée: 'green', Refusée: 'red' } as const satisfies Record<StatutVerification, string>
