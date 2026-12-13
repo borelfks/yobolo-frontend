@@ -4,7 +4,7 @@ import { useNavigate, useParams } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { CircleCheck, FileText, X } from 'lucide-react'
 import { useCollection } from '@/data'
-import { useConsultantPublic } from '@/data/hooks'
+import { useConsultantPublic, useDomainesExpertise } from '@/data/hooks'
 import { ChoixCreneau } from '@/modules/consultation/consultants/components/ChoixCreneau'
 import { RecapDemande } from '@/modules/consultation/consultants/components/RecapDemande'
 import { useClient } from '@/modules/consultation/consultants/hooks/useClient'
@@ -17,12 +17,12 @@ import { Carte } from '@/shared/blocs/Fiche'
 import { BarreEtapes, CaseACocher, Champ, ChampTexte, Encadre, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
-import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
+import { RadioGroup, RadioGroupCard, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { DemandeConsultation, ModeIntervention } from '@/shared/types'
+import type { DemandeConsultation, ModeIntervention, MomentJournee, ObjectifDemande, PrestationDemande, ResultatDemande } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { MODES_INTERVENTION } from '@/shared/utils/consultation'
-import { formaterDate } from '@/shared/utils/dates'
+import { DUREES_DEMANDE, MODES_INTERVENTION, MOMENTS_JOURNEE, OBJECTIFS_DEMANDE, PRESTATIONS_DEMANDE, RESULTATS_DEMANDE } from '@/shared/utils/consultation'
+import { formaterDate, jourISO } from '@/shared/utils/dates'
 import { joindreFichier, TAILLE_MAX_DOCUMENT, tailleFichier } from '@/shared/utils/fichiers'
 import { demander, mesConsultationsDe } from '@/shared/utils/rendezVous'
 import { BUDGETS_DEMANDE, creneauxLibres } from '@/shared/utils/reservations'
@@ -30,12 +30,15 @@ import { ROUTES } from '@/shared/utils/routes'
 
 const ETAPES = ['besoin', 'modalites', 'documents', 'confirmation'] as const
 const AUCUN = 'aucun'
+type Duree = (typeof DUREES_DEMANDE)[number]
 
 /**
- * « Demander une consultation » (canevas, page 6) : un besoin plus large
- * qu'un service, ou un service sur devis, en 4 étapes (Besoin, Modalités,
- * Documents, Confirmation). Rien n'est payé : le consultant accepte un des
- * créneaux souhaités (le client paie alors pour confirmer) ou refuse.
+ * « Demander une consultation » (images du client) : un besoin plus large qu'un
+ * service, ou un service sur devis, en 4 étapes. Besoin (domaine, type de prestation,
+ * service, objet, besoin, objectif principal, résultats attendus) · Modalités (mode,
+ * durée estimée, budget, période souhaitée, créneaux préférés, puis jusqu'à 3 créneaux
+ * choisis dans les disponibilités de l'expert) · Documents · Confirmation. Rien n'est
+ * payé : le consultant accepte un des créneaux (le client paie alors pour confirmer) ou refuse.
  */
 export function Demander() {
   return (
@@ -55,18 +58,29 @@ function Demande() {
   const [params] = useParametresRecherche()
   const client = useClient(id)
   const c = useConsultantPublic(id)
+  const domainesExpertise = useDomainesExpertise()
   const dispo = useCollection('disponibilitesConsultant').find((d) => d.id === id)
   const rendezVous = useCollection('rendezVous').filter((r) => r.expertId === id)
   const navigate = useNavigate()
   const [maintenant] = useState(() => new Date())
+  const depart = c?.services.find((s) => s.id === params.get('service'))
+  // Un créneau choisi dans « Disponibilités » de la page publique arrive déjà coché, et la période commence ce jour-là.
+  const creneauDepart = params.get('creneau')
   const [etape, setEtape] = useState(0)
-  const [serviceId, setServiceId] = useState(() => c?.services.find((s) => s.id === params.get('service'))?.id ?? AUCUN)
-  const [objet, setObjet] = useState(() => c?.services.find((s) => s.id === params.get('service'))?.titre ?? '')
+  const [serviceId, setServiceId] = useState(depart?.id ?? AUCUN)
+  const [domaine, setDomaine] = useState(() => depart?.domaine ?? (c?.domaines.length === 1 ? c.domaines[0]! : ''))
+  const [prestation, setPrestation] = useState<string>(depart?.type === 'formation' ? 'formation' : (depart?.prestation ?? ''))
+  const [objet, setObjet] = useState(depart?.titre ?? '')
   const [besoin, setBesoin] = useState('')
+  const [objectif, setObjectif] = useState('')
+  const [resultats, setResultats] = useState<ResultatDemande[]>([])
   const [mode, setMode] = useState<ModeIntervention | ''>('')
+  const [duree, setDuree] = useState('')
   const [budget, setBudget] = useState('')
-  // Un créneau choisi dans « Disponibilités » de la page publique arrive déjà coché.
-  const [creneaux, setCreneaux] = useState<string[]>(() => (params.get('creneau') ? [params.get('creneau')!] : []))
+  const [du, setDu] = useState(() => (creneauDepart ? jourISO(new Date(creneauDepart)) : ''))
+  const [au, setAu] = useState('')
+  const [moments, setMoments] = useState<MomentJournee[]>([])
+  const [creneaux, setCreneaux] = useState<string[]>(() => (creneauDepart ? [creneauDepart] : []))
   const [pieces, setPieces] = useState<File[]>([])
   const [accepte, setAccepte] = useState(false)
   const [essai, setEssai] = useState(false)
@@ -84,29 +98,63 @@ function Demande() {
       </Carte>
     )
   const modes = c.modes?.length ? MODES_INTERVENTION.filter((m) => c.modes!.includes(m)) : MODES_INTERVENTION.filter((m) => c.services.some((s) => s.modes.includes(m)))
-  const libres = creneauxLibres(dispo, rendezVous, 60, maintenant)
+  const domaines = c.domaines.flatMap((d) => domainesExpertise.find((x) => x.id === d) ?? [])
   const service = c.services.find((s) => s.id === serviceId)
-  const erreurs = {
-    objet: essai && etape === 0 && objet.trim().length < 5 ? t('erreurs.objet') : undefined,
-    besoin: essai && etape === 0 && besoin.trim().length < 30 ? t('erreurs.besoin') : undefined,
-    mode: essai && etape === 1 && !mode ? t('erreurs.mode') : undefined,
-    creneaux: essai && etape === 1 && creneaux.length === 0 && libres.length > 0 ? t('erreurs.creneaux') : undefined,
-  }
-  const valide = [objet.trim().length >= 5 && besoin.trim().length >= 30, !!mode && (creneaux.length > 0 || libres.length === 0), true, accepte][etape]
+  const aujourdhui = jourISO(maintenant)
+  const periodeValide = !!du && !!au && du >= aujourdhui && au >= du
+  // Les disponibilités de l'expert dans la période souhaitée ; les créneaux choisis hors de la période ne comptent plus.
+  const dansPeriode = (d: Date) => periodeValide && jourISO(d) >= du && jourISO(d) <= au
+  const libres = creneauxLibres(dispo, rendezVous, 60, maintenant).filter((x) => dansPeriode(x.jour))
+  const choisis = creneaux.filter((x) => dansPeriode(new Date(x)))
+  const fautes: Record<string, boolean>[] = [
+    { domaine: !domaine, prestation: !prestation, objet: objet.trim().length < 5, besoin: besoin.trim().length < 30, objectif: !objectif },
+    { mode: !mode, duree: !duree, periode: !periodeValide, creneaux: periodeValide && choisis.length === 0 && libres.length > 0 },
+    {},
+    { conditions: !accepte },
+  ]
+  const erreur = (k: string) => (essai && fautes[etape]![k] ? t(`erreurs.${k}` as 'erreurs.objet') : undefined)
 
   const ajouterPiece = (f: File) => {
     if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('erreurs.tropLourd'))
     if (pieces.length < 5) setPieces([...pieces, f])
   }
+  const choisirService = (v: string) => {
+    setServiceId(v)
+    const s = c.services.find((x) => x.id === v)
+    if (!s) return
+    if (!objet) setObjet(s.titre)
+    if (!domaine && s.domaine) setDomaine(s.domaine)
+    if (!prestation) setPrestation(s.type === 'formation' ? 'formation' : (s.prestation ?? ''))
+  }
+  const basculer = <T,>(liste: T[], v: T, oui: boolean) => (oui ? [...liste, v] : liste.filter((x) => x !== v))
   const suivant = async () => {
     setEssai(true)
-    if (!valide) return void (etape === 3 && toast.error(t('erreurs.conditions')))
+    if (Object.values(fautes[etape]!).some(Boolean)) return void (etape === 3 && toast.error(t('erreurs.conditions')))
     setEssai(false)
     if (etape < 3) return setEtape(etape + 1)
     setEnvoi(true)
     try {
       const joints = await Promise.all(pieces.map(async (f) => ({ nom: f.name, fichierId: (await joindreFichier(f)).id })))
-      const d = await demander({ clientCompteId: client.compte.id, clientNom: client.nom, clientType: client.type, expertId: c.id, serviceId: service?.id, objet: objet.trim(), besoin: besoin.trim(), mode: mode as ModeIntervention, budget: budget || undefined, creneaux, pieces: joints })
+      const d = await demander({
+        clientCompteId: client.compte.id,
+        clientNom: client.nom,
+        clientType: client.type,
+        expertId: c.id,
+        serviceId: service?.id,
+        domaine,
+        prestation: prestation as PrestationDemande,
+        objet: objet.trim(),
+        besoin: besoin.trim(),
+        objectif: objectif as ObjectifDemande,
+        resultats,
+        mode: mode as ModeIntervention,
+        duree,
+        budget: budget || undefined,
+        periode: { du, au },
+        moments,
+        creneaux: choisis,
+        pieces: joints,
+      })
       setEnvoyee(d)
       window.scrollTo(0, 0)
     } catch (err) {
@@ -143,6 +191,23 @@ function Demande() {
       </>
     )
 
+  const recap: [string, string][] = [
+    [t('domaine'), domaines.find((d) => d.id === domaine)?.nom ?? ''],
+    [t('prestation'), prestation ? tc(`consultation.prestationsService.${prestation as PrestationDemande}`) : ''],
+    ...(service ? [[t('service'), service.titre] as [string, string]] : []),
+    [t('objet'), objet],
+    [t('besoin'), besoin],
+    [t('objectif'), objectif ? tc(`consultation.objectifs.${objectif as ObjectifDemande}`) : ''],
+    ...(resultats.length ? [[t('resultats'), resultats.map((r) => tc(`consultation.resultats.${r}`)).join(' · ')] as [string, string]] : []),
+    [t('mode'), mode ? tc(`consultation.modes.${mode}`) : ''],
+    [t('duree'), duree ? tc(`consultation.dureesDemande.${duree as Duree}`) : ''],
+    ...(budget ? [[t('budget'), tc(`consultation.budgets.${budget as (typeof BUDGETS_DEMANDE)[number]}`)] as [string, string]] : []),
+    [t('periode'), periodeValide ? t('periodeValeur', { du: formaterDate(du, 'abregee'), au: formaterDate(au, 'abregee') }) : ''],
+    ...(moments.length ? [[t('moments'), moments.map((m) => tc(`consultation.moments.${m}`)).join(' · ')] as [string, string]] : []),
+    [t('creneaux'), choisis.map((x) => `${formaterDate(x, 'jourMois')} ${formaterDate(x, 'heure')}`).join(' · ')],
+    [t('etapes.documents'), t('nbDocuments', { count: pieces.length })],
+  ]
+
   return (
     <>
       {ariane}
@@ -155,15 +220,46 @@ function Demande() {
           <BarreEtapes nombre={4} courante={etape} noms={ETAPES.map((e) => t(`etapes.${e}`))} />
           {etape === 0 && (
             <div className="flex flex-col gap-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Champ id="d-domaine" label={t('domaine')} requis erreur={erreur('domaine')}>
+                  <ListeDeroulante id="d-domaine" valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={t('domaineChoisir')} grand />
+                </Champ>
+                <Champ id="d-prestation" label={t('prestation')} requis erreur={erreur('prestation')}>
+                  <ListeDeroulante id="d-prestation" valeur={prestation} onChange={setPrestation} options={PRESTATIONS_DEMANDE.map((p) => ({ value: p, label: tc(`consultation.prestationsService.${p}`) }))} placeholder={t('prestationChoisir')} grand />
+                </Champ>
+              </div>
               <Champ id="d-service" label={t('service')} facultatif>
-                <ListeDeroulante id="d-service" valeur={serviceId} onChange={(v) => (setServiceId(v), !objet && setObjet(c.services.find((s) => s.id === v)?.titre ?? ''))} options={[{ value: AUCUN, label: t('aucunService') }, ...c.services.map((s) => ({ value: s.id, label: s.titre }))]} grand />
+                <ListeDeroulante id="d-service" valeur={serviceId} onChange={choisirService} options={[{ value: AUCUN, label: t('aucunService') }, ...c.services.map((s) => ({ value: s.id, label: s.titre }))]} grand />
               </Champ>
-              <Champ id="d-objet" label={t('objet')} requis erreur={erreurs.objet}>
-                <ChampTexte id="d-objet" maxLength={120} placeholder={t('objetExemple')} value={objet} onChange={(e) => setObjet(e.target.value)} aria-invalid={!!erreurs.objet || undefined} />
+              <Champ id="d-objet" label={t('objet')} requis erreur={erreur('objet')}>
+                <ChampTexte id="d-objet" maxLength={120} placeholder={t('objetExemple')} value={objet} onChange={(e) => setObjet(e.target.value)} aria-invalid={!!erreur('objet') || undefined} />
               </Champ>
-              <Champ id="d-besoin" label={t('besoin')} requis aide={t('besoinAide', { n: besoin.length })} erreur={erreurs.besoin}>
-                <Textarea id="d-besoin" rows={5} maxLength={1000} value={besoin} onChange={(e) => setBesoin(e.target.value)} aria-invalid={!!erreurs.besoin || undefined} />
+              <Champ id="d-besoin" label={t('besoin')} requis aide={t('besoinAide', { n: besoin.length })} erreur={erreur('besoin')}>
+                <Textarea id="d-besoin" rows={5} maxLength={1000} value={besoin} onChange={(e) => setBesoin(e.target.value)} aria-invalid={!!erreur('besoin') || undefined} />
               </Champ>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <fieldset className="flex flex-col gap-2">
+                  <legend className="mb-1.5 text-sm font-bold text-foreground">
+                    {t('objectif')} <span className="text-destructive">*</span>
+                  </legend>
+                  <RadioGroup value={objectif} onValueChange={setObjectif} aria-label={t('objectif')} className="flex flex-col gap-2">
+                    {OBJECTIFS_DEMANDE.map((o) => (
+                      <RadioGroupOption key={o} value={o}>
+                        {tc(`consultation.objectifs.${o}`)}
+                      </RadioGroupOption>
+                    ))}
+                  </RadioGroup>
+                  {erreur('objectif') && <p className="text-xs font-semibold text-destructive">{erreur('objectif')}</p>}
+                </fieldset>
+                <fieldset className="flex flex-col gap-2.5">
+                  <legend className="mb-1.5 text-sm font-bold text-foreground">
+                    {t('resultats')} <span className="font-normal text-muted-foreground">{t('facultatif')}</span>
+                  </legend>
+                  {RESULTATS_DEMANDE.map((r) => (
+                    <CaseACocher key={r} label={tc(`consultation.resultats.${r}`)} checked={resultats.includes(r)} onCheckedChange={(v) => setResultats(basculer(resultats, r, v === true))} />
+                  ))}
+                </fieldset>
+              </div>
             </div>
           )}
           {etape === 1 && (
@@ -179,18 +275,53 @@ function Demande() {
                     </RadioGroupCard>
                   ))}
                 </RadioGroup>
-                {erreurs.mode && <p className="text-xs font-semibold text-destructive">{erreurs.mode}</p>}
+                {erreur('mode') && <p className="text-xs font-semibold text-destructive">{erreur('mode')}</p>}
               </fieldset>
-              <Champ id="d-budget" label={t('budget')} facultatif aide={t('budgetAide')}>
-                <ListeDeroulante id="d-budget" valeur={budget} onChange={setBudget} options={BUDGETS_DEMANDE.map((b) => ({ value: b, label: tc(`consultation.budgets.${b}`) }))} placeholder={t('budgetChoisir')} grand />
-              </Champ>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Champ id="d-duree" label={t('duree')} requis erreur={erreur('duree')}>
+                  <ListeDeroulante id="d-duree" valeur={duree} onChange={setDuree} options={DUREES_DEMANDE.map((d) => ({ value: d, label: tc(`consultation.dureesDemande.${d}`) }))} placeholder={t('dureeChoisir')} grand />
+                </Champ>
+                <Champ id="d-budget" label={t('budget')} facultatif aide={t('budgetAide')}>
+                  <ListeDeroulante id="d-budget" valeur={budget} onChange={setBudget} options={BUDGETS_DEMANDE.map((b) => ({ value: b, label: tc(`consultation.budgets.${b}`) }))} placeholder={t('budgetChoisir')} grand />
+                </Champ>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <fieldset className="flex flex-col gap-2">
+                  <legend className="mb-1.5 text-sm font-bold text-foreground">
+                    {t('periode')} <span className="text-destructive">*</span>
+                  </legend>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Champ id="d-du" label={t('periodeDu')}>
+                      <ChampTexte id="d-du" type="date" min={aujourdhui} value={du} onChange={(e) => setDu(e.target.value)} aria-invalid={!!erreur('periode') || undefined} />
+                    </Champ>
+                    <Champ id="d-au" label={t('periodeAu')}>
+                      <ChampTexte id="d-au" type="date" min={du || aujourdhui} value={au} onChange={(e) => setAu(e.target.value)} aria-invalid={!!erreur('periode') || undefined} />
+                    </Champ>
+                  </div>
+                  {erreur('periode') && <p className="text-xs font-semibold text-destructive">{erreur('periode')}</p>}
+                </fieldset>
+                <fieldset className="flex flex-col gap-2.5">
+                  <legend className="mb-1.5 text-sm font-bold text-foreground">
+                    {t('moments')} <span className="font-normal text-muted-foreground">{t('facultatif')}</span>
+                  </legend>
+                  {MOMENTS_JOURNEE.map((m) => (
+                    <CaseACocher key={m} label={tc(`consultation.moments.${m}`)} checked={moments.includes(m)} onCheckedChange={(v) => setMoments(basculer(moments, m, v === true))} />
+                  ))}
+                </fieldset>
+              </div>
               <div className="flex flex-col gap-2">
                 <b className="text-sm text-foreground">
-                  {t('creneaux')} <span className="text-destructive">*</span>
+                  {t('disponibilites')} {periodeValide && libres.length > 0 && <span className="text-destructive">*</span>}
                 </b>
-                <p className="text-xs text-muted-foreground">{t('creneauxAide')}</p>
-                <ChoixCreneau creneaux={libres} valeur={creneaux} onChange={setCreneaux} max={3} invalide={!!erreurs.creneaux} />
-                {erreurs.creneaux && <p className="text-xs font-semibold text-destructive">{erreurs.creneaux}</p>}
+                {periodeValide ? (
+                  <>
+                    {libres.length > 0 && <p className="text-xs text-muted-foreground">{t('creneauxAide')}</p>}
+                    <ChoixCreneau key={`${du}-${au}`} creneaux={libres} valeur={choisis} onChange={setCreneaux} max={3} invalide={!!erreur('creneaux')} vide={t('aucunDansPeriode')} />
+                    {erreur('creneaux') && <p className="text-xs font-semibold text-destructive">{erreur('creneaux')}</p>}
+                  </>
+                ) : (
+                  <p className="rounded-md border border-border bg-muted px-3 py-3 text-sm text-muted-foreground">{t('disponibilitesAide')}</p>
+                )}
               </div>
             </div>
           )}
@@ -215,17 +346,10 @@ function Demande() {
           {etape === 3 && (
             <div className="flex flex-col gap-3">
               <dl className="flex flex-col">
-                {[
-                  [t('objet'), objet],
-                  [t('besoin'), besoin],
-                  [t('mode'), mode ? tc(`consultation.modes.${mode}`) : ''],
-                  ...(budget ? [[t('budget'), tc(`consultation.budgets.${budget as (typeof BUDGETS_DEMANDE)[number]}`)]] : []),
-                  [t('creneaux'), creneaux.map((x) => `${formaterDate(x, 'jourMois')} ${formaterDate(x, 'heure')}`).join(' · ') || '—'],
-                  [t('etapes.documents'), t('nbDocuments', { count: pieces.length })],
-                ].map(([k, v]) => (
+                {recap.map(([k, v]) => (
                   <div key={k} className="flex flex-col gap-0.5 border-t border-border py-2.5 text-sm first:border-t-0 sm:flex-row sm:justify-between sm:gap-4">
                     <dt className="shrink-0 text-muted-foreground">{k}</dt>
-                    <dd className="font-semibold break-words whitespace-pre-line text-foreground sm:text-right">{v}</dd>
+                    <dd className="font-semibold break-words whitespace-pre-line text-foreground sm:text-right">{v || '—'}</dd>
                   </div>
                 ))}
               </dl>

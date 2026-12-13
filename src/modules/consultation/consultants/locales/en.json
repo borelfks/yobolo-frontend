@@ -160,14 +160,19 @@
     "demanderService": "Request"
   },
   "creneau": {
-    "aucun": "No free slot in the next 3 weeks. Send a consultation request: the consultant will suggest a date.",
+    "aucun": "No free slot in the next 3 weeks.",
     "jours": "Available days",
     "choisis_one": "{{count}} chosen",
     "choisis_other": "{{count}} chosen",
     "libres_one": "{{count}} free",
     "libres_other": "{{count}} free",
     "heures": "Free times on {{jour}}",
-    "max": "{{n}} of {{count}} slots chosen"
+    "max": "{{n}} of {{count}} slots chosen",
+    "moisPrecedent": "Previous month",
+    "moisSuivant": "Next month",
+    "legendeLibre": "Free slots",
+    "legendeChoisi": "Day shown",
+    "creneauxDu": "Slots on {{jour}}"
   },
   "paiement": {
     "moyen": "Payment method",
@@ -217,7 +222,7 @@
     "budgetAide": "To help the consultant suggest a price.",
     "budgetChoisir": "Choose a budget",
     "creneaux": "Preferred slots",
-    "creneauxAide": "Choose up to 3 slots: the consultant accepts one.",
+    "creneauxAide": "Choose up to 3 slots within the period: the consultant accepts one.",
     "documentsAide": "Attach anything that helps explain your need (optional): up to 5 documents, 3 MB each.",
     "ajouterDocument": "Add a document",
     "retirer": "Remove {{nom}}",
@@ -235,7 +240,12 @@
       "mode": "Choose a mode of delivery.",
       "creneaux": "Choose at least one slot.",
       "conditions": "Tick the box to send the request.",
-      "tropLourd": "The document is over 3 MB."
+      "tropLourd": "The document is over 3 MB.",
+      "domaine": "Choose a field.",
+      "prestation": "Choose a type of service.",
+      "objectif": "Choose the main objective.",
+      "duree": "Choose the estimated duration.",
+      "periode": "Enter the preferred period (end after start, from today)."
     },
     "envoyee": {
       "titre": "Request sent",
@@ -244,7 +254,24 @@
       "etape2": "You are told in your notifications.",
       "etape3": "Once accepted, you pay to confirm the appointment.",
       "voir": "See my request"
-    }
+    },
+    "domaine": "Consulting field",
+    "domaineChoisir": "Choose a field",
+    "prestation": "Type of service",
+    "prestationChoisir": "Choose a type",
+    "objectif": "Main objective",
+    "resultats": "Expected results",
+    "facultatif": "(optional)",
+    "duree": "Estimated duration",
+    "dureeChoisir": "Choose a duration",
+    "periode": "Preferred period",
+    "periodeDu": "From",
+    "periodeAu": "To",
+    "periodeValeur": "from {{du}} to {{au}}",
+    "moments": "Preferred times",
+    "disponibilites": "Expert’s availability",
+    "disponibilitesAide": "Enter the preferred period to see the expert’s availability.",
+    "aucunDansPeriode": "No free slot in this period: the consultant will suggest a date."
   },
   "rdv": {
     "quand": "Date",
@@ -700,5 +727,18 @@
     },
     "telecharger": "Download the comparison (PDF)",
     "etabliLe": "Comparison made on YIBOLO on {{date}}."
+  },
+  "faitsDemande": {
+    "domaine": "Consulting field",
+    "prestation": "Type of service",
+    "service": "Service",
+    "objectif": "Main objective",
+    "resultats": "Expected results",
+    "mode": "Mode of delivery",
+    "duree": "Estimated duration",
+    "budget": "Budget",
+    "periode": "Preferred period",
+    "periodeValeur": "from {{du}} to {{au}}",
+    "moments": "Preferred times"
   }
 }

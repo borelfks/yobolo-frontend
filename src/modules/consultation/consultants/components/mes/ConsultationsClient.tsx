@@ -4,6 +4,7 @@ import { useParams } from '@tanstack/react-router'
 import { ArrowLeft, CalendarDays, CreditCard, Send } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { FaitsDemande } from '@/modules/consultation/consultants/components/FaitsDemande'
 import { FaitsRendezVous, FenetreAnnuler, FenetrePayer, FenetreReporter } from '@/modules/consultation/consultants/components/mes/BlocsRendezVous'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { ComparaisonDevis } from '@/modules/consultation/consultants/components/devis/ComparaisonDevis'
@@ -384,9 +385,7 @@ function DetailRendezVous({ r, compte }: { r: RendezVous; compte: Compte }) {
 
 function DetailDemande({ d, compte }: { d: DemandeConsultation; compte: Compte }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mes' })
-  const { t: tc } = useTranslation()
   const x = useExpertDe()(d.expertId)
-  const service = useCollection('servicesConsultant').find((s) => s.id === d.serviceId)
   const r = useCollection('rendezVous').find((y) => y.id === d.rendezVousId)
   const nom = x?.nom ?? ''
   return (
@@ -401,13 +400,10 @@ function DetailDemande({ d, compte }: { d: DemandeConsultation; compte: Compte }
           <Lien to={mesConsultationsDe(compte, 'rendez-vous', r.id)}>{r.statut === 'aPayer' ? t('payerMontant', { montant: fcfa(r.montant) }) : t('voirRdv')}</Lien>
         </Button>
       )}
-      <div className="grid gap-2.5 sm:grid-cols-2">
+      <FaitsDemande d={d}>
         <Fait libelle={t('detail.reference')} valeur={d.reference} />
         <Fait libelle={t('detail.envoyee_le')} valeur={formaterDate(d.le, 'abregee')} />
-        <Fait libelle={t('detail.mode')} valeur={tc(`consultation.modes.${d.mode}`)} />
-        {d.budget && <Fait libelle={t('detail.budget')} valeur={tc(`consultation.budgets.${d.budget as 'moins50'}`)} />}
-        {service && <Fait libelle={t('detail.service')} valeur={service.titre} />}
-      </div>
+      </FaitsDemande>
       <Fait libelle={t('detail.besoin')} valeur={<span className="font-normal whitespace-pre-line">{d.besoin}</span>} />
       {d.creneaux.length > 0 && (
         <div className="flex flex-col gap-2">

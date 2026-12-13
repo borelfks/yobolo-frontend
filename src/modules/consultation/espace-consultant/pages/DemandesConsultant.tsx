@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
 import { Inbox } from 'lucide-react'
 import { useCollection } from '@/data'
+import { FaitsDemande } from '@/modules/consultation/consultants/components/FaitsDemande'
 import { FenetreAccepter, FenetreRefuser } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
@@ -133,7 +134,6 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'demandes' })
   const { t: tc } = useTranslation()
   const moi = useMoiConsultant()
-  const service = useCollection('servicesConsultant').find((s) => s.id === d.serviceId)
   const r = useCollection('rendezVous').find((x) => x.id === d.rendezVousId)
   const [fenetre, setFenetre] = useState<'accepter' | 'refuser' | null>(null)
   if (!moi) return null
@@ -176,13 +176,10 @@ function DetailDemande({ d }: { d: DemandeConsultation }) {
           </Button>
         )}
         <p className="text-sm whitespace-pre-line text-foreground [overflow-wrap:anywhere]">{d.besoin}</p>
-        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <FaitsDemande d={d} className="lg:grid-cols-3">
           <Fait libelle={t('detail.client')} valeur={`${d.clientNom} · ${tc(`consultation.typesClient.${d.clientType}`)}`} />
           <Fait libelle={t('detail.recue')} valeur={formaterDate(d.le, 'dateHeure')} />
-          <Fait libelle={t('detail.mode')} valeur={tc(`consultation.modes.${d.mode}`)} />
-          {d.budget && <Fait libelle={t('detail.budget')} valeur={tc(`consultation.budgets.${d.budget as 'moins50'}`)} />}
-          {service && <Fait libelle={t('detail.service')} valeur={service.titre} />}
-        </div>
+        </FaitsDemande>
       </CartePro>
       <CartePro titre={t('detail.creneaux')}>
         {d.creneaux.length === 0 ? (

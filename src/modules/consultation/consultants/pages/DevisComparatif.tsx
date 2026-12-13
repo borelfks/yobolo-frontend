@@ -20,8 +20,8 @@ import { Button } from '@/shared/shadcn/button'
 import { Checkbox } from '@/shared/shadcn/checkbox'
 import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { ModeIntervention } from '@/shared/types'
-import { MODES_INTERVENTION, PRESTATIONS_SERVICE } from '@/shared/utils/consultation'
+import type { ModeIntervention, PrestationDemande } from '@/shared/types'
+import { MODES_INTERVENTION, PRESTATIONS_DEMANDE } from '@/shared/utils/consultation'
 import { cn } from '@/shared/utils/cn'
 import { joindreFichier, TAILLE_MAX_DOCUMENT, tailleFichier } from '@/shared/utils/fichiers'
 import { demanderDevis } from '@/shared/utils/missions'
@@ -128,7 +128,7 @@ function Demande() {
                   <ListeDeroulante id="dv-domaine" valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={t('choisir')} grand />
                 </Champ>
                 <Champ id="dv-prestation" label={t('prestation')} requis erreur={erreurs.prestation}>
-                  <ListeDeroulante id="dv-prestation" valeur={prestation} onChange={setPrestation} options={PRESTATIONS_SERVICE.map((p) => ({ value: p, label: tc(`consultation.prestationsService.${p}`) }))} placeholder={t('choisir')} grand />
+                  <ListeDeroulante id="dv-prestation" valeur={prestation} onChange={setPrestation} options={PRESTATIONS_DEMANDE.map((p) => ({ value: p, label: tc(`consultation.prestationsService.${p}`) }))} placeholder={t('choisir')} grand />
                 </Champ>
               </div>
               <Champ id="dv-titre" label={t('titreDemande')} requis erreur={erreurs.titre}>
@@ -215,7 +215,7 @@ function Demande() {
                 {[
                   [t('titreDemande'), titre],
                   [t('domaine'), nomDomaine],
-                  [t('prestation'), prestation ? tc(`consultation.prestationsService.${prestation as 'audit'}`) : ''],
+                  [t('prestation'), prestation ? tc(`consultation.prestationsService.${prestation as PrestationDemande}`) : ''],
                   [t('besoin'), besoin],
                   [t('delai'), delai ? tc(`consultation.delaisDevis.${delai as 'semaines4'}`) : ''],
                   ...(budget ? [[t('budget'), tc(`consultation.budgetsDevis.${budget as 'moins200'}`)]] : []),

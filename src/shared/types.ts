@@ -575,6 +575,8 @@ export type Expert = {
 export type TypeService = 'consultation' | 'formation' | 'pack'
 /** Le type de prestation d'une consultation (images du client). */
 export type PrestationService = 'conseil' | 'audit' | 'accompagnement' | 'outils'
+/** Le type de prestation d'une demande de consultation : ceux d'une consultation, ou une formation. */
+export type PrestationDemande = PrestationService | 'formation'
 /** Le format d'une formation. */
 export type FormatFormation = 'formation' | 'seminaire' | 'conference' | 'atelier'
 /** Le mode de tarification d'une consultation : à l'heure, au forfait (la prestation entière), ou sur devis (prix sur demande). */
@@ -661,6 +663,12 @@ export type DocumentConsultant = {
 export type TypeClient = 'personne' | 'entreprise' | 'ecole' | 'consultant'
 /** « Mission proposée » : le consultant a répondu par une proposition de mission (`missionId`). */
 export type StatutDemande = 'envoyee' | 'acceptee' | 'mission' | 'refusee'
+/** L'objectif principal d'une demande (images du client) : un conseil, un audit, un projet accompagné, une équipe formée, autre chose. */
+export type ObjectifDemande = 'conseil' | 'audit' | 'projet' | 'equipe' | 'autre'
+/** Les résultats attendus d'une demande. */
+export type ResultatDemande = 'diagnostic' | 'recommandations' | 'miseEnOeuvre' | 'formation'
+/** Les créneaux préférés d'une demande : matin, après-midi, soir. */
+export type MomentJournee = 'matin' | 'apresMidi' | 'soir'
 /** Une demande de consultation (« Demander une consultation ») : un besoin décrit, sans paiement ; le consultant accepte un créneau ou refuse. */
 export type DemandeConsultation = {
   id: string
@@ -670,12 +678,23 @@ export type DemandeConsultation = {
   clientType: TypeClient
   expertId: string
   serviceId?: string
+  /** Domaine de consultation (identifiant de `domainesExpertise`) et type de prestation. */
+  domaine?: string
+  prestation?: PrestationDemande
   objet: string
   besoin: string
+  /** Objectif principal et résultats attendus. */
+  objectif?: ObjectifDemande
+  resultats?: ResultatDemande[]
   mode: ModeIntervention
+  /** Durée estimée (clé de `DUREES_DEMANDE`). */
+  duree?: string
   /** Tranche du budget indicatif (clé de `BUDGETS_DEMANDE`). */
   budget?: string
-  /** Les créneaux souhaités par le client (ISO). */
+  /** Période souhaitée (jours « 2026-12-20 ») et créneaux préférés de la journée. */
+  periode?: { du: string; au: string }
+  moments?: MomentJournee[]
+  /** Les créneaux souhaités par le client (ISO), choisis dans le calendrier des disponibilités. */
   creneaux: string[]
   pieces: PieceConsultant[]
   statut: StatutDemande

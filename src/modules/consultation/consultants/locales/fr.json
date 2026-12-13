@@ -160,14 +160,19 @@
     "demanderService": "Demander"
   },
   "creneau": {
-    "aucun": "Aucun créneau libre dans les 3 prochaines semaines. Faites une demande de consultation : le consultant vous proposera une date.",
+    "aucun": "Aucun créneau libre dans les 3 prochaines semaines.",
     "jours": "Jours disponibles",
     "choisis_one": "{{count}} choisi",
     "choisis_other": "{{count}} choisis",
     "libres_one": "{{count}} libre",
     "libres_other": "{{count}} libres",
     "heures": "Heures libres le {{jour}}",
-    "max": "{{n}} sur {{count}} créneaux choisis"
+    "max": "{{n}} sur {{count}} créneaux choisis",
+    "moisPrecedent": "Mois précédent",
+    "moisSuivant": "Mois suivant",
+    "legendeLibre": "Créneaux libres",
+    "legendeChoisi": "Jour affiché",
+    "creneauxDu": "Créneaux du {{jour}}"
   },
   "paiement": {
     "moyen": "Moyen de paiement",
@@ -217,7 +222,7 @@
     "budgetAide": "Pour aider le consultant à proposer un tarif.",
     "budgetChoisir": "Choisir un budget",
     "creneaux": "Créneaux souhaités",
-    "creneauxAide": "Choisissez jusqu’à 3 créneaux : le consultant en accepte un.",
+    "creneauxAide": "Choisissez jusqu’à 3 créneaux dans la période : le consultant en accepte un.",
     "documentsAide": "Joignez ce qui aide à comprendre votre besoin (facultatif) : 5 documents au plus, 3 Mo chacun.",
     "ajouterDocument": "Ajouter un document",
     "retirer": "Retirer {{nom}}",
@@ -235,7 +240,12 @@
       "mode": "Choisissez un mode d’intervention.",
       "creneaux": "Choisissez au moins un créneau.",
       "conditions": "Cochez la case pour envoyer la demande.",
-      "tropLourd": "Le document dépasse 3 Mo."
+      "tropLourd": "Le document dépasse 3 Mo.",
+      "domaine": "Choisissez un domaine.",
+      "prestation": "Choisissez un type de prestation.",
+      "objectif": "Choisissez l’objectif principal.",
+      "duree": "Choisissez la durée estimée.",
+      "periode": "Indiquez la période souhaitée (la fin après le début, à partir d’aujourd’hui)."
     },
     "envoyee": {
       "titre": "Demande envoyée",
@@ -244,7 +254,24 @@
       "etape2": "Vous êtes prévenu dans vos notifications.",
       "etape3": "Accepté, vous payez pour confirmer le rendez-vous.",
       "voir": "Voir ma demande"
-    }
+    },
+    "domaine": "Domaine de consultation",
+    "domaineChoisir": "Choisir un domaine",
+    "prestation": "Type de prestation",
+    "prestationChoisir": "Choisir un type",
+    "objectif": "Objectif principal",
+    "resultats": "Résultats attendus",
+    "facultatif": "(facultatif)",
+    "duree": "Durée estimée",
+    "dureeChoisir": "Choisir une durée",
+    "periode": "Période souhaitée",
+    "periodeDu": "Du",
+    "periodeAu": "Au",
+    "periodeValeur": "du {{du}} au {{au}}",
+    "moments": "Créneaux préférés",
+    "disponibilites": "Disponibilités de l’expert",
+    "disponibilitesAide": "Indiquez la période souhaitée pour voir les disponibilités de l’expert.",
+    "aucunDansPeriode": "Aucun créneau libre dans cette période : le consultant vous proposera une date."
   },
   "rdv": {
     "quand": "Date",
@@ -700,5 +727,18 @@
     },
     "telecharger": "Télécharger le comparatif (PDF)",
     "etabliLe": "Comparatif établi sur YIBOLO le {{date}}."
+  },
+  "faitsDemande": {
+    "domaine": "Domaine de consultation",
+    "prestation": "Type de prestation",
+    "service": "Service",
+    "objectif": "Objectif principal",
+    "resultats": "Résultats attendus",
+    "mode": "Mode d’intervention",
+    "duree": "Durée estimée",
+    "budget": "Budget",
+    "periode": "Période souhaitée",
+    "periodeValeur": "du {{du}} au {{au}}",
+    "moments": "Créneaux préférés"
   }
 }
