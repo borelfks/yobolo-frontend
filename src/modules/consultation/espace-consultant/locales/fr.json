@@ -552,16 +552,6 @@
   "agenda": {
     "titre": "Agenda & Rendez-vous",
     "sousTitre": "Gérez vos rendez-vous, vos disponibilités et suivez vos consultations en toute simplicité.",
-    "onglets": {
-      "semaine": "Semaine",
-      "liste": "Tous les rendez-vous"
-    },
-    "semaine": "Semaine du {{debut}} au {{fin}}",
-    "nbSemaine_one": "{{count}} rendez-vous",
-    "nbSemaine_other": "{{count}} rendez-vous",
-    "precedente": "Semaine précédente",
-    "suivante": "Semaine suivante",
-    "cetteSemaine": "Cette semaine",
     "aujourdhui": "Aujourd’hui",
     "libre": "Aucun rendez-vous",
     "filtreAria": "Filtrer les rendez-vous",
@@ -574,7 +564,63 @@
     },
     "vide": "Aucun rendez-vous",
     "videTexte": "Vos rendez-vous paraissent ici quand vous acceptez une demande.",
-    "ajouterDisponibilite": "Ajouter une disponibilité"
+    "ajouterDisponibilite": "Ajouter une disponibilité",
+    "tous": "Tous les rendez-vous",
+    "tousSous": "Vos rendez-vous, du plus proche au plus ancien, filtrés par statut.",
+    "pagePublique": "Voir ma page publique",
+    "chiffres": {
+      "aujourdhui": "Rendez-vous aujourd’hui",
+      "prochains": "Prochains rendez-vous",
+      "nouveaux": "Nouveaux clients",
+      "trenteJours": "sur 30 jours",
+      "satisfaction": "Taux de satisfaction",
+      "avis_one": "{{count}} avis",
+      "avis_other": "{{count}} avis"
+    },
+    "planning": "Planning",
+    "precedent": "Précédent",
+    "suivant": "Suivant",
+    "vueAria": "Vue du planning",
+    "vues": {
+      "jour": "Jour",
+      "semaine": "Semaine",
+      "mois": "Mois"
+    },
+    "prochains": "Prochains rendez-vous",
+    "voirTout": "Voir tout",
+    "aucunProchain": "Aucun rendez-vous à venir.",
+    "salle": {
+      "titre": "Salle de consultation YIBOLO",
+      "texte": "Accédez à votre espace de consultation en ligne : vidéo, messages et documents partagés.",
+      "rejoindre": "Rejoindre la salle"
+    },
+    "rappels": {
+      "titre": "Conseils & Rappels",
+      "aucun": "Rien à signaler pour l’instant.",
+      "prochain": "Prochain rendez-vous {{quand}}",
+      "aPayer_one": "{{count}} rendez-vous attend le paiement du client",
+      "aPayer_other": "{{count}} rendez-vous attendent le paiement du client",
+      "aPayerTexte": "Il est confirmé dès que le client paie.",
+      "demandes_one": "{{count}} nouvelle demande à traiter",
+      "demandes_other": "{{count}} nouvelles demandes à traiter",
+      "demandesTexte": "Répondez vite : les clients choisissent souvent le premier qui répond.",
+      "dispo": "Indiquez vos disponibilités",
+      "dispoTexte": "Vos clients choisissent leurs créneaux parmi elles."
+    },
+    "libreJour": "Aucun rendez-vous ce jour-là.",
+    "nbJour_one": "{{count}} rendez-vous",
+    "nbJour_other": "{{count}} rendez-vous",
+    "plus": "+{{n}}",
+    "moisPrecedent": "Mois précédent",
+    "moisSuivant": "Mois suivant",
+    "legende": "Légende",
+    "disponible": "Disponible",
+    "genres": {
+      "consultation": "Consultation",
+      "formation": "Séminaire / Conférence",
+      "pack": "Pack",
+      "point": "Point d’étape d’une mission"
+    }
   },
   "rdv": {
     "agenda": "Agenda",
@@ -787,30 +833,15 @@
   },
   "clients": {
     "titre": "Mes clients",
-    "sousTitre": "Tous ceux qui vous ont consulté : personnes, entreprises, écoles et consultants.",
+    "sousTitre": "Gérez vos clients, suivez vos prestations et développez des collaborations durables.",
     "vide": "Aucun client pour l’instant",
     "videTexte": "Vos clients apparaissent ici dès leur première demande.",
-    "nbRdv_one": "{{count}} rendez-vous",
-    "nbRdv_other": "{{count}} rendez-vous",
-    "nbMissions_one": "{{count}} mission",
-    "nbMissions_other": "{{count}} missions",
-    "enCours": "Prestation en cours",
-    "actif": "Client",
-    "dossier": "{{type}} · le dossier complet : rendez-vous, missions et paiements.",
-    "chiffres": {
-      "titre": "Ses chiffres",
-      "rdv": "Rendez-vous",
-      "missions": "Missions",
-      "paye": "Payé",
-      "aPayer": "À payer"
-    },
     "rendezVous": "Rendez-vous",
     "aucunRdv": "Aucun rendez-vous.",
     "missions": "Missions",
     "ouvrir": "Ouvrir",
     "paiements": "Paiements",
     "aucunPaiement": "Aucun paiement.",
-    "dontYibolo": "dont {{montant}} pour YIBOLO",
     "facture": "Facture",
     "chiffresListe": {
       "titre": "Vos clients en chiffres",
@@ -821,19 +852,82 @@
       "satisfaction": "Satisfaction moyenne"
     },
     "unite_one": "client",
-    "unite_other": "clients"
+    "unite_other": "clients",
+    "statuts": {
+      "enCours": "Prestation en cours",
+      "actif": "Client actif",
+      "inactif": "Inactif"
+    },
+    "filtres": {
+      "titre": "Rechercher un client",
+      "recherche": "Rechercher un client (nom, entreprise…)",
+      "chercher": "Rechercher",
+      "type": "Type de client",
+      "tousTypes": "Tous les types",
+      "statut": "Statut",
+      "tousStatuts": "Tous les statuts",
+      "periode": "Période",
+      "toutePeriode": "Toute période",
+      "periodes": {
+        "30": "30 derniers jours",
+        "90": "3 derniers mois",
+        "365": "12 derniers mois"
+      },
+      "reinitialiser": "Réinitialiser"
+    },
+    "aucunResultat": "Aucun client ne correspond",
+    "aucunResultatTexte": "Changez la recherche ou réinitialisez les filtres.",
+    "onglets": {
+      "apercu": "Aperçu",
+      "prestations": "Prestations",
+      "documents": "Documents",
+      "echanges": "Échanges",
+      "historique": "Historique"
+    },
+    "apercu": {
+      "infos": "Informations clés",
+      "contact": "Contact : {{nom}}",
+      "derniere": "Dernière activité : {{date}}",
+      "collaboration": "Collaboration",
+      "prestations": "Prestations",
+      "realisees": "Réalisées",
+      "enCours": "En cours",
+      "note": "Sa note",
+      "prochaine": "Prochaine étape",
+      "rejoindre": "Rejoindre la salle",
+      "voir": "Voir le rendez-vous",
+      "aucuneEtape": "Aucun rendez-vous à venir avec ce client.",
+      "recentes": "Prestations récentes",
+      "aucuneRealisee": "Aucune prestation terminée pour l’instant.",
+      "documents_one": "Documents partagés ({{count}})",
+      "documents_other": "Documents partagés ({{count}})"
+    },
+    "aucunDocument": "Aucun document partagé.",
+    "aucunEchange": "Aucun message échangé.",
+    "histo": {
+      "demande": "Demande reçue : {{objet}}",
+      "rdv": "Rendez-vous : {{titre}} ({{statut}})",
+      "mission": "Mission : {{titre}} ({{statut}})",
+      "paiement": "Paiement de {{montant}} : {{libelle}}"
+    },
+    "actions": {
+      "planifier": "Planifier un rendez-vous",
+      "message": "Envoyer un message",
+      "historique": "Voir l’historique"
+    },
+    "voirTout": "Voir tout"
   },
   "revenus": {
-    "titre": "Revenus & paiements",
-    "sousTitre": "Ce que vos clients ont payé, la part de YIBOLO et ce que vous pouvez retirer.",
-    "retirer": "Retirer mes gains",
+    "titre": "Revenus & Paiements",
+    "sousTitre": "Suivez vos revenus, gérez vos paiements et développez la rentabilité de vos prestations.",
     "chiffres": {
       "titre": "Vos revenus",
-      "brut": "Encaissé (brut)",
-      "frais": "Frais YIBOLO (10 %)",
-      "disponible": "Disponible au retrait",
-      "dejaRetire": "{{montant}} déjà retirés",
-      "attente": "En attente (à payer par vos clients)"
+      "totaux": "Revenus totaux",
+      "encaisses": "Revenus encaissés",
+      "dontFrais": "dont {{montant}} pour YIBOLO (10 %)",
+      "attente": "En attente",
+      "moisCi": "Ce mois-ci",
+      "vsMois": "{{variation}} par rapport au mois dernier"
     },
     "paiements_one": "Paiement reçu ({{count}})",
     "paiements_other": "Paiements reçus ({{count}})",
@@ -858,6 +952,37 @@
       "erreurMontant": "Indiquez un montant de 1 000 FCFA à {{max}}.",
       "erreurNumero": "Saisissez un numéro camerounais valide.",
       "fait": "Retrait de {{montant}} demandé."
+    },
+    "evolution": "Évolution des revenus",
+    "evolutionSous": "6 derniers mois",
+    "vs6Mois": "par rapport aux 6 mois précédents",
+    "revenusMois": "Revenus",
+    "solde": "Solde disponible",
+    "dejaRetire": "{{montant}} déjà retirés",
+    "retirerFonds": "Retirer mes fonds",
+    "modeRetrait": "Mode de retrait",
+    "mobileMoney": "Mobile Money",
+    "aucunCompte": "Aucun numéro enregistré",
+    "modifier": "Modifier",
+    "transactions": "Transactions récentes",
+    "voirTout": "Voir tout",
+    "enAttente": "En attente",
+    "rembourse": "Remboursé",
+    "repartition": "Répartition des revenus",
+    "missions": "Missions",
+    "actions": {
+      "titre": "Actions rapides",
+      "historique": "Historique des paiements",
+      "encaissement": "Gérer mon moyen d’encaissement",
+      "statistiques": "Voir mes statistiques"
+    },
+    "securite": {
+      "titre": "Paiements par YIBOLO",
+      "texte": "Vos clients paient sur YIBOLO ; YIBOLO prélève 10 % et vous retirez le reste vers votre Mobile Money."
+    },
+    "historique": {
+      "titre": "Historique des paiements",
+      "sousTitre": "Tous les paiements reçus, avec leur facture, et vos retraits."
     }
   },
   "reputation": {

@@ -56,6 +56,7 @@
 | Cadre d'un espace de gestion (école, entreprise) · haut et rubriques de son menu | `CadrePro` (`app/layouts/CadrePro.tsx`) · `EnteteMenuPro`, `NavPro` (`MenuPro.tsx`) |
 | Cartes et en-tête de l'espace pro et de l'espace entreprise | `CartePro`, `EntetePro` (`racine` : début du fil), `BandeauChiffres`, `MenuPlus`, `ListeLibre`, `SquelettePro`, `BoutonFichier` (`shared/blocs/BlocsPro.tsx`) ; tableau de bord : `CarteAFaire`, `CarteCompletude`, `ActionsRapides` (`shared/blocs/BlocsTableau.tsx`) |
 | Une liste et le détail de l'élément choisi, côte à côte sur ordinateur ; l'un puis l'autre sur téléphone (images du client : « Demandes de prestations », « Mes clients ») | `ListeDetail` (`ListeDetail.tsx`) |
+| Une tuile de chiffre avec une icône (images du client : espace du consultant) · une rangée qui reste sur une ligne dans une colonne étroite | `TuileChiffre icone ton` (`Cartes.tsx`) · `Rangee compacte` (`Rangees.tsx`) |
 | Pages de gestion (espace pro, admin) | `EntetePage`, `CarteSection` et chiffres (`Cartes.tsx`), `Barres`, `ChoixPeriode`, `GraphiqueBarres`, `Pastille` / `Rangee` / `Etape` / `Initiales` (`Rangees.tsx`, tons rouge, bleu, vert, gris, ambre, violet, orange ; `carree`), `TableauDonnees`, filtre en liste déroulante `FiltreDeroulant` |
 
 ## Métier partagé de l'univers École (`modules/ecole/etablissements/components/`)

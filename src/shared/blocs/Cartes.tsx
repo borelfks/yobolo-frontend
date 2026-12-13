@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import type { LucideIcon } from 'lucide-react'
+import { Pastille, type TonPastille } from '@/shared/blocs/Rangees'
 import { cn } from '@/shared/utils/cn'
 
 /**
@@ -68,13 +70,24 @@ export type Tendance = 'hausse' | 'baisse' | 'neutre'
 
 const TENDANCES: Record<Tendance, string> = { hausse: 'text-success', baisse: 'text-destructive-hover', neutre: 'text-muted-foreground' }
 
-/** Une tuile de chiffre clé (fond gris pâle) : nom, valeur, détail coloré selon la tendance. */
-export function TuileChiffre({ nom, valeur, detail, tendance = 'neutre', grande = false, className }: { nom: string; valeur: string; detail?: string; tendance?: Tendance; grande?: boolean; className?: string }) {
-  return (
-    <span className={cn('flex min-w-0 flex-col gap-0.5 rounded-lg bg-muted px-4 py-3.5 text-foreground no-underline', className)}>
+/**
+ * Une tuile de chiffre clé (fond gris pâle) : nom, valeur, détail coloré selon la tendance.
+ * `icone` (et son `ton`) : une pastille à gauche, comme les tuiles de l'espace du consultant (images du client).
+ */
+export function TuileChiffre({ nom, valeur, detail, tendance = 'neutre', grande = false, icone, ton = 'bleu', className }: { nom: string; valeur: string; detail?: string; tendance?: Tendance; grande?: boolean; icone?: LucideIcon; ton?: TonPastille; className?: string }) {
+  const texte = (
+    <>
       <span className="text-meta font-semibold text-muted-foreground">{nom}</span>
-      <b className={cn('font-extrabold tracking-[-0.02em]', grande ? 'text-titre-md' : 'text-titre-sm')}>{valeur}</b>
+      <b className={cn('font-extrabold tracking-[-0.02em] break-words', grande ? 'text-titre-md' : 'text-titre-sm')}>{valeur}</b>
       {detail && <span className={cn('text-xs font-bold', TENDANCES[tendance])}>{detail}</span>}
+    </>
+  )
+  if (!icone)
+    return <span className={cn('flex min-w-0 flex-col gap-0.5 rounded-lg bg-muted px-4 py-3.5 text-foreground no-underline', className)}>{texte}</span>
+  return (
+    <span className={cn('flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-4 py-3.5 text-foreground no-underline', className)}>
+      <Pastille icone={icone} ton={ton} carree />
+      <span className="flex min-w-0 flex-col gap-0.5">{texte}</span>
     </span>
   )
 }

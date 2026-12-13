@@ -27,6 +27,10 @@ const FORMES = {
   moisAnnee: 'MMM yyyy',
   /** janvier (le mois seul : une liste de mois) */
   mois: 'LLLL',
+  /** juin, juil. (l'axe d'un graphique par mois) */
+  moisCourt: 'LLL',
+  /** mer. 12 nov. (un jour de l'agenda) */
+  jourCourt: 'EEE d MMM',
   /** lundi */
   jourSemaine: 'EEEE',
   /** 09:30 */

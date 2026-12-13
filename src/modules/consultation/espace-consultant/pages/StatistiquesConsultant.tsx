@@ -4,6 +4,7 @@ import { parseISO, subDays } from 'date-fns'
 import { useCollection } from '@/data'
 import { useVisibles } from '@/data/hooks'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
+import { PARTS_REVENUS, repartitionDesRevenus } from '@/modules/consultation/espace-consultant/espaceRevenus'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { BarresHorizontales } from '@/shared/blocs/Barres'
 import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
@@ -71,15 +72,9 @@ function Contenu() {
     .filter((l) => l.valeur > 0)
     .sort((a, b) => b.valeur - a.valeur)
     .slice(0, 5)
-  // Les revenus par type : consultations, formations, packs (rendez-vous) et missions.
-  const revenusPar = (f: (p: (typeof paiements)[number]) => boolean) => paiements.filter(f).reduce((n, p) => n + p.montant - p.commission, 0)
-  const rdvDe = (id?: string) => tousRdv.find((r) => r.id === id)
-  const repartition = [
-    { nom: tc('consultation.typesServicePluriel.consultation'), valeur: revenusPar((p) => typeDe(rdvDe(p.rendezVousId)?.serviceId) === 'consultation') },
-    { nom: tc('consultation.typesServicePluriel.formation'), valeur: revenusPar((p) => typeDe(rdvDe(p.rendezVousId)?.serviceId) === 'formation') },
-    { nom: tc('consultation.typesServicePluriel.pack'), valeur: revenusPar((p) => typeDe(rdvDe(p.rendezVousId)?.serviceId) === 'pack') },
-    { nom: t('missions'), valeur: revenusPar((p) => !!p.missionId) },
-  ]
+  // Les revenus par type : consultations, formations, packs (rendez-vous) et missions (un seul calcul avec Revenus & Paiements).
+  const parts = repartitionDesRevenus(paiements, tousRdv, services)
+  const repartition = PARTS_REVENUS.map((p) => ({ nom: p === 'mission' ? t('missions') : tc(`consultation.typesServicePluriel.${p}`), valeur: parts[p] }))
   // Ses clients par type (tous ceux qui l'ont consulté).
   const clients = new Map<string, TypeClient>()
   for (const r of tousRdv) clients.set(r.clientCompteId, r.clientType)

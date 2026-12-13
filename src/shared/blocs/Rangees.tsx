@@ -25,13 +25,14 @@ export function Pastille({ icone: Icone, ton, carree = false }: { icone: LucideI
 /**
  * Une rangée de liste du canevas (« rangee » : séparée par un trait, 14 px de
  * marge) : ce qui précède (pastille, badge), un titre et son détail, puis ce
- * qui suit (badge, bouton).
+ * qui suit (badge, bouton). `compacte` : dans une colonne étroite, tout reste sur une ligne
+ * (le texte se resserre au lieu de passer sous la pastille).
  */
-export function Rangee({ debut, titre, detail, fin, className }: { debut?: ReactNode; titre: ReactNode; detail?: ReactNode; fin?: ReactNode; className?: string }) {
+export function Rangee({ debut, titre, detail, fin, compacte = false, className }: { debut?: ReactNode; titre: ReactNode; detail?: ReactNode; fin?: ReactNode; compacte?: boolean; className?: string }) {
   return (
-    <div className={cn('flex flex-wrap items-center gap-3 border-t border-border py-3.5 first:border-t-0', className)}>
+    <div className={cn('flex items-center gap-3 border-t border-border py-3.5 first:border-t-0', compacte ? 'flex-nowrap' : 'flex-wrap', className)}>
       {debut}
-      <span className="flex min-w-0 flex-[1_1_220px] flex-col gap-0.5">
+      <span className={cn('flex min-w-0 flex-col gap-0.5', compacte ? 'flex-1 break-words' : 'flex-[1_1_220px]')}>
         <b className="text-ui">{titre}</b>
         {detail && <span className="text-xs font-medium text-muted-foreground">{detail}</span>}
       </span>

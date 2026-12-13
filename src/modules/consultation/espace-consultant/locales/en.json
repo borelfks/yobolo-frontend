@@ -552,16 +552,6 @@
   "agenda": {
     "titre": "Calendar & Appointments",
     "sousTitre": "Manage your appointments and availability and follow your consultations with ease.",
-    "onglets": {
-      "semaine": "Week",
-      "liste": "All appointments"
-    },
-    "semaine": "Week of {{debut}} to {{fin}}",
-    "nbSemaine_one": "{{count}} appointment",
-    "nbSemaine_other": "{{count}} appointments",
-    "precedente": "Previous week",
-    "suivante": "Next week",
-    "cetteSemaine": "This week",
     "aujourdhui": "Today",
     "libre": "No appointments",
     "filtreAria": "Filter appointments",
@@ -574,7 +564,63 @@
     },
     "vide": "No appointments",
     "videTexte": "Your appointments show here once you accept a request.",
-    "ajouterDisponibilite": "Add availability"
+    "ajouterDisponibilite": "Add availability",
+    "tous": "All appointments",
+    "tousSous": "Your appointments, from the nearest to the oldest, filtered by status.",
+    "pagePublique": "See my public page",
+    "chiffres": {
+      "aujourdhui": "Appointments today",
+      "prochains": "Upcoming appointments",
+      "nouveaux": "New clients",
+      "trenteJours": "over 30 days",
+      "satisfaction": "Satisfaction rate",
+      "avis_one": "{{count}} review",
+      "avis_other": "{{count}} reviews"
+    },
+    "planning": "Schedule",
+    "precedent": "Previous",
+    "suivant": "Next",
+    "vueAria": "Schedule view",
+    "vues": {
+      "jour": "Day",
+      "semaine": "Week",
+      "mois": "Month"
+    },
+    "prochains": "Upcoming appointments",
+    "voirTout": "See all",
+    "aucunProchain": "No upcoming appointments.",
+    "salle": {
+      "titre": "YIBOLO consultation room",
+      "texte": "Go to your online consultation space: video, messages and shared documents.",
+      "rejoindre": "Join the room"
+    },
+    "rappels": {
+      "titre": "Tips & Reminders",
+      "aucun": "Nothing to report for now.",
+      "prochain": "Next appointment {{quand}}",
+      "aPayer_one": "{{count}} appointment is waiting for the client’s payment",
+      "aPayer_other": "{{count}} appointments are waiting for the client’s payment",
+      "aPayerTexte": "It is confirmed as soon as the client pays.",
+      "demandes_one": "{{count}} new request to handle",
+      "demandes_other": "{{count}} new requests to handle",
+      "demandesTexte": "Reply quickly: clients often choose the first to reply.",
+      "dispo": "Set your availability",
+      "dispoTexte": "Your clients choose their slots from it."
+    },
+    "libreJour": "No appointments that day.",
+    "nbJour_one": "{{count}} appointment",
+    "nbJour_other": "{{count}} appointments",
+    "plus": "+{{n}}",
+    "moisPrecedent": "Previous month",
+    "moisSuivant": "Next month",
+    "legende": "Key",
+    "disponible": "Available",
+    "genres": {
+      "consultation": "Consultation",
+      "formation": "Seminar / Conference",
+      "pack": "Package",
+      "point": "Assignment check-in"
+    }
   },
   "rdv": {
     "agenda": "Diary",
@@ -787,30 +833,15 @@
   },
   "clients": {
     "titre": "My clients",
-    "sousTitre": "Everyone who consulted you: people, companies, schools and consultants.",
+    "sousTitre": "Manage your clients, follow your services and build lasting relationships.",
     "vide": "No clients yet",
     "videTexte": "Your clients appear here from their first request.",
-    "nbRdv_one": "{{count}} appointment",
-    "nbRdv_other": "{{count}} appointments",
-    "nbMissions_one": "{{count}} assignment",
-    "nbMissions_other": "{{count}} assignments",
-    "enCours": "Service in progress",
-    "actif": "Client",
-    "dossier": "{{type}} · the full file: appointments, assignments and payments.",
-    "chiffres": {
-      "titre": "Their figures",
-      "rdv": "Appointments",
-      "missions": "Assignments",
-      "paye": "Paid",
-      "aPayer": "To pay"
-    },
     "rendezVous": "Appointments",
     "aucunRdv": "No appointments.",
     "missions": "Assignments",
     "ouvrir": "Open",
     "paiements": "Payments",
     "aucunPaiement": "No payments.",
-    "dontYibolo": "of which {{montant}} for YIBOLO",
     "facture": "Invoice",
     "chiffresListe": {
       "titre": "Your clients in figures",
@@ -821,19 +852,82 @@
       "satisfaction": "Average satisfaction"
     },
     "unite_one": "client",
-    "unite_other": "clients"
+    "unite_other": "clients",
+    "statuts": {
+      "enCours": "Service in progress",
+      "actif": "Active client",
+      "inactif": "Inactive"
+    },
+    "filtres": {
+      "titre": "Search for a client",
+      "recherche": "Search for a client (name, company…)",
+      "chercher": "Search",
+      "type": "Client type",
+      "tousTypes": "All types",
+      "statut": "Status",
+      "tousStatuts": "All statuses",
+      "periode": "Period",
+      "toutePeriode": "Any time",
+      "periodes": {
+        "30": "Last 30 days",
+        "90": "Last 3 months",
+        "365": "Last 12 months"
+      },
+      "reinitialiser": "Reset"
+    },
+    "aucunResultat": "No client matches",
+    "aucunResultatTexte": "Change the search or reset the filters.",
+    "onglets": {
+      "apercu": "Overview",
+      "prestations": "Services",
+      "documents": "Documents",
+      "echanges": "Messages",
+      "historique": "History"
+    },
+    "apercu": {
+      "infos": "Key information",
+      "contact": "Contact: {{nom}}",
+      "derniere": "Last activity: {{date}}",
+      "collaboration": "Collaboration",
+      "prestations": "Services",
+      "realisees": "Delivered",
+      "enCours": "In progress",
+      "note": "Their rating",
+      "prochaine": "Next step",
+      "rejoindre": "Join the room",
+      "voir": "See the appointment",
+      "aucuneEtape": "No upcoming appointment with this client.",
+      "recentes": "Recent services",
+      "aucuneRealisee": "No completed service yet.",
+      "documents_one": "Shared documents ({{count}})",
+      "documents_other": "Shared documents ({{count}})"
+    },
+    "aucunDocument": "No shared documents.",
+    "aucunEchange": "No messages exchanged.",
+    "histo": {
+      "demande": "Request received: {{objet}}",
+      "rdv": "Appointment: {{titre}} ({{statut}})",
+      "mission": "Assignment: {{titre}} ({{statut}})",
+      "paiement": "Payment of {{montant}}: {{libelle}}"
+    },
+    "actions": {
+      "planifier": "Schedule an appointment",
+      "message": "Send a message",
+      "historique": "See the history"
+    },
+    "voirTout": "See all"
   },
   "revenus": {
-    "titre": "Income & payments",
-    "sousTitre": "What your clients paid, YIBOLO’s share and what you can withdraw.",
-    "retirer": "Withdraw my earnings",
+    "titre": "Earnings & Payments",
+    "sousTitre": "Follow your earnings, manage your payments and grow the profitability of your services.",
     "chiffres": {
-      "titre": "Your income",
-      "brut": "Collected (gross)",
-      "frais": "YIBOLO fees (10%)",
-      "disponible": "Available to withdraw",
-      "dejaRetire": "{{montant}} already withdrawn",
-      "attente": "Pending (to be paid by your clients)"
+      "titre": "Your earnings",
+      "totaux": "Total earnings",
+      "encaisses": "Earnings received",
+      "dontFrais": "of which {{montant}} for YIBOLO (10%)",
+      "attente": "Pending",
+      "moisCi": "This month",
+      "vsMois": "{{variation}} compared with last month"
     },
     "paiements_one": "Payment received ({{count}})",
     "paiements_other": "Payments received ({{count}})",
@@ -858,6 +952,37 @@
       "erreurMontant": "Enter an amount from 1,000 FCFA to {{max}}.",
       "erreurNumero": "Enter a valid Cameroonian number.",
       "fait": "Withdrawal of {{montant}} requested."
+    },
+    "evolution": "Earnings over time",
+    "evolutionSous": "Last 6 months",
+    "vs6Mois": "compared with the previous 6 months",
+    "revenusMois": "Earnings",
+    "solde": "Available balance",
+    "dejaRetire": "{{montant}} already withdrawn",
+    "retirerFonds": "Withdraw my funds",
+    "modeRetrait": "Withdrawal method",
+    "mobileMoney": "Mobile Money",
+    "aucunCompte": "No number saved",
+    "modifier": "Change",
+    "transactions": "Recent transactions",
+    "voirTout": "See all",
+    "enAttente": "Pending",
+    "rembourse": "Refunded",
+    "repartition": "Earnings breakdown",
+    "missions": "Assignments",
+    "actions": {
+      "titre": "Quick actions",
+      "historique": "Payment history",
+      "encaissement": "Manage my payout method",
+      "statistiques": "See my statistics"
+    },
+    "securite": {
+      "titre": "Payments through YIBOLO",
+      "texte": "Your clients pay on YIBOLO; YIBOLO takes 10% and you withdraw the rest to your Mobile Money."
+    },
+    "historique": {
+      "titre": "Payment history",
+      "sousTitre": "All payments received, with their invoice, and your withdrawals."
     }
   },
   "reputation": {

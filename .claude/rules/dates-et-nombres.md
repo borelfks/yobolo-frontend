@@ -26,6 +26,8 @@ Interdit : `toLocaleDateString`, `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat
 | `jourMois` | 15 nov. |
 | `moisAnnee` | janv. 2023 |
 | `mois` | janvier (une liste de mois) |
+| `moisCourt` | juin, juil. (axe d'un graphique) |
+| `jourCourt` | mer. 12 nov. (agenda) |
 | `jourSemaine` | lundi |
 | `heure` | 09:30 |
 | `dateHeure` | 15 nov. 2026, 09:30 |
