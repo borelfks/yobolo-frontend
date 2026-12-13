@@ -20,7 +20,6 @@ export const routesConsultant = cadre.addChildren([
   page(P.espaceConsultant.demandes, DemandesConsultant),
   page(P.espaceConsultant.demande, DemandesConsultant),
   page(P.espaceConsultant.proposition, PropositionMission),
-  page(P.espaceConsultant.missions, MissionsConsultant),
   page(P.espaceConsultant.mission, MissionsConsultant),
   page(P.espaceConsultant.nouvelleVersion, PropositionMission),
   page(P.espaceConsultant.devis, DevisRecu),

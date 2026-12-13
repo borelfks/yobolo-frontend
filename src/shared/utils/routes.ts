@@ -153,23 +153,28 @@ export const ROUTES = {
     profil: (tab?: string) => withTab('/pro/consultant/profil', tab),
     nouvelleExpertise: '/pro/consultant/profil/expertises/nouvelle',
     services: '/pro/consultant/services',
+    /** Mes services d'un type (sous-menu « Consultations », « Séminaires & Conférences »). */
+    servicesDe: (type: 'consultation' | 'formation') => `/pro/consultant/services?type=${type}`,
     /** Créer un service : une consultation, une formation (`formation`) ou un pack (`pack`). */
     nouveauService: (type?: 'formation' | 'pack') => (type ? `/pro/consultant/services/nouveau?type=${type}` : '/pro/consultant/services/nouveau'),
     modifierService: (id: string) => `/pro/consultant/services/${encodeURIComponent(id)}/modifier`,
-    disponibilites: '/pro/consultant/disponibilites',
+    /** Mes disponibilités : dans « Agenda & Rendez-vous » (images du client). */
+    disponibilites: '/pro/consultant/agenda/disponibilites',
+    /** « Demandes de prestations » : tout ce que les clients demandent, avec ce qui en sort (rendez-vous, missions, devis). */
     demandes: '/pro/consultant/demandes',
+    /** Les demandes d'un filtre (« nouvelles », « traitement », « propositions », « confirmees »). */
+    demandesEn: (statut: string) => `/pro/consultant/demandes?statut=${statut}`,
     demande: (id: string) => `/pro/consultant/demandes/${encodeURIComponent(id)}`,
     /** L'agenda (« liste » : tous les rendez-vous). */
     agenda: (tab?: string) => withTab('/pro/consultant/agenda', tab),
     rendezVous: (id: string) => `/pro/consultant/agenda/rendez-vous/${encodeURIComponent(id)}`,
     salle: '/pro/consultant/salle',
-    /** Les missions, une mission, la proposition (en réponse à une demande, ou une nouvelle version). */
-    missions: '/pro/consultant/missions',
-    mission: (id: string) => `/pro/consultant/missions/${encodeURIComponent(id)}`,
+    /** Une mission, la proposition (en réponse à une demande, ou une nouvelle version) : sous « Demandes de prestations ». */
+    mission: (id: string) => `/pro/consultant/demandes/missions/${encodeURIComponent(id)}`,
     proposition: (demande: string) => `/pro/consultant/demandes/${encodeURIComponent(demande)}/proposition`,
-    nouvelleVersion: (mission: string) => `/pro/consultant/missions/${encodeURIComponent(mission)}/proposition`,
+    nouvelleVersion: (mission: string) => `/pro/consultant/demandes/missions/${encodeURIComponent(mission)}/proposition`,
     /** Une demande de devis comparatif reçue. */
-    devis: (id: string) => `/pro/consultant/devis/${encodeURIComponent(id)}`,
+    devis: (id: string) => `/pro/consultant/demandes/devis/${encodeURIComponent(id)}`,
     clients: '/pro/consultant/clients',
     client: (compte: string) => `/pro/consultant/clients/${encodeURIComponent(compte)}`,
     revenus: '/pro/consultant/revenus',
@@ -254,17 +259,16 @@ export const ROUTE_PATTERNS = {
     services: 'services',
     nouveauService: 'services/nouveau',
     modifierService: 'services/$id/modifier',
-    disponibilites: 'disponibilites',
+    disponibilites: 'agenda/disponibilites',
     demandes: 'demandes',
     demande: 'demandes/$id',
     agenda: 'agenda/{-$tab}',
     rendezVous: 'agenda/rendez-vous/$id',
     salle: 'salle',
-    missions: 'missions',
-    mission: 'missions/$id',
+    mission: 'demandes/missions/$id',
     proposition: 'demandes/$id/proposition',
-    nouvelleVersion: 'missions/$id/proposition',
-    devis: 'devis/$id',
+    nouvelleVersion: 'demandes/missions/$id/proposition',
+    devis: 'demandes/devis/$id',
     clients: 'clients',
     client: 'clients/$id',
     revenus: 'revenus',

@@ -83,10 +83,10 @@ function Tableau() {
   const taches: Tache[] = []
   if (demandes.length) taches.push({ id: 'demandes', icone: Inbox, ton: 'bleu', titre: t('aFaire.demandes', { count: demandes.length }), texte: t('aFaire.demandesTexte'), action: t('aFaire.repondre'), to: ROUTES.espaceConsultant.demandes, principale: true })
   if (devis.length) taches.push({ id: 'devis', icone: Inbox, ton: 'bleu', titre: t('aFaire.devis', { count: devis.length }), texte: t('aFaire.devisTexte'), action: t('aFaire.repondre'), to: devis.length === 1 ? ROUTES.espaceConsultant.devis(devis[0].demandeDevisId) : ROUTES.espaceConsultant.demandes, principale: true })
-  if (aRevoir.length) taches.push({ id: 'revoir', icone: FilePen, ton: 'orange', titre: t('aFaire.modification', { count: aRevoir.length }), texte: t('aFaire.modificationTexte'), action: t('aFaire.voir'), to: aRevoir.length === 1 ? ROUTES.espaceConsultant.mission(aRevoir[0].id) : ROUTES.espaceConsultant.missions, principale: true })
-  if (ajustements.length) taches.push({ id: 'ajustements', icone: FileWarning, ton: 'orange', titre: t('aFaire.ajustement', { count: ajustements.length }), texte: t('aFaire.ajustementTexte'), action: t('aFaire.voir'), to: ajustements.length === 1 ? ROUTES.espaceConsultant.mission(ajustements[0].id) : ROUTES.espaceConsultant.missions, principale: true })
-  if (aTerminer.length) taches.push({ id: 'terminer', icone: CircleCheckBig, ton: 'vert', titre: t('aFaire.terminer', { count: aTerminer.length }), texte: t('aFaire.terminerTexte'), action: t('aFaire.voir'), to: aTerminer.length === 1 ? ROUTES.espaceConsultant.mission(aTerminer[0].id) : ROUTES.espaceConsultant.missions })
-  if (attenteClient.length) taches.push({ id: 'attente', icone: Briefcase, ton: 'gris', titre: t('aFaire.attente', { count: attenteClient.length }), texte: attenteClient.map((m) => m.clientNom).join(', '), action: t('aFaire.voir'), to: attenteClient.length === 1 ? ROUTES.espaceConsultant.mission(attenteClient[0].id) : ROUTES.espaceConsultant.missions })
+  if (aRevoir.length) taches.push({ id: 'revoir', icone: FilePen, ton: 'orange', titre: t('aFaire.modification', { count: aRevoir.length }), texte: t('aFaire.modificationTexte'), action: t('aFaire.voir'), to: aRevoir.length === 1 ? ROUTES.espaceConsultant.mission(aRevoir[0].id) : ROUTES.espaceConsultant.demandesEn('propositions'), principale: true })
+  if (ajustements.length) taches.push({ id: 'ajustements', icone: FileWarning, ton: 'orange', titre: t('aFaire.ajustement', { count: ajustements.length }), texte: t('aFaire.ajustementTexte'), action: t('aFaire.voir'), to: ajustements.length === 1 ? ROUTES.espaceConsultant.mission(ajustements[0].id) : ROUTES.espaceConsultant.demandesEn('confirmees'), principale: true })
+  if (aTerminer.length) taches.push({ id: 'terminer', icone: CircleCheckBig, ton: 'vert', titre: t('aFaire.terminer', { count: aTerminer.length }), texte: t('aFaire.terminerTexte'), action: t('aFaire.voir'), to: aTerminer.length === 1 ? ROUTES.espaceConsultant.mission(aTerminer[0].id) : ROUTES.espaceConsultant.demandesEn('confirmees') })
+  if (attenteClient.length) taches.push({ id: 'attente', icone: Briefcase, ton: 'gris', titre: t('aFaire.attente', { count: attenteClient.length }), texte: attenteClient.map((m) => m.clientNom).join(', '), action: t('aFaire.voir'), to: attenteClient.length === 1 ? ROUTES.espaceConsultant.mission(attenteClient[0].id) : ROUTES.espaceConsultant.demandesEn('propositions') })
   if (refusees.length) taches.push({ id: 'refusees', icone: FileWarning, ton: 'rouge', titre: t('aFaire.refusee', { count: refusees.length }), texte: t('aFaire.refuseeTexte'), action: t('aFaire.voir'), to: ROUTES.espaceConsultant.profil('expertises'), principale: true })
   if (services.length === 0) taches.push({ id: 'service', icone: MessagesSquare, ton: 'bleu', titre: t('aFaire.service'), texte: t('aFaire.serviceTexte'), action: t('aFaire.creer'), to: ROUTES.espaceConsultant.nouveauService(), principale: true })
   if (!dispo) taches.push({ id: 'dispo', icone: CalendarClock, ton: 'bleu', titre: t('aFaire.disponibilites'), texte: t('aFaire.disponibilitesTexte'), action: t('aFaire.indiquer'), to: ROUTES.espaceConsultant.disponibilites })
@@ -145,7 +145,7 @@ function Tableau() {
           titre={t('missions.titre')}
           action={
             <Button asChild variant="link" size="sm" className="px-0">
-              <Lien to={ROUTES.espaceConsultant.missions}>{t('missions.voir')}</Lien>
+              <Lien to={ROUTES.espaceConsultant.demandesEn('confirmees')}>{t('missions.voir')}</Lien>
             </Button>
           }
         >

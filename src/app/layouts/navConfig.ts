@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { Briefcase, Building2, CalendarClock, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Handshake, Heart, House, Inbox, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Star, Users, Video, Wallet } from 'lucide-react'
+import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Handshake, Heart, House, Inbox, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Star, Users, Video, Wallet } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -99,7 +99,7 @@ export const entrepriseNav: ProNavItem[] = [
   { labelKey: 'entreprise.nav.parametres', to: ROUTES.entreprise.parametres(), icon: SlidersVertical },
 ]
 
-/** Le menu de l'espace du consultant (univers Consultation, lots 1 et 2) : ses rubriques s'ajoutent lot par lot. */
+/** Le menu de l'espace du consultant, comme sur les images du client (11 rubriques). */
 export const consultantNav: ProNavItem[] = [
   { labelKey: 'consultant.nav.tableau', to: ROUTES.espaceConsultant.root, icon: LayoutDashboard, end: true },
   { labelKey: 'consultant.nav.profil', to: ROUTES.espaceConsultant.profil(), icon: UserRound },
@@ -108,19 +108,17 @@ export const consultantNav: ProNavItem[] = [
     to: ROUTES.espaceConsultant.services,
     icon: MessagesSquare,
     children: [
-      { labelKey: 'consultant.nav.gererServices', to: ROUTES.espaceConsultant.services },
-      { labelKey: 'consultant.nav.creerService', to: ROUTES.espaceConsultant.nouveauService() },
+      { labelKey: 'consultant.nav.consultations', to: ROUTES.espaceConsultant.servicesDe('consultation') },
+      { labelKey: 'consultant.nav.seminaires', to: ROUTES.espaceConsultant.servicesDe('formation') },
     ],
   },
-  { labelKey: 'consultant.nav.demandes', to: ROUTES.espaceConsultant.demandes, icon: Inbox },
-  { labelKey: 'consultant.nav.missions', to: ROUTES.espaceConsultant.missions, icon: Briefcase },
   { labelKey: 'consultant.nav.agenda', to: ROUTES.espaceConsultant.agenda(), icon: CalendarDays },
   { labelKey: 'consultant.nav.salle', to: ROUTES.espaceConsultant.salle, icon: Video },
+  { labelKey: 'consultant.nav.demandes', to: ROUTES.espaceConsultant.demandes, icon: Inbox },
   { labelKey: 'consultant.nav.clients', to: ROUTES.espaceConsultant.clients, icon: Users },
   { labelKey: 'consultant.nav.revenus', to: ROUTES.espaceConsultant.revenus, icon: Wallet },
   { labelKey: 'consultant.nav.avis', to: ROUTES.espaceConsultant.avis, icon: Star },
   { labelKey: 'consultant.nav.statistiques', to: ROUTES.espaceConsultant.statistiques, icon: ChartColumn },
-  { labelKey: 'consultant.nav.disponibilites', to: ROUTES.espaceConsultant.disponibilites, icon: CalendarClock },
   { labelKey: 'consultant.nav.parametres', to: ROUTES.espaceConsultant.parametres(), icon: SlidersVertical },
 ]
 

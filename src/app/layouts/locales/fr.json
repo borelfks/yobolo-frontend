@@ -144,18 +144,16 @@
       "tableau": "Tableau de bord",
       "profil": "Mon profil",
       "services": "Mes services",
-      "gererServices": "Gérer mes services",
-      "creerService": "Créer un service",
-      "disponibilites": "Mes disponibilités",
       "demandes": "Demandes de prestations",
-      "agenda": "Agenda",
+      "agenda": "Agenda & Rendez-vous",
       "salle": "Salle de consultation",
-      "missions": "Missions",
       "clients": "Mes clients",
-      "revenus": "Revenus & paiements",
-      "avis": "Avis & réputation",
+      "revenus": "Revenus & Paiements",
+      "avis": "Avis & Réputation",
       "statistiques": "Statistiques",
-      "parametres": "Paramètres"
+      "parametres": "Paramètres",
+      "consultations": "Consultations",
+      "seminaires": "Séminaires & Conférences"
     }
   }
 }

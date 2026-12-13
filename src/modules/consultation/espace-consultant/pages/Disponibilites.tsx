@@ -21,6 +21,7 @@ import type { DisponibiliteConsultant } from '@/shared/types'
 import { CRENEAUX, DELAIS_RESERVATION, dureeEnClair, HEURES_DISPONIBILITE } from '@/shared/utils/consultation'
 import { formaterDate, jourISO } from '@/shared/utils/dates'
 import { aChange } from '@/shared/utils/modifications'
+import { ROUTES } from '@/shared/utils/routes'
 
 const JOURS = ['1', '2', '3', '4', '5', '6', '7'] as const
 
@@ -106,7 +107,7 @@ function Formulaire({ expertId, dispo }: { expertId: string; dispo?: Disponibili
 
   return (
     <div className="flex flex-col gap-2">
-      <EnteteEspace titre={t('titre')} sousTitre={t('sousTitre')} />
+      <EnteteEspace titre={t('titre')} sousTitre={t('sousTitre')} miettes={[{ label: t('agenda'), to: ROUTES.espaceConsultant.agenda() }, { label: t('titre') }]} />
       <form noValidate onSubmit={(ev) => void enregistrer(ev)}>
         <CartePro titre={t('carte')} description={t('carteTexte')}>
           <Champ id="d-jours" label={t('jours')} requis erreur={e.jours?.message}>

@@ -1,25 +1,35 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
 import { Users } from 'lucide-react'
 import { useCollection } from '@/data'
+import { useVisibles } from '@/data/hooks'
 import { BadgeMission } from '@/shared/blocs/BadgesConsultation'
 import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
+import { PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { LogoEcole } from '@/shared/blocs/Fiche'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
+import { ListeDetail } from '@/shared/blocs/ListeDetail'
 import { Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { Expert, Mission, PaiementConsultation, RendezVous, TypeClient } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
+import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
 import { fcfa, num } from '@/shared/utils/format'
 import { etapeAPayer } from '@/shared/utils/missions'
 import { occupe } from '@/shared/utils/reservations'
+import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
+
+/** Clients par page. */
+const PAR_PAGE = 8
 
 /** Un client du consultant, rassemblé à partir de ses rendez-vous, missions, demandes et paiements. */
 type Client = { compteId: string; nom: string; type: TypeClient; rendezVous: RendezVous[]; missions: Mission[]; paiements: PaiementConsultation[]; paye: number; aPayer: number; enCours: boolean }
@@ -66,41 +76,74 @@ function Contenu() {
   const moi = useMoiConsultant()
   const { id } = useParams({ strict: false }) as { id?: string }
   const clients = useClients(moi)
+  const avis = useVisibles('avisConsultants').filter((a) => a.expertId === moi?.id)
+  const [params, setParams] = useParametresRecherche()
   if (!moi) return <MessagePage type="404" />
-  if (id) {
-    const c = clients.find((x) => x.compteId === id)
-    return c ? <Dossier c={c} /> : <MessagePage type="404" />
-  }
+  const paginee = pageDe(clients, Number(params.get('page') ?? 1), PAR_PAGE)
+  const suffixe = paginee.page > 1 ? `?page=${paginee.page}` : ''
+  const ouvert = id ? clients.find((x) => x.compteId === id) : undefined
+  if (id && !ouvert) return <MessagePage type="404" />
+  // Sur ordinateur, le premier client de la page est ouvert à droite, comme sur l'image.
+  const choisi = ouvert ?? paginee.elements[0]
+  const enCours = clients.reduce((n, c) => n + c.rendezVous.filter(occupe).length + c.missions.filter((m) => m.statut === 'enCours' || m.statut === 'aConfirmer').length, 0)
+  const realisees = clients.reduce((n, c) => n + c.rendezVous.filter((r) => r.statut === 'termine').length + c.missions.filter((m) => m.statut === 'terminee').length, 0)
+  const chiffres: Chiffre[] = [
+    { nom: t('chiffresListe.total'), valeur: num(clients.length) },
+    { nom: t('chiffresListe.actifs'), valeur: num(clients.filter((c) => c.enCours).length) },
+    { nom: t('chiffresListe.enCours'), valeur: num(enCours) },
+    { nom: t('chiffresListe.realisees'), valeur: num(realisees) },
+    { nom: t('chiffresListe.satisfaction'), valeur: avis.length ? `${num(Math.round((avis.reduce((n, a) => n + a.note, 0) / avis.length) * 10) / 10)}/5` : '—' },
+  ]
   return (
     <div className="flex flex-col gap-2">
       <BandeauVerification moi={moi} />
       <EnteteEspace titre={t('titre')} sousTitre={t('sousTitre')} />
-      <CartePro>
-        {clients.length === 0 ? (
-          <EmptyState icone={Users} titre={t('vide')} texte={t('videTexte')} className="border-x-0 border-b-0 bg-transparent" />
-        ) : (
-          <ul>
-            {clients.map((c) => (
-              <li key={c.compteId} className="border-t border-border first:border-t-0">
-                <Lien to={ROUTES.espaceConsultant.client(c.compteId)} className="flex flex-wrap items-center gap-3 py-3.5 hover:bg-row-hover sm:flex-nowrap">
-                  <LogoEcole nom={c.nom} className="size-11 flex-none rounded-full text-sm" />
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <b className="text-base break-words text-foreground">{c.nom}</b>
-                    <span className="text-meta text-muted-foreground">
-                      {tc(`consultation.typesClient.${c.type}`)} · {t('nbRdv', { count: c.rendezVous.length })} · {t('nbMissions', { count: c.missions.length })} · {fcfa(c.paye)}
-                    </span>
-                  </span>
-                  <Badge variant={c.enCours ? 'blue' : 'gray'}>{c.enCours ? t('enCours') : t('actif')}</Badge>
-                </Lien>
-              </li>
-            ))}
-          </ul>
-        )}
-      </CartePro>
+      {clients.length === 0 ? (
+        <CartePro>
+          <EmptyState icone={Users} titre={t('vide')} texte={t('videTexte')} className="border-0 bg-transparent" />
+        </CartePro>
+      ) : (
+        <>
+          <CartePro titre={t('chiffresListe.titre')} titreMasque className={ouvert ? 'max-lg:hidden' : undefined}>
+            <BandeauChiffres colonnes={5} colonnesMobile={2} chiffres={chiffres} bordure="bas" />
+          </CartePro>
+          <ListeDetail
+            ouvert={!!ouvert}
+            retour={{ label: t('titre'), to: `${ROUTES.espaceConsultant.clients}${suffixe}` }}
+            liste={
+              <>
+                <ul className="flex flex-col gap-2">
+                  {paginee.elements.map((c) => (
+                    <li key={c.compteId}>
+                      <Lien
+                        to={`${ROUTES.espaceConsultant.client(c.compteId)}${suffixe}`}
+                        aria-current={c.compteId === choisi?.compteId ? 'true' : undefined}
+                        className={cn('flex items-center gap-3 rounded-lg border bg-card p-3 no-underline transition-colors hover:border-primary', c.compteId === choisi?.compteId ? 'border-primary ring-1 ring-primary' : 'border-border')}
+                      >
+                        <LogoEcole nom={c.nom} className="size-11 flex-none rounded-full text-sm" />
+                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <b className="text-sm break-words text-foreground">{c.nom}</b>
+                          <span className="text-meta text-muted-foreground">
+                            {tc(`consultation.typesClient.${c.type}`)} · {t('nbRdv', { count: c.rendezVous.length })} · {t('nbMissions', { count: c.missions.length })}
+                          </span>
+                        </span>
+                        <Badge variant={c.enCours ? 'blue' : 'gray'}>{c.enCours ? t('enCours') : t('actif')}</Badge>
+                      </Lien>
+                    </li>
+                  ))}
+                </ul>
+                <PaginationListe page={paginee.page} pages={paginee.pages} total={clients.length} parPage={PAR_PAGE} unite={t('unite', { count: clients.length })} onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))} />
+              </>
+            }
+            detail={choisi ? <Dossier key={choisi.compteId} c={choisi} /> : null}
+          />
+        </>
+      )}
     </div>
   )
 }
 
+/** Le dossier d'un client, à droite : ses chiffres, ses rendez-vous, ses missions, ses paiements. */
 function Dossier({ c }: { c: Client }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'clients' })
   const { t: tc } = useTranslation()
@@ -111,12 +154,9 @@ function Dossier({ c }: { c: Client }) {
     { nom: t('chiffres.aPayer'), valeur: fcfa(c.aPayer) },
   ]
   return (
-    <div className="flex flex-col gap-2">
-      <EnteteEspace titre={c.nom} sousTitre={t('dossier', { type: tc(`consultation.typesClient.${c.type}`) })} miettes={[{ label: t('titre'), to: ROUTES.espaceConsultant.clients }, { label: c.nom }]} />
-      <CartePro titre={t('chiffres.titre')} titreMasque>
-        <BandeauChiffres colonnes={4} colonnesMobile={2} chiffres={chiffres} />
-      </CartePro>
-      <CartePro titre={t('rendezVous')}>
+    <CartePro titre={c.nom} description={t('dossier', { type: tc(`consultation.typesClient.${c.type}`) })} action={<Badge variant={c.enCours ? 'blue' : 'gray'}>{c.enCours ? t('enCours') : t('actif')}</Badge>}>
+      <BandeauChiffres colonnes={4} colonnesMobile={2} chiffres={chiffres} />
+      <Section titre={t('rendezVous')}>
         {c.rendezVous.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t('aucunRdv')}</p>
         ) : (
@@ -128,9 +168,9 @@ function Dossier({ c }: { c: Client }) {
               ))}
           </ul>
         )}
-      </CartePro>
+      </Section>
       {c.missions.length > 0 && (
-        <CartePro titre={t('missions')}>
+        <Section titre={t('missions')}>
           <div>
             {c.missions.map((m) => (
               <Rangee
@@ -148,9 +188,9 @@ function Dossier({ c }: { c: Client }) {
               />
             ))}
           </div>
-        </CartePro>
+        </Section>
       )}
-      <CartePro titre={t('paiements')}>
+      <Section titre={t('paiements')}>
         {c.paiements.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t('aucunPaiement')}</p>
         ) : (
@@ -177,7 +217,17 @@ function Dossier({ c }: { c: Client }) {
               ))}
           </div>
         )}
-      </CartePro>
-    </div>
+      </Section>
+    </CartePro>
+  )
+}
+
+/** Un intertitre du dossier d'un client. */
+function Section({ titre, children }: { titre: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-1.5">
+      <h3 className="text-sm font-extrabold text-foreground">{titre}</h3>
+      {children}
+    </section>
   )
 }

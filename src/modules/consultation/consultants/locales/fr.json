@@ -374,7 +374,8 @@
       "besoin": "Votre besoin",
       "creneaux": "Créneau souhaité",
       "documents": "Documents joints",
-      "annuleYibolo": "Annulé par YIBOLO : {{motif}}. Vous êtes remboursé."
+      "annuleYibolo": "Annulé par YIBOLO : {{motif}}. Vous êtes remboursé.",
+      "mission": "{{consultant}} vous a répondu par une proposition de mission."
     },
     "recuCourt": "Reçu",
     "recu": {

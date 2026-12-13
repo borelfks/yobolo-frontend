@@ -137,8 +137,8 @@ export type Chiffre = { nom: string; valeur: ReactNode; detail?: ReactNode; ton?
  * statistiques, utilisateurs). `colonnes` : sur ordinateur ; `colonnesMobile` :
  * 1 (empilés) ou 2 (grille de deux).
  */
-export function BandeauChiffres({ chiffres, colonnes, colonnesMobile = 1, bordure = 'haut' }: { chiffres: Chiffre[]; colonnes: 3 | 4; colonnesMobile?: 1 | 2 | 3; bordure?: 'haut' | 'bas' }) {
-  const grille = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[colonnes]
+export function BandeauChiffres({ chiffres, colonnes, colonnesMobile = 1, bordure = 'haut' }: { chiffres: Chiffre[]; colonnes: 3 | 4 | 5; colonnesMobile?: 1 | 2 | 3; bordure?: 'haut' | 'bas' }) {
+  const grille = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5' }[colonnes]
   const mobile = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3' }[colonnesMobile]
   return (
     <div className={cn('grid border-border', bordure === 'haut' ? 'border-t pt-3.5' : 'border-b pb-3.5', mobile, grille)}>

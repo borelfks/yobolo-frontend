@@ -459,27 +459,27 @@
       "jours": "Ouvrez au moins un jour.",
       "heures": "L’heure de fin vient après l’heure de début.",
       "ferme": "Choisissez une date à venir."
-    }
+    },
+    "agenda": "Agenda & Rendez-vous"
   },
   "demandes": {
     "titre": "Demandes de prestations",
-    "sousTitre": "Les demandes de consultation de vos clients : acceptez un créneau ou refusez.",
+    "sousTitre": "Consultez les demandes reçues, répondez, soumettez vos propositions et suivez leur évolution.",
     "filtreAria": "Filtrer les demandes",
     "filtres": {
-      "envoyee": "À traiter ({{n}})",
-      "acceptee": "Acceptées ({{n}})",
-      "refusee": "Refusées ({{n}})",
-      "toutes": "Toutes ({{n}})"
+      "toutes": "Toutes ({{n}})",
+      "nouvelles": "Nouvelles ({{n}})",
+      "traitement": "En traitement ({{n}})",
+      "propositions": "Propositions ({{n}})",
+      "confirmees": "Confirmées ({{n}})"
     },
-    "recue": "reçue {{quand}}",
-    "voir": "Voir",
-    "videATraiter": "Aucune demande à traiter",
+    "recue": "Reçue {{quand}}",
     "vide": "Aucune demande",
     "videTexte": "Les demandes de consultation de vos clients arrivent ici. Vous êtes aussi prévenu dans vos notifications.",
     "detail": {
       "sousTitre": "Demande de {{client}} · {{reference}}",
       "besoin": "Le besoin du client",
-      "aTraiter": "{{client}} attend votre réponse : acceptez un créneau (le client paie pour confirmer) ou refusez.",
+      "aTraiter": "{{client}} attend votre réponse : envoyez votre proposition, proposez un rendez-vous (le client paie pour confirmer) ou refusez.",
       "acceptee": "Acceptée : rendez-vous le {{quand}} pour {{montant}} ({{statut}}).",
       "accepteeSeule": "Acceptée.",
       "refusee": "Refusée : {{motif}}",
@@ -490,15 +490,19 @@
       "aucunCreneau": "Le client n’a pas proposé de créneau : proposez-en un.",
       "documents_one": "Document joint ({{count}})",
       "documents_other": "Documents joints ({{count}})",
-      "mission": "Vous avez répondu par une proposition de mission.",
-      "voirMission": "Voir la mission",
-      "aTraiterMission": "{{client}} souhaite une mission du {{du}} au {{au}} : proposez une mission (contenu, étapes, prix) ou refusez."
+      "mission": "Vous avez répondu par une proposition : suivez la mission.",
+      "voirMission": "Suivre la mission",
+      "aTraiterMission": "{{client}} souhaite une mission du {{du}} au {{au}} : proposez une mission (contenu, étapes, prix) ou refusez.",
+      "mode": "Mode d’intervention",
+      "budget": "Budget",
+      "delai": "Délai souhaité",
+      "statutDevis": "Votre devis"
     },
     "accepter": {
-      "bouton": "Accepter",
-      "titre": "Accepter la demande",
+      "bouton": "Proposer un rendez-vous",
+      "titre": "Proposer un rendez-vous",
       "annuler": "Annuler",
-      "valider": "Accepter et prévenir le client",
+      "valider": "Proposer et prévenir le client",
       "creneau": "Créneau",
       "souhaite": "{{quand}} (souhaité par le client)",
       "autre": "Proposer un autre créneau",
@@ -510,7 +514,7 @@
       "adresseCabinet": "Adresse de vos locaux",
       "adresseClient": "Adresse du client",
       "info": "Mode : {{mode}}. Le client est prévenu et paie pour confirmer le rendez-vous.",
-      "fait": "Demande acceptée : {{client}} est prévenu.",
+      "fait": "Rendez-vous proposé : {{client}} est prévenu.",
       "erreurs": {
         "creneau": "Choisissez un créneau.",
         "montant": "Indiquez un prix de 1 000 FCFA au moins.",
@@ -529,11 +533,25 @@
     },
     "devisComparatif_one": "Devis comparatif",
     "devisComparatif_other": "Devis comparatif · {{count}} consultants",
-    "proposerMission": "Proposer une mission"
+    "chiffres": {
+      "titre": "Vos demandes en chiffres",
+      "nouvelles": "Nouvelles demandes",
+      "traitement": "En cours de traitement",
+      "propositions": "Propositions envoyées",
+      "confirmees": "Prestations confirmées",
+      "conversion": "Taux de conversion"
+    },
+    "nouvelle": "Nouvelle demande",
+    "videNouvelles": "Aucune nouvelle demande",
+    "envoyerProposition": "Envoyer ma proposition",
+    "envoyerDevis": "Envoyer mon devis",
+    "voirDevis": "Voir mon devis",
+    "unite_one": "demande",
+    "unite_other": "demandes"
   },
   "agenda": {
-    "titre": "Agenda",
-    "sousTitre": "Vos rendez-vous avec vos clients.",
+    "titre": "Agenda & Rendez-vous",
+    "sousTitre": "Gérez vos rendez-vous, vos disponibilités et suivez vos consultations en toute simplicité.",
     "onglets": {
       "semaine": "Semaine",
       "liste": "Tous les rendez-vous"
@@ -555,7 +573,8 @@
       "tous": "Tous ({{n}})"
     },
     "vide": "Aucun rendez-vous",
-    "videTexte": "Vos rendez-vous paraissent ici quand vous acceptez une demande."
+    "videTexte": "Vos rendez-vous paraissent ici quand vous acceptez une demande.",
+    "ajouterDisponibilite": "Ajouter une disponibilité"
   },
   "rdv": {
     "agenda": "Agenda",
@@ -591,19 +610,6 @@
     "videTexte": "Vos rendez-vous en ligne confirmés s’afficheront ici."
   },
   "mission": {
-    "titre": "Missions",
-    "sousTitre": "Vos missions : propositions, étapes payées, livrables et fin de mission.",
-    "filtreAria": "Filtrer les missions",
-    "filtres": {
-      "enCours": "En cours ({{n}})",
-      "propositions": "Propositions ({{n}})",
-      "terminees": "Terminées ({{n}})",
-      "toutes": "Toutes ({{n}})"
-    },
-    "vide": "Aucune mission",
-    "videTexte": "Répondez à une demande par une proposition de mission : acceptée, elle s’affiche ici.",
-    "devisComparatif": "Devis comparatif",
-    "voir": "Voir",
     "pour": "Mission pour {{client}} · {{type}}",
     "actions": {
       "nouvelleVersion": "Envoyer une nouvelle version",
@@ -672,8 +678,7 @@
       "envoyer": "Envoyer au client",
       "fait": "Mission marquée terminée : le client est prévenu."
     },
-    "etapesPayees_one": "{{count}} étape payée sur {{total}}",
-    "etapesPayees_other": "{{count}} étapes payées sur {{total}}"
+    "demandes": "Demandes de prestations"
   },
   "proposition": {
     "titre": "Envoyer une proposition",
@@ -806,7 +811,17 @@
     "paiements": "Paiements",
     "aucunPaiement": "Aucun paiement.",
     "dontYibolo": "dont {{montant}} pour YIBOLO",
-    "facture": "Facture"
+    "facture": "Facture",
+    "chiffresListe": {
+      "titre": "Vos clients en chiffres",
+      "total": "Clients au total",
+      "actifs": "Clients actifs",
+      "enCours": "Prestations en cours",
+      "realisees": "Prestations réalisées",
+      "satisfaction": "Satisfaction moyenne"
+    },
+    "unite_one": "client",
+    "unite_other": "clients"
   },
   "revenus": {
     "titre": "Revenus & paiements",

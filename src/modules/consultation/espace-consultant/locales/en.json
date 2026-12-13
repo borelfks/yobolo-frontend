@@ -459,27 +459,27 @@
       "jours": "Open at least one day.",
       "heures": "The end time comes after the start time.",
       "ferme": "Choose a future date."
-    }
+    },
+    "agenda": "Calendar & Appointments"
   },
   "demandes": {
     "titre": "Service requests",
-    "sousTitre": "Your clients’ consultation requests: accept a slot or decline.",
+    "sousTitre": "Review the requests you receive, reply, send your proposals and follow how they progress.",
     "filtreAria": "Filter requests",
     "filtres": {
-      "envoyee": "To handle ({{n}})",
-      "acceptee": "Accepted ({{n}})",
-      "refusee": "Declined ({{n}})",
-      "toutes": "All ({{n}})"
+      "toutes": "All ({{n}})",
+      "nouvelles": "New ({{n}})",
+      "traitement": "In progress ({{n}})",
+      "propositions": "Proposals ({{n}})",
+      "confirmees": "Confirmed ({{n}})"
     },
-    "recue": "received {{quand}}",
-    "voir": "View",
-    "videATraiter": "No requests to handle",
+    "recue": "Received {{quand}}",
     "vide": "No requests",
     "videTexte": "Your clients’ consultation requests arrive here. You are also told in your notifications.",
     "detail": {
       "sousTitre": "Request from {{client}} · {{reference}}",
       "besoin": "The client’s need",
-      "aTraiter": "{{client}} is waiting for your answer: accept a slot (the client pays to confirm) or decline.",
+      "aTraiter": "{{client}} is waiting for your answer: send your proposal, suggest an appointment (the client pays to confirm) or decline.",
       "acceptee": "Accepted: appointment on {{quand}} for {{montant}} ({{statut}}).",
       "accepteeSeule": "Accepted.",
       "refusee": "Declined: {{motif}}",
@@ -490,15 +490,19 @@
       "aucunCreneau": "The client did not suggest a slot: suggest one.",
       "documents_one": "Attached document ({{count}})",
       "documents_other": "Attached documents ({{count}})",
-      "mission": "You replied with an assignment proposal.",
-      "voirMission": "View the assignment",
-      "aTraiterMission": "{{client}} would like a project from {{du}} to {{au}}: propose a project (content, stages, price) or decline."
+      "mission": "You replied with a proposal: follow the assignment.",
+      "voirMission": "Follow the assignment",
+      "aTraiterMission": "{{client}} would like a project from {{du}} to {{au}}: propose a project (content, stages, price) or decline.",
+      "mode": "Mode of delivery",
+      "budget": "Budget",
+      "delai": "Preferred timing",
+      "statutDevis": "Your quote"
     },
     "accepter": {
-      "bouton": "Accept",
-      "titre": "Accept the request",
+      "bouton": "Suggest an appointment",
+      "titre": "Suggest an appointment",
       "annuler": "Cancel",
-      "valider": "Accept and tell the client",
+      "valider": "Suggest and tell the client",
       "creneau": "Slot",
       "souhaite": "{{quand}} (preferred by the client)",
       "autre": "Suggest another slot",
@@ -510,7 +514,7 @@
       "adresseCabinet": "Your office address",
       "adresseClient": "Client’s address",
       "info": "Mode: {{mode}}. The client is told and pays to confirm the appointment.",
-      "fait": "Request accepted: {{client}} has been told.",
+      "fait": "Appointment suggested: {{client}} has been told.",
       "erreurs": {
         "creneau": "Choose a slot.",
         "montant": "Enter a price of at least 1,000 FCFA.",
@@ -529,11 +533,25 @@
     },
     "devisComparatif_one": "Comparative quote",
     "devisComparatif_other": "Comparative quote · {{count}} consultants",
-    "proposerMission": "Propose an assignment"
+    "chiffres": {
+      "titre": "Your requests in figures",
+      "nouvelles": "New requests",
+      "traitement": "Being handled",
+      "propositions": "Proposals sent",
+      "confirmees": "Confirmed services",
+      "conversion": "Conversion rate"
+    },
+    "nouvelle": "New request",
+    "videNouvelles": "No new requests",
+    "envoyerProposition": "Send my proposal",
+    "envoyerDevis": "Send my quote",
+    "voirDevis": "See my quote",
+    "unite_one": "request",
+    "unite_other": "requests"
   },
   "agenda": {
-    "titre": "Diary",
-    "sousTitre": "Your appointments with your clients.",
+    "titre": "Calendar & Appointments",
+    "sousTitre": "Manage your appointments and availability and follow your consultations with ease.",
     "onglets": {
       "semaine": "Week",
       "liste": "All appointments"
@@ -555,7 +573,8 @@
       "tous": "All ({{n}})"
     },
     "vide": "No appointments",
-    "videTexte": "Your appointments show here once you accept a request."
+    "videTexte": "Your appointments show here once you accept a request.",
+    "ajouterDisponibilite": "Add availability"
   },
   "rdv": {
     "agenda": "Diary",
@@ -591,19 +610,6 @@
     "videTexte": "Your confirmed online appointments will appear here."
   },
   "mission": {
-    "titre": "Assignments",
-    "sousTitre": "Your assignments: proposals, paid stages, deliverables and completion.",
-    "filtreAria": "Filter assignments",
-    "filtres": {
-      "enCours": "In progress ({{n}})",
-      "propositions": "Proposals ({{n}})",
-      "terminees": "Finished ({{n}})",
-      "toutes": "All ({{n}})"
-    },
-    "vide": "No assignments",
-    "videTexte": "Reply to a request with an assignment proposal: once accepted, it appears here.",
-    "devisComparatif": "Comparative quote",
-    "voir": "View",
     "pour": "Assignment for {{client}} · {{type}}",
     "actions": {
       "nouvelleVersion": "Send a new version",
@@ -672,8 +678,7 @@
       "envoyer": "Send to the client",
       "fait": "Assignment marked finished: the client has been told."
     },
-    "etapesPayees_one": "{{count}} of {{total}} stage paid",
-    "etapesPayees_other": "{{count}} of {{total}} stages paid"
+    "demandes": "Service requests"
   },
   "proposition": {
     "titre": "Send a proposal",
@@ -806,7 +811,17 @@
     "paiements": "Payments",
     "aucunPaiement": "No payments.",
     "dontYibolo": "of which {{montant}} for YIBOLO",
-    "facture": "Invoice"
+    "facture": "Invoice",
+    "chiffresListe": {
+      "titre": "Your clients in figures",
+      "total": "Total clients",
+      "actifs": "Active clients",
+      "enCours": "Services in progress",
+      "realisees": "Services delivered",
+      "satisfaction": "Average satisfaction"
+    },
+    "unite_one": "client",
+    "unite_other": "clients"
   },
   "revenus": {
     "titre": "Income & payments",

@@ -374,7 +374,8 @@
       "besoin": "Your need",
       "creneaux": "Preferred slot",
       "documents": "Attached documents",
-      "annuleYibolo": "Cancelled by YIBOLO: {{motif}}. You are refunded."
+      "annuleYibolo": "Cancelled by YIBOLO: {{motif}}. You are refunded.",
+      "mission": "{{consultant}} replied with a project proposal."
     },
     "recuCourt": "Receipt",
     "recu": {

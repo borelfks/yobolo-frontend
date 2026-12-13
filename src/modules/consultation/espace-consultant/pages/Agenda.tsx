@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
 import { addDays, addWeeks, isSameDay, parseISO, startOfWeek } from 'date-fns'
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { useCollection } from '@/data'
 import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
@@ -14,6 +14,7 @@ import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import type { RendezVous, StatutRendezVous } from '@/shared/types'
+import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
 import { occupe } from '@/shared/utils/reservations'
@@ -48,6 +49,13 @@ function ContenuAgenda() {
       <EnteteEspace
         titre={t('titre')}
         sousTitre={t('sousTitre')}
+        actions={
+          <Button asChild variant="secondary">
+            <Lien to={ROUTES.espaceConsultant.disponibilites}>
+              <Plus aria-hidden /> {t('ajouterDisponibilite')}
+            </Lien>
+          </Button>
+        }
         onglets={[
           { label: t('onglets.semaine'), to: ROUTES.espaceConsultant.agenda() },
           { label: t('onglets.liste'), to: ROUTES.espaceConsultant.agenda('liste') },

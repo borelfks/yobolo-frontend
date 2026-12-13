@@ -392,9 +392,20 @@ function DetailDemande({ d, compte }: { d: DemandeConsultation; compte: Compte }
     <CarteCompte>
       <Retour vers={mesConsultationsDe(compte, 'demandes')} />
       <EnTeteCompte titre={d.objet} texte={x ? t('detail.a', { consultant: [x.nom, x.titre].filter(Boolean).join(' · ') }) : undefined} action={<BadgeDemande statut={d.statut} />} />
-      <Encadre ton={d.statut === 'refusee' ? 'attention' : d.statut === 'acceptee' ? 'succes' : 'info'}>
-        {d.statut === 'envoyee' ? t('detail.envoyee', { consultant: nom }) : d.statut === 'acceptee' ? t('detail.acceptee', { consultant: nom, quand: r ? dateEtHeure(r.quand) : '—' }) : t('detail.refusee', { consultant: nom, motif: d.motif ?? '—' })}
+      <Encadre ton={d.statut === 'refusee' ? 'attention' : d.statut === 'envoyee' ? 'info' : 'succes'}>
+        {d.statut === 'envoyee'
+          ? t('detail.envoyee', { consultant: nom })
+          : d.statut === 'acceptee'
+            ? t('detail.acceptee', { consultant: nom, quand: r ? dateEtHeure(r.quand) : '—' })
+            : d.statut === 'mission'
+              ? t('detail.mission', { consultant: nom })
+              : t('detail.refusee', { consultant: nom, motif: d.motif ?? '—' })}
       </Encadre>
+      {d.missionId && (
+        <Button asChild className="self-start">
+          <Lien to={mesConsultationsDe(compte, 'missions', d.missionId)}>{t('voirMission')}</Lien>
+        </Button>
+      )}
       {r && (
         <Button asChild className="self-start">
           <Lien to={mesConsultationsDe(compte, 'rendez-vous', r.id)}>{r.statut === 'aPayer' ? t('payerMontant', { montant: fcfa(r.montant) }) : t('voirRdv')}</Lien>

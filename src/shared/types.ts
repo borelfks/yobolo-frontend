@@ -691,6 +691,8 @@ export type DemandeConsultation = {
   budget?: string
   /** Une mission de plusieurs jours : la période souhaitée (jours « 2026-12-20 ») ; le consultant propose ses dates. */
   periode?: { du: string; au: string }
+  /** Ouverte par le consultant (« En traitement ») : une demande jamais ouverte est « Nouvelle ». */
+  vueLe?: string
   /** Une consultation courte : le créneau souhaité (ISO, un seul), choisi dans le calendrier des disponibilités ; vide pour une mission. */
   creneaux: string[]
   pieces: PieceConsultant[]
