@@ -15,6 +15,7 @@ import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { MoyenPaiement, PaiementConsultation, RendezVous } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
+import { allerALErreur } from '@/shared/utils/erreurs'
 import { fcfa } from '@/shared/utils/format'
 import { annuler, payer, reporter } from '@/shared/utils/rendezVous'
 import { annulationGratuite, creneauxLibres, dateEtHeure } from '@/shared/utils/reservations'
@@ -65,7 +66,7 @@ export function FenetrePaiement({ titre, sousTitre, montant, details, accord, li
   const montrees = essai ? Object.fromEntries(Object.entries(erreurs).map(([k, v]) => [k, tr(`paiement.erreurs.${v}`)])) : {}
   const envoyer = async () => {
     setEssai(true)
-    if (Object.keys(erreurs).length > 0 || (accord && !coche)) return void (accord && !coche && toast.error(t('accord')))
+    if (Object.keys(erreurs).length > 0 || (accord && !coche)) return allerALErreur()
     setEnvoi(true)
     try {
       await onPayer(saisie.moyen, numeroDuPaiement(saisie))
@@ -97,7 +98,7 @@ export function FenetrePaiement({ titre, sousTitre, montant, details, accord, li
     >
       {details}
       <ChampsPaiement valeur={saisie} onChange={setSaisie} erreurs={montrees} />
-      {accord && <CaseACocher label={accord} checked={coche} onCheckedChange={(v) => setCoche(v === true)} />}
+      {accord && <CaseACocher label={accord} checked={coche} onCheckedChange={(v) => setCoche(v === true)} erreur={essai && !coche ? t('accord') : ''} />}
     </Fenetre>
   )
 }

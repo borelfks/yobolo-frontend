@@ -22,6 +22,7 @@ import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { ModeIntervention, PrestationDemande } from '@/shared/types'
 import { MODES_INTERVENTION, PRESTATIONS_DEMANDE } from '@/shared/utils/consultation'
+import { allerALErreur } from '@/shared/utils/erreurs'
 import { cn } from '@/shared/utils/cn'
 import { joindreFichier, TAILLE_MAX_DOCUMENT, tailleFichier } from '@/shared/utils/fichiers'
 import { demanderDevis } from '@/shared/utils/missions'
@@ -82,6 +83,7 @@ function Demande() {
     delai: essai && etape === 0 && !delai ? t('erreurs.delai') : undefined,
     mode: essai && etape === 0 && !mode ? t('erreurs.mode') : undefined,
     consultants: essai && etape === 1 && choisis.length < 2 ? t('erreurs.consultants') : undefined,
+    conditions: essai && etape === 2 && !accepte ? t('erreurs.conditions') : undefined,
   }
   const valide = [!!domaine && !!prestation && titre.trim().length >= 5 && besoin.trim().length >= 30 && !!delai && !!mode, choisis.length >= 2, accepte][etape]
   const basculer = (id: string, oui: boolean) => setIds(oui ? (ids.length < MAX_DEVIS ? [...ids, id] : ids) : ids.filter((x) => x !== id))
@@ -92,7 +94,7 @@ function Demande() {
   const retour = () => (etape > 0 ? setEtape(etape - 1) : void navigate({ href: ids.length ? ROUTES.comparer(ids) : ROUTES.consultation }))
   const suivant = async () => {
     setEssai(true)
-    if (!valide) return void (etape === 2 && toast.error(t('erreurs.conditions')))
+    if (!valide) return allerALErreur()
     setEssai(false)
     if (etape < 2) return (setEtape(etape + 1), window.scrollTo(0, 0))
     setEnvoi(true)
@@ -231,7 +233,7 @@ function Demande() {
                 ))}
               </dl>
               <Encadre ton="info">{t('info', { count: choisis.length - 1 })}</Encadre>
-              <CaseACocher label={t('conditions')} checked={accepte} onCheckedChange={(v) => setAccepte(v === true)} />
+              <CaseACocher label={t('conditions')} checked={accepte} onCheckedChange={(v) => setAccepte(v === true)} erreur={erreurs.conditions ?? ''} />
             </div>
           )}
           <PiedFormulaire modifie={!envoyee && (titre !== '' || besoin !== '')}>

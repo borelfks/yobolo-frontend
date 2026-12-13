@@ -37,7 +37,7 @@ export function ChoixCreneau({ creneaux, valeur, onChange, invalide, vide }: { c
     onChange(valeur.includes(iso) ? [] : [iso])
   }
   return (
-    <div className={cn('grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]', invalide && 'rounded-md ring-2 ring-destructive ring-offset-2')}>
+    <div aria-invalid={invalide || undefined} tabIndex={invalide ? -1 : undefined} className={cn('grid gap-4 outline-none md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)]', invalide && 'rounded-md ring-2 ring-destructive ring-offset-2')}>
       <div className="flex flex-col gap-2 rounded-lg border border-border p-3">
         <div className="flex items-center justify-between gap-2">
           <Button type="button" variant="ghost" size="icon-sm" aria-label={t('moisPrecedent')} disabled={mois <= premier} onClick={() => setMois(addMonths(mois, -1))}>

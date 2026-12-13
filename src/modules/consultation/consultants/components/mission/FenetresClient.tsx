@@ -11,6 +11,7 @@ import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { EtapeMission, LivrableMission, Mission } from '@/shared/types'
 import { telecharger } from '@/shared/utils/fichiers'
+import { allerALErreur } from '@/shared/utils/erreurs'
 import { fcfa } from '@/shared/utils/format'
 import { accepterMission, confirmerFin, deciderLivrable, demanderModification, payerEtapeMission, refuserMission, totalMission } from '@/shared/utils/missions'
 
@@ -260,11 +261,13 @@ export function FenetreConfirmerFin({ m, onFermer, onConfirmee }: { m: Mission; 
   const { t } = useTranslation('consultation', { keyPrefix: 'mission.confirmer' })
   const { t: tc } = useTranslation()
   const [coche, setCoche] = useState(false)
+  const [essai, setEssai] = useState(false)
   const [envoi, setEnvoi] = useState(false)
   const payees = m.etapes.filter((e) => e.paiementId).length
   const valides = m.livres.filter((l) => l.statut === 'valide').length
   const envoyer = async () => {
-    if (!coche) return void toast.error(t('erreur'))
+    setEssai(true)
+    if (!coche) return allerALErreur()
     setEnvoi(true)
     try {
       await confirmerFin(m)
@@ -299,7 +302,7 @@ export function FenetreConfirmerFin({ m, onFermer, onConfirmee }: { m: Mission; 
         <Fait libelle={t('livrables')} valeur={t('sur', { n: valides, total: m.livres.length })} />
       </div>
       {m.messageFin && <Fait libelle={t('message')} valeur={<span className="font-normal">{m.messageFin}</span>} />}
-      <CaseACocher label={t('accord')} checked={coche} onCheckedChange={(v) => setCoche(v === true)} />
+      <CaseACocher label={t('accord')} checked={coche} onCheckedChange={(v) => setCoche(v === true)} erreur={essai && !coche ? t('erreur') : ''} />
       <Encadre ton="info">{t('probleme')}</Encadre>
     </Fenetre>
   )

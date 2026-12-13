@@ -168,10 +168,7 @@ export function JustificatifsConsultant({ envoi, onRetour, onValider }: { envoi:
 
       <SectionNiu champ={register('niu')} erreur={e.niu?.message} certificat={watch('certificat')} erreurCertificat={e.certificat?.message} onCertificat={(f) => setValue('certificat', f, { shouldValidate: valider })} />
 
-      <div className="flex flex-col gap-1.5">
-        <CaseACocher className="items-start [&>button]:mt-0.5" label={t('consultant.certifie')} checked={watch('certifie')} onCheckedChange={(v) => setValue('certifie', v === true, { shouldValidate: valider })} aria-invalid={!!e.certifie || undefined} />
-        {e.certifie && <p className="text-xs font-semibold text-destructive">{e.certifie.message}</p>}
-      </div>
+      <CaseACocher className="items-start [&>button]:mt-0.5" label={t('consultant.certifie')} checked={watch('certifie')} onCheckedChange={(v) => setValue('certifie', v === true, { shouldValidate: valider })} erreur={e.certifie?.message ?? ''} />
       <Encadre ton="succes" icone={ShieldCheck}>
         {t('verification.confidential')}
       </Encadre>

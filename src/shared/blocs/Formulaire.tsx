@@ -127,13 +127,23 @@ export function JaugeMotDePasse({ motDePasse, aide }: { motDePasse: string; aide
   )
 }
 
-/** Une case à cocher et son libellé (14 px, demi-gras). */
-export function CaseACocher({ label, className, ...props }: ComponentProps<typeof Checkbox> & { label: ReactNode }) {
-  return (
+/**
+ * Une case à cocher et son libellé (14 px, demi-gras). `erreur` : une case obligatoire
+ * (« Je certifie… ») ; son message s'affiche dessous, comme pour un champ, jamais en message éphémère.
+ */
+export function CaseACocher({ label, className, erreur, ...props }: ComponentProps<typeof Checkbox> & { label: ReactNode; erreur?: string }) {
+  const caseSeule = (
     <label className={cn('flex cursor-pointer items-center gap-2.5 text-sm font-semibold text-foreground', className)}>
-      <Checkbox {...props} />
+      <Checkbox aria-invalid={erreur ? true : undefined} {...props} />
       {label}
     </label>
+  )
+  if (erreur === undefined) return caseSeule
+  return (
+    <div className="flex flex-col gap-1.5">
+      {caseSeule}
+      {erreur && <p className="text-xs font-semibold text-destructive">{erreur}</p>}
+    </div>
   )
 }
 

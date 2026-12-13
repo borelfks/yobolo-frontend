@@ -23,6 +23,7 @@ import type { DemandeConsultation, ModeIntervention, ObjectifDemande, Prestation
 import { Lien } from '@/shared/ui/Lien'
 import { DUREES_DEMANDE, DUREES_RENDEZ_VOUS, dureeDemandeDe, MODES_INTERVENTION, OBJECTIFS_DEMANDE, PRESTATIONS_DEMANDE, RESULTATS_DEMANDE } from '@/shared/utils/consultation'
 import { formaterDate, jourISO } from '@/shared/utils/dates'
+import { allerALErreur } from '@/shared/utils/erreurs'
 import { joindreFichier, TAILLE_MAX_DOCUMENT, tailleFichier } from '@/shared/utils/fichiers'
 import { demander, mesConsultationsDe } from '@/shared/utils/rendezVous'
 import { BUDGETS_DEMANDE, creneauxLibres } from '@/shared/utils/reservations'
@@ -131,7 +132,8 @@ function Demande() {
   const basculer = <T,>(liste: T[], v: T, oui: boolean) => (oui ? [...liste, v] : liste.filter((x) => x !== v))
   const suivant = async () => {
     setEssai(true)
-    if (Object.values(fautes[etape]!).some(Boolean)) return void (etape === 3 && toast.error(t('erreurs.conditions')))
+    // Un oubli : le message sous le champ, et la page descend jusqu'à lui.
+    if (Object.values(fautes[etape]!).some(Boolean)) return allerALErreur()
     setEssai(false)
     if (etape < 3) return setEtape(etape + 1)
     setEnvoi(true)
@@ -223,10 +225,10 @@ function Demande() {
             <div className="flex flex-col gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Champ id="d-domaine" label={t('domaine')} requis erreur={erreur('domaine')}>
-                  <ListeDeroulante id="d-domaine" valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={t('domaineChoisir')} grand />
+                  <ListeDeroulante id="d-domaine" invalide={!!erreur('domaine')} valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={t('domaineChoisir')} grand />
                 </Champ>
                 <Champ id="d-prestation" label={t('prestation')} requis erreur={erreur('prestation')}>
-                  <ListeDeroulante id="d-prestation" valeur={prestation} onChange={setPrestation} options={PRESTATIONS_DEMANDE.map((p) => ({ value: p, label: tc(`consultation.prestationsService.${p}`) }))} placeholder={t('prestationChoisir')} grand />
+                  <ListeDeroulante id="d-prestation" invalide={!!erreur('prestation')} valeur={prestation} onChange={setPrestation} options={PRESTATIONS_DEMANDE.map((p) => ({ value: p, label: tc(`consultation.prestationsService.${p}`) }))} placeholder={t('prestationChoisir')} grand />
                 </Champ>
               </div>
               <Champ id="d-service" label={t('service')} facultatif>
@@ -243,7 +245,7 @@ function Demande() {
                   <legend className="mb-1.5 text-sm font-bold text-foreground">
                     {t('objectif')} <span className="text-destructive">*</span>
                   </legend>
-                  <RadioGroup value={objectif} onValueChange={setObjectif} aria-label={t('objectif')} className="flex flex-col gap-2">
+                  <RadioGroup value={objectif} onValueChange={setObjectif} aria-label={t('objectif')} aria-invalid={!!erreur('objectif') || undefined} className="flex flex-col gap-2">
                     {OBJECTIFS_DEMANDE.map((o) => (
                       <RadioGroupOption key={o} value={o}>
                         {tc(`consultation.objectifs.${o}`)}
@@ -269,7 +271,7 @@ function Demande() {
                 <legend className="mb-1.5 text-sm font-bold text-foreground">
                   {t('mode')} <span className="text-destructive">*</span>
                 </legend>
-                <RadioGroup value={mode} onValueChange={(v) => setMode(v as ModeIntervention)} aria-label={t('mode')} className="grid gap-2.5 sm:grid-cols-3">
+                <RadioGroup value={mode} onValueChange={(v) => setMode(v as ModeIntervention)} aria-label={t('mode')} aria-invalid={!!erreur('mode') || undefined} className="grid gap-2.5 sm:grid-cols-3">
                   {modes.map((m) => (
                     <RadioGroupCard key={m} value={m} className="px-3.5 py-3">
                       <b className="text-sm">{tc(`consultation.modes.${m}`)}</b>
@@ -280,7 +282,7 @@ function Demande() {
               </fieldset>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Champ id="d-duree" label={t('duree')} requis erreur={erreur('duree')}>
-                  <ListeDeroulante id="d-duree" valeur={duree} onChange={setDuree} options={DUREES_DEMANDE.map((d) => ({ value: d, label: tc(`consultation.dureesDemande.${d}`) }))} placeholder={t('dureeChoisir')} grand />
+                  <ListeDeroulante id="d-duree" invalide={!!erreur('duree')} valeur={duree} onChange={setDuree} options={DUREES_DEMANDE.map((d) => ({ value: d, label: tc(`consultation.dureesDemande.${d}`) }))} placeholder={t('dureeChoisir')} grand />
                 </Champ>
                 <Champ id="d-budget" label={t('budget')} facultatif aide={t('budgetAide')}>
                   <ListeDeroulante id="d-budget" valeur={budget} onChange={setBudget} options={BUDGETS_DEMANDE.map((b) => ({ value: b, label: tc(`consultation.budgets.${b}`) }))} placeholder={t('budgetChoisir')} grand />
@@ -344,7 +346,7 @@ function Demande() {
                 ))}
               </dl>
               <Encadre ton="info">{t('info')}</Encadre>
-              <CaseACocher label={t('conditions')} checked={accepte} onCheckedChange={(v) => setAccepte(v === true)} />
+              <CaseACocher label={t('conditions')} checked={accepte} onCheckedChange={(v) => setAccepte(v === true)} erreur={erreur('conditions') ?? ''} />
             </div>
           )}
           <PiedFormulaire modifie={!envoyee && (objet !== '' || besoin !== '')}>
