@@ -3,7 +3,8 @@
   "fil": {
     "affichees_one": "{{affichees}} sur {{count}} publication",
     "affichees_other": "{{affichees}} sur {{count}} publications",
-    "plus": "Afficher plus de publications"
+    "plus": "Afficher plus de publications",
+    "chargement": "Chargement des publications…"
   },
   "moi": {
     "enregistrees": "Publications enregistrées",

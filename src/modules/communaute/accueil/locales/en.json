@@ -3,7 +3,8 @@
   "fil": {
     "affichees_one": "{{affichees}} of {{count}} post",
     "affichees_other": "{{affichees}} of {{count}} posts",
-    "plus": "Show more posts"
+    "plus": "Show more posts",
+    "chargement": "Loading publications…"
   },
   "moi": {
     "enregistrees": "Saved posts",

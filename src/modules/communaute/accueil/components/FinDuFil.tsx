@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { TRIS_DU_FIL } from '@/modules/communaute/accueil/accueilFil'
 import { useFiltresDuFil } from '@/modules/communaute/accueil/hooks/useFiltresDuFil'
+import { useSuiteAuDefilement } from '@/modules/communaute/accueil/hooks/useSuiteAuDefilement'
+import { Spinner } from '@/shared/blocs/Chargement'
 import { Button } from '@/shared/shadcn/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 
@@ -32,15 +34,23 @@ export function LigneDeTri() {
   )
 }
 
-/** « 5 sur 15 publications » et « Afficher plus de publications », sous le fil. */
+/**
+ * La suite du fil : elle se charge toute seule à l'approche du bas (un petit
+ * indicateur et « 5 sur 15 publications ») ; « Afficher plus de publications »
+ * ne reste que si le navigateur ne sait pas suivre le défilement.
+ */
 export function SuiteDuFil({ affichees, total, onPlus }: { affichees: number; total: number; onPlus: () => void }) {
   const { t } = useTranslation('accueil')
+  const { repere, possible } = useSuiteAuDefilement(onPlus, affichees)
   return (
-    <div className="flex flex-col items-center gap-2 py-3">
+    <div ref={repere} className="flex flex-col items-center gap-2 py-3" aria-live="polite">
+      {possible && <Spinner size="sm" label={t('fil.chargement')} />}
       <span className="text-xs text-muted-foreground">{t('fil.affichees', { affichees, count: total })}</span>
-      <Button variant="secondary" size="sm" onClick={onPlus}>
-        {t('fil.plus')}
-      </Button>
+      {!possible && (
+        <Button variant="secondary" size="sm" onClick={onPlus}>
+          {t('fil.plus')}
+        </Button>
+      )}
     </div>
   )
 }
