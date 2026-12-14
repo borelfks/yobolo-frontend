@@ -24,8 +24,7 @@
       "titre": "Confirmez votre numéro",
       "texte": "Votre compte est créé, mais le code reçu par SMS n’a pas encore été saisi. Saisissez le nouveau code pour terminer.",
       "bouton": "Confirmer et continuer",
-      "retour": "Retour à la connexion",
-      "reprise": "Numéro confirmé. Il reste à joindre vos documents."
+      "retour": "Retour à la connexion"
     },
     "deuxFacteurs": {
       "titre": "Code de connexion",
@@ -35,7 +34,7 @@
   },
   "inscription": {
     "steps": {
-      "profil": "Profil",
+      "genre": "Espace",
       "infos": "Infos",
       "verification": "Documents",
       "vous": "Vous",
@@ -45,20 +44,16 @@
     },
     "profiles": {
       "ecole": {
-        "title": "École",
-        "desc": "Institut de formation, centre, auto-école, etc."
+        "title": "Créer une école",
+        "desc": "IPES, CFP, centre linguistique, auto-école… : publiez vos formations."
       },
       "consultant": {
-        "title": "Consultant",
-        "desc": "Expert, formateur, conseiller, etc."
+        "title": "Devenir consultant",
+        "desc": "Proposez vos consultations et formations ; YIBOLO vérifie vos justificatifs."
       },
       "entreprise": {
-        "title": "Entreprise",
-        "desc": "Société, organisation, employeur, etc."
-      },
-      "personne": {
-        "title": "Personne physique",
-        "desc": "Candidat, étudiant, demandeur d’emploi, etc."
+        "title": "Créer une entreprise",
+        "desc": "Publiez vos offres d’emploi et trouvez des talents ; YIBOLO valide votre entreprise."
       }
     },
     "continue": "Continuer",
@@ -101,9 +96,9 @@
     },
     "verification": {
       "title": "Documents de votre établissement – {{profile}}",
-      "text": "Joignez les documents requis pour créer votre compte.",
+      "text": "Joignez les documents requis pour créer votre espace.",
       "confidential": "Vos documents sont confidentiels : seule l’équipe YIBOLO peut les consulter.",
-      "submit": "Créer mon compte",
+      "submit": "Créer mon espace",
       "niuTitle": "Numéro de contribuable",
       "niu": "Numéro de contribuable (NIU)",
       "niuExample": "Ex. : M123456789012",
@@ -142,12 +137,12 @@
     "cgu": "En créant un compte, vous acceptez les <lien>conditions générales d’utilisation</lien>.",
     "bienvenue": "Bienvenue sur YIBOLO, {{name}} !",
     "titres": {
-      "profil": {
-        "titre": "Créer un compte",
-        "texte": "Choisissez votre profil. Sélectionnez le type de compte qui vous correspond."
+      "genre": {
+        "titre": "Créer un espace",
+        "texte": "Votre compte reste le même : vous passerez d’un espace à l’autre depuis le menu de votre compte."
       },
       "vous": {
-        "titre": "Vous",
+        "titre": "Créer un compte",
         "texte": "Bienvenue. Quelques informations pour commencer."
       },
       "acces": {
@@ -156,7 +151,7 @@
       },
       "infos": {
         "titre": "Informations générales",
-        "texte": "Renseignez les informations de base de votre compte."
+        "texte": "Renseignez les informations de base de votre espace."
       },
       "code": {
         "titre": "Vérification du téléphone",
@@ -218,7 +213,7 @@
       "rccmExemple": "Ex. : RC/DLA/2024/B/1234",
       "dateRccm": "Date d’immatriculation",
       "extrait": "Extrait du RCCM",
-      "creee": "Votre compte est créé. YIBOLO vérifie vos documents avant que vous puissiez publier vos offres.",
+      "creee": "L’espace de votre entreprise est créé. YIBOLO vérifie vos documents avant que vous puissiez publier vos offres.",
       "erreurs": {
         "domaine": "Choisissez au moins un domaine d’activité.",
         "taille": "Indiquez la taille de votre entreprise.",
@@ -257,7 +252,7 @@
       "document": "Document du diplôme ou de la certification",
       "ajouterDiplome": "Ajouter un diplôme ou une certification",
       "certifie": "Je certifie l’exactitude des informations fournies et accepte leur vérification par YIBOLO.",
-      "cree": "Votre compte est créé. YIBOLO vérifie vos justificatifs avant de montrer votre profil.",
+      "cree": "Votre espace consultant est créé. YIBOLO vérifie vos justificatifs avant de montrer votre profil.",
       "erreurs": {
         "titre": "Indiquez votre titre professionnel.",
         "domaine": "Choisissez au moins un domaine d’expertise.",
@@ -292,7 +287,9 @@
       "experienceTitre": "Votre expérience",
       "experienceAide": "Une attestation de travail ou une lettre de recommandation : YIBOLO confirme ainsi votre expérience.",
       "attestation": "Attestation de travail ou de mission"
-    }
+    },
+    "espaceEnsuite": "École, entreprise ou consultant ? Créez d’abord votre compte : vous ajouterez ensuite votre espace depuis le menu de votre compte.",
+    "ecoleCreee": "L’espace de {{nom}} est créé."
   },
   "otp": {
     "envoye": "Un code de vérification a été envoyé au <b>{{telephone}}</b>.",

@@ -1,9 +1,22 @@
 # Comptes et accès
 
+## Une personne, plusieurs espaces (décision du 2026-12-14)
+- **Tout le monde crée un compte de personne** (`/inscription` : Vous → Votre accès → Code) ; plus de choix « École, Consultant, Entreprise, Personne » au départ.
+- Depuis le menu du compte, **« Créer un espace »** (`/creer-un-espace/:type?`) : **Devenir consultant**, **Créer une école**, **Créer une entreprise**. La personne envoie ce qui est propre à l'espace (Infos, Activité, Documents ou Justificatifs ; **ni mot de passe ni code** : elle est déjà inscrite), l'espace est créé et elle y entre aussitôt. **Un seul espace consultant** par personne ; écoles et entreprises : autant qu'elle veut.
+- **« Mes espaces »** dans le menu du compte : la personne (« Espace personnel ») et ses espaces, coche sur l'espace actif, pastille des notifications non lues des autres ; un clic **passe dans l'espace** (court écran « Ouverture de l’espace… », puis son tableau de bord ; repris de yibolo-client). L'espace actif est gardé sur la personne (`espaceActif`) et retrouvé à la connexion.
+- Chaque espace reste **un compte** de la table `comptes` (rôle `ipes`, `cfp`, `autre`, `entreprise`, `consultant`, avec `ecoleId`, `entrepriseId`, `consultantId`) et porte **`proprietaireId`** (la personne) ; il n'a **pas de mot de passe** : on n'entre que par la personne. Tout ce qu'un espace possède (favoris, candidatures, notifications, demandes, avis…) porte l'identifiant du compte de l'espace : **on agit au nom de l'espace actif**.
+- Une page d'un autre espace de la personne (lien, notification, adresse tapée) ouvre « Passer à … ? » (Rester ici · Changer d’espace) (`GardeEspace`).
+- **Invités** : une école ou une entreprise invite une personne **inscrite sur YIBOLO** (Paramètres › Utilisateurs, retrouvée par son numéro ou son e-mail ; sinon « Aucun compte YIBOLO avec ce numéro ») ; elle est prévenue et l'espace paraît dans ses « Mes espaces » (« En attente » jusqu'à sa première entrée ; « Inactif » : plus d'accès). En tête des utilisateurs : la personne qui a créé l'espace (Administrateur).
+- La **sécurité** (mot de passe, activité) est celle de la personne, même depuis les Paramètres d'un espace ; la double authentification d'une école est demandée à la connexion si l'école est l'espace actif.
+- Code : `modules/compte/auth/espaces.ts` (`espacesDe`, `estEspace`, `genreEspace`, `accueilEspace`), `useSession` (`personne`, `espaces`, `changerEspace`), `app/layouts/espaces/` (`BasculeEspaceProvider`, `GardeEspace`, `TuileEspace`, `useResumeEspace`), page `CreerEspace`.
+
 ## Comptes (table `comptes` de la base)
+Les comptes de démo ouvrent **la personne** qui possède l'espace, dans cet espace (son `espaceActif`).
+
 | Rôle | Nom | Établissement | Première page |
 |---|---|---|---|
-| `utilisateur` | Jean Dupont (personne physique) | — | `/accueil` |
+| `utilisateur` | Jean Dupont (personne physique, sans espace) | — | `/accueil` |
+| `utilisateur` | les personnes derrière les espaces de démo : Thierry Mbida (IPC), Joseph Owona (CFP du BTP), Grace Fon (Centre Linguistique), Martin Abessolo (Conduite Plus), Paul Ndzana (SCD), Mireille Ewane (AgriSud), Alain Tchana, Hélène Ndjock ; elles se connectent avec les identifiants de démo de leur espace | `personne-…` | `/accueil` |
 | `ipes` | IPC Yaoundé | `ipc` | `/accueil` |
 | `cfp` | CFP du BTP | `cfp-btp` | `/accueil` |
 | `autre` | Centre de Langues Global (centre linguistique) | `langues` | `/accueil` |
@@ -14,7 +27,7 @@
 
 - **Tous les comptes arrivent sur l'accueil connecté** (`accueilDuCompte` : `/accueil`, `/admin` pour l'équipe YIBOLO) ; une école ouvre son espace pro depuis le menu du compte ou « École », une entreprise le sien depuis « Emploi ». « Mes favoris » : personne physique et école (offres seulement). Une école lit les offres d'emploi (« Emploi ») sans postuler (décision du 2026-12-04).
 - **Favoris, candidatures, profil professionnel, avis, demandes** : tout ce qui appartient à un compte porte son `compteId` ; deux comptes du même navigateur ne partagent rien.
-- **Un compte = un espace.** Pas de changement de rôle : on change de compte en se déconnectant puis en se reconnectant.
+- **Une personne, plusieurs espaces** (ci-dessus) : on change d'espace par « Mes espaces », sans se déconnecter.
 - Session : `useSession()` (`modules/compte/auth/hooks/useSession.tsx`) garde l'identifiant du compte sous `yibolo:compte` ; le compte est lu dans la base. À la première visite : **visiteur non connecté**.
 - L'établissement de l'espace pro : `useMonEcole()` (celui du compte ; l'IPC par défaut).
 
@@ -24,21 +37,23 @@
 3. Après connexion : message « Bienvenue, … ! » et arrivée sur la première page du compte.
 4. « Mot de passe oublié ? » : page `/mot-de-passe-oublie` (comme yibolo-client) : numéro du compte → code à 6 chiffres (affiché à l'écran, faute de SMS sans serveur) → nouveau mot de passe enregistré (haché). « Se souvenir de moi » coché : la session reste après fermeture du navigateur ; sinon elle s'arrête (stockage de la visite). « Continuer sans compte » mène à l'accueil.
 
-## Inscription (`/inscription`)
-1. **Profil** : École, Consultant, Entreprise, Personne physique (« École », plus « École / IPES », décision du 2026-11-30). **Tous sont ouverts** : École, Personne physique, Entreprise (depuis le 2026-12-02) et Consultant (depuis le 2026-12-07).
-2. **Infos** : raison sociale ou nom, téléphone, e-mail, région, ville, quartier, mot de passe (8 caractères) + confirmation.
+## Inscription (`/inscription`) et « Créer un espace » (`/creer-un-espace`)
+1. **Inscription** : la personne seulement (Vous → Votre accès → Code), avec l'encadré « École, entreprise ou consultant ? Créez d’abord votre compte… ». Le compte est enregistré dès l'envoi du code ; un numéro ou un e-mail déjà utilisé par une autre personne est refusé.
+2. **Créer un espace** : Espace (Devenir consultant · Créer une école · Créer une entreprise) → **Infos** (école : type, nom, sigle, responsable prérempli avec le nom de la personne, fonction, téléphone, e-mail, lieu, adresse ; entreprise : en plus les domaines et la taille) → **Documents** ; consultant : Infos (reprises de son compte) → Activité → Justificatifs.
 3. **Documents** (obligatoires) : école : au moins un accord de création et un accord d'ouverture, chacun avec son autorité, son numéro, ses dates et son document (`ListeAccords`, table `accordsEtablissement`), puis le NIU et son certificat.
-4. **« Créer mon compte »** : le compte (statut « Validé ») et son établissement sont enregistrés, et l'école **entre directement dans son espace professionnel**. **Pas de validation par YIBOLO** (décision du 2026-11-27). Le compte est enregistré dès l'envoi du code ; un e-mail déjà utilisé est refusé.
+4. **« Créer mon espace »** : l'espace (statut « Validé ») et son établissement sont enregistrés, et la personne **entre directement dans son espace**. **Pas de validation par YIBOLO** pour une école (décision du 2026-11-27) ; une entreprise et un consultant attendent la validation, comme avant.
 
 ## Accès
 | Situation | Résultat |
 |---|---|
-| Compte sans établissement sur `/pro/ecole…` | → `/connexion?espace=ecole` |
+| Une page d'un espace (`/pro/ecole…`, `/pro/entreprise…`, `/pro/consultant…`) quand la personne a un espace de ce genre qui n'est pas l'espace actif | fenêtre « Passer à … ? » (Changer d’espace ou Rester ici) |
+| La même page sans espace de ce genre | → première page du compte (visiteur : `/connexion?retour=…`) |
 | Visiteur sur la landing, « Aide et contact », « Conditions générales », la connexion, l'inscription, le mot de passe oublié, une adresse inconnue | ouvertes, avec la navigation de la landing (en-tête et pied de page) |
 | Visiteur sur toute autre page (annuaires, fiches, formations, auto-écoles, accueil connecté, favoris, Consultation, Emploi…), y compris depuis une carte ou la recherche de la landing | → `/connexion?retour=<page>`, puis la page demandée une fois connecté (`GardeConnexion`, décision du 2026-11-30) |
 | Compte qui n'est pas de l'équipe YIBOLO sur `/admin` | « Accès refusé » |
 | Administrateur sur une page du site | → `/admin` |
-| Compte (ou établissement) suspendu par l'équipe YIBOLO | connexion refusée : « Ce compte est suspendu par YIBOLO… » |
+| Personne suspendue par l'équipe YIBOLO | connexion refusée : « Ce compte est suspendu par YIBOLO… » |
+| Espace (école, entreprise, consultant) suspendu | il n'est plus proposé dans « Mes espaces » ; la personne garde son espace personnel |
 | « Se déconnecter » | → `/connexion` |
 
 - Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école).
@@ -52,17 +67,17 @@
 
 ## Consultant (univers Consultation, décision du 2026-12-07)
 - Un consultant est **une personne** (décision du 2026-12-07, dans l'application le 2026-12-08) : pas de cabinet, pas de RCCM.
-- Inscription en **5 étapes** : Profil « Consultant » → **Infos** (prénom, nom, civilité, nationalité, « Où êtes-vous situé ? », adresse, téléphone et WhatsApp, e-mail, mot de passe) → **Activité** (titre professionnel, **un ou plusieurs domaines d'expertise** (`domainesExpertise`), années d'expérience, **ce qu’il propose** (consultations, formations ; au moins un), **mode d’intervention** (en ligne, en présentiel, sur site ; au moins un), langues de travail (`languesEmploi`), « À propos de moi » facultatif ; « Recevoir le code » enregistre le compte) → Code → **Justificatifs** (pièce d'identité : type, numéro, fin de validité et document ; CV ; au moins un diplôme / certification avec son document ; attestation de travail facultative ; NIU et son certificat ; case « Je certifie l'exactitude… »). `InfosConsultant` (étapes Infos et Activité, un seul formulaire), `JustificatifsConsultant`, `creerConsultant` ; listes : `PRESTATIONS_CONSULTANT`, `PIECES_IDENTITE` (`shared/utils/consultation.ts`).
+- **« Devenir consultant »** depuis son compte (décision du 2026-12-14 ; avant : inscription en 5 étapes) : **Infos** (prénom, nom, civilité, nationalité, « Où êtes-vous situé ? », adresse, téléphone et WhatsApp, e-mail ; repris de son compte, sans mot de passe) → **Activité** (titre professionnel, **un ou plusieurs domaines d'expertise** (`domainesExpertise`), années d'expérience, **ce qu’il propose** (consultations, formations ; au moins un), **mode d’intervention** (en ligne, en présentiel, sur site ; au moins un), langues de travail (`languesEmploi`), « À propos de moi » facultatif ; « Continuer ») → **Justificatifs** (pièce d'identité : type, numéro, fin de validité et document ; CV ; au moins un diplôme / certification avec son document ; attestation de travail facultative ; NIU et son certificat ; case « Je certifie l'exactitude… »). `InfosConsultant` (étapes Infos et Activité, un seul formulaire), `JustificatifsConsultant`, `creerConsultant` ; listes : `PRESTATIONS_CONSULTANT`, `PIECES_IDENTITE` (`shared/utils/consultation.ts`).
 - Tout ce qu'il saisit se voit dans sa fiche de l'admin (Informations, Documents) ; une fois validé, son titre professionnel est la ligne sous son nom sur l'accueil (colonne « Experts », auteur d'une publication).
 - Le consultant est enregistré dans `experts` (la même table que les experts de l'accueil) **« En attente »** ; le compte (`role: 'consultant'`, `consultantId`) arrive sur l'accueil connecté. Il n'est **montré sur le site** (`useExperts`) qu'une fois **validé par l'admin** (Utilisateurs › Consultants › fiche › Documents : Valider, ou Refuser avec un motif ; « À traiter » et compteur rouge) ; il en est prévenu (notification). Les experts de départ sans statut sont validés.
 - **Emploi** (décision du 2026-12-08) : il lit les offres et **postule sans profil professionnel** (pas de fenêtre « Compléter mon profil » ; vérifié par YIBOLO, sa candidature porte « Profil vérifié », qui suit sa vérification : validé après avoir postulé, il le porte aussi, et son titre professionnel) ; il suit **Mes candidatures** ; « Mon espace emploi » à droite des offres (sans profil professionnel) ; le profil professionnel ne le concerne pas. Il lit aussi les écoles, comme une personne.
 - **Son espace** (`/pro/consultant`, depuis le 2026-12-10 ; organisé comme sur les images le 2026-12-13) : Tableau de bord · Mon profil · Mes services · Agenda & Rendez-vous · Salle de consultation · Demandes de prestations · Mes clients · Revenus & Paiements · Avis & Réputation · Statistiques · Paramètres (voir [consultation.md](consultation.md)). Menu du compte : « Voir ma page publique » (son aperçu) · **Mon espace consultant** · Mes publications · Mes candidatures · Mes favoris · Notifications · Aide et contact · Se déconnecter (son titre professionnel sous son nom) ; ses pages de compte (`CadreMonCompte`) : Mes publications · Mes candidatures · Mes favoris · Notifications ; **publications** réservées aux consultants vérifiés (voir [consultation.md](consultation.md)) ; **Mes favoris** comme une personne (`/favoris` : formations, établissements, offres, publications) ; ses notifications sur `/notifications`. Il donne un avis sur une école comme une personne (voulu, 2026-12-08).
-- Un consultant **suspendu** par l'admin ne se connecte plus et disparaît de la colonne « Experts » avec ses publications (`useExperts`).
+- Un consultant **suspendu** par l'admin perd son espace consultant (la personne se connecte encore, dans son espace personnel) et disparaît de la colonne « Experts » avec ses publications (`useExperts`).
 - `/profil-professionnel` le mène aux offres ; `/profil`, `/parametres`, `/pro/ecole…`, `/pro/entreprise…` et `/admin` ne sont pas pour lui ; `/pro/consultant` n'est que pour lui.
 - **Ses Paramètres** (`/pro/consultant/parametres`, 2026-12-10) : Compte, Sécurité, Notifications (SMS / e-mail), Encaissement, Préférences (voir [consultation.md](consultation.md)) ; sa photo se change dans Mon profil.
 
 ## Entreprise (univers Emploi, décision du 2026-12-02)
-- Inscription : Profil « Entreprise » → Infos (raison sociale, sigle, un ou plusieurs domaines d'activité (`domaines`), taille, responsable, téléphone, e-mail, siège, mot de passe) → Code → Documents (RCCM : numéro, date, extrait ; NIU et son certificat). L'entreprise est enregistrée **« En attente »** (table `entreprises`) et entre dans son espace (`/pro/entreprise`).
+- « Créer une entreprise » depuis son compte (décision du 2026-12-14) : Infos (raison sociale, sigle, un ou plusieurs domaines d'activité (`domaines`), taille, responsable, téléphone, e-mail, siège) → Documents (RCCM : numéro, date, extrait ; NIU et son certificat). L'entreprise est enregistrée **« En attente »** (table `entreprises`) et entre dans son espace (`/pro/entreprise`).
 - **Validée par l'admin** (Utilisateurs › Entreprises › fiche de l'entreprise : Valider, ou Refuser avec un motif ; les entreprises à valider sont signalées dans le menu et dans « À traiter » de la Vue d'ensemble) ; l'entreprise en est prévenue (cloche). Tant qu'elle n'est pas validée, elle complète son profil mais **ne publie pas d'offre** (bandeau, bouton désactivé).
 - Espace : Tableau de bord · Profil de l'entreprise (Informations générales, Coordonnées, Documents en lecture ; sans site web : « Vous n’avez pas encore de site web ? », comme une école) · Offres d'emploi (Gérer, Publier : publiée tout de suite, fermée par l'entreprise ou à sa date limite, dupliquer, supprimer ; langues, diplômes / certifications souhaités, permis, avantages) · Candidatures (mention « ✓ Profil vérifié », puce « Profils vérifiés », tri « Vérifiés d’abord » ; dossier avec le profil professionnel, jamais les documents des diplômes ; Retenir / Refuser avec un motif : le candidat est prévenu ; « Annuler la décision ») · Talents (profils validés et visibles, fiche Aperçu / Parcours / Avis, avis des entreprises `avisTalents` ; coordonnées seulement pour une entreprise validée) · Statistiques (vues des offres mesurées `vueOffre`, candidatures, taux) · Paramètres (ceux de l'espace pro, un seul code : `useOrganisation` ; Notifications : la liste et ses réglages, la cloche y mène).
 - Barre du haut : « Emploi » ouvre son espace ; « École » reste l'annuaire (une entreprise voit les écoles et les publications). Notifications : Paramètres › Notifications de son espace (`/notifications` y mène).
@@ -84,9 +99,9 @@
 - Annuler un dossier, modifier ou supprimer un avis tient les compteurs à jour (`modules/compte/mon-espace/espaceActions.ts`).
 
 ## Inscription (comme yibolo-client)
-- Personne physique : Profil → Vous → Votre accès → Code ; le compte est enregistré à l'envoi du code (`telephoneVerifie: false`) et connecté au bon code. École : Profil → Infos → Code → Documents (pièces, obligatoires) → espace pro, sans validation.
+- Personne physique : Vous → Votre accès → Code ; le compte est enregistré à l'envoi du code (`telephoneVerifie: false`) et connecté au bon code. École : « Créer un espace » → Infos → Documents (pièces, obligatoires) → espace pro, sans validation.
 - Code OTP : `modules/compte/auth/components/VerificationCode.tsx` (6 cases, renvoi après 60 s, `authOtp.ts`).
-- Code jamais saisi : la connexion affiche « Confirmez votre numéro » (nouveau code) ; puis la personne entre, l'école reprend `/inscription` à l'étape des pièces (`state.reprise`).
+- Code jamais saisi : la connexion affiche « Confirmez votre numéro » (nouveau code) ; puis la personne entre.
 - Lieu : `ChampsLieu` (région → département → arrondissement → quartier).
 
 ## Formations : pas de validation

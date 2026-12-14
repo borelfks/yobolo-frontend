@@ -21,7 +21,7 @@ export function versAdministrateur(c: Compte): Administrateur {
     email: c.identifiant,
     telephone: c.telephone,
     photo: c.avatar || undefined,
-    motDePasse: c.motDePasse,
+    motDePasse: c.motDePasse ?? { sel: '', hash: '' },
     role: e.role,
     statut: e.statut,
     derniereConnexion: e.derniereConnexion,

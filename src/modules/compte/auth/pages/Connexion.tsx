@@ -21,19 +21,21 @@ import { ROUTES, accueilDuCompte } from '@/shared/utils/routes'
 import { horodatage } from '@/shared/utils/dates'
 import type { Compte } from '@/shared/types'
 import { decrireAppareil } from '@/shared/utils/appareil'
+import { estEspace, estSuspendu } from '@/modules/compte/auth/espaces'
 
 /** L'instant présent, en texte ISO (appelé hors du rendu). */
 const maintenant = () => new Date().toISOString()
 
 /**
- * La double authentification est activée : par l'école du compte (espace pro
- * › Paramètres › Sécurité) ou par le membre de l'équipe YIBOLO (administration
- * › Paramètres › Sécurité). Un code est alors demandé à la connexion.
+ * La double authentification est activée : par l'école où la personne entre
+ * (espace pro › Paramètres › Sécurité) ou par le membre de l'équipe YIBOLO
+ * (administration › Paramètres › Sécurité). Un code est alors demandé à la connexion.
  */
-async function deuxFacteursActive(compte: Compte) {
+async function deuxFacteursActive(compte: Compte, comptes: Compte[]) {
   if (compte.equipe) return compte.equipe.doubleAuthentification === true
-  if (!compte.ecoleId) return false
-  const reglages = (await data.list('parametres')).find((p) => p.id === compte.ecoleId)?.valeurs ?? {}
+  const ecoleId = comptes.find((c) => c.id === compte.espaceActif)?.ecoleId
+  if (!ecoleId) return false
+  const reglages = (await data.list('parametres')).find((p) => p.id === ecoleId)?.valeurs ?? {}
   return reglages['securite.deuxFacteurs'] === true
 }
 
@@ -70,10 +72,11 @@ export function Connexion() {
   const erreurs = formState.errors
   const refuse = !!erreurs.root
 
-  // Le compte est cherché par e-mail ou par téléphone, puis le mot de passe est vérifié.
+  // La personne (ou le membre de l'équipe) est cherchée par e-mail ou par téléphone, puis le mot de passe est vérifié.
+  // Un espace (école, entreprise, consultant) n'a pas de connexion propre : on y entre par la personne.
   const connect = async ({ identifiant, motDePasse }: { identifiant: string; motDePasse: string }) => {
     const cle = normaliserIdentifiant(identifiant)
-    const compte = comptes.find((c) => normaliserIdentifiant(c.identifiant) === cle || normaliserIdentifiant(c.telephone) === cle)
+    const compte = comptes.find((c) => !estEspace(c) && (normaliserIdentifiant(c.identifiant) === cle || normaliserIdentifiant(c.telephone) === cle))
     // Un membre de l'équipe n'entre que s'il est actif (administration › Équipe) : ni invité, ni désactivé.
     if (!compte || (compte.equipe && compte.equipe.statut !== 'Actif') || !(await verifierMotDePasse(compte.motDePasse, motDePasse))) {
       // Une tentative échouée sur un compte existant figure dans son activité de sécurité.
@@ -81,9 +84,8 @@ export function Connexion() {
       setError('root', { message: t('connexion.errors.invalid') })
       return
     }
-    // Suspendu par l'équipe YIBOLO (le compte, ou l'établissement qu'il gère) : la connexion est refusée.
-    const suspensions = await data.list('statutsComptes')
-    if (suspensions.some((s) => s.statut === 'Suspendu' && (s.id === compte.id || s.id === compte.ecoleId || s.id === compte.entrepriseId || s.id === compte.consultantId))) {
+    // La personne suspendue par l'équipe YIBOLO ne se connecte plus ; un espace suspendu ne lui est simplement plus proposé.
+    if (estSuspendu(compte, await data.list('statutsComptes'))) {
       setError('root', { message: t('connexion.errors.suspendu') })
       return
     }
@@ -91,27 +93,20 @@ export function Connexion() {
       setCode({ compte, raison: 'confirmer' })
       return
     }
-    if (await deuxFacteursActive(compte)) {
+    if (await deuxFacteursActive(compte, comptes)) {
       setCode({ compte, raison: 'deuxFacteurs' })
       return
     }
     await ouvrir(compte)
   }
 
-  /** Numéro confirmé : l'école, l'entreprise ou le consultant sans fiche termine son inscription (pièces) ; les autres entrent. */
+  /** La personne entre, dans l'espace où elle était la dernière fois (`espaceActif`). */
   const ouvrir = async (compte: Compte) => {
-    const sansOrganisation =
-      compte.role === 'entreprise' ? !compte.entrepriseId : compte.role === 'consultant' ? !compte.consultantId : compte.role !== 'utilisateur' && compte.role !== 'administrateur' && !compte.ecoleId
-    if (sansOrganisation) {
-      toast.success(t('connexion.confirmer.reprise'))
-      navigate({ href: ROUTES.signUp, state: { reprise: compte.id } })
-      return
-    }
     signIn(compte, retenir)
     // L'équipe YIBOLO : la dernière connexion s'affiche dans l'administration (Équipe).
     if (compte.equipe) await data.update('comptes', compte.id, { equipe: { ...compte.equipe, derniereConnexion: horodatage() } })
     await data.create('activiteSecurite', { compteId: compte.id, evenement: 'connexion', le: maintenant(), appareil: decrireAppareil(), ok: true }, 'activite')
-    toast.success(t('connexion.welcome', { name: compte.name }))
+    toast.success(t('connexion.welcome', { name: compte.prenom ?? compte.name }))
     navigate({ href: retourDemande() ?? accueilDuCompte(compte) })
   }
 

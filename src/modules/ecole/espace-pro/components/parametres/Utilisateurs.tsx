@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { Search } from 'lucide-react'
 import { useOrganisation, useSession } from '@/modules/compte/auth/hooks/useSession'
 import { data } from '@/data'
-import { useActiviteSecurite, useRoles, useUtilisateurs } from '@/data/hooks'
+import { useActiviteSecurite, useComptes, useRoles, useUtilisateurs } from '@/data/hooks'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -24,17 +24,21 @@ import { formaterDate } from '@/shared/utils/dates'
 const COLONNES = 'lg:grid lg:grid-cols-[minmax(0,1.6fr)_1.3fr_1.4fr_0.7fr_1fr_48px] lg:items-center lg:gap-3'
 const MOI = 'moi'
 
-/** 7.5 Utilisateurs : chiffres, recherche, filtres, « + Inviter un utilisateur », la liste (le compte connecté en tête) et ses actions. */
+/**
+ * 7.5 Utilisateurs : chiffres, recherche, filtres, « + Inviter un utilisateur », la liste et ses actions.
+ * En tête, la personne qui a créé l'espace (l'administrateur) ; puis les personnes invitées. « Vous » : la personne connectée.
+ */
 export function Utilisateurs() {
   const { t } = useTranslation('pro', { keyPrefix: 'parametres.utilisateurs' })
   const { t: tp } = useTranslation('pro')
   const id = useId()
   const navigate = useNavigate()
   const organisation = useOrganisation()
-  const { account } = useSession()
+  const { account, personne } = useSession()
   const roles = useRoles(organisation.genre)
-  const invites = useUtilisateurs(organisation.id)
-  const derniere = useActiviteSecurite(account?.id).find((a) => a.evenement === 'connexion' && a.ok)
+  const proprietaire = useComptes().find((c) => c.id === account?.proprietaireId)
+  const invites = useUtilisateurs(organisation.id).map((u) => (u.compteId && u.compteId === personne?.id ? { ...u, vous: true } : u))
+  const derniere = useActiviteSecurite(proprietaire?.id).find((a) => a.evenement === 'connexion' && a.ok)
   const [q, setQ] = useState('')
   const [role, setRole] = useState('tous')
   const [statut, setStatut] = useState('tous')
@@ -44,9 +48,9 @@ export function Utilisateurs() {
     const cle = cleRole(r)
     return cle ? tp(`roles.${cle}.nom`) : r
   }
-  // Le compte connecté est l'administrateur de l'espace (« Vous ») ; puis les personnes invitées.
-  const moi: UtilisateurPro | null = account
-    ? { id: MOI, etablissementId: organisation.id, nom: account.name, role: 'Administrateur', telephone: account.telephone, email: account.identifiant, statut: 'Actif', connexion: derniere ? formaterDate(derniere.le, 'dateHeure') : '—', avatar: account.avatar, vous: true }
+  // La personne qui a créé l'espace en est l'administrateur ; puis les personnes invitées.
+  const moi: UtilisateurPro | null = proprietaire
+    ? { id: MOI, etablissementId: organisation.id, nom: proprietaire.name, role: 'Administrateur', telephone: proprietaire.telephone, email: proprietaire.identifiant.includes('@') ? proprietaire.identifiant : '', statut: 'Actif', connexion: derniere ? formaterDate(derniere.le, 'dateHeure') : '—', avatar: proprietaire.avatar, vous: proprietaire.id === personne?.id }
     : null
   const tous = [...(moi ? [moi] : []), ...invites]
   const actifs = tous.filter((u) => u.statut === 'Actif').length
@@ -60,7 +64,9 @@ export function Utilisateurs() {
   const actions = (u: UtilisateurPro): ActionMenu[] =>
     u.vous
       ? [{ label: t('menu.monCompte'), onSelect: () => void navigate({ href: organisation.parametres() }) }]
-      : [
+      : u.id === MOI
+        ? []
+        : [
           { label: t('menu.changerRole'), onSelect: () => setChangement({ u, role: u.role }) },
           u.statut === 'Actif' ? { label: t('menu.desactiver'), onSelect: () => void modifier(u, { statut: 'Inactif' }, t('menu.desactive', { nom: u.nom })) } : { label: t('menu.activer'), onSelect: () => void modifier(u, { statut: 'Actif' }, t('menu.active', { nom: u.nom })) },
           { label: t('menu.renvoyer'), masque: u.statut !== 'En attente', onSelect: () => void modifier(u, { connexion: t('menu.inviteLe', { date: dateDuJour() }) }, t('menu.renvoyee', { contact: u.email || u.telephone })) },
@@ -131,7 +137,7 @@ export function Utilisateurs() {
               {u.connexion}
             </span>
             <span role="cell" className="flex justify-end max-lg:-mt-1">
-              <MenuPlus label={t('actionsAria', { nom: u.nom })} actions={actions(u)} />
+              {actions(u).length > 0 && <MenuPlus label={t('actionsAria', { nom: u.nom })} actions={actions(u)} />}
             </span>
           </div>
         ))}

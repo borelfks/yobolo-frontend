@@ -24,11 +24,11 @@ Règles **obligatoires** pour toute personne (ou agent IA) qui travaille sur le 
 | [front-et-admin.md](front-et-admin.md) | L'administration dans le projet : un seul code, une seule connexion, une seule base |
 | [administration.md](administration.md) | Ce que fait chaque rubrique de l'admin, ses fiches, ses décisions sur le site, l'équipe |
 | [donnees-et-backend.md](donnees-et-backend.md) | Fausses données, TanStack Query, API plus tard (Orval) |
-| [comptes-et-acces.md](comptes-et-acces.md) | Comptes de démo, connexion, inscription, espace pro |
+| [comptes-et-acces.md](comptes-et-acces.md) | Une personne, plusieurs espaces (« Créer un espace », « Mes espaces »), comptes de démo, connexion, inscription, accès |
 | [avis-et-favoris.md](avis-et-favoris.md) | Donner un avis, notes, favoris et dossiers |
 | [ecole-et-espace-pro.md](ecole-et-espace-pro.md) | Univers École : fiches, formation, auto-écoles, aperçu, espace pro et ses menus |
 | [emploi.md](emploi.md) | Univers Emploi : entreprise, offre, profil professionnel, Postuler, candidatures, talents, admin |
-| [consultation.md](consultation.md) | Univers Consultation : le consultant (une personne), inscription en 5 étapes, vérification par YIBOLO, sa place sur le site (École, Emploi, favoris), ce qui attend |
+| [consultation.md](consultation.md) | Univers Consultation : le consultant (une personne), « Devenir consultant », vérification par YIBOLO, sa place sur le site (École, Emploi, favoris), ce qui attend |
 | [domaines-et-referentiels.md](domaines-et-referentiels.md) | Plusieurs domaines partout ; les listes de référence tenues par l'admin |
 | [assistance-et-notifications.md](assistance-et-notifications.md) | Bulle d'aide, Aide et contact, qui est prévenu de quoi |
 | [verification.md](verification.md) | Ce qu'il faut vérifier avant de dire « c'est fait » |

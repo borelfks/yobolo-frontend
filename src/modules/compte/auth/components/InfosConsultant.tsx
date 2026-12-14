@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useDomainesActivite, useLanguesEmploi } from '@/data/hooks'
 import { NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscription'
-import { CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, JaugeMotDePasse, ListeDeroulante, ListeMultiple } from '@/shared/blocs/Formulaire'
+import { CaseACocher, Champ, ChampTelephone, ChampTexte, ListeDeroulante, ListeMultiple } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
@@ -19,7 +19,7 @@ const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 export type PartieConsultant = 'infos' | 'activite'
 /** Longueur maximale de « À propos de moi ». */
 const APROPOS_MAX = 600
-const CHAMPS_INFOS = ['prenom', 'nom', 'civilite', 'nationalite', ...LIEU, 'adresse', 'telephone', 'whatsapp', 'email', 'motDePasse', 'confirmation'] as const
+const CHAMPS_INFOS = ['prenom', 'nom', 'civilite', 'nationalite', ...LIEU, 'adresse', 'telephone', 'whatsapp', 'email'] as const
 
 /** Ce que l'étape « Infos » d'un consultant transmet à l'inscription. */
 export type InfosConsultantSaisies = {
@@ -38,35 +38,27 @@ export type InfosConsultantSaisies = {
   whatsapp: boolean
   email: string
   adresse: string
-  motDePasse: string
 } & Lieu
 
 /**
- * Les étapes « Infos » et « Activité » d'un consultant, qui est une personne
- * (décision du 2026-12-07) : un seul formulaire, gardé d'une étape à l'autre.
- * Infos : nom, civilité, nationalité, lieu, téléphone, e-mail et mot de passe ;
+ * Les étapes « Infos » et « Activité » de « Devenir consultant » : un
+ * consultant est une personne (décision du 2026-12-07), déjà inscrite sur
+ * YIBOLO (décision du 2026-12-14) ; un seul formulaire, gardé d'une étape à l'autre.
+ * Infos : nom, civilité, nationalité, lieu, téléphone et e-mail, repris de son compte ;
  * Activité : titre, domaines, expérience, ce qu'il propose, mode d'intervention, langues de
- * travail, « À propos de moi » (son profil dans les images du client), puis le
- * code. Une reprise repart du compte déjà enregistré.
+ * travail, « À propos de moi » (son profil dans les images du client), puis les justificatifs.
  */
 export function InfosConsultant({
   partie,
   onPartie,
-  brouillon,
-  envoi,
-  dejaPris,
+  personne,
   onValider,
 }: {
   partie: PartieConsultant
-  /** Aller à l'étape d'avant (jusqu'au profil) ou à la suivante. */
-  onPartie: (etape: PartieConsultant | 'profil') => void
-  brouillon: Compte | null
-  envoi: boolean
-  /** Le numéro ou l'e-mail est déjà celui d'un autre compte : le message à afficher, sinon rien. */
-  dejaPris: (v: { telephone: string; email: string }) => {
-    telephone?: string
-    email?: string
-  }
+  /** Aller à l'étape d'avant (jusqu'au choix de l'espace) ou à la suivante. */
+  onPartie: (etape: PartieConsultant | 'genre') => void
+  /** La personne connectée : ses informations remplissent « Infos ». */
+  personne: Compte | null
   onValider: (v: InfosConsultantSaisies) => void
 }) {
   const { t } = useTranslation('auth', { keyPrefix: 'inscription' })
@@ -96,17 +88,11 @@ export function InfosConsultant({
           arrondissement: z.string().min(1, tc('geographie.erreurs.arrondissement')),
           quartier: z.string().trim().min(1, tc('geographie.erreurs.quartier')),
           adresse: z.string().trim(),
-          motDePasse: z.string().min(8, t('errors.passwordLength')),
-          confirmation: z.string(),
-        })
-        .refine((v) => v.motDePasse === v.confirmation, {
-          path: ['confirmation'],
-          message: t('errors.passwordMatch'),
         }),
     [t, tc],
   )
-  const reprise = brouillon?.role === 'consultant' ? brouillon : null
-  const { register, watch, setValue, getValues, handleSubmit, setError, trigger, formState } = useForm({
+  const reprise = personne
+  const { register, watch, setValue, handleSubmit, trigger, formState } = useForm({
     resolver: zodResolver(schema),
     mode: 'onTouched',
     defaultValues: {
@@ -123,14 +109,13 @@ export function InfosConsultant({
       apropos: reprise?.apropos ?? '',
       telephone: reprise ? chiffresDuNumero(reprise.telephone).slice(-9) : '',
       whatsapp: reprise?.whatsapp ?? true,
-      email: reprise?.identifiant ?? '',
+      // Une personne inscrite sans e-mail a son numéro pour identifiant.
+      email: reprise?.identifiant.includes('@') ? reprise.identifiant : '',
       region: reprise?.region ?? '',
       departement: reprise?.departement ?? '',
       arrondissement: reprise?.arrondissement ?? '',
       quartier: reprise?.quartier ?? '',
       adresse: reprise?.adresse ?? '',
-      motDePasse: '',
-      confirmation: '',
     },
   })
   const e = formState.errors
@@ -145,15 +130,8 @@ export function InfosConsultant({
   const modes = watch('modes')
   const apropos = watch('apropos')
 
-  /** Le numéro ou l'e-mail déjà pris : le message sous le champ, et l'on reste sur « Infos ». */
-  const libre = (v: { telephone: string; email: string }) => {
-    const pris = dejaPris(v)
-    if (pris.telephone) setError('telephone', { message: pris.telephone })
-    if (pris.email) setError('email', { message: pris.email })
-    return !pris.telephone && !pris.email
-  }
   const suivante = async () => {
-    if ((await trigger([...CHAMPS_INFOS])) && libre(getValues())) onPartie('activite')
+    if (await trigger([...CHAMPS_INFOS])) onPartie('activite')
   }
 
   return (
@@ -166,10 +144,7 @@ export function InfosConsultant({
           void suivante()
           return
         }
-        void handleSubmit((v) => {
-          if (!libre(v)) return onPartie('infos')
-          onValider(v)
-        })(ev)
+        void handleSubmit(onValider)(ev)
       }}
     >
       {partie === 'infos' && (
@@ -230,15 +205,6 @@ export function InfosConsultant({
             </Champ>
             <Champ id="insc-email" label={t('infos.fields.email')} requis erreur={e.email?.message}>
               <ChampTexte id="insc-email" type="email" autoComplete="email" placeholder={t('consultant.emailExemple')} aria-invalid={!!e.email || undefined} {...register('email')} />
-            </Champ>
-          </div>
-          <div className="grid items-start gap-3.5 sm:grid-cols-2">
-            <Champ id="insc-mdp" label={t('infos.fields.motDePasse')} requis erreur={e.motDePasse?.message}>
-              <ChampMotDePasse id="insc-mdp" autoComplete="new-password" aria-invalid={!!e.motDePasse || undefined} {...register('motDePasse')} />
-              <JaugeMotDePasse motDePasse={watch('motDePasse')} aide={t('champs.motDePasseAide')} />
-            </Champ>
-            <Champ id="insc-confirmation" label={t('infos.fields.confirmation')} requis erreur={e.confirmation?.message}>
-              <ChampMotDePasse id="insc-confirmation" autoComplete="new-password" aria-invalid={!!e.confirmation || undefined} {...register('confirmation')} />
             </Champ>
           </div>
         </>
@@ -343,7 +309,7 @@ export function InfosConsultant({
           </Champ>
         </>
       )}
-      <NavigationEtapes onRetour={() => onPartie(partie === 'infos' ? 'profil' : 'infos')} suivant={partie === 'activite' ? t('recevoirCode') : t('continue')} envoi={partie === 'activite' && envoi} />
+      <NavigationEtapes onRetour={() => onPartie(partie === 'infos' ? 'genre' : 'infos')} suivant={t('continue')} />
     </form>
   )
 }

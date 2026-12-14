@@ -1,21 +1,23 @@
 import type { Role, TypeEcole } from '@/shared/types'
+import type { GenreEspace } from '@/modules/compte/auth/espaces'
 import type { Autorite } from '@/shared/utils/accords'
 
 /**
- * L'inscription (canevas « Personne physique », « École », « Entreprise »,
- * « Consultant ») : profils, étapes, types d'établissement et ce qui en dépend.
+ * L'inscription d'une personne (tout le monde commence ainsi, décision du
+ * 2026-12-14), puis la création d'un espace (école, entreprise, consultant)
+ * depuis son compte : étapes, types d'établissement et ce qui en dépend.
  */
 
-/** Les profils, dans l'ordre du canevas ; tous ouverts depuis le 2026-12-07 (Consultant compris). */
-export const PROFILS = ['personne', 'ecole', 'consultant', 'entreprise'] as const
-export type Profil = (typeof PROFILS)[number]
+/** Les étapes de l'inscription d'une personne. */
+export type Etape = 'vous' | 'acces' | 'code'
+export const ETAPES: Etape[] = ['vous', 'acces', 'code']
 
-export type Etape = 'profil' | 'vous' | 'activite' | 'acces' | 'infos' | 'code' | 'verification'
-export const ETAPES: Record<'personne' | 'ecole' | 'consultant', Etape[]> = {
-  personne: ['profil', 'vous', 'acces', 'code'],
-  // Un consultant : une étape « Activité » après ses informations
-  consultant: ['profil', 'infos', 'activite', 'code', 'verification'],
-  ecole: ['profil', 'infos', 'code', 'verification'],
+/** Les étapes de la création d'un espace ; un consultant a une étape « Activité » après ses informations. Pas de code : la personne a déjà confirmé son numéro. */
+export type EtapeEspace = 'genre' | 'infos' | 'activite' | 'verification'
+export const ETAPES_ESPACE: Record<GenreEspace, EtapeEspace[]> = {
+  consultant: ['genre', 'infos', 'activite', 'verification'],
+  ecole: ['genre', 'infos', 'verification'],
+  entreprise: ['genre', 'infos', 'verification'],
 }
 
 /** Les types d'établissement de l'étape « Infos ». */
@@ -32,10 +34,6 @@ export const PAR_TYPE: Record<TypeEtablissement, { type: TypeEcole; role: Exclud
   // Le rôle des écoles « Autres » ; l'espace pro s'adapte au type de l'établissement (Auto-école : permis et planning).
   auto: { type: 'Auto-école', role: 'autre', autorite: 'MINT', exemple: 'mint' },
 }
-
-/** Le type de l'étape « Infos » à partir d'un compte déjà enregistré (reprise). */
-export const typeDuCompte = (t?: TypeEcole): TypeEtablissement =>
-  (Object.keys(PAR_TYPE) as TypeEtablissement[]).find((k) => PAR_TYPE[k].type === t) ?? 'ipes'
 
 /** Les fonctions du responsable (libellés : auth, inscription.fonctions.<clé>). */
 export const FONCTIONS = ['directeur', 'promoteur', 'fondateur', 'directeurEtudes', 'responsableAdministratif', 'gerant', 'secretaire', 'autre'] as const

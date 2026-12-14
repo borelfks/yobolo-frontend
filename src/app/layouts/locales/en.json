@@ -155,5 +155,24 @@
       "consultations": "Consultations",
       "seminaires": "Seminars & Conferences"
     }
+  },
+  "espaces": {
+    "titre": "My spaces",
+    "personnel": "Personal space",
+    "creer": "Create a space",
+    "creerAide": "Consultant, school or company",
+    "changer": "Switch to {{nom}}",
+    "actif": "Active space",
+    "nonLues_one": "{{count}} unread notification",
+    "nonLues_other": "{{count}} unread notifications",
+    "ouverture": "Opening the space…",
+    "faite": "You are now using YIBOLO as {{nom}}.",
+    "echec": "The space could not be switched. Try again.",
+    "proposer": {
+      "titre": "Switch to {{nom}}?",
+      "texte": "This page belongs to the space of {{nom}}. You will act on its behalf until you switch space from your account menu.",
+      "rester": "Stay here",
+      "passer": "Switch space"
+    }
   }
 }

@@ -400,6 +400,16 @@
       "connexion": "Sign-in",
       "verifie": "Phone number verified",
       "inscription": "Sign-up"
+    },
+    "espaces": {
+      "titre": "Spaces",
+      "sous": "Those they created and those they are invited to.",
+      "aucun": "No space: they use YIBOLO as an individual.",
+      "ecole": "School",
+      "entreprise": "Company",
+      "consultant": "Consultant",
+      "creee": "Created by them",
+      "invitee": "Invited: {{role}}"
     }
   },
   "fiche": {

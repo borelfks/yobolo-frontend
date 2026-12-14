@@ -25,7 +25,7 @@ L'architecture (un seul code, une seule connexion, une seule base) est dans [fro
 
 ## Les fiches de l'admin : tout ce qui a été saisi
 Le porteur du projet veut que l'admin voie **toutes** les informations, documents compris (décision du 2026-11-27).
-- **Personne** : Informations, Activité, **Profil professionnel** (métiers, domaines, spécialités, diplômes avec leurs documents, CV ; Valider / Refuser avec motif), **Candidatures**, Historique.
+- **Personne** : Informations (dont la carte **« Espaces »** : ceux qu'elle a créés et ceux où elle est invitée), Activité, **Profil professionnel** (métiers, domaines, spécialités, diplômes avec leurs documents, CV ; Valider / Refuser avec motif), **Candidatures**, Historique.
 - **École** : Informations (tout ce que l'école a saisi à l'inscription et dans son profil), **Documents** (accords « À vérifier » → « Marquer vérifié » ou « Demander une correction » qui prévient l'école ; certificat du NIU ; badge « Établissement vérifié » à retirer ou rendre), Formations (masquer, rétablir), Contenus, Avis (masquer), Équipe (retirer un accès), Statistiques, Signalements, Historique.
 - **Auto-école** : Documents, Permis & tarifs, Planning, Contenus, Avis, Statistiques.
 - **Entreprise** : Informations (domaines, coordonnées, validation), Documents (RCCM, NIU), Offres, Candidatures, Historique ; Valider / Refuser (motif), Suspendre dans l'en-tête.
@@ -38,7 +38,7 @@ Le porteur du projet veut que l'admin voie **toutes** les informations, document
 | Décision | Effet sur le site |
 |---|---|
 | Masquer un contenu (publication, avis, commentaire, actualité, document, média, formation, offre) | il disparaît pour tous (`moderations`, `useVisibles`) |
-| Suspendre un compte, un établissement, une auto-école | connexion refusée (« Ce compte est suspendu par YIBOLO… »), l'établissement disparaît des annuaires et de sa fiche ; un consultant disparaît de la colonne « Experts » avec ses publications (`statutsComptes`, `useExperts`) |
+| Suspendre un compte, un établissement, une auto-école | une **personne** suspendue ne se connecte plus (« Ce compte est suspendu par YIBOLO… ») ; un **espace** suspendu (école, entreprise, consultant) n'est plus proposé dans « Mes espaces » ; l'établissement disparaît des annuaires et de sa fiche ; un consultant disparaît de la colonne « Experts » avec ses publications (`statutsComptes`, `useExperts`) |
 | Valider / refuser une entreprise | elle publie (ou non) ses offres ; elle est prévenue |
 | Valider / refuser un consultant | il est montré (ou non) sur le site ; il est prévenu |
 | Valider / refuser un profil professionnel | il devient visible des entreprises (Talents) et ses candidatures portent « Profil vérifié » ; la personne est prévenue |

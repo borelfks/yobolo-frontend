@@ -1077,13 +1077,19 @@
     "emailExemple": "prenom.nom@ecole.cm",
     "role": "Rôle",
     "bonASavoir": "Bon à savoir",
-    "bonASavoirTexte": "L’invitation est envoyée par e-mail ou SMS. La personne crée son mot de passe en suivant le lien reçu.",
+    "bonASavoirTexte": "La personne doit avoir un compte YIBOLO. Elle est prévenue et retrouve votre espace dans « Mes espaces », depuis le menu de son compte.",
     "envoyer": "Envoyer l’invitation",
     "envoyee": "Invitation envoyée à {{nom}} ({{role}}).",
     "erreurs": {
       "nom": "Indiquez le nom et le prénom (2 caractères au moins).",
       "telephone": "Indiquez un numéro à 9 chiffres, sans le 0 du début (ex. 690 12 34 56).",
-      "email": "Indiquez une adresse e-mail valide, ou laissez le champ vide."
+      "email": "Indiquez une adresse e-mail valide, ou laissez le champ vide.",
+      "pasInscrit": "Aucun compte YIBOLO avec ce numéro. La personne crée d’abord son compte, puis vous l’invitez.",
+      "dejaMembre": "{{nom}} a déjà accès à cet espace."
+    },
+    "notification": {
+      "titre": "Vous avez accès à l’espace de {{nom}}",
+      "texte": "Vous y êtes invité comme {{role}}. Passez dans cet espace depuis « Mes espaces », dans le menu de votre compte."
     }
   },
   "autoEcole": {

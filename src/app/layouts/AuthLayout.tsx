@@ -79,10 +79,12 @@ const LARGEURS = { etroite: 'sm:max-w-[440px]', code: 'sm:max-w-[460px]', large:
 /**
  * La carte blanche d'un écran d'inscription ou de mot de passe : arrondie et
  * ombrée sur ordinateur, sur toute la largeur (bordée haut et bas) sur téléphone.
+ * `section` : posée dans une page qui a déjà sa zone principale (« Créer un espace », dans le cadre public).
  */
-export function CarteAuth({ largeur = 'large', centree = false, children, className }: { largeur?: keyof typeof LARGEURS; centree?: boolean; children: ReactNode; className?: string }) {
+export function CarteAuth({ largeur = 'large', centree = false, section = false, children, className }: { largeur?: keyof typeof LARGEURS; centree?: boolean; section?: boolean; children: ReactNode; className?: string }) {
+  const Balise = section ? 'section' : 'main'
   return (
-    <main
+    <Balise
       className={cn(
         'mb-6 flex w-full flex-col gap-5 border-y border-border bg-card px-4 pt-6 pb-7 sm:w-[calc(100%-2rem)] sm:rounded-lg sm:border-0 sm:p-8 sm:shadow-panel',
         LARGEURS[largeur],
@@ -91,6 +93,6 @@ export function CarteAuth({ largeur = 'large', centree = false, children, classN
       )}
     >
       {children}
-    </main>
+    </Balise>
   )
 }

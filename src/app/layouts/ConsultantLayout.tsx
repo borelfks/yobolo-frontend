@@ -1,13 +1,13 @@
-import { useEffect, type ReactNode } from 'react'
-import { useLocation, useNavigate } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
+import { useLocation } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { BadgeCheck, Clock, OctagonX } from 'lucide-react'
 import { useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { PageSpinner } from '@/shared/blocs/Chargement'
 import { CLE_STATUT_CONSULTANT, statutConsultant } from '@/shared/utils/consultation'
 import { ROUTES } from '@/shared/utils/routes'
 import { CadrePro } from './CadrePro'
+import { GardeEspace } from './espaces/GardeEspace'
 import { EnteteMenuPro, NavPro } from './MenuPro'
 import { consultantNav, rubriqueOuverte } from './navConfig'
 
@@ -55,20 +55,15 @@ function MenuConsultant({ onNavigate, enTete }: { onNavigate?: () => void; enTet
 
 /**
  * Le cadre de l'espace du consultant (univers Consultation) : celui de tous
- * les espaces de gestion (`CadrePro`), avec son menu. Un compte = un espace :
- * seul un compte consultant entre ici ; un visiteur va à la connexion.
+ * les espaces de gestion (`CadrePro`), avec son menu. On y entre
+ * quand l'espace consultant est l'espace actif (GardeEspace).
  */
 export function ConsultantLayout() {
   const { t } = useTranslation('layout')
-  const { account, pret, compteId } = useSession()
-  const { pathname, searchStr } = useLocation()
-  const navigate = useNavigate()
-  const attente = Boolean(compteId) && !pret
-  const vers = attente ? null : !account ? ROUTES.signInVers(pathname + searchStr) : account.role !== 'consultant' || !account.consultantId ? account.home : null
-  // Une seule navigation par adresse (le composant <Navigate> la relancerait à chaque rendu).
-  useEffect(() => {
-    if (vers) void navigate({ href: vers, replace: true })
-  }, [vers, navigate])
-  if (attente || vers) return <PageSpinner />
-  return <CadrePro Menu={MenuConsultant} libelleMenu={t('consultant.menuMobile')} rubrique={t(rubriqueOuverte(consultantNav, pathname).labelKey)} />
+  const { pathname } = useLocation()
+  return (
+    <GardeEspace genre="consultant">
+      <CadrePro Menu={MenuConsultant} libelleMenu={t('consultant.menuMobile')} rubrique={t(rubriqueOuverte(consultantNav, pathname).labelKey)} />
+    </GardeEspace>
+  )
 }

@@ -234,7 +234,11 @@ export type FavoriEnregistre = Omit<Favorite, 'id'> & { id: string; compteId: st
 
 /* --- Comptes ---------------------------------------------------------------- */
 
-/** Le rôle d'un compte : un compte = un espace. */
+/**
+ * Le rôle d'un compte. Une personne (`utilisateur`) se connecte ; elle crée
+ * ensuite ses espaces (école, entreprise, consultant), qui sont aussi des
+ * comptes, et passe de l'un à l'autre (décision du 2026-12-14).
+ */
 export type Role = 'utilisateur' | 'ipes' | 'cfp' | 'autre' | 'entreprise' | 'consultant' | 'administrateur'
 
 /** Ce que l'interface affiche du compte connecté. */
@@ -276,8 +280,12 @@ export type Compte = Account & {
   whatsapp?: boolean
   /** Le numéro a été confirmé par le code (OTP) reçu à l'inscription. */
   telephoneVerifie?: boolean
-  /** Mot de passe haché : sha256(sel + ':' + mot de passe), en hexadécimal. */
-  motDePasse: { sel: string; hash: string }
+  /** Mot de passe haché : sha256(sel + ':' + mot de passe), en hexadécimal. Seuls une personne et un membre de l'équipe YIBOLO en ont un : un espace n'a pas de connexion propre. */
+  motDePasse?: { sel: string; hash: string }
+  /** Un espace (école, entreprise, consultant) : la personne qui l'a créé et qui en est l'administrateur. */
+  proprietaireId?: string
+  /** Une personne : l'espace où elle agit (identifiant du compte de l'espace) ; vide : son espace personnel. */
+  espaceActif?: string
   /** École en cours d'inscription (canevas « Infos ») : type, sigle, responsable, fonction, adresse précise. */
   typeEtablissement?: TypeEcole
   /** Entreprise en cours d'inscription : ses domaines d'activité et sa taille. */
@@ -401,6 +409,8 @@ export type UtilisateurPro = {
   connexion: string
   avatar: string
   vous?: boolean
+  /** La personne invitée (son compte YIBOLO) : elle entre dans l'espace depuis « Mes espaces ». */
+  compteId?: string
 }
 
 /** Une préinscription envoyée depuis la fiche d'une formation. */

@@ -21,12 +21,16 @@ import { Pastille } from '@/shared/blocs/Rangees'
 const EVENEMENTS = { connexion: { icone: CircleCheck, ton: 'vert' }, echec: { icone: TriangleAlert, ton: 'rouge' }, motDePasse: { icone: KeyRound, ton: 'gris' } } as const
 const DATE_HEURE = 'dateHeure' as const
 
-/** 7.2 Sécurité : changer le mot de passe (vérifié), double authentification, session actuelle, activité récente. */
+/**
+ * 7.2 Sécurité : changer le mot de passe (vérifié), double authentification, session actuelle, activité récente.
+ * Le mot de passe et l'activité sont ceux de la personne connectée (on entre dans un espace par son compte) ;
+ * la double authentification est un réglage de l'espace.
+ */
 export function Securite() {
   const { t } = useTranslation('pro', { keyPrefix: 'parametres.securite' })
   const id = useId()
-  const { account } = useSession()
-  const activite = useActiviteSecurite(account?.id)
+  const { account, personne } = useSession()
+  const activite = useActiviteSecurite(personne?.id)
   const reglages = useReglages('securite')
   const [actuel, setActuel] = useState('')
   const [nouveau, setNouveau] = useState('')
@@ -43,7 +47,7 @@ export function Securite() {
   const deuxFacteurs = reglages.oui('deuxFacteurs', false)
 
   const mettreAJour = async () => {
-    if (!account) return
+    if (!personne) return
     const e = {
       actuel: actuel ? undefined : t('erreurs.actuel'),
       nouveau: regles.every((r) => r.ok) ? undefined : t('erreurs.nouveau'),
@@ -53,9 +57,9 @@ export function Securite() {
     if (e.actuel || e.nouveau || e.confirmation) return
     setEnCours(true)
     try {
-      if (!(await verifierMotDePasse(account.motDePasse, actuel))) return void setErreurs({ actuel: t('erreurs.incorrect') })
-      await data.update('comptes', account.id, { motDePasse: await protegerMotDePasse(nouveau) })
-      await data.create('activiteSecurite', { compteId: account.id, evenement: 'motDePasse', le: new Date().toISOString(), appareil: decrireAppareil(), ok: true }, 'activite')
+      if (!(await verifierMotDePasse(personne.motDePasse, actuel))) return void setErreurs({ actuel: t('erreurs.incorrect') })
+      await data.update('comptes', personne.id, { motDePasse: await protegerMotDePasse(nouveau) })
+      await data.create('activiteSecurite', { compteId: personne.id, evenement: 'motDePasse', le: new Date().toISOString(), appareil: decrireAppareil(), ok: true }, 'activite')
       setActuel('')
       setNouveau('')
       setConfirmation('')
@@ -92,7 +96,7 @@ export function Securite() {
         </Button>
       </CartePro>
       <CartePro titre={t('deuxFacteursTitre')}>
-        <LigneReglage id={`${id}-2fa`} titre={t('codeTelephone')} aide={t('codeTelephoneAide', { numero: masquerNumero(account?.telephone ?? '') })}>
+        <LigneReglage id={`${id}-2fa`} titre={t('codeTelephone')} aide={t('codeTelephoneAide', { numero: masquerNumero(personne?.telephone ?? account?.telephone ?? '') })}>
           <span className="text-meta font-bold text-foreground">{t(deuxFacteurs ? 'activee' : 'desactivee')}</span>
           <Switch
             checked={deuxFacteurs}

@@ -234,7 +234,8 @@
       "faux": "Mot de passe incorrect.",
       "erreurs": {
         "vide": "Saisissez votre mot de passe."
-      }
+      },
+      "espaces": "Vous gérez encore un espace (école, entreprise ou consultant). Écrivez à l’assistance YIBOLO pour le fermer, puis supprimez votre compte."
     },
     "notifications": {
       "titre": "Notifications",

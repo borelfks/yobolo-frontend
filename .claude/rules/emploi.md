@@ -16,7 +16,7 @@ Code : `modules/emploi/candidat/` (namespace `candidat` : offres, Postuler, prof
 | **Admin** | valide les **entreprises** et les **profils professionnels**, modère les offres, voit les statistiques de l'Emploi |
 
 ## L'entreprise
-1. **Inscription** : Profil « Entreprise » → Infos (raison sociale, sigle, **un ou plusieurs domaines d'activité**, taille, responsable, téléphone, e-mail, siège, mot de passe) → Code → Documents (**RCCM** : numéro, date, extrait ; NIU et son certificat). Elle est enregistrée **« En attente »** et entre dans son espace.
+1. **Créer une entreprise** (depuis son compte de personne, « Créer un espace », décision du 2026-12-14) : Infos (raison sociale, sigle, **un ou plusieurs domaines d'activité**, taille, responsable, téléphone, e-mail, siège) → Documents (**RCCM** : numéro, date, extrait ; NIU et son certificat). Elle est enregistrée **« En attente »** et entre dans son espace.
 2. **Validée par l'admin** (Utilisateurs › Entreprises › sa fiche : Valider, ou Refuser avec un motif) ; elle est prévenue (cloche). Tant qu'elle n'est pas validée, elle complète son profil mais **ne publie pas** (bandeau, bouton désactivé) et ne voit pas les coordonnées des talents.
 3. **Espace** (`entrepriseNav`) : Tableau de bord · Profil de l'entreprise (Informations générales, Coordonnées avec position GPS et deux numéros comme une école, Documents en lecture ; logo et **bannière**) · Offres d'emploi (Gérer, Publier) · Candidatures · Talents · Statistiques · Paramètres (ceux de l'espace pro, un seul code : `useOrganisation` ; pas d'onglet Préférences). Sans site web : « Vous n’avez pas encore de site web ? », comme une école.
 4. Sa **bannière** s'affiche en haut de ses offres, de son tableau de bord, de son profil et de sa fiche dans l'admin.

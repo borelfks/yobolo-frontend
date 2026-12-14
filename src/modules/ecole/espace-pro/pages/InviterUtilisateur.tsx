@@ -2,13 +2,17 @@ import { useId, useMemo, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import i18next from 'i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { useOrganisation } from '@/modules/compte/auth/hooks/useSession'
-import { numeroPropre, numeroValide } from '@/shared/utils/telephone'
+import { chiffresDuNumero, numeroPropre, numeroValide } from '@/shared/utils/telephone'
 import { data } from '@/data'
-import { useRoles } from '@/data/hooks'
+import { useComptes, useRoles, useUtilisateurs } from '@/data/hooks'
+import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
+import { notifier } from '@/shared/utils/notifications'
+import { horodatage } from '@/shared/utils/dates'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Champ, ChampTelephone, Conseil, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
@@ -18,7 +22,11 @@ import { Lien } from '@/shared/ui/Lien'
 import { CartePro, EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { cleRole } from '@/modules/ecole/espace-pro/proRoles'
 
-/** 7.6 Inviter un utilisateur : la personne (nom, téléphone, e-mail facultatif) et son rôle ; l'invitation est enregistrée « En attente ». */
+/**
+ * 7.6 Inviter un utilisateur : la personne (nom, téléphone, e-mail facultatif) et son rôle. Elle doit
+ * avoir un compte YIBOLO (décision du 2026-12-14) : l'invitation la rattache à ce compte, elle est prévenue,
+ * et l'espace paraît dans « Mes espaces » ; « En attente » jusqu'à sa première entrée.
+ */
 export function InviterUtilisateur() {
   const { t } = useTranslation('pro', { keyPrefix: 'inviter' })
   const { t: tc } = useTranslation()
@@ -49,6 +57,8 @@ function FormulaireInvitation() {
   const navigate = useNavigate()
   const organisation = useOrganisation()
   const roles = useRoles(organisation.genre)
+  const comptes = useComptes()
+  const invites = useUtilisateurs(organisation.id)
   const [role, setRole] = useState('Responsable pédagogique')
   const schema = useMemo(
     () =>
@@ -59,7 +69,7 @@ function FormulaireInvitation() {
       }),
     [t],
   )
-  const { register, handleSubmit, formState, watch } = useForm({ resolver: zodResolver(schema), defaultValues: { nom: '', telephone: '', email: '' } })
+  const { register, handleSubmit, formState, watch, setError } = useForm({ resolver: zodResolver(schema), defaultValues: { nom: '', telephone: '', email: '' } })
   const { errors, isSubmitting } = formState
   // Une invitation commencée : quitter demande confirmation (« Quitter sans enregistrer ? »).
   const commencee = Object.values(watch()).some((v) => v.trim() !== '') || role !== 'Responsable pédagogique'
@@ -68,8 +78,18 @@ function FormulaireInvitation() {
     return cle ? tp(`roles.${cle}.${champ}`) : defaut
   }
   const envoyer = handleSubmit(async (v) => {
+    // La personne inscrite sur YIBOLO, retrouvée par son numéro (ou son e-mail).
+    const personne = comptes.find(
+      (c) => c.role === 'utilisateur' && (chiffresDuNumero(c.telephone) === chiffresDuNumero(v.telephone) || (!!v.email.trim() && normaliserIdentifiant(c.identifiant) === normaliserIdentifiant(v.email))),
+    )
+    if (!personne) return setError('telephone', { message: t('erreurs.pasInscrit') })
+    const espace = comptes.find((c) => c.id === organisation.compteId)
+    if (personne.id === espace?.proprietaireId || invites.some((u) => u.compteId === personne.id)) return setError('telephone', { message: t('erreurs.dejaMembre', { nom: personne.name }) })
     // Invitation pas encore acceptée : « En attente », pas encore de connexion.
-    await data.create('utilisateurs', { etablissementId: organisation.id, nom: v.nom.trim(), role, telephone: numeroPropre(v.telephone), email: v.email.trim(), statut: 'En attente', connexion: '—', avatar: '' }, 'utilisateur')
+    await data.create('utilisateurs', { etablissementId: organisation.id, compteId: personne.id, nom: v.nom.trim(), role, telephone: numeroPropre(v.telephone), email: v.email.trim(), statut: 'En attente', connexion: '—', avatar: '' }, 'utilisateur')
+    const fr = i18next.getFixedT('fr', 'pro', 'inviter.notification')
+    const nom = espace?.name ?? ''
+    await notifier(personne.id, { type: 'info', titre: fr('titre', { nom }), texte: fr('texte', { nom, role }), quand: horodatage(), vers: organisation.racine })
     toast.success(t('envoyee', { nom: v.nom.trim(), role: nomRole(role, role, 'nom') }))
     void navigate({ href: organisation.parametres('utilisateurs'), ignoreBlocker: true })
   })

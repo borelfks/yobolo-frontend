@@ -155,5 +155,24 @@
       "consultations": "Consultations",
       "seminaires": "Séminaires & Conférences"
     }
+  },
+  "espaces": {
+    "titre": "Mes espaces",
+    "personnel": "Espace personnel",
+    "creer": "Créer un espace",
+    "creerAide": "Consultant, école ou entreprise",
+    "changer": "Passer à {{nom}}",
+    "actif": "Espace actif",
+    "nonLues_one": "{{count}} notification non lue",
+    "nonLues_other": "{{count}} notifications non lues",
+    "ouverture": "Ouverture de l’espace…",
+    "faite": "Vous utilisez maintenant YIBOLO en tant que {{nom}}.",
+    "echec": "Le changement d’espace n’a pas abouti. Réessayez.",
+    "proposer": {
+      "titre": "Passer à {{nom}} ?",
+      "texte": "Cette page appartient à l’espace de {{nom}}. Vous agirez en son nom jusqu’à ce que vous changiez d’espace depuis le menu de votre compte.",
+      "rester": "Rester ici",
+      "passer": "Changer d’espace"
+    }
   }
 }

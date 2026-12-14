@@ -98,9 +98,9 @@ export const ROUTES = {
   admin: '/admin',
   /** La connexion, puis retour à la page demandée (un visiteur qui ouvre une page réservée aux comptes). */
   signInVers: (retour: string) => `/connexion?retour=${encodeURIComponent(retour)}`,
-  /** Connexion qui présélectionne un compte école. */
-  signInSchool: '/connexion?espace=ecole',
   signUp: '/inscription',
+  /** « Créer un espace » : devenir consultant, créer une école ou une entreprise, depuis son compte. */
+  creerEspace: (type?: 'consultant' | 'ecole' | 'entreprise') => withTab('/creer-un-espace', type),
   /** Mot de passe oublié : numéro, code reçu (OTP), nouveau mot de passe. */
   forgotPassword: '/mot-de-passe-oublie',
 
@@ -196,6 +196,7 @@ export const ROUTE_PATTERNS = {
   espace: 'mon-espace/{-$tab}',
   notifications: 'notifications',
   profil: 'profil',
+  creerEspace: 'creer-un-espace/{-$type}',
   offre: 'emploi/offres/$id/{-$tab}',
   candidatures: 'candidatures',
   mesPublications: 'mes-publications',

@@ -1,13 +1,13 @@
-import { useEffect, type ReactNode } from 'react'
-import { useLocation, useNavigate } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
+import { useLocation } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { BadgeCheck, Clock, OctagonX } from 'lucide-react'
 import { useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { PageSpinner } from '@/shared/blocs/Chargement'
 import { CLE_STATUT_ENTREPRISE } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
 import { CadrePro } from './CadrePro'
+import { GardeEspace } from './espaces/GardeEspace'
 import { EnteteMenuPro, NavPro } from './MenuPro'
 import { entrepriseNav, rubriqueOuverte } from './navConfig'
 import { nomsDesDomaines } from '@/data/hooks'
@@ -49,20 +49,15 @@ function MenuEntreprise({ onNavigate, enTete }: { onNavigate?: () => void; enTet
 
 /**
  * Le cadre de l'espace entreprise (univers Emploi) : celui de tous les espaces
- * de gestion (`CadrePro`), avec le menu de l'entreprise. Un compte = un espace :
- * seul un compte entreprise entre ici ; un visiteur va à la connexion.
+ * de gestion (`CadrePro`), avec le menu de l'entreprise. On y entre quand
+ * l'entreprise est l'espace actif (GardeEspace).
  */
 export function EntrepriseLayout() {
   const { t } = useTranslation('layout')
-  const { account, pret, compteId } = useSession()
-  const { pathname, searchStr } = useLocation()
-  const navigate = useNavigate()
-  const attente = Boolean(compteId) && !pret
-  const vers = attente ? null : !account ? ROUTES.signInVers(pathname + searchStr) : account.role !== 'entreprise' || !account.entrepriseId ? account.home : null
-  // Une seule navigation par adresse (le composant <Navigate> la relancerait à chaque rendu).
-  useEffect(() => {
-    if (vers) void navigate({ href: vers, replace: true })
-  }, [vers, navigate])
-  if (attente || vers) return <PageSpinner />
-  return <CadrePro Menu={MenuEntreprise} libelleMenu={t('entreprise.menuMobile')} rubrique={t(rubriqueOuverte(entrepriseNav, pathname).labelKey)} />
+  const { pathname } = useLocation()
+  return (
+    <GardeEspace genre="entreprise">
+      <CadrePro Menu={MenuEntreprise} libelleMenu={t('entreprise.menuMobile')} rubrique={t(rubriqueOuverte(entrepriseNav, pathname).labelKey)} />
+    </GardeEspace>
+  )
 }

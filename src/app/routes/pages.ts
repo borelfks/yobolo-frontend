@@ -20,6 +20,7 @@ export const Conditions = page(() => import('@/modules/pages/pages/Conditions'),
 /* Authentification */
 export const Connexion = page(() => import('@/modules/compte/auth/pages/Connexion'), 'Connexion')
 export const Inscription = page(() => import('@/modules/compte/auth/pages/Inscription'), 'Inscription')
+export const CreerEspace = page(() => import('@/modules/compte/auth/pages/CreerEspace'), 'CreerEspace')
 export const MotDePasseOublie = page(() => import('@/modules/compte/auth/pages/MotDePasseOublie'), 'MotDePasseOublie')
 
 /* École : IPES, CFP, Autres */

@@ -25,7 +25,9 @@ export async function protegerMotDePasse(motDePasse: string) {
   return { sel, hash: await hacherMotDePasse(sel, motDePasse) }
 }
 
-export async function verifierMotDePasse(enregistre: { sel: string; hash: string }, motDePasse: string) {
+export async function verifierMotDePasse(enregistre: { sel: string; hash: string } | undefined, motDePasse: string) {
+  // Un espace (école, entreprise, consultant) n'a pas de mot de passe : on entre par la personne.
+  if (!enregistre) return false
   return (await hacherMotDePasse(enregistre.sel, motDePasse)) === enregistre.hash
 }
 

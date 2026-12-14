@@ -102,6 +102,7 @@ Une auto-école ou un permis réutilise ces composants (`EnteteFiche`, `GrilleFi
 | Menu de l'espace pro (carte à gauche, tiroir sur téléphone) | `MenuPro` |
 | Connexion · inscription et mot de passe oublié | `AuthShell` · `CadreAuth` + `CarteAuth` ; dans `modules/compte/auth/components/` : `TitreAuth`, `ChoixProfil`, `ChoixTypeEtablissement`, `NavigationEtapes`, `VerificationCode` |
 | Aide et contact | `BandeauAide`, `ThemesAide`, `QuestionsAide`, `ContactAide` (`question` : texte déjà écrit), `CartePage` (`modules/pages/components/Aide.tsx`) |
+| Une personne et ses espaces : passer d'un espace à l'autre (écran « Ouverture de l’espace… »), garde d'un espace de gestion (« Passer à … ? »), photo d'un espace, résumé et non lues | `BasculeEspaceProvider` (posé par la racine), `GardeEspace`, `TuileEspace` ; `useBasculeEspace`, `useResumeEspace`, `useNonLuesDe` (`app/layouts/espaces/`) |
 | Bulle d'aide (toutes les pages des cadres public et pro) | `BulleAide` (bouton rond en bas à droite, chat de 400 px ou tiroir sur téléphone), `ChatAide` chargé à la demande (`modules/pages/components/assistance/`) |
 
 Anciens composants (`src/shared/ui/`, `src/shared/forms/`) : tous les écrans visibles sont refaits (2026-11-28) ; ce qui reste sert aux pages **masquées** (préinscription, inscription en auto-école, Mon espace, décision du 2026-11-25) ou aux liens (`Lien`, `LienActif`, `Vague` de la landing). On ne s'en sert plus pour un écran neuf ; on les supprime quand plus rien ne les importe.

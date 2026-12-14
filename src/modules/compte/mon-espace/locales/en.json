@@ -234,7 +234,8 @@
       "faux": "Incorrect password.",
       "erreurs": {
         "vide": "Enter your password."
-      }
+      },
+      "espaces": "You still manage a space (school, company or consultant). Write to YIBOLO support to close it, then delete your account."
     },
     "notifications": {
       "titre": "Notifications",

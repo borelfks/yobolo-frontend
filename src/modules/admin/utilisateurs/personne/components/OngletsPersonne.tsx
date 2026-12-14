@@ -12,6 +12,9 @@ import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
 import { useTypeContenu } from '@/modules/admin/utilisateurs/hooks/useTypeContenu'
 import type { FichePersonneDonnees } from '@/modules/admin/utilisateurs/personne/hooks/useFichePersonne'
 import { formaterDate } from '@/shared/utils/dates'
+import { useCollection } from '@/data'
+import { useComptes } from '@/data/hooks'
+import { estEspace, genreEspace, organisationDe } from '@/modules/compte/auth/espaces'
 
 const dateLongue = (d: string) => formaterDate(d, 'abregee')
 
@@ -29,6 +32,16 @@ export function InfosPersonne({ f }: { f: FichePersonneDonnees }) {
   const nr = t('nonRenseigne')
   const ecoles = f.avis.filter((a) => a.surEcole).length
   const aTraiter = f.signalements.filter((s) => s.statut === 'a-traiter').length
+  // Ses espaces (décision du 2026-12-14) : ceux qu'elle a créés, puis ceux où une école ou une entreprise l'a invitée.
+  const comptes = useComptes()
+  const invitations = useCollection('utilisateurs')
+  const espaces = [
+    ...comptes.filter((x) => estEspace(x) && x.proprietaireId === c?.id).map((x) => ({ x, role: '' })),
+    ...invitations.flatMap((u) => {
+      const x = u.compteId === c?.id ? comptes.find((e) => estEspace(e) && organisationDe(e) === u.etablissementId) : undefined
+      return x ? [{ x, role: u.role }] : []
+    }),
+  ]
 
   return (
     <>
@@ -63,6 +76,12 @@ export function InfosPersonne({ f }: { f: FichePersonneDonnees }) {
             { cle: 'email', libelle: t('acces.email'), valeur: f.compte?.identifiant.includes('@') ? f.compte.identifiant : nr },
             { cle: 'mdp', libelle: t('acces.motDePasse'), valeur: t('acces.motDePasseDefini') },
           ]}
+        />
+        <SectionInfos
+          titre={t('espaces.titre')}
+          sous={espaces.length ? t('espaces.sous') : t('espaces.aucun')}
+          lignes={espaces.map(({ x, role }) => ({ cle: x.id, libelle: t(`espaces.${genreEspace(x)}`), valeur: `${x.name}
+${role ? t('espaces.invitee', { role }) : t('espaces.creee')}` }))}
         />
         <SectionInfos
           titre={t('profil.titre')}

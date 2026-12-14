@@ -20,6 +20,8 @@ Chaque ligne est un défaut qui a vraiment eu lieu sur ce projet. Le relire avan
 | Formations de départ sans date limite | 22 formations sur 31 : les modifier bloquait l'enregistrement (« Indiquez la date limite », 2026-12-05) | une donnée de départ remplit **tous** les champs obligatoires de son formulaire |
 | Page ouverte pendant un changement de code | « Impossible de charger ces informations » chez le porteur du projet après un changement de l'ordre des hooks (2026-12-08) : le rafraîchissement à chaud garde l'ancien état | lui demander de **recharger la page** (F5) avant de chercher un défaut ; reproduire dans un navigateur neuf |
 | Mention fixée à l'envoi | « Profil vérifié » d'un consultant enregistré quand il postulait : validé ensuite, il ne l'avait jamais (2026-12-08) | ce qui dépend d'une vérification se calcule à la lecture (`useCandidatureVerifiee`) |
+| Navigation juste après une écriture | « Créer mon espace » menait à `/pro/entreprise`, mais la garde lisait encore l'ancien espace actif et renvoyait à `/accueil` (2026-12-14) : la base se relit un instant après `data.update` (TanStack Query) | naviguer quand la session a pris la nouvelle valeur (un `useEffect` qui attend `account.id`), jamais juste après l'`await` |
+| Garde qui renvoie vers la connexion | « Se déconnecter » depuis un espace figeait la page (2026-12-14) : la garde relançait `/connexion?retour=/connexion…` à chaque rendu | une garde ne renvoie pas vers la connexion quand l'adresse y est déjà (`enRoute`, comme `GardeConnexion`) |
 | Pied de formulaire collé | il était une carte avec ombre, « trop visible » | `sticky -bottom-px` + `useColleEnBas` (IntersectionObserver) : bande blanche et filet seulement quand il flotte |
 
 ## Traduction

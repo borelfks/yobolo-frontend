@@ -400,6 +400,16 @@
       "connexion": "Connexion",
       "verifie": "Numéro de téléphone vérifié",
       "inscription": "Inscription"
+    },
+    "espaces": {
+      "titre": "Espaces",
+      "sous": "Ceux qu’elle a créés et ceux où elle est invitée.",
+      "aucun": "Aucun espace : elle utilise YIBOLO comme personne.",
+      "ecole": "École",
+      "entreprise": "Entreprise",
+      "consultant": "Consultant",
+      "creee": "Créé par elle",
+      "invitee": "Invitée : {{role}}"
     }
   },
   "fiche": {

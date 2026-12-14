@@ -1077,13 +1077,19 @@
     "emailExemple": "firstname.lastname@school.cm",
     "role": "Role",
     "bonASavoir": "Good to know",
-    "bonASavoirTexte": "The invitation is sent by email or text message. The person creates their password using the link received.",
+    "bonASavoirTexte": "The person must have a YIBOLO account. They are notified and find your space in “My spaces”, from their account menu.",
     "envoyer": "Send the invitation",
     "envoyee": "Invitation sent to {{nom}} ({{role}}).",
     "erreurs": {
       "nom": "Enter the full name (at least 2 characters).",
       "telephone": "Enter a 9-digit number without the leading 0 (e.g. 690 12 34 56).",
-      "email": "Enter a valid email address, or leave the field empty."
+      "email": "Enter a valid email address, or leave the field empty.",
+      "pasInscrit": "No YIBOLO account with this number. The person first creates their account, then you invite them.",
+      "dejaMembre": "{{nom}} already has access to this space."
+    },
+    "notification": {
+      "titre": "You have access to the space of {{nom}}",
+      "texte": "You are invited as {{role}}. Switch to this space from “My spaces”, in your account menu."
     }
   },
   "autoEcole": {

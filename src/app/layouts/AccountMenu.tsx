@@ -1,26 +1,17 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, FileText, Handshake, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
-import { POUR_TOUS, useCollectionWhenReady } from '@/data'
+import { Bell, Briefcase, Building2, ChartColumn, Check, ChevronDown, CircleHelp, FileText, Handshake, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, Plus, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
+import { useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
-import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { buttonVariants } from '@/shared/shadcn/variants'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { Lien } from '@/shared/ui/Lien'
 import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
-
-/** Les notifications non lues du compte connecté (espace pro : table `notifications` ; personne : `notificationsCompte`). */
-function useNonLues() {
-  const { account } = useSession()
-  const pro = useCollectionWhenReady('notifications')
-  const perso = useCollectionWhenReady('notificationsCompte')
-  if (!account) return 0
-  if (account.ecoleId) return pro.filter((n) => (!n.etablissementId || n.etablissementId === account.ecoleId) && !n.lu).length
-  return perso.filter((n) => (n.compteId === account.id || n.compteId === POUR_TOUS) && n.type !== 'preRegistration' && n.type !== 'session' && !n.lu).length
-}
+import { TuileEspace } from './espaces/BasculeEspace'
+import { useBasculeEspace, useNonLuesDe, useResumeEspace } from './espaces/useEspaces'
 
 /**
  * Ce que le menu montre du compte connecté : nom court du bouton, nom complet,
@@ -32,7 +23,9 @@ function useResumeCompte() {
   const { account } = useSession()
   const ecoles = useCollectionWhenReady('etablissements')
   const entreprises = useCollectionWhenReady('entreprises')
+  const resumer = useResumeEspace()
   if (!account) return null
+  const resume = resumer(account)
   const ecole = account.ecoleId ? ecoles.find((e) => e.id === account.ecoleId) : undefined
   const entreprise = account.entrepriseId ? entreprises.find((e) => e.id === account.entrepriseId) : undefined
   const estEntreprise = account.role === 'entreprise'
@@ -51,16 +44,7 @@ function useResumeCompte() {
     nom: entreprise?.nom ?? account.name,
     court: account.prenom ?? (ecole?.sigle || entreprise?.sigle || account.name.split(' ')[0] || account.name),
     role: ville ? `${role} · ${ville}` : role,
-    photo: account.avatar || ecole?.vignette || ecole?.image || entreprise?.logo || '',
-    // Une entreprise : son sigle (« SCD ») ; sinon les initiales du nom.
-    initiales: entreprise?.sigle
-      ? entreprise.sigle.slice(0, 3).toUpperCase()
-      : account.name
-          .split(/\s+/)
-          .map((m) => m[0])
-          .join('')
-          .slice(0, 2)
-          .toUpperCase(),
+    resume,
     // Un consultant : sa page publique (son aperçu, même avant sa vérification).
     voir: estConsultant ? (account.consultantId ? ROUTES.consultant(account.consultantId) : undefined) : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.profil,
   }
@@ -73,7 +57,7 @@ function useResumeCompte() {
 export function ClocheNotifications({ className }: { className?: string }) {
   const { t } = useTranslation('layout')
   const { account } = useSession()
-  const count = useNonLues()
+  const count = useNonLuesDe()(account)
   if (!account) return null
   // Une personne lit ses notifications sur leur page ; une école et une entreprise, dans leurs paramètres.
   const vers = account.ecoleId ? ROUTES.pro.settings('notifications') : account.role === 'entreprise' ? ROUTES.entreprise.parametres('notifications') : ROUTES.notifications
@@ -109,10 +93,15 @@ type Entree = { icone: LucideIcon; cle: 'espaceConsultant' | 'notifications' | '
  */
 export function MenuCompte() {
   const { t } = useTranslation('layout')
-  const { signOut } = useSession()
+  const { signOut, personne, espaces, account } = useSession()
   const navigate = useNavigate()
+  const basculer = useBasculeEspace()
+  const resumer = useResumeEspace()
+  const nonLues = useNonLuesDe()
   const r = useResumeCompte()
   if (!r) return null
+  // « Mes espaces » : la personne et ses espaces (une personne seulement ; l'équipe YIBOLO n'en a pas).
+  const mesEspaces = personne?.role === 'utilisateur' ? [personne, ...espaces] : []
   const entrees: Entree[] = r.estConsultant
     ? [
         { icone: LayoutDashboard, cle: 'espaceConsultant', vers: ROUTES.espaceConsultant.root },
@@ -148,12 +137,7 @@ export function MenuCompte() {
         { icone: SlidersVertical, cle: 'parametres', vers: ROUTES.parametres() },
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
       ]
-  const photo = (classe: string) => (
-    <Avatar className={cn(classe, (r.estEcole || r.estEntreprise) && 'rounded-md')}>
-      {r.photo && <AvatarImage src={r.photo} alt="" className="object-cover" />}
-      <AvatarFallback className={cn((r.estEcole || r.estEntreprise) && 'rounded-md')}>{r.initiales}</AvatarFallback>
-    </Avatar>
-  )
+  const photo = (classe: string) => <TuileEspace resume={r.resume} className={classe} />
   const entree = 'min-h-11 gap-3 rounded-md px-3 text-sm font-semibold text-foreground focus:bg-background [&_svg]:size-5'
   return (
     <DropdownMenu modal={false}>
@@ -188,6 +172,55 @@ export function MenuCompte() {
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator className="mx-1 mt-0 mb-1.5" />
+        {mesEspaces.length > 0 && (
+          <>
+            {/* Mes espaces : on passe de l'un à l'autre en un clic (repris de yibolo-client, décision du 2026-12-14). */}
+            {mesEspaces.length > 1 && (
+              <DropdownMenuGroup aria-label={t('espaces.titre')}>
+                <DropdownMenuLabel className="px-3 pt-1 pb-1 text-legende font-bold tracking-wide text-muted-foreground uppercase">{t('espaces.titre')}</DropdownMenuLabel>
+                {mesEspaces.map((c) => {
+                  const actif = c.id === account?.id
+                  const resume = resumer(c)
+                  const n = actif ? 0 : nonLues(c)
+                  return (
+                    <DropdownMenuItem
+                      key={c.id}
+                      aria-current={actif || undefined}
+                      aria-label={actif ? `${resume.nom} · ${t('espaces.actif')}` : t('espaces.changer', { nom: resume.nom })}
+                      className={cn(entree, 'py-1.5', actif && 'bg-background')}
+                      onSelect={() => {
+                        if (!actif) void basculer(c === personne ? null : c)
+                      }}
+                    >
+                      <TuileEspace resume={resume} className="size-8 text-xs" />
+                      <span className="flex min-w-0 flex-1 flex-col leading-tight">
+                        <span className="truncate">{resume.nom}</span>
+                        <span className="truncate text-xs font-medium text-muted-foreground">{resume.type}</span>
+                      </span>
+                      {n > 0 && (
+                        <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-legende font-extrabold text-white" title={t('espaces.nonLues', { count: n })}>
+                          {n}
+                          <span className="sr-only">{t('espaces.nonLues', { count: n })}</span>
+                        </span>
+                      )}
+                      {actif && <Check className="text-primary" aria-hidden />}
+                    </DropdownMenuItem>
+                  )
+                })}
+              </DropdownMenuGroup>
+            )}
+            <DropdownMenuItem asChild className={entree}>
+              <Lien to={ROUTES.creerEspace()}>
+                <Plus className="text-muted-foreground" aria-hidden />
+                <span className="flex flex-1 flex-col leading-tight">
+                  {t('espaces.creer')}
+                  <span className="text-xs font-medium text-muted-foreground">{t('espaces.creerAide')}</span>
+                </span>
+              </Lien>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator className="mx-1 my-1.5" />
+          </>
+        )}
         {entrees.map(({ icone: Icone, cle, vers }) => (
           <DropdownMenuItem key={cle} asChild className={entree}>
             <Lien to={vers}>

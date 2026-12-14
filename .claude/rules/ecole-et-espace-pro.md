@@ -9,8 +9,8 @@ Ce qui a été décidé, écran par écran, pour les établissements (IPES, CFP,
 4. **Les chiffres sont calculés** (note, avis, formations, filières, établissements par type, région, ville) ; les statistiques sont **mesurées** (`evenements`).
 5. **Plus de frais de formation** nulle part ; **plus d'horaires** ; **plus de RCCM** pour une école.
 
-## Inscription d'une école
-Profil « École » (pas « École / IPES ») → Infos (**type d'établissement**, dans une **liste déroulante** avec la description du type dessous : IPES, CFP, Centre linguistique, Auto-école, Autre établissement ; nom de l'établissement, sigle, responsable et sa **fonction** en liste, téléphone, e-mail, lieu, adresse, mot de passe) → Code → Documents (au moins un **accord de création** et un **accord d'ouverture**, chacun avec autorité, numéro, dates et document ; NIU et son certificat) → l'école entre dans son espace pro. Boutons : « Recevoir le code », « Vérifier », « Créer mon compte ».
+## Créer une école (depuis son compte, décision du 2026-12-14)
+La personne inscrite ouvre « Créer un espace » › **Créer une école** → Infos (**type d'établissement**, dans une **liste déroulante** avec la description du type dessous : IPES, CFP, Centre linguistique, Auto-école, Autre établissement ; nom de l'établissement, sigle, responsable (prérempli avec son nom) et sa **fonction** en liste, téléphone, e-mail, lieu, adresse ; ni mot de passe ni code) → Documents (au moins un **accord de création** et un **accord d'ouverture**, chacun avec autorité, numéro, dates et document ; NIU et son certificat) → « Créer mon espace » : elle entre dans l'espace pro de l'école. Elle peut créer plusieurs écoles et passe de l'une à l'autre par « Mes espaces ».
 
 ## Fiche publique d'un établissement
 - Onglets : **Aperçu** · **Formations** · **Informations** · **Avis** · **Galerie**.

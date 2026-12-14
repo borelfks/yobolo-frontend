@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import { ArrowLeft } from 'lucide-react'
 import { CadreAuth, CarteAuth } from '@/app/layouts/AuthLayout'
 import { data } from '@/data'
+import { estEspace } from '@/modules/compte/auth/espaces'
 import { useComptes } from '@/data/hooks'
 import { TitreAuth } from '@/modules/compte/auth/components/TitreAuth'
 import { VerificationCode } from '@/modules/compte/auth/components/VerificationCode'
@@ -46,7 +47,8 @@ export function MotDePasseOublie() {
   const { register: registerMdp, handleSubmit: soumettreMdp, formState: etatMdp, watch: watchMdp } = useForm({ resolver: zodResolver(schemaMotDePasse), defaultValues: { motDePasse: '', confirmation: '' } })
 
   const envoyer = soumettreNumero(({ telephone }) => {
-    const trouve = comptes.find((c) => chiffresDuNumero(c.telephone) === chiffresDuNumero(telephone))
+    // Un espace (école, entreprise, consultant) n'a pas de mot de passe : seule la personne en a un.
+    const trouve = comptes.find((c) => !estEspace(c) && chiffresDuNumero(c.telephone) === chiffresDuNumero(telephone))
     if (!trouve) return erreurNumero('telephone', { message: t('erreurs.inconnu') })
     setCompte(trouve)
   })

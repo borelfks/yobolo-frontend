@@ -1,20 +1,24 @@
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Briefcase, Building2, GraduationCap, UserRound, type LucideIcon } from 'lucide-react'
-import { PROFILS, TYPES_ETABLISSEMENT, type Profil, type TypeEtablissement } from '@/modules/compte/auth/authInscription'
+import { ArrowRight, Briefcase, Building2, GraduationCap, type LucideIcon } from 'lucide-react'
+import { TYPES_ETABLISSEMENT, type TypeEtablissement } from '@/modules/compte/auth/authInscription'
+import type { GenreEspace } from '@/modules/compte/auth/espaces'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
 
-const ICONES: Record<Profil, LucideIcon> = { personne: UserRound, ecole: GraduationCap, consultant: Briefcase, entreprise: Building2 }
+const ICONES: Record<GenreEspace, LucideIcon> = { ecole: GraduationCap, consultant: Briefcase, entreprise: Building2 }
 
-/** Étape « Profil » : une carte par profil (Personne physique, École, Consultant, Entreprise). */
-export function ChoixProfil({ valeur, onChange }: { valeur: Profil; onChange: (p: Profil) => void }) {
+/**
+ * Étape « Espace » de « Créer un espace » : une carte par espace proposé
+ * (Devenir consultant, Créer une école, Créer une entreprise).
+ */
+export function ChoixGenreEspace({ genres, valeur, onChange }: { genres: readonly GenreEspace[]; valeur: GenreEspace; onChange: (g: GenreEspace) => void }) {
   const { t } = useTranslation('auth', { keyPrefix: 'inscription' })
   return (
-    <RadioGroup value={valeur} onValueChange={(v) => onChange(v as Profil)} aria-label={t('steps.profil')} className="grid gap-3 sm:grid-cols-2">
-      {PROFILS.map((p) => {
+    <RadioGroup value={valeur} onValueChange={(v) => onChange(v as GenreEspace)} aria-label={t('steps.genre')} className="grid gap-3">
+      {genres.map((p) => {
         const Icone = ICONES[p]
         return (
           <RadioGroupCard key={p} value={p}>
