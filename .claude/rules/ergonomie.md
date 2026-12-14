@@ -31,7 +31,7 @@ Les façons de faire décidées avec le porteur du projet, valables **sur tous l
 7. Les quatre univers (Accueil · École · Consultation · Emploi) sont **en haut**, bien visibles, aussi sur téléphone ; pas de barre en bas de l'écran (sauf la barre d'action d'une fiche).
 
 ## Listes et grandes quantités
-1. **Une seule pagination** pour les listes qui grandissent : « 1 – 10 sur N » et « ‹ Précédent · 1 2 … N · Suivant › » (chiffres seuls sur téléphone). Les fils (publications) **se chargent seuls au défilement** : la tranche suivante (5) arrive avant qu'on atteigne le bas, avec un petit indicateur et « 5 sur 16 publications » ; pas de bouton (décision du 2026-12-14, `useSuiteAuDefilement`).
+1. **Une seule pagination** pour les listes qui grandissent : « 1 – 10 sur N » et « ‹ Précédent · 1 2 … N · Suivant › » (chiffres seuls sur téléphone). Les fils (publications) sont **lus par pages et se chargent seuls au défilement** : la base n'envoie que la page demandée (10), la suivante est demandée avant qu'on atteigne le bas ; pendant qu'elle arrive, une publication en squelette ; si elle n'arrive pas, « Réessayer » ; « 10 sur 16 publications » dessous ; pas de bouton (décisions du 2026-12-14, `usePagesDuFil`, `useSuiteAuDefilement`).
 2. Filtres, tri, recherche et page **dans l'adresse** (`useParametresRecherche`) : une liste filtrée se partage et revient au retour arrière.
 3. Liste vide ou recherche sans résultat : `EmptyState` avec une action (« Réinitialiser les filtres »).
 4. Les vignettes d'une même liste ont **la même taille**, aussi sur téléphone.

@@ -8,10 +8,10 @@ const AVANCE = '600px'
  * du 2026-12-14 : plus de clic sur « Afficher plus »). L'observateur est
  * refait à chaque nouvelle tranche : si le repère est encore visible (fil
  * court, grand écran), la tranche suivante vient aussitôt.
- * Rend le repère à poser sous le fil, et `possible` : faux si le navigateur
+ * `actif` faux (la suite a échoué) : on attend « Réessayer ». Rend le repère à poser sous le fil, et `possible` : faux si le navigateur
  * ne sait pas observer (le bouton reste alors).
  */
-export function useSuiteAuDefilement(onSuite: () => void, cle: number) {
+export function useSuiteAuDefilement(onSuite: () => void, cle: number, actif = true) {
   const repere = useRef<HTMLDivElement>(null)
   const possible = typeof IntersectionObserver !== 'undefined'
   // Le dernier `onSuite`, sans refaire l'observateur à chaque affichage.
@@ -21,10 +21,10 @@ export function useSuiteAuDefilement(onSuite: () => void, cle: number) {
   })
   useEffect(() => {
     const el = repere.current
-    if (!el || !possible) return
+    if (!el || !possible || !actif) return
     const obs = new IntersectionObserver(([e]) => e?.isIntersecting && rappel.current(), { rootMargin: `0px 0px ${AVANCE} 0px` })
     obs.observe(el)
     return () => obs.disconnect()
-  }, [cle, possible])
+  }, [cle, possible, actif])
   return { repere, possible }
 }

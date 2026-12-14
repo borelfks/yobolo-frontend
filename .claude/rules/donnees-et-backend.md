@@ -26,6 +26,12 @@
 - Un élément ajouté s'affiche **avant** ceux de départ.
 - **Comptes** (`comptes`) : e-mail, téléphone, rôle, établissement géré, statut (`Validé` : actif dès l'inscription, pas de validation par YIBOLO), mot de passe **haché** (`sha256(sel + ':' + mot de passe)`, `src/shared/utils/motDePasse.ts`). Voir [comptes-et-acces.md](comptes-et-acces.md).
 
+## Lectures par pages (le fil de l'accueil, décision du 2026-12-14)
+- Le fil ne lit **pas toutes les publications** : il demande une page (10) à la couche de données, puis la suivante au défilement (`usePagesDuFil` de `hooks.ts`, `useInfiniteQuery` de TanStack Query). Un changement de filtre repart de la première page.
+- `src/data/fil.ts` (`lirePageDuFil`) calcule aujourd'hui la page sur les fausses données (publiées, pas masquées, d'un expert vérifié et non suspendu ; filtres, recherche, tri), avec une petite attente simulée à la première demande d'une page suivante. **yibolo-backend devra offrir** `GET /publications?tri=&domaines=&sujets=&experts=&recherche=&enregistreesPar=&debut=&taille=` → `{ publications, total, suivante }` ; seule cette fonction changera.
+- Une écriture dans une table dont dépend le fil (publications, experts, commentaires, moderations, statutsComptes, enregistrements) le fait relire (`declarerLectureParPages`, `index.ts`).
+- Les colonnes de l'accueil (experts, sujets du moment, chiffres) lisent encore toute la table : à passer en lectures dédiées (comptes calculés par le serveur) quand l'API sera branchée.
+
 ## Ce que l'équipe YIBOLO masque ou suspend
 - Le site lit les avis, publications, commentaires, actualités, documents et médias par **`useVisibles(table)`** (`src/data/hooks.ts`) : une ligne masquée par l'admin (`moderations`) n'apparaît plus.
 - `useEtablissements()` et `useAutoEcoles()` ne rendent pas un établissement suspendu (`statutsComptes`, `useSuspendus`) ; l'admin passe `{ avecSuspendus: true }`. La connexion refuse un compte suspendu ou celui d'un établissement suspendu.

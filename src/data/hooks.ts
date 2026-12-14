@@ -4,6 +4,8 @@ import type { AutoEcole, AvisAutoEcole, AvisConsultant, AvisEtablissement, Candi
 import { consultantVisible, prixDeDepart } from '@/shared/utils/consultation'
 import { etatOffre, type EtatOffre } from '@/shared/utils/emploi'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
+import { CLE_FIL, lirePageDuFil, type FiltresFil } from './fil'
 import { POUR_TOUS, useCollection, type Collections } from './index'
 
 /**
@@ -500,6 +502,22 @@ export function useConsultantPublic(id: string, moi?: string): ConsultantResume 
 /** Les publications du fil (sans les brouillons). */
 export function usePublications() {
   return useVisibles('publications').filter((p) => p.statut === 'publiee')
+}
+
+/**
+ * Le fil de l'accueil, page par page (TanStack Query, `useInfiniteQuery`) :
+ * la première page, puis la suivante à la demande (au défilement). Un
+ * changement de filtre repart de la première page ; l'ancienne liste reste le
+ * temps qu'elle arrive (`keepPreviousData`, l'écran montre alors des squelettes).
+ */
+export function usePagesDuFil(filtres: FiltresFil) {
+  return useInfiniteQuery({
+    queryKey: [...CLE_FIL, filtres],
+    queryFn: ({ pageParam }) => lirePageDuFil(filtres, pageParam),
+    initialPageParam: 0,
+    getNextPageParam: (page) => page.suivante ?? undefined,
+    placeholderData: keepPreviousData,
+  })
 }
 
 /** Ce qu'un compte a mis de côté, du plus récemment enregistré au plus ancien. */

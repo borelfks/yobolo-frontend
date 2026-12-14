@@ -30,9 +30,26 @@ export function GrilleAccueil({ children, enTeteDroite }: { children: ReactNode;
   )
 }
 
+/** Le squelette d'une publication du fil (auteur, deux lignes, image) : au premier affichage et pendant qu'une page arrive. */
+export function SquelettePublication() {
+  return (
+    <div className="flex flex-col gap-3 border-y border-border bg-card p-4 lg:rounded-lg lg:border">
+      <div className="flex gap-2">
+        <Skeleton className="size-12 rounded-full" />
+        <div className="flex flex-1 flex-col gap-2">
+          <Skeleton className="h-3.5 w-40" />
+          <Skeleton className="h-3 w-28" />
+        </div>
+      </div>
+      <Skeleton className="h-3.5 w-full" />
+      <Skeleton className="h-3.5 w-2/3" />
+      <Skeleton className="h-48 w-full" />
+    </div>
+  )
+}
+
 /** Le squelette de l'accueil : les mêmes colonnes, une barre et deux publications. */
 export function SqueletteAccueil() {
-  const carte = 'border-y border-border bg-card lg:rounded-lg lg:border'
   return (
     <SkeletonZone className={GRILLE}>
       <div className="hidden flex-col gap-2 lg:flex">
@@ -40,20 +57,8 @@ export function SqueletteAccueil() {
       </div>
       <div className="flex min-w-0 flex-col gap-2">
         <Skeleton className="h-24 rounded-none lg:rounded-lg" />
-        {[0, 1].map((k) => (
-          <div key={k} className={`${carte} flex flex-col gap-3 p-4`}>
-            <div className="flex gap-2">
-              <Skeleton className="size-12 rounded-full" />
-              <div className="flex flex-1 flex-col gap-2">
-                <Skeleton className="h-3.5 w-40" />
-                <Skeleton className="h-3 w-28" />
-              </div>
-            </div>
-            <Skeleton className="h-3.5 w-full" />
-            <Skeleton className="h-3.5 w-2/3" />
-            <Skeleton className="h-48 w-full" />
-          </div>
-        ))}
+        <SquelettePublication />
+        <SquelettePublication />
       </div>
       <div className="hidden flex-col gap-2 lg:flex">
         <Skeleton className="h-64 rounded-lg" />

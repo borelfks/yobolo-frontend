@@ -31,3 +31,19 @@ export const titreDe = (p: Pick<Publication, 'titre' | 'texte'>) => p.titre?.tri
 
 /** Les vues d'une publication : le chiffre de départ plus une par compte qui l'a ouverte (table `lectures`). */
 export const nombreDeVues = (p: Publication, lectures: { publicationId: string }[]) => p.lectures + lectures.filter((l) => l.publicationId === p.id).length
+
+/** Le texte entier d'une publication : son titre (s'il y en a un) en première ligne. */
+export function texteDe(publication: Pick<Publication, 'titre' | 'texte'>) {
+  const texte = texteBrut(publication.texte).trim()
+  return publication.titre?.trim() ? `${publication.titre.trim()}
+${texte}` : texte
+}
+
+/** Sans accents ni majuscules, pour chercher « fiscalite » comme « Fiscalité ». */
+const simplifier = (texte: string) => texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase()
+
+/** La recherche du fil : dans le texte de la publication et le nom de son auteur. */
+export function contient(publication: Pick<Publication, 'titre' | 'texte'>, recherche: string, nomAuteur = '') {
+  if (!recherche) return true
+  return simplifier(`${texteDe(publication)} ${nomAuteur}`).includes(simplifier(recherche))
+}

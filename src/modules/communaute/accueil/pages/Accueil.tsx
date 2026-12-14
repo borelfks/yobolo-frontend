@@ -5,7 +5,7 @@ import { Megaphone, Search } from 'lucide-react'
 import type { FiltreDuFil } from '@/modules/communaute/accueil/accueilFil'
 import { BarreDeFiltres } from '@/modules/communaute/accueil/components/BarreDeFiltres'
 import { LigneDeTri, SuiteDuFil } from '@/modules/communaute/accueil/components/FinDuFil'
-import { GrilleAccueil, SqueletteAccueil } from '@/modules/communaute/accueil/components/GrilleAccueil'
+import { GrilleAccueil, SqueletteAccueil, SquelettePublication } from '@/modules/communaute/accueil/components/GrilleAccueil'
 import { ListeDeChoix } from '@/modules/communaute/accueil/components/ListeDeChoix'
 import { PublicationDuFil } from '@/modules/communaute/accueil/components/PublicationDuFil'
 import { CartePublier } from '@/modules/communaute/accueil/components/Publier'
@@ -15,7 +15,8 @@ import { useFilDAccueil } from '@/modules/communaute/accueil/hooks/useFilDAccuei
 import { useFiltresDuFil } from '@/modules/communaute/accueil/hooks/useFiltresDuFil'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
-import { EmptyState } from '@/shared/blocs/Etats'
+import { EmptyState, ErrorState } from '@/shared/blocs/Etats'
+import { SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Button } from '@/shared/shadcn/button'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -56,7 +57,15 @@ function FilAccueil() {
           <CartePublier />
           <BarreDeFiltres ouvert={ouvert} onOuvrir={setOuvert} total={fil.total} />
           <LigneDeTri />
-          {fil.total === 0 ? (
+          {fil.chargement ? (
+            // La première page arrive (premier affichage ou nouveau filtre).
+            <SkeletonZone className="gap-2">
+              <SquelettePublication />
+              <SquelettePublication />
+            </SkeletonZone>
+          ) : fil.echec ? (
+            <ErrorState titre={t('fil.echec')} onRetry={fil.reessayer} className="rounded-none border-x-0 lg:rounded-lg lg:border-x" />
+          ) : fil.total === 0 ? (
             <EmptyState
               icone={actifs ? Search : Megaphone}
               titre={!actifs ? t('vide.aucune') : seulementEnregistrees ? t('vide.enregistrees') : t('vide.filtres')}
@@ -73,7 +82,9 @@ function FilAccueil() {
           ) : (
             fil.entrees.map((p) => <PublicationDuFil key={p.id} publication={p} auteur={auteurDe(p.auteurId)} />)
           )}
-          {fil.resteAVoir && <SuiteDuFil affichees={fil.affichees} total={fil.total} onPlus={fil.voirPlus} />}
+          {(fil.resteAVoir || fil.suiteEnCours || fil.suiteEchec) && (
+            <SuiteDuFil affichees={fil.affichees} total={fil.total} enCours={fil.suiteEnCours} echec={fil.suiteEchec} onPlus={fil.voirPlus} onReessayer={fil.reessayer} />
+          )}
         </>
       )}
     </GrilleAccueil>

@@ -1,5 +1,5 @@
 import { nomsDesDomaines } from '@/data/hooks'
-import { texteBrut } from '@/shared/utils/texteEnrichi'
+import { texteDe } from '@/shared/utils/publications'
 import type { DomaineExpertise, Expert, Publication } from '@/shared/types'
 
 /**
@@ -23,9 +23,6 @@ export type FiltreDuFil = 'domaines' | 'sujets' | 'experts'
 
 export const FILTRES_DU_FIL: FiltreDuFil[] = ['domaines', 'sujets', 'experts']
 
-/** Nombre de publications montrées d'abord, puis à chaque « Afficher plus de publications ». */
-export const TAILLE_DU_FIL = 5
-
 /** Nombre d'experts montrés dans la colonne de droite avant « Voir les N experts ». */
 export const EXPERTS_EN_APERCU = 3
 
@@ -40,12 +37,6 @@ export const LONGUEUR_MAX_COMMENTAIRE = 1000
 
 /** Longueur de l'extrait d'une publication dans le fil, avant « …voir plus ». */
 const LONGUEUR_EXTRAIT = 200
-
-/** Le texte entier d'une publication : son titre (s'il y en a un) en première ligne. */
-export function texteDe(publication: Pick<Publication, 'titre' | 'texte'>) {
-  const texte = texteBrut(publication.texte).trim()
-  return publication.titre?.trim() ? `${publication.titre.trim()}\n${texte}` : texte
-}
 
 /** La première ligne d'une publication : son titre dans les listes (favoris, « Plus de publications de… »). */
 export function premiereLigne(publication: Pick<Publication, 'titre' | 'texte'>) {
@@ -68,17 +59,6 @@ export function extraitDe(publication: Pick<Publication, 'titre' | 'texte'>) {
 }
 
 
-/** Sans accents ni majuscules, pour chercher « fiscalite » comme « Fiscalité ». */
-const simplifier = (texte: string) => texte.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase()
-
-/** La recherche du fil : dans le texte de la publication et le nom de son auteur. */
-export function contient(publication: Publication, recherche: string, nomAuteur = '') {
-  if (!recherche) return true
-  return simplifier(`${texteDe(publication)} ${nomAuteur}`).includes(simplifier(recherche))
-}
-
-/** Une date absente passe en tête du fil. */
-export const instant = (date: string) => (date ? new Date(date).getTime() : Number.MAX_SAFE_INTEGER)
 
 /** Ajouter ou retirer un identifiant d'une liste de choix. */
 export const basculerDans = (liste: string[], id: string) => (liste.includes(id) ? liste.filter((x) => x !== id) : [...liste, id])

@@ -35,8 +35,17 @@ const subscribe = (listener: () => void) => {
 
 const cle = (collection: CollectionName) => ['donnees', collection] as const
 
+/** Les lectures par pages (le fil de l'accueil) : leur clé et les tables dont elles dépendent. */
+const lecturesParPages: { cle: readonly unknown[]; tables: readonly CollectionName[] }[] = []
+
+/** Une lecture par pages est relue quand une de ses tables change (comme le ferait le serveur). */
+export function declarerLectureParPages(cleLecture: readonly unknown[], tables: readonly CollectionName[]) {
+  lecturesParPages.push({ cle: cleLecture, tables })
+}
+
 async function refresh(collection: CollectionName) {
   queryClient.setQueryData(cle(collection), await source.list(collection))
+  for (const l of lecturesParPages) if (l.tables.includes(collection)) void queryClient.invalidateQueries({ queryKey: l.cle })
 }
 
 async function loadAll() {

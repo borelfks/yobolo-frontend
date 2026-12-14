@@ -4,7 +4,8 @@
     "affichees_one": "{{affichees}} of {{count}} post",
     "affichees_other": "{{affichees}} of {{count}} posts",
     "plus": "Show more posts",
-    "chargement": "Loading publications…"
+    "echecSuite": "The next publications could not be loaded.",
+    "echec": "The feed could not be loaded."
   },
   "moi": {
     "enregistrees": "Saved posts",

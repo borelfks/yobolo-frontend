@@ -1,6 +1,4 @@
-import { useState } from 'react'
-import { useEnregistrements, useExperts, usePublications, useVisibles } from '@/data/hooks'
-import { contient, instant, TAILLE_DU_FIL } from '@/modules/communaute/accueil/accueilFil'
+import { useExperts, usePagesDuFil, usePublications, useVisibles } from '@/data/hooks'
 import type { FiltresDuFil } from '@/modules/communaute/accueil/hooks/useFiltresDuFil'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import type { Publication } from '@/shared/types'
@@ -22,35 +20,31 @@ export function usePublicationsDuFil() {
 /**
  * Le fil de l'accueil (planche « Accueil ») : les publications qui répondent
  * aux filtres, des plus récentes aux plus anciennes (ou les plus commentées
- * d'abord), montrées par tranches de cinq. Tout vient de la base.
+ * d'abord), lues PAR PAGES (décision du 2026-12-14) : la base n'envoie que la
+ * page demandée, la suivante vient au défilement (`usePagesDuFil`).
  */
 export function useFilDAccueil({ tri, enregistrees, domaines, sujets, experts, recherche }: FiltresDuFil) {
   const { account } = useSession()
-  const { publications, nombreDeCommentaires } = usePublicationsDuFil()
-  const mesEnregistrees = useEnregistrements(account?.id)
-  const lesExperts = useExperts()
-
-  // Une nouvelle recherche repart de la première tranche.
-  const cle = JSON.stringify([tri, enregistrees, domaines, sujets, experts, recherche])
-  const [tranche, setTranche] = useState({ cle, combien: TAILLE_DU_FIL })
-  const combien = tranche.cle === cle ? tranche.combien : TAILLE_DU_FIL
-
-  const garder = (p: Publication) =>
-    (!enregistrees || mesEnregistrees.some((e) => e.publicationId === p.id)) &&
-    (domaines.length === 0 || p.domaines.some((d) => domaines.includes(d))) &&
-    (sujets.length === 0 || p.sujets.some((s) => sujets.includes(s))) &&
-    (experts.length === 0 || experts.includes(p.auteurId)) &&
-    contient(p, recherche.trim(), lesExperts.find((e) => e.id === p.auteurId)?.nom)
-
-  const liste = publications
-    .filter(garder)
-    .toSorted((a, b) => (tri === 'commentees' ? nombreDeCommentaires(b) - nombreDeCommentaires(a) : 0) || instant(b.publieeLe) - instant(a.publieeLe))
-
+  const q = usePagesDuFil({ tri, domaines, sujets, experts, recherche: recherche.trim(), enregistreesPar: enregistrees ? (account?.id ?? '') : undefined })
+  // Un nouveau filtre : l'ancienne liste reste le temps que la première page arrive ; l'écran montre alors des squelettes.
+  const nouvelle = q.isPending || q.isPlaceholderData
+  const pages = nouvelle ? [] : (q.data?.pages ?? [])
+  const entrees = pages.flatMap((p) => p.publications)
   return {
-    entrees: liste.slice(0, combien),
-    total: liste.length,
-    affichees: Math.min(combien, liste.length),
-    resteAVoir: liste.length > combien,
-    voirPlus: () => setTranche({ cle, combien: combien + TAILLE_DU_FIL }),
+    entrees,
+    /** Le nombre de publications qui répondent aux filtres (donné par la première page). */
+    total: q.data?.pages[0]?.total ?? 0,
+    affichees: entrees.length,
+    /** La première page arrive (premier affichage ou nouveau filtre). */
+    chargement: nouvelle && !q.isError,
+    /** La première page n'a pas pu être lue. */
+    echec: q.isError && !q.isFetchNextPageError && entrees.length === 0,
+    resteAVoir: !nouvelle && q.hasNextPage,
+    suiteEnCours: q.isFetchingNextPage,
+    suiteEchec: q.isFetchNextPageError,
+    voirPlus: () => {
+      if (!q.isFetching) void q.fetchNextPage()
+    },
+    reessayer: () => void (q.isFetchNextPageError ? q.fetchNextPage() : q.refetch()),
   }
 }

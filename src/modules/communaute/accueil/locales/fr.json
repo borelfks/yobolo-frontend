@@ -4,7 +4,8 @@
     "affichees_one": "{{affichees}} sur {{count}} publication",
     "affichees_other": "{{affichees}} sur {{count}} publications",
     "plus": "Afficher plus de publications",
-    "chargement": "Chargement des publications…"
+    "echecSuite": "Les publications suivantes n’ont pas pu être chargées.",
+    "echec": "Le fil n’a pas pu être chargé."
   },
   "moi": {
     "enregistrees": "Publications enregistrées",
