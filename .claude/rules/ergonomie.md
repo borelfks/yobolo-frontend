@@ -45,7 +45,7 @@ Les façons de faire décidées avec le porteur du projet, valables **sur tous l
 4. Une notification n'arrive que pour un événement qui compte (pas pour une formation publiée par l'école elle-même).
 
 ## Menus et actions
-1. « Signaler » se trouve dans le menu **⋯** (trois points) d'une publication, aussi dans son détail ; Utile · Partager · Signaler sous chaque avis.
+1. « Signaler » se trouve dans le menu **⋯** (trois points) d'une publication, aussi dans son détail ; Utile · Partager · Signaler sous chaque avis. Après un signalement, seul le message « Signalement transmis. » : la publication reste comme avant (ni bandeau « Publication signalée », ni « Annuler le signalement », décision du 2026-12-14) ; l'équipe YIBOLO la reçoit dans Signalements › À traiter ; la signaler de nouveau dit « Vous aviez déjà signalé ce contenu. ».
 2. Le menu du compte ne contient que des **lieux** (profil, favoris, espace, paramètres, aide, se déconnecter).
 3. « Partager » : la feuille de partage du téléphone, sinon le lien copié (« Lien copié »).
 4. Une confirmation (`AlertDialog`) avant une action qu'on ne peut pas défaire : supprimer, retirer, refuser, quitter sans enregistrer.

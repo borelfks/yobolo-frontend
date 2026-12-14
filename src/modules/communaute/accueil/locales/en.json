@@ -103,10 +103,6 @@
   "signalement": {
     "menu": "Report the post",
     "aide": "False, offensive or promotional content",
-    "annulerMenu": "Cancel the report",
-    "annulerAide": "The post will no longer be reported.",
-    "bandeau": "Post reported: YIBOLO will review it.",
-    "annule": "Report cancelled",
     "titre": "Report the post",
     "titreCommentaire": "Report the comment",
     "description": "A YIBOLO moderator will read it. Choose the closest reason.",

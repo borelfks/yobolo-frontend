@@ -103,10 +103,6 @@
   "signalement": {
     "menu": "Signaler la publication",
     "aide": "Contenu faux, choquant ou publicitaire",
-    "annulerMenu": "Annuler le signalement",
-    "annulerAide": "La publication ne sera plus signalée.",
-    "bandeau": "Publication signalée : YIBOLO va l’examiner.",
-    "annule": "Signalement annulé",
     "titre": "Signaler la publication",
     "titreCommentaire": "Signaler le commentaire",
     "description": "Un modérateur de YIBOLO le lira. Choisissez le motif le plus proche.",

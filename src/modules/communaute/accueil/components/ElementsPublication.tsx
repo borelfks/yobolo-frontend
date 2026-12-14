@@ -14,7 +14,6 @@ import { ModaleSignalement } from '@/modules/communaute/accueil/components/Modal
 import { useEnregistrement } from '@/modules/communaute/accueil/hooks/useEnregistrement'
 import { useJaime } from '@/modules/communaute/accueil/hooks/useJaime'
 import { usePartage } from '@/modules/communaute/accueil/hooks/usePartage'
-import { useSignalement } from '@/modules/communaute/accueil/hooks/useSignalement'
 import { Button } from '@/shared/shadcn/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import type { Publication } from '@/shared/types'
@@ -23,12 +22,12 @@ import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * L'en-tête d'une publication : photo de l'auteur, nom, rôle, « il y a 2 j ·
- * Public », et le menu « … » (signaler la publication, ou annuler le signalement).
- * Une publication signalée porte le bandeau « Publication signalée ».
+ * Public », et le menu « … » (signaler la publication). Une publication
+ * signalée reste comme avant pour celui qui l'a signalée : ni bandeau, ni
+ * « Annuler le signalement » ; l'équipe YIBOLO la reçoit (décision du 2026-12-14).
  */
 export function EnTetePublication({ publication, auteur }: { publication: Publication; auteur: { nom: string; photo?: string; role: string } }) {
   const { t } = useTranslation('accueil')
-  const { signalee, annuler } = useSignalement(publication.id)
   const [fenetre, setFenetre] = useState(false)
   const [modifier, setModifier] = useState(false)
   const [supprimer, setSupprimer] = useState(false)
@@ -70,22 +69,17 @@ export function EnTetePublication({ publication, auteur }: { publication: Public
               </>
             )}
             {!mienne && (
-              <DropdownMenuItem className="min-h-11 items-center gap-2.5 text-sm text-foreground" onSelect={() => (signalee ? void annuler() : setFenetre(true))}>
+              <DropdownMenuItem className="min-h-11 items-center gap-2.5 text-sm text-foreground" onSelect={() => setFenetre(true)}>
                 <Flag className="size-5 text-foreground" strokeWidth={1.8} aria-hidden />
                 <span className="flex flex-col gap-px">
-                  <span>{signalee ? t('signalement.annulerMenu') : t('signalement.menu')}</span>
-                  <span className="text-xs font-medium text-muted-foreground">{signalee ? t('signalement.annulerAide') : t('signalement.aide')}</span>
+                  <span>{t('signalement.menu')}</span>
+                  <span className="text-xs font-medium text-muted-foreground">{t('signalement.aide')}</span>
                 </span>
               </DropdownMenuItem>
             )}
           </DropdownMenuContent>
         </DropdownMenu>
       </header>
-      {signalee && (
-        <p role="status" className="mx-4 mt-2 rounded-md bg-destructive-soft px-3 py-2 text-meta font-semibold text-destructive-hover">
-          {t('signalement.bandeau')}
-        </p>
-      )}
       <ModaleSignalement ouverte={fenetre} publicationId={publication.id} onFermer={() => setFenetre(false)} />
       {fiche && mienne && modifier && <EditeurPublication fiche={fiche} publication={publication} onFermer={() => setModifier(false)} />}
       <AlertDialog open={supprimer} onOpenChange={setSupprimer}>
