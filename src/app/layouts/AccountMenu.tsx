@@ -1,9 +1,12 @@
+import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Bell, Briefcase, Building2, ChartColumn, Check, ChevronDown, CircleHelp, Ban, FileText, Handshake, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, Plus, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
 import { useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { FenetreCreerEspace } from '@/modules/compte/auth/components/FenetreCreerEspace'
+import { genresLibres } from '@/modules/compte/auth/espaces'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 import { buttonVariants } from '@/shared/shadcn/variants'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
@@ -96,14 +99,19 @@ export function MenuCompte() {
   const { t } = useTranslation('layout')
   const { signOut, personne, espaces, suspendus, account } = useSession()
   const navigate = useNavigate()
-  const basculer = useBasculeEspace()
+  const { demanderBascule } = useBasculeEspace()
   const resumer = useResumeEspace()
   const nonLues = useNonLuesDe()
+  const [creation, setCreation] = useState(false)
   const r = useResumeCompte()
   if (!r) return null
   // « Mes espaces » : la personne et ses espaces (une personne seulement ; l'équipe YIBOLO n'en a pas).
   // Un espace suspendu par YIBOLO reste dans la liste, grisé : on n'y entre plus, un message dit pourquoi.
   const mesEspaces = personne?.role === 'utilisateur' ? [personne, ...espaces, ...suspendus] : []
+  // « Créer un espace » ne propose que les types qu'elle n'a pas encore (un de chaque, comme yibolo-client).
+  const libres = personne?.role === 'utilisateur' ? genresLibres(personne, [...espaces, ...suspendus]) : []
+  // Ce qui attend ailleurs se signale sur le bouton du menu, comme les pages qu'on gère sur un réseau social.
+  const ailleurs = mesEspaces.some((c) => c.id !== account?.id && !suspendus.includes(c) && nonLues(c) > 0)
   const entrees: Entree[] = r.estConsultant
     ? [
         { icone: LayoutDashboard, cle: 'espaceConsultant', vers: ROUTES.espaceConsultant.root },
@@ -142,117 +150,125 @@ export function MenuCompte() {
   const photo = (classe: string) => <TuileEspace resume={r.resume} className={classe} />
   const entree = 'min-h-11 gap-3 rounded-md px-3 text-sm font-semibold text-foreground focus:bg-background [&_svg]:size-5'
   return (
-    <DropdownMenu modal={false}>
-      <DropdownMenuTrigger
-        aria-label={t('compte.aria', { nom: r.nom })}
-        className="group flex shrink-0 cursor-pointer items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring sm:h-11 sm:gap-2 sm:border sm:border-border sm:bg-card sm:pr-2.5 sm:pl-1 sm:text-foreground sm:hover:bg-accent sm:data-[state=open]:border-primary sm:data-[state=open]:bg-primary-wash max-sm:size-[42px] max-sm:justify-center"
-      >
-        {/* Téléphone : la photo seule, entourée de bleu quand le menu est ouvert. */}
-        <span className="rounded-full group-data-[state=open]:max-sm:ring-2 group-data-[state=open]:max-sm:ring-primary group-data-[state=open]:max-sm:ring-offset-2">
-          {photo('size-8 sm:size-[34px]')}
-        </span>
-        <span className="hidden text-sm font-bold sm:inline">{r.court}</span>
-        <ChevronDown className="hidden size-4 sm:block" aria-hidden />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        sideOffset={10}
-        collisionPadding={0}
-        aria-label={t('compte.menu')}
-        className="flex w-[300px] flex-col rounded-xl p-2.5 shadow-account max-sm:w-screen max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 max-sm:px-3 max-sm:pb-3"
-      >
-        <div className="flex items-center gap-3 px-1.5 pt-1.5 pb-3">
-          {photo('size-14')}
-          <span className="flex min-w-0 flex-col gap-0.5">
-            <b className="text-ui text-foreground">{r.nom}</b>
-            <span className="text-xs text-muted-foreground">{r.role}</span>
-          </span>
-        </div>
-        {r.voir && (
-          <DropdownMenuItem asChild className={cn(buttonVariants({ variant: 'secondary', size: 'md' }), 'mx-1 mb-2 min-h-9 justify-center text-primary focus:bg-primary-soft focus:text-primary')}>
-            <Lien to={r.voir}>{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.voirProfil')}</Lien>
-          </DropdownMenuItem>
-        )}
-        <DropdownMenuSeparator className="mx-1 mt-0 mb-1.5" />
-        {mesEspaces.length > 0 && (
-          <>
-            {/* Mes espaces : on passe de l'un à l'autre en un clic (repris de yibolo-client, décision du 2026-12-14). */}
-            {mesEspaces.length > 1 && (
-              <DropdownMenuGroup aria-label={t('espaces.titre')}>
-                <DropdownMenuLabel className="px-3 pt-1 pb-1 text-legende font-bold tracking-wide text-muted-foreground uppercase">{t('espaces.titre')}</DropdownMenuLabel>
-                {mesEspaces.map((c) => {
-                  const actif = c.id === account?.id
-                  const suspendu = suspendus.includes(c)
-                  const resume = resumer(c)
-                  const n = actif || suspendu ? 0 : nonLues(c)
-                  return (
-                    <DropdownMenuItem
-                      key={c.id}
-                      aria-current={actif || undefined}
-                      aria-label={actif ? `${resume.nom} · ${t('espaces.actif')}` : suspendu ? `${resume.nom} · ${t('espaces.suspendu.type')}` : t('espaces.changer', { nom: resume.nom })}
-                      className={cn(entree, 'py-1.5', actif && 'bg-background')}
-                      onSelect={() => {
-                        if (suspendu) toast.warning(t('espaces.suspendu.message', { nom: resume.nom }))
-                        else if (!actif) void basculer(c === personne ? null : c)
-                      }}
-                    >
-                      <TuileEspace resume={resume} className={cn('size-8 text-xs', suspendu && 'opacity-50 grayscale')} />
-                      <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                        <span className={cn('truncate', suspendu && 'text-muted-foreground')}>{resume.nom}</span>
-                        {suspendu ? (
-                          <span className="flex items-center gap-1 truncate text-xs font-semibold text-destructive-hover">
-                            <Ban className="size-3!" aria-hidden />
-                            {t('espaces.suspendu.type')}
-                          </span>
-                        ) : (
-                          <span className="truncate text-xs font-medium text-muted-foreground">{resume.type}</span>
-                        )}
-                      </span>
-                      {n > 0 && (
-                        <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-legende font-extrabold text-white" title={t('espaces.nonLues', { count: n })}>
-                          {n}
-                          <span className="sr-only">{t('espaces.nonLues', { count: n })}</span>
-                        </span>
-                      )}
-                      {actif && <Check className="text-primary" aria-hidden />}
-                    </DropdownMenuItem>
-                  )
-                })}
-              </DropdownMenuGroup>
+    <>
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger
+          aria-label={t('compte.aria', { nom: r.nom })}
+          className="group flex shrink-0 cursor-pointer items-center rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring sm:h-11 sm:gap-2 sm:border sm:border-border sm:bg-card sm:pr-2.5 sm:pl-1 sm:text-foreground sm:hover:bg-accent sm:data-[state=open]:border-primary sm:data-[state=open]:bg-primary-wash max-sm:size-[42px] max-sm:justify-center"
+        >
+          {/* Téléphone : la photo seule, entourée de bleu quand le menu est ouvert. */}
+          <span className="relative rounded-full group-data-[state=open]:max-sm:ring-2 group-data-[state=open]:max-sm:ring-primary group-data-[state=open]:max-sm:ring-offset-2">
+            {photo('size-8 sm:size-[34px]')}
+            {ailleurs && (
+              <span className="absolute -top-0.5 -right-0.5 size-3 rounded-full border-2 border-card bg-destructive" title={t('espaces.ailleurs')}>
+                <span className="sr-only">{t('espaces.ailleurs')}</span>
+              </span>
             )}
-            <DropdownMenuItem asChild className={entree}>
-              <Lien to={ROUTES.creerEspace()}>
-                <Plus className="text-muted-foreground" aria-hidden />
-                <span className="flex flex-1 flex-col leading-tight">
-                  {t('espaces.creer')}
-                  <span className="text-xs font-medium text-muted-foreground">{t('espaces.creerAide')}</span>
-                </span>
+          </span>
+          <span className="hidden text-sm font-bold sm:inline">{r.court}</span>
+          <ChevronDown className="hidden size-4 sm:block" aria-hidden />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="end"
+          sideOffset={10}
+          collisionPadding={0}
+          aria-label={t('compte.menu')}
+          className="flex w-[300px] flex-col rounded-xl p-2.5 shadow-account max-sm:w-screen max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 max-sm:px-3 max-sm:pb-3"
+        >
+          <div className="flex items-center gap-3 px-1.5 pt-1.5 pb-3">
+            {photo('size-14')}
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <b className="text-ui text-foreground">{r.nom}</b>
+              <span className="text-xs text-muted-foreground">{r.role}</span>
+            </span>
+          </div>
+          {r.voir && (
+            <DropdownMenuItem asChild className={cn(buttonVariants({ variant: 'secondary', size: 'md' }), 'mx-1 mb-2 min-h-9 justify-center text-primary focus:bg-primary-soft focus:text-primary')}>
+              <Lien to={r.voir}>{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.voirProfil')}</Lien>
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuSeparator className="mx-1 mt-0 mb-1.5" />
+          {(mesEspaces.length > 0 || libres.length > 0) && (
+            <>
+              {/* Mes espaces : on passe de l'un à l'autre en un clic (repris de yibolo-client, décision du 2026-12-14). */}
+              {mesEspaces.length > 0 && (
+                <DropdownMenuGroup aria-label={t('espaces.titre')}>
+                  <DropdownMenuLabel className="px-3 pt-1 pb-1 text-legende font-bold tracking-wide text-muted-foreground uppercase">{t('espaces.titre')}</DropdownMenuLabel>
+                  {mesEspaces.map((c) => {
+                    const actif = c.id === account?.id
+                    const suspendu = suspendus.includes(c)
+                    const resume = resumer(c)
+                    const n = actif || suspendu ? 0 : nonLues(c)
+                    return (
+                      <DropdownMenuItem
+                        key={c.id}
+                        aria-current={actif || undefined}
+                        aria-label={actif ? `${resume.nom} · ${t('espaces.actif')}` : suspendu ? `${resume.nom} · ${t('espaces.suspendu.type')}` : t('espaces.changer', { nom: resume.nom })}
+                        className={cn(entree, 'py-1.5', actif && 'bg-background')}
+                        onSelect={() => {
+                          if (suspendu) toast.warning(t('espaces.suspendu.message', { nom: resume.nom }))
+                          else if (!actif) demanderBascule({ cible: c === personne ? null : c })
+                        }}
+                      >
+                        <TuileEspace resume={resume} className={cn('size-8 text-xs', suspendu && 'opacity-50 grayscale')} />
+                        <span className="flex min-w-0 flex-1 flex-col leading-tight">
+                          <span className={cn('truncate', suspendu && 'text-muted-foreground')}>{resume.nom}</span>
+                          {suspendu ? (
+                            <span className="flex items-center gap-1 truncate text-xs font-semibold text-destructive-hover">
+                              <Ban className="size-3!" aria-hidden />
+                              {t('espaces.suspendu.type')}
+                            </span>
+                          ) : (
+                            <span className="truncate text-xs font-medium text-muted-foreground">{resume.type}</span>
+                          )}
+                        </span>
+                        {n > 0 && (
+                          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-legende font-extrabold text-white" title={t('espaces.nonLues', { count: n })}>
+                            {n}
+                            <span className="sr-only">{t('espaces.nonLues', { count: n })}</span>
+                          </span>
+                        )}
+                        {actif && <Check className="text-primary" aria-hidden />}
+                      </DropdownMenuItem>
+                    )
+                  })}
+                </DropdownMenuGroup>
+              )}
+              {libres.length > 0 && (
+                <DropdownMenuItem className={entree} onSelect={() => setCreation(true)}>
+                  <Plus className="text-muted-foreground" aria-hidden />
+                  <span className="flex flex-1 flex-col leading-tight">
+                    {t('espaces.creer')}
+                    <span className="text-xs font-medium text-muted-foreground">{libres.map((g) => t(`espaces.genres.${g}`)).join(' · ')}</span>
+                  </span>
+                </DropdownMenuItem>
+              )}
+              <DropdownMenuSeparator className="mx-1 my-1.5" />
+            </>
+          )}
+          {entrees.map(({ icone: Icone, cle, vers }) => (
+            <DropdownMenuItem key={cle} asChild className={entree}>
+              <Lien to={vers}>
+                <Icone className="text-muted-foreground" aria-hidden />
+                <span className="flex-1">{t(`compte.${cle}`)}</span>
               </Lien>
             </DropdownMenuItem>
-            <DropdownMenuSeparator className="mx-1 my-1.5" />
-          </>
-        )}
-        {entrees.map(({ icone: Icone, cle, vers }) => (
-          <DropdownMenuItem key={cle} asChild className={entree}>
-            <Lien to={vers}>
-              <Icone className="text-muted-foreground" aria-hidden />
-              <span className="flex-1">{t(`compte.${cle}`)}</span>
-            </Lien>
+          ))}
+          <DropdownMenuSeparator className="mx-1 my-1.5" />
+          <DropdownMenuItem
+            className={cn(entree, 'text-destructive-hover focus:text-destructive-hover [&_svg]:text-destructive-hover')}
+            onSelect={() => {
+              signOut()
+              navigate({ href: ROUTES.signIn })
+            }}
+          >
+            <LogOut aria-hidden />
+            {t('compte.deconnexion')}
           </DropdownMenuItem>
-        ))}
-        <DropdownMenuSeparator className="mx-1 my-1.5" />
-        <DropdownMenuItem
-          className={cn(entree, 'text-destructive-hover focus:text-destructive-hover [&_svg]:text-destructive-hover')}
-          onSelect={() => {
-            signOut()
-            navigate({ href: ROUTES.signIn })
-          }}
-        >
-          <LogOut aria-hidden />
-          {t('compte.deconnexion')}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {libres.length > 0 && <FenetreCreerEspace ouverte={creation} onFermer={() => setCreation(false)} genres={libres} />}
+    </>
   )
 }
 

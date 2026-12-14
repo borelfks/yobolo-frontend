@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams, useRouter } from '@tanstack/react-router'
+import { Navigate, useNavigate, useParams, useRouter } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { data } from '@/data'
@@ -13,13 +13,14 @@ import { InfosConsultant, type InfosConsultantSaisies } from '@/modules/compte/a
 import { InfosOrganisation, type InfosOrganisationSaisies } from '@/modules/compte/auth/components/InfosOrganisation'
 import { JustificatifsConsultant } from '@/modules/compte/auth/components/JustificatifsConsultant'
 import { TitreAuth } from '@/modules/compte/auth/components/TitreAuth'
-import { accueilEspace, GENRES_ESPACE, type GenreEspace } from '@/modules/compte/auth/espaces'
+import { accueilEspace, genresLibres, type GenreEspace } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { creerConsultant, creerEntreprise, creerEtablissement } from '@/modules/compte/auth/inscriptionOrganisation'
 import { BarreEtapes } from '@/shared/blocs/Formulaire'
 import type { Compte, TailleEntreprise } from '@/shared/types'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { formaterNumero } from '@/shared/utils/telephone'
+import { ROUTES } from '@/shared/utils/routes'
 
 /** Les champs d'un espace, tels que le compte de l'espace les garde (sans l'identifiant, donné à l'enregistrement). */
 type ChampsEspace = Omit<Compte, 'id'>
@@ -29,8 +30,8 @@ type ChampsEspace = Omit<Compte, 'id'>
  * de yibolo-client) : la personne connectée devient consultant, crée une
  * école ou une entreprise. Espace → Infos (→ Activité) → Documents ; pas de
  * code ni de mot de passe : on y entre par son compte. L'espace est enregistré
- * à la fin, avec sa propriétaire, et la personne y passe aussitôt. Un compte
- * n'a qu'un espace consultant ; écoles et entreprises : autant qu'il veut.
+ * à la fin, avec sa propriétaire, et la personne y passe aussitôt. Un espace
+ * de chaque type par personne, comme yibolo-client.
  */
 export function CreerEspace() {
   const { t } = useTranslation('auth')
@@ -39,11 +40,10 @@ export function CreerEspace() {
   const router = useRouter()
   const { arrondissements } = useDecoupage()
   const { type } = useParams({ strict: false }) as { type?: string }
-  // Un seul espace consultant par personne, même suspendu.
-  const dejaConsultant = [...espaces, ...suspendus].some((e) => e.role === 'consultant' && e.proprietaireId === personne?.id)
-  const genres = GENRES_ESPACE.filter((g) => g !== 'consultant' || !dejaConsultant)
+  // Un espace de chaque type par personne, comme yibolo-client (un espace suspendu compte).
+  const genres = genresLibres(personne, [...espaces, ...suspendus])
   const demande = genres.find((g) => g === type)
-  const [genre, setGenre] = useState<GenreEspace>(demande ?? genres[0]!)
+  const [genre, setGenre] = useState<GenreEspace>(demande ?? genres[0] ?? 'ecole')
   const [etape, setEtape] = useState<EtapeEspace>(demande ? 'infos' : 'genre')
   const [typeEtab, setTypeEtab] = useState<TypeEtablissement>('ipes')
   // La saisie de « Infos », gardée pour revenir des documents, et les champs de l'espace qui en viennent.
@@ -60,6 +60,8 @@ export function CreerEspace() {
   const consultant = genre === 'consultant'
   const entreprise = genre === 'entreprise'
   if (!personne) return null
+  // Plus rien à créer (un espace de chaque type) : retour à l'accueil.
+  if (genres.length === 0 && !cree && !envoi) return <Navigate to={ROUTES.accueil} replace />
 
   const commun = (v: InfosOrganisationSaisies | InfosConsultantSaisies) => ({
     identifiant: v.email.trim(),

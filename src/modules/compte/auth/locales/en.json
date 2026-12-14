@@ -139,7 +139,7 @@
     "titres": {
       "genre": {
         "titre": "Create a space",
-        "texte": "Your account stays the same: you switch from one space to another from your account menu."
+        "texte": "Your account stays the same: one space of each kind, and you switch from one to another from your account menu."
       },
       "vous": {
         "titre": "Create an account",
@@ -288,7 +288,10 @@
       "experienceAide": "A certificate of employment or a reference letter: YIBOLO uses it to confirm your experience.",
       "attestation": "Certificate of employment or assignment"
     },
-    "ecoleCreee": "The space of {{nom}} has been created."
+    "ecoleCreee": "The space of {{nom}} has been created.",
+    "fenetre": {
+      "annuler": "Cancel"
+    }
   },
   "otp": {
     "envoye": "A verification code has been sent to <b>{{telephone}}</b>.",

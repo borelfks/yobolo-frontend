@@ -1,70 +1,49 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { useLocation, useNavigate } from '@tanstack/react-router'
-import { useTranslation } from 'react-i18next'
-import { estEspace, genreEspace, organisationDe, type GenreEspace } from '@/modules/compte/auth/espaces'
+import { useLocation, useNavigate, useRouter } from '@tanstack/react-router'
+import { accueilEspace, estEspace, genreEspace, organisationDe, racineEspace, type GenreEspace } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { PageSpinner } from '@/shared/blocs/Chargement'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
-import type { Compte } from '@/shared/types'
 import { ROUTES } from '@/shared/utils/routes'
-import { useBasculeEspace, useResumeEspace } from './useEspaces'
+import { chargementSansClic, derniereAction } from './historique'
+import { useBasculeEspace } from './useEspaces'
 
 /**
- * Une page d'un autre espace de la personne (un lien, une notification, une
- * adresse tapée) : on demande d'abord de passer dans cet espace. « Rester
- * ici » ramène à la première page de l'espace actif.
- */
-function ProposerBascule({ cible, vers, retour }: { cible: Compte; vers: string; retour: string }) {
-  const { t } = useTranslation('layout')
-  const navigate = useNavigate()
-  const basculer = useBasculeEspace()
-  const { nom } = useResumeEspace()(cible)
-  // « Passer à … » ferme aussi la fenêtre : on ne repart alors pas vers l'espace actif.
-  const passe = useRef(false)
-  return (
-    <>
-      <PageSpinner />
-      <AlertDialog open onOpenChange={(o) => !o && !passe.current && void navigate({ href: retour, replace: true })}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('espaces.proposer.titre', { nom })}</AlertDialogTitle>
-            <AlertDialogDescription>{t('espaces.proposer.texte', { nom })}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('espaces.proposer.rester')}</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => {
-                passe.current = true
-                void basculer(cible, vers)
-              }}
-            >{t('espaces.proposer.passer')}</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
-  )
-}
-
-/**
- * La garde d'un espace de gestion (école, entreprise, consultant) : on y
- * entre quand c'est l'espace actif. Si la personne a un espace de ce genre,
- * elle peut y passer ; sinon elle retourne à sa première page (un visiteur, à la connexion).
+ * Ne laisse voir que les pages de l'espace actif (comme `GardeEspaceActif` de
+ * yibolo-client). Un retour arrière, un rechargement ou une redirection
+ * (l'arrivée après la connexion) sur une page d'un autre espace ramène à
+ * l'accueil de l'espace actif, sans rien changer. Seul un lien ouvert
+ * volontairement (un clic, une notification, une adresse tapée) propose
+ * d'abord de changer d'espace ; « Annuler » ramène à la page d'avant.
  */
 export function GardeEspace({ genre, children }: { genre: GenreEspace; children: ReactNode }) {
   const { account, pret, compteId, espaces } = useSession()
   const { pathname, searchStr } = useLocation()
   const navigate = useNavigate()
+  const router = useRouter()
+  const { demanderBascule, enCours } = useBasculeEspace()
+  const demandee = useRef<string | null>(null)
   const attente = Boolean(compteId) && !pret
   const dedans = !!account && estEspace(account) && genreEspace(account) === genre && !!organisationDe(account)
-  const cible = dedans ? undefined : espaces.find((e) => genreEspace(e) === genre && organisationDe(e))
-  // Pendant le départ vers la connexion (« Se déconnecter »), l'adresse est déjà « /connexion » : on ne relance rien.
-  const enRoute = pathname.startsWith(ROUTES.signIn)
-  const vers = attente || dedans || cible || enRoute ? null : !account ? ROUTES.signInVers(pathname + searchStr) : account.home
-  // Une seule navigation par adresse (le composant <Navigate> la relancerait à chaque rendu).
+  const adresse = pathname + searchStr
+  // Pendant un départ (« Se déconnecter », retour arrière, « Annuler »), l'adresse a déjà quitté l'espace
+  // alors que la garde est encore affichée : elle n'agit que sur les pages de son espace.
+  const ici = pathname === racineEspace(genre) || pathname.startsWith(racineEspace(genre) + '/')
+
   useEffect(() => {
-    if (vers) void navigate({ href: vers, replace: true })
-  }, [vers, navigate])
-  if (attente || vers || (enRoute && !dedans)) return <PageSpinner />
-  if (cible && account) return <ProposerBascule cible={cible} vers={pathname + searchStr} retour={account.home} />
-  return children
+    if (dedans) {
+      demandee.current = null
+      return
+    }
+    if (attente || !ici || enCours || demandee.current === adresse) return
+    if (!account) return void navigate({ href: ROUTES.signInVers(adresse), replace: true })
+    const versActif = () => void navigate({ href: accueilEspace(account), replace: true })
+    const cible = espaces.find((e) => genreEspace(e) === genre && organisationDe(e))
+    const initial = derniereAction() === null
+    const sansClic = initial ? chargementSansClic() : derniereAction() !== 'PUSH'
+    if (!cible || sansClic) return versActif()
+    demandee.current = adresse
+    demanderBascule({ cible, vers: adresse, onAnnuler: initial ? versActif : () => router.history.back() })
+  }, [dedans, attente, ici, enCours, adresse, account, espaces, genre, navigate, router, demanderBascule])
+
+  return dedans ? children : <PageSpinner />
 }

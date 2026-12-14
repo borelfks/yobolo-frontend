@@ -19,11 +19,13 @@ export const estEspace = (c: Pick<Compte, 'role'>) => c.role !== 'utilisateur' &
 /** Le genre d'un espace. */
 export const genreEspace = (c: Pick<Compte, 'role'>): GenreEspace => (c.role === 'consultant' ? 'consultant' : c.role === 'entreprise' ? 'entreprise' : 'ecole')
 
+/** Le début des adresses d'un espace (son tableau de bord). */
+export const racineEspace = (genre: GenreEspace) => (genre === 'consultant' ? ROUTES.espaceConsultant.root : genre === 'entreprise' ? ROUTES.entreprise.root : ROUTES.pro.root)
+
 /** La première page d'un espace (son tableau de bord), ou l'accueil pour l'espace personnel. */
 export function accueilEspace(c: Pick<Compte, 'role'> | null): string {
   if (!c || !estEspace(c)) return ROUTES.accueil
-  const genre = genreEspace(c)
-  return genre === 'consultant' ? ROUTES.espaceConsultant.root : genre === 'entreprise' ? ROUTES.entreprise.root : ROUTES.pro.root
+  return racineEspace(genreEspace(c))
 }
 
 /** L'organisation que porte un espace (établissement, entreprise, fiche du consultant). */
@@ -53,3 +55,10 @@ export function personneDuCompte(c: Compte | undefined, comptes: Compte[]): Comp
   if (!c || !estEspace(c)) return c
   return comptes.find((p) => p.id === c.proprietaireId)
 }
+
+/**
+ * Les espaces qu'une personne peut encore créer : un de chaque type, comme
+ * yibolo-client (« on ne propose que le manquant ») ; un espace suspendu compte.
+ */
+export const genresLibres = (personne: Compte | null, espaces: Compte[]): GenreEspace[] =>
+  GENRES_ESPACE.filter((g) => !espaces.some((e) => e.proprietaireId === personne?.id && genreEspace(e) === g))

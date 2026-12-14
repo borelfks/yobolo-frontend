@@ -107,7 +107,8 @@ export function Connexion() {
     if (compte.equipe) await data.update('comptes', compte.id, { equipe: { ...compte.equipe, derniereConnexion: horodatage() } })
     await data.create('activiteSecurite', { compteId: compte.id, evenement: 'connexion', le: maintenant(), appareil: decrireAppareil(), ok: true }, 'activite')
     toast.success(t('connexion.welcome', { name: compte.prenom ?? compte.name }))
-    navigate({ href: retourDemande() ?? accueilDuCompte(compte) })
+    // Une redirection (la page de connexion quitte l'historique) : la page d'un autre espace ramène alors à l'espace actif sans rien demander, comme yibolo-client.
+    navigate({ href: retourDemande() ?? accueilDuCompte(compte), replace: true })
   }
 
   const codeBon = async () => {

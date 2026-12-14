@@ -160,7 +160,6 @@
     "titre": "Mes espaces",
     "personnel": "Espace personnel",
     "creer": "Créer un espace",
-    "creerAide": "Consultant, école ou entreprise",
     "changer": "Passer à {{nom}}",
     "actif": "Espace actif",
     "nonLues_one": "{{count}} notification non lue",
@@ -170,13 +169,19 @@
     "echec": "Le changement d’espace n’a pas abouti. Réessayez.",
     "proposer": {
       "titre": "Passer à {{nom}} ?",
-      "texte": "Cette page appartient à l’espace de {{nom}}. Vous agirez en son nom jusqu’à ce que vous changiez d’espace depuis le menu de votre compte.",
-      "rester": "Rester ici",
+      "texte": "Vous utiliserez YIBOLO en tant que {{nom}}. Pour revenir, repassez par « Mes espaces », dans le menu de votre compte.",
+      "annuler": "Annuler",
       "passer": "Changer d’espace"
     },
     "suspendu": {
       "type": "Suspendu par YIBOLO",
       "message": "{{nom}} est suspendu par YIBOLO : vous ne pouvez plus y entrer. Écrivez-nous depuis « Aide et contact »."
+    },
+    "ailleurs": "Notifications non lues dans un autre espace",
+    "genres": {
+      "consultant": "Consultant",
+      "ecole": "École",
+      "entreprise": "Entreprise"
     }
   }
 }

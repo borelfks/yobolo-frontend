@@ -9,16 +9,23 @@ import type { Compte } from '@/shared/types'
  * (nom, type, photo), ses notifications non lues, et le passage de l'un à l'autre.
  */
 
-/** Passer dans un espace (null : l'espace personnel), puis ouvrir `vers` (sinon le tableau de bord de l'espace). */
-export type Basculer = (cible: Compte | null, vers?: string) => Promise<void>
+/** Une demande de passage : l'espace visé (null : l'espace personnel), la page à ouvrir ensuite (sinon son tableau de bord), et quoi faire si l'on annule. */
+export type DemandeBascule = { cible: Compte | null; vers?: string; onAnnuler?: () => void }
 
-export const ContexteBascule = createContext<Basculer | null>(null)
+export type ValeurBascule = {
+  /** Demande confirmation (« Passer à … ? »), puis passe dans l'espace. */
+  demanderBascule: (demande: DemandeBascule) => void
+  /** Une demande ou un passage en cours : les gardes attendent. */
+  enCours: boolean
+}
+
+export const ContexteBascule = createContext<ValeurBascule | null>(null)
 
 /** Le passage d'un espace à l'autre (`BasculeEspaceProvider`). */
-export function useBasculeEspace(): Basculer {
-  const basculer = use(ContexteBascule)
-  if (!basculer) throw new Error('useBasculeEspace hors de BasculeEspaceProvider')
-  return basculer
+export function useBasculeEspace(): ValeurBascule {
+  const valeur = use(ContexteBascule)
+  if (!valeur) throw new Error('useBasculeEspace hors de BasculeEspaceProvider')
+  return valeur
 }
 
 /** Ce qu'on montre d'un espace dans « Mes espaces » et à son ouverture. */

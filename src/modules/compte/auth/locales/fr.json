@@ -139,7 +139,7 @@
     "titres": {
       "genre": {
         "titre": "Créer un espace",
-        "texte": "Votre compte reste le même : vous passerez d’un espace à l’autre depuis le menu de votre compte."
+        "texte": "Votre compte reste le même : un espace de chaque type, et vous passez de l’un à l’autre depuis le menu de votre compte."
       },
       "vous": {
         "titre": "Créer un compte",
@@ -288,7 +288,10 @@
       "experienceAide": "Une attestation de travail ou une lettre de recommandation : YIBOLO confirme ainsi votre expérience.",
       "attestation": "Attestation de travail ou de mission"
     },
-    "ecoleCreee": "L’espace de {{nom}} est créé."
+    "ecoleCreee": "L’espace de {{nom}} est créé.",
+    "fenetre": {
+      "annuler": "Annuler"
+    }
   },
   "otp": {
     "envoye": "Un code de vérification a été envoyé au <b>{{telephone}}</b>.",

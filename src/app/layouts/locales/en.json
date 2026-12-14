@@ -160,7 +160,6 @@
     "titre": "My spaces",
     "personnel": "Personal space",
     "creer": "Create a space",
-    "creerAide": "Consultant, school or company",
     "changer": "Switch to {{nom}}",
     "actif": "Active space",
     "nonLues_one": "{{count}} unread notification",
@@ -170,13 +169,19 @@
     "echec": "The space could not be switched. Try again.",
     "proposer": {
       "titre": "Switch to {{nom}}?",
-      "texte": "This page belongs to the space of {{nom}}. You will act on its behalf until you switch space from your account menu.",
-      "rester": "Stay here",
+      "texte": "You will use YIBOLO as {{nom}}. To come back, go through “My spaces” in your account menu again.",
+      "annuler": "Cancel",
       "passer": "Switch space"
     },
     "suspendu": {
       "type": "Suspended by YIBOLO",
       "message": "{{nom}} is suspended by YIBOLO: you can no longer enter it. Write to us from “Help and contact”."
+    },
+    "ailleurs": "Unread notifications in another space",
+    "genres": {
+      "consultant": "Consultant",
+      "ecole": "School",
+      "entreprise": "Company"
     }
   }
 }
