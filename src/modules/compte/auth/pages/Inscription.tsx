@@ -16,7 +16,7 @@ import { NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscript
 import { TitreAuth } from '@/modules/compte/auth/components/TitreAuth'
 import { VerificationCode } from '@/modules/compte/auth/components/VerificationCode'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, Encadre, JaugeMotDePasse, ListeDeroulante } from '@/shared/blocs/Formulaire'
+import { BarreEtapes, CaseACocher, Champ, ChampMotDePasse, ChampTelephone, ChampTexte, JaugeMotDePasse, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { Button } from '@/shared/shadcn/button'
 import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
@@ -160,7 +160,6 @@ export function Inscription() {
         )}
         <BarreEtapes nombre={etapes.length} courante={rang} noms={etapes.map((e) => t(`inscription.steps.${e}`))} />
         <TitreAuth taille="inscription" titre={t(`inscription.titres.${etape}.titre`)} texte={t(`inscription.titres.${etape}.texte`)} />
-        {etape === 'vous' && <Encadre ton="info">{t('inscription.espaceEnsuite')}</Encadre>}
 
         {/* --- Personne physique : « Vous » --- */}
         {etape === 'vous' && (
