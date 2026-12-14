@@ -1,5 +1,8 @@
 [
   {"id":"dv-scd-tchana","demandeDevisId":"dvc-scd","expertId":"expert-tchana","statut":"aEnvoyer","livrables":[],"modes":[],"le":"J-2 09:30"},
   {"id":"dv-scd-mbarga","demandeDevisId":"dvc-scd","expertId":"expert-mbarga","statut":"envoye","montant":600000,"semaines":4,"livrables":["Rapport d’audit fiscal","Liste des risques de redressement"],"modes":["enLigne","presentiel"],"message":"Audit réalisé à distance, avec deux réunions dans vos locaux de Yaoundé.","envoyeLe":"J-1 15:00","le":"J-2 09:30"},
-  {"id":"dv-scd-fotso","demandeDevisId":"dvc-scd","expertId":"expert-fotso","statut":"aEnvoyer","livrables":[],"modes":[],"le":"J-2 09:30"}
+  {"id":"dv-scd-fotso","demandeDevisId":"dvc-scd","expertId":"expert-fotso","statut":"aEnvoyer","livrables":[],"modes":[],"le":"J-2 09:30"},
+  {"id":"dv-scd-tchana-jd","demandeDevisId":"dvc-scd-jd","expertId":"expert-jean-dupont","statut":"aEnvoyer","livrables":[],"modes":[],"le":"J-2 09:30"},
+  {"id":"dv-scd-mbarga-jd","demandeDevisId":"dvc-scd-jd","expertId":"expert-mbarga","statut":"envoye","montant":600000,"semaines":4,"livrables":["Rapport d’audit fiscal","Liste des risques de redressement"],"modes":["enLigne","presentiel"],"message":"Audit réalisé à distance, avec deux réunions dans vos locaux de Yaoundé.","envoyeLe":"J-1 15:00","le":"J-2 09:30"},
+  {"id":"dv-scd-fotso-jd","demandeDevisId":"dvc-scd-jd","expertId":"expert-fotso","statut":"aEnvoyer","livrables":[],"modes":[],"le":"J-2 09:30"}
 ]

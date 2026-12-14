@@ -1,3 +1,4 @@
 [
-
+  {"id": "util-thierry-ipc", "etablissementId": "ipc", "compteId": "personne-ipc", "nom": "Thierry Mbida", "role": "Administrateur", "telephone": "+237 690 12 34 56", "email": "contact@ipc.cm", "statut": "Actif", "connexion": "—", "avatar": ""},
+  {"id": "util-paul-scd", "etablissementId": "scd", "compteId": "personne-scd", "nom": "Paul Ndzana", "role": "Administrateur", "telephone": "+237 699 40 12 88", "email": "contact@scd.cm", "statut": "Actif", "connexion": "—", "avatar": ""}
 ]

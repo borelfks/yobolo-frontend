@@ -6,5 +6,6 @@
   {"id":"expert-fotso","jours":[1,2,3],"debut":"08:00","fin":"16:00","creneau":60,"delai":48,"annulation":48,"pause":true,"fermes":[]},
   {"id":"expert-ngo-bell","jours":[1,2,3,4,5,6,7],"debut":"10:00","fin":"19:00","creneau":60,"delai":2,"annulation":24,"pause":false,"fermes":[]},
   {"id":"expert-ngono","jours":[1,2,3,4,5],"debut":"08:00","fin":"20:00","creneau":30,"delai":2,"annulation":12,"pause":true,"fermes":[]},
-  {"id":"expert-ebongue","jours":[1,3,5,6],"debut":"09:00","fin":"18:00","creneau":60,"delai":24,"annulation":24,"pause":true,"fermes":[]}
+  {"id":"expert-ebongue","jours":[1,3,5,6],"debut":"09:00","fin":"18:00","creneau":60,"delai":24,"annulation":24,"pause":true,"fermes":[]},
+  {"id":"expert-jean-dupont","jours":[1,2,3,4,5],"debut":"08:00","fin":"17:00","creneau":60,"delai":24,"annulation":24,"fermes":["J+10"],"pause":true}
 ]

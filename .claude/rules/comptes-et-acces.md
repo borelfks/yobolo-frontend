@@ -23,7 +23,7 @@ Les comptes de démo ouvrent **la personne** qui possède l'espace, dans cet esp
 
 | Rôle | Nom | Établissement | Première page |
 |---|---|---|---|
-| `utilisateur` | Jean Dupont (personne physique, sans espace) | — | `/accueil` |
+| `utilisateur` | Jean Dupont (personne physique) avec **les trois espaces**, remplis : son espace consultant « Jean Dupont » (`compte-jean-consultant`, `expert-jean-dupont` : services, expertises, disponibilités, demandes, rendez-vous, missions, paiements, avis, copiés de ceux d'Alain Tchana), l'**IPC** et **SCD** qu'il a créés (Thierry Mbida et Paul Ndzana y sont invités comme administrateurs) ; il n'a plus de « Créer un espace » | — | `/accueil` |
 | `utilisateur` | les personnes derrière les espaces de démo : Thierry Mbida (IPC), Joseph Owona (CFP du BTP), Grace Fon (Centre Linguistique), Martin Abessolo (Conduite Plus), Paul Ndzana (SCD), Mireille Ewane (AgriSud), Alain Tchana, Hélène Ndjock ; elles se connectent avec les identifiants de démo de leur espace | `personne-…` | `/accueil` |
 | `ipes` | IPC Yaoundé | `ipc` | `/accueil` |
 | `cfp` | CFP du BTP | `cfp-btp` | `/accueil` |
