@@ -51,7 +51,7 @@ export function LigneFavori({ favori }: { favori: FavoriAffiche }) {
 }
 
 /** L'astuce sous la liste, sur fond bleu pâle. */
-export function AstuceFavoris({ ecole = false }: { ecole?: boolean }) {
+export function AstuceFavoris() {
   const { t } = useTranslation('favorites')
-  return <AstuceCompte titre={t('astuce.titre')} texte={ecole ? t('astuce.texteEcole') : t('astuce.texte')} />
+  return <AstuceCompte titre={t('astuce.titre')} texte={t('astuce.texte')} />
 }

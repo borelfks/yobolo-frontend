@@ -1,21 +1,19 @@
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-import { Bell, Briefcase, Building2, ChartColumn, Check, ChevronDown, CircleHelp, Ban, FileText, Handshake, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, Plus, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
+import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, FileText, Handshake, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
 import { useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { FenetreCreerEspace } from '@/modules/compte/auth/components/FenetreCreerEspace'
-import { genresLibres } from '@/modules/compte/auth/espaces'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 import { buttonVariants } from '@/shared/shadcn/variants'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { Lien } from '@/shared/ui/Lien'
 import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
 import { TuileEspace } from './espaces/BasculeEspace'
-import { useBasculeEspace, useNonLuesDe, useResumeEspace } from './espaces/useEspaces'
+import { CreationEspace, ListeMesEspaces } from './espaces/MesEspaces'
+import { useMesEspaces, useNonLuesDe, useResumeEspace } from './espaces/useEspaces'
 
 /**
  * Ce que le menu montre du compte connecté : nom court du bouton, nom complet,
@@ -97,28 +95,18 @@ type Entree = { icone: LucideIcon; cle: 'espaceConsultant' | 'notifications' | '
  */
 export function MenuCompte() {
   const { t } = useTranslation('layout')
-  const { signOut, personne, espaces, suspendus, account } = useSession()
+  const { signOut } = useSession()
   const navigate = useNavigate()
-  const { demanderBascule } = useBasculeEspace()
-  const resumer = useResumeEspace()
-  const nonLues = useNonLuesDe()
   const [creation, setCreation] = useState(false)
+  // « Mes espaces » (une personne seulement ; l'équipe YIBOLO n'en a pas) ; pastille : des non lues dans un autre espace.
+  const { mesEspaces, libres, ailleurs } = useMesEspaces()
   const r = useResumeCompte()
   if (!r) return null
-  // « Mes espaces » : la personne et ses espaces (une personne seulement ; l'équipe YIBOLO n'en a pas).
-  // Un espace suspendu par YIBOLO reste dans la liste, grisé : on n'y entre plus, un message dit pourquoi.
-  const mesEspaces = personne?.role === 'utilisateur' ? [personne, ...espaces, ...suspendus] : []
-  // « Créer un espace » ne propose que les types qu'elle n'a pas encore (un de chaque, comme yibolo-client).
-  const libres = personne?.role === 'utilisateur' ? genresLibres(personne, [...espaces, ...suspendus]) : []
-  // Ce qui attend ailleurs se signale sur le bouton du menu, comme les pages qu'on gère sur un réseau social.
-  const ailleurs = mesEspaces.some((c) => c.id !== account?.id && !suspendus.includes(c) && nonLues(c) > 0)
+  // Dans un espace de travail, seulement ses rubriques (décision du 2026-12-14) ; le reste se fait dans l'espace personnel.
   const entrees: Entree[] = r.estConsultant
     ? [
         { icone: LayoutDashboard, cle: 'espaceConsultant', vers: ROUTES.espaceConsultant.root },
         { icone: Megaphone, cle: 'mesPublications', vers: ROUTES.mesPublications },
-        { icone: Handshake, cle: 'mesConsultations', vers: ROUTES.mesConsultations },
-        { icone: FileText, cle: 'mesCandidatures', vers: ROUTES.candidatures },
-        { icone: Heart, cle: 'favoris', vers: ROUTES.favorites },
         { icone: Bell, cle: 'notifications', vers: ROUTES.notifications },
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
       ]
@@ -134,7 +122,6 @@ export function MenuCompte() {
     ? [
         { icone: Building2, cle: r.centre ? 'profilCentre' : 'profilEtablissement', vers: ROUTES.pro.profile() },
         { icone: ChartColumn, cle: 'statistiques', vers: ROUTES.pro.statistics },
-        { icone: Heart, cle: 'favoris', vers: ROUTES.pro.favoris },
         { icone: Handshake, cle: 'consultations', vers: ROUTES.pro.consultations },
         { icone: SlidersVertical, cle: 'parametres', vers: ROUTES.pro.settings() },
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
@@ -190,59 +177,8 @@ export function MenuCompte() {
           <DropdownMenuSeparator className="mx-1 mt-0 mb-1.5" />
           {(mesEspaces.length > 0 || libres.length > 0) && (
             <>
-              {/* Mes espaces : on passe de l'un à l'autre en un clic (repris de yibolo-client, décision du 2026-12-14). */}
-              {mesEspaces.length > 0 && (
-                <DropdownMenuGroup aria-label={t('espaces.titre')}>
-                  <DropdownMenuLabel className="px-3 pt-1 pb-1 text-legende font-bold tracking-wide text-muted-foreground uppercase">{t('espaces.titre')}</DropdownMenuLabel>
-                  {mesEspaces.map((c) => {
-                    const actif = c.id === account?.id
-                    const suspendu = suspendus.includes(c)
-                    const resume = resumer(c)
-                    const n = actif || suspendu ? 0 : nonLues(c)
-                    return (
-                      <DropdownMenuItem
-                        key={c.id}
-                        aria-current={actif || undefined}
-                        aria-label={actif ? `${resume.nom} · ${t('espaces.actif')}` : suspendu ? `${resume.nom} · ${t('espaces.suspendu.type')}` : t('espaces.changer', { nom: resume.nom })}
-                        className={cn(entree, 'py-1.5', actif && 'bg-background')}
-                        onSelect={() => {
-                          if (suspendu) toast.warning(t('espaces.suspendu.message', { nom: resume.nom }))
-                          else if (!actif) demanderBascule({ cible: c === personne ? null : c })
-                        }}
-                      >
-                        <TuileEspace resume={resume} className={cn('size-8 text-xs', suspendu && 'opacity-50 grayscale')} />
-                        <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                          <span className={cn('truncate', suspendu && 'text-muted-foreground')}>{resume.nom}</span>
-                          {suspendu ? (
-                            <span className="flex items-center gap-1 truncate text-xs font-semibold text-destructive-hover">
-                              <Ban className="size-3!" aria-hidden />
-                              {t('espaces.suspendu.type')}
-                            </span>
-                          ) : (
-                            <span className="truncate text-xs font-medium text-muted-foreground">{resume.type}</span>
-                          )}
-                        </span>
-                        {n > 0 && (
-                          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-legende font-extrabold text-white" title={t('espaces.nonLues', { count: n })}>
-                            {n}
-                            <span className="sr-only">{t('espaces.nonLues', { count: n })}</span>
-                          </span>
-                        )}
-                        {actif && <Check className="text-primary" aria-hidden />}
-                      </DropdownMenuItem>
-                    )
-                  })}
-                </DropdownMenuGroup>
-              )}
-              {libres.length > 0 && (
-                <DropdownMenuItem className={entree} onSelect={() => setCreation(true)}>
-                  <Plus className="text-muted-foreground" aria-hidden />
-                  <span className="flex flex-1 flex-col leading-tight">
-                    {t('espaces.creer')}
-                    <span className="text-xs font-medium text-muted-foreground">{libres.map((g) => t(`espaces.genres.${g}`)).join(' · ')}</span>
-                  </span>
-                </DropdownMenuItem>
-              )}
+              {/* Mes espaces : on passe de l'un à l'autre (comme yibolo-client, décision du 2026-12-14). */}
+              <ListeMesEspaces onCreer={() => setCreation(true)} />
               <DropdownMenuSeparator className="mx-1 my-1.5" />
             </>
           )}
@@ -267,7 +203,7 @@ export function MenuCompte() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      {libres.length > 0 && <FenetreCreerEspace ouverte={creation} onFermer={() => setCreation(false)} genres={libres} />}
+      <CreationEspace ouverte={creation} onFermer={() => setCreation(false)} />
     </>
   )
 }

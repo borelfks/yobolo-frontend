@@ -21,7 +21,7 @@ import { ROUTES, accueilDuCompte } from '@/shared/utils/routes'
 import { horodatage } from '@/shared/utils/dates'
 import type { Compte } from '@/shared/types'
 import { decrireAppareil } from '@/shared/utils/appareil'
-import { estEspace, estSuspendu } from '@/modules/compte/auth/espaces'
+import { accueilEspace, estEspace, estSuspendu } from '@/modules/compte/auth/espaces'
 
 /** L'instant présent, en texte ISO (appelé hors du rendu). */
 const maintenant = () => new Date().toISOString()
@@ -108,7 +108,10 @@ export function Connexion() {
     await data.create('activiteSecurite', { compteId: compte.id, evenement: 'connexion', le: maintenant(), appareil: decrireAppareil(), ok: true }, 'activite')
     toast.success(t('connexion.welcome', { name: compte.prenom ?? compte.name }))
     // Une redirection (la page de connexion quitte l'historique) : la page d'un autre espace ramène alors à l'espace actif sans rien demander, comme yibolo-client.
-    navigate({ href: retourDemande() ?? accueilDuCompte(compte), replace: true })
+    // Sans page demandée : la première page de l'espace où elle était (son tableau de bord), sinon l'accueil.
+    const suspensions = await data.list('statutsComptes')
+    const espace = comptes.find((c) => c.id === compte.espaceActif && estEspace(c) && !estSuspendu(c, suspensions))
+    navigate({ href: retourDemande() ?? (espace ? accueilEspace(espace) : accueilDuCompte(compte)), replace: true })
   }
 
   const codeBon = async () => {

@@ -4,7 +4,7 @@ import { data, useCollectionWhenReady, useDataReady } from '@/data'
 import type { Compte } from '@/shared/types'
 import { useEtablissement, useFormationsOf } from '@/data/hooks'
 import { accueilDuCompte, ROUTES } from '@/shared/utils/routes'
-import { espacesDe, estSuspendu, organisationDe, personneDuCompte } from '@/modules/compte/auth/espaces'
+import { accueilEspace, espacesDe, estEspace, estSuspendu, organisationDe, personneDuCompte } from '@/modules/compte/auth/espaces'
 
 type SessionValue = {
   /**
@@ -31,7 +31,8 @@ type SessionValue = {
 
 const SessionContext = createContext<SessionValue | null>(null)
 
-const avecAccueil = (c: Compte | null): Compte | null => (c ? { ...c, home: accueilDuCompte(c) } : null)
+// La première page : le tableau de bord d'un espace, l'accueil connecté d'une personne, l'administration pour l'équipe YIBOLO.
+const avecAccueil = (c: Compte | null): Compte | null => (c ? { ...c, home: estEspace(c) ? accueilEspace(c) : accueilDuCompte(c) } : null)
 
 /**
  * La session garde seulement l'identifiant de la personne (clé `yibolo:compte`) ; le compte est lu dans la base.

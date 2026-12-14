@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Navigate, useRouterState } from '@tanstack/react-router'
+import { Navigate } from '@tanstack/react-router'
 import { Heart, Scale } from 'lucide-react'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { AstuceFavoris, LigneFavori } from '@/modules/compte/favoris/components/LigneFavori'
@@ -17,30 +17,18 @@ import { ROUTES } from '@/shared/utils/routes'
 /**
  * « Mes favoris » (canevas : 1. Tous les favoris, 2. Formations,
  * 3. Établissements, 4. Publications) : le filtre est dans l'adresse
- * (`/favoris?type=formations`). Pour une personne physique, un consultant ou
- * une école (offres d'emploi gardées, décision du 2026-12-04).
+ * (`/favoris?type=formations`). Ceux de la personne, dans son espace personnel.
  */
 export function Favoris() {
   const { account } = useSession()
-  const recherche = useRouterState({ select: (s) => s.location.searchStr })
   if (!account) return <Navigate to={ROUTES.signIn} replace />
-  // Une école lit ses favoris dans son espace pro (FavorisEspacePro) : elle y est menée, avec son filtre.
-  if (account.ecoleId) return <Navigate to={`${ROUTES.pro.favoris}${recherche}`} replace />
-  // Les autres comptes (entreprise) retournent à l'accueil.
-  if (account.role !== 'utilisateur' && account.role !== 'consultant') return <Navigate to={ROUTES.accueil} replace />
+  // Les favoris sont ceux de la personne, dans son espace personnel (un espace de travail n'en garde pas, décision du 2026-12-14).
+  if (account.role !== 'utilisateur') return <Navigate to={account.home} replace />
   return (
     <CadreMonCompte page="favoris">
       <ListeAvecChargement />
     </CadreMonCompte>
   )
-}
-
-/**
- * « Mes favoris » d'une école, rubrique de son espace pro (`/pro/ecole/favoris`,
- * avec le menu de l'espace) : ses offres d'emploi gardées et ses publications.
- */
-export function FavorisEspacePro() {
-  return <ListeAvecChargement />
 }
 
 /** La liste, avec son squelette pendant le chargement. */
@@ -60,12 +48,9 @@ function ListeAvecChargement() {
 
 function ListeFavoris() {
   const { t } = useTranslation('favorites')
-  const { account } = useSession()
-  // Une école ne garde que des offres d'emploi (et ses publications enregistrées).
-  const ecole = !!account?.ecoleId
-  const filtres = ecole ? FILTRES_FAVORIS.filter((f) => f !== 'consultants' && f !== 'formations' && f !== 'etablissements') : FILTRES_FAVORIS
-  // Les filtres restent dans l'adresse de la page (l'espace pro pour une école).
-  const adresse = ecole ? ROUTES.pro.favoris : ROUTES.favorites
+  const filtres = FILTRES_FAVORIS
+  // Les filtres restent dans l'adresse de la page.
+  const adresse = ROUTES.favorites
   const [parametres] = useParametresRecherche()
   const filtre: FiltreFavoris = filtres.find((f) => f === parametres.get('type')) ?? 'tous'
   const { lignes, nombre, toutSupprimer } = useFavorisAffiches()
@@ -77,7 +62,7 @@ function ListeFavoris() {
     <CarteCompte>
       <EnTeteCompte
         titre={t('titre')}
-        texte={ecole ? t('texteEcole') : t('texte')}
+        texte={t('texte')}
         action={
           lignes.length > 0 && (
             <Button variant="link" className="text-destructive" onClick={() => void toutSupprimer()}>
@@ -112,16 +97,16 @@ function ListeFavoris() {
         <EmptyState
           icone={Heart}
           titre={t('vide.titre')}
-          texte={ecole ? t('vide.texteEcole') : t('vide.texte')}
+          texte={t('vide.texte')}
           action={
             <Button asChild>
-              <Lien to={ecole ? ROUTES.emploi : ROUTES.schools}>{ecole ? t('vide.voirOffres') : t('vide.explorer')}</Lien>
+              <Lien to={ROUTES.schools}>{t('vide.explorer')}</Lien>
             </Button>
           }
           className="rounded-none border-x-0 border-b-0 bg-transparent px-4 py-8"
         />
       )}
-      <AstuceFavoris ecole={ecole} />
+      <AstuceFavoris />
     </CarteCompte>
   )
 }

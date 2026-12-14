@@ -32,7 +32,8 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     { cle: 'notifications', vers: ROUTES.notifications },
     { cle: 'parametres', vers: ROUTES.parametres() },
   ]
-  // Un consultant : ses publications, ses consultations (comme client), ses candidatures, ses favoris et ses notifications.
+  // Dans l'espace consultant : ses publications et ses notifications ; le reste (consultations comme client,
+  // candidatures, favoris) se fait dans l'espace personnel (décision du 2026-12-14).
   const consultant = account.role === 'consultant'
   // Un consultant : son titre professionnel (comme sur l'accueil)
   const role = consultant ? account.titre || t('roleConsultant') : t('role')
@@ -40,7 +41,7 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     <CadreCompte
       compte={{ nom: account.name, photo: account.avatar || undefined, role: account.ville ? `${role} · ${account.ville}` : role }}
       titreMenu={t('menu')}
-      liens={(consultant ? liens.filter((l) => l.cle === 'publications' || l.cle === 'consultations' || l.cle === 'candidatures' || l.cle === 'favoris' || l.cle === 'notifications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
+      liens={(consultant ? liens.filter((l) => l.cle === 'publications' || l.cle === 'notifications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
       sortie={{
         libelle: t('deconnexion'),
         onClick: () => {

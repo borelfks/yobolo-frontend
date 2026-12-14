@@ -36,7 +36,6 @@ export const PermisDetail = page(() => import('@/modules/ecole/auto-ecoles/pages
 
 /* Compte de la personne physique */
 export const Favoris = page(() => import('@/modules/compte/favoris/pages/Favoris'), 'Favoris')
-export const FavorisEspacePro = page(() => import('@/modules/compte/favoris/pages/Favoris'), 'FavorisEspacePro')
 export const Consultants = page(() => import('@/modules/consultation/consultants/pages/Consultants'), 'Consultants')
 export const FicheConsultant = page(() => import('@/modules/consultation/consultants/pages/FicheConsultant'), 'FicheConsultant')
 export const Comparer = page(() => import('@/modules/consultation/consultants/pages/Comparer'), 'Comparer')

@@ -56,19 +56,16 @@ Un **type d'école** à part entière (`Centre linguistique`, adresse `/ecoles/c
 | Formations (Gérer, Créer) | **Permis & tarifs** |
 | Contenus et informations (Actualités, Documents, FAQ) | **Planning** |
 | Statistiques | Statistiques |
-| **Mes favoris** (après Statistiques) | **Mes favoris** |
 | Paramètres | Paramètres |
 
 - **Tableau de bord** léger : chiffres clés, « À faire », complétude, informations à gérer, actions rapides ; les statistiques détaillées sont dans **Statistiques** (plus de « Derniers avis reçus » ni « Vues de votre page » au tableau de bord, le lien « Voir les statistiques » reste).
 - **Profil** : Informations générales (nom, type, **année de création en liste**, présentation, points forts) · Coordonnées (deux téléphones, WhatsApp, e-mail, site web ; **position sur la carte** : « Utiliser ma position actuelle » ou un lien Google Maps complet ; sans site web : fenêtre « Vous n’avez pas encore de site web ? » qui propose que YIBOLO le crée) · Agrément & documents (accords de création et d'ouverture **sur la même page**, chacun avec son document ; NIU ; plus de « Autres documents officiels ») · Médias (logo, bannière, **photo ou vidéo de présentation**, galerie avec titre en liste).
 - **Contenus** : Actualités (premier onglet ; texte et date limite sur l'actualité) · Documents à télécharger (**liste de contrôle** des documents attendus : Brochure, Dossier de candidature, Pièces à fournir, Règlement intérieur, Calendrier académique, puis « Autres documents ») · FAQ. Plus d'écran « Présentation de l'établissement ».
 - **Statistiques** : période (7 jours, 30 jours, 6 mois), vues, provenance, téléchargements, formations (ou permis) les plus consultées, dernières activités, export PDF (impression du contenu seul).
-- **Mes favoris** (`/pro/ecole/favoris`) : les **offres d'emploi** gardées seulement (filtres Tous · Offres · Publications) ; une école ne garde ni établissement, ni formation, ni auto-école, ni permis.
 - **Paramètres** : Compte · Sécurité (vrai mot de passe, **double authentification désactivée par défaut**, sessions, activité) · Notifications (la liste et les réglages **SMS / E-mail** : Avis reçus, Réponses de l'assistance) · Préférences (visibilité des contacts, de l'adresse, des avis ; plus de « Publication des contenus ») · Utilisateurs (inviter, rôle, activer, retirer) · À propos.
 - Sur téléphone, le menu s'ouvre en tiroir ; le menu reste visible au défilement sur ordinateur.
 
 ## Compte école et navigation
-- Une école arrive sur l'**accueil connecté** ; « École » de la barre du haut ouvre **son espace pro** ; les **listes** d'écoles la renvoient à son espace (`GardeListing`), les fiches restent ouvertes.
-- « Emploi » : la liste et les fiches des offres, en lecture (voir [emploi.md](emploi.md)).
-- Menu du compte : « Voir ma page publique », Profil de l'établissement, Statistiques, Mes favoris, Paramètres, Aide et contact, Se déconnecter. Pas de bouton « Espace pro » en plus.
+- L'espace de l'école est un **espace de travail fermé** (décision du 2026-12-14) : on y arrive sur le tableau de bord ; la barre du haut n'a plus d'univers (le nom de l'école ouvre « Mes espaces ») ; elle n'ouvre que l'aperçu de sa page publique et la Consultation (« Trouver un consultant ») ; le fil, les annuaires et l'Emploi se lisent dans l'espace personnel. Plus de « Mes favoris ».
+- Menu du compte : « Voir ma page publique », Profil de l'établissement, Statistiques, Consultations, Paramètres, Aide et contact, Se déconnecter. Pas de bouton « Espace pro » en plus.
 - `/notifications` et la cloche mènent une école à Paramètres › Notifications de son espace.

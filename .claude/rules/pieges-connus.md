@@ -6,7 +6,7 @@ Chaque ligne est un défaut qui a vraiment eu lieu sur ce projet. Le relire avan
 | Piège | Ce qui s'est passé | La règle |
 |---|---|---|
 | React Compiler + react-hook-form | `form.formState.errors` lu sur l'objet entier : les erreurs ne s'affichaient pas (2026-11-24) | toujours **déstructurer** `useForm` à l'appel |
-| `<Navigate>` selon l'adresse courante | la page « Mes favoris » d'une école renvoyait vers `/pro/ecole/favoris` dès que l'adresse changeait : **plus aucun clic ne quittait la page** (2026-12-04) | un renvoi se fait **une fois**, dans la route d'origine ; une page servie à deux adresses = deux composants (`Favoris` et `FavorisEspacePro`) ; jamais de `Navigate` qui compare `pathname` dans un composant qui reste monté |
+| `<Navigate>` selon l'adresse courante | la page « Mes favoris » d'une école (retirée le 2026-12-14) renvoyait vers `/pro/ecole/favoris` dès que l'adresse changeait : **plus aucun clic ne quittait la page** (2026-12-04) | un renvoi se fait **une fois**, dans la route d'origine ; une page servie à deux adresses = deux composants (`Favoris` et `FavorisEspacePro`) ; jamais de `Navigate` qui compare `pathname` dans un composant qui reste monté |
 | `Navigate href` | erreur de type | `Navigate to={…}` |
 | Quitter sans enregistrer | la fenêtre s'ouvrait juste après un enregistrement réussi | après l'enregistrement, `navigate({ …, ignoreBlocker: true })` |
 | « Voir » dans une liste de l'admin | l'onglet de la liste restait dans l'adresse : « Page introuvable » au premier clic (2026-12-02) | construire l'adresse de la fiche avec `ROUTES`, sans reprendre l'adresse courante |

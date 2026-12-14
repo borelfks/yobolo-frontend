@@ -182,6 +182,8 @@
       "consultant": "Consultant",
       "ecole": "École",
       "entreprise": "Entreprise"
-    }
+    },
+    "selecteur": "Espace actif : {{nom}}. Changer d’espace",
+    "barre": "Espace de travail"
   }
 }

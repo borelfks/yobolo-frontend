@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { estEspace } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ChoixLangue } from '@/shared/blocs/ChoixLangue'
 import { MarqueYibolo } from '@/shared/blocs/Marque'
@@ -8,6 +10,7 @@ import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
 import { ClocheNotifications, MenuCompte } from './AccountMenu'
+import { SelecteurEspace } from './espaces/MesEspaces'
 import { publicNav, type PublicNavItem } from './navConfig'
 import { RechercheEntete, RechercheEnteteMobile } from './RechercheEntete'
 
@@ -72,6 +75,8 @@ export function Entete() {
       <MarqueYibolo devise={t('accueil.entete.devise')} />
     </Lien>
   )
+  // Dans un espace de travail (école, entreprise, consultant) : la barre de l'espace (décision du 2026-12-14).
+  if (account && estEspace(account)) return <EnteteEspace logo={logo} />
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-card text-foreground shadow-bar">
       {/* Ordinateur */}
@@ -126,6 +131,34 @@ export function Entete() {
           <Univers key={u.labelKey} item={u} mobile />
         ))}
       </nav>
+    </header>
+  )
+}
+
+/**
+ * La barre du haut d'un espace de travail (école, entreprise, consultant) :
+ * le logo (vers son tableau de bord), le nom de l'espace qui ouvre « Mes
+ * espaces », la langue, la cloche et le compte. Pas d'univers ni de
+ * recherche : on agit au nom de l'espace, tout le reste se fait dans
+ * l'espace personnel (décision du 2026-12-14).
+ */
+function EnteteEspace({ logo }: { logo: ReactNode }) {
+  const { t } = useTranslation('layout')
+  return (
+    <header className="sticky top-0 z-30 border-b border-border bg-card text-foreground shadow-bar">
+      <div className="mx-auto flex h-14 max-w-bar items-center gap-2 pr-2 pl-3.5 lg:h-[68px] lg:gap-4 lg:px-5">
+        <nav aria-label={t('espaces.barre')} className="flex min-w-0 flex-1 items-center gap-2 lg:gap-3.5">
+          {logo}
+          <span aria-hidden className="h-8 w-px shrink-0 bg-border max-sm:hidden" />
+          <SelecteurEspace />
+        </nav>
+        <div className="flex items-center justify-end gap-1 lg:gap-1.5">
+          <ChoixLangue className="max-lg:hidden" />
+          <ChoixLangue compact className="lg:hidden" />
+          <ClocheNotifications />
+          <MenuCompte />
+        </div>
+      </div>
     </header>
   )
 }

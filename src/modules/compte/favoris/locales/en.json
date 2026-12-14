@@ -60,16 +60,12 @@
   "vide": {
     "titre": "No favourites yet",
     "texte": "Explore schools and add the ones you are interested in.",
-    "explorer": "Explore schools",
-    "texteEcole": "Browse the job offers and save the ones you are interested in.",
-    "voirOffres": "See the job offers"
+    "explorer": "Explore schools"
   },
   "astuce": {
     "titre": "Tip",
-    "texte": "Add programmes, institutions and job offers to your favourites to find them easily.",
-    "texteEcole": "Add job offers to your favourites to find them easily."
+    "texte": "Add programmes, institutions and job offers to your favourites to find them easily."
   },
-  "texteEcole": "Find here the job offers and posts you have saved.",
   "comparer_one": "Compare my consultants ({{count}})",
   "comparer_other": "Compare my consultants ({{count}})"
 }

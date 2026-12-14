@@ -1,0 +1,46 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useLocation, useNavigate, useRouter } from '@tanstack/react-router'
+import { accueilEspace, estEspace, genreEspace, type GenreEspace } from '@/modules/compte/auth/espaces'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { PageSpinner } from '@/shared/blocs/Chargement'
+import { chargementSansClic, derniereAction } from './historique'
+import { useBasculeEspace } from './useEspaces'
+
+/**
+ * Une page de l'espace personnel (le fil, École, Consultation, Emploi, les
+ * favoris…) : un espace de travail n'y entre pas (décision du 2026-12-14),
+ * sauf ceux qu'elle accepte (`espaces` : l'aperçu de sa fiche pour une école,
+ * la Consultation pour un client…). Comme entre deux espaces : après un clic
+ * ou une adresse tapée, « Passer à <la personne> ? » ; après un retour
+ * arrière, un rechargement ou une redirection, le tableau de bord de l'espace.
+ */
+export function GardePersonnel({ espaces, children }: { espaces: readonly GenreEspace[]; children: ReactNode }) {
+  const { account, pret, compteId } = useSession()
+  const { pathname, searchStr } = useLocation()
+  const navigate = useNavigate()
+  const router = useRouter()
+  const { demanderBascule, enCours } = useBasculeEspace()
+  const demandee = useRef<string | null>(null)
+  // La page où la garde est née : pendant un départ, l'adresse change avant qu'elle disparaisse, elle n'agit plus.
+  const [premiere] = useState(pathname)
+  const ici = premiere === pathname
+  const attente = Boolean(compteId) && !pret
+  const permis = !account || !estEspace(account) || espaces.includes(genreEspace(account))
+  const adresse = pathname + searchStr
+
+  useEffect(() => {
+    if (permis) {
+      demandee.current = null
+      return
+    }
+    if (!account || attente || !ici || enCours || demandee.current === adresse) return
+    const versActif = () => void navigate({ href: accueilEspace(account), replace: true })
+    const initial = derniereAction() === null
+    const sansClic = initial ? chargementSansClic() : derniereAction() !== 'PUSH'
+    if (sansClic) return versActif()
+    demandee.current = adresse
+    demanderBascule({ cible: null, vers: adresse, onAnnuler: initial ? versActif : () => router.history.back() })
+  }, [permis, account, attente, ici, enCours, adresse, navigate, router, demanderBascule])
+
+  return permis ? children : <PageSpinner />
+}

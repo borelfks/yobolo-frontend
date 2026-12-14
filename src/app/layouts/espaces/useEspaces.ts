@@ -1,7 +1,8 @@
 import { createContext, use } from 'react'
 import { useTranslation } from 'react-i18next'
 import { POUR_TOUS, useCollectionWhenReady } from '@/data'
-import { estEspace, genreEspace } from '@/modules/compte/auth/espaces'
+import { estEspace, genreEspace, genresLibres } from '@/modules/compte/auth/espaces'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import type { Compte } from '@/shared/types'
 
 /*
@@ -83,4 +84,19 @@ export function useNonLuesDe() {
     if (c.ecoleId) return pro.filter((n) => (!n.etablissementId || n.etablissementId === c.ecoleId) && !n.lu).length
     return perso.filter((n) => (n.compteId === c.id || n.compteId === POUR_TOUS) && n.type !== 'preRegistration' && n.type !== 'session' && !n.lu).length
   }
+}
+
+/**
+ * « Mes espaces » de la personne connectée : elle, ses espaces et ses espaces
+ * suspendus (grisés) ; les types qu'elle peut encore créer ; et s'il y a des
+ * non lues ailleurs que dans l'espace actif. Rien pour l'équipe YIBOLO.
+ */
+export function useMesEspaces() {
+  const { personne, espaces, suspendus, account } = useSession()
+  const nonLues = useNonLuesDe()
+  const estPersonne = personne?.role === 'utilisateur'
+  const mesEspaces = estPersonne ? [personne, ...espaces, ...suspendus] : []
+  const libres = estPersonne ? genresLibres(personne, [...espaces, ...suspendus]) : []
+  const ailleurs = mesEspaces.some((c) => c.id !== account?.id && !suspendus.includes(c) && nonLues(c) > 0)
+  return { mesEspaces, libres, ailleurs }
 }

@@ -30,7 +30,7 @@ Code : `InfosConsultant` (Infos et Activité, un seul formulaire gardé d'une é
 | École | comme une personne : listes, fiches, formations, **avis** (voulu), favoris |
 | Emploi | « Emploi » ouvert ; offres, « Mon espace emploi » (sans profil professionnel) ; **Postuler sans profil professionnel** (« ✓ Consultant vérifié par YIBOLO » s'il l'est ; l'entreprise voit « Profil vérifié » et son titre, mention qui suit sa vérification : `useCandidatureVerifiee`) ; Mes candidatures ; `/profil-professionnel` le mène aux offres |
 | Favoris | « Mes favoris » comme une personne (`/favoris`) |
-| Menu du compte | Mes publications · Mes candidatures · Mes favoris · Notifications · Aide et contact · Se déconnecter |
+| Menu du compte (espace consultant) | Mon espace consultant · Mes publications · Notifications · Aide et contact · Se déconnecter ; depuis le 2026-12-14, l'École, l'Emploi (postuler), les favoris et ses consultations comme client se font dans son **espace personnel** |
 | Consultation | « Consultation » ouvert : la liste des consultants et des formations, les pages publiques ; **son espace** (`/pro/consultant`, menu du compte « Mon espace consultant ») |
 
 ## Publications (seuls les consultants vérifiés publient ; dans l'application le 2026-12-08)

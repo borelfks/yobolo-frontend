@@ -74,7 +74,7 @@ Mots anglais : glossaire de [.claude/rules/traduction.md](../.claude/rules/tradu
 - Mot de passe des comptes de départ : `yibolo2026`. Connexion par e-mail ou téléphone, vérifiée dans la base (mot de passe haché).
 - **Une personne, plusieurs espaces** (décision du 2026-12-14) : tout le monde crée un compte de personne ; « Créer un espace » (menu du compte) : Devenir consultant, Créer une école, Créer une entreprise ; un espace de chaque type ; « Mes espaces » (menu du compte) passe de l'un à l'autre après confirmation (« Passer à … ? »), sans se déconnecter, comme dans yibolo-client ; on agit au nom de l'espace actif. Les comptes de démo des écoles, entreprises et consultants ouvrent la personne qui possède l'espace (Thierry Mbida pour l'IPC, Paul Ndzana pour SCD…), dans cet espace. Une école ou une entreprise invite des personnes inscrites sur YIBOLO (Paramètres › Utilisateurs).
 - **Pages ouvertes aux visiteurs** : la landing, « Aide et contact », « Conditions générales », la connexion, l'inscription, le mot de passe oublié, la page introuvable. Tout le reste mène à `/connexion?retour=…`, puis à la page demandée. Un visiteur garde l'en-tête et le pied de page de la landing.
-- Un compte école ne voit pas les **listes** d'écoles (« École » ouvre son espace pro) ; les fiches restent ouvertes. Un administrateur sur une page du site va à `/admin` ; un autre compte sur `/admin` voit « Accès refusé ». Une personne suspendue ne se connecte plus ; un espace suspendu reste dans « Mes espaces », grisé (« Suspendu par YIBOLO »), et on n'y entre plus.
+- **Un espace de travail fermé** (2026-12-14) : dans une école, une entreprise ou un espace consultant, la barre du haut n'a plus d'univers ni de recherche (le nom de l'espace ouvre « Mes espaces ») ; les pages de l'espace personnel proposent « Passer à … ? », sauf l'aperçu de sa page publique, la Consultation pour une école ou une entreprise (cliente), la salle, l'aide et les conditions. Un administrateur sur une page du site va à `/admin` ; un autre compte sur `/admin` voit « Accès refusé ». Une personne suspendue ne se connecte plus ; un espace suspendu reste dans « Mes espaces », grisé (« Suspendu par YIBOLO »), et on n'y entre plus.
 - **Barre du haut** : logo, recherche, univers Accueil · École · Consultation (« Bientôt ») · Emploi (ouvert à la personne, à l'école en lecture et à l'entreprise, qui y trouve son espace), langue, cloche, menu du compte.
 - **Menu du compte** : en tête, « Mes espaces » (si la personne en a) et « Créer un espace » ; puis, personne : « Voir mon profil », Profil professionnel · Mes candidatures · Mes favoris · Paramètres · Aide et contact · Se déconnecter ; école : « Voir ma page publique », Profil de l'établissement · Statistiques · Mes favoris · Paramètres · Aide et contact · Se déconnecter ; entreprise : Mon espace entreprise · Offres d'emploi · Candidatures · Aide et contact · Se déconnecter.
 
@@ -182,10 +182,9 @@ Un seul espace pour les IPES, CFP, Autres et auto-écoles, menu adapté au type.
 | **Permis & tarifs** (auto-école) | `/pro/ecole/permis` | permis proposés, prix de chacun, ce que comprend le tarif |
 | **Planning** (auto-école) | `/pro/ecole/planning` | sessions : permis, date, jours, horaires, durée, places |
 | **Statistiques** | `/pro/ecole/statistiques` | période, vues, provenance, téléchargements, formations (ou permis) les plus consultées, activités, export PDF ; tout est mesuré |
-| **Mes favoris** | `/pro/ecole/favoris` | les offres d'emploi gardées (Tous · Offres · Publications) |
 | **Paramètres** | `/pro/ecole/parametres/:onglet?` | Compte · Sécurité (`securite` : mot de passe, double authentification, sessions, activité) · Notifications (la liste et les réglages SMS / E-mail) · Préférences (visibilité des contacts, de l'adresse, des avis) · Utilisateurs (`utilisateurs`, « Inviter un utilisateur ») · À propos (`a-propos`) |
 
-Une école ne garde en favori **que des offres d'emploi** (pas d'établissements, de formations, d'auto-écoles ni de permis).
+Une école ne garde **pas de favoris** (espace de travail, 2026-12-14) : c'est la personne qui garde, dans son espace personnel.
 
 ---
 
