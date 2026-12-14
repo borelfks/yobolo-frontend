@@ -173,6 +173,10 @@
       "texte": "Cette page appartient à l’espace de {{nom}}. Vous agirez en son nom jusqu’à ce que vous changiez d’espace depuis le menu de votre compte.",
       "rester": "Rester ici",
       "passer": "Changer d’espace"
+    },
+    "suspendu": {
+      "type": "Suspendu par YIBOLO",
+      "message": "{{nom}} est suspendu par YIBOLO : vous ne pouvez plus y entrer. Écrivez-nous depuis « Aide et contact »."
     }
   }
 }

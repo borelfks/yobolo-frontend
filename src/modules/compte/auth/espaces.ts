@@ -35,16 +35,17 @@ export const estSuspendu = (c: Compte, statuts: StatutDeCompte[]) => statuts.som
 /**
  * Les espaces où une personne entre : ceux qu'elle a créés, puis ceux où une
  * école ou une entreprise l'a invitée (Paramètres › Utilisateurs, invitation
- * non désactivée). Un espace suspendu par YIBOLO n'est plus proposé.
+ * non désactivée). Un espace suspendu par YIBOLO y reste (« Suspendu par
+ * YIBOLO ») : la session le met à part (`suspendus`), on n'y entre plus.
  */
-export function espacesDe(personne: Compte | null, comptes: Compte[], invitations: UtilisateurPro[], statuts: StatutDeCompte[]): Compte[] {
+export function espacesDe(personne: Compte | null, comptes: Compte[], invitations: UtilisateurPro[]): Compte[] {
   if (!personne || personne.role !== 'utilisateur') return []
   const siens = comptes.filter((c) => c.proprietaireId === personne.id && estEspace(c))
   const invites = invitations
     .filter((u) => u.compteId === personne.id && u.statut !== 'Inactif')
     .map((u) => comptes.find((c) => estEspace(c) && organisationDe(c) === u.etablissementId))
     .filter((c): c is Compte => !!c && !siens.includes(c))
-  return [...siens, ...invites].filter((c) => !estSuspendu(c, statuts))
+  return [...siens, ...invites]
 }
 
 /** La personne derrière un ancien identifiant gardé dans le navigateur (celui d'un espace, avant le 2026-12-14). */

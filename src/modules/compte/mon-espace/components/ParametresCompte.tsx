@@ -255,7 +255,7 @@ export function ChoixLangueCompte() {
  */
 export function SuppressionCompte() {
   const { t } = useTranslation('espace')
-  const { account, signOut, espaces } = useSession()
+  const { account, signOut, espaces, suspendus } = useSession()
   const navigate = useNavigate()
   const [confirmation, setConfirmation] = useState(false)
   const schema = useMemo(() => z.object({ motDePasse: z.string().min(1, t('parametres.suppression.erreurs.vide')) }), [t])
@@ -264,7 +264,7 @@ export function SuppressionCompte() {
     if (!account) return
     if (!(await verifierMotDePasse(account.motDePasse, motDePasse))) return setError('motDePasse', { message: t('parametres.suppression.faux') })
     // Un espace créé par la personne (école, entreprise, consultant) ne reste pas sans elle.
-    if (espaces.some((e) => e.proprietaireId === account.id)) return setError('motDePasse', { message: t('parametres.suppression.espaces') })
+    if ([...espaces, ...suspendus].some((e) => e.proprietaireId === account.id)) return setError('motDePasse', { message: t('parametres.suppression.espaces') })
     try {
       for (const n of await data.list('notificationsCompte')) if (n.compteId === account.id) await data.remove('notificationsCompte', n.id)
       signOut()

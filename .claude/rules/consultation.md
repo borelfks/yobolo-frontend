@@ -21,7 +21,7 @@ Code : `InfosConsultant` (Infos et Activité, un seul formulaire gardé d'une é
 ## Vérification par YIBOLO
 - Le consultant arrive « En attente » : dans « À traiter » de la Vue d'ensemble et sur le compteur « Utilisateurs ». Fiche de l'admin : Informations (tout ce qu'il a saisi), **Documents** (Valider, ou Refuser avec un motif), Publications, **Candidatures**, Historique.
 - Validé : il est prévenu (notification), il entre dans « Experts » sur l'accueil (son titre sous son nom), ses candidatures portent « Profil vérifié ».
-- Suspendu : son espace consultant n'est plus proposé (la personne garde son espace personnel) ; il disparaît de « Experts » avec ses publications (`useExperts`).
+- Suspendu : son espace consultant reste grisé dans « Mes espaces » (« Suspendu par YIBOLO »), on n'y entre plus (la personne garde son espace personnel) ; il disparaît de « Experts » avec ses publications (`useExperts`).
 
 ## Sur le site (2026-12-08)
 | Où | Ce qu'il fait |

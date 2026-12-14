@@ -4,7 +4,7 @@ import { data, useCollectionWhenReady, useDataReady } from '@/data'
 import type { Compte } from '@/shared/types'
 import { useEtablissement, useFormationsOf } from '@/data/hooks'
 import { accueilDuCompte, ROUTES } from '@/shared/utils/routes'
-import { espacesDe, organisationDe, personneDuCompte } from '@/modules/compte/auth/espaces'
+import { espacesDe, estSuspendu, organisationDe, personneDuCompte } from '@/modules/compte/auth/espaces'
 
 type SessionValue = {
   /**
@@ -16,6 +16,8 @@ type SessionValue = {
   personne: Compte | null
   /** Les espaces où la personne entre (créés par elle ou où elle est invitée), sans son espace personnel. */
   espaces: Compte[]
+  /** Ses espaces suspendus par YIBOLO : montrés dans « Mes espaces », on n'y entre plus. */
+  suspendus: Compte[]
   /** Faux tant que la base n'est pas chargée : on ne sait pas encore qui est connecté. */
   pret: boolean
   /** L'identifiant gardé dans le navigateur, connu avant que la base soit prête (null : visiteur). */
@@ -48,13 +50,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     comptes.find((c) => c.id === compteId),
     comptes,
   ) ?? null
-  const espaces = espacesDe(personne, comptes, invitations, statuts)
+  const tous = espacesDe(personne, comptes, invitations)
+  const espaces = tous.filter((e) => !estSuspendu(e, statuts))
+  const suspendus = tous.filter((e) => estSuspendu(e, statuts))
   const actif = espaces.find((e) => e.id === personne?.espaceActif) ?? personne
   const value: SessionValue = {
     // Tous les comptes arrivent sur l'accueil connecté (une école ouvre son espace pro depuis le menu, décision du 2026-11-25) ; l'équipe YIBOLO, sur l'administration.
     account: avecAccueil(actif),
     personne,
     espaces,
+    suspendus,
     pret,
     compteId,
     signIn: (compte, retenir = true) => {

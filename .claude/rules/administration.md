@@ -38,7 +38,7 @@ Le porteur du projet veut que l'admin voie **toutes** les informations, document
 | Décision | Effet sur le site |
 |---|---|
 | Masquer un contenu (publication, avis, commentaire, actualité, document, média, formation, offre) | il disparaît pour tous (`moderations`, `useVisibles`) |
-| Suspendre un compte, un établissement, une auto-école | une **personne** suspendue ne se connecte plus (« Ce compte est suspendu par YIBOLO… ») ; un **espace** suspendu (école, entreprise, consultant) n'est plus proposé dans « Mes espaces » ; l'établissement disparaît des annuaires et de sa fiche ; un consultant disparaît de la colonne « Experts » avec ses publications (`statutsComptes`, `useExperts`) |
+| Suspendre un compte, un établissement, une auto-école | une **personne** suspendue ne se connecte plus (« Ce compte est suspendu par YIBOLO… ») ; un **espace** suspendu (école, entreprise, consultant) reste grisé dans « Mes espaces » de sa personne (« Suspendu par YIBOLO »), on n'y entre plus ; l'établissement disparaît des annuaires et de sa fiche ; un consultant disparaît de la colonne « Experts » avec ses publications (`statutsComptes`, `useExperts`) |
 | Valider / refuser une entreprise | elle publie (ou non) ses offres ; elle est prévenue |
 | Valider / refuser un consultant | il est montré (ou non) sur le site ; il est prévenu |
 | Valider / refuser un profil professionnel | il devient visible des entreprises (Talents) et ses candidatures portent « Profil vérifié » ; la personne est prévenue |

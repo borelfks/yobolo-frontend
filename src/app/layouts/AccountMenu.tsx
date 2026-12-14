@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Bell, Briefcase, Building2, ChartColumn, Check, ChevronDown, CircleHelp, FileText, Handshake, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, Plus, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
+import { toast } from 'sonner'
+import { Bell, Briefcase, Building2, ChartColumn, Check, ChevronDown, CircleHelp, Ban, FileText, Handshake, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, Plus, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
 import { useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
@@ -93,7 +94,7 @@ type Entree = { icone: LucideIcon; cle: 'espaceConsultant' | 'notifications' | '
  */
 export function MenuCompte() {
   const { t } = useTranslation('layout')
-  const { signOut, personne, espaces, account } = useSession()
+  const { signOut, personne, espaces, suspendus, account } = useSession()
   const navigate = useNavigate()
   const basculer = useBasculeEspace()
   const resumer = useResumeEspace()
@@ -101,7 +102,8 @@ export function MenuCompte() {
   const r = useResumeCompte()
   if (!r) return null
   // « Mes espaces » : la personne et ses espaces (une personne seulement ; l'équipe YIBOLO n'en a pas).
-  const mesEspaces = personne?.role === 'utilisateur' ? [personne, ...espaces] : []
+  // Un espace suspendu par YIBOLO reste dans la liste, grisé : on n'y entre plus, un message dit pourquoi.
+  const mesEspaces = personne?.role === 'utilisateur' ? [personne, ...espaces, ...suspendus] : []
   const entrees: Entree[] = r.estConsultant
     ? [
         { icone: LayoutDashboard, cle: 'espaceConsultant', vers: ROUTES.espaceConsultant.root },
@@ -180,22 +182,31 @@ export function MenuCompte() {
                 <DropdownMenuLabel className="px-3 pt-1 pb-1 text-legende font-bold tracking-wide text-muted-foreground uppercase">{t('espaces.titre')}</DropdownMenuLabel>
                 {mesEspaces.map((c) => {
                   const actif = c.id === account?.id
+                  const suspendu = suspendus.includes(c)
                   const resume = resumer(c)
-                  const n = actif ? 0 : nonLues(c)
+                  const n = actif || suspendu ? 0 : nonLues(c)
                   return (
                     <DropdownMenuItem
                       key={c.id}
                       aria-current={actif || undefined}
-                      aria-label={actif ? `${resume.nom} · ${t('espaces.actif')}` : t('espaces.changer', { nom: resume.nom })}
+                      aria-label={actif ? `${resume.nom} · ${t('espaces.actif')}` : suspendu ? `${resume.nom} · ${t('espaces.suspendu.type')}` : t('espaces.changer', { nom: resume.nom })}
                       className={cn(entree, 'py-1.5', actif && 'bg-background')}
                       onSelect={() => {
-                        if (!actif) void basculer(c === personne ? null : c)
+                        if (suspendu) toast.warning(t('espaces.suspendu.message', { nom: resume.nom }))
+                        else if (!actif) void basculer(c === personne ? null : c)
                       }}
                     >
-                      <TuileEspace resume={resume} className="size-8 text-xs" />
+                      <TuileEspace resume={resume} className={cn('size-8 text-xs', suspendu && 'opacity-50 grayscale')} />
                       <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                        <span className="truncate">{resume.nom}</span>
-                        <span className="truncate text-xs font-medium text-muted-foreground">{resume.type}</span>
+                        <span className={cn('truncate', suspendu && 'text-muted-foreground')}>{resume.nom}</span>
+                        {suspendu ? (
+                          <span className="flex items-center gap-1 truncate text-xs font-semibold text-destructive-hover">
+                            <Ban className="size-3!" aria-hidden />
+                            {t('espaces.suspendu.type')}
+                          </span>
+                        ) : (
+                          <span className="truncate text-xs font-medium text-muted-foreground">{resume.type}</span>
+                        )}
                       </span>
                       {n > 0 && (
                         <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-legende font-extrabold text-white" title={t('espaces.nonLues', { count: n })}>

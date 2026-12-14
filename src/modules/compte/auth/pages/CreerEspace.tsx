@@ -34,12 +34,13 @@ type ChampsEspace = Omit<Compte, 'id'>
  */
 export function CreerEspace() {
   const { t } = useTranslation('auth')
-  const { account, personne, espaces, changerEspace } = useSession()
+  const { account, personne, espaces, suspendus, changerEspace } = useSession()
   const navigate = useNavigate()
   const router = useRouter()
   const { arrondissements } = useDecoupage()
   const { type } = useParams({ strict: false }) as { type?: string }
-  const dejaConsultant = espaces.some((e) => e.role === 'consultant' && e.proprietaireId === personne?.id)
+  // Un seul espace consultant par personne, même suspendu.
+  const dejaConsultant = [...espaces, ...suspendus].some((e) => e.role === 'consultant' && e.proprietaireId === personne?.id)
   const genres = GENRES_ESPACE.filter((g) => g !== 'consultant' || !dejaConsultant)
   const demande = genres.find((g) => g === type)
   const [genre, setGenre] = useState<GenreEspace>(demande ?? genres[0]!)
