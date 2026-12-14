@@ -4,6 +4,7 @@ import { usePublicationsDuFil } from '@/modules/communaute/accueil/hooks/useFilD
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useFavorites } from '@/shared/hooks/useFavorites'
 import { ROUTES } from '@/shared/utils/routes'
+import { imageParDefaut, photoDePersonne } from '@/shared/utils/photos'
 
 /**
  * Le compte connecté, tel que la colonne de gauche de l'accueil le montre :
@@ -37,7 +38,8 @@ export function useMoi() {
     /** L'espace d'une organisation (école ou entreprise) : le raccourci de la colonne. */
     espace: estEntreprise ? ROUTES.entreprise.root : estEcole ? ROUTES.pro.root : undefined,
     nom: entreprise?.nom ?? account.name,
-    photo: account.avatar || ecole?.vignette || ecole?.image || entreprise?.logo || undefined,
+    // Sans photo ni logo : l'image par défaut (silhouette selon la civilité, école, entreprise).
+    photo: account.avatar || ecole?.vignette || ecole?.image || entreprise?.logo || (estEntreprise ? imageParDefaut('entreprise') : estEcole ? imageParDefaut('ecole') : photoDePersonne(undefined, account.civilite)),
     role: ville ? `${role} · ${ville}` : role,
     // Un consultant n'a pas encore de profil à ouvrir (Consultation, lot suivant).
     profil: estConsultant ? undefined : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? ROUTES.pro.profile() : ROUTES.profil,

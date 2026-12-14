@@ -13,9 +13,9 @@ import { CarteSection } from '@/shared/blocs/Cartes'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import type { Administrateur } from '@/shared/types'
-import { initials } from '@/shared/utils/format'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
 import { GrilleChamps, PiedParametres } from './Formulaire'
+import { imageParDefaut } from '@/shared/utils/photos'
 
 const schema = z.object({
   nom: z.string().trim().min(3, 'compte.erreurs.nom'),
@@ -86,13 +86,7 @@ export function OngletCompte({ moi }: { moi: Administrateur }) {
     <form onSubmit={enregistrer} noValidate className="flex flex-col gap-2 md:gap-4">
       <CarteSection id="mon-compte" titre={t('compte.titre')}>
         <div className="flex flex-wrap items-center gap-3.5 border-y border-border py-3">
-          {photo ? (
-            <img src={photo} alt={t('compte.photoDe', { nom: moi.nom })} className="size-[72px] flex-none rounded-full object-cover" />
-          ) : (
-            <span role="img" aria-label={t('compte.photoDe', { nom: moi.nom })} className="grid size-[72px] flex-none place-items-center rounded-full bg-primary text-2xl font-extrabold text-primary-foreground">
-              {initials(moi.nom)}
-            </span>
-          )}
+          <img src={photo || imageParDefaut('personne')} alt={t('compte.photoDe', { nom: moi.nom })} className="size-[72px] flex-none rounded-full object-cover" />
           <span className="flex flex-col items-start gap-1.5">
             <Button type="button" variant="secondary" size="sm" onClick={() => fichier.current?.click()}>
               {t('compte.changerPhoto')}

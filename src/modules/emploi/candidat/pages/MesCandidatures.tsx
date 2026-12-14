@@ -92,7 +92,7 @@ function ListeCandidatures() {
             return (
               <LigneCompte
                 key={c.id}
-                image={o && <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} className="size-full text-2xl" />}
+                image={o && <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-full text-2xl" />}
                 badges={
                   <>
                     <Badge variant={TON[c.statut]}>{tc(`emploi.candidaturesCandidat.${c.statut}`)}</Badge>

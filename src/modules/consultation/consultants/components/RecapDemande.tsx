@@ -16,7 +16,7 @@ export function RecapDemande({ c, service, mode, titre }: { c: ConsultantResume;
     <>
       <Carte className="gap-3 p-4">
         <div className="flex items-center gap-3">
-          <PhotoConsultant src={c.photo || undefined} nom={c.nom} className="size-14 text-base" />
+          <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-14 text-base" />
           <div className="flex min-w-0 flex-col gap-0.5">
             <b className="flex items-center gap-1 text-base break-words">
               {c.nom}

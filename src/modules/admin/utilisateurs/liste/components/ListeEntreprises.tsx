@@ -40,7 +40,7 @@ export function ListeEntreprises() {
   const visibles = lignes.filter((l) => filtre === 'toutes' || l.statut === filtre)
   const sansSite = useSansSiteWeb('entreprise', visibles.map((l) => l.id))
   const colonnes: Colonne<LigneEntreprise>[] = [
-    { id: 'entreprise', entete: t('entreprises.colonne'), largeur: 'minmax(0, 1.8fr)', cellule: (l) => <CelluleIdentite nom={l.nom} sous={l.domaineNom} image={l.logo} /> },
+    { id: 'entreprise', entete: t('entreprises.colonne'), largeur: 'minmax(0, 1.8fr)', cellule: (l) => <CelluleIdentite nom={l.nom} sous={l.domaineNom} image={l.logo} defaut="entreprise" /> },
     { id: 'ville', entete: t('entreprises.colonnes.ville'), largeur: '0.8fr', cellule: (l) => l.ville },
     { id: 'offres', entete: t('entreprises.colonnes.offres'), largeur: '0.7fr', cellule: (l) => num(l.offresEnLigne) },
     { id: 'inscrite', entete: t('entreprises.colonnes.inscrite'), largeur: '0.8fr', cellule: (l) => formaterDate(parseISO(l.le), 'abregee') },

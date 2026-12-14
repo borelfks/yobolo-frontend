@@ -30,7 +30,7 @@ export function CarteExperts() {
         const nb = publications.filter((p) => p.auteurId === e.id).length
         return (
           <div key={e.id} className="flex gap-2 pt-3 pb-1">
-            <PhotoRonde src={e.photo} nom={e.nom} />
+            <PhotoRonde src={e.photo} nom={e.nom} civilite={e.civilite} />
             <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
               <Lien to={ROUTES.consultant(e.id)} className="text-sm font-bold text-foreground hover:text-primary hover:underline">
                 {e.nom}

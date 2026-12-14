@@ -194,7 +194,7 @@ function Demande() {
                     <li key={c.id}>
                       <label className={cn('flex cursor-pointer items-start gap-3 rounded-lg border p-3.5 transition-colors', coche ? 'border-primary bg-primary-soft' : 'border-border hover:bg-row-hover', plein && 'cursor-not-allowed opacity-60')}>
                         <Checkbox checked={coche} disabled={plein} onCheckedChange={(v) => basculer(c.id, v === true)} className="mt-1" aria-label={c.nom} />
-                        <PhotoConsultant src={c.photo || undefined} nom={c.nom} className="size-11 text-sm" />
+                        <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-11 text-sm" />
                         <span className="flex min-w-0 flex-1 flex-col gap-1">
                           <b className="text-sm break-words text-foreground">{c.nom}</b>
                           <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
@@ -263,7 +263,7 @@ function Colonne({ choisis }: { choisis: ConsultantResume[] }) {
           <ul className="flex flex-col gap-2.5">
             {choisis.map((c) => (
               <li key={c.id} className="flex items-center gap-2.5">
-                <PhotoConsultant src={c.photo || undefined} nom={c.nom} className="size-9 text-xs" />
+                <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-9 text-xs" />
                 <span className="flex min-w-0 flex-col">
                   <b className="text-sm break-words text-foreground">{c.nom}</b>
                   {c.titre && <span className="text-xs break-words text-muted-foreground">{c.titre}</span>}

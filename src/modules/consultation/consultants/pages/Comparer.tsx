@@ -91,7 +91,7 @@ function Comparaison() {
           <ul className="flex flex-wrap items-center gap-2">
             {choisis.map((c) => (
               <li key={c.id} className="flex items-center gap-2 rounded-full border border-border bg-muted py-1 pr-1 pl-1.5 text-sm font-semibold">
-                <PhotoConsultant src={c.photo || undefined} nom={c.nom} className="size-7 text-xs" />
+                <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-7 text-xs" />
                 {c.nom}
                 <Button variant="ghost" size="icon-sm" aria-label={t('retirer', { nom: c.nom })} onClick={() => aller(choisis.filter((x) => x.id !== c.id).map((x) => x.id))}>
                   <X />
@@ -138,7 +138,7 @@ function Comparaison() {
               <div className={cn('grid gap-3 sm:contents', choisis.length === 1 ? 'grid-cols-1' : choisis.length === 2 ? 'grid-cols-2' : 'grid-cols-3')}>
                 {choisis.map((c) => (
                   <div key={c.id} role="columnheader" className="flex min-w-0 flex-col items-start gap-1.5">
-                    <PhotoConsultant src={c.photo || undefined} nom={c.nom} className="size-10 text-sm sm:size-12" />
+                    <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-10 text-sm sm:size-12" />
                     <Lien to={ROUTES.consultant(c.id)} className="text-sm font-extrabold break-words text-foreground hover:text-primary hover:underline">
                       {c.nom}
                     </Lien>

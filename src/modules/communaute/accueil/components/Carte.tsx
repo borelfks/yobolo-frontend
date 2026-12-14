@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
-import { initiales } from '@/modules/communaute/accueil/accueilFil'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { cn } from '@/shared/utils/cn'
+import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 
 /**
  * Une carte de l'accueil (canevas) : blanche, bordée, arrondie de 10 px sur
@@ -15,12 +15,17 @@ export function Carte({ element: Element = 'div', className, children, ...props 
   )
 }
 
-/** Une photo ronde (auteur, expert, compte) ; sans photo, les initiales du nom. `className` donne la taille (`size-12`). */
-export function PhotoRonde({ src, nom, className }: { src?: string; nom: string; className?: string }) {
+/**
+ * Une photo ronde (auteur, expert, compte) ; sans photo, l'image par défaut : la silhouette
+ * selon la civilité, ou le pictogramme d'une école ou d'une entreprise (`genre`). `className` donne la taille (`size-12`).
+ */
+export function PhotoRonde({ src, nom, civilite, genre = 'personne', className }: { src?: string; nom: string; civilite?: string; genre?: 'personne' | 'ecole' | 'entreprise'; className?: string }) {
   return (
-    <Avatar className={cn('size-12', className)}>
+    <Avatar className={cn('size-12', className)} title={nom}>
       {src && <AvatarImage src={src} alt="" className="object-cover" />}
-      <AvatarFallback>{initiales(nom)}</AvatarFallback>
+      <AvatarFallback>
+        <ImageParDefaut genre={genre} civilite={civilite} />
+      </AvatarFallback>
     </Avatar>
   )
 }

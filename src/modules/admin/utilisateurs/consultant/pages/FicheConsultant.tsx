@@ -69,6 +69,7 @@ function Contenu() {
           <HautCompte
             nom={x.nom}
             photo={x.photo}
+            civilite={x.civilite}
             badges={
               <>
                 <Badge variant="blue">{t('consultant.badge')}</Badge>

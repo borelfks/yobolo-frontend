@@ -30,7 +30,7 @@ function MenuEntreprise({ onNavigate, enTete }: { onNavigate?: () => void; enTet
     <>
       <EnteteMenuPro
         image={entreprise.logo}
-        initiales={(entreprise.sigle || entreprise.nom.slice(0, 2)).slice(0, 4).toUpperCase()}
+        defaut="entreprise"
         nom={entreprise.sigle ? `${entreprise.nom} (${entreprise.sigle})` : entreprise.nom}
         detail={[t('compte.roleEntreprise'), domaine, entreprise.ville].filter(Boolean).join(' · ')}
         badge={

@@ -95,7 +95,7 @@ export function InfosProfil({ moi }: { moi: Expert }) {
     <form noValidate onSubmit={(ev) => void enregistrer(ev)} className="flex flex-col gap-2">
       <CartePro titre={t('photo')}>
         <div className="flex flex-wrap items-center gap-4">
-          <PhotoConsultant src={moi.photo || undefined} nom={moi.nom} className="size-20 text-xl" />
+          <PhotoConsultant src={moi.photo || undefined} nom={moi.nom} civilite={moi.civilite} className="size-20 text-xl" />
           <div className="flex flex-col gap-1">
             <BoutonFichier label={t('changerPhoto')} accept=".jpg,.jpeg,.png" onFichier={(f) => void changerPhoto(f)} />
             <span className="text-xs text-muted-foreground">{t('photoAide')}</span>

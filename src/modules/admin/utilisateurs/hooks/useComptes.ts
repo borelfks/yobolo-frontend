@@ -5,10 +5,10 @@ import { moyenne, statutDe } from '@/modules/admin/utilisateurs/utilisateursRegl
 import { nomsDesDomaines, useAutoEcoles, useEtablissements } from '@/data/hooks'
 import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 
-export type LignePersonne = { id: string; nom: string; telephone: string; ville: string; region?: string; inscritLe: string; statut: StatutCompte; derniereActivite: string; email?: string }
+export type LignePersonne = { id: string; nom: string; telephone: string; ville: string; region?: string; inscritLe: string; statut: StatutCompte; derniereActivite: string; email?: string; photo?: string; civilite?: string }
 export type LigneEtablissement = { id: string; nom: string; sigle: string; type: TypeEcole; logo?: string; ville: string; quartier: string; region: string; formations: number; note?: number; avis: number; statut: StatutCompte }
 export type LigneAutoEcole = { id: string; nom: string; logo?: string; ville: string; quartier: string; region: string; permis: PermisCode[]; note?: number; avis: number; statut: StatutCompte }
-export type LigneConsultant = { id: string; nom: string; photo: string; domaine: string; ville: string; publications: number; statut: StatutCompte; /** La vérification par YIBOLO (inscription). */ verification: StatutConsultant }
+export type LigneConsultant = { id: string; nom: string; photo: string; civilite?: string; domaine: string; ville: string; publications: number; statut: StatutCompte; /** La vérification par YIBOLO (inscription). */ verification: StatutConsultant }
 
 /**
  * Tous les comptes de l'admin, par type, avec ce que les listes en montrent
@@ -31,7 +31,7 @@ export function useListeComptes() {
 
   const lignesPersonnes: LignePersonne[] = personnes.map((p) => {
     const compte = comptes.find((c) => c.role === 'utilisateur' && c.name === p.nom)
-    return { ...p, region: regionDe(p.ville), email: compte?.identifiant.includes('@') ? compte.identifiant : undefined }
+    return { ...p, region: regionDe(p.ville), email: compte?.identifiant.includes('@') ? compte.identifiant : undefined, photo: compte?.avatar || undefined, civilite: compte?.civilite }
   })
 
   const lignesEcoles: LigneEtablissement[] = etablissements.map((e) => {
@@ -72,6 +72,7 @@ export function useListeComptes() {
     id: x.id,
     nom: x.nom,
     photo: x.photo,
+    civilite: x.civilite,
     domaine: nomsDesDomaines(domaines, x.domaines).join(', '),
     ville: x.ville,
     publications: publications.filter((p) => p.auteurType === 'expert' && p.auteurId === x.id).length,

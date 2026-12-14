@@ -93,7 +93,7 @@ function Fiche({ id, tab }: { id: string; tab: string }) {
       <GrilleFiche aside={<AsideTalent talent={talent} domaine={domaine} autres={memeDomaine.slice(0, AUTRES)} total={talents.length} valide={peutPublier} />}>
         <CartePro serree>
           <div className="flex flex-wrap items-center gap-3">
-            <LogoEcole src={c.avatar || undefined} nom={c.name} className="size-14 rounded-full text-base" />
+            <LogoEcole src={c.avatar || undefined} nom={c.name} genre="personne" civilite={c.civilite} className="size-14 rounded-full text-base" />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <span className="flex flex-wrap gap-1.5">
                 <BadgeVerifie long />

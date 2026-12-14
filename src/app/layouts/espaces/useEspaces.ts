@@ -4,6 +4,7 @@ import { POUR_TOUS, useCollectionWhenReady } from '@/data'
 import { estEspace, genreEspace, genresLibres } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import type { Compte } from '@/shared/types'
+import { imageParDefaut, photoDePersonne } from '@/shared/utils/photos'
 
 /*
  * Les espaces d'une personne, vus par les cadres : ce que montre un espace
@@ -55,19 +56,19 @@ export function useResumeEspace() {
   const entreprises = useCollectionWhenReady('entreprises')
   const experts = useCollectionWhenReady('experts')
   return (c: Compte): ResumeEspace => {
-    if (!estEspace(c)) return { nom: c.name, type: t('espaces.personnel'), photo: c.avatar, initiales: initialesDe(c.name), carree: false }
+    if (!estEspace(c)) return { nom: c.name, type: t('espaces.personnel'), photo: photoDePersonne(c.avatar, c.civilite), initiales: initialesDe(c.name), carree: false }
     const genre = genreEspace(c)
     if (genre === 'entreprise') {
       const e = entreprises.find((x) => x.id === c.entrepriseId)
-      return { nom: e?.nom ?? c.name, type: t('compte.roleEntreprise'), photo: c.avatar || e?.logo || '', initiales: e?.sigle ? e.sigle.slice(0, 3).toUpperCase() : initialesDe(e?.nom ?? c.name), carree: true }
+      return { nom: e?.nom ?? c.name, type: t('compte.roleEntreprise'), photo: c.avatar || e?.logo || imageParDefaut('entreprise'), initiales: e?.sigle ? e.sigle.slice(0, 3).toUpperCase() : initialesDe(e?.nom ?? c.name), carree: true }
     }
     if (genre === 'consultant') {
       const x = experts.find((e) => e.id === c.consultantId)
-      return { nom: x?.nom ?? c.name, type: t('compte.roleConsultant'), photo: c.avatar || x?.photo || '', initiales: initialesDe(x?.nom ?? c.name), carree: false }
+      return { nom: x?.nom ?? c.name, type: t('compte.roleConsultant'), photo: c.avatar || x?.photo || photoDePersonne(undefined, x?.civilite ?? c.civilite), initiales: initialesDe(x?.nom ?? c.name), carree: false }
     }
     const e = ecoles.find((x) => x.id === c.ecoleId)
     // Le nom du compte de l'école (« IPC Yaoundé »), comme dans l'en-tête du menu du canevas.
-    return { nom: c.name, type: t('compte.roleEcole', { type: t(`schoolType.${e?.type ?? 'IPES'}`) }), photo: c.avatar || e?.vignette || e?.image || '', initiales: initialesDe(c.name), carree: true }
+    return { nom: c.name, type: t('compte.roleEcole', { type: t(`schoolType.${e?.type ?? 'IPES'}`) }), photo: c.avatar || e?.vignette || e?.image || imageParDefaut('ecole'), initiales: initialesDe(c.name), carree: true }
   }
 }
 

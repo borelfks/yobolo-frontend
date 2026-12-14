@@ -31,12 +31,8 @@ function MenuConsultant({ onNavigate, enTete }: { onNavigate?: () => void; enTet
     <>
       <EnteteMenuPro
         image={moi.photo || undefined}
-        initiales={moi.nom
-          .split(/\s+/)
-          .slice(0, 2)
-          .map((m) => m[0] ?? '')
-          .join('')
-          .toUpperCase()}
+        defaut="personne"
+        civilite={moi.civilite}
         nom={moi.nom}
         detail={[moi.titre, moi.ville].filter(Boolean).join(' · ')}
         badge={

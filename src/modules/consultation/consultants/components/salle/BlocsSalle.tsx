@@ -13,12 +13,12 @@ import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
 import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
-/** Une personne dans la salle : sa photo (ou ses initiales) sur fond sombre, son nom, son micro coupé. */
-export function TuileSalle({ nom, photo, sousTitre, muet, grande }: { nom: string; photo?: string; sousTitre?: string; muet?: boolean; grande?: boolean }) {
+/** Une personne dans la salle : sa photo (ou sa silhouette selon sa civilité) sur fond sombre, son nom, son micro coupé. */
+export function TuileSalle({ nom, photo, civilite, sousTitre, muet, grande }: { nom: string; photo?: string; civilite?: string; sousTitre?: string; muet?: boolean; grande?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'salle' })
   return (
     <div className={cn('relative grid place-items-center overflow-hidden rounded-lg bg-foreground', grande ? 'min-h-[260px] sm:min-h-[380px]' : 'min-h-[120px] sm:min-h-[160px]')}>
-      <PhotoConsultant src={photo} nom={nom} className={grande ? 'size-28 text-titre' : 'size-16 text-xl'} />
+      <PhotoConsultant src={photo} nom={nom} civilite={civilite} className={grande ? 'size-28 text-titre' : 'size-16 text-xl'} />
       <span className="absolute bottom-2.5 left-2.5 flex max-w-[calc(100%-20px)] flex-col rounded-md bg-noir/70 px-2.5 py-1 text-primary-foreground">
         <b className="truncate text-sm">{nom}</b>
         {(sousTitre || muet) && <span className="truncate text-xs">{[sousTitre, muet && t('microCoupe')].filter(Boolean).join(' · ')}</span>}

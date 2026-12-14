@@ -9,11 +9,11 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Lien } from '@/shared/ui/Lien'
-import { initials } from '@/shared/utils/format'
 import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { CartePro, LigneReglage } from '@/shared/blocs/BlocsPro'
 import { sansIndicatif } from '@/modules/ecole/espace-pro/proData'
 import { aChange } from '@/shared/utils/modifications'
+import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -59,7 +59,9 @@ export function Compte() {
         <div className="flex flex-wrap items-center gap-3.5 border-y border-border py-3">
           <Avatar className="size-[72px]">
             <AvatarImage src={account.avatar || undefined} alt={t('photoAlt', { nom: account.name })} className="object-cover" />
-            <AvatarFallback className="bg-primary-tint text-2xl font-extrabold text-primary-strong">{initials(account.name)}</AvatarFallback>
+            <AvatarFallback>
+              <ImageParDefaut genre={organisation.genre === 'consultant' ? 'personne' : organisation.genre} civilite={account.civilite} />
+            </AvatarFallback>
           </Avatar>
           <span className="flex flex-col gap-1.5">
             <Button asChild variant="secondary" size="sm" className="h-[34px] cursor-pointer self-start px-3.5 focus-within:outline-2 focus-within:outline-ring">

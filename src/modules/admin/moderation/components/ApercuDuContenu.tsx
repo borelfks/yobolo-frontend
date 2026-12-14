@@ -10,8 +10,8 @@ import { Button } from '@/shared/shadcn/button'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
 import { telecharger } from '@/shared/utils/fichiers'
 import { cn } from '@/shared/utils/cn'
-import { initials } from '@/shared/utils/format'
 import { nombreDeVues, titreDe } from '@/shared/utils/publications'
+import { photoDePersonne } from '@/shared/utils/photos'
 
 /** Une note en étoiles pleines et vides (5). */
 function Etoiles({ note }: { note: number }) {
@@ -65,7 +65,7 @@ export function ApercuDuContenu({ cible, texte }: { cible: Cible; texte?: string
         return (
           <article className="flex flex-col gap-3 border-y border-border bg-card p-4 sm:rounded-lg sm:border">
             <span className="flex items-center gap-2.5">
-              {auteur?.photo ? <img src={auteur.photo} alt="" className="size-11 rounded-full object-cover" /> : <span aria-hidden className="grid size-11 place-items-center rounded-full bg-primary-tint text-sm font-extrabold text-primary-strong">{initials(auteur?.nom ?? '?')}</span>}
+              <img src={photoDePersonne(auteur?.photo, auteur?.civilite)} alt="" className="size-11 rounded-full object-cover" />
               <span className="flex min-w-0 flex-col">
                 <b className="text-sm text-foreground">{auteur?.nom ?? '—'}</b>
                 <span className="text-xs text-muted-foreground">{[auteur?.titre, formaterDate(p.publieeLe, 'moyenneHeure')].filter(Boolean).join(' · ')}</span>

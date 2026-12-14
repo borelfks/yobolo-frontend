@@ -9,6 +9,7 @@ import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { Avatar as ShadAvatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { Button as ShadButton } from '@/shared/shadcn/button'
 import { cn } from '@/shared/utils/cn'
+import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 
 /**
  * La photo du compte, changée ou retirée sur-le-champ (enregistrée dans
@@ -20,12 +21,6 @@ export function PhotoDuCompte({ compte, size, variante }: { compte: Compte; size
   const { t } = useTranslation('espace')
   const champ = useRef<HTMLInputElement>(null)
   const [enCours, setEnCours] = useState(false)
-  const initiales = compte.name
-    .split(/\s+/)
-    .map((m) => m[0] ?? '')
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
 
   const enregistrer = async (avatar: string, message: string) => {
     setEnCours(true)
@@ -85,13 +80,13 @@ export function PhotoDuCompte({ compte, size, variante }: { compte: Compte; size
       </div>
     )
 
-  // Mon profil (canevas) : la photo de 88 px (ou les initiales), « Changer la photo », « Retirer la photo ».
+  // Mon profil (canevas) : la photo de 88 px (sans photo : la silhouette selon la civilité), « Changer la photo », « Retirer la photo ».
   return (
     <div className="flex flex-wrap items-center gap-4 border-y border-border py-3.5">
       <ShadAvatar className={cn('size-[88px]', enCours && 'opacity-60')}>
         {compte.avatar && <AvatarImage src={compte.avatar} alt={t('profil.photoDe', { nom: compte.name })} className="object-cover" />}
-        <AvatarFallback className="text-titre font-extrabold" aria-label={t('profil.sansPhoto')}>
-          {initiales}
+        <AvatarFallback aria-label={t('profil.sansPhoto')}>
+          <ImageParDefaut civilite={compte.civilite} />
         </AvatarFallback>
       </ShadAvatar>
       <div className="flex flex-col gap-2">

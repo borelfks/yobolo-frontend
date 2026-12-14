@@ -31,7 +31,7 @@ export function VignetteConsultant({ c, dispo }: { c: ConsultantResume; dispo?: 
   return (
     <article className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4 transition-shadow hover:shadow-card-hover sm:p-5">
       <div className="flex gap-3 sm:gap-4">
-        <PhotoConsultant src={c.photo || undefined} nom={c.nom} className="size-14 text-base sm:size-20 sm:text-xl" />
+        <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-14 text-base sm:size-20 sm:text-xl" />
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <div className="flex items-start gap-3">
             <div className="min-w-0 flex-1">
@@ -109,7 +109,7 @@ export function VignetteFormation({ s, c }: { s: ServiceConsultant; c: Consultan
             </Lien>
           </h3>
           <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-foreground-soft">
-            <PhotoConsultant src={c.photo || undefined} nom={c.nom} className="size-6 text-legende" />
+            <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-6 text-legende" />
             {c.nom}
             <BadgeCheck role="img" aria-label={t('verifie')} className="size-4 text-primary" />
             {c.domainesNoms[0] && <span className="font-normal text-muted-foreground">· {c.domainesNoms[0]}</span>}

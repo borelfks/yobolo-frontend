@@ -10,19 +10,22 @@ import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
 import { useAccords } from '@/data/hooks'
 import { menuPro, type ProNavItem } from './navConfig'
+import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 
 /**
  * Le haut du menu d'un espace (canevas) : le logo, le nom, la ligne d'appoint,
  * un badge (« Établissement vérifié », « En attente de validation »…) et le
  * lien de la page publique s'il y en a une.
  */
-export function EnteteMenuPro({ image, initiales, nom, detail, badge, lien, onNavigate, enTete }: { image?: string; initiales: string; nom: string; detail: string; badge?: ReactNode; lien?: { to: string; label: string }; onNavigate?: () => void; enTete?: ReactNode }) {
+export function EnteteMenuPro({ image, defaut, civilite, nom, detail, badge, lien, onNavigate, enTete }: { image?: string; /** Sans image : l'image par défaut de l'espace. */ defaut: 'personne' | 'ecole' | 'entreprise'; civilite?: string; nom: string; detail: string; badge?: ReactNode; lien?: { to: string; label: string }; onNavigate?: () => void; enTete?: ReactNode }) {
   return (
     <div className="flex flex-col gap-2 border-b border-border p-4">
       <div className="flex items-center gap-2.5">
         <Avatar className="size-12 rounded-md border border-border bg-card">
           {image && <AvatarImage src={image} alt="" className="object-cover" />}
-          <AvatarFallback className="rounded-md bg-primary-tint text-xs font-extrabold text-primary-strong">{initiales}</AvatarFallback>
+          <AvatarFallback className="rounded-md">
+            <ImageParDefaut genre={defaut} civilite={civilite} />
+          </AvatarFallback>
         </Avatar>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-ui text-foreground">{nom}</b>
@@ -90,7 +93,7 @@ export function MenuPro({ onNavigate, enTete }: { onNavigate?: () => void; /** L
     <>
       <EnteteMenuPro
         image={ecole.vignette ?? ecole.image}
-        initiales={ecole.sigle || ecole.nom.slice(0, 2)}
+        defaut="ecole"
         nom={ecole.nom}
         detail={`${t('compte.roleEcole', { type: t(`schoolType.${ecole.type}`) })} · ${ecole.ville}`}
         badge={

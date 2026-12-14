@@ -27,7 +27,7 @@ export function VignetteTalent({ talent }: { talent: Talent }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-card-hover motion-reduce:transition-none">
       <div className="flex items-start justify-between gap-2 px-3.5 pt-3.5">
-        <LogoEcole src={c.avatar || undefined} nom={c.name} className="size-14 rounded-full border-2 border-card text-base shadow-raised" />
+        <LogoEcole src={c.avatar || undefined} nom={c.name} genre="personne" civilite={c.civilite} className="size-14 rounded-full border-2 border-card text-base shadow-raised" />
         <Badge variant={dispo === 'disponibles' ? 'green' : 'gray'}>{dispo === 'disponibles' ? t('disponible') : t('aLEcoute')}</Badge>
       </div>
       <div className="flex flex-1 flex-col gap-1 px-3.5 pt-2 pb-3.5">

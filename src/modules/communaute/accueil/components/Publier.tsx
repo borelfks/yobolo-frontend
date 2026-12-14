@@ -43,7 +43,7 @@ export function CartePublier() {
   return (
     <Carte className="flex flex-col px-4 pt-3 pb-1.5">
       <div className="flex items-center gap-2.5 pb-3">
-        <PhotoRonde src={account.avatar || fiche.photo || undefined} nom={account.name} className="size-10" />
+        <PhotoRonde src={account.avatar || fiche.photo || undefined} nom={account.name} civilite={account.civilite ?? fiche.civilite} className="size-10" />
         <button
           type="button"
           disabled={!peutPublier}
@@ -234,7 +234,7 @@ export function EditeurPublication({ fiche, publication, choisir, onFermer }: { 
             {/* Ce qu'on écrit : l'auteur, le titre, le texte, puis ce qu'on y a joint. */}
             <section aria-label={t('zones.contenu')} className="flex min-w-0 flex-col gap-3 py-6 lg:py-8 lg:pr-10 [&>*]:shrink-0">
               <div className="flex items-center gap-2.5">
-                <PhotoRonde src={account?.avatar || fiche.photo || undefined} nom={fiche.nom} className="size-10" />
+                <PhotoRonde src={account?.avatar || fiche.photo || undefined} nom={fiche.nom} civilite={account?.civilite ?? fiche.civilite} className="size-10" />
                 <span className="flex min-w-0 flex-col">
                   <b className="text-sm text-foreground">{fiche.nom}</b>
                   {fiche.titre && <span className="truncate text-xs text-muted-foreground">{fiche.titre}</span>}

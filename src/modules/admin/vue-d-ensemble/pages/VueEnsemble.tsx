@@ -8,10 +8,10 @@ import { ChoixPeriode } from '@/shared/blocs/ChoixPeriode'
 import { EntetePage, FilAriane } from '@/shared/blocs/EntetePage'
 import { GraphiqueBarres } from '@/shared/blocs/GraphiqueBarres'
 import { ElementFil, TuileLien } from '@/shared/blocs/liensPage'
-import { Etape, Initiales, Pastille, Rangee } from '@/shared/blocs/Rangees'
+import { Etape, Pastille, Portrait, Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import { initials, num } from '@/shared/utils/format'
+import { num } from '@/shared/utils/format'
 import type { Periode } from '@/shared/utils/periodes'
 import { useCollection } from '@/data'
 import { dateRelative } from '@/shared/utils/dates'
@@ -234,7 +234,7 @@ export function VueEnsemble() {
         <CarteSection id="equipe" titre={t('equipe.titre')}>
           <div>
             {v.activite.map((j) => (
-              <Etape key={j.id} debut={<Initiales texte={initials(j.qui)} />} quand={j.quand}>
+              <Etape key={j.id} debut={<Portrait />} quand={j.quand}>
                 <b>{j.qui}</b> · {j.action} : {j.objet}
               </Etape>
             ))}

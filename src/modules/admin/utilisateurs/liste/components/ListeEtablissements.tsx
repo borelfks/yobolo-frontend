@@ -105,7 +105,7 @@ export function ListeEcoles({ ecoles, autoEcoles, formationsPubliees, puceDeDepa
   const sansSite = useSansSiteWeb('ecole', lignes.filter((l) => puce === 'tous' || l.type === puce).map((l) => l.id))
 
   const colonnes: Colonne<LigneEcole>[] = [
-    { id: 'etab', entete: t('etablissements.colonnes.etablissement'), largeur: 'minmax(0, 1.9fr)', cellule: (l) => <CelluleIdentite nom={l.nom} image={l.logo} sous={t('etablissements.lieu', { ville: l.ville, quartier: l.quartier, region: l.region })} /> },
+    { id: 'etab', entete: t('etablissements.colonnes.etablissement'), largeur: 'minmax(0, 1.9fr)', cellule: (l) => <CelluleIdentite nom={l.nom} image={l.logo} defaut="ecole" sous={t('etablissements.lieu', { ville: l.ville, quartier: l.quartier, region: l.region })} /> },
     { id: 'type', entete: t('etablissements.colonnes.type'), largeur: '0.6fr', cellule: (l) => t(`types.court.${CLE_TYPE[l.type]}`) },
     { id: 'formations', entete: t('etablissements.colonnes.formationsPermis'), largeur: '0.8fr', cellule: (l) => (l.permis ? t('etablissements.permisListe', { codes: l.permis.join(', ') }) : num(l.formations)) },
     { id: 'note', entete: t('etablissements.colonnes.note'), largeur: '0.9fr', cellule: (l) => <Note note={l.note} avis={l.avis} /> },

@@ -71,6 +71,7 @@ function Fiche() {
       <Ariane items={[{ label: tr('ariane'), to: apercu ? undefined : ROUTES.consultation }, { label: tr('liste.arianeConsultants'), to: apercu ? undefined : ROUTES.consultation }, { label: c.nom }]} />
       <EnteteFiche
         rond
+        civilite={c.civilite}
         logo={c.photo || undefined}
         logoAlt={c.nom}
         nom={c.nom}

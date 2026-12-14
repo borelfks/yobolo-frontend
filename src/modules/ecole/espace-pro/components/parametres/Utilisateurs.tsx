@@ -13,9 +13,10 @@ import { Dialog, DialogContent, DialogFooter, DialogTitle } from '@/shared/shadc
 import { Input } from '@/shared/shadcn/input'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
-import { initials, num } from '@/shared/utils/format'
+import { num } from '@/shared/utils/format'
 import type { UtilisateurPro } from '@/shared/types'
 import { BandeauChiffres, CartePro, MenuPlus, type ActionMenu } from '@/shared/blocs/BlocsPro'
+import { Portrait } from '@/shared/blocs/Rangees'
 import { StatutBadge } from '@/modules/ecole/espace-pro/components/StatutBadge'
 import { dateDuJour } from '@/modules/ecole/espace-pro/proData'
 import { cleRole } from '@/modules/ecole/espace-pro/proRoles'
@@ -36,7 +37,8 @@ export function Utilisateurs() {
   const organisation = useOrganisation()
   const { account, personne } = useSession()
   const roles = useRoles(organisation.genre)
-  const proprietaire = useComptes().find((c) => c.id === account?.proprietaireId)
+  const comptes = useComptes()
+  const proprietaire = comptes.find((c) => c.id === account?.proprietaireId)
   const invites = useUtilisateurs(organisation.id).map((u) => (u.compteId && u.compteId === personne?.id ? { ...u, vous: true } : u))
   const derniere = useActiviteSecurite(proprietaire?.id).find((a) => a.evenement === 'connexion' && a.ok)
   const [q, setQ] = useState('')
@@ -114,9 +116,7 @@ export function Utilisateurs() {
         {liste.map((u) => (
           <div key={u.id} role="row" className={cn('flex flex-col gap-1.5 border-t border-border py-3.5 lg:py-3', COLONNES)}>
             <span role="cell" className="flex min-w-0 items-center gap-2.5">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary-tint text-meta font-extrabold text-primary-strong" aria-hidden>
-                {initials(u.nom)}
-              </span>
+              <Portrait src={u.avatar || undefined} civilite={(u.id === MOI ? proprietaire : comptes.find((c) => c.id === u.compteId))?.civilite} taille="moyenne" />
               <b className="text-ui text-foreground">{u.nom}</b>
               {u.vous && <Badge variant="blue">{t('vous')}</Badge>}
             </span>

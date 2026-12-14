@@ -159,7 +159,7 @@ function LigneRendezVous({ r, x, compte, onAction }: { r: RendezVous; x?: Expert
   const { duree } = useTextesService()
   return (
     <LigneCompte
-      image={<LogoEcole src={x?.photo || undefined} nom={x?.nom ?? r.titre} className="size-full text-2xl" />}
+      image={<LogoEcole src={x?.photo || undefined} nom={x?.nom ?? r.titre} genre="personne" civilite={x?.civilite} className="size-full text-2xl" />}
       badges={
         <>
           <BadgeRendezVous statut={r.statut} />
@@ -217,7 +217,7 @@ function ListeDemandes({ compte, demandes, devis }: { compte: Compte; demandes: 
         .map((dd) => (
           <LigneCompte
             key={dd.id}
-            image={<LogoEcole nom={dd.titre} className="size-full text-2xl" />}
+            image={<LogoEcole nom={dd.titre} genre="personne" className="size-full text-2xl" />}
             badges={
               <>
                 <Badge variant="violet">{t('devisComparatif')}</Badge>
@@ -241,7 +241,7 @@ function ListeDemandes({ compte, demandes, devis }: { compte: Compte; demandes: 
           return (
             <LigneCompte
               key={d.id}
-              image={<LogoEcole src={x?.photo || undefined} nom={x?.nom ?? d.objet} className="size-full text-2xl" />}
+              image={<LogoEcole src={x?.photo || undefined} nom={x?.nom ?? d.objet} genre="personne" civilite={x?.civilite} className="size-full text-2xl" />}
               badges={
                 <>
                   <BadgeDemande statut={d.statut} />

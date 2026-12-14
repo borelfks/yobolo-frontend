@@ -50,7 +50,7 @@ export function ListeMissions({ compte, missions }: { compte: Compte; missions: 
           return (
             <LigneCompte
               key={m.id}
-              image={<LogoEcole src={x?.photo || undefined} nom={x?.nom ?? m.titre} className="size-full text-2xl" />}
+              image={<LogoEcole src={x?.photo || undefined} nom={x?.nom ?? m.titre} genre="personne" civilite={x?.civilite} className="size-full text-2xl" />}
               badges={<BadgeMission statut={m.statut} />}
               titre={m.titre}
               sous={x ? [x.nom, x.titre].filter(Boolean).join(' · ') : undefined}

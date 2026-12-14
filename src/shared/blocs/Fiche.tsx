@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Etablissement } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
-import { initials } from '@/shared/utils/format'
+import { imageParDefaut, photoDePersonne, replierSur } from '@/shared/utils/photos'
 
 /*
  * Les briques d'une fiche (école, formation, offre d'emploi), communes au
@@ -43,22 +43,21 @@ export function Fait({ libelle, valeur, icone, className }: { libelle?: string; 
   )
 }
 
-/** Le logo d'une école : son image, sinon ses initiales sur fond bleu pâle. */
-export function LogoEcole({ src, nom, alt, className }: { src?: string; nom: string; /** Texte de remplacement (décoratif s'il est absent). */ alt?: string; className?: string }) {
-  return src ? (
-    <img src={src} alt={alt ?? ''} className={cn('bg-card object-cover', className)} />
-  ) : (
-    <span role={alt ? 'img' : undefined} aria-label={alt} aria-hidden={alt ? undefined : true} className={cn('grid place-items-center bg-primary-tint font-extrabold text-primary-strong', className)}>
-      {initials(nom)}
-    </span>
-  )
+/**
+ * Le logo d'une école (ou la photo d'une entreprise, d'une personne) ; sans image, l'image par
+ * défaut (décision du 2026-12-14) : pictogramme d'une école ou d'une entreprise, silhouette d'une
+ * personne selon sa civilité (`genre`, `civilite`).
+ */
+export function LogoEcole({ src, nom, alt, genre = 'ecole', civilite, className }: { src?: string; nom: string; /** Texte de remplacement (décoratif s'il est absent). */ alt?: string; genre?: 'ecole' | 'entreprise' | 'personne'; civilite?: string; className?: string }) {
+  const defaut = genre === 'personne' ? photoDePersonne(undefined, civilite) : imageParDefaut(genre)
+  return <img src={src || defaut} alt={alt ?? ''} title={src ? undefined : nom} onError={replierSur(defaut)} className={cn('bg-card object-cover', className)} />
 }
 
 /** L'établissement d'une formation (ou l'entreprise d'une offre) : logo, nom, type et lieu. */
-export function EtablissementDeFormation({ e, infos, taille = 'sm' }: { e: Pick<Etablissement, 'nom' | 'logo' | 'vignette'>; infos: string; taille?: 'sm' | 'md' }) {
+export function EtablissementDeFormation({ e, infos, taille = 'sm', entreprise = false }: { e: Pick<Etablissement, 'nom' | 'logo' | 'vignette'>; infos: string; taille?: 'sm' | 'md'; /** L'entreprise d'une offre : son pictogramme sans logo. */ entreprise?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <LogoEcole src={e.logo ?? e.vignette} nom={e.nom} className={cn('flex-none rounded-md border border-border text-xs', taille === 'sm' ? 'size-10' : 'size-12')} />
+      <LogoEcole src={e.logo ?? e.vignette} nom={e.nom} genre={entreprise ? 'entreprise' : 'ecole'} className={cn('flex-none rounded-md border border-border text-xs', taille === 'sm' ? 'size-10' : 'size-12')} />
       <span className="flex flex-col gap-0.5">
         <b className="text-sm leading-[1.3] text-foreground">{e.nom}</b>
         <span className={cn('text-muted-foreground', taille === 'sm' ? 'text-meta' : 'text-xs')}>{infos}</span>

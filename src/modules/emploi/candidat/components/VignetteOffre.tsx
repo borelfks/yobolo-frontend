@@ -43,7 +43,7 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
   return (
     <article className="group relative flex gap-3 rounded-lg border border-border bg-card p-4 transition-shadow hover:shadow-card-hover motion-reduce:transition-none sm:gap-4 sm:p-5">
       <CoeurFavori id={o.id} kind="offre" className="absolute top-3 right-3 z-10 sm:top-4 sm:right-4" />
-      <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} className="size-12 shrink-0 rounded-md border border-border text-sm sm:size-16 sm:text-base" />
+      <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-12 shrink-0 rounded-md border border-border text-sm sm:size-16 sm:text-base" />
 
       <div className="flex min-w-0 flex-1 flex-col gap-2.5">
         <div className="flex items-start gap-4 pr-11 sm:pr-12">

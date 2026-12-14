@@ -74,6 +74,7 @@ function Contenu() {
           <HautEtablissement
             nom={e.nom}
             logo={e.logo}
+            entreprise
             couverture={e.banniere}
             badges={
               <>

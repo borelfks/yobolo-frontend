@@ -126,7 +126,7 @@ function Contenu() {
                           aria-current={c.compteId === choisi?.compteId ? 'true' : undefined}
                           className={cn('flex items-center gap-3 rounded-lg border bg-card p-3 no-underline transition-colors hover:border-primary', c.compteId === choisi?.compteId ? 'border-primary ring-1 ring-primary' : 'border-border')}
                         >
-                          <LogoEcole nom={c.nom} className="size-11 flex-none rounded-full text-sm" />
+                          <LogoEcole src={c.photo} nom={c.nom} genre={c.type === 'ecole' ? 'ecole' : c.type === 'entreprise' ? 'entreprise' : 'personne'} civilite={c.civilite} className="size-11 flex-none rounded-full text-sm" />
                           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                             <b className="text-sm break-words text-foreground">{c.nom}</b>
                             <span className="text-meta text-muted-foreground">{[tc(`consultation.typesClient.${c.type}`), c.ville].filter(Boolean).join(' · ')}</span>

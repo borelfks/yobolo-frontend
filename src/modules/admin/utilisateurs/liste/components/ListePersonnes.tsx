@@ -36,7 +36,7 @@ export function ListePersonnes({ lignes }: { lignes: LignePersonne[] }) {
   }
 
   const colonnes: Colonne<LignePersonne>[] = [
-    { id: 'personne', entete: t('personnes.colonnes.personne'), largeur: 'minmax(0, 1.6fr)', cellule: (l) => <CelluleIdentite nom={l.nom} sous={l.telephone} /> },
+    { id: 'personne', entete: t('personnes.colonnes.personne'), largeur: 'minmax(0, 1.6fr)', cellule: (l) => <CelluleIdentite nom={l.nom} sous={l.telephone} image={l.photo} civilite={l.civilite} /> },
     { id: 'ville', entete: t('personnes.colonnes.ville'), largeur: '0.9fr', cellule: (l) => l.ville },
     { id: 'inscrite', entete: t('personnes.colonnes.inscrite'), largeur: '0.9fr', cellule: (l) => formaterDate(l.inscritLe, 'abregee') },
     { id: 'statut', entete: t('personnes.colonnes.statut'), largeur: '0.8fr', cellule: (l) => <BadgeStatut statut={l.statut} /> },

@@ -99,6 +99,7 @@ Une auto-école ou un permis réutilise ces composants (`EnteteFiche`, `GrilleFi
 | Barre du haut (ordinateur, téléphone + onglets des univers) | `Entete` (recherche : `RechercheEntete`, `RechercheEnteteMobile`) |
 | Cloche · menu du compte | `ClocheNotifications`, `MenuCompte` (`AccountMenu.tsx`) |
 | Pied de page (visiteur seulement : écrans d'inscription) | `PiedDePage` |
+| Sans photo ni logo : l'image par défaut (silhouette selon la civilité, école, entreprise) · une personne dans une liste | `ImageParDefaut` (`ImageParDefaut.tsx`) · `Portrait` (`Rangees.tsx`) ; `LogoEcole genre` (`Fiche.tsx`) ; jamais d'initiales |
 | Menu de l'espace pro (carte à gauche, tiroir sur téléphone) | `MenuPro` |
 | Connexion · inscription et mot de passe oublié | `AuthShell` · `CadreAuth` + `CarteAuth` ; dans `modules/compte/auth/components/` : `TitreAuth`, `ChoixProfil`, `ChoixTypeEtablissement`, `NavigationEtapes`, `VerificationCode` |
 | Aide et contact | `BandeauAide`, `ThemesAide`, `QuestionsAide`, `ContactAide` (`question` : texte déjà écrit), `CartePage` (`modules/pages/components/Aide.tsx`) |

@@ -66,7 +66,7 @@ export function DossierClient({ c, moi, maintenant }: { c: ClientConsultant; moi
   return (
     <CartePro titre={c.nom} titreMasque>
       <div className="flex items-start gap-3">
-        <LogoEcole nom={c.nom} className="size-14 flex-none rounded-lg text-base" />
+        <LogoEcole src={c.photo} nom={c.nom} genre={c.type === 'ecole' ? 'ecole' : c.type === 'entreprise' ? 'entreprise' : 'personne'} civilite={c.civilite} className="size-14 flex-none rounded-lg text-base" />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-extrabold break-words text-foreground">{c.nom}</h2>

@@ -5,12 +5,11 @@ import { useAdministrateur, useAdministrateurs } from '@/modules/admin/equipe/ho
 import { EntetePage, FilAriane } from '@/shared/blocs/EntetePage'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { ElementFil } from '@/shared/blocs/liensPage'
-import { Initiales } from '@/shared/blocs/Rangees'
+import { Portrait } from '@/shared/blocs/Rangees'
 import { TableauDonnees, type Colonne } from '@/shared/blocs/TableauDonnees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { Administrateur } from '@/shared/types'
-import { initials } from '@/shared/utils/format'
 import { FenetreAjout } from '@/modules/admin/equipe/components/FenetreAjout'
 import { MenuMembre } from '@/modules/admin/equipe/components/MenuMembre'
 
@@ -38,7 +37,7 @@ export function Equipe() {
       largeur: 'minmax(0, 1.5fr)',
       cellule: (m) => (
         <>
-          <Initiales texte={initials(m.nom)} taille="moyenne" />
+          <Portrait src={m.photo} taille="moyenne" />
           <b className="min-w-0 text-ui">{m.nom}</b>
           {m.id === moi.id && <Badge variant="blue">{t('vous')}</Badge>}
         </>

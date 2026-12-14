@@ -64,7 +64,7 @@ export function ComparaisonDevis({ dd }: { dd: DemandeDevis }) {
           return (
             <article key={id} className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
               <div className="flex items-center gap-3">
-                <PhotoConsultant src={x.photo || undefined} nom={x.nom} className="size-12" />
+                <PhotoConsultant src={x.photo || undefined} nom={x.nom} civilite={x.civilite} className="size-12" />
                 <span className="flex min-w-0 flex-col">
                   <b className="text-base break-words text-foreground">{x.nom}</b>
                   {x.titre && <span className="text-meta break-words text-muted-foreground">{x.titre}</span>}

@@ -13,7 +13,7 @@ import type { LigneConsultant } from '@/modules/admin/utilisateurs/hooks/useComp
 export function ListeConsultants({ lignes, publient, publications }: { lignes: LigneConsultant[]; publient: number; publications: number }) {
   const { t } = useTranslation('admin-utilisateurs')
   const colonnes: Colonne<LigneConsultant>[] = [
-    { id: 'expert', entete: t('consultants.colonnes.expert'), largeur: 'minmax(0, 1.6fr)', cellule: (l) => <CelluleIdentite nom={l.nom} image={l.photo} rond /> },
+    { id: 'expert', entete: t('consultants.colonnes.expert'), largeur: 'minmax(0, 1.6fr)', cellule: (l) => <CelluleIdentite nom={l.nom} image={l.photo} civilite={l.civilite} rond /> },
     { id: 'domaine', entete: t('consultants.colonnes.domaine'), largeur: '1fr', cellule: (l) => l.domaine },
     { id: 'ville', entete: t('consultants.colonnes.ville'), largeur: '0.8fr', cellule: (l) => l.ville },
     { id: 'publications', entete: t('consultants.colonnes.publications'), largeur: '0.7fr', cellule: (l) => num(l.publications) },

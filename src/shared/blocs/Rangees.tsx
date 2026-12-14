@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/shared/utils/cn'
+import { photoDePersonne, replierSur } from '@/shared/utils/photos'
 
 const TONS = {
   rouge: 'bg-destructive-soft text-destructive-hover',
@@ -41,7 +42,16 @@ export function Rangee({ debut, titre, detail, fin, compacte = false, className 
   )
 }
 
-/** Initiales sur fond bleu pâle (auteur d'une action, compte sans photo). */
+/**
+ * La photo ronde d'une personne dans une liste (candidat, utilisateur, membre de l'équipe),
+ * aux tailles d'`Initiales` ; sans photo, sa silhouette selon sa civilité (décision du 2026-12-14).
+ */
+export function Portrait({ src, civilite, taille = 'petite' }: { src?: string; civilite?: string; taille?: 'petite' | 'moyenne' | 'grande' }) {
+  const tailles = { petite: 'size-8', moyenne: 'size-9', grande: 'size-[72px]' }
+  return <img src={photoDePersonne(src, civilite)} alt="" aria-hidden onError={replierSur(photoDePersonne(undefined, civilite))} className={cn('flex-none rounded-full bg-card object-cover', tailles[taille])} />
+}
+
+/** Initiales sur fond bleu pâle (un code, un sigle). */
 export function Initiales({ texte, taille = 'petite' }: { texte: string; taille?: 'petite' | 'moyenne' | 'grande' }) {
   const tailles = { petite: 'size-8 text-xs', moyenne: 'size-9 text-meta', grande: 'size-[72px] text-2xl' }
   return (

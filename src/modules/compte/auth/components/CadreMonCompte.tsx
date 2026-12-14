@@ -39,7 +39,7 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
   const role = consultant ? account.titre || t('roleConsultant') : t('role')
   return (
     <CadreCompte
-      compte={{ nom: account.name, photo: account.avatar || undefined, role: account.ville ? `${role} · ${account.ville}` : role }}
+      compte={{ nom: account.name, photo: account.avatar || undefined, civilite: account.civilite, role: account.ville ? `${role} · ${account.ville}` : role }}
       titreMenu={t('menu')}
       liens={(consultant ? liens.filter((l) => l.cle === 'publications' || l.cle === 'notifications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
       sortie={{

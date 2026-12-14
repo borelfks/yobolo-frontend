@@ -6,8 +6,9 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ROUTES } from '@/shared/utils/routes'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { ADRESSE_SITE } from './navigation'
+import { imageParDefaut } from '@/shared/utils/photos'
 
-type Moi = { nom: string; prenom: string; initiales: string; role: 'super' | 'admin' }
+type Moi = { nom: string; prenom: string; photo?: string; role: 'super' | 'admin' }
 
 /** Le bouton du compte (initiales, prénom) et son menu (planche 1.4 « Menu du compte ouvert »). */
 export function MenuCompte({ moi, mobile }: { moi: Moi; mobile: boolean }) {
@@ -31,7 +32,7 @@ export function MenuCompte({ moi, mobile }: { moi: Moi; mobile: boolean }) {
             : 'flex h-11 cursor-pointer items-center gap-2 rounded-full border border-border bg-card py-0 pr-2.5 pl-1 text-foreground outline-none focus-visible:outline-2 focus-visible:outline-ring data-[state=open]:border-primary data-[state=open]:bg-primary-wash'
         }
       >
-        <Initiales texte={moi.initiales} taille="petite" />
+        <Photo src={moi.photo} taille="petite" />
         {!mobile && (
           <>
             <span className="text-sm font-bold">{moi.prenom}</span>
@@ -41,7 +42,7 @@ export function MenuCompte({ moi, mobile }: { moi: Moi; mobile: boolean }) {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} aria-label={t('compte.menu')} className="w-[300px] rounded-xl p-2.5 shadow-account">
         <div className="flex items-center gap-3 px-1.5 pt-1.5 pb-3">
-          <Initiales texte={moi.initiales} taille="grande" />
+          <Photo src={moi.photo} taille="grande" />
           <span className="flex min-w-0 flex-col gap-0.5">
             <b className="text-ui">{moi.nom}</b>
             <span className="text-xs text-muted-foreground">{role}</span>
@@ -79,10 +80,7 @@ export function MenuCompte({ moi, mobile }: { moi: Moi; mobile: boolean }) {
   )
 }
 
-function Initiales({ texte, taille }: { texte: string; taille: 'petite' | 'grande' }) {
-  return (
-    <span aria-hidden className={taille === 'petite' ? 'grid size-[34px] flex-none place-items-center rounded-full bg-primary text-meta font-extrabold text-white' : 'grid size-14 flex-none place-items-center rounded-full bg-primary text-lg font-extrabold text-white'}>
-      {texte}
-    </span>
-  )
+/** La photo du membre de l'équipe ; sans photo, la silhouette par défaut. */
+function Photo({ src, taille }: { src?: string; taille: 'petite' | 'grande' }) {
+  return <img src={src || imageParDefaut('personne')} alt="" aria-hidden className={taille === 'petite' ? 'size-[34px] flex-none rounded-full object-cover' : 'size-14 flex-none rounded-full object-cover'} />
 }

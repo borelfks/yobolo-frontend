@@ -1,4 +1,4 @@
-import { useCandidatureVerifiee } from '@/data/hooks'
+import { useCandidatureVerifiee, useComptes } from '@/data/hooks'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -8,14 +8,13 @@ import { EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
-import { Initiales } from '@/shared/blocs/Rangees'
+import { Portrait } from '@/shared/blocs/Rangees'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { Candidature, StatutCandidature } from '@/shared/types'
 import { dateRelative, horodatage } from '@/shared/utils/dates'
-import { initials } from '@/shared/utils/format'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 import { BadgeCandidature, BadgeVerifie } from '@/shared/blocs/BadgesEmploi'
@@ -49,6 +48,12 @@ function Candidatures() {
   const [ouverte, setOuverte] = useState<string | null>(null)
   const [aRefuser, setARefuser] = useState<Candidature | null>(null)
   const verifiee = useCandidatureVerifiee()
+  // La photo du candidat (son compte) ; sans photo, sa silhouette selon sa civilité.
+  const comptes = useComptes()
+  const photoDuCandidat = (compteId?: string) => {
+    const c = comptes.find((x) => x.id === compteId)
+    return { src: c?.avatar || undefined, civilite: c?.civilite }
+  }
   if (!entreprise) return <MessagePage type="404" />
 
   const offre = recherche.get('offre') ?? 'toutes'
@@ -115,7 +120,7 @@ function Candidatures() {
             largeur: 'minmax(0, 1.6fr)',
             cellule: (c) => (
               <>
-                <Initiales texte={initials(c.nom)} taille="moyenne" />
+                <Portrait {...photoDuCandidat(c.compteId)} taille="moyenne" />
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="flex flex-wrap items-center gap-1.5">
                     <b className="text-ui text-foreground">{c.nom}</b>

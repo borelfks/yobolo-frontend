@@ -13,6 +13,8 @@ import { Lien } from '@/shared/ui/Lien'
  */
 export function LigneFavori({ favori }: { favori: FavoriAffiche }) {
   const { t } = useTranslation('favorites')
+  // Sans logo : le pictogramme d'une entreprise (offre), la silhouette d'un consultant, sinon celui d'une école.
+  const genreLogo = favori.genre === 'offres' ? 'entreprise' : favori.genre === 'consultants' ? 'personne' : 'ecole'
   return (
     <LigneCompte
       image={
@@ -20,10 +22,10 @@ export function LigneFavori({ favori }: { favori: FavoriAffiche }) {
         (favori.logo &&
           (favori.logoImage ? (
             <span className="grid size-full place-items-center bg-primary-tint">
-              <LogoEcole src={favori.logoImage} nom={favori.logo} className="size-16 rounded-lg" />
+              <LogoEcole src={favori.logoImage} nom={favori.logo} genre={genreLogo} className="size-16 rounded-lg" />
             </span>
           ) : (
-            <LogoEcole nom={favori.logo} className="size-full text-2xl" />
+            <LogoEcole nom={favori.logo} genre={genreLogo} className="size-full text-2xl" />
           )))
       }
       badges={

@@ -2,19 +2,11 @@ import { Trans, useTranslation } from 'react-i18next'
 import { CartePro } from '@/shared/blocs/BlocsPro'
 import type { Entreprise } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
+import { imageParDefaut, replierSur } from '@/shared/utils/photos'
 
-/** Les initiales d'une entreprise (sigle, sinon les deux premières lettres). */
-const initiales = (e: Pick<Entreprise, 'nom' | 'sigle'>) => (e.sigle || e.nom.slice(0, 2)).slice(0, 4).toUpperCase()
-
-/** Le logo d'une entreprise (carré arrondi), ou ses initiales sur fond bleu. */
+/** Le logo d'une entreprise (carré arrondi) ; sans logo, le pictogramme d'une entreprise (image par défaut, décision du 2026-12-14). */
 export function LogoEntreprise({ entreprise, className }: { entreprise: Pick<Entreprise, 'nom' | 'sigle' | 'logo'>; className?: string }) {
-  return entreprise.logo ? (
-    <img src={entreprise.logo} alt="" className={cn('size-16 shrink-0 rounded-lg border border-border bg-card object-cover', className)} />
-  ) : (
-    <span aria-hidden className={cn('grid size-16 shrink-0 place-items-center rounded-lg bg-primary text-sm font-extrabold text-primary-foreground', className)}>
-      {initiales(entreprise)}
-    </span>
-  )
+  return <img src={entreprise.logo || imageParDefaut('entreprise')} alt="" onError={replierSur(imageParDefaut('entreprise'))} className={cn('size-16 shrink-0 rounded-lg border border-border bg-card object-cover', className)} />
 }
 
 /** « Votre entreprise » (tableau de bord) : logo, nom, lieu, domaine et taille, offres en ligne. */

@@ -5,22 +5,16 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import type { ModeIntervention, ServiceConsultant } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { MODES_INTERVENTION } from '@/shared/utils/consultation'
+import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 
-/** Les initiales d'un nom (« Alain Tchana » → « AT »). */
-const initiales = (nom: string) =>
-  nom
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((m) => m[0]!.toUpperCase())
-    .join('')
-
-/** La photo ronde d'un consultant, ou ses initiales. */
-export function PhotoConsultant({ src, nom, className }: { src?: string; nom: string; className?: string }) {
+/** La photo ronde d'un consultant ; sans photo, sa silhouette selon sa civilité. */
+export function PhotoConsultant({ src, nom, civilite, className }: { src?: string; nom: string; civilite?: string; className?: string }) {
   return (
-    <Avatar className={cn('size-12 shrink-0', className)}>
+    <Avatar className={cn('size-12 shrink-0', className)} title={nom}>
       {src && <AvatarImage src={src} alt="" className="object-cover" />}
-      <AvatarFallback className="bg-primary-tint font-extrabold text-primary-strong">{initiales(nom)}</AvatarFallback>
+      <AvatarFallback>
+        <ImageParDefaut civilite={civilite} />
+      </AvatarFallback>
     </Avatar>
   )
 }

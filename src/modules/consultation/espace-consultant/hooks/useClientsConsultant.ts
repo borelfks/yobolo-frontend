@@ -14,6 +14,9 @@ export type ClientConsultant = {
   nom: string
   type: TypeClient
   ville?: string
+  /** Sa photo (son compte) et sa civilité : sans photo, l'image par défaut. */
+  photo?: string
+  civilite?: string
   contact: { nom?: string; telephone?: string; email?: string }
   demandes: DemandeConsultation[]
   rendezVous: RendezVous[]
@@ -41,7 +44,7 @@ export function useClientsConsultant(moi: Expert | undefined, maintenant: Date):
     if (!par.has(compteId)) {
       const c = comptes.find((x) => x.id === compteId)
       par.set(compteId, {
-        compteId, nom, type, ville: c?.ville,
+        compteId, nom, type, ville: c?.ville, photo: c?.avatar || undefined, civilite: c?.civilite,
         contact: { nom: [c?.prenom, c?.nom].filter(Boolean).join(' ') || undefined, telephone: c?.telephone, email: c?.identifiant?.includes('@') ? c.identifiant : undefined },
         demandes: [], rendezVous: [], missions: [], paiements: [], avis: [], paye: 0, aPayer: 0, enCours: false, derniere: '', statut: 'inactif',
       })

@@ -4,6 +4,7 @@ import { Button } from '@/shared/shadcn/button'
 import { toggleVariants } from '@/shared/shadcn/variants'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
+import { ImageParDefaut } from './ImageParDefaut'
 
 export type LienCompte = { cle: string; vers: string; libelle: string; actif: boolean; /** Pastille rouge (notifications non lues). */ badge?: number }
 
@@ -22,25 +23,21 @@ export function CadreCompte({
   sortie,
   children,
 }: {
-  compte: { nom: string; photo?: string; role: string }
+  compte: { nom: string; photo?: string; role: string; /** Sans photo : la silhouette selon la civilité. */ civilite?: string }
   titreMenu: string
   liens: LienCompte[]
   sortie: { libelle: string; onClick: () => void }
   children: ReactNode
 }) {
-  const initiales = compte.nom
-    .split(/\s+/)
-    .map((m) => m[0] ?? '')
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()
   return (
     <div className="flex flex-col gap-2 pb-4 lg:mx-auto lg:grid lg:w-full lg:max-w-page lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:px-4 lg:pt-6 lg:pb-10 print:block">
       <aside data-imprimer="non" className="border-b border-border bg-card lg:sticky lg:top-4 lg:overflow-hidden lg:rounded-lg lg:border">
         <div className="hidden items-center gap-2.5 border-b border-border p-4 lg:flex">
           <Avatar className="size-12">
             {compte.photo && <AvatarImage src={compte.photo} alt="" className="object-cover" />}
-            <AvatarFallback>{initiales}</AvatarFallback>
+            <AvatarFallback>
+              <ImageParDefaut civilite={compte.civilite} />
+            </AvatarFallback>
           </Avatar>
           <span className="flex min-w-0 flex-col gap-0.5">
             <b className="text-ui">{compte.nom}</b>

@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { Button } from '@/shared/shadcn/button'
 import { cn } from '@/shared/utils/cn'
-import { initials, num } from '@/shared/utils/format'
+import { num } from '@/shared/utils/format'
+import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 
 /*
  * Les blocs d'avis du canevas, communs aux fiches d'établissement et
@@ -72,8 +73,10 @@ export function ArticleAvis({ avatar, nom, meta, note, texte, actions, children 
   return (
     <article className="flex gap-3 border-t border-border pt-3.5">
       <Avatar className="size-11 shrink-0">
-        <AvatarImage src={avatar} alt="" className="object-cover" />
-        <AvatarFallback>{initials(nom)}</AvatarFallback>
+        {avatar && <AvatarImage src={avatar} alt="" className="object-cover" />}
+        <AvatarFallback>
+          <ImageParDefaut />
+        </AvatarFallback>
       </Avatar>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">

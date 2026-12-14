@@ -63,11 +63,3 @@ export function extraitDe(publication: Pick<Publication, 'titre' | 'texte'>) {
 /** Ajouter ou retirer un identifiant d'une liste de choix. */
 export const basculerDans = (liste: string[], id: string) => (liste.includes(id) ? liste.filter((x) => x !== id) : [...liste, id])
 
-/** Les initiales d'un nom (« Jean Dupont » → « JD »), quand il n'y a pas de photo. */
-export const initiales = (nom: string) =>
-  nom
-    .split(/\s+/)
-    .map((mot) => mot[0] ?? '')
-    .join('')
-    .slice(0, 2)
-    .toUpperCase()

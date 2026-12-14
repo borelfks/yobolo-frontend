@@ -61,7 +61,7 @@ function ContenuSalle() {
   const estConsultant = account.consultantId === r.expertId
   if (!estConsultant && r.clientCompteId !== account.id) return <MessagePage type="acces" />
   const retour = estConsultant ? ROUTES.espaceConsultant.rendezVous(r.id) : mesConsultationsDe(account, 'rendez-vous', r.id)
-  const autre = estConsultant ? { nom: r.clientNom, photo: undefined, sousTitre: undefined } : { nom: x.nom, photo: x.photo || undefined, sousTitre: x.titre }
+  const autre = estConsultant ? { nom: r.clientNom, photo: undefined, civilite: undefined, sousTitre: undefined } : { nom: x.nom, photo: x.photo || undefined, civilite: x.civilite, sousTitre: x.titre }
 
   if (r.statut === 'termine') return <Fin r={r} x={x} estConsultant={estConsultant} retour={retour} />
   if (r.statut !== 'confirme' || r.mode !== 'enLigne')
@@ -82,7 +82,7 @@ function ContenuSalle() {
           <h1 className="text-titre-sm font-extrabold text-foreground">{t('titre')}</h1>
           <p className="text-sm text-muted-foreground">{t('avec', { titre: r.titre, nom: autre.nom })}</p>
         </div>
-        <TuileSalle nom={client.nom} photo={account.avatar || undefined} sousTitre={camera ? undefined : t('cameraCoupee')} muet={!micro} grande />
+        <TuileSalle nom={client.nom} photo={account.avatar || undefined} civilite={account.civilite} sousTitre={camera ? undefined : t('cameraCoupee')} muet={!micro} grande />
         <div className="flex flex-wrap gap-5">
           <label className="flex items-center gap-2 text-sm font-semibold">
             <Switch checked={micro} onCheckedChange={setMicro} />
@@ -104,7 +104,7 @@ function ContenuSalle() {
       </Carte>
     )
 
-  return <Appel r={r} estConsultant={estConsultant} autre={autre} moi={{ nom: client.nom, photo: account.avatar || undefined }} micro={micro} camera={camera} setMicro={setMicro} setCamera={setCamera} retour={retour} />
+  return <Appel r={r} estConsultant={estConsultant} autre={autre} moi={{ nom: client.nom, photo: account.avatar || undefined, civilite: account.civilite }} micro={micro} camera={camera} setMicro={setMicro} setCamera={setCamera} retour={retour} />
 }
 
 function Appel({
@@ -120,8 +120,8 @@ function Appel({
 }: {
   r: RendezVous
   estConsultant: boolean
-  autre: { nom: string; photo?: string; sousTitre?: string }
-  moi: { nom: string; photo?: string }
+  autre: { nom: string; photo?: string; civilite?: string; sousTitre?: string }
+  moi: { nom: string; photo?: string; civilite?: string }
   micro: boolean
   camera: boolean
   setMicro: (v: boolean) => void
@@ -161,10 +161,10 @@ function Appel({
           <h1 className="text-base font-extrabold">{r.titre}</h1>
           <span className="text-xs">{t('enCours', { quand: dateEtHeure(r.quand) })}</span>
         </div>
-        <TuileSalle nom={partage ? t('ecranPartage', { nom: moi.nom }) : autre.nom} photo={partage ? moi.photo : autre.photo} sousTitre={partage ? undefined : autre.sousTitre} grande />
+        <TuileSalle nom={partage ? t('ecranPartage', { nom: moi.nom }) : autre.nom} photo={partage ? moi.photo : autre.photo} civilite={partage ? moi.civilite : autre.civilite} sousTitre={partage ? undefined : autre.sousTitre} grande />
         <div className="grid grid-cols-2 gap-3 sm:w-[340px] sm:self-end">
-          <TuileSalle nom={t('vous')} photo={moi.photo} sousTitre={camera ? undefined : t('cameraCoupee')} muet={!micro} />
-          {partage && <TuileSalle nom={autre.nom} photo={autre.photo} />}
+          <TuileSalle nom={t('vous')} photo={moi.photo} civilite={moi.civilite} sousTitre={camera ? undefined : t('cameraCoupee')} muet={!micro} />
+          {partage && <TuileSalle nom={autre.nom} photo={autre.photo} civilite={autre.civilite} />}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           {bascule(micro, micro ? t('couperMicro') : t('activerMicro'), Mic, MicOff, () => setMicro(!micro))}
