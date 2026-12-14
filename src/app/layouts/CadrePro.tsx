@@ -6,7 +6,6 @@ import { BulleAide } from '@/modules/pages/components/assistance/BulleAide'
 import { Button } from '@/shared/shadcn/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/shared/shadcn/sheet'
 import { Entete } from './Entete'
-import { PiedDePage } from './PiedDePage'
 
 /** Le menu d'un espace : `onNavigate` ferme le tiroir (téléphone), `enTete` y pose le bouton « Fermer ». */
 export type MenuEspace = ComponentType<{ onNavigate?: () => void; enTete?: ReactNode }>
@@ -60,7 +59,6 @@ export function CadrePro({ Menu: MenuDeLEspace, libelleMenu, rubrique }: { Menu:
           <RouteOutlet />
         </main>
       </div>
-      <PiedDePage />
       <BulleAide />
     </div>
   )

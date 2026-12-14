@@ -201,6 +201,14 @@ export function MenuCompte() {
             <LogOut aria-hidden />
             {t('compte.deconnexion')}
           </DropdownMenuItem>
+          {/* Ce que disait le pied de page, retiré pour un compte connecté (décision du 2026-12-14), en une ligne discrète. */}
+          <div className="flex flex-wrap items-center gap-x-1.5 px-3 pt-2 pb-1 text-legende text-muted-foreground">
+            <DropdownMenuItem asChild className="min-h-0 rounded-sm p-0 text-legende font-semibold text-muted-foreground focus:bg-transparent focus:text-foreground focus:underline">
+              <Lien to={ROUTES.terms}>{t('pied.conditions')}</Lien>
+            </DropdownMenuItem>
+            <span aria-hidden>·</span>
+            <span>{t('pied.copyright')}</span>
+          </div>
         </DropdownMenuContent>
       </DropdownMenu>
       <CreationEspace ouverte={creation} onFermer={() => setCreation(false)} />
