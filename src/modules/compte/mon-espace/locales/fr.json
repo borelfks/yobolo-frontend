@@ -176,7 +176,8 @@
       "photoLecture": "L’image n’a pas pu être lue.",
       "enregistrement": "Le profil n’a pas pu être enregistré. Réessayez.",
       "prenom": "Le prénom est requis.",
-      "telephonePris": "Ce numéro est déjà utilisé par un autre compte."
+      "telephonePris": "Ce numéro est déjà utilisé par un autre compte.",
+      "civilite": "Choisissez votre civilité."
     },
     "prenom": "Prénom",
     "nationalite": "Nationalité",

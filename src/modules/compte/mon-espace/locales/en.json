@@ -176,7 +176,8 @@
       "photoLecture": "The image could not be read.",
       "enregistrement": "The profile could not be saved. Please try again.",
       "prenom": "First name is required.",
-      "telephonePris": "This number is already used by another account."
+      "telephonePris": "This number is already used by another account.",
+      "civilite": "Choose your title."
     },
     "prenom": "First name",
     "nationalite": "Nationality",

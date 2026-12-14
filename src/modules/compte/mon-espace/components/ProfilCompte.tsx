@@ -22,9 +22,10 @@ import type { Lieu } from '@/shared/types'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
 import { CIVILITES, NATIONALITES } from '@/shared/utils/personne'
+import { champCivilite, type CiviliteSaisie } from '@/shared/utils/civilite'
 
 type Valeurs = {
-  civilite: (typeof CIVILITES)[number]
+  civilite: CiviliteSaisie
   prenom: string
   nom: string
   nationalite: string
@@ -57,7 +58,7 @@ export function ProfilCompte() {
   const schema = useMemo(
     () =>
       z.object({
-        civilite: z.enum(CIVILITES),
+        civilite: champCivilite(t('profil.erreurs.civilite')),
         prenom: z.string().trim().min(1, t('profil.erreurs.prenom')),
         nom: z.string().trim().min(1, t('profil.erreurs.nom')),
         nationalite: z.string(),
@@ -76,7 +77,7 @@ export function ProfilCompte() {
   const [prenomDeduit = '', ...reste] = (account?.name ?? '').split(' ')
   // Ce qui est enregistré : les valeurs de départ, et la référence de « Enregistrer » (gris tant que rien n'a changé).
   const depart = {
-    civilite: account?.civilite ?? 'Monsieur',
+    civilite: (account?.civilite ?? '') as CiviliteSaisie,
     prenom: account?.prenom ?? prenomDeduit,
     nom: account?.nom ?? reste.join(' '),
     nationalite: account?.nationalite ?? '',
@@ -102,7 +103,7 @@ export function ProfilCompte() {
     const telephone = formaterNumero(v.telephone)
     try {
       await data.update('comptes', account.id, {
-        civilite: v.civilite,
+        civilite: v.civilite || undefined,
         prenom: v.prenom.trim(),
         nom: v.nom.trim(),
         name: `${v.prenom.trim()} ${v.nom.trim()}`,
@@ -142,15 +143,16 @@ export function ProfilCompte() {
       <EnTeteCompte titre={t('profil.titre')} texte={t('profil.texte')} />
       <PhotoDuCompte compte={account} size={88} variante="profil" />
       <form noValidate onSubmit={(ev) => void enregistrer(ev)} className="flex flex-col gap-3.5">
-        <fieldset className="flex flex-col gap-2">
+        <fieldset className="flex flex-col gap-2" aria-invalid={!!formState.errors.civilite || undefined}>
           <legend className="mb-2 text-sm font-bold">{t('profil.civilite')}</legend>
-          <ToggleGroup type="single" variant="outline" value={watch('civilite')} onValueChange={(v) => v && setValue('civilite', CIVILITES.find((c) => c === v) ?? 'Monsieur', { shouldDirty: true })}>
+          <ToggleGroup type="single" variant="outline" value={watch('civilite')} onValueChange={(v) => v && setValue('civilite', CIVILITES.find((c) => c === v) ?? '', { shouldDirty: true, shouldValidate: true })}>
             {CIVILITES.map((c) => (
               <ToggleGroupItem key={c} value={c}>
                 {tc(`personne.civilites.${c}`)}
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
+          {formState.errors.civilite?.message && <p className="text-xs font-semibold text-destructive">{formState.errors.civilite?.message}</p>}
         </fieldset>
         <div className="grid gap-3 lg:grid-cols-2">
           <Champ id="profil-prenom" label={t('profil.prenom')} erreur={e.prenom?.message}>

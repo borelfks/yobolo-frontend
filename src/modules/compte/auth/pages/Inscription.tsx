@@ -26,6 +26,7 @@ import { villeDuLieu } from '@/shared/utils/geographie'
 import { normaliserIdentifiant, protegerMotDePasse } from '@/shared/utils/motDePasse'
 import { CIVILITES, NATIONALITES } from '@/shared/utils/personne'
 import { ROUTES } from '@/shared/utils/routes'
+import { champCivilite, type CiviliteSaisie } from '@/shared/utils/civilite'
 
 const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 
@@ -67,7 +68,7 @@ export function Inscription() {
         .object({
           prenom: z.string().trim().min(1, t('inscription.errors.prenom')),
           nom: z.string().trim().min(1, t('inscription.errors.nom')),
-          civilite: z.enum(CIVILITES),
+          civilite: champCivilite(t('inscription.errors.civilite')),
           nationalite: z.string().min(1, t('inscription.errors.nationalite')),
           region: z.string().min(1, tc('geographie.erreurs.region')),
           departement: z.string().min(1, tc('geographie.erreurs.departement')),
@@ -86,7 +87,7 @@ export function Inscription() {
     resolver: zodResolver(schemaPersonne),
     // Revalidé à chaque saisie une fois le champ quitté : un message disparaît dès que le champ est corrigé.
     mode: 'onTouched',
-    defaultValues: { prenom: '', nom: '', civilite: 'Monsieur' as const, nationalite: '', region: '', departement: '', arrondissement: '', quartier: '', telephone: '', whatsapp: true, email: '', motDePasse: '', confirmation: '' },
+    defaultValues: { prenom: '', nom: '', civilite: '' as CiviliteSaisie, nationalite: '', region: '', departement: '', arrondissement: '', quartier: '', telephone: '', whatsapp: true, email: '', motDePasse: '', confirmation: '' },
   })
 
   // Le lieu (contrôlé) écrit dans le formulaire.
@@ -115,7 +116,7 @@ export function Inscription() {
         statut: 'Validé',
         prenom: v.prenom.trim(),
         nom: v.nom.trim(),
-        civilite: v.civilite,
+        civilite: v.civilite || undefined,
         nationalite: v.nationalite,
         region: v.region,
         departement: v.departement,
@@ -179,15 +180,16 @@ export function Inscription() {
                 <ChampTexte id="insc-nom" autoComplete="family-name" placeholder={t('inscription.exemples.nom')} aria-invalid={!!ep.nom || undefined} {...registerP('nom')} />
               </Champ>
             </div>
-            <fieldset className="flex flex-col gap-1.5">
+            <fieldset className="flex flex-col gap-1.5" aria-invalid={!!ep.civilite || undefined}>
               <legend className="mb-1.5 text-sm font-bold text-foreground">{t('inscription.champs.civilite')}</legend>
-              <RadioGroup value={watchP('civilite')} onValueChange={(v) => setP('civilite', v as (typeof CIVILITES)[number])} aria-label={t('inscription.champs.civilite')} className="flex flex-wrap gap-2.5">
+              <RadioGroup value={watchP('civilite')} onValueChange={(v) => setP('civilite', v as CiviliteSaisie, { shouldValidate: true })} aria-label={t('inscription.champs.civilite')} className="flex flex-wrap gap-2.5">
                 {CIVILITES.map((c) => (
                   <RadioGroupOption key={c} value={c}>
                     {tc(`personne.civilites.${c}`)}
                   </RadioGroupOption>
                 ))}
               </RadioGroup>
+              {ep.civilite?.message && <p className="text-xs font-semibold text-destructive">{ep.civilite?.message}</p>}
             </fieldset>
             <Champ id="insc-nationalite" label={t('inscription.champs.nationalite')} erreur={ep.nationalite?.message}>
               <ListeDeroulante

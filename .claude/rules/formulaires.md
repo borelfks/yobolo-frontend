@@ -6,7 +6,7 @@
 4. **Messages** : traduits, sous le champ (`Champ`, `aria-invalid`) ou en message éphémère, et disent **comment corriger** (« Le mot de passe compte au moins 8 caractères. »). Les messages zod sont des clés, résolues par `t`. Une **case obligatoire** (« Je certifie… », « J’accepte… ») a son message **sous la case** (`CaseACocher erreur`), jamais en message éphémère ; un envoi refusé **fait défiler jusqu'au premier champ en erreur** et lui donne le focus (`allerALErreur`, `shared/utils/erreurs.ts` ; décision du 2026-12-13).
 5. **Règles actuelles :**
    - connexion : identifiant obligatoire, mot de passe de 6 caractères au moins ;
-   - inscription d'une personne : prénom, nom, civilité, nationalité, lieu ; téléphone camerounais (9 chiffres sans 0 devant, mobile 6… ou fixe 2…, vérifié par libphonenumber-js, `numeroValide`) ; e-mail facultatif ; mot de passe de 8 caractères + confirmation ; puis code à 6 chiffres ;
+   - inscription d'une personne : prénom, nom, **civilité obligatoire** (rien de coché d'avance, « Choisissez votre civilité. » ; aussi dans « Devenir consultant » et « Mon profil », `champCivilite`, décision du 2026-12-14), nationalité, lieu ; téléphone camerounais (9 chiffres sans 0 devant, mobile 6… ou fixe 2…, vérifié par libphonenumber-js, `numeroValide`) ; e-mail facultatif ; mot de passe de 8 caractères + confirmation ; puis code à 6 chiffres ;
    - inscription d'une école : type, raison sociale, sigle, responsable, téléphone, e-mail, lieu, mot de passe ; puis code ; puis pièces (accords de création et d'ouverture, NIU et son certificat) ;
    - avis : note obligatoire, commentaire d'au moins 10 caractères ;
    - mot de passe (paramètres) : 8 caractères, une majuscule, un chiffre, un caractère spécial.

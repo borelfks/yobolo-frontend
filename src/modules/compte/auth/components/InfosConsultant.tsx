@@ -13,6 +13,7 @@ import type { Compte, Lieu, ModeIntervention, PrestationConsultant } from '@/sha
 import { EXPERIENCES_CONSULTANT, MODES_INTERVENTION, PRESTATIONS_CONSULTANT } from '@/shared/utils/consultation'
 import { CIVILITES, NATIONALITES } from '@/shared/utils/personne'
 import { chiffresDuNumero, numeroValide } from '@/shared/utils/telephone'
+import { champCivilite, type CiviliteSaisie } from '@/shared/utils/civilite'
 
 const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 /** Les deux étapes que couvre ce formulaire ; les champs de « Infos » sont vérifiés avant de passer à « Activité ». */
@@ -25,7 +26,7 @@ const CHAMPS_INFOS = ['prenom', 'nom', 'civilite', 'nationalite', ...LIEU, 'adre
 export type InfosConsultantSaisies = {
   prenom: string
   nom: string
-  civilite: (typeof CIVILITES)[number]
+  civilite: CiviliteSaisie
   nationalite: string
   titre: string
   domaines: string[]
@@ -71,7 +72,7 @@ export function InfosConsultant({
         .object({
           prenom: z.string().trim().min(1, t('errors.prenom')),
           nom: z.string().trim().min(1, t('errors.nom')),
-          civilite: z.enum(CIVILITES),
+          civilite: champCivilite(t('errors.civilite')),
           nationalite: z.string().min(1, t('errors.nationalite')),
           titre: z.string().trim().min(3, t('consultant.erreurs.titre')),
           domaines: z.array(z.string()).min(1, t('consultant.erreurs.domaine')),
@@ -98,7 +99,7 @@ export function InfosConsultant({
     defaultValues: {
       prenom: reprise?.prenom ?? '',
       nom: reprise?.nom ?? '',
-      civilite: reprise?.civilite ?? ('Monsieur' as const),
+      civilite: (reprise?.civilite ?? '') as CiviliteSaisie,
       nationalite: reprise?.nationalite ?? '',
       titre: reprise?.titre ?? '',
       domaines: reprise?.domaines ?? [],
@@ -157,15 +158,16 @@ export function InfosConsultant({
               <ChampTexte id="insc-nom" autoComplete="family-name" placeholder={t('consultant.nomExemple')} aria-invalid={!!e.nom || undefined} {...register('nom')} />
             </Champ>
           </div>
-          <fieldset className="flex flex-col gap-1.5">
+          <fieldset className="flex flex-col gap-1.5" aria-invalid={!!e.civilite || undefined}>
             <legend className="mb-1.5 text-sm font-bold text-foreground">{t('champs.civilite')}</legend>
-            <RadioGroup value={watch('civilite')} onValueChange={(v) => setValue('civilite', v as (typeof CIVILITES)[number])} aria-label={t('champs.civilite')} className="flex flex-wrap gap-2.5">
+            <RadioGroup value={watch('civilite')} onValueChange={(v) => setValue('civilite', v as CiviliteSaisie, { shouldValidate: true })} aria-label={t('champs.civilite')} className="flex flex-wrap gap-2.5">
               {CIVILITES.map((c) => (
                 <RadioGroupOption key={c} value={c}>
                   {tc(`personne.civilites.${c}`)}
                 </RadioGroupOption>
               ))}
             </RadioGroup>
+            {e.civilite?.message && <p className="text-xs font-semibold text-destructive">{e.civilite?.message}</p>}
           </fieldset>
           <Champ id="insc-nationalite" label={t('champs.nationalite')} requis erreur={e.nationalite?.message}>
             <ListeDeroulante

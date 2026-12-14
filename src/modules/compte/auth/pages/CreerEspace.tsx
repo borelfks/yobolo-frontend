@@ -107,7 +107,7 @@ export function CreerEspace() {
       name: `${v.prenom.trim()} ${v.nom.trim()}`,
       prenom: v.prenom.trim(),
       nom: v.nom.trim(),
-      civilite: v.civilite,
+      civilite: v.civilite || undefined,
       nationalite: v.nationalite,
       avatar: personne.avatar,
       titre: v.titre.trim(),

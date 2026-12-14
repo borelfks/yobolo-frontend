@@ -92,7 +92,8 @@
       "nom": "Surname is required.",
       "nationalite": "Choose your nationality.",
       "phoneTaken": "This number is already used by another account.",
-      "phoneFormat": "The number has 9 digits, without a leading 0."
+      "phoneFormat": "The number has 9 digits, without a leading 0.",
+      "civilite": "Choose your title."
     },
     "verification": {
       "title": "Your institution’s documents – {{profile}}",
