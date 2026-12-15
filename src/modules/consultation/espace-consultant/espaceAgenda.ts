@@ -1,6 +1,6 @@
-import { format, getISODay, isSameDay, parseISO } from 'date-fns'
+import { addDays, format, getISODay, isSameDay, parseISO } from 'date-fns'
 import type { DisponibiliteConsultant, InscriptionFormation, RendezVous, ServiceConsultant, SessionFormation } from '@/shared/types'
-import { finSession, placesPrises } from '@/shared/utils/formations'
+import { finSession, joursSession, minutesParJour, placesPrises } from '@/shared/utils/formations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Les vues de l'agenda (image du client : Jour, Semaine, Mois). */
@@ -37,11 +37,12 @@ export const heureDe = (hhmm: string | undefined, defaut: number) => (hhmm ? Num
  */
 export type ElementAgenda = RendezVous & { session?: { serviceId: string; prises: number; places: number } }
 
-/** Les sessions du consultant (sauf les annulées), à la forme des rendez-vous. */
+/** Les sessions du consultant, à la forme des rendez-vous : une par jour (une session de deux jours paraît les deux jours). */
 export function sessionsDansAgenda(sessions: SessionFormation[], services: ServiceConsultant[], inscriptions: InscriptionFormation[], maintenant: Date): ElementAgenda[] {
   return sessions
-    .map((s) => ({
-      id: s.id,
+    .flatMap((s) => Array.from({ length: Math.max(1, joursSession(s)) }, (_, n) => ({ s, n })))
+    .map(({ s, n }) => ({
+      id: n === 0 ? s.id : `${s.id}~${n}`,
       reference: '',
       clientCompteId: '',
       clientNom: '',
@@ -49,8 +50,8 @@ export function sessionsDansAgenda(sessions: SessionFormation[], services: Servi
       expertId: s.expertId,
       serviceId: s.serviceId,
       titre: services.find((x) => x.id === s.serviceId)?.titre ?? '',
-      quand: s.quand,
-      duree: s.duree,
+      quand: addDays(parseISO(s.quand), n).toISOString(),
+      duree: minutesParJour(s),
       mode: s.mode,
       adresse: s.adresse,
       montant: s.prix,

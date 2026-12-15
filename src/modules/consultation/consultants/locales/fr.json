@@ -76,14 +76,14 @@
     "heure": "{{prix}} / heure",
     "forfait": "{{prix}} la prestation",
     "devis": "Sur devis",
-    "groupe": "{{prix}} pour le groupe",
     "pack": "{{prix}} le pack",
     "seance": "Séance de {{duree}}",
     "livrables": "Livrables",
     "contenu": "Ce que comprend le pack",
     "forfaitSeances": "Forfait {{seances}} séances : {{prix}} (au lieu de {{avant}})",
     "attestation": "Attestation de participation",
-    "gratuite": "Gratuite"
+    "gratuite": "Gratuite",
+    "place": "{{prix}} la place"
   },
   "fiche": {
     "onglets": {
@@ -786,7 +786,12 @@
       "retour": "Retour"
     },
     "fermee": "Inscriptions fermées",
-    "gratuit": "Gratuit"
+    "gratuit": "Gratuit",
+    "horaires": "Horaires",
+    "horairesJour": "{{debut}} – {{fin}}",
+    "horairesChaqueJour": "{{debut}} – {{fin}}, chaque jour",
+    "duAu_one": "Du {{du}} au {{au}}",
+    "duAu_other": "Du {{du}} au {{au}} ({{count}} jours)"
   },
   "mesFormations": {
     "titre": "Mes formations",

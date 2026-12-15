@@ -21,7 +21,7 @@ export function useTextesService() {
     if (s.tarif === undefined || s.tarification === 'devis') return t('devis')
     if (s.tarif === 0) return t('gratuite')
     const montant = fcfa(s.tarif)
-    if (s.type === 'formation') return t('groupe', { prix: montant })
+    if (s.type === 'formation') return t('place', { prix: montant })
     if (s.type === 'pack') return t('pack', { prix: montant })
     return s.tarification === 'heure' ? t('heure', { prix: montant }) : t('forfait', { prix: montant })
   }

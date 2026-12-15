@@ -76,14 +76,14 @@
     "heure": "{{prix}} / hour",
     "forfait": "{{prix}} fixed price",
     "devis": "On quotation",
-    "groupe": "{{prix}} for the group",
     "pack": "{{prix}} for the package",
     "seance": "{{duree}} session",
     "livrables": "Deliverables",
     "contenu": "What the package includes",
     "forfaitSeances": "{{seances}}-session bundle: {{prix}} (instead of {{avant}})",
     "attestation": "Certificate of attendance",
-    "gratuite": "Free"
+    "gratuite": "Free",
+    "place": "{{prix}} per place"
   },
   "fiche": {
     "onglets": {
@@ -786,7 +786,12 @@
       "retour": "Back"
     },
     "fermee": "Registration closed",
-    "gratuit": "Free"
+    "gratuit": "Free",
+    "horaires": "Times",
+    "horairesJour": "{{debut}} – {{fin}}",
+    "horairesChaqueJour": "{{debut}} – {{fin}}, each day",
+    "duAu_one": "From {{du}} to {{au}}",
+    "duAu_other": "From {{du}} to {{au}} ({{count}} days)"
   },
   "mesFormations": {
     "titre": "My training",

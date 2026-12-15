@@ -18,7 +18,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  */
 
 /** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
-export const VERSION_DONNEES = '119'
+export const VERSION_DONNEES = '120'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -81,6 +81,8 @@ function datesDeLaCopie(ligne: unknown, maintenant: Date): unknown {
   if (Array.isArray(l.fermes)) l.fermes = (l.fermes as unknown[]).map((f) => jour(f, maintenant, false))
   // Un rendez-vous et le créneau souhaité d'une demande (« J+2 10:00 ») ; un horodatage « J-0 08:30 » d'aujourd'hui.
   if ('quand' in l) l.quand = moment(l.quand, maintenant)
+  // La fin d'une session de formation (« J+15 17:00 »).
+  if ('fin' in l) l.fin = moment(l.fin, maintenant)
   if (Array.isArray(l.creneaux)) l.creneaux = (l.creneaux as unknown[]).map((c) => moment(c, maintenant))
   // Une mission : ses étapes (échéance « J+10 »), ses livrables déposés, ses dates ; un devis envoyé.
   // Un entretien d'embauche : proposé, confirmé, terminé (« J-2 09:00 ») ; son compte rendu.

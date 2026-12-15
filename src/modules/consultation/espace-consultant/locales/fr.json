@@ -389,11 +389,11 @@
       "tarif": {
         "heure": "Tarif de l’heure (FCFA)",
         "forfait": "Prix de la prestation (FCFA)",
-        "formation": "Prix pour le groupe (FCFA)",
+        "formation": "Prix d’une place (FCFA)",
         "pack": "Prix du pack (FCFA)"
       },
       "devisInfo": "Sur devis : le client décrit son besoin et vous lui proposez un prix.",
-      "participants": "Participants au plus",
+      "participants": "Places par session",
       "attestation": "Attestation de participation à la fin",
       "livrables": "Livrables",
       "livrablesExemple": "Ex. : Rapport de diagnostic",
@@ -413,7 +413,23 @@
       "actif": "En ligne",
       "actifAide": "Le service paraît sur votre page publique ; désactivé, il est caché.",
       "frais": "YIBOLO prélève 10 % sur chaque paiement : vous recevez {{net}}.",
-      "gratuite": "Formation gratuite : les participants ne paient rien"
+      "gratuite": "Formation gratuite : les participants ne paient rien",
+      "dureeAide": "Propose le dernier jour de chaque session (2 jours : du lundi au mardi).",
+      "participantsAide": "C’est aussi le plus grand groupe pour une demande d’équipe.",
+      "tarifGroupeAide": "Quand une équipe vous demande la formation à part. Le prix d’une place se fixe pour chaque session.",
+      "sessions": "Sessions",
+      "sessionsFacultatif": "(facultatif)",
+      "sessionsAide": "Une formation peut avoir plusieurs sessions : chacune a sa date, son lieu, ses places et le prix d’une place. Les clients s’inscrivent à l’une d’elles.",
+      "ajouterSession": "Ajouter une session",
+      "sessionNouvelle": "Nouvelle",
+      "retirerSession": "Retirer",
+      "gererSessions": "Gérer les sessions et les inscrits →",
+      "tarifPlaceAide": "Ce que paie chaque participant.",
+      "sessionN": "Session {{n}}",
+      "sessionsPubliees_one": "Session déjà publiée",
+      "sessionsPubliees_other": "Sessions déjà publiées ({{count}})",
+      "aucuneSession": "Aucune session : la formation pourra seulement être demandée pour une équipe. Ajoutez une session pour que les clients s’y inscrivent.",
+      "ajouterAutreSession": "Ajouter une autre session"
     },
     "annuler": "Annuler",
     "publier": {
@@ -429,12 +445,29 @@
       "description": "Décrivez le service en 20 caractères au moins.",
       "domaine": "Choisissez le domaine.",
       "tarif": "Indiquez un prix en FCFA (1 000 au moins).",
-      "participants": "Indiquez un nombre de participants entre 2 et 500.",
+      "participants": "Indiquez un nombre de places entre 2 et 500.",
       "contenu": "Ajoutez au moins deux éléments au pack.",
       "modes": "Choisissez au moins un mode d’intervention.",
       "adresse": "Indiquez l’adresse de vos locaux.",
       "seances": "Indiquez un nombre de séances entre 2 et 20.",
       "prixForfait": "Le forfait doit coûter moins que les séances séparées."
+    },
+    "sections": {
+      "service": {
+        "consultation": "Le service",
+        "formation": "La formation",
+        "pack": "Le pack"
+      },
+      "prix": {
+        "consultation": "Prix et durée",
+        "formation": "Prix et places",
+        "pack": "Prix et durée"
+      },
+      "prixAide": "Repris par chaque session ; une session peut avoir ses propres places et son propre prix.",
+      "modes": "Mode d’intervention",
+      "sessions": "Sessions",
+      "sessionsAide": "Une formation peut avoir plusieurs sessions : chacune a ses dates, ses horaires et son lieu. Les clients s’inscrivent à l’une d’elles.",
+      "publication": "Publication"
     }
   },
   "disponibilites": {
@@ -1100,9 +1133,6 @@
     "inscritLe": "inscrit {{quand}}",
     "fenetre": {
       "titre": "Publier une session",
-      "jour": "Date",
-      "heure": "Heure de début",
-      "duree": "Durée",
       "mode": "Mode",
       "adresse": "Lieu",
       "adresseExemple": "Ex. : Bastos, rue 1.750, Yaoundé",
@@ -1114,13 +1144,23 @@
       "publier": "Publier la session",
       "publiee": "Session publiée : les clients peuvent s’inscrire.",
       "erreurs": {
-        "jour": "Choisissez la date de la session.",
+        "jour": "Choisissez le premier jour de la session.",
         "heure": "Indiquez l’heure de début.",
-        "passee": "Choisissez une date et une heure à venir.",
+        "passee": "Choisissez un début à venir.",
         "adresse": "Indiquez le lieu de la session.",
         "places": "Indiquez un nombre de places entre 1 et 1 000.",
-        "prix": "Indiquez le prix d’une place (0 si elle est gratuite)."
-      }
+        "prix": "Indiquez le prix d’une place (0 si elle est gratuite).",
+        "au": "Choisissez le dernier jour, le même ou après le premier.",
+        "heures": "L’heure de fin vient après l’heure de début."
+      },
+      "du": "Du",
+      "au": "Au",
+      "auAide": "Le même jour pour une seule journée.",
+      "heureDebut": "De (heure de début)",
+      "heureFin": "À (heure de fin)",
+      "heuresAide": "Chaque jour de la session.",
+      "placesAideFormation": "Vide : les places de la formation.",
+      "prixAideFormation": "Vide : le prix d’une place de la formation."
     },
     "fermer": "Fermer les inscriptions",
     "rouvrir": "Rouvrir les inscriptions",

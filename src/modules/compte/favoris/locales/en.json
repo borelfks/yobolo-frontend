@@ -53,12 +53,12 @@
     "limite": "Closing date: {{date}}",
     "fermee": "Offer closed",
     "aPartirDe": "From {{prix}}",
-    "prixGroupe": "{{prix}} for the group",
     "surDevis": "On quotation",
     "voirProfil": "View profile",
     "prochaineSession": "Next session on {{quand}} · {{prix}} per place",
     "prochaineSessionGratuite": "Next session on {{quand}} · free",
-    "gratuite": "Free training"
+    "gratuite": "Free training",
+    "prixPlace": "{{prix}} per place"
   },
   "vide": {
     "titre": "No favourites yet",

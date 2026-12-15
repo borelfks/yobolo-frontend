@@ -728,10 +728,10 @@ export type SessionFormation = {
   id: string
   serviceId: string
   expertId: string
-  /** Début (ISO ; « J+12 09:00 » dans les données de départ). */
+  /** Début : le premier jour à l'heure de début (ISO ; « J+12 09:00 » dans les données de départ). */
   quand: string
-  /** Durée en minutes. */
-  duree: number
+  /** Fin : le dernier jour à l'heure de fin (ISO ; « J+13 17:00 »). Chaque jour va de l'heure de début à l'heure de fin. */
+  fin: string
   mode: Exclude<ModeIntervention, 'surSite'>
   /** Le lieu, en présentiel. */
   adresse?: string

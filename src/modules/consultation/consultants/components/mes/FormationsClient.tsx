@@ -5,6 +5,7 @@ import { GraduationCap } from 'lucide-react'
 import { useCollection } from '@/data'
 import { SalleSession, VignetteDate } from '@/modules/consultation/consultants/components/formations/BlocsFormation'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
+import { useDatesSession } from '@/modules/consultation/consultants/hooks/useTextesSession'
 import { BadgeSession } from '@/shared/blocs/BadgesConsultation'
 import { LigneCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
@@ -17,7 +18,6 @@ import type { Compte, InscriptionFormation, ServiceConsultant, SessionFormation 
 import { Lien } from '@/shared/ui/Lien'
 import { etatSession, mesFormationsDe, participeA, peutRejoindreSession, recuFormationDe, rejoindreFormation } from '@/shared/utils/formations'
 import { fcfa } from '@/shared/utils/format'
-import { dateEtHeure } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Une inscription, avec sa session et sa formation (lues une fois). */
@@ -38,7 +38,8 @@ type FiltreFormations = (typeof FILTRES)[number]
 export function ListeFormations({ compte }: { compte: Compte }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mesFormations' })
   const { t: tc } = useTranslation()
-  const { type, duree } = useTextesService()
+  const { type } = useTextesService()
+  const { ligne: datesDe } = useDatesSession()
   const sessions = useCollection('sessionsFormation')
   const services = useCollection('servicesConsultant')
   const experts = useCollection('experts')
@@ -132,8 +133,8 @@ export function ListeFormations({ compte }: { compte: Compte }) {
                 sous={x ? [x.nom, x.titre].filter(Boolean).join(' · ') : undefined}
                 details={
                   payeur(l.i)
-                    ? [dateEtHeure(l.s.quand), duree(l.s.duree), lieu(l.s), t('places', { count: l.i.places || 1 }), l.i.montant > 0 ? fcfa(l.i.montant) : t('gratuit'), t('pour', { noms: (l.i.participants ?? []).map((p) => (p.compteId === compte.id ? t('vous') : p.nom)).join(', ') })].join(' · ')
-                    : [dateEtHeure(l.s.quand), duree(l.s.duree), lieu(l.s), t('inscritPar', { nom: l.i.nom })].join(' · ')
+                    ? [datesDe(l.s), lieu(l.s), t('places', { count: l.i.places || 1 }), l.i.montant > 0 ? fcfa(l.i.montant) : t('gratuit'), t('pour', { noms: (l.i.participants ?? []).map((p) => (p.compteId === compte.id ? t('vous') : p.nom)).join(', ') })].join(' · ')
+                    : [datesDe(l.s), lieu(l.s), t('inscritPar', { nom: l.i.nom })].join(' · ')
                 }
                 actions={actions(l, groupeDe(l))}
               />

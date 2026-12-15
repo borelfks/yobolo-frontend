@@ -113,12 +113,12 @@ export function useFavorisAffiches() {
         logo: s.titre,
         titre: s.titre,
         sous: `${c.nom} · ${c.ville}`,
-        // La prochaine session où s'inscrire (prix d'une place), sinon le prix pour le groupe.
+        // La prochaine session où s'inscrire (prix d'une place), sinon le prix d'une place de la formation.
         details: (() => {
           const prochaine = prochaineSession(s.id, sessions, inscriptions, maintenant)
           if (prochaine) return prochaine.prix > 0 ? t('ligne.prochaineSession', { quand: formaterDate(prochaine.quand, 'abregee'), prix: fcfa(prochaine.prix) }) : t('ligne.prochaineSessionGratuite', { quand: formaterDate(prochaine.quand, 'abregee') })
           if (s.tarif === 0) return t('ligne.gratuite')
-          return s.tarif !== undefined && s.tarification !== 'devis' ? t('ligne.prixGroupe', { prix: fcfa(s.tarif) }) : t('ligne.surDevis')
+          return s.tarif !== undefined && s.tarification !== 'devis' ? t('ligne.prixPlace', { prix: fcfa(s.tarif) }) : t('ligne.surDevis')
         })(),
         action: t('ligne.voirDetails'),
         vers: ROUTES.formationConsultant(s.id),

@@ -70,7 +70,8 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
   const souhaites = d.creneaux.filter(libre)
   const [choix, setChoix] = useState(() => souhaites[0] ?? AUTRE)
   const [autre, setAutre] = useState<string[]>([])
-  const [montant, setMontant] = useState(() => (service?.tarif !== undefined && service.tarification !== 'devis' ? String(service.tarif) : ''))
+  // Une formation demandée pour une équipe : le prix d'une place pour chaque participant.
+  const [montant, setMontant] = useState(() => (service?.tarif !== undefined && service.tarification !== 'devis' ? String(service.type === 'formation' && d.participants ? service.tarif * d.participants : service.tarif) : ''))
 
   const [adresse, setAdresse] = useState(() => (d.mode === 'presentiel' ? (service?.adresse ?? moi.adresse ?? '') : ''))
   const [essai, setEssai] = useState(false)

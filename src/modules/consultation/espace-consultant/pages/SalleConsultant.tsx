@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Presentation, Video } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
+import { useDatesSession } from '@/modules/consultation/consultants/hooks/useTextesSession'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { CartePro, SquelettePro } from '@/shared/blocs/BlocsPro'
@@ -27,6 +28,7 @@ export function SalleConsultant() {
 function Liste() {
   const { t } = useTranslation('consultant', { keyPrefix: 'salle' })
   const { duree } = useTextesService()
+  const { ligne: datesDe } = useDatesSession()
   const moi = useMoiConsultant()
   const liste = useCollection('rendezVous')
     .filter((r) => r.expertId === moi?.id && r.statut === 'confirme' && r.mode === 'enLigne')
@@ -77,7 +79,7 @@ function Liste() {
                 key={s.id}
                 debut={<Pastille icone={Presentation} ton="violet" />}
                 titre={services.find((x) => x.id === s.serviceId)?.titre ?? ''}
-                detail={`${t('sessionPlaces', { count: placesPrises(s, inscriptions) })} · ${dateEtHeure(s.quand)} · ${duree(s.duree)}`}
+                detail={`${t('sessionPlaces', { count: placesPrises(s, inscriptions) })} · ${datesDe(s)}`}
                 fin={
                   <span className="flex flex-wrap gap-2">
                     <Button asChild variant="secondary" size="sm">

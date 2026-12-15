@@ -1,5 +1,5 @@
 import i18next from 'i18next'
-import { addMinutes, isSameDay, parseISO } from 'date-fns'
+import { differenceInCalendarDays, differenceInMinutes, parseISO, setHours, setMinutes, startOfDay } from 'date-fns'
 import { data } from '@/data'
 import type { Compte, InscriptionFormation, MoyenPaiement, ParticipantFormation, ServiceConsultant, SessionFormation } from '@/shared/types'
 import { notifier, notifierLesFavoris } from '@/shared/utils/notifications'
@@ -9,8 +9,9 @@ import { ROUTES } from '@/shared/utils/routes'
 
 /*
  * Les sessions des formations d'un consultant (séminaire, conférence, atelier,
- * formation ; demande du 2026-12-15) : le consultant publie des sessions (une
- * date, en ligne ou dans un lieu, des places, le prix d'une place) ; une
+ * formation ; demande du 2026-12-15) : le consultant publie des sessions (du
+ * premier au dernier jour, de l'heure de début à l'heure de fin chaque jour, en
+ * ligne ou dans un lieu, des places, le prix d'une place) ; une
  * personne ou une organisation s'inscrit et paie sa place (paiement simulé,
  * 10 % pour YIBOLO, comme un rendez-vous). Un seul code pour le site,
  * l'espace du consultant et l'admin.
@@ -21,7 +22,15 @@ const fr = () => i18next.getFixedT('fr', 'common', 'consultation.notif.formation
 
 /** L'état d'une session, calculé à la lecture : à venir, en cours ou passée. */
 export type EtatSession = 'aVenir' | 'enCours' | 'passee'
-export const finSession = (s: Pick<SessionFormation, 'quand' | 'duree'>) => addMinutes(parseISO(s.quand), s.duree)
+export const finSession = (s: Pick<SessionFormation, 'fin'>) => parseISO(s.fin)
+/** Le nombre de jours d'une session, du premier au dernier. */
+export const joursSession = (s: Pick<SessionFormation, 'quand' | 'fin'>) => differenceInCalendarDays(parseISO(s.fin), parseISO(s.quand)) + 1
+/** La durée de chaque journée, en minutes (de l'heure de début à l'heure de fin). */
+export function minutesParJour(s: Pick<SessionFormation, 'quand' | 'fin'>) {
+  const debut = parseISO(s.quand)
+  const fin = parseISO(s.fin)
+  return differenceInMinutes(setMinutes(setHours(debut, fin.getHours()), fin.getMinutes()), debut)
+}
 export function etatSession(s: SessionFormation, maintenant: Date): EtatSession {
   if (parseISO(s.quand) > maintenant) return 'aVenir'
   return finSession(s) > maintenant ? 'enCours' : 'passee'
@@ -49,8 +58,8 @@ export const fermetureDe = (s: SessionFormation, inscriptions: InscriptionFormat
 export const prochaineSession = (serviceId: string, sessions: SessionFormation[], inscriptions: InscriptionFormation[], maintenant: Date) =>
   sessions.filter((s) => s.serviceId === serviceId && etatSession(s, maintenant) === 'aVenir' && !fermetureDe(s, inscriptions)).toSorted((a, b) => a.quand.localeCompare(b.quand))[0]
 
-/** Une session en ligne se rejoint le jour prévu, jusqu'à sa fin (comme un entretien d'embauche). */
-export const peutRejoindreSession = (s: SessionFormation, maintenant: Date) => s.mode === 'enLigne' && isSameDay(parseISO(s.quand), maintenant) && finSession(s) > maintenant
+/** Une session en ligne se rejoint ses jours prévus, du premier jour jusqu'à sa fin (comme un entretien d'embauche). */
+export const peutRejoindreSession = (s: SessionFormation, maintenant: Date) => s.mode === 'enLigne' && maintenant >= startOfDay(parseISO(s.quand)) && finSession(s) > maintenant
 
 /** Où un client retrouve ses formations : une personne dans « Mes formations », une école ou une entreprise dans les Consultations de son espace. */
 export const mesFormationsDe = (c: Pick<Compte, 'role' | 'ecoleId'>) => (c.role === 'entreprise' || c.ecoleId ? mesConsultationsDe(c, 'formations') : ROUTES.mesFormations)
@@ -59,8 +68,11 @@ export const recuFormationDe = (c: Pick<Compte, 'role' | 'ecoleId'>, paiement: s
 /** Rejoindre une session en ligne depuis « Mes formations » (la salle s'ouvre dans la page). */
 export const rejoindreFormation = (c: Pick<Compte, 'role' | 'ecoleId'>, session: string) => `${mesFormationsDe(c)}?rejoindre=${encodeURIComponent(session)}`
 
+/** Ce que le consultant saisit pour une session (début, fin, lieu, places, prix d’une place). */
+export type ChampsSession = Pick<SessionFormation, 'quand' | 'fin' | 'mode' | 'adresse' | 'places' | 'prix'>
+
 /** Le consultant publie une session ; les personnes qui gardent cette formation en favori sont prévenues. */
-export async function creerSession(service: ServiceConsultant, champs: Pick<SessionFormation, 'quand' | 'duree' | 'mode' | 'adresse' | 'places' | 'prix'>) {
+export async function creerSession(service: ServiceConsultant, champs: ChampsSession) {
   const s = await data.create('sessionsFormation', { ...champs, serviceId: service.id, expertId: service.expertId, statut: 'ouverte', le: new Date().toISOString() }, 'ses')
   await notifierLesFavoris(service.id, { type: 'consultation', titre: fr()('nouvelleSessionTitre'), texte: fr()('nouvelleSessionTexte', { titre: service.titre, quand: dateEtHeure(s.quand) }), vers: ROUTES.formationConsultant(service.id) })
   return s

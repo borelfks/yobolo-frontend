@@ -5,7 +5,7 @@ import { CalendarDays, Clock, MapPin, Plus, Users, Video, Wallet, X } from 'luci
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { FenetrePaiement } from '@/modules/consultation/consultants/components/mes/BlocsRendezVous'
-import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
+import { useDatesSession } from '@/modules/consultation/consultants/hooks/useTextesSession'
 import { BadgeSession } from '@/shared/blocs/BadgesConsultation'
 import { Fait, TitreCarte } from '@/shared/blocs/Fiche'
 import { Champ, ChampTelephone } from '@/shared/blocs/Formulaire'
@@ -22,18 +22,18 @@ import { chiffresDuNumero, masquerNumero, numeroValide } from '@/shared/utils/te
 import { dateEtHeure } from '@/shared/utils/reservations'
 
 /**
- * Ce qu'on sait d'une session de formation : la date, la durée, en ligne ou
+ * Ce qu'on sait d'une session de formation : les dates (du … au …), les horaires, en ligne ou
  * le lieu, les places (restantes, ou les inscrits pour le consultant), le prix
  * d'une place. Un seul bloc pour la page de la formation, « Mes formations »
  * et les sessions du consultant.
  */
 export function FaitsSession({ s, places, colonnes = 2 }: { s: SessionFormation; /** Le texte des places (« 12 places restantes », « 18 inscrits sur 30 »). */ places?: string; colonnes?: 2 | 3 }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'formation' })
-  const { duree } = useTextesService()
+  const { date, horaires } = useDatesSession()
   return (
     <div className={colonnes === 3 ? 'grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-3' : 'grid grid-cols-2 gap-2 sm:gap-2.5'}>
-      <Fait icone={<CalendarDays />} libelle={t('quand')} valeur={dateEtHeure(s.quand)} />
-      <Fait icone={<Clock />} libelle={t('duree')} valeur={duree(s.duree)} />
+      <Fait icone={<CalendarDays />} libelle={t('quand')} valeur={date(s)} />
+      <Fait icone={<Clock />} libelle={t('horaires')} valeur={horaires(s)} />
       <Fait icone={s.mode === 'enLigne' ? <Video /> : <MapPin />} libelle={t('lieu')} valeur={<span className="[overflow-wrap:anywhere]">{s.mode === 'enLigne' ? t('enLigne') : s.adresse || t('presentiel')}</span>} />
       <Fait icone={<Wallet />} libelle={t('prixPlace')} valeur={s.prix > 0 ? fcfa(s.prix) : t('gratuit')} />
       {places && <Fait icone={<Users />} libelle={t('places')} valeur={places} />}

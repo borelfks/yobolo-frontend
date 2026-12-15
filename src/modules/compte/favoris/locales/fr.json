@@ -53,12 +53,12 @@
     "limite": "Date limite : {{date}}",
     "fermee": "Offre fermée",
     "aPartirDe": "À partir de {{prix}}",
-    "prixGroupe": "{{prix}} pour le groupe",
     "surDevis": "Sur devis",
     "voirProfil": "Voir le profil",
     "prochaineSession": "Prochaine session le {{quand}} · {{prix}} la place",
     "prochaineSessionGratuite": "Prochaine session le {{quand}} · gratuite",
-    "gratuite": "Formation gratuite"
+    "gratuite": "Formation gratuite",
+    "prixPlace": "{{prix}} la place"
   },
   "vide": {
     "titre": "Aucun favori pour le moment",
