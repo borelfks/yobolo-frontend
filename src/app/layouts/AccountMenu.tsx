@@ -5,7 +5,6 @@ import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, FileT
 import { useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
-import { buttonVariants } from '@/shared/shadcn/variants'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { Lien } from '@/shared/ui/Lien'
 import { LienActif } from '@/shared/ui/LienActif'
@@ -138,7 +137,8 @@ export function MenuCompte() {
         { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
       ]
   const photo = (classe: string) => <TuileEspace resume={r.resume} className={classe} />
-  const entree = 'min-h-11 gap-3 rounded-md px-3 text-sm font-semibold text-foreground focus:bg-background [&_svg]:size-5'
+  // Des lignes de 36 px sur ordinateur, 44 px sur téléphone (zone de toucher) : le menu reste court.
+  const entree = 'min-h-11 gap-3 rounded-md px-3 text-sm font-semibold text-foreground focus:bg-background sm:min-h-9 sm:py-1.5 [&_svg]:size-5'
   return (
     <>
       <DropdownMenu modal={false}>
@@ -163,25 +163,34 @@ export function MenuCompte() {
           sideOffset={10}
           collisionPadding={0}
           aria-label={t('compte.menu')}
-          className="flex w-[300px] flex-col rounded-xl p-2.5 shadow-account max-sm:w-screen max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 max-sm:px-3 max-sm:pb-3"
+          className="flex max-h-[calc(100dvh-5rem)] w-[300px] flex-col overflow-y-auto rounded-xl p-2 shadow-account max-sm:w-screen max-sm:rounded-none max-sm:border-x-0 max-sm:border-b-0 max-sm:px-3 max-sm:pb-3"
         >
-          <div className="flex items-center gap-3 px-1.5 pt-1.5 pb-3">
-            {photo('size-14')}
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <b className="text-ui text-foreground">{r.nom}</b>
-              <span className="text-xs text-muted-foreground">{r.role}</span>
-            </span>
-          </div>
-          {r.voir && (
-            <DropdownMenuItem asChild className={cn(buttonVariants({ variant: 'secondary', size: 'md' }), 'mx-1 mb-2 min-h-9 justify-center text-primary focus:bg-primary-soft focus:text-primary')}>
-              <Lien to={r.voir}>{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.voirProfil')}</Lien>
+          {/* L'en-tête est lui-même le lien « Voir mon profil » (ou « Voir ma page publique ») : une ligne de moins. */}
+          {r.voir ? (
+            <DropdownMenuItem asChild className="gap-3 rounded-lg p-1.5 focus:bg-background">
+              <Lien to={r.voir}>
+                {photo('size-12')}
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <b className="text-ui text-foreground">{r.nom}</b>
+                  <span className="text-xs text-muted-foreground">{r.role}</span>
+                  <span className="text-xs font-bold text-primary">{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.voirProfil')}</span>
+                </span>
+              </Lien>
             </DropdownMenuItem>
+          ) : (
+            <div className="flex items-center gap-3 p-1.5">
+              {photo('size-12')}
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <b className="text-ui text-foreground">{r.nom}</b>
+                <span className="text-xs text-muted-foreground">{r.role}</span>
+              </span>
+            </div>
           )}
-          <DropdownMenuSeparator className="mx-1 mt-0 mb-1.5" />
-          {(mesEspaces.length > 0 || libres.length > 0) && (
+          <DropdownMenuSeparator className="mx-1 my-1.5" />
+          {(mesEspaces.length > 1 || libres.length > 0) && (
             <>
-              {/* Mes espaces : on passe de l'un à l'autre (comme yibolo-client, décision du 2026-12-14). */}
-              <ListeMesEspaces onCreer={() => setCreation(true)} />
+              {/* Mes espaces : les autres espaces (l'actif est en tête) ; on passe de l'un à l'autre (comme yibolo-client, décision du 2026-12-14). */}
+              <ListeMesEspaces sansActif onCreer={() => setCreation(true)} />
               <DropdownMenuSeparator className="mx-1 my-1.5" />
             </>
           )}
@@ -205,7 +214,7 @@ export function MenuCompte() {
             {t('compte.deconnexion')}
           </DropdownMenuItem>
           {/* Ce que disait le pied de page, retiré pour un compte connecté (décision du 2026-12-14), en une ligne discrète. */}
-          <div className="flex flex-wrap items-center gap-x-1.5 px-3 pt-2 pb-1 text-legende text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-1.5 px-3 pt-1.5 pb-0.5 text-legende text-muted-foreground">
             <DropdownMenuItem asChild className="min-h-0 rounded-sm p-0 text-legende font-semibold text-muted-foreground focus:bg-transparent focus:text-foreground focus:underline">
               <Lien to={ROUTES.terms}>{t('pied.conditions')}</Lien>
             </DropdownMenuItem>

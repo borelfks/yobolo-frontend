@@ -9,7 +9,7 @@ import { cn } from '@/shared/utils/cn'
 import { TuileEspace } from './BasculeEspace'
 import { useBasculeEspace, useMesEspaces, useNonLuesDe, useResumeEspace } from './useEspaces'
 
-const ENTREE = 'min-h-11 gap-3 rounded-md px-3 text-sm font-semibold text-foreground focus:bg-background [&_svg]:size-5'
+const ENTREE = 'min-h-11 gap-3 rounded-md px-3 text-sm font-semibold text-foreground focus:bg-background sm:min-h-9 sm:py-1.5 [&_svg]:size-5'
 
 /**
  * Les lignes de « Mes espaces », dans un menu déroulant : la personne et ses
@@ -17,7 +17,7 @@ const ENTREE = 'min-h-11 gap-3 rounded-md px-3 text-sm font-semibold text-foregr
  * « Créer un espace » s'il reste un type à créer. Un clic demande
  * confirmation (« Passer à … ? »), comme yibolo-client.
  */
-export function ListeMesEspaces({ onCreer }: { onCreer: () => void }) {
+export function ListeMesEspaces({ onCreer, sansActif = false }: { onCreer: () => void; /** Le menu du compte montre déjà l'espace actif en tête : ici, seulement les autres. */ sansActif?: boolean }) {
   const { t } = useTranslation('layout')
   const { personne, suspendus, account } = useSession()
   const { demanderBascule } = useBasculeEspace()
@@ -29,7 +29,7 @@ export function ListeMesEspaces({ onCreer }: { onCreer: () => void }) {
       {mesEspaces.length > 0 && (
         <DropdownMenuGroup aria-label={t('espaces.titre')}>
           <DropdownMenuLabel className="px-3 pt-1 pb-1 text-legende font-bold tracking-wide text-muted-foreground uppercase">{t('espaces.titre')}</DropdownMenuLabel>
-          {mesEspaces.map((c) => {
+          {mesEspaces.filter((c) => !sansActif || c.id !== account?.id).map((c) => {
             const actif = c.id === account?.id
             const suspendu = suspendus.includes(c)
             const resume = resumer(c)
@@ -39,7 +39,7 @@ export function ListeMesEspaces({ onCreer }: { onCreer: () => void }) {
                 key={c.id}
                 aria-current={actif || undefined}
                 aria-label={actif ? `${resume.nom} · ${t('espaces.actif')}` : suspendu ? `${resume.nom} · ${t('espaces.suspendu.type')}` : t('espaces.changer', { nom: resume.nom })}
-                className={cn(ENTREE, 'py-1.5', actif && 'bg-background')}
+                className={cn(ENTREE, 'py-1 sm:min-h-10', actif && 'bg-background')}
                 onSelect={() => {
                   if (suspendu) toast.warning(t('espaces.suspendu.message', { nom: resume.nom }))
                   else if (!actif) demanderBascule({ cible: c === personne ? null : c })
