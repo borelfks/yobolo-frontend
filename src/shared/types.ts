@@ -473,7 +473,6 @@ export type SemestreProgramme = { id: string; formationId: string; annee: string
 export type PermisInfo = Permis & { id: PermisCode }
 /** Un rôle dans l'équipe d'une organisation ; `pour` : réservé à une école ou à une entreprise (sinon : les deux). */
 export type RolePro = { id: string; nom: string; description: string; pour?: 'ecole' | 'entreprise' }
-export type NotificationPro = { id: string; /** L'établissement destinataire (absent : tous, comme celles de la maquette). */ etablissementId?: string; type: string; titre: string; texte: string; date: string; lu: boolean }
 /** Un événement de sécurité d'un compte (connexion, tentative échouée, mot de passe changé). */
 export type ActiviteSecurite = { id: string; compteId: string; evenement: 'connexion' | 'echec' | 'motDePasse'; le: string; appareil: string; ok: boolean }
 
@@ -948,7 +947,7 @@ export type AccordEtablissement = {
 }
 /** Une vidéo (présentation ou galerie) d'un établissement ou d'une auto-école ; `cibleId` '*' : pour tous. */
 /** Une notification de la cloche pour un compte. */
-export type NotificationCompte = { id: string; compteId: string; type: SujetNotification; titre: string; texte: string; quand: string; lu: boolean; /** La page qu'elle ouvre (sinon : celle de son sujet). */ vers?: string }
+export type NotificationCompte = { id: string; compteId: string; type: SujetNotification; titre: string; texte: string; /** Quand elle est arrivée (ISO), affichée « il y a 2 h » dans la langue choisie. */ le: string; lu: boolean; /** La page qu'elle ouvre. */ vers?: string }
 
 /** Le sujet d'une notification : préinscription, permis, réponse à un avis, réponse à un commentaire, nouveauté YIBOLO, réponse à une candidature, profil professionnel. */
 export type SujetNotification = 'preRegistration' | 'session' | 'review' | 'message' | 'info' | 'candidature' | 'profilPro' | 'offre' | 'consultation'

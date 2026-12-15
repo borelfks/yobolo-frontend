@@ -2,9 +2,8 @@ import i18next from 'i18next'
 import { addMinutes, parseISO } from 'date-fns'
 import { data } from '@/data'
 import type { Compte, DemandeConsultation, Expert, MoyenPaiement, PaiementConsultation, RendezVous } from '@/shared/types'
-import { dateDesDonnees, horodatage } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
-import { notifier, notifierEcole } from '@/shared/utils/notifications'
+import { notifier } from '@/shared/utils/notifications'
 import { commissionDe, compteMasque, dateEtHeure, occupe, reference } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -23,8 +22,7 @@ export const fr = () => i18next.getFixedT('fr', 'common', 'consultation.notif')
 export async function prevenir(compteId: string, titre: string, texte: string, vers: string) {
   const compte = (await data.list('comptes')).find((c) => c.id === compteId)
   if (!compte) return
-  if (compte.ecoleId) await notifierEcole(compte.ecoleId, { type: 'consultation', titre, texte, date: dateDesDonnees() })
-  else await notifier(compte.id, { type: 'consultation', titre, texte, quand: horodatage(), vers })
+  await notifier(compte.id, { type: 'consultation', titre, texte, vers })
 }
 /** Le compte d'un consultant. */
 export const compteDuConsultant = async (expertId: string) => (await data.list('comptes')).find((c) => c.consultantId === expertId)

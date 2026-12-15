@@ -617,8 +617,7 @@
     },
     "notificationCandidat": {
       "titre": "Inscription envoyée",
-      "texte": "Votre inscription au permis {{licence}} a été envoyée à {{school}}.",
-      "quand": "À l’instant"
+      "texte": "Votre inscription au permis {{licence}} a été envoyée à {{school}}."
     }
   }
 }

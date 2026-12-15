@@ -489,8 +489,7 @@
     },
     "notificationCandidat": {
       "titre": "Préinscription envoyée",
-      "texte": "Votre dossier {{training}} a été envoyé à {{school}}.",
-      "quand": "À l’instant"
+      "texte": "Votre dossier {{training}} a été envoyé à {{school}}."
     }
   },
   "ui": {

@@ -37,7 +37,6 @@ import type {
   Compte,
   DiplomeType,
   Domaine,
-  NotificationPro,
   PermisInfo,
   Quartier,
   Region,
@@ -115,7 +114,6 @@ export type Collections = {
   programme: SemestreProgramme
   permis: PermisInfo
   roles: RolePro
-  notifications: NotificationPro
   activiteSecurite: ActiviteSecurite
   evenements: Evenement
   medias: MediaEtablissement
@@ -205,7 +203,6 @@ export const COLLECTIONS = [
   'programme',
   'permis',
   'roles',
-  'notifications',
   'activiteSecurite',
   'evenements',
   'medias',

@@ -64,26 +64,58 @@
     }
   },
   "notifications": {
-    "title": "Notifications",
-    "aria_one": "Notifications ({{count}} unread)",
-    "aria_other": "Notifications ({{count}} unread)",
-    "seeAll": "See all notifications",
-    "items": {
-      "preRegistration": {
-        "title": "Pre-registration received",
-        "text": "IPC has received your BTS Accounting application.",
-        "when": "2 h ago"
-      },
-      "session": {
-        "title": "Session confirmed",
-        "text": "Licence B – starts on 15 Nov 2026.",
-        "when": "Yesterday"
-      },
-      "message": {
-        "title": "New message",
-        "text": "Me Alain Tchana has replied to you.",
-        "when": "2 days ago"
+    "titre": "Notifications",
+    "toutLire": "Mark all as read",
+    "toutesLues": "All your notifications are read",
+    "aucune": "No notifications yet.",
+    "filtres": {
+      "toutes": "All",
+      "nonLues": "Unread",
+      "nonLues_one": "Unread ({{count}})",
+      "nonLues_other": "Unread ({{count}})",
+      "titre": "Filter notifications"
+    },
+    "groupes": {
+      "nouvelles": "New",
+      "plusTot": "Earlier"
+    },
+    "aucuneNonLue": "No unread notifications.",
+    "nonLue": "Unread",
+    "parametresLien": "Notification settings →",
+    "echec": "Your preferences could not be saved. Try again.",
+    "moderation": {
+      "titre": "Content hidden by YIBOLO",
+      "texte": "{{contenu}} “{{nom}}” is no longer visible on YIBOLO.",
+      "motif": "Reason: {{motif}}.",
+      "contenus": {
+        "publications": "Your post",
+        "commentaires": "Your comment",
+        "avisEtablissements": "Your review",
+        "avisAutoEcoles": "Your review",
+        "avisConsultants": "Your review",
+        "formations": "The programme",
+        "actualites": "The news item",
+        "documents": "The document",
+        "medias": "A photo from the album",
+        "offres": "The offer",
+        "servicesConsultant": "The service"
       }
+    },
+    "actualite": {
+      "titre": "{{ecole}} posted a news item",
+      "texte": "“{{titre}}”"
+    },
+    "commentaire": {
+      "titre": "New comment",
+      "texte": "{{nom}} commented on your post “{{titre}}”."
+    },
+    "suspension": {
+      "titre": "Space suspended by YIBOLO",
+      "texte": "{{nom}} is suspended by YIBOLO: you can no longer enter it. Write to us from “Help and contact”."
+    },
+    "reactivation": {
+      "titre": "Space reopened",
+      "texte": "{{nom}} is open again: you can enter it from “My spaces”."
     }
   },
   "logo": {

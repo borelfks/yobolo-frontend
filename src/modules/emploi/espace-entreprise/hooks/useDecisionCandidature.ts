@@ -4,7 +4,6 @@ import { data, useCollection } from '@/data'
 import { cloreEntretien } from '@/shared/utils/entretiens'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 import type { Candidature, StatutCandidature } from '@/shared/types'
-import { horodatage } from '@/shared/utils/dates'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -32,7 +31,6 @@ export function useDecisionCandidature() {
           vers: ROUTES.candidatures,
           titre: t(`notification.${statut}Titre`),
           texte: statut === 'refusee' ? [t('notification.refuseeTexte', valeurs), motif && t('notification.motif', { motif }), message].filter(Boolean).join(' ') : t(`notification.${statut}Texte`, valeurs),
-          quand: horodatage(),
         })
       }
       toast.success(t(statut === 'nouvelle' ? 'remise' : statut, { nom: c.nom }))

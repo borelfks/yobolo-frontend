@@ -33,7 +33,6 @@
       "courtois": "Restez courtois et respectueux."
     },
     "visiteur": "Visiteur",
-    "aLInstant": "À l’instant",
     "toasts": {
       "tropCourt": "Votre commentaire doit compter au moins 10 caractères.",
       "merci": "Merci ! Votre avis sera publié après vérification par YIBOLO.",
@@ -87,8 +86,7 @@
     "tropCourte": "Écrivez votre réponse.",
     "notification": {
       "titre": "Réponse à votre avis",
-      "texte": "{{school}} a répondu à votre avis.",
-      "quand": "À l’instant"
+      "texte": "{{school}} a répondu à votre avis."
     }
   }
 }

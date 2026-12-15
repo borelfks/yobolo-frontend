@@ -14,6 +14,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { SymboleYibolo } from '@/shared/blocs/Marque'
 import { SkeletonText } from '@/shared/blocs/Squelettes'
 import { VisionneuseMedias } from '@/shared/blocs/Visionneuse'
+import { ListeNotifications } from '@/shared/blocs/Notifications'
 import { Rangee, Section } from './Vitrine'
 
 const VILLES = ['Yaoundé', 'Douala', 'Garoua', 'Bafoussam', 'Bamenda', 'Maroua', 'Ngaoundéré', 'Bertoua', 'Kribi', 'Limbé', 'Ebolowa', 'Buea']
@@ -127,6 +128,11 @@ export function SectionCadres() {
           <CarteCompte danger>
             <EnTeteCompte titre="Supprimer mon compte" texte="Carte « danger » : bordure rouge." />
           </CarteCompte>
+        </div>
+      </Rangee>
+      <Rangee nom="Notifications d’un compte (ListeNotifications : celles de Jean Dupont)" className="items-start">
+        <div className="w-full max-w-xl">
+          <ListeNotifications compteId="compte-jean-dupont" adresse="/design-system" />
         </div>
       </Rangee>
       <Rangee nom="Symbole · squelette de texte">

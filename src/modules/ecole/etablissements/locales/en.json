@@ -489,8 +489,7 @@
     },
     "notificationCandidat": {
       "titre": "Pre-registration sent",
-      "texte": "Your {{training}} application was sent to {{school}}.",
-      "quand": "Just now"
+      "texte": "Your {{training}} application was sent to {{school}}."
     }
   },
   "ui": {

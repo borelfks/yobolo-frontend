@@ -2,8 +2,11 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ImagePlus } from 'lucide-react'
-import { useMonEcole } from '@/modules/compte/auth/hooks/useSession'
+import { useMonEcole, useSession } from '@/modules/compte/auth/hooks/useSession'
+import i18next from 'i18next'
 import { data } from '@/data'
+import { ecoleUrl } from '@/modules/ecole/etablissements/schoolLinks'
+import { notifierLesFavoris } from '@/shared/utils/notifications'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from '@/shared/shadcn/dialog'
@@ -26,6 +29,7 @@ export function FenetreActualite({ open, onClose, actu }: { open: boolean; onClo
   const { t: tp } = useTranslation('pro')
   const id = useId()
   const { ecole } = useMonEcole()
+  const { account } = useSession()
   const [titre, setTitre] = useState(actu?.titre ?? '')
   const [categorie, setCategorie] = useState<Categorie>(CATEGORIES.find((c) => CATEGORIES_ACTUALITE[c] === actu?.categorie) ?? 'admission')
   const [limite, setLimite] = useState(actu?.dateLimite ?? '')
@@ -46,6 +50,11 @@ export function FenetreActualite({ open, onClose, actu }: { open: boolean; onClo
       if (actu) await data.update('actualites', actu.id, champs)
       else
         await data.create('actualites', { image: IMAGES_ACTUALITE[categorie], ...champs, etablissementId: ecole.id, date: dateDuJour() }, 'actualite')
+      // Une actualité qui paraît (nouvelle, ou brouillon publié) prévient les personnes qui ont l'école en favori.
+      if (statut === 'Publiée' && actu?.statut !== 'Publiée') {
+        const fr = i18next.getFixedT('fr', 'common', 'notifications.actualite')
+        await notifierLesFavoris(ecole.id, { type: 'info', titre: fr('titre', { ecole: ecole.sigle || ecole.nom }), texte: fr('texte', { titre: champs.titre }), vers: ecoleUrl(ecole, 'informations') }, account?.proprietaireId)
+      }
       toast.success(t(statut === 'Publiée' ? 'publiee' : 'brouillonEnregistre'))
       if (!actu) {
         setTitre('')

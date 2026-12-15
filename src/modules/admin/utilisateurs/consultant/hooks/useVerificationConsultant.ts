@@ -6,7 +6,6 @@ import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateu
 import { ajouterAuJournal } from '@/modules/admin/journal'
 import { ecrireStatut } from '@/modules/admin/moderation/moderationEcritures'
 import type { Expert } from '@/shared/types'
-import { horodatage } from '@/shared/utils/dates'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -25,7 +24,7 @@ export function useVerificationConsultant(x: Expert) {
   const fr = () => i18next.getFixedT('fr', 'admin-utilisateurs', 'consultant.verification')
 
   const prevenir = async (titre: string, texte: string, vers: string) => {
-    for (const c of (await data.list('comptes')).filter((c) => c.consultantId === x.id)) await notifier(c.id, { type: 'consultation', titre, texte, quand: horodatage(), vers })
+    for (const c of (await data.list('comptes')).filter((c) => c.consultantId === x.id)) await notifier(c.id, { type: 'consultation', titre, texte, vers })
   }
 
   const decider = async (el: Element, valide: boolean, motif = '') => {

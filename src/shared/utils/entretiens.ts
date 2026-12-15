@@ -2,7 +2,7 @@ import i18next from 'i18next'
 import { endOfDay, isSameDay, startOfDay } from 'date-fns'
 import { data } from '@/data'
 import type { Candidature, CompteRenduEntretien, Entretien, FormatEntretien } from '@/shared/types'
-import { formaterDate, horodatage } from '@/shared/utils/dates'
+import { formaterDate } from '@/shared/utils/dates'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -92,7 +92,7 @@ const jour = (quand: string) => formaterDate(quand, 'dateHeure')
 
 /** Prévient les comptes de l'entreprise (son espace et ses invités). */
 async function prevenirEntreprise(entrepriseId: string, titre: string, texte: string, vers: string) {
-  for (const c of (await data.list('comptes')).filter((x) => x.entrepriseId === entrepriseId)) await notifier(c.id, { type: 'candidature', titre, texte, quand: horodatage(), vers })
+  for (const c of (await data.list('comptes')).filter((x) => x.entrepriseId === entrepriseId)) await notifier(c.id, { type: 'candidature', titre, texte, vers })
 }
 
 /** Ce que l'entreprise propose : le format, l'adresse (présentiel), le jour et l'heure, une note. */
@@ -108,8 +108,7 @@ export async function proposerEntretien(c: Candidature, entreprise: { nom: strin
       type: 'candidature',
       titre: ancien ? t('modifieTitre') : t('proposeTitre'),
       texte: t(p.format === 'enLigne' ? 'proposeTexteEnLigne' : 'proposeTextePresentiel', { entreprise: entreprise.nom, offre: offre.titre, quand: jour(p.quand) }),
-      quand: horodatage(),
-      vers: ROUTES.candidatures,
+      vers: ROUTES.entretienCandidature(e.id),
     })
   return e
 }
@@ -132,7 +131,7 @@ export async function declinerEntretien(e: Entretien, motif: string) {
 export async function annulerEntretien(e: Entretien, entreprise: { nom: string }, motif: string) {
   const t = fr()
   await data.update('entretiens', e.id, { statut: 'annule', annulePar: 'entreprise', annuleLe: new Date().toISOString(), motif: motif.trim() || undefined })
-  if (e.compteId) await notifier(e.compteId, { type: 'candidature', titre: t('annuleTitre'), texte: [t('annuleTexte', { entreprise: entreprise.nom, quand: jour(e.quand) }), motif.trim() && t('motif', { motif: motif.trim() })].filter(Boolean).join(' '), quand: horodatage(), vers: ROUTES.candidatures })
+  if (e.compteId) await notifier(e.compteId, { type: 'candidature', titre: t('annuleTitre'), texte: [t('annuleTexte', { entreprise: entreprise.nom, quand: jour(e.quand) }), motif.trim() && t('motif', { motif: motif.trim() })].filter(Boolean).join(' '), vers: ROUTES.entretienCandidature(e.id) })
 }
 
 /** L'entreprise marque l'entretien terminé (fin de l'appel, ou après un entretien en présentiel). */

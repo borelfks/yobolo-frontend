@@ -1,4 +1,5 @@
 import { data } from '@/data'
+import { notifierEcole } from '@/shared/utils/notifications'
 import type { AvisAutoEcole, AvisEtablissement, InscriptionAutoEcole, Preinscription } from '@/shared/types'
 
 /**
@@ -10,9 +11,9 @@ import type { AvisAutoEcole, AvisEtablissement, InscriptionAutoEcole, Preinscrip
 const maintenant = () => new Date().toISOString()
 
 /** Annule une préinscription : l'établissement est prévenu. */
-export async function annulerPreinscription(p: Preinscription, notification: { titre: string; texte: string; date: string }) {
+export async function annulerPreinscription(p: Preinscription, notification: { titre: string; texte: string }) {
   await data.update('preinscriptions', p.id, { statut: 'Annulée', annuleeLe: maintenant() })
-  await data.create('notifications', { etablissementId: p.etablissementId, type: 'candidature', ...notification, lu: false }, 'notification')
+  await notifierEcole(p.etablissementId, { type: 'candidature', ...notification })
 }
 
 /** Annule une inscription en auto-école : la place revient à la session. */

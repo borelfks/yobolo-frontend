@@ -15,9 +15,8 @@ import { Button } from '@/shared/ui/Button'
 import { Card } from '@/shared/ui/Card'
 import { Img } from '@/shared/ui/Img'
 import { ROUTES } from '@/shared/utils/routes'
-import { dateDesDonnees, formaterDate } from '@/shared/utils/dates'
+import { formaterDate } from '@/shared/utils/dates'
 
-const aujourdhui = () => dateDesDonnees()
 
 /** Le détail d'une préinscription envoyée : formation, établissement, champs saisis, pièces jointes. */
 export function DossierPreinscription() {
@@ -39,7 +38,6 @@ export function DossierPreinscription() {
       await annulerPreinscription(p, {
         titre: t('dossiers.annulation.notificationTitre'),
         texte: t('dossiers.annulation.notificationTexte', { name: account.name, training: f?.nom ?? '' }),
-        date: aujourdhui(),
       })
       toast.success(t('dossiers.annulation.faite'))
     } catch {

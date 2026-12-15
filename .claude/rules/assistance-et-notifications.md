@@ -23,35 +23,40 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 
 ## Notifications
 ### Où elles se lisent
+**Une seule table** (`notificationsCompte`) et **une seule liste** (`ListeNotifications`, `shared/blocs/Notifications.tsx`) pour tous les comptes (décision du 2026-12-15 ; avant, les écoles avaient une table à part dont les notifications ne menaient nulle part).
 | Compte | Page | Cloche |
 |---|---|---|
-| Personne | `/notifications` | lien vers `/notifications` |
-| École | Paramètres › Notifications de l'espace pro (`/notifications` y mène) | idem |
+| Personne, consultant | `/notifications` | lien vers `/notifications` |
+| École (et auto-école) | Paramètres › Notifications de l'espace pro (`/notifications` y mène) | idem |
 | Entreprise | Paramètres › Notifications de son espace (`/notifications` y mène) | idem |
-| Admin | sa cloche dans l'admin | — |
+| Admin | sa cloche dans l'admin (signalements à traiter) | — |
+
+Chaque espace (école, entreprise, consultant) est un compte : ses notifications portent son identifiant ; « Mes espaces » montre les non lues des autres espaces.
 
 ### Comment elles se lisent
-- Un **clic** la marque lue et ouvre ce dont elle parle ; « Tout marquer comme lu » ; Toutes / Non lues ; « Nouvelles » puis « Plus tôt ». Pas de bouton par notification.
+- Un **clic** la marque lue et ouvre ce dont elle parle (`vers`) ; « Tout marquer comme lu » ; Toutes / Non lues ; « Nouvelles » puis « Plus tôt ». Pas de bouton par notification.
+- Sa date est **le moment où elle est arrivée** (`le`), affiché « il y a 2 heures », « hier », puis la date, dans la langue choisie (`dateRelative`) ; jamais un texte figé.
 - La cloche porte le nombre de non lues (« Notifications (3 non lues) » pour les lecteurs d'écran).
 - Une notification arrive **toujours dans l'application** ; les réglages ne choisissent que **SMS** et **E-mail** (par sujet).
+- Son texte est écrit **en français** (une donnée, comme le reste de la base).
 
 ### Qui est prévenu de quoi
-| Événement | Prévenu |
-|---|---|
-| Réponse à un commentaire, actualité d'un favori, nouveauté YIBOLO | la personne |
-| Avis reçu | l'école |
-| Réponse de l'assistance | qui a écrit |
-| Candidature reçue | l'entreprise |
-| Candidature acceptée (un entretien va lui être proposé) / mise en attente / recrutée / refusée (avec le motif) | la personne ou le consultant |
-| Entretien proposé, nouveau créneau, entretien annulé par l'entreprise | le candidat |
-| Entretien confirmé ou décliné par le candidat | l'entreprise |
-| Entreprise validée / refusée | l'entreprise |
-| Consultant validé / refusé (avec le motif) | le consultant |
-| Profil professionnel validé / refusé | la personne |
-| Correction d'un accord demandée par l'admin | l'école |
-| Réservation payée, demande de consultation reçue, rendez-vous annulé ou reporté par le client, avis reçu | le consultant |
-| Demande acceptée ou refusée, rendez-vous confirmé, annulé par le consultant, consultation terminée | le client (personne, consultant ; école dans sa cloche ; entreprise) |
-| Paiement remboursé par YIBOLO | le client et le consultant |
+| Événement | Prévenu | Elle ouvre |
+|---|---|---|
+| Réponse à son commentaire ; **commentaire sur sa publication** (consultant) | la personne | la publication |
+| **Actualité d'un établissement gardé en favori** | les personnes qui l'ont en favori (pas celle qui publie) | l'onglet Informations de la fiche |
+| Avis reçu (établissement **et auto-école**) | l'école | l'onglet Avis de sa fiche (aperçu, « Répondre ») |
+| Réponse de l'assistance | qui a écrit (personne ou espace) | Aide et contact |
+| Correction d'un accord demandée par l'admin | l'école | Profil › Agrément & documents |
+| Invitation dans un espace | la personne invitée | l'espace |
+| Candidature reçue | l'entreprise | la page de l'offre |
+| Candidature acceptée / mise en attente / recrutée / refusée (avec le motif) | le candidat | Mes candidatures |
+| Entretien proposé, nouveau créneau, entretien annulé par l'entreprise | le candidat | la page de l'entretien |
+| Entretien confirmé ou décliné par le candidat | l'entreprise | l'entretien |
+| Entreprise validée / refusée ; consultant validé / refusé ; profil professionnel validé / refusé | l'espace ou la personne | son espace, son profil |
+| Événements de la Consultation (demande, réservation, mission, devis, avis, remboursement…) | le consultant ou le client (école et entreprise dans leur espace) | la demande, le rendez-vous, la mission |
+| **Contenu masqué par YIBOLO** (publication, avis, commentaire, formation, actualité, document, photo, offre, service), avec le motif ou le message réécrit dans « Masquer le contenu » | son auteur | ce contenu dans son espace |
+| **Espace suspendu par YIBOLO, puis rouvert** (école, entreprise, consultant) | la personne qui le possède | ses notifications |
 
-- **Pas** de notification pour une formation publiée par l'école elle-même, ni pour des fonctions masquées (préinscription, session de permis).
-- Écrire une notification : `notifier` (compte) / `notifierEcole` (`src/shared/utils/notifications.ts`), tables `notificationsCompte` et `notifications`.
+- **Pas** de notification pour ce qu'on vient de faire soi-même (candidature envoyée, formation publiée), ni pour des fonctions masquées (préinscription, session de permis).
+- Écrire une notification : `notifier` (un compte), `notifierEcole`, `notifierEntreprise`, `notifierConsultant`, `notifierLesFavoris` (`src/shared/utils/notifications.ts`) ; la date est mise par la fonction.

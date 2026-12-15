@@ -65,7 +65,7 @@ export function ActionsModeration({ ligne, voir }: { ligne: LigneModeration; voi
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <FenetreMasquer ouverte={fenetre === 'masquer'} onOpenChange={ouvrir('masquer')} qui={ligne.qui} texte={couper(ligne.texte.replace(/\s+/g, ' '), 140)} onMasquer={(motif, traiter) => actions.masquer(ligne, motif, traiter)} />
+      <FenetreMasquer ouverte={fenetre === 'masquer'} onOpenChange={ouvrir('masquer')} qui={ligne.qui} texte={couper(ligne.texte.replace(/\s+/g, ' '), 140)} onMasquer={(motif, traiter, message) => actions.masquer(ligne, motif, traiter, message)} />
       {voir && (
         <ApercuContenu ouverte={fenetre === 'voir'} onOpenChange={ouvrir('voir')} titre={t(VOIR[voir].titre)} qui={ligne.qui} pleinePage={voir === 'publication' ? 'publication' : voir === 'offre' ? 'offre' : undefined}>
           <ApercuDuContenu cible={ligne.cible} texte={ligne.texte} />

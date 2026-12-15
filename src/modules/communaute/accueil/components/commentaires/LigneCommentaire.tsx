@@ -78,7 +78,6 @@ export function LigneCommentaire({ commentaire, reponses }: { commentaire: Comme
           type: 'message',
           titre: t('commentaires.notification.titre'),
           texte: t('commentaires.notification.texte', { nom: account.name }),
-          quand: t('commentaires.notification.quand'),
           vers: `${ROUTES.publication(commentaire.publicationId)}#commentaires`,
         })
       toast.success(t('commentaires.reponsePubliee'))

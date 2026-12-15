@@ -1,7 +1,7 @@
 import { useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { ListeNotifications } from '@/modules/compte/mon-espace/components/ListeNotifications'
+import { ListeNotifications } from '@/shared/blocs/Notifications'
 import { ReglagesNotifications } from '@/modules/compte/mon-espace/components/ParametresCompte'
 import { APropos } from '@/modules/ecole/espace-pro/components/parametres/APropos'
 import { Compte } from '@/modules/ecole/espace-pro/components/parametres/Compte'

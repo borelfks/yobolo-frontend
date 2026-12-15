@@ -149,8 +149,7 @@
     },
     "notification": {
       "titre": "New reply",
-      "texte": "{{nom}} replied to your comment.",
-      "quand": "Just now"
+      "texte": "{{nom}} replied to your comment."
     }
   },
   "detail": {

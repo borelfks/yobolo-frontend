@@ -22,7 +22,7 @@ export function useReponseAvis(avis: AvisRepondu, table: 'avisEtablissements' | 
     if (texte.trim().length < 2) return void toast.error(t('tropCourte'))
     await data.update(table, avis.id, { reponse: { texte: texte.trim(), le: dateDesDonnees() } })
     if (avis.compteId && !avis.reponse)
-      await notifier(avis.compteId, { type: 'review', titre: t('notification.titre'), texte: t('notification.texte', { school: nomEcole }), quand: t('notification.quand'), vers: window.location.pathname })
+      await notifier(avis.compteId, { type: 'review', titre: t('notification.titre'), texte: t('notification.texte', { school: nomEcole }), vers: window.location.pathname })
     setOuverte(false)
     toast.success(t('publiee'))
   }

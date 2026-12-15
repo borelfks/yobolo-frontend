@@ -12,7 +12,6 @@ import { data } from '@/data'
 import { useComptes, useRoles, useUtilisateurs } from '@/data/hooks'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
 import { notifier } from '@/shared/utils/notifications'
-import { horodatage } from '@/shared/utils/dates'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Champ, ChampTelephone, Conseil, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
@@ -89,7 +88,7 @@ function FormulaireInvitation() {
     await data.create('utilisateurs', { etablissementId: organisation.id, compteId: personne.id, nom: v.nom.trim(), role, telephone: numeroPropre(v.telephone), email: v.email.trim(), statut: 'En attente', connexion: '—', avatar: '' }, 'utilisateur')
     const fr = i18next.getFixedT('fr', 'pro', 'inviter.notification')
     const nom = espace?.name ?? ''
-    await notifier(personne.id, { type: 'info', titre: fr('titre', { nom }), texte: fr('texte', { nom, role }), quand: horodatage(), vers: organisation.racine })
+    await notifier(personne.id, { type: 'info', titre: fr('titre', { nom }), texte: fr('texte', { nom, role }), vers: organisation.racine })
     toast.success(t('envoyee', { nom: v.nom.trim(), role: nomRole(role, role, 'nom') }))
     void navigate({ href: organisation.parametres('utilisateurs'), ignoreBlocker: true })
   })

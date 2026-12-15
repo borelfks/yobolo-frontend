@@ -64,26 +64,58 @@
     }
   },
   "notifications": {
-    "title": "Notifications",
-    "aria_one": "Notifications ({{count}} non lues)",
-    "aria_other": "Notifications ({{count}} non lues)",
-    "seeAll": "Voir toutes les notifications",
-    "items": {
-      "preRegistration": {
-        "title": "Préinscription reçue",
-        "text": "L’IPC a bien reçu votre dossier BTS Comptabilité.",
-        "when": "Il y a 2 h"
-      },
-      "session": {
-        "title": "Session confirmée",
-        "text": "Permis B – début le 15 nov. 2026.",
-        "when": "Hier"
-      },
-      "message": {
-        "title": "Nouveau message",
-        "text": "Me Alain Tchana vous a répondu.",
-        "when": "Il y a 2 jours"
+    "titre": "Notifications",
+    "toutLire": "Tout marquer comme lu",
+    "toutesLues": "Toutes vos notifications sont lues",
+    "aucune": "Aucune notification pour le moment.",
+    "filtres": {
+      "toutes": "Toutes",
+      "nonLues": "Non lues",
+      "nonLues_one": "Non lues ({{count}})",
+      "nonLues_other": "Non lues ({{count}})",
+      "titre": "Filtrer les notifications"
+    },
+    "groupes": {
+      "nouvelles": "Nouvelles",
+      "plusTot": "Plus tôt"
+    },
+    "aucuneNonLue": "Aucune notification non lue.",
+    "nonLue": "Non lue",
+    "parametresLien": "Paramètres des notifications →",
+    "echec": "Vos préférences n’ont pas pu être enregistrées. Réessayez.",
+    "moderation": {
+      "titre": "Contenu masqué par YIBOLO",
+      "texte": "{{contenu}} « {{nom}} » n’est plus visible sur YIBOLO.",
+      "motif": "Motif : {{motif}}.",
+      "contenus": {
+        "publications": "Votre publication",
+        "commentaires": "Votre commentaire",
+        "avisEtablissements": "Votre avis",
+        "avisAutoEcoles": "Votre avis",
+        "avisConsultants": "Votre avis",
+        "formations": "La formation",
+        "actualites": "L’actualité",
+        "documents": "Le document",
+        "medias": "Une photo de l’album",
+        "offres": "L’offre",
+        "servicesConsultant": "Le service"
       }
+    },
+    "actualite": {
+      "titre": "{{ecole}} a publié une actualité",
+      "texte": "« {{titre}} »"
+    },
+    "commentaire": {
+      "titre": "Nouveau commentaire",
+      "texte": "{{nom}} a commenté votre publication « {{titre}} »."
+    },
+    "suspension": {
+      "titre": "Espace suspendu par YIBOLO",
+      "texte": "{{nom}} est suspendu par YIBOLO : vous ne pouvez plus y entrer. Écrivez-nous depuis « Aide et contact »."
+    },
+    "reactivation": {
+      "titre": "Espace rouvert",
+      "texte": "{{nom}} est de nouveau ouvert : vous pouvez y entrer depuis « Mes espaces »."
     }
   },
   "logo": {

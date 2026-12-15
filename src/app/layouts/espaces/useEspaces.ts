@@ -73,16 +73,13 @@ export function useResumeEspace() {
 }
 
 /**
- * Les notifications non lues d'un compte (école : table `notifications` de
- * son établissement ; les autres : `notificationsCompte`). Elles servent à la
- * cloche de l'espace actif et à la pastille des autres espaces dans le menu.
+ * Les notifications non lues d'un compte (une personne ou un espace). Elles
+ * servent à la cloche de l'espace actif et à la pastille des autres espaces.
  */
 export function useNonLuesDe() {
-  const pro = useCollectionWhenReady('notifications')
   const perso = useCollectionWhenReady('notificationsCompte')
   return (c: Compte | null) => {
     if (!c) return 0
-    if (c.ecoleId) return pro.filter((n) => (!n.etablissementId || n.etablissementId === c.ecoleId) && !n.lu).length
     return perso.filter((n) => (n.compteId === c.id || n.compteId === POUR_TOUS) && n.type !== 'preRegistration' && n.type !== 'session' && !n.lu).length
   }
 }

@@ -17,10 +17,11 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { AccordEtablissement, Etablissement, PermisCode } from '@/shared/types'
-import { formaterDate, horodatage } from '@/shared/utils/dates'
+import { formaterDate } from '@/shared/utils/dates'
 import { telecharger } from '@/shared/utils/fichiers'
 import { fcfa, num } from '@/shared/utils/format'
 import { notifierEcole } from '@/shared/utils/notifications'
+import { ROUTES } from '@/shared/utils/routes'
 import { Lien } from '@/shared/ui/Lien'
 import { saveSession } from '@/shared/utils/storage'
 
@@ -79,7 +80,7 @@ export function DocumentsEtablissement({ e }: { e: Pick<Etablissement, 'id' | 'n
     if (!correction) return
     if (message.trim().length < 5) return setErreur(true)
     await data.update('accordsEtablissement', correction.id, { correction: message.trim(), correctionLe: new Date().toISOString() })
-    await notifierEcole(e.id, { type: 'assistance', titre: t('notification.titre'), texte: t('notification.texte', { accord: t(`natures.${correction.nature}`), message: message.trim() }), date: horodatage() })
+    await notifierEcole(e.id, { type: 'info', titre: t('notification.titre'), texte: t('notification.texte', { accord: t(`natures.${correction.nature}`), message: message.trim() }), vers: ROUTES.pro.profile('agrement') })
     await noter(t('journal.correction'), `${t(`natures.${correction.nature}`)} · ${e.nom}`, 'blue')
     toast.success(t('correctionToast'))
     setCorrection(null)

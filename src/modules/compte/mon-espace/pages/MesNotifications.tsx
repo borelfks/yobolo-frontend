@@ -1,7 +1,7 @@
 import { Navigate } from '@tanstack/react-router'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
-import { ListeNotifications } from '@/modules/compte/mon-espace/components/ListeNotifications'
+import { ListeNotifications } from '@/shared/blocs/Notifications'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { SkeletonList, SkeletonZone } from '@/shared/blocs/Squelettes'
 import { ROUTES } from '@/shared/utils/routes'

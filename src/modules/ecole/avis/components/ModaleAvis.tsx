@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import i18next from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Star } from 'lucide-react'
@@ -39,6 +40,8 @@ function SaisieEtoiles({ valeur, onChange, grande, libelle }: { valeur: number; 
  */
 export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendezVous }: { genre: 'etablissement' | 'auto-ecole' | 'talent' | 'consultant'; id: string; nom: string; open: boolean; onClose: () => void; /** L'entreprise qui donne son avis sur un talent. */ entrepriseId?: string; /** Le rendez-vous terminé, ou la mission terminée (`mission`), noté (avis sur un consultant). */ rendezVous?: Pick<RendezVous, 'id' | 'expertId' | 'titre'> & { mission?: boolean } }) {
   const { t } = useTranslation('reviews')
+  // Les notifications sont écrites en français, comme toutes les données.
+  const fr = i18next.getFixedT('fr', 'reviews')
   const { account } = useSession()
   const ae = genre === 'auto-ecole'
   const [note, setNote] = useState(NOTE_DEPART)
@@ -72,8 +75,9 @@ export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendez
         await data.create('avisAutoEcoles', { ...auteur, autoEcoleId: id }, 'avis')
       } else {
         await data.create('avisEtablissements', { ...auteur, etablissementId: id, role: 'Étudiant', utile: 0 }, 'avis')
-        await notifierEcole(id, { type: 'avis', titre: t('donnerAvis.notification.titre'), texte: t('donnerAvis.notification.texte', { name: auteur.nom, note }), date: t('donnerAvis.aLInstant') })
       }
+      // L'école ou l'auto-école est prévenue ; la notification ouvre l'onglet Avis de sa fiche, où elle répond.
+      if (genre === 'etablissement' || genre === 'auto-ecole') await notifierEcole(id, { type: 'review', titre: fr('donnerAvis.notification.titre'), texte: fr('donnerAvis.notification.texte', { name: auteur.nom, note }), vers: window.location.pathname })
       toast.success(t('donnerAvis.toasts.merci'))
       fermer()
     } catch {

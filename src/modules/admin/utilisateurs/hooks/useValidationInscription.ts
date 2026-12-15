@@ -5,7 +5,6 @@ import { data } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { ajouterAuJournal } from '@/modules/admin/journal'
 import type { Compte, Entreprise, Expert } from '@/shared/types'
-import { horodatage } from '@/shared/utils/dates'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -36,7 +35,6 @@ export function useValidationInscription() {
           type: 'info',
           titre: valide ? fr(`${cle}.notification.valideeTitre`) : fr(`${cle}.notification.refuseeTitre`),
           texte: valide ? fr(`${cle}.notification.valideeTexte`) : fr(`${cle}.notification.refuseeTexte`, { motif: motif.trim() }),
-          quand: horodatage(),
           vers: genre === 'entreprise' ? ROUTES.entreprise.root : ROUTES.espaceConsultant.root,
         })
       await ajouterAuJournal({ qui: moi?.nom ?? '', action: valide ? fr(`${cle}.journal.validee`) : fr(`${cle}.journal.refusee`), objet: ligne.nom, ton: valide ? 'green' : 'red' })

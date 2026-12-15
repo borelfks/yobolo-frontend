@@ -341,10 +341,6 @@ export function useRoles(pour?: 'ecole' | 'entreprise' | 'consultant') {
   return useCollection('roles').filter((r) => !pour || !r.pour || r.pour === pour)
 }
 
-export function useNotifications() {
-  return useCollection('notifications')
-}
-
 /** Les événements de sécurité d'un compte (connexions, tentatives échouées, mots de passe changés), du plus récent au plus ancien. */
 export function useActiviteSecurite(compteId?: string) {
   return useCollection('activiteSecurite')
@@ -557,7 +553,9 @@ export function useAccords(etablissementId: string) {
 
 export function useNotificationsCompte(compteId: string | undefined) {
   // Préinscription masquée (demande du porteur du projet, 2026-11-25) : ses notifications ne s'affichent plus.
-  return useCollection('notificationsCompte').filter((n) => (n.compteId === compteId || n.compteId === POUR_TOUS) && n.type !== 'preRegistration' && n.type !== 'session')
+  return useCollection('notificationsCompte')
+    .filter((n) => (n.compteId === compteId || n.compteId === POUR_TOUS) && n.type !== 'preRegistration' && n.type !== 'session')
+    .toSorted((a, b) => b.le.localeCompare(a.le))
 }
 
 /** Les libellés des sujets de publication. */

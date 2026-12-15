@@ -363,7 +363,7 @@ export function InscriptionAutoEcole() {
                   // La session choisie compte une place de moins.
                   const session = sessions.find((s) => s.permis === p.code && s.debut === d.session)
                   if (session) await data.update('sessions', session.id, { places: Math.max(0, session.places - 1) })
-                  if (account) await notifier(account.id, { type: 'session', titre: t('notificationCandidat.titre'), texte: t('notificationCandidat.texte', { licence: p.code, school: a.nom }), quand: t('notificationCandidat.quand'), vers: ROUTES.espace('auto-ecole') })
+                  if (account) await notifier(account.id, { type: 'session', titre: t('notificationCandidat.titre'), texte: t('notificationCandidat.texte', { licence: p.code, school: a.nom }), vers: ROUTES.espace('auto-ecole') })
                   toast.success(t('toast.sent'))
                   setSent(true)
                 }}

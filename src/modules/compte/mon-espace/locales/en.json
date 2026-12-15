@@ -129,26 +129,6 @@
       "donner": "Give my review"
     }
   },
-  "notifications": {
-    "titre": "Notifications",
-    "toutLire": "Mark all as read",
-    "toutesLues": "All your notifications are read",
-    "aucune": "No notifications yet.",
-    "filtres": {
-      "toutes": "All",
-      "nonLues": "Unread",
-      "nonLues_one": "Unread ({{count}})",
-      "nonLues_other": "Unread ({{count}})",
-      "titre": "Filter notifications"
-    },
-    "groupes": {
-      "nouvelles": "New",
-      "plusTot": "Earlier"
-    },
-    "aucuneNonLue": "No unread notifications.",
-    "nonLue": "Unread",
-    "parametresLien": "Notification settings →"
-  },
   "profil": {
     "titre": "My profile",
     "texte": "Your YIBOLO account information.",

@@ -617,8 +617,7 @@
     },
     "notificationCandidat": {
       "titre": "Enrolment sent",
-      "texte": "Your licence {{licence}} enrolment was sent to {{school}}.",
-      "quand": "Just now"
+      "texte": "Your licence {{licence}} enrolment was sent to {{school}}."
     }
   }
 }

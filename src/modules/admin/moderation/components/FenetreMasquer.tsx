@@ -24,7 +24,8 @@ export function FenetreMasquer({
   onOpenChange: (ouverte: boolean) => void
   qui: string
   texte: string
-  onMasquer: (motif: MotifMasquage, traiterSignalements: boolean) => Promise<boolean>
+  /** `message` : celui que l'administrateur a réécrit pour l'auteur (sinon le message prévu, avec le motif). */
+  onMasquer: (motif: MotifMasquage, traiterSignalements: boolean, message?: string) => Promise<boolean>
 }) {
   const { t } = useTranslation('admin-moderation')
   const id = useId()
@@ -38,7 +39,7 @@ export function FenetreMasquer({
 
   const masquer = async () => {
     setEnvoi(true)
-    const ok = await onMasquer(motif, traiter)
+    const ok = await onMasquer(motif, traiter, message?.trim() || undefined)
     setEnvoi(false)
     if (ok) onOpenChange(false)
   }

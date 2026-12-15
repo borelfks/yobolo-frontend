@@ -150,10 +150,6 @@
     "tropLourd": "This file is larger than 3 MB. Choose a lighter file.",
     "envoyeeToast": "Application sent",
     "envoyeeTexte": "{{entreprise}} has been notified.",
-    "notifCandidat": {
-      "titre": "Application sent",
-      "texte": "“{{offre}}” · {{entreprise}} · {{ville}}"
-    },
     "notifEntreprise": {
       "titre": "New application",
       "texte": "{{nom}} applied for “{{offre}}”."

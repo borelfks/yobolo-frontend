@@ -149,8 +149,7 @@
     },
     "notification": {
       "titre": "Nouvelle réponse",
-      "texte": "{{nom}} a répondu à votre commentaire.",
-      "quand": "À l’instant"
+      "texte": "{{nom}} a répondu à votre commentaire."
     }
   },
   "detail": {

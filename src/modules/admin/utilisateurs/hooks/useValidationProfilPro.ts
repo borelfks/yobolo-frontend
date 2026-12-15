@@ -5,7 +5,6 @@ import { data } from '@/data'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { ajouterAuJournal } from '@/modules/admin/journal'
 import type { ProfilPro } from '@/shared/types'
-import { horodatage } from '@/shared/utils/dates'
 import { notifier } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -26,7 +25,6 @@ export function useValidationProfilPro() {
         type: 'profilPro',
         titre: statut === 'Validé' ? fr('notification.valideTitre') : fr('notification.refuseTitre'),
         texte: statut === 'Validé' ? fr('notification.valideTexte') : fr('notification.refuseTexte', { motif: motif.trim() }),
-        quand: horodatage(),
         vers: ROUTES.profilPro(),
       })
       await ajouterAuJournal({ qui: moi?.nom ?? '', action: statut === 'Validé' ? fr('journal.valide') : fr('journal.refuse'), objet: nom, ton: statut === 'Validé' ? 'green' : 'red' })

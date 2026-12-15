@@ -4,7 +4,7 @@ import { statutConsultant } from '@/shared/utils/consultation'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { BadgeCheck, FileText, Info, UserRound } from 'lucide-react'
-import { data, useCollection } from '@/data'
+import { data } from '@/data'
 import type { OffreResumee } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Fenetre } from '@/shared/blocs/Fenetre'
@@ -15,10 +15,10 @@ import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { Expert, ProfilPro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { formaterDate, horodatage } from '@/shared/utils/dates'
+import { formaterDate } from '@/shared/utils/dates'
 import { cvFacultatif, piecesDemandees, postesRecherches, profilVerifie, type PieceDemandee } from '@/shared/utils/emploi'
 import { joindreFichier, tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
-import { notifier } from '@/shared/utils/notifications'
+import { notifierEntreprise } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** La petite mention sous le formulaire : une candidature envoyée ne se modifie plus (demande du 2026-12-03). */
@@ -45,7 +45,6 @@ export function FenetrePostuler({ offre: o, profil, consultant, ouverte, onFerme
   const { t: tc } = useTranslation()
   const { account } = useSession()
   const navigate = useNavigate()
-  const comptes = useCollection('comptes')
   const verifie = profilVerifie(profil)
   // Un consultant vérifié par YIBOLO : sa candidature porte aussi la mention « Profil vérifié »
   const consultantVerifie = !!consultant && statutConsultant(consultant) === 'Validé'
@@ -111,11 +110,8 @@ export function FenetrePostuler({ offre: o, profil, consultant, ouverte, onFerme
         },
         'cand',
       )
-      const quand = horodatage()
-      await notifier(account.id, { type: 'candidature', titre: t('postuler.notifCandidat.titre'), texte: t('postuler.notifCandidat.texte', { offre: o.titre, entreprise: o.entreprise.nom, ville: o.ville }), quand, vers: ROUTES.candidatures })
-      // L'entreprise est prévenue sur chacun de ses comptes.
-      for (const c of comptes.filter((x) => x.entrepriseId === o.entrepriseId))
-        await notifier(c.id, { type: 'candidature', titre: t('postuler.notifEntreprise.titre'), texte: t('postuler.notifEntreprise.texte', { nom: account.name, offre: o.titre }), quand, vers: ROUTES.entreprise.candidatures(o.id) })
+      // L'entreprise est prévenue (pas le candidat : il vient de le faire, la page le lui dit).
+      await notifierEntreprise(o.entrepriseId, { type: 'candidature', titre: t('postuler.notifEntreprise.titre'), texte: t('postuler.notifEntreprise.texte', { nom: account.name, offre: o.titre }), vers: ROUTES.entreprise.offre(o.id) })
       toast.success(t('postuler.envoyeeToast'), { description: t('postuler.envoyeeTexte', { entreprise: o.entreprise.nom }) })
       fermer()
     } catch (e) {

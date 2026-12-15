@@ -30,10 +30,10 @@ export function useActionsModeration() {
   }
 
   return {
-    masquer: (l: LigneModeration, motif: MotifMasquage, traiterSignalements: boolean) =>
+    masquer: (l: LigneModeration, motif: MotifMasquage, traiterSignalements: boolean, message?: string) =>
       executer(async () => {
         const fr = journalFr()
-        await ecrireStatut(l.cible, true, motif, qui)
+        await ecrireStatut(l.cible, true, motif, qui, message)
         if (traiterSignalements) for (const s of l.aTraiter) await deciderSignalement(s, 'Masqué', qui)
         await ajouterAuJournal({ qui: qui, action: fr('journal.actions.masque'), objet: fr('journal.avecMotif', { objet: l.objet, motif: motif.toLowerCase() }), ton: 'gray' })
       }, t('toasts.masque')),

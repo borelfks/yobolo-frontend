@@ -129,26 +129,6 @@
       "donner": "Donner mon avis"
     }
   },
-  "notifications": {
-    "titre": "Notifications",
-    "toutLire": "Tout marquer comme lu",
-    "toutesLues": "Toutes vos notifications sont lues",
-    "aucune": "Aucune notification pour le moment.",
-    "filtres": {
-      "toutes": "Toutes",
-      "nonLues": "Non lues",
-      "nonLues_one": "Non lues ({{count}})",
-      "nonLues_other": "Non lues ({{count}})",
-      "titre": "Filtrer les notifications"
-    },
-    "groupes": {
-      "nouvelles": "Nouvelles",
-      "plusTot": "Plus tôt"
-    },
-    "aucuneNonLue": "Aucune notification non lue.",
-    "nonLue": "Non lue",
-    "parametresLien": "Paramètres des notifications →"
-  },
   "profil": {
     "titre": "Mon profil",
     "texte": "Les informations de votre compte YIBOLO.",

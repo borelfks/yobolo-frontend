@@ -1,4 +1,4 @@
-import type { MediaPublication, Publication } from '@/shared/types'
+import type { Compte, MediaPublication, Publication } from '@/shared/types'
 import { texteBrut } from '@/shared/utils/texteEnrichi'
 
 /*
@@ -46,4 +46,14 @@ const simplifier = (texte: string) => texte.normalize('NFD').replace(/[̀-ͯ]/g,
 export function contient(publication: Pick<Publication, 'titre' | 'texte'>, recherche: string, nomAuteur = '') {
   if (!recherche) return true
   return simplifier(`${texteDe(publication)} ${nomAuteur}`).includes(simplifier(recherche))
+}
+
+/**
+ * Le compte de la personne qui a écrit une publication : celle qui possède
+ * l'espace consultant (ses publications sont dans son « Mes publications »).
+ */
+export function compteAuteur(p: Pick<Publication, 'auteurType' | 'auteurId'>, comptes: Compte[]) {
+  if (p.auteurType === 'compte') return p.auteurId
+  const espace = comptes.find((c) => c.consultantId === p.auteurId)
+  return espace?.proprietaireId ?? espace?.id
 }

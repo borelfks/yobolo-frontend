@@ -7,10 +7,8 @@ import { annulerPreinscription } from '@/modules/compte/mon-espace/espaceActions
 import { AucunDossier, ConfirmerAnnulation, LigneDossier } from '@/modules/compte/mon-espace/components/Dossiers'
 import type { Preinscription } from '@/shared/types'
 import { ROUTES } from '@/shared/utils/routes'
-import { dateDesDonnees } from '@/shared/utils/dates'
 
 /** Date du jour au format des notifications de l'espace pro (« 24 nov. 2026 »). */
-const aujourdhui = () => dateDesDonnees()
 
 /** « Mes préinscriptions » : les dossiers envoyés aux établissements, les plus récents d'abord. */
 export function PreinscriptionsTab() {
@@ -30,7 +28,6 @@ export function PreinscriptionsTab() {
       await annulerPreinscription(p, {
         titre: t('dossiers.annulation.notificationTitre'),
         texte: t('dossiers.annulation.notificationTexte', { name: account.name, training: f?.nom ?? '' }),
-        date: aujourdhui(),
       })
       toast.success(t('dossiers.annulation.faite'))
     } catch {

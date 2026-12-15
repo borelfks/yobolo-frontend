@@ -150,10 +150,6 @@
     "tropLourd": "Ce fichier dépasse 3 Mo. Choisissez un fichier plus léger.",
     "envoyeeToast": "Candidature envoyée",
     "envoyeeTexte": "{{entreprise}} est prévenue.",
-    "notifCandidat": {
-      "titre": "Candidature envoyée",
-      "texte": "« {{offre}} » · {{entreprise}} · {{ville}}"
-    },
     "notifEntreprise": {
       "titre": "Nouvelle candidature",
       "texte": "{{nom}} a postulé à « {{offre}} »."

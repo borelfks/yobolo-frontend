@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import i18next from 'i18next'
 import { toast } from 'sonner'
 import { data } from '@/data'
 import { useCommentaires } from '@/data/hooks'
@@ -8,6 +9,9 @@ import { LigneCommentaire } from '@/modules/communaute/accueil/components/commen
 import { SaisieCommentaire } from '@/modules/communaute/accueil/components/commentaires/SaisieCommentaire'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Button } from '@/shared/shadcn/button'
+import { notifier } from '@/shared/utils/notifications'
+import { compteAuteur, titreDe } from '@/shared/utils/publications'
+import { ROUTES } from '@/shared/utils/routes'
 
 /** Nombre de commentaires montrés d'abord, puis à chaque « Voir plus de commentaires ». */
 const PAR_TRANCHE = 10
@@ -32,6 +36,13 @@ export function CommentairesPublication({ publicationId }: { publicationId: stri
     if (!account) return false
     try {
       await data.create('commentaires', { publicationId, compteId: account.id, auteur: account.name, avatar: account.avatar, texte, le: maintenant() }, 'com')
+      // L'auteur de la publication est prévenu (pas quand il commente lui-même).
+      const p = (await data.list('publications')).find((x) => x.id === publicationId)
+      const auteur = p && compteAuteur(p, await data.list('comptes'))
+      if (p && auteur && auteur !== account.id && auteur !== account.proprietaireId) {
+        const fr = i18next.getFixedT('fr', 'common', 'notifications.commentaire')
+        await notifier(auteur, { type: 'message', titre: fr('titre'), texte: fr('texte', { nom: account.name, titre: titreDe(p) }), vers: `${ROUTES.publication(publicationId)}#commentaires` })
+      }
       toast.success(t('commentaires.publie'))
       return true
     } catch {

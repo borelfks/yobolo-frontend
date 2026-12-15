@@ -1,5 +1,5 @@
 import { data } from '@/data'
-import type { Compte, NotificationCompte, NotificationPro, PreferenceNotification, SujetNotification, SujetNotificationEcole } from '@/shared/types'
+import type { Compte, NotificationCompte, PreferenceNotification, SujetNotification, SujetNotificationEcole } from '@/shared/types'
 
 /** Les sujets dont un compte est prévenu (Paramètres › Notifications), dans l'ordre du canevas. Rien sur la Consultation. */
 // Préinscription masquée (demande du porteur du projet, 2026-11-25) : 'preRegistration' retiré de la liste.
@@ -23,12 +23,36 @@ export function preferenceDe(compte: Pick<Compte, 'preferencesNotifications'>, s
   return { sms: p?.sms ?? sujet !== 'info', email: p?.email ?? false }
 }
 
-/** Prévient un compte : la notification s'ajoute à sa page « Mes notifications ». */
-export async function notifier(compteId: string, notification: Omit<NotificationCompte, 'id' | 'compteId' | 'lu'>) {
+/** Ce qu'on écrit dans une notification : son sujet, son titre, son texte et la page qu'elle ouvre. */
+export type NouvelleNotification = Pick<NotificationCompte, 'type' | 'titre' | 'texte' | 'vers'>
+
+/**
+ * Prévient un compte (une personne, ou un espace : école, entreprise, consultant) :
+ * la notification arrive dans sa liste et sur sa cloche, datée de maintenant.
+ */
+export async function notifier(compteId: string, notification: NouvelleNotification) {
   const compte = (await data.list('comptes')).find((c) => c.id === compteId)
   if (!compte) return
-  await data.create('notificationsCompte', { ...notification, compteId, lu: false }, 'notif')
+  await data.create('notificationsCompte', { ...notification, compteId, le: new Date().toISOString(), lu: false }, 'notif')
 }
+
+/** Prévient chaque compte qui remplit la condition (l'espace d'une école, d'une entreprise, d'un consultant). */
+async function notifierLesComptes(condition: (c: Compte) => boolean, notification: NouvelleNotification) {
+  const le = new Date().toISOString()
+  for (const c of (await data.list('comptes')).filter(condition)) await data.create('notificationsCompte', { ...notification, compteId: c.id, le, lu: false }, 'notif')
+}
+
+/** Prévient les personnes qui ont gardé un élément dans leurs favoris (une école qui publie une actualité), sauf `sauf` (celle qui publie). */
+export async function notifierLesFavoris(element: string, notification: NouvelleNotification, sauf?: string) {
+  const comptes = new Set((await data.list('favoris')).filter((f) => f.element === element && f.compteId !== sauf).map((f) => f.compteId))
+  await notifierLesComptes((c) => comptes.has(c.id), notification)
+}
+
+/** Prévient une entreprise : son espace (cloche, Paramètres › Notifications). */
+export const notifierEntreprise = (entrepriseId: string, notification: NouvelleNotification) => notifierLesComptes((c) => c.entrepriseId === entrepriseId, notification)
+
+/** Prévient un consultant : son espace consultant. */
+export const notifierConsultant = (consultantId: string, notification: NouvelleNotification) => notifierLesComptes((c) => c.consultantId === consultantId, notification)
 
 /* --- Écoles (espace pro) ---------------------------------------------------- */
 
@@ -50,7 +74,5 @@ export function preferenceEcole(valeurs: Record<string, string | boolean>, sujet
   return typeof v === 'boolean' ? v : PAR_DEFAUT_ECOLE[sujet][canal]
 }
 
-/** Prévient une école dans son espace pro (Paramètres › Notifications). */
-export async function notifierEcole(etablissementId: string, notification: Omit<NotificationPro, 'id' | 'etablissementId' | 'lu'>) {
-  await data.create('notifications', { ...notification, etablissementId, lu: false }, 'notification')
-}
+/** Prévient une école (ou une auto-école) : son espace pro (cloche, Paramètres › Notifications). */
+export const notifierEcole = (etablissementId: string, notification: NouvelleNotification) => notifierLesComptes((c) => c.ecoleId === etablissementId, notification)
