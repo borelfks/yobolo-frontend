@@ -326,5 +326,53 @@
   "pages": {
     "profil": "My profile",
     "parametres": "Settings"
+  },
+  "tableau": {
+    "bonjour": "Hello, {{prenom}}",
+    "texte": "What is waiting for you on YIBOLO, at a glance.",
+    "chiffres": {
+      "rendezVous": "Upcoming appointments",
+      "formations": "Upcoming training",
+      "candidatures": "Applications in progress",
+      "favoris": "Favourites"
+    },
+    "aFaire": {
+      "voir": "See",
+      "entretien": "Confirm your interview",
+      "entretienTexte": "“{{offre}}” · {{entreprise}} · {{quand}}",
+      "payer": "Pay for your appointment",
+      "payerTexte": "“{{titre}}” · {{quand}}: the consultant is waiting for your payment to confirm it.",
+      "payerBouton": "Pay",
+      "mission": "A mission proposal is waiting for you",
+      "missionTexte": "“{{titre}}” · {{consultant}}",
+      "profil": "Create your professional profile",
+      "profilTexte": "Once validated by YIBOLO, it is seen by companies that are hiring.",
+      "profilBouton": "Create my profile",
+      "profilRefuse": "Correct your professional profile",
+      "profilRefuseTexte": "YIBOLO’s reason: {{motif}}",
+      "profilCorriger": "Correct",
+      "avis": "Leave a review",
+      "avisTexte_one": "{{count}} finished consultation or training is waiting for your review.",
+      "avisTexte_other": "{{count}} finished consultations or training sessions are waiting for your review.",
+      "avisBouton": "Leave a review",
+      "notifications": "Unread notifications",
+      "notificationsTexte_one": "{{count}} notification to read.",
+      "notificationsTexte_other": "{{count}} notifications to read."
+    },
+    "prochains": {
+      "titre": "Coming up",
+      "vide": "Nothing planned for now.",
+      "rendezVous": "Consultation with {{consultant}}",
+      "formation": "Training with {{consultant}}",
+      "entretien": "Interview · {{entreprise}}"
+    },
+    "rapides": {
+      "formation": "Find a training",
+      "consultant": "Find a consultant",
+      "emploi": "See job offers",
+      "ecoles": "Find a school",
+      "profil": "My professional profile",
+      "consultations": "My consultations"
+    }
   }
 }

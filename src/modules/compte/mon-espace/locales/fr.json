@@ -326,5 +326,53 @@
   "pages": {
     "profil": "Mon profil",
     "parametres": "Paramètres"
+  },
+  "tableau": {
+    "bonjour": "Bonjour, {{prenom}}",
+    "texte": "Ce qui vous attend sur YIBOLO, en un coup d’œil.",
+    "chiffres": {
+      "rendezVous": "Rendez-vous à venir",
+      "formations": "Formations à venir",
+      "candidatures": "Candidatures en cours",
+      "favoris": "Favoris"
+    },
+    "aFaire": {
+      "voir": "Voir",
+      "entretien": "Confirmez votre entretien",
+      "entretienTexte": "« {{offre}} » · {{entreprise}} · {{quand}}",
+      "payer": "Payez votre rendez-vous",
+      "payerTexte": "« {{titre}} » · {{quand}} : le consultant attend votre paiement pour le confirmer.",
+      "payerBouton": "Payer",
+      "mission": "Une proposition de mission vous attend",
+      "missionTexte": "« {{titre}} » · {{consultant}}",
+      "profil": "Créez votre profil professionnel",
+      "profilTexte": "Validé par YIBOLO, il est vu par les entreprises qui recrutent.",
+      "profilBouton": "Créer mon profil",
+      "profilRefuse": "Corrigez votre profil professionnel",
+      "profilRefuseTexte": "Motif de YIBOLO : {{motif}}",
+      "profilCorriger": "Corriger",
+      "avis": "Donnez votre avis",
+      "avisTexte_one": "{{count}} consultation ou formation terminée attend votre avis.",
+      "avisTexte_other": "{{count}} consultations ou formations terminées attendent votre avis.",
+      "avisBouton": "Donner mon avis",
+      "notifications": "Notifications non lues",
+      "notificationsTexte_one": "{{count}} notification à lire.",
+      "notificationsTexte_other": "{{count}} notifications à lire."
+    },
+    "prochains": {
+      "titre": "Prochainement",
+      "vide": "Rien de prévu pour le moment.",
+      "rendezVous": "Consultation avec {{consultant}}",
+      "formation": "Formation avec {{consultant}}",
+      "entretien": "Entretien · {{entreprise}}"
+    },
+    "rapides": {
+      "formation": "Trouver une formation",
+      "consultant": "Trouver un consultant",
+      "emploi": "Voir les offres d’emploi",
+      "ecoles": "Trouver une école",
+      "profil": "Mon profil professionnel",
+      "consultations": "Mes consultations"
+    }
   }
 }

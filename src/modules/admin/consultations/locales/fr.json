@@ -7,7 +7,8 @@
     "demandes": "Demandes ({{count}})",
     "paiements": "Paiements ({{count}})",
     "missions": "Missions ({{count}})",
-    "avis": "Avis ({{count}})"
+    "avis": "Avis ({{count}})",
+    "formations": "Formations ({{count}})"
   },
   "recherche": "Rechercher (référence, client, consultant…)",
   "colonnes": {
@@ -21,7 +22,10 @@
     "montant": "Montant",
     "statut": "Statut",
     "mission": "Mission",
-    "avis": "Avis"
+    "avis": "Avis",
+    "formation": "Formation",
+    "inscrits": "Inscrits",
+    "prixPlace": "Prix d’une place"
   },
   "rdv": {
     "titre": "Rendez-vous",
@@ -108,5 +112,16 @@
       "retabli": "a rétabli un avis sur un consultant",
       "objet": "Avis de {{auteur}}"
     }
+  },
+  "sessions": {
+    "titre": "Les sessions de formation",
+    "tuiles": {
+      "aVenir": "Sessions à venir",
+      "inscrits": "Inscriptions",
+      "remplissage": "Places remplies (à venir)",
+      "annulees": "Sessions annulées"
+    },
+    "vide": "Aucune session de formation",
+    "unite": "sessions"
   }
 }

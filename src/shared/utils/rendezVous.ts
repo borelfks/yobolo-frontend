@@ -88,6 +88,8 @@ export async function rembourserParYibolo(p: PaiementConsultation, motif: string
   await rembourser(p.id)
   const r = (await data.list('rendezVous')).find((x) => x.id === p.rendezVousId)
   if (r && occupe(r)) await data.update('rendezVous', r.id, { statut: 'annule', annulePar: 'yibolo', motifAnnulation: motif.trim() || undefined })
+  // Une place à une session de formation : l'inscription est annulée.
+  if (p.inscriptionId) await data.update('inscriptionsFormation', p.inscriptionId, { statut: 'annulee', annuleePar: 'yibolo' })
   const f = fr()
   const client = (await data.list('comptes')).find((c) => c.id === p.clientCompteId)
   if (client) await prevenir(client.id, f('rembourseTitre'), f('rembourseTexte', { montant: fcfa(p.montant), titre: p.libelle, motif: motif.trim() }), mesConsultationsDe(client, 'paiements'))
@@ -123,11 +125,12 @@ export async function terminer(r: RendezVous, notes?: string) {
   if (client) await prevenir(client.id, fr()('termineTitre'), fr()('termineTexte', { titre: r.titre }), mesConsultationsDe(client, 'rendez-vous', r.id))
 }
 
-/** L'avis du client après un rendez-vous terminé ou une mission terminée (`mission`) (note globale et commentaire) ; le consultant est prévenu. */
-export async function donnerAvis(r: Pick<RendezVous, 'id' | 'expertId' | 'titre'> & { mission?: boolean }, auteur: { compteId: string; nom: string; avatar?: string }, note: number, texte: string) {
-  const lien = r.mission ? { missionId: r.id } : { rendezVousId: r.id }
+/** L'avis du client après un rendez-vous terminé, une mission terminée (`mission`) ou une session de formation suivie (`inscription`) (note globale et commentaire) ; le consultant est prévenu. */
+export async function donnerAvis(r: Pick<RendezVous, 'id' | 'expertId' | 'titre'> & { mission?: boolean; inscription?: boolean }, auteur: { compteId: string; nom: string; avatar?: string }, note: number, texte: string) {
+  const lien = r.mission ? { missionId: r.id } : r.inscription ? { inscriptionId: r.id } : { rendezVousId: r.id }
   const avis = await data.create('avisConsultants', { expertId: r.expertId, compteId: auteur.compteId, ...lien, nom: auteur.nom, avatar: auteur.avatar ?? '', note, texte: texte.trim(), service: r.titre, le: new Date().toISOString() }, 'avc')
   if (r.mission) await data.update('missions', r.id, { avisId: avis.id })
+  else if (r.inscription) await data.update('inscriptionsFormation', r.id, { avisId: avis.id })
   else await data.update('rendezVous', r.id, { avisId: avis.id })
   const consultant = await compteDuConsultant(r.expertId)
   if (consultant) await prevenir(consultant.id, fr()('avisTitre'), fr()('avisTexte', { client: auteur.nom, note }), ROUTES.consultant(r.expertId, 'avis'))

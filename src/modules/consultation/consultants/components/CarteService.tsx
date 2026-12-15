@@ -13,7 +13,7 @@ import { fcfa } from '@/shared/utils/format'
  * son titre et sa description, ses livrables (ou ce que comprend un pack), le
  * forfait de plusieurs séances, la durée et les modes ; `action` à droite.
  */
-export function CarteService({ s, action, className }: { s: ServiceConsultant; action?: ReactNode; className?: string }) {
+export function CarteService({ s, action, className, sansPrix = false, principal = false }: { s: ServiceConsultant; action?: ReactNode; className?: string; /** La page d'une formation : le prix est celui d'une place de chaque session (le prix pour le groupe est dans « Pour votre équipe »). */ sansPrix?: boolean; /** Le titre est celui de la page (`h1`). */ principal?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'service' })
   const { t: tv } = useTranslation('consultation', { keyPrefix: 'vignette' })
   const { prix, dureeDe } = useTextesService()
@@ -22,9 +22,9 @@ export function CarteService({ s, action, className }: { s: ServiceConsultant; a
     <article className={cn('flex flex-col gap-2.5 rounded-lg border p-4', pack ? 'border-primary-tint bg-primary-wash' : 'border-border bg-card', className)}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <TypeService s={s} />
-        <b className="text-base font-extrabold text-foreground">{prix(s)}</b>
+        {!sansPrix && <b className="text-base font-extrabold text-foreground">{prix(s)}</b>}
       </div>
-      <h3 className="text-base font-extrabold break-words text-foreground">{s.titre}</h3>
+      {principal ? <h1 className="text-xl font-extrabold break-words text-foreground">{s.titre}</h1> : <h3 className="text-base font-extrabold break-words text-foreground">{s.titre}</h3>}
       <p className="text-sm break-words text-muted-foreground">{s.description}</p>
       {s.livrables && s.livrables.length > 0 && (
         <div className="flex flex-col gap-1">

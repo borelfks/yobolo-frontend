@@ -6,7 +6,8 @@ import { useCollection } from '@/data'
 import { CelluleContenu, CelluleTexte } from '@/modules/admin/moderation/components/CelluleContenu'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { ajouterAuJournal } from '@/modules/admin/journal'
-import { BadgeDemande, BadgeMission, BadgePaiement, BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
+import { BadgeDemande, BadgeMission, BadgePaiement, BadgeRendezVous, BadgeSession } from '@/shared/blocs/BadgesConsultation'
+import { etatSession, inscritsDe } from '@/shared/utils/formations'
 import { Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { Fenetre } from '@/shared/blocs/Fenetre'
@@ -23,11 +24,11 @@ import { rembourserParYibolo } from '@/shared/utils/rendezVous'
 import { totalMission } from '@/shared/utils/missions'
 import { ecrireStatut } from '@/modules/admin/moderation/moderationEcritures'
 
-export type OngletConsultations = 'rendez-vous' | 'demandes' | 'missions' | 'paiements' | 'avis'
+export type OngletConsultations = 'rendez-vous' | 'demandes' | 'missions' | 'formations' | 'paiements' | 'avis'
 
 /**
  * Consultations (canevas, page 9) : tout ce qui se passe entre les clients et
- * les consultants : rendez-vous, demandes, missions, paiements (YIBOLO prélève
+ * les consultants : rendez-vous, demandes, missions, sessions de formation, paiements (YIBOLO prélève
  * 10 %), avis (à masquer).
  * L'équipe peut rembourser un paiement (le rendez-vous à venir est annulé ;
  * le client et le consultant sont prévenus ; l'action est notée au journal).
@@ -39,6 +40,7 @@ export function Consultations({ onglet }: { onglet: OngletConsultations }) {
   const paiements = useCollection('paiementsConsultation')
   const missions = useCollection('missions')
   const avis = useCollection('avisConsultants')
+  const sessions = useCollection('sessionsFormation')
   const segment = (o: OngletConsultations) => (o === 'rendez-vous' ? undefined : o)
   return (
     <>
@@ -57,9 +59,9 @@ export function Consultations({ onglet }: { onglet: OngletConsultations }) {
         sousTitre={t('sousTitre')}
         onglets={
           <OngletsPage>
-            {(['rendez-vous', 'demandes', 'missions', 'paiements', 'avis'] as const).map((o) => (
+            {(['rendez-vous', 'demandes', 'missions', 'formations', 'paiements', 'avis'] as const).map((o) => (
               <OngletLien key={o} to="/admin/consultations/{-$onglet}" params={{ onglet: segment(o) }} activeOptions={{ exact: true }}>
-                {t(`onglets.${o}`, { count: { 'rendez-vous': rendezVous.length, demandes: demandes.length, missions: missions.length, paiements: paiements.length, avis: avis.length }[o] })}
+                {t(`onglets.${o}`, { count: { 'rendez-vous': rendezVous.length, demandes: demandes.length, missions: missions.length, formations: sessions.length, paiements: paiements.length, avis: avis.length }[o] })}
               </OngletLien>
             ))}
           </OngletsPage>
@@ -68,6 +70,7 @@ export function Consultations({ onglet }: { onglet: OngletConsultations }) {
       {onglet === 'rendez-vous' && <ListeRendezVous />}
       {onglet === 'demandes' && <ListeDemandes />}
       {onglet === 'missions' && <ListeMissions />}
+      {onglet === 'formations' && <ListeSessions />}
       {onglet === 'paiements' && <ListePaiements />}
       {onglet === 'avis' && <ListeAvisConsultants />}
     </>
@@ -109,6 +112,47 @@ function ListeRendezVous() {
       ]}
       vide={{ titre: t('rdv.vide') }}
       unite={t('rdv.unite')}
+    />
+  )
+}
+
+/** Les sessions des formations des consultants (demande du 2026-12-15) : la formation, le consultant, la date, les inscrits sur les places, l'état. */
+function ListeSessions() {
+  const { t } = useTranslation('admin-consultations')
+  const { t: tc } = useTranslation()
+  const nom = useNomConsultant()
+  const services = useCollection('servicesConsultant')
+  const inscriptions = useCollection('inscriptionsFormation')
+  const [maintenant] = useState(() => new Date())
+  const lignes = useCollection('sessionsFormation').toSorted((a, b) => b.quand.localeCompare(a.quand))
+  const titre = (serviceId: string) => services.find((s) => s.id === serviceId)?.titre ?? '—'
+  const aVenir = lignes.filter((s) => etatSession(s, maintenant) === 'aVenir')
+  const inscritsAVenir = aVenir.reduce((n, s) => n + inscritsDe(s, inscriptions).length, 0)
+  const placesAVenir = aVenir.reduce((n, s) => n + s.places, 0)
+  return (
+    <TableauDonnees
+      label={t('sessions.titre')}
+      donnees={lignes}
+      getId={(s) => s.id}
+      tuiles={
+        <Grille colonnes="quatre">
+          <TuileChiffre nom={t('sessions.tuiles.aVenir')} valeur={num(aVenir.length)} />
+          <TuileChiffre nom={t('sessions.tuiles.inscrits')} valeur={num(inscriptions.filter((i) => i.statut === 'inscrite').length)} />
+          <TuileChiffre nom={t('sessions.tuiles.remplissage')} valeur={placesAVenir ? pct(inscritsAVenir / placesAVenir) : '—'} />
+          <TuileChiffre nom={t('sessions.tuiles.annulees')} valeur={num(lignes.filter((s) => s.statut === 'annulee').length)} />
+        </Grille>
+      }
+      recherche={{ placeholder: t('recherche'), texte: (s) => `${titre(s.serviceId)} ${nom(s.expertId)} ${s.adresse ?? ''}` }}
+      colonnes={[
+        { id: 'formation', entete: t('colonnes.formation'), largeur: 'minmax(0, 2fr)', cellule: (s) => <CelluleContenu titre={titre(s.serviceId)} sous={s.mode === 'enLigne' ? tc('consultation.modes.enLigne') : (s.adresse ?? tc('consultation.modes.presentiel'))} /> },
+        { id: 'consultant', entete: t('colonnes.consultant'), largeur: 'minmax(0, 1.1fr)', cellule: (s) => <CelluleTexte>{nom(s.expertId)}</CelluleTexte> },
+        { id: 'quand', entete: t('colonnes.quand'), largeur: 'minmax(0, 1fr)', cellule: (s) => <CelluleTexte>{formaterDate(s.quand, 'dateHeure')}</CelluleTexte> },
+        { id: 'inscrits', entete: t('colonnes.inscrits'), largeur: 'minmax(0, 0.8fr)', cellule: (s) => <CelluleTexte fort>{`${num(inscritsDe(s, inscriptions).length)} / ${num(s.places)}`}</CelluleTexte> },
+        { id: 'prix', entete: t('colonnes.prixPlace'), largeur: 'minmax(0, 0.9fr)', cellule: (s) => <CelluleTexte>{fcfa(s.prix)}</CelluleTexte> },
+        { id: 'statut', entete: t('colonnes.statut'), largeur: 'minmax(0, 0.8fr)', cellule: (s) => <BadgeSession etat={etatSession(s, maintenant)} /> },
+      ]}
+      vide={{ titre: t('sessions.vide') }}
+      unite={t('sessions.unite')}
     />
   )
 }

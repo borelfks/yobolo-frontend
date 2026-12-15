@@ -55,6 +55,9 @@ Chaque espace (école, entreprise, consultant) est un compte : ses notifications
 | Entretien confirmé ou décliné par le candidat | l'entreprise | l'entretien |
 | Entreprise validée / refusée ; consultant validé / refusé ; profil professionnel validé / refusé | l'espace ou la personne | son espace, son profil |
 | Événements de la Consultation (demande, réservation, mission, devis, avis, remboursement…) | le consultant ou le client (école et entreprise dans leur espace) | la demande, le rendez-vous, la mission |
+| Inscription à une session de formation, désinscription | le consultant | les sessions de la formation |
+| Session de formation annulée par le consultant (avec le motif ; place remboursée) | chaque inscrit | « Mes formations » |
+| Nouvelle session d'une formation gardée en favori | les personnes qui l'ont en favori | la page de la formation |
 | **Contenu masqué par YIBOLO** (publication, avis, commentaire, formation, actualité, document, photo, offre, service), avec le motif ou le message réécrit dans « Masquer le contenu » | son auteur | ce contenu dans son espace |
 | **Espace suspendu par YIBOLO, puis rouvert** (école, entreprise, consultant) | la personne qui le possède | ses notifications |
 

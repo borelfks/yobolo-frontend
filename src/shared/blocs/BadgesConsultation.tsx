@@ -3,6 +3,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import type { PaiementConsultation, StatutConsultant, StatutDemande, StatutMission, StatutRendezVous } from '@/shared/types'
 import { CLE_STATUT_CONSULTANT, TON_CONSULTANT } from '@/shared/utils/consultation'
 import { TON_DEMANDE, TON_MISSION, TON_PAIEMENT, TON_RDV } from '@/shared/utils/reservations'
+import { TON_SESSION, type EtatSession } from '@/shared/utils/formations'
 
 /** La vérification d'un consultant par YIBOLO : « En attente de vérification », « Consultant vérifié », « Non validé ». */
 export function BadgeConsultant({ statut }: { statut: StatutConsultant }) {
@@ -32,4 +33,10 @@ export function BadgePaiement({ statut }: { statut: PaiementConsultation['statut
 export function BadgeMission({ statut }: { statut: StatutMission }) {
   const { t } = useTranslation()
   return <Badge variant={TON_MISSION[statut]}>{t(`consultation.statutsMission.${statut}`)}</Badge>
+}
+
+/** Une session de formation : « À venir » (bleu), « En cours » (vert), « Terminée » (gris), « Annulée » (rouge). */
+export function BadgeSession({ etat }: { etat: EtatSession }) {
+  const { t } = useTranslation()
+  return <Badge variant={TON_SESSION[etat]}>{t(`consultation.statutsSession.${etat}`)}</Badge>
 }

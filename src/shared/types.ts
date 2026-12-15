@@ -649,7 +649,7 @@ export type ExperienceConsultant = { id: string; expertId: string; poste: string
 /** Une mission réalisée, montrée sur la page publique (onglet « Réalisations »). */
 export type RealisationConsultant = { id: string; expertId: string; titre: string; client: string; secteur: string; annee: string; description: string; resultats: string[] }
 /** Un avis de client sur un consultant (note globale et commentaire), avec sa réponse ; donné à la fin d'un rendez-vous (`rendezVousId`). */
-export type AvisConsultant = { id: string; expertId: string; compteId?: string; rendezVousId?: string; missionId?: string; nom: string; avatar: string; note: number; texte: string; service?: string; le: string; reponse?: { texte: string; le: string } }
+export type AvisConsultant = { id: string; expertId: string; compteId?: string; rendezVousId?: string; missionId?: string; /** L'avis d'un participant à une session de formation. */ inscriptionId?: string; nom: string; avatar: string; note: number; texte: string; service?: string; le: string; reponse?: { texte: string; le: string } }
 /** Les disponibilités du consultant (une ligne par consultant, `id` = son identifiant) : jours ouverts (1 = lundi), heures, durée d'un créneau (minutes), délai de réservation et annulation gratuite (heures), jours fermés. */
 export type DisponibiliteConsultant = { id: string; jours: number[]; debut: string; fin: string; pause: boolean; creneau: number; delai: number; annulation: number; fermes: string[] }
 /** Un document ajouté par le consultant après son inscription (diplôme, attestation…), vérifié par YIBOLO. */
@@ -714,6 +714,50 @@ export type DemandeConsultation = {
 }
 /** « À payer » : accepté par le consultant, le client paie pour le confirmer ; « Confirmé » : payé ; « Terminé » ; « Annulé ». */
 export type StatutRendezVous = 'aPayer' | 'confirme' | 'termine' | 'annule'
+/**
+ * Une session d'une formation d'un consultant (séminaire, conférence, atelier,
+ * formation ; demande du 2026-12-15) : une date, en ligne ou dans un lieu,
+ * des places, le prix d'une place. Les personnes et les organisations s'y
+ * inscrivent et paient leur place ; « annulée » : par le consultant (tous les
+ * inscrits sont remboursés).
+ */
+export type SessionFormation = {
+  id: string
+  serviceId: string
+  expertId: string
+  /** Début (ISO ; « J+12 09:00 » dans les données de départ). */
+  quand: string
+  /** Durée en minutes. */
+  duree: number
+  mode: Exclude<ModeIntervention, 'surSite'>
+  /** Le lieu, en présentiel. */
+  adresse?: string
+  places: number
+  /** Le prix d'une place, en FCFA. */
+  prix: number
+  statut: 'ouverte' | 'annulee'
+  motifAnnulation?: string
+  le: string
+}
+
+/** Une inscription à une session de formation : la place payée d'un compte (personne, école, entreprise, consultant). */
+export type InscriptionFormation = {
+  id: string
+  reference: string
+  sessionId: string
+  serviceId: string
+  expertId: string
+  compteId: string
+  nom: string
+  clientType: TypeClient
+  montant: number
+  paiementId?: string
+  statut: 'inscrite' | 'annulee'
+  annuleePar?: 'client' | 'consultant' | 'yibolo'
+  avisId?: string
+  le: string
+}
+
 export type RendezVous = {
   id: string
   reference: string
@@ -753,8 +797,9 @@ export type PaiementConsultation = {
   clientCompteId: string
   clientNom: string
   expertId: string
-  /** Un rendez-vous payé, ou une étape d'une mission (`missionId`, `etapeId`). */
+  /** Un rendez-vous payé, une étape d'une mission (`missionId`, `etapeId`), ou une place à une session de formation (`inscriptionId`). */
   rendezVousId?: string
+  inscriptionId?: string
   missionId?: string
   etapeId?: string
   libelle: string
@@ -769,7 +814,7 @@ export type PaiementConsultation = {
 }
 /** Un message de la salle de consultation (conversation), avec un document partagé éventuel. */
 /** Un message de la salle de consultation (`rendezVousId`) ou d'une mission (`missionId`), avec un document partagé éventuel. */
-export type MessageConsultation = { id: string; rendezVousId?: string; missionId?: string; /** Les échanges d'un entretien d'embauche (Emploi). */ entretienId?: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
+export type MessageConsultation = { id: string; rendezVousId?: string; missionId?: string; /** Les échanges d'un entretien d'embauche (Emploi). */ entretienId?: string; /** Les échanges d'une session de formation en ligne. */ sessionId?: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
 
 /* --- Consultation : la mission, le devis comparatif, les retraits (lots 5 à 7, 2026-12-10) --- */
 

@@ -15,6 +15,9 @@ import {
   Comparer,
   DevisComparatif,
   MesConsultations,
+  MesFormations,
+  FormationConsultant,
+  TableauDeBord,
   Salle,
   AutoEcoleProfil,
   AutoEcoles,
@@ -95,10 +98,15 @@ export const routesPubliques = cadre.addChildren([
   page(P.devisComparatif, DevisComparatif, CLIENTS),
   // La page d'un consultant : aussi son aperçu (« Voir ma page publique ») ; la salle : le consultant et ses clients.
   page(P.consultant, FicheConsultant, TOUS),
+  // La page d'une formation : ses sessions, « S’inscrire » ; aussi l'aperçu du consultant.
+  page(P.formationConsultant, FormationConsultant, TOUS),
   page(P.salle, Salle, TOUS),
   // « Mes consultations » mène une école et une entreprise à la rubrique de leur espace.
   page(P.mesConsultations, MesConsultations, CLIENTS),
   page(P.mesConsultationsDetail, MesConsultations, CLIENTS),
+  // « Mes formations » mène une école et une entreprise à l'onglet « Formations » de leurs Consultations.
+  page(P.mesFormations, MesFormations, CLIENTS),
+  page(P.monCompte, TableauDeBord),
   page(ROUTES.emploi, OffresEmploi),
   page(P.offre, OffreEmploi),
   // La page d'une entreprise ; l'entreprise y voit l'aperçu de la sienne (« Voir ma page publique »).

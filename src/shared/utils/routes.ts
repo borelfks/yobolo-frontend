@@ -38,6 +38,12 @@ export const ROUTES = {
   salle: (rendezVous: string) => `/consultation/salle/${encodeURIComponent(rendezVous)}`,
   /** « Mes consultations » d'une personne ou d'un consultant (comme client) : demandes, rendez-vous, paiements. */
   mesConsultations: '/mes-consultations',
+  /** « Mes formations » d'une personne : ses inscriptions aux sessions des formations des consultants (`?rejoindre=<session>` ouvre la session en ligne). */
+  mesFormations: '/mes-formations',
+  /** Le tableau de bord d'une personne : la première page de « Mon compte ». */
+  monCompte: '/mon-compte',
+  /** La page d'une formation d'un consultant : ses sessions, « S’inscrire ». */
+  formationConsultant: (service: string) => `/consultation/formations/${encodeURIComponent(service)}`,
   /** Comparer des consultants (3 au plus), côte à côte. */
   comparer: (ids: string[] = []) => `/consultation/comparer${ids.length ? `?ids=${ids.map(encodeURIComponent).join(',')}` : ''}`,
   /** Demander un devis comparatif : la même demande à 3 consultants au plus. */
@@ -167,6 +173,8 @@ export const ROUTES = {
     /** Créer un service : une consultation, une formation (`formation`) ou un pack (`pack`). */
     nouveauService: (type?: 'formation' | 'pack') => (type ? `/pro/consultant/services/nouveau?type=${type}` : '/pro/consultant/services/nouveau'),
     modifierService: (id: string) => `/pro/consultant/services/${encodeURIComponent(id)}/modifier`,
+    /** Les sessions d'une formation : les publier, voir les inscrits, annuler ; `rejoindre` ouvre la session en ligne. */
+    sessions: (service: string, rejoindre?: string) => `/pro/consultant/services/${encodeURIComponent(service)}/sessions${rejoindre ? `?rejoindre=${encodeURIComponent(rejoindre)}` : ''}`,
     /** Mes disponibilités : dans « Agenda & Rendez-vous » (images du client). */
     disponibilites: '/pro/consultant/agenda/disponibilites',
     /** « Demandes de prestations » : tout ce que les clients demandent, avec ce qui en sort (rendez-vous, missions, devis). */
@@ -264,6 +272,9 @@ export const ROUTE_PATTERNS = {
   comparer: 'consultation/comparer',
   devisComparatif: 'consultation/devis',
   mesConsultations: 'mes-consultations/{-$tab}',
+  mesFormations: 'mes-formations',
+  monCompte: 'mon-compte',
+  formationConsultant: 'consultation/formations/$id',
   mesConsultationsDetail: 'mes-consultations/$tab/$id',
   /** Les consultations d'une école ou d'une entreprise, dans son espace. */
   consultations: 'consultations/{-$tab}',
@@ -275,6 +286,7 @@ export const ROUTE_PATTERNS = {
     services: 'services',
     nouveauService: 'services/nouveau',
     modifierService: 'services/$id/modifier',
+    sessions: 'services/$id/sessions',
     disponibilites: 'agenda/disponibilites',
     demandes: 'demandes',
     demande: 'demandes/$id',

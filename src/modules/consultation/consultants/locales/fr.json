@@ -157,7 +157,8 @@
       "delai": "Délai moyen de réponse : {{delai}}"
     },
     "certifieeYibolo": "Vérifiée par YIBOLO",
-    "demanderService": "Demander"
+    "demanderService": "Demander",
+    "voirSessions": "Voir les sessions"
   },
   "paiement": {
     "moyen": "Moyen de paiement",
@@ -305,7 +306,8 @@
       "rendez-vous": "Rendez-vous ({{count}})",
       "demandes": "Demandes ({{count}})",
       "paiements": "Paiements ({{count}})",
-      "missions": "Missions ({{count}})"
+      "missions": "Missions ({{count}})",
+      "formations": "Formations ({{count}})"
     },
     "aVenir_one": "À venir ({{count}})",
     "aVenir_other": "À venir ({{count}})",
@@ -701,5 +703,80 @@
     "budget": "Budget",
     "periode": "Période souhaitée",
     "periodeValeur": "du {{du}} au {{au}}"
+  },
+  "formation": {
+    "quand": "Date",
+    "duree": "Durée",
+    "lieu": "Lieu",
+    "enLigne": "En ligne",
+    "presentiel": "En présentiel",
+    "prixPlace": "Prix d’une place",
+    "places": "Places",
+    "complet": "Complet",
+    "restantes_one": "{{count}} place restante",
+    "restantes_other": "{{count}} places restantes",
+    "inscritsSur": "{{n}} inscrits sur {{places}}",
+    "inscrit": "Inscrit(e)",
+    "sInscrire": "S’inscrire",
+    "sInscrireProchaine": "S’inscrire à la prochaine session",
+    "apercu": "Aperçu de votre formation : les clients la voient ainsi.",
+    "gererSessions": "Gérer mes sessions →",
+    "sessions_one": "Session à venir",
+    "sessions_other": "Sessions à venir ({{count}})",
+    "aucuneSession": "Aucune session prévue pour le moment",
+    "aucuneSessionTexte": "Gardez cette formation en favori : vous serez prévenu(e) de la prochaine session. Vous pouvez aussi la demander pour votre équipe.",
+    "aucuneSessionApercu": "Publiez une session depuis « Mes services » : les clients pourront s’y inscrire.",
+    "equipe": {
+      "titre": "Pour votre équipe",
+      "texte": "Organisez cette formation pour votre équipe, à la date de votre choix : {{prix}}.",
+      "bouton": "Demander pour mon équipe"
+    },
+    "inscription": {
+      "titre": "S’inscrire à la session",
+      "accord": "Je confirme mon inscription à cette session.",
+      "fait": "Vous êtes inscrit(e) !",
+      "faitTexte": "Retrouvez votre place dans « Mes formations »."
+    },
+    "salle": {
+      "participants_one": "{{count}} participant",
+      "participants_other": "{{count}} participants",
+      "avecParticipants_one": "Session en ligne · {{count}} participant",
+      "avecParticipants_other": "Session en ligne · {{count}} participants",
+      "avec": "Session en ligne · avec {{nom}}",
+      "quand": "Session le {{quand}} ({{relatif}}).",
+      "prevu": "Prévue le {{quand}}",
+      "retour": "Retour"
+    }
+  },
+  "mesFormations": {
+    "titre": "Mes formations",
+    "texte": "Les sessions de formation auxquelles vous êtes inscrit(e).",
+    "trouver": "Trouver une formation",
+    "vide": "Aucune formation pour le moment",
+    "videTexte": "Séminaires, ateliers, conférences : inscrivez-vous aux sessions des consultants de YIBOLO.",
+    "groupes": {
+      "aVenir": "À venir ({{count}})",
+      "passees": "Passées ({{count}})",
+      "annulees": "Annulées ({{count}})"
+    },
+    "rejoindre": "Rejoindre la session",
+    "voir": "Voir la formation",
+    "recu": "Reçu",
+    "annuler": "Annuler mon inscription",
+    "donnerAvis": "Donner mon avis",
+    "avisDonne": "Avis donné",
+    "annuleeConsultant": "annulée par le consultant : {{motif}}",
+    "annuleeVous": "vous avez annulé votre inscription",
+    "annulerTitre": "Annuler votre inscription ?",
+    "annulerRembourse": "Votre place vous sera remboursée.",
+    "annulerNonRembourse": "La session est trop proche : votre place ne vous sera pas remboursée.",
+    "garder": "Garder ma place",
+    "confirmerAnnulation": "Annuler mon inscription",
+    "annuleeRembourse": "Inscription annulée : votre place est remboursée.",
+    "annulee": "Inscription annulée.",
+    "astuce": {
+      "titre": "Bon à savoir :",
+      "texte": "une session en ligne se rejoint d’ici, le jour même, 15 minutes avant son début ; l’annulation est remboursée jusqu’à 24 h avant (selon le consultant)."
+    }
   }
 }

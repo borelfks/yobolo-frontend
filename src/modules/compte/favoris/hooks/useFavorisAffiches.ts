@@ -110,7 +110,7 @@ export function useFavorisAffiches() {
         sous: `${c.nom} · ${c.ville}`,
         details: s.tarif !== undefined && s.tarification !== 'devis' ? t('ligne.prixGroupe', { prix: fcfa(s.tarif) }) : t('ligne.surDevis'),
         action: t('ligne.voirDetails'),
-        vers: ROUTES.consultant(c.id, 'services'),
+        vers: ROUTES.formationConsultant(s.id),
       })
     } else if (fav.kind === 'formation') {
       const f = formations.find((x) => x.id === fav.id)

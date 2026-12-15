@@ -107,8 +107,8 @@ export function AdminAssistance() {
 /** Consultations : rendez-vous (sans segment), demandes, paiements. */
 export function AdminConsultations() {
   const onglet = useOnglet()
-  if (onglet !== undefined && onglet !== 'demandes' && onglet !== 'missions' && onglet !== 'paiements' && onglet !== 'avis') return <Introuvable />
-  return <Consultations onglet={(onglet as 'demandes' | 'missions' | 'paiements' | 'avis' | undefined) ?? 'rendez-vous'} />
+  if (onglet !== undefined && onglet !== 'demandes' && onglet !== 'missions' && onglet !== 'formations' && onglet !== 'paiements' && onglet !== 'avis') return <Introuvable />
+  return <Consultations onglet={(onglet as 'demandes' | 'missions' | 'formations' | 'paiements' | 'avis' | undefined) ?? 'rendez-vous'} />
 }
 
 /** 10. Référentiels : les listes. */

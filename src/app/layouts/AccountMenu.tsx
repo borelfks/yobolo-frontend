@@ -45,7 +45,7 @@ function useResumeCompte() {
     role: ville ? `${role} · ${ville}` : role,
     resume,
     // Un consultant, une entreprise : leur page publique (leur aperçu, même avant leur vérification).
-    voir: estConsultant ? (account.consultantId ? ROUTES.consultant(account.consultantId) : undefined) : estEntreprise ? (account.entrepriseId ? ROUTES.entrepriseEmploi(account.entrepriseId) : ROUTES.entreprise.profil()) : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.profil,
+    voir: estConsultant ? (account.consultantId ? ROUTES.consultant(account.consultantId) : undefined) : estEntreprise ? (account.entrepriseId ? ROUTES.entrepriseEmploi(account.entrepriseId) : ROUTES.entreprise.profil()) : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.monCompte,
   }
 }
 

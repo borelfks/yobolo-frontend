@@ -274,9 +274,19 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
   )
 }
 
-/** L'action d'un service sur la page publique : demander une consultation avec ce service déjà choisi (le consultant répond avec un créneau et un prix). */
+/**
+ * L'action d'un service sur la page publique : une formation mène à sa page
+ * (ses sessions, « S’inscrire ») ; une consultation ou un pack se demande avec
+ * ce service déjà choisi (le consultant répond avec un créneau et un prix).
+ */
 function ActionService({ c, s }: { c: ConsultantResume; s: ServiceConsultant }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  if (s.type === 'formation')
+    return (
+      <Button asChild size="sm">
+        <Lien to={ROUTES.formationConsultant(s.id)}>{t('voirSessions')}</Lien>
+      </Button>
+    )
   return (
     <Button asChild size="sm">
       <Lien to={ROUTES.demander(c.id, s.id)}>{t('demanderService')}</Lien>

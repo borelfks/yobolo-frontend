@@ -47,15 +47,15 @@ export function TuileSalle({ nom, photo, civilite, sousTitre, muet, grande }: Pe
   )
 }
 
-/** Le fil d'une conversation : un rendez-vous (salle de consultation), une mission ou un entretien d'embauche. */
-export type FilConversation = { rendezVousId: string } | { missionId: string } | { entretienId: string }
+/** Le fil d'une conversation : un rendez-vous (salle de consultation), une mission, un entretien d'embauche ou une session de formation. */
+export type FilConversation = { rendezVousId: string } | { missionId: string } | { entretienId: string } | { sessionId: string }
 
 /** Une conversation et ses documents partagés, gardés avec leur fil. `ouvert` : on peut encore écrire. */
 export function Conversation({ fil, ouvert, moi, nomMoi }: { fil: FilConversation; ouvert: boolean; moi: Compte; nomMoi: string }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const { t: tc } = useTranslation()
   const messages = useCollection('messagesConsultation')
-    .filter((m) => ('missionId' in fil ? m.missionId === fil.missionId : 'entretienId' in fil ? m.entretienId === fil.entretienId : m.rendezVousId === fil.rendezVousId))
+    .filter((m) => ('missionId' in fil ? m.missionId === fil.missionId : 'entretienId' in fil ? m.entretienId === fil.entretienId : 'sessionId' in fil ? m.sessionId === fil.sessionId : m.rendezVousId === fil.rendezVousId))
     .sort((a, b) => a.le.localeCompare(b.le))
   const [texte, setTexte] = useState('')
   const [envoi, setEnvoi] = useState(false)

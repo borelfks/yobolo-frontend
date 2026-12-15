@@ -157,7 +157,8 @@
       "delai": "Average response time: {{delai}}"
     },
     "certifieeYibolo": "Verified by YIBOLO",
-    "demanderService": "Request"
+    "demanderService": "Request",
+    "voirSessions": "See the sessions"
   },
   "paiement": {
     "moyen": "Payment method",
@@ -305,7 +306,8 @@
       "rendez-vous": "Appointments ({{count}})",
       "demandes": "Requests ({{count}})",
       "paiements": "Payments ({{count}})",
-      "missions": "Assignments ({{count}})"
+      "missions": "Assignments ({{count}})",
+      "formations": "Training ({{count}})"
     },
     "aVenir_one": "Upcoming ({{count}})",
     "aVenir_other": "Upcoming ({{count}})",
@@ -701,5 +703,80 @@
     "budget": "Budget",
     "periode": "Preferred period",
     "periodeValeur": "from {{du}} to {{au}}"
+  },
+  "formation": {
+    "quand": "Date",
+    "duree": "Duration",
+    "lieu": "Venue",
+    "enLigne": "Online",
+    "presentiel": "In person",
+    "prixPlace": "Price per place",
+    "places": "Places",
+    "complet": "Full",
+    "restantes_one": "{{count}} place left",
+    "restantes_other": "{{count}} places left",
+    "inscritsSur": "{{n}} registered out of {{places}}",
+    "inscrit": "Registered",
+    "sInscrire": "Register",
+    "sInscrireProchaine": "Register for the next session",
+    "apercu": "Preview of your training: this is how clients see it.",
+    "gererSessions": "Manage my sessions →",
+    "sessions_one": "Upcoming session",
+    "sessions_other": "Upcoming sessions ({{count}})",
+    "aucuneSession": "No session planned yet",
+    "aucuneSessionTexte": "Save this training to your favourites: you will be notified of the next session. You can also request it for your team.",
+    "aucuneSessionApercu": "Publish a session from “My services”: clients will be able to register.",
+    "equipe": {
+      "titre": "For your team",
+      "texte": "Run this training for your team, on the date of your choice: {{prix}}.",
+      "bouton": "Request for my team"
+    },
+    "inscription": {
+      "titre": "Register for the session",
+      "accord": "I confirm my registration for this session.",
+      "fait": "You are registered!",
+      "faitTexte": "Find your place in “My training”."
+    },
+    "salle": {
+      "participants_one": "{{count}} participant",
+      "participants_other": "{{count}} participants",
+      "avecParticipants_one": "Online session · {{count}} participant",
+      "avecParticipants_other": "Online session · {{count}} participants",
+      "avec": "Online session · with {{nom}}",
+      "quand": "Session on {{quand}} ({{relatif}}).",
+      "prevu": "Scheduled for {{quand}}",
+      "retour": "Back"
+    }
+  },
+  "mesFormations": {
+    "titre": "My training",
+    "texte": "The training sessions you are registered for.",
+    "trouver": "Find a training",
+    "vide": "No training yet",
+    "videTexte": "Seminars, workshops, conferences: register for sessions run by YIBOLO consultants.",
+    "groupes": {
+      "aVenir": "Upcoming ({{count}})",
+      "passees": "Past ({{count}})",
+      "annulees": "Cancelled ({{count}})"
+    },
+    "rejoindre": "Join the session",
+    "voir": "See the training",
+    "recu": "Receipt",
+    "annuler": "Cancel my registration",
+    "donnerAvis": "Leave a review",
+    "avisDonne": "Review given",
+    "annuleeConsultant": "cancelled by the consultant: {{motif}}",
+    "annuleeVous": "you cancelled your registration",
+    "annulerTitre": "Cancel your registration?",
+    "annulerRembourse": "Your place will be refunded.",
+    "annulerNonRembourse": "The session is too close: your place will not be refunded.",
+    "garder": "Keep my place",
+    "confirmerAnnulation": "Cancel my registration",
+    "annuleeRembourse": "Registration cancelled: your place is refunded.",
+    "annulee": "Registration cancelled.",
+    "astuce": {
+      "titre": "Good to know:",
+      "texte": "an online session is joined from here on the day, 15 minutes before it starts; cancellation is refunded up to 24 h before (depending on the consultant)."
+    }
   }
 }

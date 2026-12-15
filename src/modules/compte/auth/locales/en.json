@@ -345,6 +345,8 @@
     "deconnexion": "Sign out",
     "roleConsultant": "Consultant",
     "publications": "My posts",
-    "consultations": "My consultations"
+    "consultations": "My consultations",
+    "tableau": "Dashboard",
+    "formations": "My training"
   }
 }

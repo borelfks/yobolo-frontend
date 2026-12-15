@@ -104,7 +104,7 @@ export function VignetteFormation({ s, c }: { s: ServiceConsultant; c: Consultan
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <TypeService s={s} />
           <h3 className="text-base leading-[1.3] font-extrabold break-words sm:text-lg">
-            <Lien to={ROUTES.consultant(c.id, 'services')} className="text-foreground no-underline group-hover:text-primary group-hover:underline after:absolute after:inset-0 after:rounded-lg">
+            <Lien to={ROUTES.formationConsultant(s.id)} className="text-foreground no-underline group-hover:text-primary group-hover:underline after:absolute after:inset-0 after:rounded-lg">
               {s.titre}
             </Lien>
           </h3>

@@ -73,6 +73,8 @@ import type {
   DocumentConsultant,
   DemandeConsultation,
   RendezVous,
+  SessionFormation,
+  InscriptionFormation,
   PaiementConsultation,
   MessageConsultation,
   Mission,
@@ -132,6 +134,8 @@ export type Collections = {
   documentsConsultant: DocumentConsultant
   demandesConsultation: DemandeConsultation
   rendezVous: RendezVous
+  sessionsFormation: SessionFormation
+  inscriptionsFormation: InscriptionFormation
   paiementsConsultation: PaiementConsultation
   messagesConsultation: MessageConsultation
   missions: Mission
@@ -219,6 +223,8 @@ export const COLLECTIONS = [
   'documentsConsultant',
   'demandesConsultation',
   'rendezVous',
+  'sessionsFormation',
+  'inscriptionsFormation',
   'paiementsConsultation',
   'messagesConsultation',
   'missions',

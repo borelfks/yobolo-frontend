@@ -337,7 +337,7 @@
     "chiffres": {
       "titre": "Mes chiffres",
       "reservations": "Rendez-vous (30 jours)",
-      "formations": "Sessions de formation (30 jours)",
+      "formations": "Inscriptions aux formations (30 jours)",
       "revenus": "Revenus (30 jours)",
       "revenusDetail": "net, après les 10 % de YIBOLO",
       "satisfaction": "Satisfaction",
@@ -347,8 +347,9 @@
     },
     "reservations_one": "{{count}} rendez-vous",
     "reservations_other": "{{count}} rendez-vous",
-    "sessionsReservees_one": "{{count}} session",
-    "sessionsReservees_other": "{{count}} sessions"
+    "sessionsAVenir_one": "{{count}} session à venir",
+    "sessionsAVenir_other": "{{count}} sessions à venir",
+    "sessions": "Sessions"
   },
   "edition": {
     "titres": {
@@ -1053,6 +1054,72 @@
       "annuler": "Annuler",
       "enregistrer": "Enregistrer",
       "enregistre": "Préférences enregistrées."
+    }
+  },
+  "sessions": {
+    "titre": "Sessions : {{titre}}",
+    "sousTitre": "Publiez les dates de votre formation : les clients s’inscrivent et paient leur place.",
+    "services": "Mes services",
+    "voirPage": "Voir la page de la formation",
+    "publier": "Publier une session",
+    "chiffres": {
+      "titre": "Les chiffres de la formation",
+      "aVenir": "Sessions à venir",
+      "inscrits": "Inscrits (à venir)",
+      "remplissage": "{{pct}} % des places",
+      "passees": "Sessions terminées",
+      "revenus": "Revenus de la formation",
+      "revenusDetail": "net, après les 10 % de YIBOLO"
+    },
+    "vide": "Aucune session pour le moment",
+    "videTexte": "Publiez une date, en ligne ou dans un lieu, avec ses places et le prix d’une place : les clients pourront s’y inscrire.",
+    "groupes": {
+      "aVenir": "À venir ({{count}})",
+      "passees": "Terminées ({{count}})",
+      "annulees": "Annulées ({{count}})"
+    },
+    "rejoindre": "Rejoindre la session",
+    "inscrits_one": "{{count}} inscrit",
+    "inscrits_other": "{{count}} inscrits",
+    "annuler": "Annuler la session",
+    "aucunInscrit": "Personne n’est encore inscrit à cette session.",
+    "listeInscrits": "Les inscrits",
+    "inscritLe": "inscrit {{quand}}",
+    "fenetre": {
+      "titre": "Publier une session",
+      "jour": "Date",
+      "heure": "Heure de début",
+      "duree": "Durée",
+      "mode": "Mode",
+      "adresse": "Lieu",
+      "adresseExemple": "Ex. : Bastos, rue 1.750, Yaoundé",
+      "places": "Nombre de places",
+      "prix": "Prix d’une place (FCFA)",
+      "prixAide": "Ce que paie chaque participant. Les 10 % de YIBOLO sont retenus à l’encaissement.",
+      "prixExemple": "Ex. : 35000",
+      "annuler": "Annuler",
+      "publier": "Publier la session",
+      "publiee": "Session publiée : les clients peuvent s’inscrire.",
+      "erreurs": {
+        "jour": "Choisissez la date de la session.",
+        "heure": "Indiquez l’heure de début.",
+        "passee": "Choisissez une date et une heure à venir.",
+        "adresse": "Indiquez le lieu de la session.",
+        "places": "Indiquez un nombre de places entre 1 et 1 000.",
+        "prix": "Indiquez le prix d’une place (0 si elle est gratuite)."
+      }
+    },
+    "annulation": {
+      "titre": "Annuler la session ?",
+      "sousTitre_one": "{{count}} inscrit sera remboursé et prévenu, avec votre motif.",
+      "sousTitre_other": "{{count}} inscrits seront remboursés et prévenus, avec votre motif.",
+      "motif": "Motif",
+      "motifExemple": "Ex. : salle indisponible ce jour-là ; une nouvelle date est publiée.",
+      "erreur": "Expliquez en quelques mots pourquoi la session est annulée.",
+      "garder": "Garder la session",
+      "confirmer": "Annuler la session",
+      "faite_one": "Session annulée : {{count}} inscrit remboursé.",
+      "faite_other": "Session annulée : {{count}} inscrits remboursés."
     }
   }
 }

@@ -812,7 +812,17 @@
       "devisNonRetenuTitre": "Devis non retenu",
       "devisNonRetenuTexte": "{{client}} a choisi un autre consultant pour « {{titre}} ».",
       "etapeAcompte": "Acompte (50 %)",
-      "etapeSolde": "Solde, à la remise des livrables"
+      "etapeSolde": "Solde, à la remise des livrables",
+      "formation": {
+        "nouvelleSessionTitre": "Nouvelle session de formation",
+        "nouvelleSessionTexte": "« {{titre}} » : une session est ouverte le {{quand}}.",
+        "inscriptionTitre": "Nouvelle inscription",
+        "inscriptionTexte": "{{nom}} s’est inscrit(e) à « {{titre}} », session du {{quand}}.",
+        "desinscriptionTitre": "Inscription annulée",
+        "desinscriptionTexte": "{{nom}} a annulé son inscription à « {{titre}} », session du {{quand}}.",
+        "sessionAnnuleeTitre": "Session annulée",
+        "sessionAnnuleeTexte": "{{consultant}} a annulé la session de « {{titre}} » du {{quand}} : votre place vous est remboursée. Motif : {{motif}}"
+      }
     },
     "statutsMission": {
       "proposee": "Proposition à valider",
@@ -872,6 +882,12 @@
       "journee": "Une journée",
       "jours": "Plusieurs jours",
       "semaines": "Plusieurs semaines"
+    },
+    "statutsSession": {
+      "aVenir": "À venir",
+      "enCours": "En cours",
+      "passee": "Terminée",
+      "annulee": "Annulée"
     }
   },
   "publication": {

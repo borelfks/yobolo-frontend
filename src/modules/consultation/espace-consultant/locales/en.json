@@ -337,7 +337,7 @@
     "chiffres": {
       "titre": "My figures",
       "reservations": "Appointments (30 days)",
-      "formations": "Training sessions (30 days)",
+      "formations": "Training registrations (30 days)",
       "revenus": "Income (30 days)",
       "revenusDetail": "net, after YIBOLO’s 10%",
       "satisfaction": "Satisfaction",
@@ -347,8 +347,9 @@
     },
     "reservations_one": "{{count}} appointment",
     "reservations_other": "{{count}} appointments",
-    "sessionsReservees_one": "{{count}} session",
-    "sessionsReservees_other": "{{count}} sessions"
+    "sessionsAVenir_one": "{{count}} upcoming session",
+    "sessionsAVenir_other": "{{count}} upcoming sessions",
+    "sessions": "Sessions"
   },
   "edition": {
     "titres": {
@@ -1053,6 +1054,72 @@
       "annuler": "Cancel",
       "enregistrer": "Save",
       "enregistre": "Preferences saved."
+    }
+  },
+  "sessions": {
+    "titre": "Sessions: {{titre}}",
+    "sousTitre": "Publish the dates of your training: clients register and pay for their place.",
+    "services": "My services",
+    "voirPage": "See the training page",
+    "publier": "Publish a session",
+    "chiffres": {
+      "titre": "Training figures",
+      "aVenir": "Upcoming sessions",
+      "inscrits": "Registered (upcoming)",
+      "remplissage": "{{pct}}% of places",
+      "passees": "Finished sessions",
+      "revenus": "Training revenue",
+      "revenusDetail": "net, after YIBOLO’s 10%"
+    },
+    "vide": "No session yet",
+    "videTexte": "Publish a date, online or at a venue, with its places and the price per place: clients will be able to register.",
+    "groupes": {
+      "aVenir": "Upcoming ({{count}})",
+      "passees": "Finished ({{count}})",
+      "annulees": "Cancelled ({{count}})"
+    },
+    "rejoindre": "Join the session",
+    "inscrits_one": "{{count}} registered",
+    "inscrits_other": "{{count}} registered",
+    "annuler": "Cancel the session",
+    "aucunInscrit": "Nobody has registered for this session yet.",
+    "listeInscrits": "Registered participants",
+    "inscritLe": "registered {{quand}}",
+    "fenetre": {
+      "titre": "Publish a session",
+      "jour": "Date",
+      "heure": "Start time",
+      "duree": "Duration",
+      "mode": "Mode",
+      "adresse": "Venue",
+      "adresseExemple": "E.g.: Bastos, rue 1.750, Yaoundé",
+      "places": "Number of places",
+      "prix": "Price per place (FCFA)",
+      "prixAide": "What each participant pays. YIBOLO’s 10% is deducted on payment.",
+      "prixExemple": "E.g.: 35000",
+      "annuler": "Cancel",
+      "publier": "Publish the session",
+      "publiee": "Session published: clients can register.",
+      "erreurs": {
+        "jour": "Choose the date of the session.",
+        "heure": "Enter the start time.",
+        "passee": "Choose a date and time in the future.",
+        "adresse": "Enter the venue of the session.",
+        "places": "Enter a number of places between 1 and 1,000.",
+        "prix": "Enter the price per place (0 if it is free)."
+      }
+    },
+    "annulation": {
+      "titre": "Cancel the session?",
+      "sousTitre_one": "{{count}} participant will be refunded and notified, with your reason.",
+      "sousTitre_other": "{{count}} participants will be refunded and notified, with your reason.",
+      "motif": "Reason",
+      "motifExemple": "E.g.: venue unavailable that day; a new date is published.",
+      "erreur": "Explain briefly why the session is cancelled.",
+      "garder": "Keep the session",
+      "confirmer": "Cancel the session",
+      "faite_one": "Session cancelled: {{count}} participant refunded.",
+      "faite_other": "Session cancelled: {{count}} participants refunded."
     }
   }
 }

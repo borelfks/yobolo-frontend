@@ -30,7 +30,8 @@ const FILTRES = ['tous', ...TYPES_SERVICE] as const
  * publiés tout de suite (pas de brouillon). Chacun se met en ligne ou se
  * désactive (interrupteur), se modifie, se supprime ; un service masqué par
  * YIBOLO le dit. En haut, ses chiffres sur 30 jours (réservations, formations
- * réservées, revenus nets, satisfaction) ; sur chaque service, ses réservations.
+ * réservées, revenus nets, satisfaction) ; sur chaque service, ses réservations
+ * (une formation : ses sessions à venir et « Sessions »).
  * Filtre par type dans l'adresse.
  */
 export function ServicesConsultant() {
@@ -56,23 +57,27 @@ function Services() {
   const reservations = useCollection('rendezVous').filter((r) => r.expertId === moi?.id && r.statut !== 'annule')
   const paiements = useCollection('paiementsConsultation').filter((p) => p.expertId === moi?.id && p.statut === 'paye')
   const avis = useVisibles('avisConsultants').filter((a) => a.expertId === moi?.id)
+  // Les inscriptions aux sessions de ses formations, et ses sessions à venir.
+  const inscriptions = useCollection('inscriptionsFormation').filter((i) => i.expertId === moi?.id && i.statut === 'inscrite')
+  const sessions = useCollection('sessionsFormation').filter((s) => s.expertId === moi?.id && s.statut === 'ouverte')
   // Le début de la période de 30 jours, fixé à l'ouverture de la page.
   const [depuis] = useState(() => subDays(new Date(), 30))
+  const [maintenant] = useState(() => new Date())
   if (!moi) return <MessagePage type="404" />
 
   const nombre = (f: (typeof FILTRES)[number]) => (f === 'tous' ? services.length : services.filter((s) => s.type === f).length)
   const liste = services.filter((s) => filtre === 'tous' || s.type === filtre)
   const recentes = reservations.filter((r) => parseISO(r.le) >= depuis)
-  const typeDe = (serviceId?: string) => services.find((s) => s.id === serviceId)?.type
   const revenus = paiements.filter((p) => parseISO(p.le) >= depuis).reduce((n, p) => n + p.montant - p.commission, 0)
   const note = avis.length ? Math.round((avis.reduce((n, a) => n + a.note, 0) / avis.length) * 10) / 10 : 0
   const chiffres: Chiffre[] = [
     { nom: t('chiffres.reservations'), valeur: num(recentes.length), to: ROUTES.espaceConsultant.agenda('liste') },
-    { nom: t('chiffres.formations'), valeur: num(recentes.filter((r) => typeDe(r.serviceId) === 'formation').length) },
+    { nom: t('chiffres.formations'), valeur: num(inscriptions.filter((i) => parseISO(i.le) >= depuis).length) },
     { nom: t('chiffres.revenus'), valeur: fcfa(revenus), detail: t('chiffres.revenusDetail') },
     { nom: t('chiffres.satisfaction'), valeur: avis.length ? `★ ${num(note)}` : '—', detail: avis.length ? t('chiffres.avis', { count: avis.length }) : t('chiffres.sansAvis') },
   ]
   const nbReservations = (s: ServiceConsultant) => reservations.filter((r) => r.serviceId === s.id).length
+  const nbSessions = (s: ServiceConsultant) => sessions.filter((x) => x.serviceId === s.id && parseISO(x.quand) > maintenant).length
   const basculer = async (s: ServiceConsultant, actif: boolean) => {
     try {
       await data.update('servicesConsultant', s.id, { actif })
@@ -140,7 +145,7 @@ function Services() {
           ) : (
             <ul>
               {liste.map((s) => (
-                <LigneService key={s.id} s={s} reservations={nbReservations(s)} masque={masques.has(`servicesConsultant:${s.id}`)} onBasculer={(a) => void basculer(s, a)} onSupprimer={() => setASupprimer(s)} />
+                <LigneService key={s.id} s={s} reservations={nbReservations(s)} sessions={nbSessions(s)} masque={masques.has(`servicesConsultant:${s.id}`)} onBasculer={(a) => void basculer(s, a)} onSupprimer={() => setASupprimer(s)} />
               ))}
             </ul>
           )}
@@ -160,7 +165,7 @@ function Services() {
 }
 
 /** Une ligne de « Mes services » : type, titre, prix, durée et modes ; « En ligne » (interrupteur), Modifier, Supprimer. */
-function LigneService({ s, reservations, masque, onBasculer, onSupprimer }: { s: ServiceConsultant; reservations: number; masque: boolean; onBasculer: (actif: boolean) => void; onSupprimer: () => void }) {
+function LigneService({ s, reservations, sessions, masque, onBasculer, onSupprimer }: { s: ServiceConsultant; reservations: number; /** Une formation : ses sessions à venir. */ sessions: number; masque: boolean; onBasculer: (actif: boolean) => void; onSupprimer: () => void }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'services' })
   const { prix, dureeDe } = useTextesService()
   return (
@@ -176,7 +181,7 @@ function LigneService({ s, reservations, masque, onBasculer, onSupprimer }: { s:
           <b className="font-bold text-foreground">{prix(s)}</b>
           <span>{dureeDe(s)}</span>
           <ModesIntervention modes={s.modes} />
-          <span>{s.type === 'formation' ? t('sessionsReservees', { count: reservations }) : t('reservations', { count: reservations })}</span>
+          <span>{s.type === 'formation' ? t('sessionsAVenir', { count: sessions }) : t('reservations', { count: reservations })}</span>
         </span>
       </div>
       <span className="flex flex-wrap items-center gap-2">
@@ -184,6 +189,11 @@ function LigneService({ s, reservations, masque, onBasculer, onSupprimer }: { s:
           <Switch checked={s.actif} onCheckedChange={onBasculer} aria-label={t('actifAria', { titre: s.titre })} />
           {s.actif ? t('enLigne') : t('desactive')}
         </label>
+        {s.type === 'formation' && (
+          <Button asChild size="sm">
+            <Lien to={ROUTES.espaceConsultant.sessions(s.id)}>{t('sessions')}</Lien>
+          </Button>
+        )}
         <Button asChild size="sm" variant="secondary">
           <Lien to={ROUTES.espaceConsultant.modifierService(s.id)}>{t('modifier')}</Lien>
         </Button>

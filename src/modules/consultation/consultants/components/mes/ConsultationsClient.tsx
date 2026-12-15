@@ -10,6 +10,8 @@ import { useTextesService } from '@/modules/consultation/consultants/hooks/useTe
 import { ComparaisonDevis } from '@/modules/consultation/consultants/components/devis/ComparaisonDevis'
 import { DocumentPaiement } from '@/modules/consultation/consultants/components/mes/DocumentPaiement'
 import { DetailMission, ListeMissions } from '@/modules/consultation/consultants/components/mes/MissionsClient'
+import { ListeFormations, SalleFormationClient } from '@/modules/consultation/consultants/components/mes/FormationsClient'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
 import { BadgeDemande, BadgePaiement, BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
 import { AstuceCompte, CarteCompte, EnTeteCompte, LigneCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
@@ -28,8 +30,10 @@ import { mesConsultationsDe } from '@/shared/utils/rendezVous'
 import { dateEtHeure, occupe } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
-type Onglet = 'rendez-vous' | 'demandes' | 'missions' | 'paiements'
-const ONGLETS: Onglet[] = ['rendez-vous', 'demandes', 'missions', 'paiements']
+type Onglet = 'rendez-vous' | 'demandes' | 'missions' | 'formations' | 'paiements'
+const ONGLETS: Onglet[] = ['rendez-vous', 'demandes', 'missions', 'formations', 'paiements']
+/** Une personne a « Mes formations » dans son menu ; une école et une entreprise, l'onglet « Formations » ici. */
+const ongletsDe = (c: Pick<Compte, 'role' | 'ecoleId'>) => (c.role === 'entreprise' || c.ecoleId ? ONGLETS : ONGLETS.filter((o) => o !== 'formations'))
 type FenetreOuverte = { genre: 'payer' | 'reporter' | 'annuler' | 'avis'; r: RendezVous } | null
 
 /**
@@ -47,6 +51,8 @@ export function ConsultationsClient() {
   const paiements = useCollection('paiementsConsultation').filter((p) => p.clientCompteId === account?.id)
   const missions = useCollection('missions').filter((m) => m.clientCompteId === account?.id)
   const devis = useCollection('demandesDevis').filter((d) => d.clientCompteId === account?.id)
+  const [params] = useParametresRecherche()
+  const rejoindre = params.get('rejoindre')
   if (!account) return null
   if (id && tab === 'recu') {
     const p = paiements.find((x) => x.id === id)
@@ -57,7 +63,9 @@ export function ConsultationsClient() {
     const dd = devis.find((x) => x.id === id)
     return dd ? <DetailDevis dd={dd} compte={account} /> : <MessagePage type="404" />
   }
-  const onglet: Onglet = ONGLETS.find((o) => o === tab) ?? 'rendez-vous'
+  const onglet: Onglet = ongletsDe(account).find((o) => o === tab) ?? 'rendez-vous'
+  // Une session de formation en ligne, rejointe depuis l'onglet « Formations » (école, entreprise).
+  if (onglet === 'formations' && rejoindre) return <SalleFormationClient compte={account} sessionId={rejoindre} />
   if (id && onglet === 'rendez-vous') {
     const r = rendezVous.find((x) => x.id === id)
     return r ? <DetailRendezVous r={r} compte={account} /> : <MessagePage type="404" />
@@ -82,7 +90,8 @@ function useExpertDe() {
 function Listes({ onglet, compte, rendezVous, demandes, missions, devis }: { onglet: Onglet; compte: Compte; rendezVous: RendezVous[]; demandes: DemandeConsultation[]; missions: Mission[]; devis: DemandeDevis[] }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mes' })
   const paiements = useCollection('paiementsConsultation').filter((p) => p.clientCompteId === compte.id)
-  const nombres = { 'rendez-vous': rendezVous.length, demandes: demandes.length + devis.length, missions: missions.length, paiements: paiements.length }
+  const formations = useCollection('inscriptionsFormation').filter((i) => i.compteId === compte.id)
+  const nombres = { 'rendez-vous': rendezVous.length, demandes: demandes.length + devis.length, missions: missions.length, formations: formations.length, paiements: paiements.length }
   const base = mesConsultationsDe(compte)
   return (
     <CarteCompte>
@@ -95,10 +104,11 @@ function Listes({ onglet, compte, rendezVous, demandes, missions, devis }: { ong
           </Button>
         }
       />
-      <PucesCompte titre={t('onglets')} puces={ONGLETS.map((o) => ({ cle: o, vers: o === 'rendez-vous' ? base : mesConsultationsDe(compte, o), libelle: t(`puces.${o}`, { count: nombres[o] }), actif: o === onglet }))} />
+      <PucesCompte titre={t('onglets')} puces={ongletsDe(compte).map((o) => ({ cle: o, vers: o === 'rendez-vous' ? base : mesConsultationsDe(compte, o), libelle: t(`puces.${o}`, { count: nombres[o] }), actif: o === onglet }))} />
       {onglet === 'rendez-vous' && <ListeRendezVous compte={compte} rendezVous={rendezVous} />}
       {onglet === 'demandes' && <ListeDemandes compte={compte} demandes={demandes} devis={devis} />}
       {onglet === 'missions' && <ListeMissions compte={compte} missions={missions} />}
+      {onglet === 'formations' && <ListeFormations compte={compte} />}
       {onglet === 'paiements' && <ListePaiements paiements={paiements} compte={compte} />}
       <AstuceCompte titre={t('astuce.titre')} texte={t('astuce.texte')} />
     </CarteCompte>

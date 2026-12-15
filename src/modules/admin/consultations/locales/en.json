@@ -7,7 +7,8 @@
     "demandes": "Requests ({{count}})",
     "paiements": "Payments ({{count}})",
     "missions": "Assignments ({{count}})",
-    "avis": "Reviews ({{count}})"
+    "avis": "Reviews ({{count}})",
+    "formations": "Training ({{count}})"
   },
   "recherche": "Search (reference, client, consultant…)",
   "colonnes": {
@@ -21,7 +22,10 @@
     "montant": "Amount",
     "statut": "Status",
     "mission": "Assignment",
-    "avis": "Review"
+    "avis": "Review",
+    "formation": "Training",
+    "inscrits": "Registered",
+    "prixPlace": "Price per place"
   },
   "rdv": {
     "titre": "Appointments",
@@ -108,5 +112,16 @@
       "retabli": "restored a review of a consultant",
       "objet": "Review by {{auteur}}"
     }
+  },
+  "sessions": {
+    "titre": "Training sessions",
+    "tuiles": {
+      "aVenir": "Upcoming sessions",
+      "inscrits": "Registrations",
+      "remplissage": "Places filled (upcoming)",
+      "annulees": "Cancelled sessions"
+    },
+    "vide": "No training session",
+    "unite": "sessions"
   }
 }

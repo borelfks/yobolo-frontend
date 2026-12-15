@@ -812,7 +812,17 @@
       "devisNonRetenuTitre": "Quote not selected",
       "devisNonRetenuTexte": "{{client}} chose another consultant for “{{titre}}”.",
       "etapeAcompte": "Deposit (50%)",
-      "etapeSolde": "Balance, on delivery"
+      "etapeSolde": "Balance, on delivery",
+      "formation": {
+        "nouvelleSessionTitre": "New training session",
+        "nouvelleSessionTexte": "“{{titre}}”: a session is open on {{quand}}.",
+        "inscriptionTitre": "New registration",
+        "inscriptionTexte": "{{nom}} registered for “{{titre}}”, session of {{quand}}.",
+        "desinscriptionTitre": "Registration cancelled",
+        "desinscriptionTexte": "{{nom}} cancelled their registration for “{{titre}}”, session of {{quand}}.",
+        "sessionAnnuleeTitre": "Session cancelled",
+        "sessionAnnuleeTexte": "{{consultant}} cancelled the “{{titre}}” session of {{quand}}: your place is refunded. Reason: {{motif}}"
+      }
     },
     "statutsMission": {
       "proposee": "Proposal to approve",
@@ -872,6 +882,12 @@
       "journee": "A full day",
       "jours": "Several days",
       "semaines": "Several weeks"
+    },
+    "statutsSession": {
+      "aVenir": "Upcoming",
+      "enCours": "In progress",
+      "passee": "Finished",
+      "annulee": "Cancelled"
     }
   },
   "publication": {
