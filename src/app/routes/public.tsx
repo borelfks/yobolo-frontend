@@ -1,7 +1,6 @@
 import { createRoute, type RouteComponent } from '@tanstack/react-router'
 import { PublicLayout } from '@/app/layouts/PublicLayout'
 import { ROUTES, ROUTE_PATTERNS as P } from '@/shared/utils/routes'
-import { GardeEspace } from '@/app/layouts/espaces/GardeEspace'
 import { GardePersonnel } from '@/app/layouts/espaces/GardePersonnel'
 import type { GenreEspace } from '@/modules/compte/auth/espaces'
 import { GardeConnexion } from './GardeConnexion'
@@ -71,18 +70,6 @@ const page = (path: string, Page: RouteComponent, espaces: readonly GenreEspace[
     ),
   })
 
-/** « Mes publications » : une page de l'espace consultant, rangée dans le cadre public (GardeEspace). */
-const pageConsultant = (path: string, Page: RouteComponent) =>
-  createRoute({
-    getParentRoute: () => cadre,
-    path,
-    component: () => (
-      <GardeEspace genre="consultant" partout>
-        <Page />
-      </GardeEspace>
-    ),
-  })
-
 export const routesPubliques = cadre.addChildren([
   page(P.accueil, Accueil),
   // Une publication : aussi pour le consultant qui relit la sienne (« Mes publications » › Voir).
@@ -115,7 +102,8 @@ export const routesPubliques = cadre.addChildren([
   page(ROUTES.emploi, OffresEmploi),
   page(P.offre, OffreEmploi),
   page(P.candidatures, MesCandidatures),
-  pageConsultant(P.mesPublications, MesPublications),
+  // « Mes publications » : une page du compte (espace personnel), comme avant ; aussi dans l'espace consultant.
+  page(P.mesPublications, MesPublications, ['consultant']),
   page(P.profilPro, ProfilProfessionnel),
   page(ROUTES.courses, HorsPerimetre),
   page(ROUTES.library, HorsPerimetre),

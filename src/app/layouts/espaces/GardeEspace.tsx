@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useLocation, useNavigate, useRouter } from '@tanstack/react-router'
 import { accueilEspace, estEspace, genreEspace, organisationDe, racineEspace, type GenreEspace } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -14,9 +14,8 @@ import { useBasculeEspace } from './useEspaces'
  * l'accueil de l'espace actif, sans rien changer. Seul un lien ouvert
  * volontairement (un clic, une notification, une adresse tapée) propose
  * d'abord de changer d'espace ; « Annuler » ramène à la page d'avant.
- * `partout` : une page de l'espace rangée hors de ses adresses (« Mes publications » du consultant).
  */
-export function GardeEspace({ genre, partout = false, children }: { genre: GenreEspace; partout?: boolean; children: ReactNode }) {
+export function GardeEspace({ genre, children }: { genre: GenreEspace; children: ReactNode }) {
   const { account, pret, compteId, espaces } = useSession()
   const { pathname, searchStr } = useLocation()
   const navigate = useNavigate()
@@ -28,8 +27,7 @@ export function GardeEspace({ genre, partout = false, children }: { genre: Genre
   const adresse = pathname + searchStr
   // Pendant un départ (« Se déconnecter », retour arrière, « Annuler »), l'adresse a déjà quitté l'espace
   // alors que la garde est encore affichée : elle n'agit que sur les pages de son espace.
-  const [premiere] = useState(pathname)
-  const ici = partout ? premiere === pathname : pathname === racineEspace(genre) || pathname.startsWith(racineEspace(genre) + '/')
+  const ici = pathname === racineEspace(genre) || pathname.startsWith(racineEspace(genre) + '/')
 
   useEffect(() => {
     if (dedans) {

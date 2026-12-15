@@ -95,9 +95,10 @@ type Entree = { icone: LucideIcon; cle: 'espaceConsultant' | 'notifications' | '
  */
 export function MenuCompte() {
   const { t } = useTranslation('layout')
-  const { signOut } = useSession()
+  const { signOut, personne, espaces } = useSession()
   const navigate = useNavigate()
   const [creation, setCreation] = useState(false)
+  const aUnConsultant = espaces.some((e) => e.role === 'consultant' && e.proprietaireId === personne?.id)
   // « Mes espaces » (une personne seulement ; l'équipe YIBOLO n'en a pas) ; pastille : des non lues dans un autre espace.
   const { mesEspaces, libres, ailleurs } = useMesEspaces()
   const r = useResumeCompte()
@@ -128,6 +129,8 @@ export function MenuCompte() {
       ]
     : [
         { icone: IdCard, cle: 'profilPro', vers: ROUTES.profilPro() },
+        // Qui a un espace consultant gère ses publications depuis son compte, comme avant (décision du 2026-12-15).
+        ...(aUnConsultant ? [{ icone: Megaphone, cle: 'mesPublications' as const, vers: ROUTES.mesPublications }] : []),
         { icone: Handshake, cle: 'mesConsultations', vers: ROUTES.mesConsultations },
         { icone: FileText, cle: 'mesCandidatures', vers: ROUTES.candidatures },
         { icone: Heart, cle: 'favoris', vers: ROUTES.favorites },
