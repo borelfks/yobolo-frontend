@@ -932,6 +932,9 @@
     "moisSuivant": "Next month",
     "legendeLibre": "Free slots",
     "legendeChoisi": "Day shown",
-    "creneauxDu": "Slots on {{jour}}"
+    "creneauxDu": "Slots on {{jour}}",
+    "heureDu": "Time on {{jour}}",
+    "heureAide": "Type any time you want (e.g. 14:45).",
+    "legendeJour": "Available days"
   }
 }

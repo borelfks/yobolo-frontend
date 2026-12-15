@@ -684,7 +684,8 @@
       "heure": "Choisissez une heure.",
       "adresse": "Indiquez l’adresse de l’entretien.",
       "candidat": "Choisissez le candidat.",
-      "creneau": "Choisissez le jour et l’heure de l’entretien."
+      "creneau": "Choisissez le jour et l’heure de l’entretien.",
+      "passe": "Cette heure est déjà passée : choisissez une heure à venir."
     },
     "chiffresTitre": "Vos entretiens",
     "chiffres": {

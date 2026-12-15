@@ -684,7 +684,8 @@
       "heure": "Choose a time.",
       "adresse": "Enter the interview address.",
       "candidat": "Choose the candidate.",
-      "creneau": "Choose the day and time of the interview."
+      "creneau": "Choose the day and time of the interview.",
+      "passe": "This time has already passed: choose a time to come."
     },
     "chiffresTitre": "Your interviews",
     "chiffres": {

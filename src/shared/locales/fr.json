@@ -932,6 +932,9 @@
     "moisSuivant": "Mois suivant",
     "legendeLibre": "Créneaux libres",
     "legendeChoisi": "Jour affiché",
-    "creneauxDu": "Créneaux du {{jour}}"
+    "creneauxDu": "Créneaux du {{jour}}",
+    "heureDu": "Heure le {{jour}}",
+    "heureAide": "Tapez l’heure que vous voulez (ex. 14:45).",
+    "legendeJour": "Jours possibles"
   }
 }

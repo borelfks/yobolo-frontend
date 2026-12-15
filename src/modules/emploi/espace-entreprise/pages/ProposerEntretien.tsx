@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { addDays, setHours, setMinutes, startOfDay } from 'date-fns'
+import { addDays, startOfDay } from 'date-fns'
 import { MapPin, MonitorPlay } from 'lucide-react'
 import { useCollection } from '@/data'
 import { EnTeteCandidat } from '@/modules/emploi/espace-entreprise/components/BlocsEntretien'
@@ -26,15 +26,12 @@ import { etatCandidature, peutProposer, proposerEntretien } from '@/shared/utils
 import { allerALErreur } from '@/shared/utils/erreurs'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** Jusqu'où l'on peut programmer un entretien (jours), et ses heures : de 7 h à 18 h 30, toutes les demi-heures, du lundi au samedi. */
+/** Jusqu'où l'on peut programmer un entretien (jours à venir). */
 const JOURS_OUVERTS = 60
 
-/** Les créneaux d'un entretien pour le calendrier (`ChoixCreneau`) : les jours à venir et leurs heures, sans celles déjà passées aujourd'hui. */
-function creneauxEntretien(maintenant: Date) {
-  return Array.from({ length: JOURS_OUVERTS }, (_, i) => startOfDay(addDays(maintenant, i)))
-    .filter((jour) => jour.getDay() !== 0)
-    .map((jour) => ({ jour, heures: Array.from({ length: 24 }, (_, k) => setMinutes(setHours(jour, 7 + Math.floor(k / 2)), (k % 2) * 30)).filter((h) => h > maintenant) }))
-    .filter((c) => c.heures.length > 0)
+/** Les jours possibles d'un entretien pour le calendrier (`ChoixCreneau heureLibre`) : aujourd'hui et les jours à venir ; l'heure se tape librement. */
+function joursEntretien(maintenant: Date) {
+  return Array.from({ length: JOURS_OUVERTS }, (_, i) => ({ jour: startOfDay(addDays(maintenant, i)), heures: [] }))
 }
 const FORMATS: { valeur: FormatEntretien; icone: typeof MonitorPlay }[] = [
   { valeur: 'enLigne', icone: MonitorPlay },
@@ -44,7 +41,7 @@ const FORMATS: { valeur: FormatEntretien; icone: typeof MonitorPlay }[] = [
 /**
  * « Proposer un entretien » (image du client) : le candidat, puis 1. le format
  * (en ligne sur YIBOLO, qu'on rejoint depuis la page de l'entretien, ou en présentiel à une adresse),
- * 2. le jour et l'heure dans un calendrier du mois, et une note facultative ;
+ * 2. le jour dans un calendrier du mois, puis l'heure tapée librement, et une note facultative ;
  * 3. le récapitulatif ;
  * « Envoyer la proposition » : le candidat est prévenu et doit confirmer. Sert
  * aussi à modifier une proposition (`/entretiens/:id/modifier`).
@@ -77,7 +74,10 @@ function Formulaire() {
         .object({
           format: z.enum(['enLigne', 'presentiel']),
           adresse: z.string().trim(),
-          quand: z.string().refine((v) => !!v && new Date(v) > new Date(), t('erreurs.creneau')),
+          quand: z
+            .string()
+            .min(1, t('erreurs.creneau'))
+            .refine((v) => !v || new Date(v) > new Date(), t('erreurs.passe')),
           note: z.string().trim().max(500),
         })
         .refine((v) => v.format === 'enLigne' || v.adresse.length >= 5, { path: ['adresse'], message: t('erreurs.adresse') }),
@@ -97,7 +97,7 @@ function Formulaire() {
   const e = formState.errors
   const formatChoisi = watch('format')
   const quand = watch('quand')
-  const creneaux = creneauxEntretien(maintenant)
+  const creneaux = joursEntretien(maintenant)
   const offre = offres.find((o) => o.id === c?.offreId)
   const modifie = formState.isDirty || (!ancien && !!c)
 
@@ -161,7 +161,7 @@ function Formulaire() {
       <CartePro titre={t('etapes.creneau')}>
         {/* Un calendrier du mois : on choisit le jour, puis l'heure (le même que celui de la Consultation). */}
         <Champ id="e-creneau" label={t('creneau')} requis erreur={e.quand?.message}>
-          <ChoixCreneau creneaux={creneaux} valeur={quand ? [quand] : []} onChange={(v) => setValue('quand', v[0] ?? '', { shouldDirty: true, shouldValidate: formState.isSubmitted })} invalide={!!e.quand} vide={t('aucunCreneau')} />
+          <ChoixCreneau heureLibre creneaux={creneaux} valeur={quand ? [quand] : []} onChange={(v) => setValue('quand', v[0] ?? '', { shouldDirty: true, shouldValidate: formState.isSubmitted })} invalide={!!e.quand} vide={t('aucunCreneau')} />
         </Champ>
         <Champ id="e-note" label={t('note')} facultatif>
           <Textarea id="e-note" rows={3} maxLength={500} placeholder={t('noteExemple')} {...register('note')} />
