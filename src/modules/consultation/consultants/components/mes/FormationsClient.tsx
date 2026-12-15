@@ -4,7 +4,10 @@ import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { GraduationCap } from 'lucide-react'
 import { useCollection } from '@/data'
-import { SalleSession, LigneSession } from '@/modules/consultation/consultants/components/formations/BlocsFormation'
+import { SalleSession, VignetteDate } from '@/modules/consultation/consultants/components/formations/BlocsFormation'
+import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
+import { BadgeSession } from '@/shared/blocs/BadgesConsultation'
+import { LigneCompte } from '@/shared/blocs/CadreCompte'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { Badge } from '@/shared/shadcn/badge'
@@ -14,7 +17,8 @@ import type { Compte, InscriptionFormation, ServiceConsultant, SessionFormation 
 import { Lien } from '@/shared/ui/Lien'
 import { annulerInscription, etatSession, mesFormationsDe, peutRejoindreSession, rejoindreFormation } from '@/shared/utils/formations'
 import { mesConsultationsDe } from '@/shared/utils/rendezVous'
-import { annulationGratuite } from '@/shared/utils/reservations'
+import { fcfa } from '@/shared/utils/format'
+import { annulationGratuite, dateEtHeure } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Une inscription, avec sa session et sa formation (lues une fois). */
@@ -24,12 +28,15 @@ type Groupe = 'aVenir' | 'passees' | 'annulees'
 /**
  * Les formations d'un client (personne : « Mes formations » ; école et
  * entreprise : l'onglet « Formations » de leurs Consultations) : ses
- * inscriptions aux sessions, à venir, passées, annulées. Une session en ligne
+ * inscriptions aux sessions, à venir, passées, annulées, avec la ligne
+ * commune de « Mon compte » (comme « Mes consultations », « Mes candidatures »). Une session en ligne
  * se rejoint le jour même ; une inscription s'annule (remboursée jusqu'à
  * l'annulation gratuite du consultant) ; après la session, « Donner mon avis ».
  */
 export function ListeFormations({ compte }: { compte: Compte }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mesFormations' })
+  const { t: tc } = useTranslation()
+  const { type, duree } = useTextesService()
   const sessions = useCollection('sessionsFormation')
   const services = useCollection('servicesConsultant')
   const experts = useCollection('experts')
@@ -70,44 +77,36 @@ export function ListeFormations({ compte }: { compte: Compte }) {
 
   const actions = (l: Ligne, groupe: Groupe) => {
     const { i, s, service } = l
-    const recu = i.paiementId && (
-      <Button asChild size="sm" variant="ghost">
-        <Lien to={mesConsultationsDe(compte, 'recu', i.paiementId)}>{t('recu')}</Lien>
-      </Button>
-    )
-    if (groupe === 'aVenir')
-      return (
-        <>
-          {peutRejoindreSession(s, maintenant) && (
-            <Button asChild size="sm">
-              <Lien to={rejoindreFormation(compte, s.id)}>{t('rejoindre')}</Lien>
-            </Button>
-          )}
-          <Button asChild size="sm" variant="secondary">
-            <Lien to={ROUTES.formationConsultant(service.id)}>{t('voir')}</Lien>
+    return (
+      <>
+        {groupe === 'aVenir' && peutRejoindreSession(s, maintenant) && (
+          <Button asChild size="md">
+            <Lien to={rejoindreFormation(compte, s.id)}>{t('rejoindre')}</Lien>
           </Button>
-          {recu}
-          <Button size="sm" variant="ghost" className="text-destructive" onClick={() => setAAnnuler(l)}>
+        )}
+        {groupe === 'passees' && !i.avisId && (
+          <Button size="md" onClick={() => setANoter(l)}>
+            {t('donnerAvis')}
+          </Button>
+        )}
+        <Button asChild variant="secondary" size="md">
+          <Lien to={ROUTES.formationConsultant(service.id)}>{t('voir')}</Lien>
+        </Button>
+        {i.paiementId && (
+          <Button asChild variant="outline" size="md">
+            <Lien to={mesConsultationsDe(compte, 'recu', i.paiementId)}>{t('recu')}</Lien>
+          </Button>
+        )}
+        {groupe === 'aVenir' && (
+          <Button variant="link" size="md" className="text-destructive" onClick={() => setAAnnuler(l)}>
             {t('annuler')}
           </Button>
-        </>
-      )
-    if (groupe === 'passees')
-      return (
-        <>
-          {i.avisId ? (
-            <Badge variant="green">{t('avisDonne')}</Badge>
-          ) : (
-            <Button size="sm" onClick={() => setANoter(l)}>
-              {t('donnerAvis')}
-            </Button>
-          )}
-          {recu}
-        </>
-      )
-    return recu || undefined
+        )}
+      </>
+    )
   }
-  const motifAnnulee = ({ i, s }: Ligne) => (i.annuleePar === 'consultant' || s.statut === 'annulee' ? t('annuleeConsultant', { motif: s.motifAnnulation ?? '' }) : t('annuleeVous'))
+  const motifAnnulee = ({ i, s }: Ligne) => (i.annuleePar === 'consultant' || s.statut === 'annulee' ? t('annuleeConsultant', { motif: s.motifAnnulation ?? '' }) : i.annuleePar === 'yibolo' ? t('annuleeYibolo') : t('annuleeVous'))
+  const lieu = (s: SessionFormation) => (s.mode === 'enLigne' ? tc('consultation.modesCourts.enLigne') : s.adresse || tc('consultation.modesCourts.presentiel'))
 
   return (
     <>
@@ -115,27 +114,27 @@ export function ListeFormations({ compte }: { compte: Compte }) {
         ({ cle, liste }) =>
           liste.length > 0 && (
             <section key={cle} aria-labelledby={`formations-${cle}`} className="flex flex-col">
-              <h2 id={`formations-${cle}`} className="pt-1 pb-1 text-base font-extrabold text-foreground">
+              <h2 id={`formations-${cle}`} className="pt-1 pb-2 text-base font-extrabold text-foreground">
                 {t(`groupes.${cle}`, { count: liste.length })}
               </h2>
               {liste.map((l) => {
                 const x = experts.find((e) => e.id === l.service.expertId)
                 return (
-                  <LigneSession
+                  <LigneCompte
                     key={l.i.id}
-                    s={l.s}
-                    enTete={
-                      <span className="flex min-w-0 flex-col">
-                        <Lien to={ROUTES.formationConsultant(l.service.id)} className="text-base font-extrabold break-words text-foreground no-underline hover:text-primary hover:underline">
-                          {l.service.titre}
-                        </Lien>
-                        <span className="text-sm text-muted-foreground">
-                          {x?.nom}
-                          {cle === 'annulees' && ` · ${motifAnnulee(l)}`}
-                        </span>
-                      </span>
+                    image={<VignetteDate quand={l.s.quand} annulee={cle === 'annulees'} />}
+                    badges={
+                      <>
+                        {cle === 'annulees' ? <Badge variant="red">{tc('consultation.statutsSession.annulee')}</Badge> : <BadgeSession etat={etatSession(l.s, maintenant)} />}
+                        <Badge variant="violet">{type(l.service)}</Badge>
+                        <Badge variant="gray">{tc(`consultation.modesCourts.${l.s.mode}`)}</Badge>
+                        {l.i.avisId && <Badge variant="green">{t('avisDonne')}</Badge>}
+                      </>
                     }
-                    action={actions(l, cle)}
+                    titre={l.service.titre}
+                    sous={x ? [x.nom, x.titre].filter(Boolean).join(' · ') : undefined}
+                    details={cle === 'annulees' ? `${dateEtHeure(l.s.quand)} · ${motifAnnulee(l)}` : `${dateEtHeure(l.s.quand)} · ${duree(l.s.duree)} · ${lieu(l.s)} · ${fcfa(l.i.montant)}`}
+                    actions={actions(l, cle)}
                   />
                 )
               })}

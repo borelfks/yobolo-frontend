@@ -10,6 +10,7 @@ import { BadgeSession } from '@/shared/blocs/BadgesConsultation'
 import { Fait, TitreCarte } from '@/shared/blocs/Fiche'
 import { AccueilSalle, AppelSalle, Conversation } from '@/shared/blocs/Salle'
 import type { Compte, ServiceConsultant, SessionFormation } from '@/shared/types'
+import { cn } from '@/shared/utils/cn'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
 import { etatSession, inscritsDe, inscrire } from '@/shared/utils/formations'
@@ -32,6 +33,17 @@ export function FaitsSession({ s, places, colonnes = 2 }: { s: SessionFormation;
       <Fait icone={<Wallet />} libelle={t('prixPlace')} valeur={fcfa(s.prix)} />
       {places && <Fait icone={<Users />} libelle={t('places')} valeur={places} />}
     </div>
+  )
+}
+
+/** La vignette d'une session dans une liste « Mon compte » (à la place d'une photo) : le jour, le mois, l'heure. */
+export function VignetteDate({ quand, annulee = false }: { quand: string; annulee?: boolean }) {
+  return (
+    <span aria-hidden className={cn('flex size-full flex-col items-center justify-center gap-0.5 rounded-md', annulee ? 'bg-secondary text-muted-foreground' : 'bg-primary-wash text-primary')}>
+      <b className="text-chiffre leading-none font-extrabold lg:text-titre">{formaterDate(quand, 'jourMois').split(' ')[0]}</b>
+      <span className="text-sm font-bold uppercase lg:text-xs">{formaterDate(quand, 'jourMois').split(' ').slice(1).join(' ')}</span>
+      <span className="text-ui font-semibold lg:text-meta">{formaterDate(quand, 'heure')}</span>
+    </span>
   )
 }
 
