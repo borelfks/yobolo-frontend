@@ -71,9 +71,37 @@ export const rejoindreFormation = (c: Pick<Compte, 'role' | 'ecoleId'>, session:
 /** Ce que le consultant saisit pour une session (début, fin, lieu, places, prix d’une place). */
 export type ChampsSession = Pick<SessionFormation, 'quand' | 'fin' | 'mode' | 'adresse' | 'places' | 'prix'>
 
+/**
+ * Ce que la formation dit de ses sessions, recalculé à chaque session publiée
+ * (le consultant ne le saisit qu'une fois, dans la session) : le prix d'une
+ * place (le plus bas des sessions payantes, 0 si toutes sont gratuites), les
+ * places (pour une demande d'équipe), la durée, les modes et le lieu. Les
+ * sessions à venir comptent, sinon toutes.
+ */
+export async function resumerSessions(serviceId: string) {
+  const service = (await data.list('servicesConsultant')).find((x) => x.id === serviceId)
+  const toutes = (await data.list('sessionsFormation')).filter((x) => x.serviceId === serviceId)
+  const maintenant = new Date()
+  const aVenir = toutes.filter((x) => finSession(x) > maintenant)
+  const sessions = (aVenir.length > 0 ? aVenir : toutes).toSorted((a, b) => a.quand.localeCompare(b.quand))
+  const premiere = sessions[0]
+  if (!service || !premiere) return
+  const payantes = sessions.map((x) => x.prix).filter((p) => p > 0)
+  const jours = joursSession(premiere)
+  const modes = (['enLigne', 'presentiel', 'surSite'] as const).filter((m) => (m === 'surSite' ? service.modes.includes(m) : sessions.some((x) => x.mode === m)))
+  await data.update('servicesConsultant', service.id, {
+    tarif: payantes.length > 0 ? Math.min(...payantes) : 0,
+    participants: Math.max(...sessions.map((x) => x.places)),
+    duree: jours > 1 ? jours * 420 : minutesParJour(premiere),
+    modes,
+    adresse: sessions.find((x) => x.mode === 'presentiel')?.adresse ?? service.adresse,
+  })
+}
+
 /** Le consultant publie une session ; les personnes qui gardent cette formation en favori sont prévenues. */
 export async function creerSession(service: ServiceConsultant, champs: ChampsSession) {
   const s = await data.create('sessionsFormation', { ...champs, serviceId: service.id, expertId: service.expertId, statut: 'ouverte', le: new Date().toISOString() }, 'ses')
+  await resumerSessions(service.id)
   await notifierLesFavoris(service.id, { type: 'consultation', titre: fr()('nouvelleSessionTitre'), texte: fr()('nouvelleSessionTexte', { titre: service.titre, quand: dateEtHeure(s.quand) }), vers: ROUTES.formationConsultant(service.id) })
   return s
 }

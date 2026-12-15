@@ -83,7 +83,7 @@
     "forfaitSeances": "Forfait {{seances}} séances : {{prix}} (au lieu de {{avant}})",
     "attestation": "Attestation de participation",
     "gratuite": "Gratuite",
-    "place": "{{prix}} la place"
+    "place": "À partir de {{prix}} la place"
   },
   "fiche": {
     "onglets": {
@@ -738,7 +738,7 @@
     "aucuneSessionApercu": "Publiez une session depuis « Mes services » : les clients pourront s’y inscrire.",
     "equipe": {
       "titre": "Pour votre équipe",
-      "texte": "Organisez cette formation pour votre équipe, à la date de votre choix : {{prix}}.",
+      "texte": "Organisez cette formation pour votre équipe, à la date de votre choix : le consultant vous propose un prix.",
       "bouton": "Demander pour mon équipe"
     },
     "inscription": {

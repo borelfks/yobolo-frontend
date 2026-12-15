@@ -12,7 +12,7 @@ import { LigneSession } from '@/modules/consultation/consultants/components/form
 import { useInscritsTexte } from '@/modules/consultation/consultants/hooks/useTextesSession'
 import { EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
 import { ChampsSession } from '@/modules/consultation/espace-consultant/components/ChampsSession'
-import { erreursSession, modesDeSession, saisieSession, versSession, type ErreursSession, type SaisieSession } from '@/modules/consultation/espace-consultant/espaceSessions'
+import { erreursSession, saisieSession, versSession, type ErreursSession, type SaisieSession } from '@/modules/consultation/espace-consultant/espaceSessions'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { CartePro, LigneReglage, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -27,7 +27,7 @@ import type { Expert, FormatFormation, ModeIntervention, PrestationService, Serv
 import { DUREES_FORMATION, DUREES_PACK, DUREES_SEANCE, dureeEnClair, FORMATS_FORMATION, MODES_INTERVENTION, PRESTATIONS_SERVICE, TARIFICATIONS, TYPES_SERVICE } from '@/shared/utils/consultation'
 import { allerALErreur } from '@/shared/utils/erreurs'
 import { fcfa } from '@/shared/utils/format'
-import { creerSession, etatSession } from '@/shared/utils/formations'
+import { creerSession, etatSession, resumerSessions } from '@/shared/utils/formations'
 import { Lien } from '@/shared/ui/Lien'
 import { aChange } from '@/shared/utils/modifications'
 import { ROUTES } from '@/shared/utils/routes'
@@ -42,12 +42,12 @@ const champMontant = (n?: number) => (n === undefined ? '' : new Intl.NumberForm
  * « Modifier le service » (canevas, page 5). Publié tout de suite, sans
  * brouillon. Consultation : type de prestation, tarification (à l'heure, au
  * forfait, sur devis), forfait de plusieurs séances, livrables ; formation :
- * format, prix d'une place (ou gratuite), places par session, attestation et
- * **ses sessions** (autant qu'il veut : chacune ses dates, ses horaires, son
- * lieu, ses places et le prix d'une place ; publiées avec la formation) ;
- * pack : ce qu'il comprend, durée en mois. Tous : domaine, modes
- * d'intervention, adresse des locaux. En rubriques : le service, le prix,
- * le mode d'intervention, les sessions, la publication.
+ * format, attestation, « sur site » pour une équipe, et **ses sessions**
+ * (obligatoires, autant qu'il veut : chacune ses dates, ses horaires, son
+ * lieu, ses places et le prix d'une place ; publiées avec la formation, qui
+ * en reprend le prix, les places, la durée et les modes : rien n'est saisi
+ * deux fois) ; pack : ce qu'il comprend, durée en mois. Consultation et pack :
+ * domaine, prix, modes d'intervention, adresse des locaux.
  */
 export function EditionService() {
   return (
@@ -100,19 +100,17 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
           seances: z.string(),
           prixForfait: z.string(),
           livrables: z.array(z.string()),
-          participants: z.string(),
           attestation: z.boolean(),
-          /** Une formation gratuite pour les participants (séminaire, conférence…). */
-          gratuit: z.boolean(),
-          modes: z.array(z.enum(MODES_INTERVENTION)).min(1, t('erreurs.modes')),
+          modes: z.array(z.enum(MODES_INTERVENTION)),
           adresse: z.string(),
           actif: z.boolean(),
         })
         .superRefine((v, ctx) => {
+          // Une formation : le prix, les places, les modes et le lieu sont ceux de ses sessions.
+          if (v.type === 'formation') return
           const devis = v.type === 'consultation' && v.tarification === 'devis'
-          const gratuite = v.type === 'formation' && v.gratuit
-          if (!devis && !gratuite && !(montant(v.tarif) >= 1000)) ctx.addIssue({ code: 'custom', path: ['tarif'], message: t('erreurs.tarif') })
-          if (v.type === 'formation' && !(Number(v.participants) >= 2 && Number(v.participants) <= 500)) ctx.addIssue({ code: 'custom', path: ['participants'], message: t('erreurs.participants') })
+          if (!devis && !(montant(v.tarif) >= 1000)) ctx.addIssue({ code: 'custom', path: ['tarif'], message: t('erreurs.tarif') })
+          if (v.modes.length === 0) ctx.addIssue({ code: 'custom', path: ['modes'], message: t('erreurs.modes') })
           if (v.type === 'pack' && v.livrables.length < 2) ctx.addIssue({ code: 'custom', path: ['livrables'], message: t('erreurs.contenu') })
           if (v.modes.includes('presentiel') && v.adresse.trim().length < 5) ctx.addIssue({ code: 'custom', path: ['adresse'], message: t('erreurs.adresse') })
           if (v.type === 'consultation' && !devis && v.forfait) {
@@ -137,9 +135,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
     seances: String(service?.forfait?.seances ?? 4),
     prixForfait: champMontant(service?.forfait?.prix),
     livrables: service?.livrables ?? [],
-    participants: String(service?.participants ?? 20),
     attestation: service?.attestation ?? true,
-    gratuit: service?.type === 'formation' && service.tarif === 0,
     modes: (service?.modes ?? moi.preferences?.modes ?? moi.modes ?? []) as ModeIntervention[],
     adresse: service?.adresse ?? adresseConnue,
     actif: service?.actif ?? true,
@@ -148,15 +144,18 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
   const e = formState.errors
   const v = watch()
   const valider = formState.isSubmitted
-  const modesSession = modesDeSession(v.modes)
-  // Une nouvelle formation commence avec une session à remplir ; on en ajoute d'autres, ou on la retire.
-  const nouvelleSaisie = (): SaisieSession => ({ ...saisieSession({ duree: Number(v.duree), mode: modesSession[0] ?? 'enLigne', adresse: v.adresse }), places: '', prix: '' })
-  const [sessions, setSessions] = useState<SaisieSession[]>(() => (creation && typeDepart === 'formation' ? [{ ...saisieSession({ duree: 420, mode: 'enLigne', adresse: adresseConnue }), places: '', prix: '' }] : []))
+  // Les sessions saisies ici (une nouvelle formation commence avec une) ; une autre reprend la précédente, sauf ses dates.
+  const sessionVide = (): SaisieSession => saisieSession({ mode: 'enLigne', adresse: adresseConnue, places: 20 })
+  const [sessions, setSessions] = useState<SaisieSession[]>(() => (creation && typeDepart === 'formation' ? [sessionVide()] : []))
+  const ajouterSession = () => {
+    const derniere = sessions.at(-1)
+    setSessions([...sessions, derniere ? { ...derniere, du: '', au: '' } : sessionVide()])
+  }
   const [essaiSessions, setEssaiSessions] = useState(false)
-  // Vides, les places et le prix d'une session sont ceux de la formation.
-  const complete = (s: SaisieSession): SaisieSession => ({ ...s, places: s.places.trim() || v.participants, prix: s.prix.trim() || String(montant(v.tarif)) })
-  const erreursDes = (liste: SaisieSession[]): ErreursSession[] => liste.map((s) => erreursSession(complete(s), new Date(), v.gratuit))
+  const erreursDes = (liste: SaisieSession[]): ErreursSession[] => liste.map((s) => erreursSession(s, new Date()))
   const erreursSessions = essaiSessions && v.type === 'formation' ? erreursDes(sessions) : []
+  // Une formation a au moins une session à venir : publiée, ou saisie ici.
+  const sansSession = v.type === 'formation' && publiees.length + sessions.length === 0
   const modifie = aChange(v, depart()) || (!creation && sessions.length > 0)
   const devis = v.type === 'consultation' && v.tarification === 'devis'
   const net = montant(v.tarif) >= 1000 ? fcfa(Math.round(montant(v.tarif) * 0.9)) : null
@@ -168,7 +167,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
   const durees = v.type === 'pack' ? DUREES_PACK.map((m) => ({ value: String(m), label: tc('consultation.duree.mois', { count: m }) })) : (v.type === 'formation' ? DUREES_FORMATION : DUREES_SEANCE).map((m) => ({ value: String(m), label: libelleDuree(m) }))
 
   const enregistrer = handleSubmit(async (x) => {
-    if (x.type === 'formation' && erreursDes(sessions).some((e) => Object.keys(e).length > 0)) {
+    if (x.type === 'formation' && (sansSession || erreursDes(sessions).some((e) => Object.keys(e).length > 0))) {
       allerALErreur()
       return
     }
@@ -183,22 +182,26 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
       prestation: x.type === 'consultation' ? (x.prestation as PrestationService) : undefined,
       format: x.type === 'formation' ? (x.format as FormatFormation) : undefined,
       tarification,
-      tarif: sansPrix ? undefined : x.type === 'formation' && x.gratuit ? 0 : montant(x.tarif),
-      duree: x.type === 'pack' ? undefined : Number(x.duree),
+      // Une formation : repris de ses sessions (`resumerSessions`).
+      tarif: x.type === 'formation' ? service?.tarif : sansPrix ? undefined : montant(x.tarif),
+      duree: x.type === 'formation' ? service?.duree : x.type === 'pack' ? undefined : Number(x.duree),
       dureeMois: x.type === 'pack' ? Number(x.duree) : undefined,
       forfait: x.type === 'consultation' && !sansPrix && x.forfait ? { seances: Number(x.seances), prix: montant(x.prixForfait) } : undefined,
       livrables: x.type !== 'formation' && x.livrables.length ? x.livrables : undefined,
-      participants: x.type === 'formation' ? Number(x.participants) : undefined,
+      participants: x.type === 'formation' ? service?.participants : undefined,
       attestation: x.type === 'formation' ? x.attestation : undefined,
       modes: x.modes,
-      adresse: x.modes.includes('presentiel') ? x.adresse.trim() : undefined,
+      adresse: x.type === 'formation' ? service?.adresse : x.modes.includes('presentiel') ? x.adresse.trim() : undefined,
       actif: x.actif,
       le: service?.le ?? new Date().toISOString(),
     }
     try {
       const enregistre = service ? { ...champs, id: service.id } : await data.create('servicesConsultant', champs, 'srv')
       if (service) await data.put('servicesConsultant', enregistre)
-      if (x.type === 'formation') for (const s of sessions) await creerSession(enregistre, versSession(complete(s), x.gratuit))
+      if (x.type === 'formation') {
+        for (const s of sessions) await creerSession(enregistre, versSession(s))
+        await resumerSessions(enregistre.id)
+      }
       toast.success(service ? t('enregistre') : t('publie'))
       void navigate({ href: ROUTES.espaceConsultant.services, ignoreBlocker: true })
     } catch (err) {
@@ -228,7 +231,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
                   setValue('type', x as TypeService, { shouldDirty: true })
                   // La durée par défaut du nouveau type (une séance, une journée de formation, trois mois de pack).
                   setValue('duree', x === 'formation' ? '420' : x === 'pack' ? '3' : String(moi.preferences?.duree ?? 60))
-                  if (x === 'formation' && sessions.length === 0) setSessions([nouvelleSaisie()])
+                  if (x === 'formation' && sessions.length === 0) setSessions([sessionVide()])
                 }} className="flex-wrap justify-start gap-2" aria-label={t('champs.type')}>
                 {TYPES_SERVICE.map((x) => (
                   <ToggleGroupItem key={x} value={x}>
@@ -264,10 +267,16 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
               <ListeEtiquettes id="s-livrables" valeurs={v.livrables} onChange={(x) => setValue('livrables', x, { shouldValidate: valider, shouldDirty: true })} placeholder={v.type === 'pack' ? t('champs.contenuExemple') : t('champs.livrablesExemple')} invalide={!!e.livrables} />
             </Champ>
           )}
-          {formation && <CaseACocher label={t('champs.attestation')} checked={v.attestation} onCheckedChange={(c) => setValue('attestation', c === true, { shouldDirty: true })} />}
+          {formation && (
+            <div className="flex flex-col gap-2.5">
+              <CaseACocher label={t('champs.attestation')} checked={v.attestation} onCheckedChange={(c) => setValue('attestation', c === true, { shouldDirty: true })} />
+              <CaseACocher label={t('champs.surSiteEquipe')} checked={v.modes.includes('surSite')} onCheckedChange={(c) => setValue('modes', [...v.modes.filter((m) => m !== 'surSite'), ...(c === true ? (['surSite'] as const) : [])], { shouldDirty: true })} />
+            </div>
+          )}
         </CartePro>
 
-        <CartePro titre={t(`sections.prix.${v.type}`)} description={formation ? t('sections.prixAide') : undefined}>
+        {!formation && (
+        <CartePro titre={t(`sections.prix.${v.type === 'pack' ? 'pack' : 'consultation'}`)}>
           {v.type === 'consultation' && (
             <Champ id="s-tarification" label={t('champs.tarification')} requis>
               <ToggleGroup type="single" variant="outline" value={v.tarification} onValueChange={(x) => x && choisir('tarification')(x)} className="flex-wrap justify-start gap-2" aria-label={t('champs.tarification')}>
@@ -279,21 +288,15 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
               </ToggleGroup>
             </Champ>
           )}
-          {formation && <CaseACocher label={t('champs.gratuite')} checked={v.gratuit} onCheckedChange={(c) => setValue('gratuit', c === true, { shouldValidate: valider, shouldDirty: true })} />}
           <div className="grid gap-4 sm:grid-cols-2">
             {devis ? (
               <Encadre ton="info" className="sm:col-span-2">{t('champs.devisInfo')}</Encadre>
-            ) : formation && v.gratuit ? null : (
-              <Champ id="s-tarif" label={t(`champs.tarif.${v.type === 'consultation' ? (v.tarification === 'heure' ? 'heure' : 'forfait') : v.type}`)} requis aide={formation ? t('champs.tarifPlaceAide') : undefined} erreur={e.tarif?.message}>
+            ) : (
+              <Champ id="s-tarif" label={t(`champs.tarif.${v.type === 'consultation' ? (v.tarification === 'heure' ? 'heure' : 'forfait') : 'pack'}`)} requis erreur={e.tarif?.message}>
                 <ChampTexte id="s-tarif" inputMode="numeric" maxLength={12} aria-invalid={!!e.tarif || undefined} {...register('tarif')} />
               </Champ>
             )}
-            {formation && (
-              <Champ id="s-participants" label={t('champs.participants')} requis aide={t('champs.participantsAide')} erreur={e.participants?.message}>
-                <ChampTexte id="s-participants" inputMode="numeric" maxLength={3} aria-invalid={!!e.participants || undefined} {...register('participants')} />
-              </Champ>
-            )}
-            <Champ id="s-duree" label={t(`champs.duree.${v.type}`)} requis aide={formation ? t('champs.dureeAide') : undefined}>
+            <Champ id="s-duree" label={t(`champs.duree.${v.type === 'pack' ? 'pack' : 'consultation'}`)} requis>
               <ListeDeroulante id="s-duree" valeur={v.duree} onChange={choisir('duree')} options={durees} grand />
             </Champ>
           </div>
@@ -314,9 +317,11 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
               )}
             </>
           )}
-          {net && !(formation && v.gratuit) && <Encadre ton="info">{t('champs.frais', { net })}</Encadre>}
+          {net && <Encadre ton="info">{t('champs.frais', { net })}</Encadre>}
         </CartePro>
+        )}
 
+        {!formation && (
         <CartePro titre={t('sections.modes')}>
           <fieldset className="flex flex-col gap-1.5">
             <legend className="sr-only">{t('champs.modes')}</legend>
@@ -335,10 +340,15 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
           )}
           {v.modes.includes('surSite') && <Encadre ton="info">{t('champs.surSiteInfo')}</Encadre>}
         </CartePro>
+        )}
 
         {formation && (
           <CartePro
-            titre={t('sections.sessions')}
+            titre={
+              <>
+                {t('sections.sessions')} <span className="text-destructive">*</span>
+              </>
+            }
             description={t('sections.sessionsAide')}
           >
             {publiees.length > 0 && (
@@ -360,25 +370,24 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
               <fieldset key={i} className="flex flex-col gap-4 rounded-lg border border-border p-4">
                 <div className="flex items-center justify-between gap-2">
                   <legend className="float-left text-base font-extrabold text-foreground">{t('champs.sessionN', { n: publiees.length + i + 1 })}</legend>
-                  <Button type="button" variant="ghost" size="sm" onClick={() => setSessions(sessions.filter((_, j) => j !== i))}>
-                    <X aria-hidden />
-                    {t('champs.retirerSession')}
-                  </Button>
+                  {/* Une formation garde au moins une session. */}
+                  {publiees.length + sessions.length > 1 && (
+                    <Button type="button" variant="ghost" size="sm" onClick={() => setSessions(sessions.filter((_, j) => j !== i))}>
+                      <X aria-hidden />
+                      {t('champs.retirerSession')}
+                    </Button>
+                  )}
                 </div>
                 <ChampsSession
                   id={`s-session-${i}`}
                   v={s}
                   onChange={(x) => setSessions(sessions.map((y, j) => (j === i ? x : y)))}
                   erreurs={erreursSessions[i] ?? {}}
-                  modes={modesSession}
-                  gratuite={v.gratuit}
-                  dureeFormation={Number(v.duree)}
-                  parDefaut={{ places: v.participants, prix: montant(v.tarif) >= 0 ? String(montant(v.tarif)) : '' }}
                 />
               </fieldset>
             ))}
-            {publiees.length + sessions.length === 0 && <p className="text-sm text-muted-foreground">{t('champs.aucuneSession')}</p>}
-            <Button type="button" variant="secondary" size="md" className="self-start" onClick={() => setSessions([...sessions, nouvelleSaisie()])}>
+            {sansSession && essaiSessions && <p className="text-xs font-semibold text-destructive">{t('erreurs.sessions')}</p>}
+            <Button type="button" variant="secondary" size="md" className="self-start" onClick={ajouterSession}>
               <Plus aria-hidden />
               {sessions.length + publiees.length > 0 ? t('champs.ajouterAutreSession') : t('champs.ajouterSession')}
             </Button>

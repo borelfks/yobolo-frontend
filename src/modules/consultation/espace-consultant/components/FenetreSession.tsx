@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ChampsSession } from '@/modules/consultation/espace-consultant/components/ChampsSession'
-import { erreursSession, modesDeSession, saisieSession, versSession } from '@/modules/consultation/espace-consultant/espaceSessions'
+import { erreursSession, saisieSession, versSession } from '@/modules/consultation/espace-consultant/espaceSessions'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Button } from '@/shared/shadcn/button'
 import type { ServiceConsultant } from '@/shared/types'
@@ -17,19 +17,17 @@ import { creerSession } from '@/shared/utils/formations'
 export function FenetreSession({ service, adresseParDefaut, onFermer }: { service: ServiceConsultant; adresseParDefaut?: string; onFermer: () => void }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'sessions.fenetre' })
   const { t: tc } = useTranslation()
-  const modes = modesDeSession(service.modes)
-  const gratuite = service.tarif === 0
-  const [v, setV] = useState(() => saisieSession({ duree: service.duree, mode: modes[0] ?? 'enLigne', adresse: service.adresse ?? adresseParDefaut, places: service.participants, prix: service.tarif }))
+  const [v, setV] = useState(() => saisieSession({ duree: service.duree, mode: service.modes.includes('enLigne') || !service.modes.includes('presentiel') ? 'enLigne' : 'presentiel', adresse: service.adresse ?? adresseParDefaut, places: service.participants, prix: service.tarif }))
   const [essai, setEssai] = useState(false)
   const [envoi, setEnvoi] = useState(false)
   const [maintenant] = useState(() => new Date())
-  const erreurs = essai ? erreursSession(v, maintenant, gratuite) : {}
+  const erreurs = essai ? erreursSession(v, maintenant) : {}
   const publier = async () => {
     setEssai(true)
-    if (Object.keys(erreursSession(v, new Date(), gratuite)).length > 0) return
+    if (Object.keys(erreursSession(v, new Date())).length > 0) return
     setEnvoi(true)
     try {
-      await creerSession(service, versSession(v, gratuite))
+      await creerSession(service, versSession(v))
       toast.success(t('publiee'))
       onFermer()
     } catch (err) {
@@ -63,7 +61,7 @@ export function FenetreSession({ service, adresseParDefaut, onFermer }: { servic
           void publier()
         }}
       >
-        <ChampsSession id="ses" v={v} onChange={setV} erreurs={erreurs} modes={modes} gratuite={gratuite} dureeFormation={service.duree} />
+        <ChampsSession id="ses" v={v} onChange={setV} erreurs={erreurs} dureeFormation={service.duree} />
       </form>
     </Fenetre>
   )

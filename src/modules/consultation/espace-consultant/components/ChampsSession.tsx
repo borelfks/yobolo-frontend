@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CalendarDays } from 'lucide-react'
 import { useDatesSession } from '@/modules/consultation/consultants/hooks/useTextesSession'
-import { auParDefaut, datesLisibles, type ErreursSession, type ModeSession, type SaisieSession } from '@/modules/consultation/espace-consultant/espaceSessions'
+import { auParDefaut, datesLisibles, MODES_SESSION, type ErreursSession, type ModeSession, type SaisieSession } from '@/modules/consultation/espace-consultant/espaceSessions'
 import { Champ, ChampTexte } from '@/shared/blocs/Formulaire'
 import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { jourISO } from '@/shared/utils/dates'
@@ -10,21 +10,17 @@ import { jourISO } from '@/shared/utils/dates'
 /**
  * Les champs d'une session (formulaire d'une formation et « Publier une
  * session », un seul code) : **Dates** (du … au …), **Horaires** (de … à …,
- * chaque jour), le mode et le lieu, les places et le prix d'une place (caché
- * pour une formation gratuite) ; dessous, le résumé (« Du 20 déc. au 21 déc.
+ * chaque jour), le mode et le lieu, les places et le prix d'une place (0 :
+ * session gratuite) ; sous les dates, le résumé (« Du 20 déc. au 21 déc.
  * 2026 (2 jours) · 09:00 – 16:00, chaque jour »).
  */
-export function ChampsSession({ id, v, onChange, erreurs, modes, gratuite, dureeFormation, parDefaut }: {
+export function ChampsSession({ id, v, onChange, erreurs, dureeFormation }: {
   id: string
   v: SaisieSession
   onChange: (v: SaisieSession) => void
   erreurs: ErreursSession
-  modes: ModeSession[]
-  gratuite: boolean
   /** La durée de la formation : le dernier jour se propose d'après elle. */
   dureeFormation?: number
-  /** Dans le formulaire de la formation : laissés vides, les places et le prix sont ceux de la formation. */
-  parDefaut?: { places: string; prix: string }
 }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'sessions.fenetre' })
   const { t: tc } = useTranslation()
@@ -57,7 +53,7 @@ export function ChampsSession({ id, v, onChange, erreurs, modes, gratuite, duree
       )}
       <Champ id={`${id}-mode`} label={t('mode')} requis>
         <RadioGroup id={`${id}-mode`} value={v.mode} onValueChange={(m) => changer({ mode: m as ModeSession })} className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {modes.map((m) => (
+          {MODES_SESSION.map((m) => (
             <RadioGroupOption key={m} value={m} className="h-11 text-sm">
               {tc(`consultation.modes.${m}`)}
             </RadioGroupOption>
@@ -70,14 +66,12 @@ export function ChampsSession({ id, v, onChange, erreurs, modes, gratuite, duree
         </Champ>
       )}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Champ id={`${id}-places`} label={t('places')} requis={!parDefaut} facultatif={!!parDefaut} aide={parDefaut && !erreurs.places ? t('placesAideFormation') : undefined} erreur={message('places')}>
-          <ChampTexte id={`${id}-places`} type="number" inputMode="numeric" min={1} placeholder={parDefaut?.places} value={v.places} aria-invalid={!!erreurs.places || undefined} onChange={(e) => changer({ places: e.target.value })} />
+        <Champ id={`${id}-places`} label={t('places')} requis erreur={message('places')}>
+          <ChampTexte id={`${id}-places`} type="number" inputMode="numeric" min={1} value={v.places} aria-invalid={!!erreurs.places || undefined} onChange={(e) => changer({ places: e.target.value })} />
         </Champ>
-        {!gratuite && (
-          <Champ id={`${id}-prix`} label={t('prix')} aide={erreurs.prix ? undefined : parDefaut ? t('prixAideFormation') : t('prixAide')} requis={!parDefaut} facultatif={!!parDefaut} erreur={message('prix')}>
-            <ChampTexte id={`${id}-prix`} type="number" inputMode="numeric" min={0} step={500} placeholder={parDefaut?.prix || t('prixExemple')} value={v.prix} aria-invalid={!!erreurs.prix || undefined} onChange={(e) => changer({ prix: e.target.value })} />
-          </Champ>
-        )}
+        <Champ id={`${id}-prix`} label={t('prix')} aide={erreurs.prix ? undefined : t('prixAide')} requis erreur={message('prix')}>
+          <ChampTexte id={`${id}-prix`} type="number" inputMode="numeric" min={0} step={500} placeholder={t('prixExemple')} value={v.prix} aria-invalid={!!erreurs.prix || undefined} onChange={(e) => changer({ prix: e.target.value })} />
+        </Champ>
       </div>
     </div>
   )

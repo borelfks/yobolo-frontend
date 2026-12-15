@@ -1,5 +1,5 @@
 import { addDays, addMinutes, format, isBefore, parseISO } from 'date-fns'
-import type { ServiceConsultant, SessionFormation } from '@/shared/types'
+import type { SessionFormation } from '@/shared/types'
 import type { ChampsSession } from '@/shared/utils/formations'
 
 /*
@@ -12,11 +12,8 @@ import type { ChampsSession } from '@/shared/utils/formations'
 export type ModeSession = SessionFormation['mode']
 /** Les champs d'une session, tels qu'on les tape. */
 export type SaisieSession = { du: string; au: string; debut: string; fin: string; mode: ModeSession; adresse: string; places: string; prix: string }
-/** Les modes d'une formation qui conviennent à une session ouverte à tous (« Sur site » se demande pour une équipe). */
-export const modesDeSession = (modes: ServiceConsultant['modes']): ModeSession[] => {
-  const m = (['enLigne', 'presentiel'] as const).filter((x) => modes.includes(x))
-  return m.length > 0 ? m : ['enLigne', 'presentiel']
-}
+/** Une session ouverte à tous est en ligne ou en présentiel (« Sur site » se demande pour une équipe). */
+export const MODES_SESSION: readonly ModeSession[] = ['enLigne', 'presentiel']
 
 /** Ce qui ne va pas dans un champ (clé du message, `sessions.fenetre.erreurs`). */
 export type ErreurSession = 'jour' | 'au' | 'heures' | 'passee' | 'adresse' | 'places' | 'prix'
@@ -47,7 +44,7 @@ export function saisieSession(defauts: { duree?: number; mode: ModeSession; adre
 }
 
 /** Ce qui ne va pas dans une session (rien : elle peut être publiée). */
-export function erreursSession(v: SaisieSession, maintenant: Date, gratuite: boolean): ErreursSession {
+export function erreursSession(v: SaisieSession, maintenant: Date): ErreursSession {
   const e: ErreursSession = {}
   if (!v.du) e.du = 'jour'
   if (v.du && (!v.au || v.au < v.du)) e.au = 'au'
@@ -57,18 +54,18 @@ export function erreursSession(v: SaisieSession, maintenant: Date, gratuite: boo
   const places = Number(v.places)
   if (!(Number.isInteger(places) && places >= 1 && places <= 1000)) e.places = 'places'
   const prix = Number(v.prix)
-  if (!gratuite && !(v.prix.trim() !== '' && Number.isInteger(prix) && prix >= 0)) e.prix = 'prix'
+  if (!(v.prix.trim() !== '' && Number.isInteger(prix) && prix >= 0)) e.prix = 'prix'
   return e
 }
 
-/** Les champs enregistrés d'une session bien saisie (une formation gratuite : la place à 0). */
-export const versSession = (v: SaisieSession, gratuite: boolean): ChampsSession => ({
+/** Les champs enregistrés d'une session bien saisie (une place à 0 : session gratuite). */
+export const versSession = (v: SaisieSession): ChampsSession => ({
   quand: parseISO(`${v.du}T${v.debut}`).toISOString(),
   fin: parseISO(`${v.au || v.du}T${v.fin}`).toISOString(),
   mode: v.mode,
   adresse: v.mode === 'presentiel' ? v.adresse.trim() : undefined,
   places: Number(v.places),
-  prix: gratuite ? 0 : Number(v.prix),
+  prix: Number(v.prix),
 })
 
 /** Ses dates, si elles sont déjà lisibles (pour le résumé sous les champs). */
