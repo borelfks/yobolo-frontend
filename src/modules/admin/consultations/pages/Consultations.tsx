@@ -148,7 +148,7 @@ function ListeSessions() {
         { id: 'consultant', entete: t('colonnes.consultant'), largeur: 'minmax(0, 1.1fr)', cellule: (s) => <CelluleTexte>{nom(s.expertId)}</CelluleTexte> },
         { id: 'quand', entete: t('colonnes.quand'), largeur: 'minmax(0, 1fr)', cellule: (s) => <CelluleTexte>{formaterDate(s.quand, 'dateHeure')}</CelluleTexte> },
         { id: 'inscrits', entete: t('colonnes.inscrits'), largeur: 'minmax(0, 0.8fr)', cellule: (s) => <CelluleTexte fort>{`${num(inscritsDe(s, inscriptions).length)} / ${num(s.places)}`}</CelluleTexte> },
-        { id: 'prix', entete: t('colonnes.prixPlace'), largeur: 'minmax(0, 0.9fr)', cellule: (s) => <CelluleTexte>{fcfa(s.prix)}</CelluleTexte> },
+        { id: 'prix', entete: t('colonnes.prixPlace'), largeur: 'minmax(0, 0.9fr)', cellule: (s) => <CelluleTexte>{s.prix > 0 ? fcfa(s.prix) : t('sessions.gratuite')}</CelluleTexte> },
         { id: 'statut', entete: t('colonnes.statut'), largeur: 'minmax(0, 0.8fr)', cellule: (s) => <BadgeSession etat={etatSession(s, maintenant)} /> },
       ]}
       vide={{ titre: t('sessions.vide') }}

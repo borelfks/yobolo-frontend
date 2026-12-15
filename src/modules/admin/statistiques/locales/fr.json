@@ -240,7 +240,6 @@
     "enCours_one": "{{count}} en cours",
     "enCours_other": "{{count}} en cours",
     "paye": "Payé par les clients",
-    "part": "Part de YIBOLO (10 %)",
     "services": "Services publiés",
     "note": "Note moyenne",
     "avis_one": "{{count}} avis",
@@ -251,6 +250,10 @@
     "servicesType": "Services, par type",
     "servicesUnite": "services",
     "plusDemandes": "Consultants les plus demandés",
-    "aucun": "Aucune demande sur la période"
+    "aucun": "Aucune demande sur la période",
+    "dontPart": "dont {{montant}} pour YIBOLO",
+    "formations": "Places de formation",
+    "inscriptions_one": "{{count}} inscription",
+    "inscriptions_other": "{{count}} inscriptions"
   }
 }

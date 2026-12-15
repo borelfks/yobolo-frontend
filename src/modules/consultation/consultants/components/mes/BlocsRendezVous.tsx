@@ -53,7 +53,7 @@ export function FaitsRendezVous({ r, paiement }: { r: RendezVous; paiement?: Pai
  * d'un devis) : le moyen, le numéro ou la carte ; `details` au-dessus (montant,
  * étapes) ; `accord` : une case à cocher obligatoire (« J’accepte la proposition… »).
  */
-export function FenetrePaiement({ titre, sousTitre, montant, details, accord, libelleBouton, ouverte, onFermer, onPayer }: { titre: string; sousTitre?: string; montant: number; details?: ReactNode; accord?: string; libelleBouton?: string; ouverte: boolean; onFermer: () => void; onPayer: (moyen: MoyenPaiement, numero: string) => Promise<void> }) {
+export function FenetrePaiement({ titre, sousTitre, montant, details, accord, libelleBouton, moyens, desactive = false, ouverte, onFermer, onPayer }: { titre: string; sousTitre?: string; montant: number; details?: ReactNode; accord?: string; libelleBouton?: string; /** Les moyens proposés (sinon tous). */ moyens?: readonly MoyenPaiement[]; /** Rien à payer tant que la saisie au-dessus n'est pas complète (aucun participant). */ desactive?: boolean; ouverte: boolean; onFermer: () => void; onPayer: (moyen: MoyenPaiement, numero: string) => Promise<void> }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'rdv.payer' })
   const { t: tr } = useTranslation('consultation')
   const { t: tc } = useTranslation()
@@ -90,14 +90,14 @@ export function FenetrePaiement({ titre, sousTitre, montant, details, accord, li
           <Button variant="outline" onClick={onFermer}>
             {t('annuler')}
           </Button>
-          <Button loading={envoi} onClick={() => void envoyer()}>
+          <Button loading={envoi} disabled={desactive} onClick={() => void envoyer()}>
             {libelleBouton ?? t('payer', { montant: fcfa(montant) })}
           </Button>
         </>
       }
     >
       {details}
-      <ChampsPaiement valeur={saisie} onChange={setSaisie} erreurs={montrees} />
+      <ChampsPaiement valeur={saisie} onChange={setSaisie} erreurs={montrees} moyens={moyens} />
       {accord && <CaseACocher label={accord} checked={coche} onCheckedChange={(v) => setCoche(v === true)} erreur={essai && !coche ? t('accord') : ''} />}
     </Fenetre>
   )

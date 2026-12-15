@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { isSameMonth, parseISO } from 'date-fns'
-import { BadgeCheck, Briefcase, CalendarClock, CircleCheckBig, Eye, FileCheck2, FilePen, FileWarning, Inbox, MessagesSquare, Package, Plus, Presentation, Wallet } from 'lucide-react'
+import { BadgeCheck, Briefcase, CalendarClock, CircleCheckBig, Eye, FileCheck2, FilePen, FileWarning, Inbox, MessagesSquare, Package, Plus, Presentation, Video, Wallet } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useVisibles } from '@/data/hooks'
 import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { BandeauVerification } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
+import { sessionsDansAgenda, type ElementAgenda } from '@/modules/consultation/espace-consultant/espaceAgenda'
+import { formaterDate } from '@/shared/utils/dates'
+import { peutRejoindreSession } from '@/shared/utils/formations'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
 import { BadgeMission } from '@/shared/blocs/BadgesConsultation'
@@ -23,8 +26,8 @@ import { ROUTES } from '@/shared/utils/routes'
 /**
  * Le tableau de bord du consultant (canevas, page 5) : sa vérification, ses
  * chiffres (rendez-vous à venir, demandes à traiter, encaissé net, note de ses
- * clients), « À faire » (demandes, devis, missions, vérifications), les
- * prochains rendez-vous, ses missions en cours, la complétude de son profil et
+ * clients), « À faire » (demandes, devis, missions, une session en ligne à
+ * rejoindre aujourd'hui, vérifications), les prochains rendez-vous et sessions de formation, ses missions en cours, la complétude de son profil et
  * les actions rapides. Les vues de sa page sont dans Statistiques.
  */
 export function TableauConsultant() {
@@ -54,6 +57,9 @@ function Tableau() {
     .toSorted((a, b) => b.le.localeCompare(a.le))
   const paiements = useCollection('paiementsConsultation').filter((p) => p.expertId === moi?.id)
   const retraits = useCollection('retraits').filter((r) => r.expertId === moi?.id)
+  const sessions = useCollection('sessionsFormation').filter((s) => s.expertId === moi?.id)
+  const inscriptions = useCollection('inscriptionsFormation')
+  const tousServices = useCollection('servicesConsultant').filter((s) => s.expertId === moi?.id)
   // Le mois en cours, fixé à l'ouverture de la page.
   const [maintenant] = useState(() => new Date())
   if (!moi) return <MessagePage type="404" />
@@ -72,6 +78,9 @@ function Tableau() {
   const aTerminer = missions.filter((m) => m.statut === 'enCours' && peutTerminer(m))
   const ajustements = missions.filter((m) => m.statut === 'enCours' && m.livres.some((l) => l.statut === 'ajustement'))
   const attenteClient = missions.filter((m) => m.statut === 'proposee')
+  // Ses prochains rendez-vous et ses sessions de formation à venir, dans l'ordre.
+  const prochains: ElementAgenda[] = [...aVenir, ...sessionsDansAgenda(sessions, tousServices, inscriptions, maintenant).filter((x) => x.statut === 'confirme')].toSorted((a, b) => a.quand.localeCompare(b.quand))
+  const aRejoindre = sessions.filter((s) => peutRejoindreSession(s, maintenant))
 
   const chiffres: Chiffre[] = [
     { nom: t('chiffres.aVenir'), valeur: num(aVenir.length), to: ROUTES.espaceConsultant.agenda() },
@@ -87,6 +96,7 @@ function Tableau() {
   if (ajustements.length) taches.push({ id: 'ajustements', icone: FileWarning, ton: 'orange', titre: t('aFaire.ajustement', { count: ajustements.length }), texte: t('aFaire.ajustementTexte'), action: t('aFaire.voir'), to: ajustements.length === 1 ? ROUTES.espaceConsultant.mission(ajustements[0].id) : ROUTES.espaceConsultant.demandesEn('confirmees'), principale: true })
   if (aTerminer.length) taches.push({ id: 'terminer', icone: CircleCheckBig, ton: 'vert', titre: t('aFaire.terminer', { count: aTerminer.length }), texte: t('aFaire.terminerTexte'), action: t('aFaire.voir'), to: aTerminer.length === 1 ? ROUTES.espaceConsultant.mission(aTerminer[0].id) : ROUTES.espaceConsultant.demandesEn('confirmees') })
   if (attenteClient.length) taches.push({ id: 'attente', icone: Briefcase, ton: 'gris', titre: t('aFaire.attente', { count: attenteClient.length }), texte: attenteClient.map((m) => m.clientNom).join(', '), action: t('aFaire.voir'), to: attenteClient.length === 1 ? ROUTES.espaceConsultant.mission(attenteClient[0].id) : ROUTES.espaceConsultant.demandesEn('propositions') })
+  for (const s of aRejoindre) taches.push({ id: `session-${s.id}`, icone: Video, ton: 'vert', titre: t('aFaire.session'), texte: t('aFaire.sessionTexte', { titre: tousServices.find((x) => x.id === s.serviceId)?.titre ?? '', heure: formaterDate(s.quand, 'heure') }), action: t('aFaire.rejoindre'), to: ROUTES.espaceConsultant.sessions(s.serviceId, s.id), principale: true })
   if (refusees.length) taches.push({ id: 'refusees', icone: FileWarning, ton: 'rouge', titre: t('aFaire.refusee', { count: refusees.length }), texte: t('aFaire.refuseeTexte'), action: t('aFaire.voir'), to: ROUTES.espaceConsultant.profil('expertises'), principale: true })
   if (services.length === 0) taches.push({ id: 'service', icone: MessagesSquare, ton: 'bleu', titre: t('aFaire.service'), texte: t('aFaire.serviceTexte'), action: t('aFaire.creer'), to: ROUTES.espaceConsultant.nouveauService(), principale: true })
   if (!dispo) taches.push({ id: 'dispo', icone: CalendarClock, ton: 'bleu', titre: t('aFaire.disponibilites'), texte: t('aFaire.disponibilitesTexte'), action: t('aFaire.indiquer'), to: ROUTES.espaceConsultant.disponibilites })
@@ -131,11 +141,11 @@ function Tableau() {
             </Button>
           }
         >
-          {aVenir.length === 0 ? (
+          {prochains.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t('rdv.vide')}</p>
           ) : (
             <ul>
-              {aVenir.slice(0, 4).map((r) => (
+              {prochains.slice(0, 4).map((r) => (
                 <LigneRdv key={r.id} r={r} avecJour />
               ))}
             </ul>

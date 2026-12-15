@@ -55,7 +55,10 @@
     "aPartirDe": "From {{prix}}",
     "prixGroupe": "{{prix}} for the group",
     "surDevis": "On quotation",
-    "voirProfil": "View profile"
+    "voirProfil": "View profile",
+    "prochaineSession": "Next session on {{quand}} · {{prix}} per place",
+    "prochaineSessionGratuite": "Next session on {{quand}} · free",
+    "gratuite": "Free training"
   },
   "vide": {
     "titre": "No favourites yet",

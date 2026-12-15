@@ -122,6 +122,7 @@
       "annulees": "Sessions annulées"
     },
     "vide": "Aucune session de formation",
-    "unite": "sessions"
+    "unite": "sessions",
+    "gratuite": "Gratuite"
   }
 }

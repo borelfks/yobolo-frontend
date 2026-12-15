@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { ArrowRight, Briefcase, CalendarCheck, CalendarPlus, CircleCheck, Inbox, Mail, MapPin, MessageSquare, Phone, Star, UserRound, Video, Wallet } from 'lucide-react'
+import { ArrowRight, Briefcase, CalendarCheck, CalendarPlus, CircleCheck, Inbox, Mail, MapPin, MessageSquare, Phone, Presentation, Star, UserRound, Video, Wallet } from 'lucide-react'
 import { useCollection } from '@/data'
 import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { FenetrePlanifier } from '@/modules/consultation/espace-consultant/components/FenetresMission'
@@ -39,6 +39,9 @@ export function DossierClient({ c, moi, maintenant }: { c: ClientConsultant; moi
   const { t } = useTranslation('consultant', { keyPrefix: 'clients' })
   const { t: tc } = useTranslation()
   const messages = useCollection('messagesConsultation')
+  const services = useCollection('servicesConsultant')
+  const sessions = useCollection('sessionsFormation')
+  const titreFormation = (serviceId: string) => services.find((s) => s.id === serviceId)?.titre ?? ''
   const [onglet, setOnglet] = useState<(typeof ONGLETS)[number]>('apercu')
   const [planifier, setPlanifier] = useState(false)
   const rdvIds = new Set(c.rendezVous.map((r) => r.id))
@@ -61,6 +64,7 @@ export function DossierClient({ c, moi, maintenant }: { c: ClientConsultant; moi
     ...c.demandes.map((d) => ({ id: d.id, icone: Inbox, ton: 'bleu' as const, titre: t('histo.demande', { objet: d.objet }), le: d.le, vers: ROUTES.espaceConsultant.demande(d.id) })),
     ...c.rendezVous.map((r) => ({ id: r.id, icone: CalendarCheck, ton: 'violet' as const, titre: t('histo.rdv', { titre: r.titre, statut: tc(`consultation.statutsRdv.${r.statut}`) }), le: r.quand, vers: ROUTES.espaceConsultant.rendezVous(r.id) })),
     ...c.missions.map((m) => ({ id: m.id, icone: Briefcase, ton: 'orange' as const, titre: t('histo.mission', { titre: m.titre, statut: tc(`consultation.statutsMission.${m.statut}`) }), le: m.le, vers: ROUTES.espaceConsultant.mission(m.id) })),
+    ...c.inscriptions.map((i) => ({ id: i.id, icone: Presentation, ton: 'violet' as const, titre: t('histo.formation', { titre: titreFormation(i.serviceId), count: i.places || 1 }), le: i.le, vers: ROUTES.espaceConsultant.sessions(i.serviceId) })),
     ...c.paiements.map((p) => ({ id: p.id, icone: Wallet, ton: 'vert' as const, titre: t('histo.paiement', { montant: fcfa(p.montant), libelle: p.libelle }), le: p.le, vers: ROUTES.espaceConsultant.facture(p.id) })),
   ].sort((a, b) => b.le.localeCompare(a.le))
   return (
@@ -120,7 +124,7 @@ export function DossierClient({ c, moi, maintenant }: { c: ClientConsultant; moi
             <Bloc titre={t('apercu.collaboration')}>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { icone: Briefcase, valeur: num(c.rendezVous.length + c.missions.length), nom: t('apercu.prestations') },
+                  { icone: Briefcase, valeur: num(c.rendezVous.length + c.missions.length + c.inscriptions.length), nom: t('apercu.prestations') },
                   { icone: CircleCheck, valeur: num(realisees.length), nom: t('apercu.realisees') },
                   { icone: CalendarCheck, valeur: num(enCours), nom: t('apercu.enCours') },
                   { icone: Star, valeur: note === undefined ? '—' : `${num(note)}/5`, nom: t('apercu.note') },
@@ -204,6 +208,29 @@ export function DossierClient({ c, moi, maintenant }: { c: ClientConsultant; moi
               </ul>
             )}
           </Bloc>
+          {c.inscriptions.length > 0 && (
+            <Bloc titre={t('formations')}>
+              <div>
+                {[...c.inscriptions]
+                  .sort((a, b) => b.le.localeCompare(a.le))
+                  .map((i) => {
+                    const s = sessions.find((x) => x.id === i.sessionId)
+                    return (
+                      <Rangee
+                        key={i.id}
+                        titre={titreFormation(i.serviceId)}
+                        detail={[s ? formaterDate(s.quand, 'dateHeure') : '', t('places', { count: i.places || 1 }), fcfa(i.montant), i.statut === 'annulee' ? t('inscriptionAnnulee') : ''].filter(Boolean).join(' · ')}
+                        fin={
+                          <Button asChild variant="outline" size="sm">
+                            <Lien to={ROUTES.espaceConsultant.sessions(i.serviceId)}>{t('ouvrir')}</Lien>
+                          </Button>
+                        }
+                      />
+                    )
+                  })}
+              </div>
+            </Bloc>
+          )}
           {c.missions.length > 0 && (
             <Bloc titre={t('missions')}>
               <div>

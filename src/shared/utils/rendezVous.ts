@@ -59,7 +59,8 @@ export async function demander(champs: Omit<DemandeConsultation, 'id' | 'referen
 export async function accepterDemande(d: DemandeConsultation, moi: Expert, creneau: string, duree: number, montant: number, adresse?: string) {
   const r = await data.create(
     'rendezVous',
-    { reference: reference('RDV'), clientCompteId: d.clientCompteId, clientNom: d.clientNom, clientType: d.clientType, expertId: moi.id, serviceId: d.serviceId, demandeId: d.id, titre: d.objet, quand: creneau, duree, mode: d.mode, adresse, montant, statut: 'aPayer', message: d.besoin, le: new Date().toISOString() },
+    // Gratuit (une formation gratuite pour une équipe) : rien à payer, le rendez-vous est confirmé.
+    { reference: reference('RDV'), clientCompteId: d.clientCompteId, clientNom: d.clientNom, clientType: d.clientType, expertId: moi.id, serviceId: d.serviceId, demandeId: d.id, titre: d.objet, quand: creneau, duree, mode: d.mode, adresse, montant, statut: montant === 0 ? 'confirme' : 'aPayer', message: d.besoin, le: new Date().toISOString() },
     'rdv',
   )
   await data.update('demandesConsultation', d.id, { statut: 'acceptee', rendezVousId: r.id, repondueLe: new Date().toISOString() })

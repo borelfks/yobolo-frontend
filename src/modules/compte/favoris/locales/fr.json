@@ -55,7 +55,10 @@
     "aPartirDe": "À partir de {{prix}}",
     "prixGroupe": "{{prix}} pour le groupe",
     "surDevis": "Sur devis",
-    "voirProfil": "Voir le profil"
+    "voirProfil": "Voir le profil",
+    "prochaineSession": "Prochaine session le {{quand}} · {{prix}} la place",
+    "prochaineSessionGratuite": "Prochaine session le {{quand}} · gratuite",
+    "gratuite": "Formation gratuite"
   },
   "vide": {
     "titre": "Aucun favori pour le moment",

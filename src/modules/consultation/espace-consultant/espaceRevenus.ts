@@ -14,7 +14,8 @@ export function repartitionDesRevenus(paiements: PaiementConsultation[], rendezV
   const parts: Record<PartRevenus, number> = { consultation: 0, formation: 0, pack: 0, mission: 0 }
   for (const p of paiements) {
     if (p.statut !== 'paye') continue
-    const part: PartRevenus | undefined = p.missionId ? 'mission' : typeDe(p)
+    // Une place à une session de formation compte dans les formations.
+    const part: PartRevenus | undefined = p.missionId ? 'mission' : p.inscriptionId ? 'formation' : typeDe(p)
     if (part) parts[part] += p.montant - p.commission
   }
   return parts

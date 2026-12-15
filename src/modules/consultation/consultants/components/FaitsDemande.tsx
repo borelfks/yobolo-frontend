@@ -26,6 +26,7 @@ export function FaitsDemande({ d, children, className }: { d: DemandeConsultatio
       {d.domaine && <Fait libelle={t('domaine')} valeur={noms([d.domaine]).join(', ') || '—'} />}
       {d.prestation && <Fait libelle={t('prestation')} valeur={tc(`consultation.prestationsService.${d.prestation}`)} />}
       {service && <Fait libelle={t('service')} valeur={service.titre} />}
+      {d.participants && <Fait libelle={t('participants')} valeur={t('participantsValeur', { count: d.participants })} />}
       {d.objectif && <Fait libelle={t('objectif')} valeur={tc(`consultation.objectifs.${d.objectif}`)} />}
       {d.resultats && d.resultats.length > 0 && <Fait libelle={t('resultats')} valeur={d.resultats.map((r) => tc(`consultation.resultats.${r}`)).join(' · ')} />}
       <Fait libelle={t('mode')} valeur={tc(`consultation.modes.${d.mode}`)} />

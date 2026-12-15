@@ -817,11 +817,16 @@
         "nouvelleSessionTitre": "Nouvelle session de formation",
         "nouvelleSessionTexte": "« {{titre}} » : une session est ouverte le {{quand}}.",
         "inscriptionTitre": "Nouvelle inscription",
-        "inscriptionTexte": "{{nom}} s’est inscrit(e) à « {{titre}} », session du {{quand}}.",
         "desinscriptionTitre": "Inscription annulée",
         "desinscriptionTexte": "{{nom}} a annulé son inscription à « {{titre}} », session du {{quand}}.",
         "sessionAnnuleeTitre": "Session annulée",
-        "sessionAnnuleeTexte": "{{consultant}} a annulé la session de « {{titre}} » du {{quand}} : votre place vous est remboursée. Motif : {{motif}}"
+        "sessionAnnuleeTexte": "{{consultant}} a annulé la session de « {{titre}} » du {{quand}} : votre place vous est remboursée. Motif : {{motif}}",
+        "inscriptionTexte_one": "{{nom}} s’est inscrit(e) à « {{titre}} », session du {{quand}}.",
+        "inscriptionTexte_other": "{{nom}} a réservé {{count}} places à « {{titre}} », session du {{quand}}.",
+        "participantTitre": "Vous êtes inscrit(e) à une formation",
+        "participantTexte": "{{nom}} vous a inscrit(e) à « {{titre}} », session du {{quand}}. Retrouvez-la dans « Mes formations ».",
+        "placeAnnuleeTitre": "Votre place est annulée",
+        "placeAnnuleeTexte": "{{nom}} a annulé votre place à « {{titre}} », session du {{quand}}."
       }
     },
     "statutsMission": {

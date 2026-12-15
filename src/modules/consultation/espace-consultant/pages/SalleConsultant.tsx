@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Video } from 'lucide-react'
+import { Presentation, Video } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
@@ -10,10 +11,11 @@ import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
+import { finSession, peutRejoindreSession, placesPrises } from '@/shared/utils/formations'
 import { dateEtHeure } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** « Salle de consultation » (canevas, page 7) : ses rendez-vous en ligne confirmés, à rejoindre. */
+/** « Salle de consultation » (canevas, page 7) : ses rendez-vous en ligne confirmés, à rejoindre ; puis ses sessions de formation en ligne (le jour prévu). */
 export function SalleConsultant() {
   return (
     <ChargementDonnees fallback={<SquelettePro cartes={1} />}>
@@ -28,6 +30,13 @@ function Liste() {
   const moi = useMoiConsultant()
   const liste = useCollection('rendezVous')
     .filter((r) => r.expertId === moi?.id && r.statut === 'confirme' && r.mode === 'enLigne')
+    .sort((a, b) => a.quand.localeCompare(b.quand))
+  // Ses sessions de formation en ligne à venir : elles se rejoignent le jour prévu.
+  const services = useCollection('servicesConsultant')
+  const inscriptions = useCollection('inscriptionsFormation')
+  const [maintenant] = useState(() => new Date())
+  const sessions = useCollection('sessionsFormation')
+    .filter((s) => s.expertId === moi?.id && s.mode === 'enLigne' && s.statut !== 'annulee' && finSession(s) > maintenant)
     .sort((a, b) => a.quand.localeCompare(b.quand))
   if (!moi) return <MessagePage type="404" />
   return (
@@ -60,6 +69,32 @@ function Liste() {
           </div>
         )}
       </CartePro>
+      {sessions.length > 0 && (
+        <CartePro titre={t('sessions', { count: sessions.length })}>
+          <div>
+            {sessions.map((s) => (
+              <Rangee
+                key={s.id}
+                debut={<Pastille icone={Presentation} ton="violet" />}
+                titre={services.find((x) => x.id === s.serviceId)?.titre ?? ''}
+                detail={`${t('sessionPlaces', { count: placesPrises(s, inscriptions) })} · ${dateEtHeure(s.quand)} · ${duree(s.duree)}`}
+                fin={
+                  <span className="flex flex-wrap gap-2">
+                    <Button asChild variant="secondary" size="sm">
+                      <Lien to={ROUTES.espaceConsultant.sessions(s.serviceId)}>{t('voir')}</Lien>
+                    </Button>
+                    {peutRejoindreSession(s, maintenant) && (
+                      <Button asChild size="sm">
+                        <Lien to={ROUTES.espaceConsultant.sessions(s.serviceId, s.id)}>{t('entrer')}</Lien>
+                      </Button>
+                    )}
+                  </span>
+                }
+              />
+            ))}
+          </div>
+        </CartePro>
+      )}
     </div>
   )
 }

@@ -20,7 +20,7 @@ import { Encadre } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import type { SessionFormation } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { etatSession, mesFormationsDe, placesRestantes } from '@/shared/utils/formations'
+import { etatSession, fermetureDe, mesFormationsDe, participeA } from '@/shared/utils/formations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -58,11 +58,14 @@ function Page() {
   // La formation d'un consultant visible (ou la sienne, en aperçu), en ligne et pas masquée par YIBOLO.
   if (!service || !c || !c.services.some((s) => s.id === service.id)) return <MessagePage type="404" />
   const apercu = account?.consultantId === c.id
+  // On s'inscrit depuis son espace personnel, une école ou une entreprise (comme « Demander ») ; pas depuis un espace consultant.
+  const client = !apercu && account?.role !== 'consultant'
   const aVenir = sessions.filter((s) => etatSession(s, maintenant) === 'aVenir').toSorted((a, b) => a.quand.localeCompare(b.quand))
-  const mienne = (s: SessionFormation) => inscriptions.find((i) => i.sessionId === s.id && i.compteId === account?.id && i.statut === 'inscrite')
-  const prochaine = aVenir.find((s) => !mienne(s) && placesRestantes(s, inscriptions) > 0)
+  // Inscrit à la session : il l'a payée ou il y participe.
+  const mienne = (s: SessionFormation) => inscriptions.find((i) => i.sessionId === s.id && i.statut === 'inscrite' && participeA(i, account?.id))
+  const prochaine = aVenir.find((s) => !mienne(s) && !fermetureDe(s, inscriptions))
   const action = (s: SessionFormation) => {
-    if (apercu) return undefined
+    if (!client) return undefined
     if (mienne(s))
       return (
         <Button asChild size="sm" variant="secondary">
@@ -71,10 +74,11 @@ function Page() {
           </Lien>
         </Button>
       )
-    if (placesRestantes(s, inscriptions) === 0)
+    const fermeture = fermetureDe(s, inscriptions)
+    if (fermeture)
       return (
         <Button size="sm" disabled>
-          {t('complet')}
+          {t(fermeture === 'complet' ? 'complet' : 'fermee')}
         </Button>
       )
     return (
@@ -108,7 +112,7 @@ function Page() {
                   <span className="text-sm text-muted-foreground">{c.titre ?? c.domainesNoms.join(', ')}</span>
                 </span>
               </Lien>
-              {!apercu && prochaine && (
+              {client && prochaine && (
                 <Button className="max-lg:hidden" onClick={() => setChoisie(prochaine)}>
                   {t('sInscrireProchaine')}
                 </Button>
@@ -120,7 +124,7 @@ function Page() {
                 </span>
               )}
             </Carte>
-            {!apercu && (
+            {client && (
               <Carte className="gap-2 p-4">
                 <TitreCarte niveau={3}>
                   <UsersRound className="size-5 text-primary" aria-hidden /> {t('equipe.titre')}
@@ -144,7 +148,7 @@ function Page() {
           )}
         </Carte>
       </GrilleFiche>
-      {!apercu && prochaine && (
+      {client && prochaine && (
         <BarreActionMobile>
           <Button size="lg" className="flex-1" onClick={() => setChoisie(prochaine)}>
             {t('sInscrireProchaine')}

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BadgeCheck, CalendarDays, Clock, MapPin, Users } from 'lucide-react'
 import type { ConsultantResume } from '@/data/hooks'
@@ -16,6 +16,10 @@ import { Lien } from '@/shared/ui/Lien'
 import type { AnneesExperience } from '@/shared/utils/consultation'
 import type { Disponibilite } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
+import { useCollection } from '@/data'
+import { cn } from '@/shared/utils/cn'
+import { prochaineSession } from '@/shared/utils/formations'
+import { dateEtHeure } from '@/shared/utils/reservations'
 
 /**
  * Un consultant dans la liste (image du client « Trouvez un expert ») : photo,
@@ -96,6 +100,8 @@ export function VignetteConsultant({ c, dispo }: { c: ConsultantResume; dispo?: 
 export function VignetteFormation({ s, c }: { s: ServiceConsultant; c: ConsultantResume }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'vignette' })
   const { dureeDe } = useTextesService()
+  const [maintenant] = useState(() => new Date())
+  const prochaine = prochaineSession(s.id, useCollection('sessionsFormation'), useCollection('inscriptionsFormation'), maintenant)
   return (
     <article className="group relative flex gap-3 rounded-lg border border-border bg-card p-4 transition-shadow hover:shadow-card-hover sm:gap-4 sm:p-5">
       <PaveService type="formation" className="size-14 sm:size-20 [&_svg]:sm:size-9" />
@@ -133,6 +139,10 @@ export function VignetteFormation({ s, c }: { s: ServiceConsultant; c: Consultan
             <ModesIntervention modes={s.modes} />
           </li>
         </ul>
+        <p className={cn('flex items-center gap-1.5 text-meta font-semibold', prochaine ? 'text-success' : 'text-muted-foreground')}>
+          <CalendarDays className="size-4 shrink-0" aria-hidden />
+          {prochaine ? t('prochaineSession', { quand: dateEtHeure(prochaine.quand) }) : t('aucuneSession')}
+        </p>
       </div>
     </article>
   )

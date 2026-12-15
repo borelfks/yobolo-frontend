@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { data } from '@/data'
+import { data, useCollection } from '@/data'
+import { prochaineSession } from '@/shared/utils/formations'
 import { nomsDesDomaines, useAutoEcoles, useConsultants, useDomainesExpertise, useEnregistrements, useEtablissements, useExperts, useFormations, useOffresResumees, usePermisCatalogue, usePublications } from '@/data/hooks'
 import { ecoleUrl, formationUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -69,6 +71,9 @@ export function useFavorisAffiches() {
   const domaines = useDomainesExpertise()
   const offres = useOffresResumees({ fermees: true })
   const consultants = useConsultants()
+  const sessions = useCollection('sessionsFormation')
+  const inscriptions = useCollection('inscriptionsFormation')
+  const [maintenant] = useState(() => new Date())
   const { contrat } = useLibellesEmploi()
 
   const dossier = (folder: string) => (folder === 'Mes formations' ? t('dossiers.formations') : folder === 'Mes établissements' ? t('dossiers.etablissements') : folder === 'À comparer' ? t('dossiers.comparer') : folder)
@@ -108,7 +113,13 @@ export function useFavorisAffiches() {
         logo: s.titre,
         titre: s.titre,
         sous: `${c.nom} · ${c.ville}`,
-        details: s.tarif !== undefined && s.tarification !== 'devis' ? t('ligne.prixGroupe', { prix: fcfa(s.tarif) }) : t('ligne.surDevis'),
+        // La prochaine session où s'inscrire (prix d'une place), sinon le prix pour le groupe.
+        details: (() => {
+          const prochaine = prochaineSession(s.id, sessions, inscriptions, maintenant)
+          if (prochaine) return prochaine.prix > 0 ? t('ligne.prochaineSession', { quand: formaterDate(prochaine.quand, 'abregee'), prix: fcfa(prochaine.prix) }) : t('ligne.prochaineSessionGratuite', { quand: formaterDate(prochaine.quand, 'abregee') })
+          if (s.tarif === 0) return t('ligne.gratuite')
+          return s.tarif !== undefined && s.tarification !== 'devis' ? t('ligne.prixGroupe', { prix: fcfa(s.tarif) }) : t('ligne.surDevis')
+        })(),
         action: t('ligne.voirDetails'),
         vers: ROUTES.formationConsultant(s.id),
       })

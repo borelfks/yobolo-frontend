@@ -68,7 +68,9 @@
       "semaine": "Disponible cette semaine",
       "semaineProchaine": "Disponible la semaine prochaine"
     },
-    "demander": "Demander une consultation"
+    "demander": "Demander une consultation",
+    "prochaineSession": "Prochaine session : {{quand}}",
+    "aucuneSession": "Pas de session prévue · à demander pour votre équipe"
   },
   "service": {
     "heure": "{{prix}} / heure",
@@ -80,7 +82,8 @@
     "livrables": "Livrables",
     "contenu": "Ce que comprend le pack",
     "forfaitSeances": "Forfait {{seances}} séances : {{prix}} (au lieu de {{avant}})",
-    "attestation": "Attestation de participation"
+    "attestation": "Attestation de participation",
+    "gratuite": "Gratuite"
   },
   "fiche": {
     "onglets": {
@@ -231,7 +234,8 @@
       "prestation": "Choisissez un type de prestation.",
       "objectif": "Choisissez l’objectif principal.",
       "duree": "Choisissez la durée estimée.",
-      "periode": "Indiquez la période souhaitée (la fin après le début, à partir d’aujourd’hui)."
+      "periode": "Indiquez la période souhaitée (la fin après le début, à partir d’aujourd’hui).",
+      "participants": "Indiquez un nombre de participants entre 1 et {{max}}."
     },
     "envoyee": {
       "titre": "Demande envoyée",
@@ -256,7 +260,10 @@
     "periodeValeur": "du {{du}} au {{au}}",
     "quandAide": "Choisissez d’abord la durée estimée : une consultation se fixe sur un créneau, une mission de plusieurs jours sur une période.",
     "periodeAide": "Le consultant vous proposera ses dates dans cette période.",
-    "aucunCreneau": "Aucun créneau libre dans les 3 prochaines semaines : le consultant vous proposera une date."
+    "aucunCreneau": "Aucun créneau libre dans les 3 prochaines semaines : le consultant vous proposera une date.",
+    "participants": "Nombre de participants",
+    "participantsAide": "Combien de personnes de votre équipe suivront la formation ({{max}} au plus).",
+    "participantsExemple": "Ex. : 12"
   },
   "rdv": {
     "quand": "Date",
@@ -702,7 +709,10 @@
     "duree": "Durée estimée",
     "budget": "Budget",
     "periode": "Période souhaitée",
-    "periodeValeur": "du {{du}} au {{au}}"
+    "periodeValeur": "du {{du}} au {{au}}",
+    "participants": "Participants",
+    "participantsValeur_one": "{{count}} personne",
+    "participantsValeur_other": "{{count}} personnes"
   },
   "formation": {
     "quand": "Date",
@@ -715,7 +725,7 @@
     "complet": "Complet",
     "restantes_one": "{{count}} place restante",
     "restantes_other": "{{count}} places restantes",
-    "inscritsSur": "{{n}} inscrits sur {{places}}",
+    "inscritsSur": "{{n}} places prises sur {{places}}",
     "inscrit": "Inscrit(e)",
     "sInscrire": "S’inscrire",
     "sInscrireProchaine": "S’inscrire à la prochaine session",
@@ -732,10 +742,38 @@
       "bouton": "Demander pour mon équipe"
     },
     "inscription": {
-      "titre": "S’inscrire à la session",
-      "accord": "Je confirme mon inscription à cette session.",
       "fait": "Vous êtes inscrit(e) !",
-      "faitTexte": "Retrouvez votre place dans « Mes formations »."
+      "faitTexte": "Retrouvez votre place dans « Mes formations ».",
+      "restantes_one": "{{count}} place restante",
+      "restantes_other": "{{count}} places restantes",
+      "plusAssez": "Il ne reste plus assez de places pour cette session.",
+      "faitEquipe_one": "{{count}} place réservée !",
+      "faitEquipe_other": "{{count}} places réservées !",
+      "participants_one": "Participant ({{count}})",
+      "participants_other": "Participants ({{count}})",
+      "aucunParticipant": "Ajoutez au moins un participant : une personne inscrite sur YIBOLO.",
+      "moi": "{{nom}} (vous)",
+      "retirer": "Retirer {{nom}}",
+      "ajouter": "Ajouter un participant",
+      "ajouterBouton": "Ajouter",
+      "ajouterAide": "Son numéro de téléphone sur YIBOLO : la session sera dans ses « Mes formations ». {{prix}} la place · {{max}} places restantes.",
+      "erreurs": {
+        "numero": "Saisissez un numéro camerounais valide.",
+        "pasInscrit": "Aucun compte YIBOLO avec ce numéro : la personne doit d’abord s’inscrire sur YIBOLO.",
+        "dejaListe": "{{nom}} est déjà dans la liste.",
+        "dejaInscrit": "{{nom}} est déjà inscrit(e) à cette session.",
+        "dejaInscritCourt": "Un participant est déjà inscrit à cette session.",
+        "plusDePlace": "Il n’y a plus de place pour un participant de plus."
+      },
+      "annuler": "Annuler",
+      "confirmer_one": "Confirmer l’inscription",
+      "confirmer_other": "Inscrire les {{count}} participants",
+      "titre_one": "S’inscrire à la session",
+      "titre_other": "Inscrire {{count}} participants",
+      "accord_one": "Je confirme cette inscription à la session.",
+      "accord_other": "Je confirme l’inscription de ces {{count}} participants à la session.",
+      "calcul": "{{n}} × {{prix}} =",
+      "listeParticipants": "Les participants"
     },
     "salle": {
       "participants_one": "{{count}} participant",
@@ -746,7 +784,9 @@
       "quand": "Session le {{quand}} ({{relatif}}).",
       "prevu": "Prévue le {{quand}}",
       "retour": "Retour"
-    }
+    },
+    "fermee": "Inscriptions fermées",
+    "gratuit": "Gratuit"
   },
   "mesFormations": {
     "titre": "Mes formations",
@@ -778,6 +818,13 @@
       "titre": "Bon à savoir :",
       "texte": "une session en ligne se rejoint d’ici, le jour même, 15 minutes avant son début ; l’annulation est remboursée jusqu’à 24 h avant (selon le consultant)."
     },
-    "annuleeYibolo": "annulée par YIBOLO, votre place est remboursée"
+    "annuleeYibolo": "annulée par YIBOLO, votre place est remboursée",
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places",
+    "pour": "pour {{noms}}",
+    "gratuit": "Gratuit",
+    "inscritPar": "Inscrit(e) par {{nom}}",
+    "annuleePar": "votre place a été annulée par {{nom}}",
+    "vous": "vous"
   }
 }

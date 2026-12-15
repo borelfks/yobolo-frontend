@@ -15,7 +15,7 @@ import { Button } from '@/shared/shadcn/button'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import type { Compte, InscriptionFormation, ServiceConsultant, SessionFormation } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { annulerInscription, etatSession, mesFormationsDe, peutRejoindreSession, rejoindreFormation } from '@/shared/utils/formations'
+import { annulerInscription, etatSession, mesFormationsDe, participeA, peutRejoindreSession, rejoindreFormation } from '@/shared/utils/formations'
 import { mesConsultationsDe } from '@/shared/utils/rendezVous'
 import { fcfa } from '@/shared/utils/format'
 import { annulationGratuite, dateEtHeure } from '@/shared/utils/reservations'
@@ -44,8 +44,10 @@ export function ListeFormations({ compte }: { compte: Compte }) {
   const [maintenant] = useState(() => new Date())
   const [aAnnuler, setAAnnuler] = useState<Ligne | null>(null)
   const [aNoter, setANoter] = useState<Ligne | null>(null)
+  const avis = useCollection('avisConsultants')
+  // Ses inscriptions : celles qu'il a payées, et celles où quelqu'un l'a inscrit comme participant.
   const lignes = useCollection('inscriptionsFormation')
-    .filter((i) => i.compteId === compte.id)
+    .filter((i) => participeA(i, compte.id))
     .flatMap((i) => {
       const s = sessions.find((x) => x.id === i.sessionId)
       const service = services.find((x) => x.id === i.serviceId)
@@ -75,16 +77,19 @@ export function ListeFormations({ compte }: { compte: Compte }) {
       />
     )
 
+  const payeur = (i: InscriptionFormation) => i.compteId === compte.id
+  const participant = (i: InscriptionFormation) => (i.participants ?? []).some((p) => p.compteId === compte.id)
+  const aDonneAvis = (i: InscriptionFormation) => avis.some((a) => a.inscriptionId === i.id && a.compteId === compte.id)
   const actions = (l: Ligne, groupe: Groupe) => {
     const { i, s, service } = l
     return (
       <>
-        {groupe === 'aVenir' && peutRejoindreSession(s, maintenant) && (
+        {groupe === 'aVenir' && participant(i) && peutRejoindreSession(s, maintenant) && (
           <Button asChild size="md">
             <Lien to={rejoindreFormation(compte, s.id)}>{t('rejoindre')}</Lien>
           </Button>
         )}
-        {groupe === 'passees' && !i.avisId && (
+        {groupe === 'passees' && !aDonneAvis(i) && (
           <Button size="md" onClick={() => setANoter(l)}>
             {t('donnerAvis')}
           </Button>
@@ -92,12 +97,12 @@ export function ListeFormations({ compte }: { compte: Compte }) {
         <Button asChild variant="secondary" size="md">
           <Lien to={ROUTES.formationConsultant(service.id)}>{t('voir')}</Lien>
         </Button>
-        {i.paiementId && (
+        {payeur(i) && i.paiementId && (
           <Button asChild variant="outline" size="md">
             <Lien to={mesConsultationsDe(compte, 'recu', i.paiementId)}>{t('recu')}</Lien>
           </Button>
         )}
-        {groupe === 'aVenir' && (
+        {groupe === 'aVenir' && payeur(i) && (
           <Button variant="link" size="md" className="text-destructive" onClick={() => setAAnnuler(l)}>
             {t('annuler')}
           </Button>
@@ -105,7 +110,7 @@ export function ListeFormations({ compte }: { compte: Compte }) {
       </>
     )
   }
-  const motifAnnulee = ({ i, s }: Ligne) => (i.annuleePar === 'consultant' || s.statut === 'annulee' ? t('annuleeConsultant', { motif: s.motifAnnulation ?? '' }) : i.annuleePar === 'yibolo' ? t('annuleeYibolo') : t('annuleeVous'))
+  const motifAnnulee = ({ i, s }: Ligne) => (i.annuleePar === 'consultant' || s.statut === 'annulee' ? t('annuleeConsultant', { motif: s.motifAnnulation ?? '' }) : i.annuleePar === 'yibolo' ? t('annuleeYibolo') : payeur(i) ? t('annuleeVous') : t('annuleePar', { nom: i.nom }))
   const lieu = (s: SessionFormation) => (s.mode === 'enLigne' ? tc('consultation.modesCourts.enLigne') : s.adresse || tc('consultation.modesCourts.presentiel'))
 
   return (
@@ -128,12 +133,18 @@ export function ListeFormations({ compte }: { compte: Compte }) {
                         {cle === 'annulees' ? <Badge variant="red">{tc('consultation.statutsSession.annulee')}</Badge> : <BadgeSession etat={etatSession(l.s, maintenant)} />}
                         <Badge variant="violet">{type(l.service)}</Badge>
                         <Badge variant="gray">{tc(`consultation.modesCourts.${l.s.mode}`)}</Badge>
-                        {l.i.avisId && <Badge variant="green">{t('avisDonne')}</Badge>}
+                        {aDonneAvis(l.i) && <Badge variant="green">{t('avisDonne')}</Badge>}
                       </>
                     }
                     titre={l.service.titre}
                     sous={x ? [x.nom, x.titre].filter(Boolean).join(' · ') : undefined}
-                    details={cle === 'annulees' ? `${dateEtHeure(l.s.quand)} · ${motifAnnulee(l)}` : `${dateEtHeure(l.s.quand)} · ${duree(l.s.duree)} · ${lieu(l.s)} · ${fcfa(l.i.montant)}`}
+                    details={
+                      cle === 'annulees'
+                        ? `${dateEtHeure(l.s.quand)} · ${motifAnnulee(l)}`
+                        : payeur(l.i)
+                          ? [dateEtHeure(l.s.quand), duree(l.s.duree), lieu(l.s), t('places', { count: l.i.places || 1 }), l.i.montant > 0 ? fcfa(l.i.montant) : t('gratuit'), t('pour', { noms: (l.i.participants ?? []).map((p) => (p.compteId === compte.id ? t('vous') : p.nom)).join(', ') })].join(' · ')
+                          : [dateEtHeure(l.s.quand), duree(l.s.duree), lieu(l.s), t('inscritPar', { nom: l.i.nom })].join(' · ')
+                    }
                     actions={actions(l, cle)}
                   />
                 )
@@ -183,7 +194,8 @@ export function SalleFormationClient({ compte, sessionId }: { compte: Compte; se
   const navigate = useNavigate()
   const s = useCollection('sessionsFormation').find((x) => x.id === sessionId)
   const service = useCollection('servicesConsultant').find((x) => x.id === s?.serviceId)
-  const inscrit = useCollection('inscriptionsFormation').some((i) => i.sessionId === sessionId && i.compteId === compte.id && i.statut === 'inscrite')
+  // Seuls les participants (les personnes inscrites) entrent dans la salle.
+  const inscrit = useCollection('inscriptionsFormation').some((i) => i.sessionId === sessionId && i.statut === 'inscrite' && (i.participants ?? []).some((p) => p.compteId === compte.id))
   const [maintenant] = useState(() => new Date())
   if (!s || !service || !inscrit || !peutRejoindreSession(s, maintenant)) return <MessagePage type="404" />
   return <SalleSession s={s} service={service} moi={compte} estConsultant={false} onQuitter={() => void navigate({ href: mesFormationsDe(compte) })} />

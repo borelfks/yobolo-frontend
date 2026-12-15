@@ -16,7 +16,7 @@ import type { Compte } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
 import { num } from '@/shared/utils/format'
-import { etatSession } from '@/shared/utils/formations'
+import { etatSession, participeA } from '@/shared/utils/formations'
 import { mesConsultationsDe } from '@/shared/utils/rendezVous'
 import { occupe } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
@@ -51,7 +51,9 @@ function Tableau({ compte }: { compte: Compte }) {
   const missions = useCollection('missions').filter((m) => m.clientCompteId === compte.id)
   const sessions = useCollection('sessionsFormation')
   const services = useCollection('servicesConsultant')
-  const inscriptions = useCollection('inscriptionsFormation').filter((i) => i.compteId === compte.id && i.statut === 'inscrite')
+  // Ses formations : payées ou suivies comme participant.
+  const inscriptions = useCollection('inscriptionsFormation').filter((i) => participeA(i, compte.id) && i.statut === 'inscrite')
+  const avisDonnes = useCollection('avisConsultants').filter((a) => a.compteId === compte.id && a.inscriptionId)
   const candidatures = useCollection('candidatures').filter((c) => c.compteId === compte.id)
   const entretiens = useCollection('entretiens').filter((e) => e.compteId === compte.id)
   const offres = useCollection('offres')
@@ -69,7 +71,7 @@ function Tableau({ compte }: { compte: Compte }) {
     return s ? [{ i, s, service: services.find((x) => x.id === s.serviceId) }] : []
   })
   const sessionsAVenir = mesSessions.filter(({ s }) => ['aVenir', 'enCours'].includes(etatSession(s, maintenant)))
-  const sessionsSansAvis = mesSessions.filter(({ i, s }) => etatSession(s, maintenant) === 'passee' && !i.avisId)
+  const sessionsSansAvis = mesSessions.filter(({ i, s }) => etatSession(s, maintenant) === 'passee' && !avisDonnes.some((a) => a.inscriptionId === i.id))
   const rdvSansAvis = rendezVous.filter((r) => r.statut === 'termine' && !r.avisId)
   const enCours = candidatures.filter((c) => c.statut !== 'recrutee' && c.statut !== 'refusee')
   const aConfirmer = entretiens.filter((e) => e.statut === 'propose' && futur(e.quand))

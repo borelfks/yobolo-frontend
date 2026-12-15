@@ -48,6 +48,9 @@ function Contenu() {
   const missions = useCollection('missions').filter((m) => m.expertId === moi?.id)
   const paiements = useCollection('paiementsConsultation').filter((p) => p.expertId === moi?.id && p.statut === 'paye' && dans(p.le))
   const avis = useVisibles('avisConsultants').filter((a) => a.expertId === moi?.id)
+  // Les places réservées aux sessions de ses formations sur la période.
+  const inscriptions = useCollection('inscriptionsFormation').filter((i) => i.expertId === moi?.id && i.statut === 'inscrite' && dans(i.le))
+  const placesDe = (serviceId: string) => inscriptions.filter((i) => i.serviceId === serviceId).reduce((n, i) => n + (i.places || 1), 0)
   if (!moi) return <MessagePage type="404" />
 
   const typeDe = (serviceId?: string): TypeService | undefined => services.find((s) => s.id === serviceId)?.type
@@ -62,13 +65,13 @@ function Contenu() {
     { nom: t('taux'), valeur: repondues.length ? pct(acceptees.length / repondues.length) : '—' },
     { nom: t('revenus'), valeur: fcfa(net) },
     { nom: t('consultations'), valeur: num(nb('consultation')) },
-    { nom: t('formations'), valeur: num(nb('formation')) },
+    { nom: t('formations'), valeur: num(nb('formation') + inscriptions.reduce((n, i) => n + (i.places || 1), 0)) },
     { nom: t('packs'), valeur: num(nb('pack')) },
     { nom: t('note'), valeur: avis.length ? `${num(note)} / 5` : '—', detail: avis.length ? t('avis', { count: avis.length }) : undefined },
   ]
   // Les services les plus réservés sur la période.
   const plusReserves = services
-    .map((s) => ({ nom: s.titre, valeur: rendezVous.filter((r) => r.serviceId === s.id).length }))
+    .map((s) => ({ nom: s.titre, valeur: rendezVous.filter((r) => r.serviceId === s.id).length + placesDe(s.id) }))
     .filter((l) => l.valeur > 0)
     .sort((a, b) => b.valeur - a.valeur)
     .slice(0, 5)
@@ -80,6 +83,7 @@ function Contenu() {
   for (const r of tousRdv) clients.set(r.clientCompteId, r.clientType)
   for (const m of missions) clients.set(m.clientCompteId, m.clientType)
   for (const d of demandes) clients.set(d.clientCompteId, d.clientType)
+  for (const i of inscriptions) clients.set(i.compteId, i.clientType)
   const parType = TYPES_CLIENT.map((type) => ({ nom: tc(`consultation.typesClient.${type}`), valeur: [...clients.values()].filter((x) => x === type).length })).filter((l) => l.valeur > 0)
   return (
     <div className="flex flex-col gap-2">

@@ -817,11 +817,16 @@
         "nouvelleSessionTitre": "New training session",
         "nouvelleSessionTexte": "“{{titre}}”: a session is open on {{quand}}.",
         "inscriptionTitre": "New registration",
-        "inscriptionTexte": "{{nom}} registered for “{{titre}}”, session of {{quand}}.",
         "desinscriptionTitre": "Registration cancelled",
         "desinscriptionTexte": "{{nom}} cancelled their registration for “{{titre}}”, session of {{quand}}.",
         "sessionAnnuleeTitre": "Session cancelled",
-        "sessionAnnuleeTexte": "{{consultant}} cancelled the “{{titre}}” session of {{quand}}: your place is refunded. Reason: {{motif}}"
+        "sessionAnnuleeTexte": "{{consultant}} cancelled the “{{titre}}” session of {{quand}}: your place is refunded. Reason: {{motif}}",
+        "inscriptionTexte_one": "{{nom}} registered for “{{titre}}”, session of {{quand}}.",
+        "inscriptionTexte_other": "{{nom}} booked {{count}} places for “{{titre}}”, session of {{quand}}.",
+        "participantTitre": "You are registered for a training",
+        "participantTexte": "{{nom}} registered you for “{{titre}}”, session of {{quand}}. Find it in “My training”.",
+        "placeAnnuleeTitre": "Your place is cancelled",
+        "placeAnnuleeTexte": "{{nom}} cancelled your place for “{{titre}}”, session of {{quand}}."
       }
     },
     "statutsMission": {

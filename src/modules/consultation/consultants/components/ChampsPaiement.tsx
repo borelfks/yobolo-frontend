@@ -11,14 +11,14 @@ import { MOYENS_PAIEMENT } from '@/shared/utils/reservations'
  * carte bancaire, puis le numéro ou la carte. `erreurs` : celles à montrer
  * (après un essai de paiement).
  */
-export function ChampsPaiement({ valeur, onChange, erreurs }: { valeur: SaisiePaiement; onChange: (v: SaisiePaiement) => void; erreurs: Partial<Record<'numero' | 'carte' | 'expiration' | 'cvc', string>> }) {
+export function ChampsPaiement({ valeur, onChange, erreurs, moyens = MOYENS_PAIEMENT }: { valeur: SaisiePaiement; onChange: (v: SaisiePaiement) => void; erreurs: Partial<Record<'numero' | 'carte' | 'expiration' | 'cvc', string>>; /** Les moyens proposés (une place de formation : Mobile Money seulement). */ moyens?: readonly MoyenPaiement[] }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'paiement' })
   const { t: tc } = useTranslation()
   const maj = (champs: Partial<SaisiePaiement>) => onChange({ ...valeur, ...champs })
   return (
     <div className="flex flex-col gap-4">
-      <RadioGroup value={valeur.moyen} onValueChange={(m) => maj({ moyen: m as MoyenPaiement })} aria-label={t('moyen')} className="grid gap-2.5 sm:grid-cols-3">
-        {MOYENS_PAIEMENT.map((m) => (
+      <RadioGroup value={valeur.moyen} onValueChange={(m) => maj({ moyen: m as MoyenPaiement })} aria-label={t('moyen')} className={moyens.length === 2 ? 'grid gap-2.5 sm:grid-cols-2' : 'grid gap-2.5 sm:grid-cols-3'}>
+        {moyens.map((m) => (
           <RadioGroupCard key={m} value={m} className="gap-2.5 px-3.5 py-3">
             {m === 'carte' ? <CreditCard className="size-5 shrink-0 text-primary" aria-hidden /> : <Smartphone className="size-5 shrink-0 text-primary" aria-hidden />}
             <b className="text-sm">{tc(`consultation.moyens.${m}`)}</b>

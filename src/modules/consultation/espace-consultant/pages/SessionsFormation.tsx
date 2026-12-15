@@ -23,16 +23,17 @@ import type { InscriptionFormation, ServiceConsultant, SessionFormation } from '
 import { Lien } from '@/shared/ui/Lien'
 import { dateRelative } from '@/shared/utils/dates'
 import { fcfa, num } from '@/shared/utils/format'
-import { annulerSession, etatSession, inscritsDe, peutRejoindreSession } from '@/shared/utils/formations'
+import { annulerSession, etatSession, fermerInscriptions, inscritsDe, peutRejoindreSession, placesPrises } from '@/shared/utils/formations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * Les sessions d'une formation, dans l'espace du consultant (« Mes services »
  * › Sessions ; demande du 2026-12-15) : ses chiffres (sessions à venir,
  * inscrits, revenus nets), « Publier une session », puis chaque session (à
- * venir, terminées, annulées) avec ses inscrits ; une session en ligne se
- * rejoint le jour même (`?rejoindre=`), une session à venir s'annule (motif :
- * chaque inscrit est remboursé et prévenu).
+ * venir, terminées, annulées) avec ses inscrits (places, participants) ; une
+ * session en ligne se rejoint le jour prévu (`?rejoindre=`) ; les inscriptions
+ * se ferment ou se rouvrent (complète, elle se ferme seule) ; une session à
+ * venir s'annule (motif : chaque inscrit est remboursé et prévenu).
  */
 export function SessionsFormation() {
   return (
@@ -46,6 +47,7 @@ type Groupe = 'aVenir' | 'passees' | 'annulees'
 
 function Sessions() {
   const { t } = useTranslation('consultant', { keyPrefix: 'sessions' })
+  const { t: tc } = useTranslation()
   const { id = '' } = useParams({ strict: false }) as { id?: string }
   const { account } = useSession()
   const moi = useMoiConsultant()
@@ -73,7 +75,7 @@ function Sessions() {
     { cle: 'annulees', liste: sessions.filter((s) => groupeDe(s) === 'annulees').toSorted((a, b) => b.quand.localeCompare(a.quand)) },
   ]
   const aVenir = groupes[0]!.liste
-  const inscritsAVenir = aVenir.reduce((n, s) => n + inscritsDe(s, inscriptions).length, 0)
+  const inscritsAVenir = aVenir.reduce((n, s) => n + placesPrises(s, inscriptions), 0)
   const placesAVenir = aVenir.reduce((n, s) => n + s.places, 0)
   const idsInscriptions = new Set(inscriptions.filter((i) => i.serviceId === service.id).map((i) => i.id))
   const revenus = paiements.filter((p) => p.statut === 'paye' && p.inscriptionId && idsInscriptions.has(p.inscriptionId)).reduce((n, p) => n + p.montant - p.commission, 0)
@@ -84,8 +86,17 @@ function Sessions() {
     { nom: t('chiffres.revenus'), valeur: fcfa(revenus), detail: t('chiffres.revenusDetail') },
   ]
 
+  const basculerInscriptions = async (s: SessionFormation, fermer: boolean) => {
+    try {
+      await fermerInscriptions(s, fermer)
+      toast.success(t(fermer ? 'fermees' : 'rouvertes'))
+    } catch (err) {
+      console.error(err)
+      toast.error(tc('errors.save'))
+    }
+  }
   const actions = (s: SessionFormation, groupe: Groupe) => {
-    const n = inscritsDe(s, inscriptions).length
+    const n = placesPrises(s, inscriptions)
     return (
       <>
         {groupe === 'aVenir' && peutRejoindreSession(s, maintenant) && (
@@ -96,6 +107,11 @@ function Sessions() {
         <Button size="sm" variant="secondary" aria-expanded={ouverte === s.id} onClick={() => setOuverte(ouverte === s.id ? null : s.id)}>
           {t('inscrits', { count: n })}
         </Button>
+        {groupe === 'aVenir' && etatSession(s, maintenant) === 'aVenir' && (
+          <Button size="sm" variant="outline" onClick={() => void basculerInscriptions(s, s.statut === 'ouverte')}>
+            {t(s.statut === 'ouverte' ? 'fermer' : 'rouvrir')}
+          </Button>
+        )}
         {groupe === 'aVenir' && (
           <Button size="sm" variant="ghost" className="text-destructive" onClick={() => setAAnnuler(s)}>
             {t('annuler')}
@@ -158,7 +174,7 @@ function Sessions() {
   )
 }
 
-/** Les inscrits d'une session : leur nom, leur type (personne, entreprise, école), quand ils se sont inscrits. */
+/** Les inscrits d'une session : leur nom, leur type (personne, entreprise, école), leurs places et participants, quand ils se sont inscrits. */
 function ListeInscrits({ liste }: { liste: InscriptionFormation[] }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'sessions' })
   const { t: tc } = useTranslation()
@@ -174,10 +190,11 @@ function ListeInscrits({ liste }: { liste: InscriptionFormation[] }) {
             <span className="flex min-w-0 flex-1 flex-col">
               <b className="text-sm break-words text-foreground">{i.nom}</b>
               <span className="text-meta text-muted-foreground">
-                {tc(`consultation.typesClient.${i.clientType}`)} · {t('inscritLe', { quand: dateRelative(i.le) })}
+                {tc(`consultation.typesClient.${i.clientType}`)} · {t('places', { count: i.places || 1 })} · {t('inscritLe', { quand: dateRelative(i.le) })}
               </span>
+              {i.participants && i.participants.length > 0 && <span className="text-meta [overflow-wrap:anywhere] text-foreground-soft">{t('participants', { noms: i.participants.map((p) => p.nom).join(', ') })}</span>}
             </span>
-            <b className="shrink-0 text-sm text-foreground">{fcfa(i.montant)}</b>
+            <b className="shrink-0 text-sm text-foreground">{i.montant > 0 ? fcfa(i.montant) : t('gratuit')}</b>
           </li>
         )
       })}

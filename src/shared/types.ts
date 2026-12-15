@@ -700,6 +700,8 @@ export type DemandeConsultation = {
   budget?: string
   /** Une mission de plusieurs jours : la période souhaitée (jours « 2026-12-20 ») ; le consultant propose ses dates. */
   periode?: { du: string; au: string }
+  /** Une formation pour son équipe : le nombre de participants. */
+  participants?: number
   /** Ouverte par le consultant (« En traitement ») : une demande jamais ouverte est « Nouvelle ». */
   vueLe?: string
   /** Une consultation courte : le créneau souhaité (ISO, un seul), choisi dans le calendrier des disponibilités ; vide pour une mission. */
@@ -718,8 +720,9 @@ export type StatutRendezVous = 'aPayer' | 'confirme' | 'termine' | 'annule'
  * Une session d'une formation d'un consultant (séminaire, conférence, atelier,
  * formation ; demande du 2026-12-15) : une date, en ligne ou dans un lieu,
  * des places, le prix d'une place. Les personnes et les organisations s'y
- * inscrivent et paient leur place ; « annulée » : par le consultant (tous les
- * inscrits sont remboursés).
+ * inscrivent et paient leurs places ; « fermée » : le consultant a fermé les
+ * inscriptions (elle a lieu) ; « annulée » : par le consultant (tous les
+ * inscrits sont remboursés). Complète, elle n'accepte plus d'inscription.
  */
 export type SessionFormation = {
   id: string
@@ -735,12 +738,15 @@ export type SessionFormation = {
   places: number
   /** Le prix d'une place, en FCFA. */
   prix: number
-  statut: 'ouverte' | 'annulee'
+  statut: 'ouverte' | 'fermee' | 'annulee'
   motifAnnulation?: string
   le: string
 }
 
-/** Une inscription à une session de formation : la place payée d'un compte (personne, école, entreprise, consultant). */
+/** Un participant à une session : une personne inscrite sur YIBOLO. */
+export type ParticipantFormation = { compteId: string; nom: string }
+
+/** Une inscription à une session de formation : les places payées d'un compte (personne, école, entreprise), une par participant ; une organisation inscrit souvent son équipe. */
 export type InscriptionFormation = {
   id: string
   reference: string
@@ -750,6 +756,11 @@ export type InscriptionFormation = {
   compteId: string
   nom: string
   clientType: TypeClient
+  /** Le nombre de places : celui des participants. */
+  places: number
+  /** Les participants, des personnes inscrites sur YIBOLO (retrouvées par leur numéro) : chacune retrouve la session dans « Mes formations » et la rejoint. */
+  participants: ParticipantFormation[]
+  /** Le prix total : prix d'une place × places. */
   montant: number
   paiementId?: string
   statut: 'inscrite' | 'annulee'

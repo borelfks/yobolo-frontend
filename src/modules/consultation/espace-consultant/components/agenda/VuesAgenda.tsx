@@ -3,41 +3,42 @@ import { addDays, addMinutes, eachDayOfInterval, endOfMonth, endOfWeek, format, 
 import { ChevronLeft, ChevronRight, MapPin, Video } from 'lucide-react'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
-import { GENRES_RDV, heureDe, jourOuvert, rdvDuJour, TEINTES_RDV, type GenreRdv } from '@/modules/consultation/espace-consultant/espaceAgenda'
+import { GENRES_RDV, heureDe, jourOuvert, lienAgenda, rdvDuJour, TEINTES_RDV, type ElementAgenda, type GenreRdv } from '@/modules/consultation/espace-consultant/espaceAgenda'
 import { BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
 import { Button } from '@/shared/shadcn/button'
-import type { DisponibiliteConsultant, RendezVous } from '@/shared/types'
+import type { DisponibiliteConsultant } from '@/shared/types'
+import { Badge } from '@/shared/shadcn/badge'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
-import { ROUTES } from '@/shared/utils/routes'
 
 const JOURS = ['1', '2', '3', '4', '5', '6', '7'] as const
 
 /** Un rendez-vous dans le planning du jour (image du client) : coloré selon son genre, ses heures, son client, son statut. */
-function BlocRdv({ r, genre }: { r: RendezVous; genre: GenreRdv }) {
+function BlocRdv({ r, genre }: { r: ElementAgenda; genre: GenreRdv }) {
+  const { t } = useTranslation('consultant', { keyPrefix: 'agenda' })
   const { t: tc } = useTranslation()
   const { duree } = useTextesService()
   const debut = parseISO(r.quand)
   return (
-    <Lien to={ROUTES.espaceConsultant.rendezVous(r.id)} className={cn('flex min-w-0 flex-wrap items-start justify-between gap-2 rounded-md border-l-4 px-3 py-2.5 no-underline transition-shadow hover:shadow-card-hover', TEINTES_RDV[genre].bloc)}>
+    <Lien to={lienAgenda(r)} className={cn('flex min-w-0 flex-wrap items-start justify-between gap-2 rounded-md border-l-4 px-3 py-2.5 no-underline transition-shadow hover:shadow-card-hover', TEINTES_RDV[genre].bloc)}>
       <span className="flex min-w-0 flex-col gap-0.5">
         <b className="flex items-center gap-1.5 text-sm break-words text-foreground">
           {r.mode === 'enLigne' ? <Video className="size-4 shrink-0" aria-hidden /> : <MapPin className="size-4 shrink-0" aria-hidden />}
           {r.titre}
         </b>
-        <span className="text-meta text-muted-foreground">{r.clientNom}</span>
+        <span className="text-meta text-muted-foreground">{r.session ? t('sessionPlaces', { n: r.session.prises, places: r.session.places }) : r.clientNom}</span>
         <span className="text-meta text-muted-foreground">
           {formaterDate(debut, 'heure')} – {formaterDate(addMinutes(debut, r.duree), 'heure')} ({duree(r.duree)}) · {tc(`consultation.modesCourts.${r.mode}`)}
         </span>
       </span>
-      <BadgeRendezVous statut={r.statut} />
+      {r.session ? <Badge variant="violet">{t('session')}</Badge> : <BadgeRendezVous statut={r.statut} />}
     </Lien>
   )
 }
 
 /** La vue « Jour » : les heures de la journée (celles de ses disponibilités), et les rendez-vous à leur heure. */
-export function VueJour({ jour, rendezVous, dispo, genreDe }: { jour: Date; rendezVous: RendezVous[]; dispo?: DisponibiliteConsultant; genreDe: (r: RendezVous) => GenreRdv }) {
+export function VueJour({ jour, rendezVous, dispo, genreDe }: { jour: Date; rendezVous: ElementAgenda[]; dispo?: DisponibiliteConsultant; genreDe: (r: ElementAgenda) => GenreRdv }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'agenda' })
   const rdv = rdvDuJour(rendezVous, jour)
   const heuresRdv = rdv.map((r) => parseISO(r.quand).getHours())
@@ -67,7 +68,7 @@ export function VueJour({ jour, rendezVous, dispo, genreDe }: { jour: Date; rend
 }
 
 /** La vue « Semaine » : les sept jours, et les rendez-vous de chacun. */
-export function VueSemaine({ jour, aujourdhui, rendezVous, onJour }: { jour: Date; aujourdhui: Date; rendezVous: RendezVous[]; onJour: (d: Date) => void }) {
+export function VueSemaine({ jour, aujourdhui, rendezVous, onJour }: { jour: Date; aujourdhui: Date; rendezVous: ElementAgenda[]; onJour: (d: Date) => void }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'agenda' })
   const debut = startOfWeek(jour, { weekStartsOn: 1 })
   return (
@@ -98,7 +99,7 @@ export function VueSemaine({ jour, aujourdhui, rendezVous, onJour }: { jour: Dat
 }
 
 /** La vue « Mois » : les jours du mois et leurs rendez-vous (deux au plus, puis « +N ») ; un jour ouvre la vue Jour. */
-export function VueMois({ jour, aujourdhui, rendezVous, genreDe, onJour }: { jour: Date; aujourdhui: Date; rendezVous: RendezVous[]; genreDe: (r: RendezVous) => GenreRdv; onJour: (d: Date) => void }) {
+export function VueMois({ jour, aujourdhui, rendezVous, genreDe, onJour }: { jour: Date; aujourdhui: Date; rendezVous: ElementAgenda[]; genreDe: (r: ElementAgenda) => GenreRdv; onJour: (d: Date) => void }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'agenda' })
   const { t: tc } = useTranslation()
   const jours = eachDayOfInterval({ start: startOfWeek(startOfMonth(jour), { weekStartsOn: 1 }), end: endOfWeek(endOfMonth(jour), { weekStartsOn: 1 }) })
@@ -143,7 +144,7 @@ export function VueMois({ jour, aujourdhui, rendezVous, genreDe, onJour }: { jou
 }
 
 /** Le petit calendrier du mois (image du client) : ses jours ouverts, les jours qui ont des rendez-vous, le jour affiché ; la légende des couleurs. */
-export function MiniCalendrier({ mois, jour, aujourdhui, rendezVous, dispo, genreDe, onMois, onJour }: { mois: Date; jour: Date; aujourdhui: Date; rendezVous: RendezVous[]; dispo?: DisponibiliteConsultant; genreDe: (r: RendezVous) => GenreRdv; onMois: (d: Date) => void; onJour: (d: Date) => void }) {
+export function MiniCalendrier({ mois, jour, aujourdhui, rendezVous, dispo, genreDe, onMois, onJour }: { mois: Date; jour: Date; aujourdhui: Date; rendezVous: ElementAgenda[]; dispo?: DisponibiliteConsultant; genreDe: (r: ElementAgenda) => GenreRdv; onMois: (d: Date) => void; onJour: (d: Date) => void }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'agenda' })
   const { t: tc } = useTranslation()
   const jours = eachDayOfInterval({ start: startOfWeek(startOfMonth(mois), { weekStartsOn: 1 }), end: endOfWeek(endOfMonth(mois), { weekStartsOn: 1 }) })

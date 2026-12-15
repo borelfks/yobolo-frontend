@@ -84,13 +84,16 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
           livrables: z.array(z.string()),
           participants: z.string(),
           attestation: z.boolean(),
+          /** Une formation gratuite pour les participants (séminaire, conférence…). */
+          gratuit: z.boolean(),
           modes: z.array(z.enum(MODES_INTERVENTION)).min(1, t('erreurs.modes')),
           adresse: z.string(),
           actif: z.boolean(),
         })
         .superRefine((v, ctx) => {
           const devis = v.type === 'consultation' && v.tarification === 'devis'
-          if (!devis && !(montant(v.tarif) >= 1000)) ctx.addIssue({ code: 'custom', path: ['tarif'], message: t('erreurs.tarif') })
+          const gratuite = v.type === 'formation' && v.gratuit
+          if (!devis && !gratuite && !(montant(v.tarif) >= 1000)) ctx.addIssue({ code: 'custom', path: ['tarif'], message: t('erreurs.tarif') })
           if (v.type === 'formation' && !(Number(v.participants) >= 2 && Number(v.participants) <= 500)) ctx.addIssue({ code: 'custom', path: ['participants'], message: t('erreurs.participants') })
           if (v.type === 'pack' && v.livrables.length < 2) ctx.addIssue({ code: 'custom', path: ['livrables'], message: t('erreurs.contenu') })
           if (v.modes.includes('presentiel') && v.adresse.trim().length < 5) ctx.addIssue({ code: 'custom', path: ['adresse'], message: t('erreurs.adresse') })
@@ -118,6 +121,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
     livrables: service?.livrables ?? [],
     participants: String(service?.participants ?? 20),
     attestation: service?.attestation ?? true,
+    gratuit: service?.type === 'formation' && service.tarif === 0,
     modes: (service?.modes ?? moi.preferences?.modes ?? moi.modes ?? []) as ModeIntervention[],
     adresse: service?.adresse ?? adresseConnue,
     actif: service?.actif ?? true,
@@ -148,7 +152,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
       prestation: x.type === 'consultation' ? (x.prestation as PrestationService) : undefined,
       format: x.type === 'formation' ? (x.format as FormatFormation) : undefined,
       tarification,
-      tarif: sansPrix ? undefined : montant(x.tarif),
+      tarif: sansPrix ? undefined : x.type === 'formation' && x.gratuit ? 0 : montant(x.tarif),
       duree: x.type === 'pack' ? undefined : Number(x.duree),
       dureeMois: x.type === 'pack' ? Number(x.duree) : undefined,
       forfait: x.type === 'consultation' && !sansPrix && x.forfait ? { seances: Number(x.seances), prix: montant(x.prixForfait) } : undefined,
@@ -233,9 +237,10 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
               </ToggleGroup>
             </Champ>
           )}
+          {v.type === 'formation' && <CaseACocher label={t('champs.gratuite')} checked={v.gratuit} onCheckedChange={(c) => setValue('gratuit', c === true, { shouldValidate: valider, shouldDirty: true })} />}
           {devis ? (
             <Encadre ton="info">{t('champs.devisInfo')}</Encadre>
-          ) : (
+          ) : v.type === 'formation' && v.gratuit ? null : (
             <div className="grid gap-4 sm:grid-cols-2">
               <Champ id="s-tarif" label={t(`champs.tarif.${v.type === 'consultation' ? (v.tarification === 'heure' ? 'heure' : 'forfait') : v.type}`)} requis erreur={e.tarif?.message}>
                 <ChampTexte id="s-tarif" inputMode="numeric" maxLength={12} aria-invalid={!!e.tarif || undefined} {...register('tarif')} />

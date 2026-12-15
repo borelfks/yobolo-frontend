@@ -1,5 +1,7 @@
 import { format, getISODay, isSameDay, parseISO } from 'date-fns'
-import type { DisponibiliteConsultant, RendezVous, ServiceConsultant } from '@/shared/types'
+import type { DisponibiliteConsultant, InscriptionFormation, RendezVous, ServiceConsultant, SessionFormation } from '@/shared/types'
+import { finSession, placesPrises } from '@/shared/utils/formations'
+import { ROUTES } from '@/shared/utils/routes'
 
 /** Les vues de l'agenda (image du client : Jour, Semaine, Mois). */
 export const VUES_AGENDA = ['jour', 'semaine', 'mois'] as const
@@ -27,3 +29,37 @@ export const jourOuvert = (dispo: DisponibiliteConsultant | undefined, jour: Dat
 
 /** L'heure (nombre) d'un « 08:30 ». */
 export const heureDe = (hhmm: string | undefined, defaut: number) => (hhmm ? Number(hhmm.slice(0, 2)) : defaut)
+
+/**
+ * Un élément de l'agenda : un rendez-vous, ou une session de formation mise à
+ * la même forme (`session` : ses places prises, sa page). Le consultant suit
+ * ainsi ses sessions dans le planning, les prochains et le tableau de bord.
+ */
+export type ElementAgenda = RendezVous & { session?: { serviceId: string; prises: number; places: number } }
+
+/** Les sessions du consultant (sauf les annulées), à la forme des rendez-vous. */
+export function sessionsDansAgenda(sessions: SessionFormation[], services: ServiceConsultant[], inscriptions: InscriptionFormation[], maintenant: Date): ElementAgenda[] {
+  return sessions
+    .filter((s) => s.statut !== 'annulee')
+    .map((s) => ({
+      id: s.id,
+      reference: '',
+      clientCompteId: '',
+      clientNom: '',
+      clientType: 'personne',
+      expertId: s.expertId,
+      serviceId: s.serviceId,
+      titre: services.find((x) => x.id === s.serviceId)?.titre ?? '',
+      quand: s.quand,
+      duree: s.duree,
+      mode: s.mode,
+      adresse: s.adresse,
+      montant: s.prix,
+      statut: finSession(s) <= maintenant ? 'termine' : 'confirme',
+      le: s.le,
+      session: { serviceId: s.serviceId, prises: placesPrises(s, inscriptions), places: s.places },
+    }))
+}
+
+/** La page d'un élément de l'agenda : le rendez-vous, ou les sessions de la formation. */
+export const lienAgenda = (r: ElementAgenda) => (r.session ? ROUTES.espaceConsultant.sessions(r.session.serviceId) : ROUTES.espaceConsultant.rendezVous(r.id))

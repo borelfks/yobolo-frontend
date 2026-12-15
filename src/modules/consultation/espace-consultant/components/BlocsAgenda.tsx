@@ -12,24 +12,25 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { DemandeConsultation, Expert, RendezVous } from '@/shared/types'
+import type { DemandeConsultation, Expert } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { DUREES_FORMATION, DUREES_SEANCE, MINUTES_DUREE_DEMANDE } from '@/shared/utils/consultation'
+import { lienAgenda, type ElementAgenda } from '@/modules/consultation/espace-consultant/espaceAgenda'
 import { formaterDate } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
 import { accepterDemande, refuserDemande } from '@/shared/utils/rendezVous'
 import { commissionDe, creneauxLibres, dateEtHeure, occupe } from '@/shared/utils/reservations'
-import { ROUTES } from '@/shared/utils/routes'
 
 const AUTRE = 'autre'
 
-/** Une ligne de l'agenda : l'heure, le client, le titre, le mode, le statut ; elle ouvre le rendez-vous. */
-export function LigneRdv({ r, avecJour = false }: { r: RendezVous; avecJour?: boolean }) {
+/** Une ligne de l'agenda : l'heure, le client, le titre, le mode, le statut ; elle ouvre le rendez-vous (ou les sessions d'une formation). */
+export function LigneRdv({ r, avecJour = false }: { r: ElementAgenda; avecJour?: boolean }) {
+  const { t } = useTranslation('consultant', { keyPrefix: 'agenda' })
   const { t: tc } = useTranslation()
   const { duree } = useTextesService()
   return (
     <li className="border-t border-border first:border-t-0">
-      <Lien to={ROUTES.espaceConsultant.rendezVous(r.id)} className="flex flex-wrap items-center gap-3 py-3 hover:bg-row-hover sm:flex-nowrap">
+      <Lien to={lienAgenda(r)} className="flex flex-wrap items-center gap-3 py-3 hover:bg-row-hover sm:flex-nowrap">
         <span className="flex w-[92px] flex-none flex-col">
           <b className="text-base text-foreground">{formaterDate(r.quand, 'heure')}</b>
           <span className="text-xs text-muted-foreground">{avecJour ? formaterDate(r.quand, 'jourMois') : duree(r.duree)}</span>
@@ -37,12 +38,12 @@ export function LigneRdv({ r, avecJour = false }: { r: RendezVous; avecJour?: bo
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-sm break-words text-foreground">{r.titre}</b>
           <span className="text-meta text-muted-foreground">
-            {r.clientNom} · {tc(`consultation.typesClient.${r.clientType}`)}
+            {r.session ? t('sessionPlaces', { n: r.session.prises, places: r.session.places }) : `${r.clientNom} · ${tc(`consultation.typesClient.${r.clientType}`)}`}
           </span>
         </span>
         <span className="flex flex-wrap items-center gap-1.5">
           <Badge variant="gray">{tc(`consultation.modesCourts.${r.mode}`)}</Badge>
-          <BadgeRendezVous statut={r.statut} />
+          {r.session ? <Badge variant="violet">{t('session')}</Badge> : <BadgeRendezVous statut={r.statut} />}
         </span>
       </Lien>
     </li>
@@ -70,6 +71,7 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
   const [choix, setChoix] = useState(() => souhaites[0] ?? AUTRE)
   const [autre, setAutre] = useState<string[]>([])
   const [montant, setMontant] = useState(() => (service?.tarif !== undefined && service.tarification !== 'devis' ? String(service.tarif) : ''))
+
   const [adresse, setAdresse] = useState(() => (d.mode === 'presentiel' ? (service?.adresse ?? moi.adresse ?? '') : ''))
   const [essai, setEssai] = useState(false)
   const [envoi, setEnvoi] = useState(false)
@@ -77,7 +79,8 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
   const prix = Number(montant.replace(/\s/g, ''))
   const erreurs = {
     creneau: !creneau ? t('erreurs.creneau') : undefined,
-    montant: !Number.isInteger(prix) || prix < 1000 ? t('erreurs.montant') : undefined,
+    // Une formation gratuite peut se faire gratuitement pour une équipe (0).
+    montant: !Number.isInteger(prix) || (prix < 1000 && !(service?.tarif === 0 && prix === 0)) ? t('erreurs.montant') : undefined,
     adresse: d.mode !== 'enLigne' && adresse.trim().length < 5 ? t('erreurs.adresse') : undefined,
   }
   const montrees: Partial<typeof erreurs> = essai ? erreurs : {}

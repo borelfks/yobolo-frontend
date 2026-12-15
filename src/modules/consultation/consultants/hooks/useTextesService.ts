@@ -19,6 +19,7 @@ export function useTextesService() {
     s.type === 'formation' ? tc(`consultation.formats.${s.format ?? 'formation'}`) : s.type === 'pack' ? tc('consultation.typesService.pack') : s.prestation ? tc(`consultation.prestationsService.${s.prestation}`) : tc('consultation.typesService.consultation')
   const prix = (s: Pick<ServiceConsultant, 'type' | 'tarif' | 'tarification'>) => {
     if (s.tarif === undefined || s.tarification === 'devis') return t('devis')
+    if (s.tarif === 0) return t('gratuite')
     const montant = fcfa(s.tarif)
     if (s.type === 'formation') return t('groupe', { prix: montant })
     if (s.type === 'pack') return t('pack', { prix: montant })

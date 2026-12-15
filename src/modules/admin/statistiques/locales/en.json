@@ -240,7 +240,6 @@
     "enCours_one": "{{count}} in progress",
     "enCours_other": "{{count}} in progress",
     "paye": "Paid by clients",
-    "part": "YIBOLO’s share (10%)",
     "services": "Published services",
     "note": "Average rating",
     "avis_one": "{{count}} review",
@@ -251,6 +250,10 @@
     "servicesType": "Services, by type",
     "servicesUnite": "services",
     "plusDemandes": "Most requested consultants",
-    "aucun": "No requests over the period"
+    "aucun": "No requests over the period",
+    "dontPart": "including {{montant}} for YIBOLO",
+    "formations": "Training places",
+    "inscriptions_one": "{{count}} registration",
+    "inscriptions_other": "{{count}} registrations"
   }
 }

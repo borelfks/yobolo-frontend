@@ -73,6 +73,8 @@ function Demande() {
   const [domaine, setDomaine] = useState(() => depart?.domaine ?? (c?.domaines.length === 1 ? c.domaines[0]! : ''))
   const [prestation, setPrestation] = useState<string>(depart?.type === 'formation' ? 'formation' : (depart?.prestation ?? ''))
   const [objet, setObjet] = useState(depart?.titre ?? '')
+  // Une formation pour son équipe : combien de participants.
+  const [participants, setParticipants] = useState('')
   const [besoin, setBesoin] = useState('')
   const [objectif, setObjectif] = useState('')
   const [resultats, setResultats] = useState<ResultatDemande[]>([])
@@ -108,8 +110,11 @@ function Demande() {
   const rendezVousCourt = !!duree && DUREES_RENDEZ_VOUS.includes(duree)
   const mission = !!duree && !rendezVousCourt
   const libres = creneauxLibres(dispo, rendezVous, 60, maintenant)
+  const formation = prestation === 'formation'
+  const maxParticipants = service?.type === 'formation' && service.participants ? service.participants : 500
+  const nbParticipants = Number(participants)
   const fautes: Record<string, boolean>[] = [
-    { domaine: !domaine, prestation: !prestation, objet: objet.trim().length < 5, besoin: besoin.trim().length < 30, objectif: !objectif },
+    { domaine: !domaine, prestation: !prestation, objet: objet.trim().length < 5, besoin: besoin.trim().length < 30, objectif: !objectif, participants: formation && (!Number.isInteger(nbParticipants) || nbParticipants < 1 || nbParticipants > maxParticipants) },
     { mode: !mode, duree: !duree, periode: mission && !periodeValide, creneaux: rendezVousCourt && creneaux.length === 0 && libres.length > 0 },
     {},
     { conditions: !accepte },
@@ -151,6 +156,7 @@ function Demande() {
         besoin: besoin.trim(),
         objectif: objectif as ObjectifDemande,
         resultats,
+        participants: formation ? nbParticipants : undefined,
         mode: mode as ModeIntervention,
         duree,
         budget: budget || undefined,
@@ -198,6 +204,7 @@ function Demande() {
     [t('domaine'), domaines.find((d) => d.id === domaine)?.nom ?? ''],
     [t('prestation'), prestation ? tc(`consultation.prestationsService.${prestation as PrestationDemande}`) : ''],
     ...(service ? [[t('service'), service.titre] as [string, string]] : []),
+    ...(formation ? [[t('participants'), participants] as [string, string]] : []),
     [t('objet'), objet],
     [t('besoin'), besoin],
     [t('objectif'), objectif ? tc(`consultation.objectifs.${objectif as ObjectifDemande}`) : ''],
@@ -234,6 +241,11 @@ function Demande() {
               <Champ id="d-service" label={t('service')} facultatif>
                 <ListeDeroulante id="d-service" valeur={serviceId} onChange={choisirService} options={[{ value: AUCUN, label: t('aucunService') }, ...c.services.map((s) => ({ value: s.id, label: s.titre }))]} grand />
               </Champ>
+              {formation && (
+                <Champ id="d-participants" label={t('participants')} requis aide={t('participantsAide', { max: maxParticipants })} erreur={erreur('participants') && t('erreurs.participants', { max: maxParticipants })}>
+                  <ChampTexte id="d-participants" type="number" inputMode="numeric" min={1} max={maxParticipants} placeholder={t('participantsExemple')} value={participants} onChange={(e) => setParticipants(e.target.value)} aria-invalid={!!erreur('participants') || undefined} className="sm:w-48" />
+                </Champ>
+              )}
               <Champ id="d-objet" label={t('objet')} requis erreur={erreur('objet')}>
                 <ChampTexte id="d-objet" maxLength={120} placeholder={t('objetExemple')} value={objet} onChange={(e) => setObjet(e.target.value)} aria-invalid={!!erreur('objet') || undefined} />
               </Champ>

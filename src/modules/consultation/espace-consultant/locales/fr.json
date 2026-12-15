@@ -54,7 +54,10 @@
       "terminer_other": "{{count}} missions prêtes à être terminées",
       "terminerTexte": "Tout est payé et validé : marquez-la terminée.",
       "attente_one": "{{count}} proposition attend la réponse du client",
-      "attente_other": "{{count}} propositions attendent la réponse du client"
+      "attente_other": "{{count}} propositions attendent la réponse du client",
+      "session": "Session en ligne aujourd’hui",
+      "sessionTexte": "« {{titre}} » à {{heure}} : vos participants vous attendent.",
+      "rejoindre": "Rejoindre"
     },
     "completude": {
       "texte": "Un profil complet inspire confiance à vos futurs clients.",
@@ -74,7 +77,7 @@
       "retirer": "Retirer mes gains"
     },
     "rdv": {
-      "titre": "Prochains rendez-vous",
+      "titre": "Prochains rendez-vous et sessions",
       "voir": "Voir l’agenda",
       "vide": "Aucun rendez-vous à venir."
     },
@@ -409,7 +412,8 @@
       "surSiteInfo": "Sur site : vous vous déplacez chez le client ; il donne son adresse quand il fait appel à vous.",
       "actif": "En ligne",
       "actifAide": "Le service paraît sur votre page publique ; désactivé, il est caché.",
-      "frais": "YIBOLO prélève 10 % sur chaque paiement : vous recevez {{net}}."
+      "frais": "YIBOLO prélève 10 % sur chaque paiement : vous recevez {{net}}.",
+      "gratuite": "Formation gratuite : les participants ne paient rien"
     },
     "annuler": "Annuler",
     "publier": {
@@ -621,7 +625,9 @@
       "formation": "Séminaire / Conférence",
       "pack": "Pack",
       "point": "Point d’étape d’une mission"
-    }
+    },
+    "session": "Session de formation",
+    "sessionPlaces": "{{n}} places prises sur {{places}}"
   },
   "rdv": {
     "agenda": "Agenda",
@@ -654,7 +660,11 @@
     "voir": "Voir",
     "entrer": "Entrer",
     "vide": "Aucun rendez-vous en ligne",
-    "videTexte": "Vos rendez-vous en ligne confirmés s’afficheront ici."
+    "videTexte": "Vos rendez-vous en ligne confirmés s’afficheront ici.",
+    "sessions_one": "Session de formation en ligne",
+    "sessions_other": "Sessions de formation en ligne ({{count}})",
+    "sessionPlaces_one": "{{count}} participant",
+    "sessionPlaces_other": "{{count}} participants"
   },
   "mission": {
     "pour": "Mission pour {{client}} · {{type}}",
@@ -909,14 +919,20 @@
       "demande": "Demande reçue : {{objet}}",
       "rdv": "Rendez-vous : {{titre}} ({{statut}})",
       "mission": "Mission : {{titre}} ({{statut}})",
-      "paiement": "Paiement de {{montant}} : {{libelle}}"
+      "paiement": "Paiement de {{montant}} : {{libelle}}",
+      "formation_one": "Inscription à « {{titre}} »",
+      "formation_other": "{{count}} places à « {{titre}} »"
     },
     "actions": {
       "planifier": "Planifier un rendez-vous",
       "message": "Envoyer un message",
       "historique": "Voir l’historique"
     },
-    "voirTout": "Voir tout"
+    "voirTout": "Voir tout",
+    "formations": "Formations",
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places",
+    "inscriptionAnnulee": "inscription annulée"
   },
   "revenus": {
     "titre": "Revenus & Paiements",
@@ -1065,7 +1081,7 @@
     "chiffres": {
       "titre": "Les chiffres de la formation",
       "aVenir": "Sessions à venir",
-      "inscrits": "Inscrits (à venir)",
+      "inscrits": "Places prises (à venir)",
       "remplissage": "{{pct}} % des places",
       "passees": "Sessions terminées",
       "revenus": "Revenus de la formation",
@@ -1079,8 +1095,8 @@
       "annulees": "Annulées ({{count}})"
     },
     "rejoindre": "Rejoindre la session",
-    "inscrits_one": "{{count}} inscrit",
-    "inscrits_other": "{{count}} inscrits",
+    "inscrits_one": "{{count}} place prise",
+    "inscrits_other": "{{count}} places prises",
     "annuler": "Annuler la session",
     "aucunInscrit": "Personne n’est encore inscrit à cette session.",
     "listeInscrits": "Les inscrits",
@@ -1095,7 +1111,7 @@
       "adresseExemple": "Ex. : Bastos, rue 1.750, Yaoundé",
       "places": "Nombre de places",
       "prix": "Prix d’une place (FCFA)",
-      "prixAide": "Ce que paie chaque participant. Les 10 % de YIBOLO sont retenus à l’encaissement.",
+      "prixAide": "Ce que paie chaque participant (0 : session gratuite). Les 10 % de YIBOLO sont retenus à l’encaissement.",
       "prixExemple": "Ex. : 35000",
       "annuler": "Annuler",
       "publier": "Publier la session",
@@ -1120,6 +1136,14 @@
       "confirmer": "Annuler la session",
       "faite_one": "Session annulée : {{count}} inscrit remboursé.",
       "faite_other": "Session annulée : {{count}} inscrits remboursés."
-    }
+    },
+    "fermer": "Fermer les inscriptions",
+    "rouvrir": "Rouvrir les inscriptions",
+    "fermees": "Inscriptions fermées : plus personne ne peut s’inscrire.",
+    "rouvertes": "Inscriptions rouvertes.",
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places",
+    "participants": "Participants : {{noms}}",
+    "gratuit": "Gratuit"
   }
 }

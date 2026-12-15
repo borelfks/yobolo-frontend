@@ -54,7 +54,7 @@ export function FenetreSession({ service, adresseParDefaut, onFermer }: { servic
   const { register, handleSubmit, watch, setValue, formState } = useForm({
     resolver: zodResolver(schema),
     mode: 'onTouched',
-    defaultValues: { jour: '', heure: '09:00', duree: String(service.duree ?? 240), mode: proposes[0] ?? 'enLigne', adresse: service.adresse ?? adresseParDefaut ?? '', places: String(service.participants ?? 20), prix: '' },
+    defaultValues: { jour: '', heure: '09:00', duree: String(service.duree ?? 240), mode: proposes[0] ?? 'enLigne', adresse: service.adresse ?? adresseParDefaut ?? '', places: String(service.participants ?? 20), prix: service.tarif === 0 ? '0' : '' },
   })
   const e = formState.errors
   const v = watch()

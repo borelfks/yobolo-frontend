@@ -8,7 +8,8 @@ import { useVisibles } from '@/data/hooks'
 import { MiniCalendrier, VueJour, VueMois, VueSemaine } from '@/modules/consultation/espace-consultant/components/agenda/VuesAgenda'
 import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
-import { genreDe, rdvDuJour, VUES_AGENDA, type VueAgenda } from '@/modules/consultation/espace-consultant/espaceAgenda'
+import { genreDe, lienAgenda, rdvDuJour, sessionsDansAgenda, VUES_AGENDA, type ElementAgenda, type VueAgenda } from '@/modules/consultation/espace-consultant/espaceAgenda'
+import { Badge } from '@/shared/shadcn/badge'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
 import { BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
@@ -60,15 +61,19 @@ function ContenuAgenda() {
   return <Planning rendezVous={rendezVous} />
 }
 
-function Planning({ rendezVous }: { rendezVous: RendezVous[] }) {
+function Planning({ rendezVous: rdvSeuls }: { rendezVous: RendezVous[] }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'agenda' })
   const moi = useMoiConsultant()!
   const services = useCollection('servicesConsultant').filter((s) => s.expertId === moi.id)
+  const sessions = useCollection('sessionsFormation').filter((s) => s.expertId === moi.id)
+  const inscriptions = useCollection('inscriptionsFormation')
   const dispo = useCollection('disponibilitesConsultant').find((d) => d.id === moi.id)
   const demandes = useCollection('demandesConsultation').filter((d) => d.expertId === moi.id)
   const avis = useVisibles('avisConsultants').filter((a) => a.expertId === moi.id)
   const [params, setParams] = useParametresRecherche()
   const [maintenant] = useState(() => new Date())
+  // Le planning montre aussi ses sessions de formation (le consultant les suit avec ses rendez-vous).
+  const rendezVous: ElementAgenda[] = [...rdvSeuls, ...sessionsDansAgenda(sessions, services, inscriptions, maintenant)]
   const aujourdhui = startOfDay(maintenant)
   const aVenir = rendezVous.filter((r) => occupe(r) && parseISO(r.quand) >= maintenant).sort((a, b) => a.quand.localeCompare(b.quand))
   // Le jour affiché : celui de l'adresse, sinon aujourd'hui s'il a des rendez-vous, sinon le jour du prochain.
@@ -81,7 +86,7 @@ function Planning({ rendezVous }: { rendezVous: RendezVous[] }) {
     setParams((p) => (p.set('jour', jourISO(j)), v === 'jour' ? p.delete('vue') : p.set('vue', v), p))
   }
   const pas = (sens: 1 | -1) => aller(vue === 'jour' ? addDays(jour, sens) : vue === 'semaine' ? addDays(jour, 7 * sens) : addMonths(jour, sens))
-  const genre = (r: RendezVous) => genreDe(r, services)
+  const genre = (r: ElementAgenda) => genreDe(r, services)
   const libelle =
     vue === 'jour'
       ? formaterDate(jour, 'jourCourt')
@@ -91,14 +96,14 @@ function Planning({ rendezVous }: { rendezVous: RendezVous[] }) {
 
   // Les chiffres de l'image : aujourd'hui, à venir, nouveaux clients (30 jours), satisfaction.
   const premiere = new Map<string, string>()
-  for (const x of [...rendezVous, ...demandes]) if (!premiere.has(x.clientCompteId) || x.le < premiere.get(x.clientCompteId)!) premiere.set(x.clientCompteId, x.le)
+  for (const x of [...rdvSeuls, ...demandes]) if (!premiere.has(x.clientCompteId) || x.le < premiere.get(x.clientCompteId)!) premiere.set(x.clientCompteId, x.le)
   const nouveaux = [...premiere.values()].filter((le) => parseISO(le) >= subDays(maintenant, 30)).length
   const note = avis.length ? Math.round((avis.reduce((n, a) => n + a.note, 0) / avis.length) * 10) / 10 : 0
   // Les rappels : le prochain rendez-vous, les rendez-vous à payer, les demandes à traiter, les disponibilités.
-  const aPayer = rendezVous.filter((r) => r.statut === 'aPayer').length
+  const aPayer = rdvSeuls.filter((r) => r.statut === 'aPayer').length
   const nouvelles = demandes.filter((d) => d.statut === 'envoyee').length
   const rappels = [
-    aVenir[0] && { id: 'prochain', icone: Clock, ton: 'vert' as const, titre: t('rappels.prochain', { quand: dateRelative(aVenir[0].quand) }), detail: aVenir[0].titre, vers: ROUTES.espaceConsultant.rendezVous(aVenir[0].id) },
+    aVenir[0] && { id: 'prochain', icone: Clock, ton: 'vert' as const, titre: t('rappels.prochain', { quand: dateRelative(aVenir[0].quand) }), detail: aVenir[0].titre, vers: lienAgenda(aVenir[0]) },
     aPayer > 0 && { id: 'payer', icone: Wallet, ton: 'ambre' as const, titre: t('rappels.aPayer', { count: aPayer }), detail: t('rappels.aPayerTexte'), vers: `${ROUTES.espaceConsultant.agenda('liste')}?statut=aPayer` },
     nouvelles > 0 && { id: 'demandes', icone: Inbox, ton: 'bleu' as const, titre: t('rappels.demandes', { count: nouvelles }), detail: t('rappels.demandesTexte'), vers: ROUTES.espaceConsultant.demandes },
     !dispo && { id: 'dispo', icone: CalendarDays, ton: 'orange' as const, titre: t('rappels.dispo'), detail: t('rappels.dispoTexte'), vers: ROUTES.espaceConsultant.disponibilites },
@@ -171,15 +176,15 @@ function Planning({ rendezVous }: { rendezVous: RendezVous[] }) {
               <ul className="flex flex-col">
                 {aVenir.slice(0, 3).map((r) => (
                   <li key={r.id} className="border-t border-border first:border-t-0">
-                    <Lien to={ROUTES.espaceConsultant.rendezVous(r.id)} className="flex items-start gap-3 py-2.5 no-underline hover:bg-row-hover">
+                    <Lien to={lienAgenda(r)} className="flex items-start gap-3 py-2.5 no-underline hover:bg-row-hover">
                       <span className="flex w-[52px] flex-none flex-col">
                         <b className="text-sm text-foreground">{formaterDate(r.quand, 'heure')}</b>
                         <span className="text-xs text-muted-foreground">{formaterDate(r.quand, 'jourMois')}</span>
                       </span>
                       <span className="flex min-w-0 flex-1 flex-col gap-1">
                         <b className="text-sm break-words text-foreground">{r.titre}</b>
-                        <span className="text-xs text-muted-foreground">{r.clientNom}</span>
-                        <BadgeRendezVous statut={r.statut} />
+                        <span className="text-xs text-muted-foreground">{r.session ? t('sessionPlaces', { n: r.session.prises, places: r.session.places }) : r.clientNom}</span>
+                        {r.session ? <Badge variant="violet" className="self-start">{t('session')}</Badge> : <BadgeRendezVous statut={r.statut} />}
                       </span>
                     </Lien>
                   </li>

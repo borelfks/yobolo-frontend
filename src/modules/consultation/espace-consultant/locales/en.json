@@ -54,7 +54,10 @@
       "terminer_other": "{{count}} assignments ready to finish",
       "terminerTexte": "Everything is paid and approved: mark it finished.",
       "attente_one": "{{count}} proposal awaiting the client’s reply",
-      "attente_other": "{{count}} proposals awaiting the client’s reply"
+      "attente_other": "{{count}} proposals awaiting the client’s reply",
+      "session": "Online session today",
+      "sessionTexte": "“{{titre}}” at {{heure}}: your participants are waiting for you.",
+      "rejoindre": "Join"
     },
     "completude": {
       "texte": "A complete profile builds trust with future clients.",
@@ -74,7 +77,7 @@
       "retirer": "Withdraw my earnings"
     },
     "rdv": {
-      "titre": "Next appointments",
+      "titre": "Upcoming appointments and sessions",
       "voir": "See the diary",
       "vide": "No upcoming appointments."
     },
@@ -409,7 +412,8 @@
       "surSiteInfo": "On site: you travel to the client; they give their address when they hire you.",
       "actif": "Online",
       "actifAide": "The service appears on your public page; switched off, it is hidden.",
-      "frais": "YIBOLO takes 10% of each payment: you receive {{net}}."
+      "frais": "YIBOLO takes 10% of each payment: you receive {{net}}.",
+      "gratuite": "Free training: participants pay nothing"
     },
     "annuler": "Cancel",
     "publier": {
@@ -621,7 +625,9 @@
       "formation": "Seminar / Conference",
       "pack": "Package",
       "point": "Assignment check-in"
-    }
+    },
+    "session": "Training session",
+    "sessionPlaces": "{{n}} places taken out of {{places}}"
   },
   "rdv": {
     "agenda": "Diary",
@@ -654,7 +660,11 @@
     "voir": "View",
     "entrer": "Enter",
     "vide": "No online appointments",
-    "videTexte": "Your confirmed online appointments will appear here."
+    "videTexte": "Your confirmed online appointments will appear here.",
+    "sessions_one": "Online training session",
+    "sessions_other": "Online training sessions ({{count}})",
+    "sessionPlaces_one": "{{count}} participant",
+    "sessionPlaces_other": "{{count}} participants"
   },
   "mission": {
     "pour": "Assignment for {{client}} · {{type}}",
@@ -909,14 +919,20 @@
       "demande": "Request received: {{objet}}",
       "rdv": "Appointment: {{titre}} ({{statut}})",
       "mission": "Assignment: {{titre}} ({{statut}})",
-      "paiement": "Payment of {{montant}}: {{libelle}}"
+      "paiement": "Payment of {{montant}}: {{libelle}}",
+      "formation_one": "Registration for “{{titre}}”",
+      "formation_other": "{{count}} places for “{{titre}}”"
     },
     "actions": {
       "planifier": "Schedule an appointment",
       "message": "Send a message",
       "historique": "See the history"
     },
-    "voirTout": "See all"
+    "voirTout": "See all",
+    "formations": "Training",
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places",
+    "inscriptionAnnulee": "registration cancelled"
   },
   "revenus": {
     "titre": "Earnings & Payments",
@@ -1065,7 +1081,7 @@
     "chiffres": {
       "titre": "Training figures",
       "aVenir": "Upcoming sessions",
-      "inscrits": "Registered (upcoming)",
+      "inscrits": "Places taken (upcoming)",
       "remplissage": "{{pct}}% of places",
       "passees": "Finished sessions",
       "revenus": "Training revenue",
@@ -1079,8 +1095,8 @@
       "annulees": "Cancelled ({{count}})"
     },
     "rejoindre": "Join the session",
-    "inscrits_one": "{{count}} registered",
-    "inscrits_other": "{{count}} registered",
+    "inscrits_one": "{{count}} place taken",
+    "inscrits_other": "{{count}} places taken",
     "annuler": "Cancel the session",
     "aucunInscrit": "Nobody has registered for this session yet.",
     "listeInscrits": "Registered participants",
@@ -1095,7 +1111,7 @@
       "adresseExemple": "E.g.: Bastos, rue 1.750, Yaoundé",
       "places": "Number of places",
       "prix": "Price per place (FCFA)",
-      "prixAide": "What each participant pays. YIBOLO’s 10% is deducted on payment.",
+      "prixAide": "What each participant pays (0: free session). YIBOLO’s 10% is deducted on payment.",
       "prixExemple": "E.g.: 35000",
       "annuler": "Cancel",
       "publier": "Publish the session",
@@ -1120,6 +1136,14 @@
       "confirmer": "Cancel the session",
       "faite_one": "Session cancelled: {{count}} participant refunded.",
       "faite_other": "Session cancelled: {{count}} participants refunded."
-    }
+    },
+    "fermer": "Close registration",
+    "rouvrir": "Reopen registration",
+    "fermees": "Registration closed: nobody else can register.",
+    "rouvertes": "Registration reopened.",
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places",
+    "participants": "Participants: {{noms}}",
+    "gratuit": "Free"
   }
 }
