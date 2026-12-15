@@ -24,7 +24,7 @@ export type OngletFiche = { to: string; label: string; fin?: boolean }
  * logo qui la chevauche, nom, sous-titre, badges et chiffres, boutons, puis
  * les onglets (dans l'adresse), soulignés en bleu.
  */
-export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, actions, onglets, rond = false, civilite }: { couverture?: string; logo?: string; logoAlt: string; nom: string; sousTitre: string; meta: ReactNode; actions?: ReactNode; onglets: OngletFiche[]; /** Une personne (consultant) : la photo ronde ; sans photo, sa silhouette selon sa civilité. */ rond?: boolean; civilite?: string }) {
+export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, actions, onglets = [], rond = false, civilite, entreprise = false }: { couverture?: string; logo?: string; logoAlt: string; nom: string; sousTitre: string; meta: ReactNode; actions?: ReactNode; /** Sans onglets (la page d'une entreprise) : pas de barre d'onglets. */ onglets?: OngletFiche[]; /** Une personne (consultant) : la photo ronde ; sans photo, sa silhouette selon sa civilité. */ rond?: boolean; civilite?: string; /** Une entreprise : sans logo, le pictogramme d'une entreprise. */ entreprise?: boolean }) {
   const { t } = useTranslation('schools')
   return (
     <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
@@ -32,20 +32,24 @@ export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, a
       {couverture ? <img src={couverture} alt="" className="h-[130px] w-full bg-border object-cover sm:h-[200px]" /> : <div aria-hidden className="h-[96px] w-full bg-primary-tint sm:h-[140px]" />}
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3 px-5">
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-2">
-          <LogoEcole src={logo} nom={nom} alt={logoAlt} genre={rond ? 'personne' : 'ecole'} civilite={civilite} className={cn('-mt-10 size-20 rounded-lg border-[3px] border-card text-2xl shadow-raised sm:-mt-14 sm:size-[104px]', rond && 'rounded-full')} />
+          <LogoEcole src={logo} nom={nom} alt={logoAlt} genre={rond ? 'personne' : entreprise ? 'entreprise' : 'ecole'} civilite={civilite} className={cn('-mt-10 size-20 rounded-lg border-[3px] border-card text-2xl shadow-raised sm:-mt-14 sm:size-[104px]', rond && 'rounded-full')} />
           <h1 className="text-titre-sm leading-[1.2] font-extrabold tracking-[-0.01em] text-foreground sm:text-titre-md">{nom}</h1>
           <p className="text-sm text-muted-foreground">{sousTitre}</p>
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-sm">{meta}</div>
         </div>
         {actions && <div className="flex flex-wrap gap-2 self-end">{actions}</div>}
       </div>
-      <nav aria-label={t('fiche.ongletsAria')} className="mt-3 flex gap-6 overflow-x-auto border-t border-border px-5 [scrollbar-width:none] sm:overflow-visible">
-        {onglets.map((o) => (
-          <LienActif key={o.to} to={o.to} end={o.fin} className={tabTriggerClasses}>
-            {o.label}
-          </LienActif>
-        ))}
-      </nav>
+      {onglets.length > 0 ? (
+        <nav aria-label={t('fiche.ongletsAria')} className="mt-3 flex gap-6 overflow-x-auto border-t border-border px-5 [scrollbar-width:none] sm:overflow-visible">
+          {onglets.map((o) => (
+            <LienActif key={o.to} to={o.to} end={o.fin} className={tabTriggerClasses}>
+              {o.label}
+            </LienActif>
+          ))}
+        </nav>
+      ) : (
+        <div aria-hidden className="h-5" />
+      )}
     </section>
   )
 }
@@ -175,7 +179,7 @@ export function SqueletteFiche() {
  * établissement voit sa fiche comme les visiteurs, sans les actions (favoris,
  * contacter, partager, donner un avis) ; il peut naviguer et répondre aux avis.
  */
-export function BandeauApercu() {
+export function BandeauApercu({ retour = ROUTES.pro.root }: { /** Où mène « Retour à mon espace » (une entreprise : son espace). */ retour?: string }) {
   const { t } = useTranslation('schools')
   const { account } = useSession()
   // L'équipe YIBOLO (administration) : la page telle que les visiteurs la voient.
@@ -184,7 +188,7 @@ export function BandeauApercu() {
     <Encadre ton="info" icone={Eye} className="rounded-md max-sm:mx-4">
       {t(admin ? 'fiche.apercuPublic.texteAdmin' : 'fiche.apercuPublic.texte')}{' '}
       {/* L'équipe revient à la fiche de l'administration d'où elle a ouvert l'aperçu. */}
-      <Lien to={admin ? loadSession('retour-admin', ROUTES.admin) : ROUTES.pro.root} className="font-bold whitespace-nowrap text-primary">
+      <Lien to={admin ? loadSession('retour-admin', ROUTES.admin) : retour} className="font-bold whitespace-nowrap text-primary">
         {t(admin ? 'fiche.apercuPublic.retourAdmin' : 'fiche.apercuPublic.retour')}
       </Lien>
     </Encadre>

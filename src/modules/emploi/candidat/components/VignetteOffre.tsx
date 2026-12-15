@@ -55,7 +55,10 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
               </Lien>
             </h3>
             <p className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 text-sm">
-              <span className="font-semibold text-foreground-soft">{o.entreprise.nom}</span>
+              {/* Le nom de l'entreprise mène à sa page (au-dessus du lien de la carte). */}
+              <Lien to={ROUTES.entrepriseEmploi(o.entreprise.id)} className="relative z-10 font-semibold text-foreground-soft no-underline hover:text-primary hover:underline">
+                {o.entreprise.nom}
+              </Lien>
               <BadgeCheck aria-hidden className="size-4 shrink-0 text-primary" />
               <span className="sr-only">{t('liste.entrepriseValidee')}</span>
               {/* Sur téléphone, les domaines ont leur ligne, sans le point. */}

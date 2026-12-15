@@ -87,6 +87,9 @@ export function AsideOffre({ offre: o, profil, autres, envoyee, ouverte, candida
           <span className="text-xs text-muted-foreground">{t('offre.entreprise.infos', { domaine: o.domainesEntreprise.join(', '), taille: tc(`emploi.tailles.${o.entreprise.taille}`), ville: o.entreprise.ville })}</span>
         </span>
         {o.entreprise.presentation && <p className="text-sm text-muted-foreground">{o.entreprise.presentation}</p>}
+        <Button asChild variant="secondary" size="md">
+          <Lien to={ROUTES.entrepriseEmploi(o.entrepriseId)}>{t('pageEntreprise.voirEntreprise')}</Lien>
+        </Button>
       </Carte>
       {autres.length > 0 && (
         <Carte className="gap-0 p-4">

@@ -12,7 +12,9 @@ import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { etatOffre, joursRestants } from '@/shared/utils/emploi'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
-import { parseISO } from 'date-fns'
+import { parseISO, subDays } from 'date-fns'
+import { BarreRepartition, CourbeVisites } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
+import { serieCandidatures } from '@/modules/emploi/espace-entreprise/entrepriseStatistiques'
 import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
 import { ApercuEntreprise } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
@@ -34,6 +36,7 @@ export function TableauEntreprise() {
 function Tableau() {
   const { t } = useTranslation('entreprise', { keyPrefix: 'tableau' })
   const { t: tc } = useTranslation()
+  const { t: tp } = useTranslation('pro', { keyPrefix: 'statistiques' })
   const { entreprise, offres, candidatures, domaine, aujourdhui, peutPublier } = useMonEntreprise()
   // La photo d'un candidat (son compte) ; sans photo, sa silhouette selon sa civilité.
   const comptes = useComptes()
@@ -46,6 +49,15 @@ function Tableau() {
   const nouvelles = candidatures.filter((c) => c.statut === 'nouvelle')
   const retenues = candidatures.filter((c) => c.statut === 'retenue')
   const titreOffre = (id: string) => offres.find((o) => o.id === id)?.titre ?? '—'
+  // Les candidatures des 30 derniers jours, jour par jour, et l'entonnoir : reçues, examinées (une décision prise), retenues.
+  const depuis = subDays(aujourdhui, 29)
+  const recues30 = candidatures.filter((c) => new Date(c.le).getTime() >= depuis.getTime())
+  const points = serieCandidatures(recues30, depuis, aujourdhui, false).points.map((p) => ({ date: formaterDate(p.le, 'jourMois'), vues: p.valeur }))
+  const etapesEntonnoir = [
+    { id: 'recues' as const, n: candidatures.length },
+    { id: 'examinees' as const, n: candidatures.length - nouvelles.length },
+    { id: 'retenues' as const, n: retenues.length },
+  ]
 
   const chiffres: Chiffre[] = [
     { nom: t('chiffres.enLigne'), valeur: num(enLigne.length), detail: bientot.length ? t('chiffres.bientot', { count: bientot.length }) : t('chiffres.aucuneBientot'), to: ROUTES.entreprise.offres },
@@ -100,6 +112,16 @@ function Tableau() {
           </div>
           <BandeauChiffres colonnes={4} colonnesMobile={2} chiffres={chiffres} />
         </CartePro>
+        <div className="grid gap-2 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <CartePro titre={t('courbe')}>
+            {recues30.length === 0 ? <p className="rounded-md bg-muted px-3.5 py-3 text-sm text-muted-foreground">{t('courbeVide')}</p> : <CourbeVisites points={points} enteteDate={tp('courbe.jour')} libelle={t('courbeLibelle')} />}
+          </CartePro>
+          <CartePro titre={t('entonnoir.titre')} description={t('entonnoir.texte')}>
+            {etapesEntonnoir.map((x) => (
+              <BarreRepartition key={x.id} nom={t(`entonnoir.${x.id}`)} valeur={num(x.n)} part={x.id === 'recues' ? undefined : tp('pourcent', { n: candidatures.length ? Math.round((x.n / candidatures.length) * 100) : 0 })} relatif={candidatures.length ? (x.n / candidatures.length) * 100 : 0} />
+            ))}
+          </CartePro>
+        </div>
         <CarteAFaire taches={taches} />
         <CartePro
           titre={t('dernieres.titre')}

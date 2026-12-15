@@ -419,12 +419,9 @@
       "autre": "Other"
     },
     "contrats": {
-      "CDI": "Permanent",
-      "CDD": "Fixed-term",
       "Stage": "Internship",
-      "Alternance": "Work-study",
       "Apprentissage": "Apprenticeship",
-      "Freelance": "Freelance"
+      "Emploi": "Job"
     },
     "contratDuree": "{{contrat}} · {{count}} months",
     "coutFormation": "{{montant}} for the programme",
@@ -499,7 +496,12 @@
     "verifie": "Verified profile",
     "salaireMois": "{{montant}} / month",
     "salaireEntre": "{{min}} – {{max}} / month",
-    "verifieLong": "Profile verified by YIBOLO"
+    "verifieLong": "Profile verified by YIBOLO",
+    "contratsPluriel": {
+      "Emploi": "Jobs",
+      "Stage": "Internships",
+      "Apprentissage": "Apprenticeships"
+    }
   },
   "siteWeb": {
     "titre": "You don’t have a website yet?",

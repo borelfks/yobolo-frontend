@@ -27,6 +27,7 @@ import { FONCTIONS_ENTREPRISE, TAILLES_ENTREPRISE } from '@/shared/utils/emploi'
 import { lireFichier, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { ROUTES } from '@/shared/utils/routes'
+import { Lien } from '@/shared/ui/Lien'
 import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/telephone'
 import { LogoEntreprise } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
@@ -64,6 +65,11 @@ function Profil() {
         miettes={[{ label: t('titre') }]}
         titre={t('titre')}
         sousTitre={t('sousTitre')}
+        actions={
+          <Button asChild variant="outline">
+            <Lien to={ROUTES.entrepriseEmploi(entreprise.id)}>{t('voirPagePublique')}</Lien>
+          </Button>
+        }
         onglets={[
           { label: t('onglets.infos'), to: ROUTES.entreprise.profil() },
           { label: t('onglets.coordonnees'), to: ROUTES.entreprise.profil('coordonnees') },

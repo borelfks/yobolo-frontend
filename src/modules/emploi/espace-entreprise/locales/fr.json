@@ -75,7 +75,17 @@
       "profil": "Mettre à jour le profil",
       "offres": "Gérer les offres"
     },
-    "ilYA": "{{offre}} · {{quand}}"
+    "ilYA": "{{offre}} · {{quand}}",
+    "courbe": "Candidatures reçues — 30 derniers jours",
+    "courbeLibelle": "Candidatures",
+    "courbeVide": "Aucune candidature reçue ces 30 derniers jours.",
+    "entonnoir": {
+      "titre": "Entonnoir de recrutement",
+      "texte": "Toutes vos candidatures, de leur réception à votre décision.",
+      "recues": "Candidatures reçues",
+      "examinees": "Dossiers examinés",
+      "retenues": "Candidats retenus"
+    }
   },
   "profil": {
     "titre": "Profil de l’entreprise",
@@ -145,7 +155,8 @@
     },
     "enregistre": "Le profil de l’entreprise est enregistré.",
     "annuler": "Annuler",
-    "enregistrer": "Enregistrer les modifications"
+    "enregistrer": "Enregistrer les modifications",
+    "voirPagePublique": "Voir ma page publique"
   },
   "offres": {
     "titre": "Gérer les offres d’emploi",
@@ -154,14 +165,14 @@
     "publier": "+ Publier une offre",
     "liste": "Offres d’emploi",
     "recherche": "Rechercher une offre…",
-    "contrat": "Contrat",
-    "tousContrats": "Contrat : Tous",
+    "contrat": "Type d’offre",
+    "tousContrats": "Type d’offre : Tous",
     "toutes": "Toutes ({{count}})",
     "enLigne": "En ligne ({{count}})",
     "fermees": "Fermées ({{count}})",
     "colonnes": {
       "offre": "Offre",
-      "contrat": "Contrat",
+      "contrat": "Type",
       "lieu": "Lieu",
       "candidatures": "Candidatures",
       "limite": "Date limite",
@@ -183,7 +194,8 @@
       "dupliquer": "Dupliquer",
       "fermer": "Fermer l’offre",
       "rouvrir": "Rouvrir l’offre",
-      "supprimer": "Supprimer"
+      "supprimer": "Supprimer",
+      "detail": "Voir le détail"
     },
     "fermee": "L’offre « {{offre}} » est fermée.",
     "rouverte": "L’offre « {{offre}} » est rouverte.",
@@ -205,7 +217,7 @@
     "intitule": "Intitulé du poste",
     "intituleExemple": "Ex. : Comptable confirmé",
     "postes": "Nombre de postes",
-    "contrat": "Type de contrat",
+    "contrat": "Type d’offre",
     "duree": "Durée (en mois)",
     "dureeExemple": "Ex. : 6",
     "mode": "Mode de travail",
@@ -311,7 +323,13 @@
     "cvFacultatifAide": "(facultatif pour un apprentissage)",
     "languesAideApprentissage": "Toutes les langues proposées par YIBOLO, langues nationales comprises.",
     "coutParAria": "Le coût porte sur",
-    "ans": "ans"
+    "ans": "ans",
+    "typeQuestion": "Quel type d’opportunité souhaitez-vous proposer ?",
+    "types": {
+      "Emploi": "Recrutement pour un poste au sein de l’entreprise.",
+      "Stage": "Expérience encadrée avec période de stage.",
+      "Apprentissage": "Formation pratique en entreprise, selon un contrat payant par l’apprenti."
+    }
   },
   "candidatures": {
     "titre": "Candidatures",
@@ -401,7 +419,7 @@
   },
   "talents": {
     "titre": "Talents",
-    "intro": "Trouvez les meilleurs talents pour vos besoins en emploi et stage.",
+    "intro": "Trouvez les meilleurs talents pour vos emplois, stages et apprentissages.",
     "fil": "Talents",
     "pilulesAria": "Disponibilité des talents",
     "tous": "Tous ({{n}})",
@@ -413,7 +431,7 @@
       "domaine": "Domaine",
       "niveau": "Niveau d’études",
       "experience": "Expérience",
-      "contrat": "Contrat",
+      "contrat": "Type d’offre",
       "region": "Région",
       "ville": "Ville"
     },
@@ -458,7 +476,7 @@
       "experience": "Expérience",
       "dernierPoste": "Dernier poste",
       "recherche": "Ce que recherche {{prenom}}",
-      "contrats": "Contrats",
+      "contrats": "Types d’offre",
       "disponibilite": "Disponibilité",
       "villes": "Villes souhaitées",
       "modes": "Mode de travail",
@@ -507,7 +525,9 @@
       "candidatures": "Candidatures reçues",
       "ecart": "{{n}} par rapport à la période précédente",
       "taux": "Taux de candidature",
-      "tauxAide": "candidatures pour 100 vues"
+      "tauxAide": "candidatures pour 100 vues",
+      "vuesPage": "Vues de votre page",
+      "vuesPageAide": "Par les candidats"
     },
     "courbe": "Évolution des vues de vos offres",
     "sources": {
@@ -538,5 +558,54 @@
   },
   "parametres": {
     "sousTitre": "Gérez votre compte, la sécurité, vos notifications et votre équipe."
+  },
+  "offre": {
+    "publiee": "Publiée le {{date}}",
+    "limite": "Date limite : {{date}}",
+    "modifier": "Modifier",
+    "fermer": "Fermer l’offre",
+    "rouvrir": "Rouvrir l’offre",
+    "plus": "Plus d’actions",
+    "postes_one": "{{count}} poste",
+    "postes_other": "{{count}} postes",
+    "voirCommeCandidat": "Voir l’offre telle qu’elle apparaît aux candidats",
+    "apercuTitre": "Aperçu de l’offre",
+    "apercuDescription": "L’offre telle que les candidats la lisent.",
+    "chiffres": {
+      "titre": "Chiffres de l’offre",
+      "vues": "Vues de l’offre",
+      "vuesDetail": "Par les candidats",
+      "recues": "Candidatures reçues",
+      "recuesDetail": "Depuis la publication",
+      "nouvelles": "Nouvelles candidatures",
+      "nouvellesDetail": "À examiner",
+      "retenues": "Candidats retenus",
+      "retenuesDetail_one": "{{count}} refusée",
+      "retenuesDetail_other": "{{count}} refusées"
+    },
+    "courbe": "Candidatures reçues depuis la publication",
+    "courbeLibelle": "Candidatures",
+    "repartition": {
+      "titre": "Répartition des candidatures",
+      "total_one": "Total : {{count}} candidature",
+      "total_other": "Total : {{count}} candidatures",
+      "nouvelle": "Nouvelles",
+      "retenue": "Retenues",
+      "refusee": "Refusées"
+    },
+    "competences": {
+      "titre": "Compétences les plus fréquentes chez les candidats",
+      "texte": "Calculées à partir de leurs profils professionnels.",
+      "n_one": "{{count}} candidat",
+      "n_other": "{{count}} candidats"
+    },
+    "vides": {
+      "candidatures": "Aucune candidature pour l’instant : la courbe apparaîtra avec la première.",
+      "repartition": "Aucune candidature à répartir pour l’instant."
+    },
+    "candidatures_one": "Candidature à cette offre ({{count}})",
+    "candidatures_other": "Candidatures à cette offre ({{count}})",
+    "parJour": "Cumul par jour",
+    "parSemaine": "Cumul par semaine"
   }
 }

@@ -419,12 +419,9 @@
       "autre": "Autre"
     },
     "contrats": {
-      "CDI": "CDI",
-      "CDD": "CDD",
       "Stage": "Stage",
-      "Alternance": "Alternance",
-      "Apprentissage": "Apprentissage",
-      "Freelance": "Freelance"
+      "Apprentissage": "Contrat d’apprentissage",
+      "Emploi": "Emploi"
     },
     "contratDuree": "{{contrat}} · {{count}} mois",
     "coutFormation": "{{montant}} la formation",
@@ -499,7 +496,12 @@
     "verifie": "Profil vérifié",
     "salaireMois": "{{montant}} / mois",
     "salaireEntre": "{{min}} – {{max}} / mois",
-    "verifieLong": "Profil vérifié par YIBOLO"
+    "verifieLong": "Profil vérifié par YIBOLO",
+    "contratsPluriel": {
+      "Emploi": "Emplois",
+      "Stage": "Stages",
+      "Apprentissage": "Contrats d’apprentissage"
+    }
   },
   "siteWeb": {
     "titre": "Vous n’avez pas encore de site web ?",

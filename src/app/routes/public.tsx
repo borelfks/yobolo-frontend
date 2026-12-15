@@ -29,7 +29,7 @@ import {
   MesParametres,
   MonProfil,
   NotFound,
-  OffreEmploi,
+  OffreEmploi, EntrepriseEmploi,
   OffresEmploi,
   PermisDetail,
   ProfilProfessionnel,
@@ -101,6 +101,8 @@ export const routesPubliques = cadre.addChildren([
   page(P.mesConsultationsDetail, MesConsultations, CLIENTS),
   page(ROUTES.emploi, OffresEmploi),
   page(P.offre, OffreEmploi),
+  // La page d'une entreprise ; l'entreprise y voit l'aperçu de la sienne (« Voir ma page publique »).
+  page(P.entrepriseEmploi, EntrepriseEmploi, ['entreprise']),
   page(P.candidatures, MesCandidatures),
   // « Mes publications » : une page du compte (espace personnel), comme avant ; aussi dans l'espace consultant.
   page(P.mesPublications, MesPublications, ['consultant']),

@@ -10,11 +10,16 @@ import { num } from '@/shared/utils/format'
 
 export type PointCourbe = { date: string; vues: number }
 
-/** La courbe des visites (une aire bleue), et son tableau des données à afficher sur demande. */
-export function CourbeVisites({ points, enteteDate }: { points: PointCourbe[]; enteteDate: string }) {
+/**
+ * La courbe des visites (une aire bleue), et son tableau des données à afficher
+ * sur demande. `libelle` : ce que compte la courbe, s'il ne s'agit pas de vues
+ * (candidatures reçues d'une entreprise).
+ */
+export function CourbeVisites({ points, enteteDate, libelle }: { points: PointCourbe[]; enteteDate: string; libelle?: string }) {
   const { t } = useTranslation('pro', { keyPrefix: 'statistiques.courbe' })
   const [tableau, setTableau] = useState(false)
-  const config = { vues: { label: t('vues'), color: 'var(--color-chart-1)' } } satisfies ChartConfig
+  const nom = libelle ?? t('vues')
+  const config = { vues: { label: nom, color: 'var(--color-chart-1)' } } satisfies ChartConfig
   return (
     <>
       <ChartContainer config={config} className="aspect-auto h-60 w-full">
@@ -35,7 +40,7 @@ export function CourbeVisites({ points, enteteDate }: { points: PointCourbe[]; e
             <TableHeader>
               <TableRow>
                 <TableHead>{enteteDate}</TableHead>
-                <TableHead className="text-right">{t('vues')}</TableHead>
+                <TableHead className="text-right">{nom}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Eye, UserCheck } from 'lucide-react'
 import { isSameDay, subDays } from 'date-fns'
-import { useStatistiques } from '@/data/hooks'
+import { useEvenements, useStatistiques } from '@/data/hooks'
 import { BarreRepartition, CourbeVisites, LigneClassement } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 import { BandeauChiffres, CartePro, EntetePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
@@ -62,6 +62,8 @@ function Chiffres() {
   const avant = subDays(maintenant, 2 * jours).getTime()
   const recues = candidatures.filter((c) => new Date(c.le).getTime() >= debut)
   const precedentes = candidatures.filter((c) => new Date(c.le).getTime() >= avant && new Date(c.le).getTime() < debut)
+  // Les vues de la page de l'entreprise (mesurées, celles des personnes) sur la période.
+  const vuesPage = useEvenements(entreprise?.id ?? '').filter((e) => e.type === 'vueEntreprise' && new Date(e.le).getTime() >= debut).length
   const taux = stats.vues.valeur ? Math.round((recues.length / stats.vues.valeur) * 1000) / 10 : 0
   const tendance = (x: number | null): Pick<Chiffre, 'detail' | 'ton'> => (x === null ? { detail: tp('kpis.sansComparaison') } : { detail: tp(x >= 0 ? 'kpis.hausse' : 'kpis.baisse', { n: Math.abs(x) }), ton: x >= 0 ? 'hausse' : 'baisse' })
   const ecart = recues.length - precedentes.length
@@ -96,9 +98,11 @@ function Chiffres() {
           ))}
         </ToggleGroup>
         <BandeauChiffres
-          colonnes={3}
+          colonnes={4}
+          colonnesMobile={2}
           chiffres={[
             { nom: t('kpis.vues'), valeur: num(stats.vues.valeur), ...tendance(stats.vues.tendance) },
+            { nom: t('kpis.vuesPage'), valeur: num(vuesPage), detail: t('kpis.vuesPageAide') },
             { nom: t('kpis.candidatures'), valeur: num(recues.length), detail: t('kpis.ecart', { n: `${ecart >= 0 ? '+' : '−'}${Math.abs(ecart)}` }), ton: ecart >= 0 ? 'hausse' : 'baisse' },
             { nom: t('kpis.taux'), valeur: tp('pourcent', { n: num(taux) }), detail: t('kpis.tauxAide') },
           ]}

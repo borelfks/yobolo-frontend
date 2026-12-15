@@ -8,6 +8,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { formaterDate } from '@/shared/utils/dates'
 import { cvFacultatif, estApprentissage, joursRestants, piecesDemandees, TON_ETAT_OFFRE, type PieceDemandee } from '@/shared/utils/emploi'
 import { num } from '@/shared/utils/format'
+import { Lien } from '@/shared/ui/Lien'
 
 /*
  * L'affichage d'une offre d'emploi, commun au site (page de l'offre) et à
@@ -167,14 +168,20 @@ export function ProfilOffre({ offre: o }: { offre: OffreResumee }) {
  * le poste, le contrat, le mode, la date limite et les faits ; `children` :
  * ce qui suit selon qui lit (encadrés, « Postuler maintenant »…).
  */
-export function EnTeteOffre({ offre: o, children }: { offre: OffreResumee; children?: ReactNode }) {
+export function EnTeteOffre({ offre: o, lienEntreprise, children }: { offre: OffreResumee; /** Sur le site : la page de l'entreprise, ouverte par son logo et son nom. */ lienEntreprise?: string; children?: ReactNode }) {
   const { t: tc } = useTranslation()
   const { lieu } = useLibellesEmploi()
   const infos = [o.domainesNoms.join(', '), lieu(o.entreprise)].filter(Boolean).join(' · ')
   return (
     <section className="flex flex-col gap-3 overflow-hidden border-y border-border bg-card px-5 pt-[18px] pb-5 sm:rounded-lg sm:border">
       {o.entreprise.banniere && <img src={o.entreprise.banniere} alt="" className="-mx-5 -mt-[18px] mb-1 block h-28 w-[calc(100%+2.5rem)] max-w-none object-cover sm:h-40" />}
-      <EtablissementDeFormation e={o.entreprise} infos={infos} />
+      {lienEntreprise ? (
+        <Lien to={lienEntreprise} className="self-start no-underline hover:[&_b]:text-primary hover:[&_b]:underline">
+          <EtablissementDeFormation e={o.entreprise} infos={infos} entreprise />
+        </Lien>
+      ) : (
+        <EtablissementDeFormation e={o.entreprise} infos={infos} entreprise />
+      )}
       <h1 className="text-2xl leading-[1.2] font-extrabold tracking-[-0.01em] text-foreground sm:text-titre">{o.titre}</h1>
       <div className="flex flex-wrap gap-1.5">
         <Badge variant="blue">{tc(`emploi.contrats.${o.contrat}`)}</Badge>

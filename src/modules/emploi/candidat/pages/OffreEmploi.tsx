@@ -69,7 +69,7 @@ function FicheOffre({ offre: o, autres }: { offre: OffreResumee; autres: OffreRe
     <>
       <Ariane items={[{ label: t('liste.ariane'), to: ROUTES.emploi }, { label: t('liste.arianeOffres'), to: ROUTES.emploi }, { label: o.titre }]} />
       <GrilleFiche aside={<AsideOffre offre={o} profil={profil} autres={autres} envoyee={!!envoi} ouverte={ouverte} candidat={candidat} correspondance={personne} onPostuler={() => setPostuler(true)} />}>
-        <EnTeteOffre offre={o}>
+        <EnTeteOffre offre={o} lienEntreprise={ROUTES.entrepriseEmploi(o.entrepriseId)}>
           {envoi && (
             <Encadre ton="succes" icone={CircleCheck}>
               <b className="block">{t('offre.envoyee.titre', { date: formaterDate(envoi.le, 'moyenne') })}</b>

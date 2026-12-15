@@ -46,6 +46,8 @@ export const ROUTES = {
   emploi: '/emploi',
   /** La fiche d'une offre d'emploi, avec son onglet (« profil » : Profil recherché). */
   offre: (id: string, tab?: string) => withTab(`/emploi/offres/${encodeURIComponent(id)}`, tab),
+  /** La page publique d'une entreprise : ce qu'elle est et ses offres en cours (images du client, 2026-12-15). */
+  entrepriseEmploi: (id: string) => `/emploi/entreprises/${encodeURIComponent(id)}`,
   /** Les candidatures envoyées par une personne (menu du compte). */
   candidatures: '/candidatures',
   mesPublications: '/mes-publications',
@@ -131,6 +133,8 @@ export const ROUTES = {
     profil: (tab?: string) => withTab('/pro/entreprise/profil', tab),
     offres: '/pro/entreprise/offres',
     nouvelleOffre: '/pro/entreprise/offres/nouvelle',
+    /** La page d'une offre dans l'espace entreprise : actions, statistiques et candidatures de l'offre. */
+    offre: (id: string) => `/pro/entreprise/offres/${encodeURIComponent(id)}`,
     modifierOffre: (id: string) => `/pro/entreprise/offres/${encodeURIComponent(id)}/modifier`,
     /** Les candidatures, filtrées sur une offre si `offre` est donnée. */
     candidatures: (offre?: string) => (offre ? `/pro/entreprise/candidatures?offre=${encodeURIComponent(offre)}` : '/pro/entreprise/candidatures'),
@@ -196,6 +200,7 @@ export const ROUTE_PATTERNS = {
   profil: 'profil',
   creerEspace: 'creer-un-espace/{-$type}',
   offre: 'emploi/offres/$id/{-$tab}',
+  entrepriseEmploi: 'emploi/entreprises/$id',
   candidatures: 'candidatures',
   mesPublications: 'mes-publications',
   profilPro: 'profil-professionnel/{-$tab}',
@@ -232,6 +237,7 @@ export const ROUTE_PATTERNS = {
     profil: 'profil/{-$tab}',
     offres: 'offres',
     nouvelleOffre: 'offres/nouvelle',
+    offre: 'offres/$id',
     modifierOffre: 'offres/$id/modifier',
     candidatures: 'candidatures',
     talents: 'talents',

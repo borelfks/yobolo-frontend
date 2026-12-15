@@ -1,4 +1,5 @@
 import { differenceInCalendarDays, parseISO } from 'date-fns'
+import { BriefcaseBusiness, GraduationCap, Handshake, type LucideIcon } from 'lucide-react'
 import type { DisponibiliteEmploi, FinancementApprentissage, ExperienceDemandee, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutCandidature, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat } from '@/shared/types'
 
 /*
@@ -9,9 +10,12 @@ import type { DisponibiliteEmploi, FinancementApprentissage, ExperienceDemandee,
 
 export const TAILLES_ENTREPRISE: readonly TailleEntreprise[] = ['1-10', '11-50', '51-200', '201-500', '500+']
 export const FONCTIONS_ENTREPRISE = ['directeurGeneral', 'gerant', 'responsableRH', 'chargeRecrutement', 'assistant', 'autre'] as const
-export const CONTRATS: readonly TypeContrat[] = ['CDI', 'CDD', 'Stage', 'Alternance', 'Apprentissage', 'Freelance']
-/** Les contrats qui ont une durée (en mois). */
-export const CONTRATS_A_DUREE: readonly TypeContrat[] = ['CDD', 'Stage', 'Alternance', 'Apprentissage']
+/** Les types d'offre, dans l'ordre des images du client : Emploi, Stage, Contrat d'apprentissage (plus de CDI, CDD, alternance ni freelance, demande du 2026-12-15). */
+export const CONTRATS: readonly TypeContrat[] = ['Emploi', 'Stage', 'Apprentissage']
+/** L'icône d'un type d'offre (images du client) : une mallette, un mortier, une poignée de main. */
+export const ICONE_CONTRAT: Record<TypeContrat, LucideIcon> = { Emploi: BriefcaseBusiness, Stage: GraduationCap, Apprentissage: Handshake }
+/** Les types d'offre qui ont une durée (en mois). */
+export const CONTRATS_A_DUREE: readonly TypeContrat[] = ['Stage', 'Apprentissage']
 /** Un apprentissage : un métier appris dans l'entreprise, souvent payé par l'apprenti ; coût, places, début, ce qu'on apprend et obtient (demande du 2026-12-05). */
 export const estApprentissage = (o: Pick<Offre, 'contrat'>) => o.contrat === 'Apprentissage'
 export const FINANCEMENTS: readonly FinancementApprentissage[] = ['payant', 'gratuit']

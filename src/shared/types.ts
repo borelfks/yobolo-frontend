@@ -488,9 +488,9 @@ export type ProvenanceVisite = 'annuaire' | 'recherche' | 'favoris' | 'accueil' 
 export type Evenement = {
   id: string
   etablissementId: string
-  type: 'vue' | 'vueFormation' | 'telechargement' | 'vueOffre' | 'vueConsultant'
+  type: 'vue' | 'vueFormation' | 'telechargement' | 'vueOffre' | 'vueConsultant' | 'vueEntreprise'
   formationId?: string
-  /** Une vue d'offre d'emploi : `etablissementId` porte alors l'identifiant de l'entreprise ; une vue de la page d'un consultant (`vueConsultant`) : celui du consultant. */
+  /** Une vue d'offre d'emploi : `etablissementId` porte alors l'identifiant de l'entreprise ; une vue de la page d'un consultant (`vueConsultant`) : celui du consultant ; une vue de la page d'une entreprise (`vueEntreprise`) : celui de l'entreprise. */
   offreId?: string
   documentId?: string
   provenance?: ProvenanceVisite
@@ -1164,7 +1164,8 @@ export type Entreprise = {
   le: string
 }
 
-export type TypeContrat = 'CDI' | 'CDD' | 'Stage' | 'Alternance' | 'Apprentissage' | 'Freelance'
+/** Les trois types d'offre de YIBOLO (images du client, demande du 2026-12-15) : un emploi, un stage, un contrat d'apprentissage. */
+export type TypeContrat = 'Emploi' | 'Stage' | 'Apprentissage'
 /** Ce que coûte un apprentissage à l'apprenti : il paie, ou c'est gratuit (pas de rémunération, demande du 2026-12-05). */
 export type FinancementApprentissage = 'payant' | 'gratuit'
 export type ModeTravail = 'site' | 'hybride' | 'teletravail'
@@ -1181,7 +1182,7 @@ export type Offre = {
   /** Postes ouverts (places, pour un apprentissage). */
   postes: number
   contrat: TypeContrat
-  /** Durée d'un CDD, d'un stage, d'une alternance ou d'un apprentissage, en mois. */
+  /** Durée d'un stage ou d'un apprentissage, en mois. */
   dureeMois?: number
   mode: ModeTravail
   region: string
@@ -1250,7 +1251,7 @@ export type DiplomePro = {
   fichierNom?: string
 }
 
-/** Une expérience : emploi, stage, alternance ou mission. Dates au format AAAA-MM. */
+/** Une expérience : emploi, stage ou apprentissage. Dates au format AAAA-MM. */
 export type ExperiencePro = {
   id: string
   poste: string

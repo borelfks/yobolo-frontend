@@ -1,17 +1,14 @@
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import { Pencil } from 'lucide-react'
 import { parseISO } from 'date-fns'
-import { data } from '@/data'
 import { useNomsDomaines } from '@/data/hooks'
 import { EntetePro, MenuPlus, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
@@ -24,6 +21,8 @@ import { ROUTES } from '@/shared/utils/routes'
 import { BadgeEtatOffre } from '@/shared/blocs/BadgesEmploi'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
+import { useActionsOffre } from '@/modules/emploi/espace-entreprise/hooks/useActionsOffre'
+import { ConfirmerSuppressionOffre } from '@/modules/emploi/espace-entreprise/components/ConfirmerSuppressionOffre'
 
 type Filtre = 'toutes' | 'enLigne' | 'fermees'
 type Ligne = Offre & { etat: EtatOffre; recues: number; nouvelles: number }
@@ -52,6 +51,7 @@ function Offres() {
   const [filtre, setFiltre] = useState<Filtre>('toutes')
   const [aSupprimer, setASupprimer] = useState<Ligne | null>(null)
   const { contrat: libelleContrat } = useLibellesEmploi()
+  const { basculer, supprimer } = useActionsOffre()
   if (!entreprise) return <MessagePage type="404" />
 
   const lignes: Ligne[] = offres.map((o) => {
@@ -61,25 +61,6 @@ function Offres() {
   const duContrat = lignes.filter((l) => contrat === 'tous' || l.contrat === contrat)
   const nombre = { toutes: duContrat.length, enLigne: duContrat.filter((l) => l.etat !== 'fermee').length, fermees: duContrat.filter((l) => l.etat === 'fermee').length }
   const visibles = duContrat.filter((l) => filtre === 'toutes' || (filtre === 'fermees') === (l.etat === 'fermee'))
-
-  const essayer = async (faire: () => Promise<unknown>, message: string) => {
-    try {
-      await faire()
-      toast.success(message)
-    } catch (e) {
-      console.error(e)
-      toast.error(tc('errors.save'))
-    }
-  }
-  const basculer = (o: Ligne) => {
-    if (o.fermee && etatOffre({ ...o, fermee: false }, aujourdhui) === 'fermee') return void toast.warning(t('rouvrirDateLimite'))
-    void essayer(() => data.update('offres', o.id, { fermee: !o.fermee }), o.fermee ? t('rouverte', { offre: o.titre }) : t('fermee', { offre: o.titre }))
-  }
-  const supprimer = (o: Ligne) =>
-    essayer(async () => {
-      for (const c of candidatures.filter((c) => c.offreId === o.id)) await data.remove('candidatures', c.id)
-      await data.remove('offres', o.id)
-    }, t('supprimee', { offre: o.titre }))
 
   return (
     <div className="flex flex-col gap-2">
@@ -118,7 +99,9 @@ function Offres() {
             largeur: 'minmax(0, 2.2fr)',
             cellule: (o) => (
               <span className="flex min-w-0 flex-col gap-0.5">
-                <b className="text-ui text-foreground">{o.titre}</b>
+                <Lien to={ROUTES.entreprise.offre(o.id)} className="text-ui font-bold text-foreground no-underline hover:text-primary hover:underline">
+                  {o.titre}
+                </Lien>
                 <span className="text-meta text-muted-foreground">
                   {[noms(o.domaines).join(', '), t('publiee', { date: formaterDate(parseISO(o.le), 'abregee') }), t('postes', { count: o.postes })].filter(Boolean).join(' · ')}
                 </span>
@@ -151,6 +134,7 @@ function Offres() {
             <MenuPlus
               label={t('plus', { offre: o.titre })}
               actions={[
+                { label: t('actions.detail'), onSelect: () => void navigate({ href: ROUTES.entreprise.offre(o.id) }) },
                 { label: t('actions.candidatures'), onSelect: () => void navigate({ href: ROUTES.entreprise.candidatures(o.id) }) },
                 { label: t('actions.dupliquer'), onSelect: () => void navigate({ href: `${ROUTES.entreprise.nouvelleOffre}?copie=${encodeURIComponent(o.id)}` }), masque: !peutPublier },
                 { label: o.fermee ? t('actions.rouvrir') : t('actions.fermer'), onSelect: () => basculer(o), masque: !o.fermee && o.etat === 'fermee' },
@@ -161,26 +145,7 @@ function Offres() {
         )}
         vide={{ titre: t('videTitre'), texte: lignes.length ? t('videRecherche') : t('videTexte') }}
       />
-      <AlertDialog open={!!aSupprimer} onOpenChange={(o) => !o && setASupprimer(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('confirmer.titre')}</AlertDialogTitle>
-            <AlertDialogDescription>{aSupprimer && t('confirmer.texte', { offre: aSupprimer.titre, count: aSupprimer.recues })}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('confirmer.annuler')}</AlertDialogCancel>
-            <AlertDialogAction
-              className="bg-destructive hover:bg-destructive-hover"
-              onClick={() => {
-                if (aSupprimer) void supprimer(aSupprimer)
-                setASupprimer(null)
-              }}
-            >
-              {t('confirmer.supprimer')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmerSuppressionOffre offre={aSupprimer} recues={aSupprimer?.recues ?? 0} onFermer={() => setASupprimer(null)} onSupprimer={(o) => void supprimer(o)} />
     </div>
   )
 }

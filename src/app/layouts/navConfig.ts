@@ -81,15 +81,8 @@ export const proNavCentre: ProNavItem[] = proNav.map((i) =>
 export const entrepriseNav: ProNavItem[] = [
   { labelKey: 'entreprise.nav.dashboard', to: ROUTES.entreprise.root, icon: LayoutDashboard, end: true },
   { labelKey: 'entreprise.nav.profilEntreprise', to: ROUTES.entreprise.profil(), icon: Building2 },
-  {
-    labelKey: 'entreprise.nav.offres',
-    to: ROUTES.entreprise.offres,
-    icon: Briefcase,
-    children: [
-      { labelKey: 'entreprise.nav.gererOffres', to: ROUTES.entreprise.offres },
-      { labelKey: 'entreprise.nav.publierOffre', to: ROUTES.entreprise.nouvelleOffre },
-    ],
-  },
+  // Sans sous-rubriques : « Gérer les offres » doublait la rubrique, « Publier une offre » le bouton de la liste (demande du 2026-12-15).
+  { labelKey: 'entreprise.nav.offres', to: ROUTES.entreprise.offres, icon: Briefcase },
   { labelKey: 'entreprise.nav.candidatures', to: ROUTES.entreprise.candidatures(), icon: UserCheck },
   { labelKey: 'entreprise.nav.talents', to: ROUTES.entreprise.talents, icon: Users },
   { labelKey: 'entreprise.nav.statistiques', to: ROUTES.entreprise.statistiques, icon: ChartColumn },

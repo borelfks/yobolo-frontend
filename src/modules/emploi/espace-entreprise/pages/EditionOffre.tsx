@@ -17,12 +17,13 @@ import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
+import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import type { ExperienceDemandee, FinancementApprentissage, Lieu, ModeTravail, NiveauEtudes, Offre, PermisCode, TypeContrat } from '@/shared/types'
 import { jourISO } from '@/shared/utils/dates'
-import { CONTRATS, CONTRATS_A_DUREE, EXPERIENCES, FINANCEMENTS, LANGUES_OFFICIELLES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import { CONTRATS, CONTRATS_A_DUREE, ICONE_CONTRAT, EXPERIENCES, FINANCEMENTS, LANGUES_OFFICIELLES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { ROUTES } from '@/shared/utils/routes'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
@@ -128,7 +129,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
       // Par défaut, le premier domaine de l'entreprise ; elle en choisit d'autres parmi tous ceux de YIBOLO.
       domaines: modele?.domaines ?? domainesEntreprise.slice(0, 1),
       postes: String(modele?.postes ?? 1),
-      contrat: modele?.contrat ?? 'CDI',
+      contrat: modele?.contrat ?? 'Emploi',
       dureeMois: modele?.dureeMois ? String(modele.dureeMois) : '',
       mode: modele?.mode ?? 'site',
       region: lieu.region ?? '',
@@ -232,6 +233,25 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
         sousTitre={t('sousTitre')}
       />
       <form noValidate onSubmit={(ev) => void enregistrer(ev)} className="flex flex-col gap-2">
+        {/* Le type d'offre d'abord, en cartes, comme sur les images du client : Emploi, Stage, Contrat d'apprentissage. */}
+        <CartePro titre={t('typeQuestion')}>
+          <RadioGroup value={contrat} onValueChange={(v) => setValue('contrat', v as TypeContrat, { shouldValidate: valider })} aria-label={t('contrat')} className="grid gap-3 lg:grid-cols-3">
+            {CONTRATS.map((c) => {
+              const Icone = ICONE_CONTRAT[c]
+              return (
+                <RadioGroupCard key={c} value={c} className="items-start lg:flex-col lg:gap-2.5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-secondary text-muted-foreground group-data-[state=checked]:bg-primary group-data-[state=checked]:text-primary-foreground">
+                    <Icone className="size-[22px]" aria-hidden />
+                  </span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+                    <b className="text-base">{tc(`emploi.contrats.${c}`)}</b>
+                    <span className="text-meta text-muted-foreground">{t(`types.${c}`)}</span>
+                  </span>
+                </RadioGroupCard>
+              )
+            })}
+          </RadioGroup>
+        </CartePro>
         <CartePro titre={t('poste')}>
           <div className="grid items-start gap-3.5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <Champ id="o-titre" label={t('intitule')} requis erreur={e.titre?.message}>
@@ -243,9 +263,6 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
           </div>
           <Champ id="o-domaines" label={t('domaine')} requis aide={e.domaines ? undefined : t('domaineAide')} erreur={e.domaines?.message} className="lg:max-w-[50%]">
             <ListeMultiple id="o-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
-          </Champ>
-          <Champ id="o-contrat" label={t('contrat')} requis className="lg:max-w-[50%]">
-            <ListeDeroulante id="o-contrat" valeur={contrat} onChange={(v) => v && setValue('contrat', v, { shouldValidate: valider })} options={CONTRATS.map((c) => ({ value: c, label: tc(`emploi.contrats.${c}`) }))} />
           </Champ>
           {CONTRATS_A_DUREE.includes(contrat) && (
             <Champ id="o-duree" label={t('duree')} requis erreur={e.dureeMois?.message} className="max-w-[240px]">

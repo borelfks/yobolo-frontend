@@ -759,7 +759,7 @@
       "recues_other": "{{count}} ({{nouvelles}} new)",
       "colonnes": {
         "offre": "Offer",
-        "contrat": "Contract",
+        "contrat": "Type",
         "lieu": "Location",
         "candidatures": "Applications",
         "limite": "Deadline",
@@ -797,7 +797,7 @@
     "metier": "Positions sought",
     "niveau": "Education level",
     "experience": "Experience",
-    "contrats": "Contracts sought",
+    "contrats": "Offer types sought",
     "villes": "Preferred cities",
     "diplomes": "Diplomas / certifications",
     "experiences": "Experience",

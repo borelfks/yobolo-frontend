@@ -75,7 +75,17 @@
       "profil": "Update the profile",
       "offres": "Manage offers"
     },
-    "ilYA": "{{offre}} · {{quand}}"
+    "ilYA": "{{offre}} · {{quand}}",
+    "courbe": "Applications received — last 30 days",
+    "courbeLibelle": "Applications",
+    "courbeVide": "No applications received in the last 30 days.",
+    "entonnoir": {
+      "titre": "Recruitment funnel",
+      "texte": "All your applications, from receipt to your decision.",
+      "recues": "Applications received",
+      "examinees": "Applications reviewed",
+      "retenues": "Shortlisted candidates"
+    }
   },
   "profil": {
     "titre": "Company profile",
@@ -145,7 +155,8 @@
     },
     "enregistre": "The company profile has been saved.",
     "annuler": "Cancel",
-    "enregistrer": "Save changes"
+    "enregistrer": "Save changes",
+    "voirPagePublique": "View my public page"
   },
   "offres": {
     "titre": "Manage job offers",
@@ -154,14 +165,14 @@
     "publier": "+ Post an offer",
     "liste": "Job offers",
     "recherche": "Search an offer…",
-    "contrat": "Contract",
-    "tousContrats": "Contract: All",
+    "contrat": "Offer type",
+    "tousContrats": "Offer type: All",
     "toutes": "All ({{count}})",
     "enLigne": "Online ({{count}})",
     "fermees": "Closed ({{count}})",
     "colonnes": {
       "offre": "Offer",
-      "contrat": "Contract",
+      "contrat": "Type",
       "lieu": "Location",
       "candidatures": "Applications",
       "limite": "Deadline",
@@ -183,7 +194,8 @@
       "dupliquer": "Duplicate",
       "fermer": "Close the offer",
       "rouvrir": "Reopen the offer",
-      "supprimer": "Delete"
+      "supprimer": "Delete",
+      "detail": "View details"
     },
     "fermee": "The offer “{{offre}}” is closed.",
     "rouverte": "The offer “{{offre}}” is reopened.",
@@ -205,7 +217,7 @@
     "intitule": "Job title",
     "intituleExemple": "E.g. Senior accountant",
     "postes": "Number of positions",
-    "contrat": "Contract type",
+    "contrat": "Offer type",
     "duree": "Duration (in months)",
     "dureeExemple": "E.g. 6",
     "mode": "Work mode",
@@ -311,7 +323,13 @@
     "cvFacultatifAide": "(optional for an apprenticeship)",
     "languesAideApprentissage": "All the languages offered by YIBOLO, national languages included.",
     "coutParAria": "The cost covers",
-    "ans": "years"
+    "ans": "years",
+    "typeQuestion": "What type of opportunity do you want to offer?",
+    "types": {
+      "Emploi": "Recruitment for a position within the company.",
+      "Stage": "Supervised experience over an internship period.",
+      "Apprentissage": "Hands-on training in the company, under a contract paid by the apprentice."
+    }
   },
   "candidatures": {
     "titre": "Applications",
@@ -401,7 +419,7 @@
   },
   "talents": {
     "titre": "Talents",
-    "intro": "Find the best talents for your jobs and internships.",
+    "intro": "Find the best talents for your jobs, internships and apprenticeships.",
     "fil": "Talents",
     "pilulesAria": "Talent availability",
     "tous": "All ({{n}})",
@@ -413,7 +431,7 @@
       "domaine": "Field",
       "niveau": "Education level",
       "experience": "Experience",
-      "contrat": "Contract",
+      "contrat": "Offer type",
       "region": "Region",
       "ville": "City"
     },
@@ -458,7 +476,7 @@
       "experience": "Experience",
       "dernierPoste": "Latest position",
       "recherche": "What {{prenom}} is looking for",
-      "contrats": "Contracts",
+      "contrats": "Offer types",
       "disponibilite": "Availability",
       "villes": "Preferred cities",
       "modes": "Work mode",
@@ -507,7 +525,9 @@
       "candidatures": "Applications received",
       "ecart": "{{n}} compared with the previous period",
       "taux": "Application rate",
-      "tauxAide": "applications per 100 views"
+      "tauxAide": "applications per 100 views",
+      "vuesPage": "Views of your page",
+      "vuesPageAide": "By candidates"
     },
     "courbe": "Views of your offers over time",
     "sources": {
@@ -538,5 +558,54 @@
   },
   "parametres": {
     "sousTitre": "Manage your account, security, notifications and team."
+  },
+  "offre": {
+    "publiee": "Published on {{date}}",
+    "limite": "Closing date: {{date}}",
+    "modifier": "Edit",
+    "fermer": "Close the offer",
+    "rouvrir": "Reopen the offer",
+    "plus": "More actions",
+    "postes_one": "{{count}} position",
+    "postes_other": "{{count}} positions",
+    "voirCommeCandidat": "View the offer as candidates see it",
+    "apercuTitre": "Offer preview",
+    "apercuDescription": "The offer as candidates read it.",
+    "chiffres": {
+      "titre": "Offer figures",
+      "vues": "Offer views",
+      "vuesDetail": "By candidates",
+      "recues": "Applications received",
+      "recuesDetail": "Since publication",
+      "nouvelles": "New applications",
+      "nouvellesDetail": "To review",
+      "retenues": "Shortlisted candidates",
+      "retenuesDetail_one": "{{count}} declined",
+      "retenuesDetail_other": "{{count}} declined"
+    },
+    "courbe": "Applications received since publication",
+    "courbeLibelle": "Applications",
+    "repartition": {
+      "titre": "Applications by stage",
+      "total_one": "Total: {{count}} application",
+      "total_other": "Total: {{count}} applications",
+      "nouvelle": "New",
+      "retenue": "Shortlisted",
+      "refusee": "Declined"
+    },
+    "competences": {
+      "titre": "Most frequent skills among candidates",
+      "texte": "Calculated from their professional profiles.",
+      "n_one": "{{count}} candidate",
+      "n_other": "{{count}} candidates"
+    },
+    "vides": {
+      "candidatures": "No applications yet: the curve will appear with the first one.",
+      "repartition": "No applications to break down yet."
+    },
+    "candidatures_one": "Application to this offer ({{count}})",
+    "candidatures_other": "Applications to this offer ({{count}})",
+    "parJour": "Running total per day",
+    "parSemaine": "Running total per week"
   }
 }

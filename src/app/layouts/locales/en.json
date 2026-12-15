@@ -97,7 +97,6 @@
     "rolePersonne": "Individual",
     "roleEcole": "School – {{type}}",
     "roleEntreprise": "Company",
-    "profilEntreprise": "Company profile",
     "roleConsultant": "Consultant"
   },
   "pied": {
@@ -115,8 +114,6 @@
       "dashboard": "Dashboard",
       "profilEntreprise": "Company profile",
       "offres": "Job offers",
-      "gererOffres": "Manage offers",
-      "publierOffre": "Post an offer",
       "candidatures": "Applications",
       "talents": "Talents",
       "statistiques": "Statistics",

@@ -21,7 +21,7 @@
 | Diplômes | `diplomes` | admin | formations des écoles |
 | Permis | `permis` | admin | auto-écoles |
 | Langues de l'Emploi | `languesEmploi` | admin (Référentiels › Emploi) | offres, profils professionnels, langues de travail d'un consultant |
-| Contrats, niveaux, expériences, fonctions, tailles | fixes (`common`, clé `emploi`) | code (avec leur usage affiché dans l'admin) | offres, profils, inscription |
+| Types d'offre (Emploi, Stage, Contrat d’apprentissage), niveaux, expériences, fonctions, tailles | fixes (`common`, clé `emploi`) | code (avec leur usage affiché dans l'admin) | offres, profils, inscription |
 | Titres de la galerie | `rubriquesGalerie` (`pour: 'auto-ecole'` pour les auto-écoles) | admin (Référentiels › Galerie) | Profil › Médias |
 | Sujets | `sujetsPublication` | admin | publications |
 | Découpage géographique | `regions`, `departements`, `arrondissements` | admin | lieu de tout compte (`ChampsLieu`) ; le quartier reste un texte libre |

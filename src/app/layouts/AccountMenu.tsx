@@ -44,8 +44,8 @@ function useResumeCompte() {
     court: account.prenom ?? (ecole?.sigle || entreprise?.sigle || account.name.split(' ')[0] || account.name),
     role: ville ? `${role} · ${ville}` : role,
     resume,
-    // Un consultant : sa page publique (son aperçu, même avant sa vérification).
-    voir: estConsultant ? (account.consultantId ? ROUTES.consultant(account.consultantId) : undefined) : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.profil,
+    // Un consultant, une entreprise : leur page publique (leur aperçu, même avant leur vérification).
+    voir: estConsultant ? (account.consultantId ? ROUTES.consultant(account.consultantId) : undefined) : estEntreprise ? (account.entrepriseId ? ROUTES.entrepriseEmploi(account.entrepriseId) : ROUTES.entreprise.profil()) : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.profil,
   }
 }
 
@@ -143,7 +143,7 @@ export function MenuCompte() {
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <b className="text-ui text-foreground">{r.nom}</b>
                   <span className="text-xs text-muted-foreground">{r.role}</span>
-                  <span className="text-xs font-bold text-primary">{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.gererCompte')}</span>
+                  <span className="text-xs font-bold text-primary">{r.estEntreprise || r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.gererCompte')}</span>
                 </span>
               </Lien>
             </DropdownMenuItem>

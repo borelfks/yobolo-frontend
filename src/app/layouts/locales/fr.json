@@ -97,7 +97,6 @@
     "rolePersonne": "Personne physique",
     "roleEcole": "École – {{type}}",
     "roleEntreprise": "Entreprise",
-    "profilEntreprise": "Profil de l’entreprise",
     "roleConsultant": "Consultant"
   },
   "pied": {
@@ -115,8 +114,6 @@
       "dashboard": "Tableau de bord",
       "profilEntreprise": "Profil de l’entreprise",
       "offres": "Offres d’emploi",
-      "gererOffres": "Gérer les offres",
-      "publierOffre": "Publier une offre",
       "candidatures": "Candidatures",
       "talents": "Talents",
       "statistiques": "Statistiques",

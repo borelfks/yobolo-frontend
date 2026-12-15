@@ -109,7 +109,7 @@ function ListeOffres() {
         pilulesAria={t('liste.contratsAria')}
         pilules={[
           { cle: 'toutes', vers: versContrat(), libelle: t('liste.toutes', { n: offres.length }), actif: !contrat },
-          ...contrats.map((c) => ({ cle: c, vers: versContrat(c), libelle: t('liste.contrat', { libelle: tc(`emploi.contrats.${c}`), n: offres.filter((o) => o.contrat === c).length }), actif: contrat === c })),
+          ...contrats.map((c) => ({ cle: c, vers: versContrat(c), libelle: t('liste.contrat', { libelle: tc(`emploi.contratsPluriel.${c}`), n: offres.filter((o) => o.contrat === c).length }), actif: contrat === c })),
         ]}
         recherche={<RechercheListe key={qBrut} valeur={qBrut} placeholder={t('liste.recherche')} bouton={t('liste.rechercher')} onRecherche={(v) => modifier((p) => (v ? p.set('q', v) : p.delete('q')))} />}
         filtres={
