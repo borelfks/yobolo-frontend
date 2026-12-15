@@ -51,7 +51,7 @@ export function NavPro({ items, onNavigate }: { items: ProNavItem[]; onNavigate?
     <NavLaterale
       ariaLabel={t('pro.navAria')}
       onNavigate={onNavigate}
-      liens={items.map((i) => ({ cle: i.labelKey, vers: i.to, libelle: t(i.labelKey), icone: i.icon, end: i.end, compteur: i.compteur, enfants: i.children?.map((c) => ({ vers: c.to, libelle: t(c.labelKey) })) }))}
+      liens={items.map((i) => ({ cle: i.labelKey, vers: i.to, libelle: t(i.labelKey), icone: i.icon, end: i.end, compteur: i.compteur }))}
     />
   )
 }

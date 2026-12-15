@@ -25,7 +25,6 @@ export type ProNavItem = {
   to: string
   icon: Icon
   end?: boolean
-  children?: { labelKey: LabelKey; to: string }[]
   /** Un nombre à traiter, en pastille rouge (candidatures nouvelles). */
   compteur?: number
 }
@@ -79,15 +78,8 @@ export const entrepriseNav: ProNavItem[] = [
 export const consultantNav: ProNavItem[] = [
   { labelKey: 'consultant.nav.tableau', to: ROUTES.espaceConsultant.root, icon: LayoutDashboard, end: true },
   { labelKey: 'consultant.nav.profil', to: ROUTES.espaceConsultant.profil(), icon: UserRound },
-  {
-    labelKey: 'consultant.nav.services',
-    to: ROUTES.espaceConsultant.services,
-    icon: MessagesSquare,
-    children: [
-      { labelKey: 'consultant.nav.consultations', to: ROUTES.espaceConsultant.servicesDe('consultation') },
-      { labelKey: 'consultant.nav.seminaires', to: ROUTES.espaceConsultant.servicesDe('formation') },
-    ],
-  },
+  // Plus de sous-rubriques « Consultations », « Séminaires & Conférences » (doublons des filtres de la page, 2026-12-15).
+  { labelKey: 'consultant.nav.services', to: ROUTES.espaceConsultant.services, icon: MessagesSquare },
   { labelKey: 'consultant.nav.agenda', to: ROUTES.espaceConsultant.agenda(), icon: CalendarDays },
   { labelKey: 'consultant.nav.salle', to: ROUTES.espaceConsultant.salle, icon: Video },
   { labelKey: 'consultant.nav.demandes', to: ROUTES.espaceConsultant.demandes, icon: Inbox },

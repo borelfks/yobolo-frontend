@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { Menu, X } from 'lucide-react'
 import { Button } from '@/shared/shadcn/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/shared/shadcn/sheet'
-import { Lien } from '@/shared/ui/Lien'
 import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
 
@@ -17,7 +16,6 @@ export type LienLateral = {
   end?: boolean
   /** Un nombre à traiter, en pastille rouge. */
   compteur?: number
-  enfants?: { vers: string; libelle: string }[]
 }
 
 /** Ce qu'un menu reçoit : `onNavigate` ferme le tiroir (téléphone), `enTete` y pose le bouton « Fermer ». */
@@ -25,7 +23,7 @@ export type ProprietesMenu = { onNavigate?: () => void; enTete?: ReactNode }
 
 /**
  * Les rubriques d'un menu latéral (espaces pro, « Mon compte ») : icône, nom,
- * soulignées à gauche quand elles sont ouvertes, sous-rubriques toujours visibles.
+ * soulignées à gauche quand elles sont ouvertes.
  * `pied` : une dernière ligne (« Se déconnecter »).
  */
 export function NavLaterale({ liens, ariaLabel, onNavigate, pied }: { liens: LienLateral[]; ariaLabel: string; onNavigate?: () => void; pied?: ReactNode }) {
@@ -48,11 +46,6 @@ export function NavLaterale({ liens, ariaLabel, onNavigate, pied }: { liens: Lie
             <span className="flex-1">{l.libelle}</span>
             {l.compteur ? <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-legende font-extrabold text-white">{l.compteur}</span> : null}
           </LienActif>
-          {l.enfants?.map((c) => (
-            <Lien key={c.vers} to={c.vers} onClick={onNavigate} className="block py-[7px] pr-4 pl-[46px] text-meta font-semibold text-muted-foreground no-underline hover:text-primary hover:underline">
-              {c.libelle}
-            </Lien>
-          ))}
         </div>
       ))}
       {pied}

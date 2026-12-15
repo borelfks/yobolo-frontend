@@ -164,8 +164,6 @@ export const ROUTES = {
     profil: (tab?: string) => withTab('/pro/consultant/profil', tab),
     nouvelleExpertise: '/pro/consultant/profil/expertises/nouvelle',
     services: '/pro/consultant/services',
-    /** Mes services d'un type (sous-menu « Consultations », « Séminaires & Conférences »). */
-    servicesDe: (type: 'consultation' | 'formation') => `/pro/consultant/services?type=${type}`,
     /** Créer un service : une consultation, une formation (`formation`) ou un pack (`pack`). */
     nouveauService: (type?: 'formation' | 'pack') => (type ? `/pro/consultant/services/nouveau?type=${type}` : '/pro/consultant/services/nouveau'),
     modifierService: (id: string) => `/pro/consultant/services/${encodeURIComponent(id)}/modifier`,
