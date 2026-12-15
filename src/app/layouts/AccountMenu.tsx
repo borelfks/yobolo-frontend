@@ -143,7 +143,7 @@ export function MenuCompte() {
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <b className="text-ui text-foreground">{r.nom}</b>
                   <span className="text-xs text-muted-foreground">{r.role}</span>
-                  <span className="text-xs font-bold text-primary">{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.voirProfil')}</span>
+                  <span className="text-xs font-bold text-primary">{r.estEntreprise ? t('compte.profilEntreprise') : r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.gererCompte')}</span>
                 </span>
               </Lien>
             </DropdownMenuItem>
@@ -160,7 +160,7 @@ export function MenuCompte() {
           {(mesEspaces.length > 1 || libres.length > 0) && (
             <>
               {/* Mes espaces : les autres espaces (l'actif est en tête) ; on passe de l'un à l'autre (comme yibolo-client, décision du 2026-12-14). */}
-              <ListeMesEspaces sansActif onCreer={() => setCreation(true)} />
+              <ListeMesEspaces onCreer={() => setCreation(true)} />
               <DropdownMenuSeparator className="mx-1 my-1.5" />
             </>
           )}

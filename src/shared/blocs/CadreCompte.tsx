@@ -1,20 +1,21 @@
 import type { ReactNode } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
-import { Button } from '@/shared/shadcn/button'
 import { toggleVariants } from '@/shared/shadcn/variants'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { ImageParDefaut } from './ImageParDefaut'
+import { CadreLateral, NavLaterale, type LienLateral } from './MenuLateral'
+import { LogOut } from 'lucide-react'
 
-export type LienCompte = { cle: string; vers: string; libelle: string; actif: boolean; /** Pastille rouge (notifications non lues). */ badge?: number }
+export type LienCompte = { cle: string; vers: string; libelle: string; icone: LienLateral['icone']; actif: boolean; /** Allumé seulement sur son adresse exacte. */ end?: boolean; /** Pastille rouge (notifications non lues). */ badge?: number }
 
 /**
- * Le cadre des pages « Mon compte » d'une personne (canevas : Mes favoris,
- * Notifications, Mon profil, Paramètres). Sur ordinateur, une carte de 240 px
- * à gauche (photo, nom, rôle, menu au filet bleu) et la page à droite ; sur
- * téléphone, le menu devient une rangée de puces qui défile. Il ne connaît ni
- * la session ni les textes : la page lui donne le compte, les liens et
- * « Se déconnecter ».
+ * Le cadre des pages « Mon compte » d'une personne : le même que les espaces
+ * pro (`CadreLateral`, demande du 2026-12-15) : sur ordinateur, une carte de
+ * 240 px à gauche (photo, nom, rôle, rubriques avec leur icône, « Se
+ * déconnecter ») ; sur téléphone, le bouton « ☰ » et la rubrique ouverte, qui
+ * ouvrent le menu en tiroir. Il ne connaît ni la session ni les textes : la
+ * page lui donne le compte, les liens et « Se déconnecter ».
  */
 export function CadreCompte({
   compte,
@@ -29,56 +30,48 @@ export function CadreCompte({
   sortie: { libelle: string; onClick: () => void }
   children: ReactNode
 }) {
+  const ouvert = liens.find((l) => l.actif)
   return (
-    <div className="flex flex-col gap-2 pb-4 lg:mx-auto lg:grid lg:w-full lg:max-w-page lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:px-4 lg:pt-6 lg:pb-10 print:block">
-      <aside data-imprimer="non" className="border-b border-border bg-card lg:sticky lg:top-4 lg:overflow-hidden lg:rounded-lg lg:border">
-        <div className="hidden items-center gap-2.5 border-b border-border p-4 lg:flex">
-          <Avatar className="size-12">
-            {compte.photo && <AvatarImage src={compte.photo} alt="" className="object-cover" />}
-            <AvatarFallback>
-              <ImageParDefaut civilite={compte.civilite} />
-            </AvatarFallback>
-          </Avatar>
-          <span className="flex min-w-0 flex-col gap-0.5">
-            <b className="text-ui">{compte.nom}</b>
-            <span className="text-xs text-muted-foreground">{compte.role}</span>
-          </span>
-        </div>
-        <nav aria-label={titreMenu} className="flex gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:py-2">
-          {liens.map((l) => (
-            <Lien
-              key={l.cle}
-              to={l.vers}
-              aria-current={l.actif ? 'page' : undefined}
-              data-state={l.actif ? 'on' : 'off'}
-              className={cn(
-                toggleVariants({ variant: 'outline' }),
-                'shrink-0 no-underline',
-                'lg:h-auto lg:w-full lg:justify-start lg:gap-2.5 lg:rounded-none lg:border-0 lg:border-l-3 lg:border-transparent lg:bg-transparent lg:px-4 lg:py-2.5 lg:text-sm lg:hover:bg-background lg:hover:text-foreground',
-                'lg:data-[state=on]:border-primary lg:data-[state=on]:bg-primary-soft lg:data-[state=on]:text-primary-strong',
-              )}
-            >
-              {l.libelle}
-              {!!l.badge && (
-                <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-caption3 font-extrabold text-white lg:ml-auto">{l.badge}</span>
-              )}
-            </Lien>
-          ))}
-          <Button
-            variant="ghost"
-            onClick={sortie.onClick}
-            className={cn(
-              toggleVariants({ variant: 'outline' }),
-              'shrink-0',
-              'lg:h-auto lg:w-full lg:justify-start lg:rounded-none lg:border-0 lg:border-l-3 lg:border-transparent lg:bg-transparent lg:px-4 lg:py-2.5 lg:text-sm lg:hover:bg-background lg:hover:text-foreground',
-            )}
-          >
-            {sortie.libelle}
-          </Button>
-        </nav>
-      </aside>
-      <div className="flex min-w-0 flex-col gap-2">{children}</div>
-    </div>
+    <CadreLateral
+      libelleMenu={titreMenu}
+      rubrique={ouvert?.libelle ?? ''}
+      haut="top-4"
+      principal={false}
+      menu={({ onNavigate, enTete }) => (
+        <>
+          <div className="flex items-center gap-2.5 border-b border-border p-4">
+            <Avatar className="size-12">
+              {compte.photo && <AvatarImage src={compte.photo} alt="" className="object-cover" />}
+              <AvatarFallback>
+                <ImageParDefaut civilite={compte.civilite} />
+              </AvatarFallback>
+            </Avatar>
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <b className="text-ui">{compte.nom}</b>
+              <span className="text-xs text-muted-foreground">{compte.role}</span>
+            </span>
+            {enTete}
+          </div>
+          <NavLaterale
+            ariaLabel={titreMenu}
+            onNavigate={onNavigate}
+            liens={liens.map((l) => ({ cle: l.cle, vers: l.vers, libelle: l.libelle, icone: l.icone, end: l.end, compteur: l.badge }))}
+            pied={
+              <button
+                type="button"
+                onClick={sortie.onClick}
+                className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 border-l-[3px] border-transparent px-4 py-2 text-left text-sm font-semibold text-destructive-hover hover:bg-background"
+              >
+                <LogOut className="size-[18px] shrink-0" aria-hidden />
+                {sortie.libelle}
+              </button>
+            }
+          />
+        </>
+      )}
+    >
+      {children}
+    </CadreLateral>
   )
 }
 

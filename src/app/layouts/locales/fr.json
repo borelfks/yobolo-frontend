@@ -89,7 +89,7 @@
   "compte": {
     "aria": "Mon compte : {{nom}}",
     "menu": "Menu du compte",
-    "voirProfil": "Voir mon profil",
+    "gererCompte": "Gérer mon compte",
     "voirPagePublique": "Voir ma page publique",
     "parametres": "Paramètres",
     "aide": "Aide et contact",
@@ -147,7 +147,6 @@
     "personnel": "Espace personnel",
     "creer": "Créer un espace",
     "changer": "Passer à {{nom}}",
-    "actif": "Espace actif",
     "nonLues_one": "{{count}} notification non lue",
     "nonLues_other": "{{count}} notifications non lues",
     "ouverture": "Ouverture de l’espace…",
@@ -168,8 +167,6 @@
       "consultant": "Consultant",
       "ecole": "École",
       "entreprise": "Entreprise"
-    },
-    "selecteur": "Espace actif : {{nom}}. Changer d’espace",
-    "barre": "Espace de travail"
+    }
   }
 }

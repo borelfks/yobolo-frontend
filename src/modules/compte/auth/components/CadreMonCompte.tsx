@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
+import { Bell, FileText, Handshake, Heart, IdCard, Megaphone, SlidersVertical, UserRound, type LucideIcon } from 'lucide-react'
 import { useNotificationsCompte } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CadreCompte } from '@/shared/blocs/CadreCompte'
@@ -22,15 +23,15 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
   const navigate = useNavigate()
   const nonLues = useNotificationsCompte(account?.id).filter((n) => !n.lu).length
   if (!account) return null
-  const liens: { cle: PageMonCompte; vers: string }[] = [
-    { cle: 'profil', vers: ROUTES.profil },
-    { cle: 'profilPro', vers: ROUTES.profilPro() },
-    { cle: 'publications', vers: ROUTES.mesPublications },
-    { cle: 'consultations', vers: ROUTES.mesConsultations },
-    { cle: 'candidatures', vers: ROUTES.candidatures },
-    { cle: 'favoris', vers: ROUTES.favorites },
-    { cle: 'notifications', vers: ROUTES.notifications },
-    { cle: 'parametres', vers: ROUTES.parametres() },
+  const liens: { cle: PageMonCompte; vers: string; icone: LucideIcon; end?: boolean }[] = [
+    { cle: 'profil', vers: ROUTES.profil, icone: UserRound, end: true },
+    { cle: 'profilPro', vers: ROUTES.profilPro(), icone: IdCard },
+    { cle: 'publications', vers: ROUTES.mesPublications, icone: Megaphone },
+    { cle: 'consultations', vers: ROUTES.mesConsultations, icone: Handshake },
+    { cle: 'candidatures', vers: ROUTES.candidatures, icone: FileText },
+    { cle: 'favoris', vers: ROUTES.favorites, icone: Heart },
+    { cle: 'notifications', vers: ROUTES.notifications, icone: Bell },
+    { cle: 'parametres', vers: ROUTES.parametres(), icone: SlidersVertical },
   ]
   // Dans l'espace consultant : ses publications et ses notifications ; le reste (consultations comme client,
   // candidatures, favoris) se fait dans l'espace personnel (décision du 2026-12-14).

@@ -803,5 +803,8 @@
   "piece": {
     "voir": "View",
     "sansDocument": "No document"
+  },
+  "menuLateral": {
+    "fermer": "Close the menu"
   }
 }

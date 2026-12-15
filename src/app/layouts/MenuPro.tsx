@@ -6,10 +6,9 @@ import { ecoleUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
-import { LienActif } from '@/shared/ui/LienActif'
-import { cn } from '@/shared/utils/cn'
 import { useAccords } from '@/data/hooks'
 import { menuPro, type ProNavItem } from './navConfig'
+import { NavLaterale } from '@/shared/blocs/MenuLateral'
 import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 
 /**
@@ -45,36 +44,15 @@ export function EnteteMenuPro({ image, defaut, civilite, nom, detail, badge, lie
   )
 }
 
-/** Les rubriques d'un menu d'espace, soulignées à gauche quand elles sont ouvertes, avec leurs sous-rubriques toujours visibles. */
+/** Les rubriques d'un menu d'espace (`NavLaterale`, le même menu que « Mon compte »), soulignées à gauche quand elles sont ouvertes. */
 export function NavPro({ items, onNavigate }: { items: ProNavItem[]; onNavigate?: () => void }) {
   const { t } = useTranslation('layout')
   return (
-    <nav aria-label={t('pro.navAria')} className="flex flex-col py-2">
-      {items.map((item) => (
-        <div key={item.labelKey}>
-          <LienActif
-            to={item.to}
-            end={item.end}
-            onClick={onNavigate}
-            className={({ isActive }) =>
-              cn(
-                'flex min-h-[42px] w-full items-center gap-2.5 border-l-[3px] px-4 py-2 text-sm font-semibold no-underline transition-colors',
-                isActive ? 'border-primary bg-primary-soft text-primary-strong' : 'border-transparent text-foreground-soft hover:bg-background hover:text-foreground',
-              )
-            }
-          >
-            <item.icon className="size-[18px] shrink-0" aria-hidden />
-            <span className="flex-1">{t(item.labelKey)}</span>
-            {item.compteur ? <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-legende font-extrabold text-white">{item.compteur}</span> : null}
-          </LienActif>
-          {item.children?.map((c) => (
-            <Lien key={c.to} to={c.to} onClick={onNavigate} className="block py-[7px] pr-4 pl-[46px] text-meta font-semibold text-muted-foreground no-underline hover:text-primary hover:underline">
-              {t(c.labelKey)}
-            </Lien>
-          ))}
-        </div>
-      ))}
-    </nav>
+    <NavLaterale
+      ariaLabel={t('pro.navAria')}
+      onNavigate={onNavigate}
+      liens={items.map((i) => ({ cle: i.labelKey, vers: i.to, libelle: t(i.labelKey), icone: i.icon, end: i.end, compteur: i.compteur, enfants: i.children?.map((c) => ({ vers: c.to, libelle: t(c.labelKey) })) }))}
+    />
   )
 }
 

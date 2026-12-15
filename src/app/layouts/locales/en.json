@@ -89,7 +89,7 @@
   "compte": {
     "aria": "My account: {{nom}}",
     "menu": "Account menu",
-    "voirProfil": "View my profile",
+    "gererCompte": "Manage my account",
     "voirPagePublique": "View my public page",
     "parametres": "Settings",
     "aide": "Help and contact",
@@ -147,7 +147,6 @@
     "personnel": "Personal space",
     "creer": "Create a space",
     "changer": "Switch to {{nom}}",
-    "actif": "Active space",
     "nonLues_one": "{{count}} unread notification",
     "nonLues_other": "{{count}} unread notifications",
     "ouverture": "Opening the space…",
@@ -168,8 +167,6 @@
       "consultant": "Consultant",
       "ecole": "School",
       "entreprise": "Company"
-    },
-    "selecteur": "Active space: {{nom}}. Switch space",
-    "barre": "Workspace"
+    }
   }
 }
