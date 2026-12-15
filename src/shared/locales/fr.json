@@ -456,12 +456,6 @@
       "bientot": "Se termine bientôt",
       "fermee": "Fermée"
     },
-    "candidatures": {
-      "nouvelle": "Nouvelle",
-      "retenue": "Retenue",
-      "refusee": "Refusée",
-      "attente": "En attente"
-    },
     "statuts": {
       "enAttente": "En attente de validation",
       "validee": "Validée",
@@ -488,12 +482,6 @@
     "typesDiplome": {
       "diplome": "Diplôme",
       "certification": "Certification"
-    },
-    "candidaturesCandidat": {
-      "nouvelle": "Envoyée",
-      "retenue": "Retenue",
-      "refusee": "Non retenue",
-      "attente": "En attente"
     },
     "verifie": "Profil vérifié",
     "salaireMois": "{{montant}} / mois",
@@ -529,8 +517,8 @@
         "annule": "Annulé",
         "decline": "Décliné par le candidat"
       },
-      "bureau": "Ouvrir le Bureau privé",
-      "bureauAide": "Le Bureau privé s’ouvre le jour de l’entretien, une fois le créneau confirmé.",
+      "bureau": "Rejoindre l’entretien",
+      "bureauAide": "Vous rejoindrez l’entretien en ligne ici, le jour prévu, une fois le créneau confirmé.",
       "notifications": {
         "proposeTitre": "Invitation à un entretien",
         "modifieTitre": "Entretien : nouveau créneau proposé",
@@ -543,7 +531,24 @@
         "annuleTitre": "Entretien annulé",
         "annuleTexte": "{{entreprise}} a annulé l’entretien du {{quand}}.",
         "motif": "Message : {{motif}}"
+      },
+      "faits": {
+        "format": "Format",
+        "date": "Date",
+        "heure": "Heure",
+        "adresse": "Adresse",
+        "note": "Note"
       }
+    },
+    "etatsCandidature": {
+      "nouvelle": "Nouvelle",
+      "envoyee": "Envoyée",
+      "entretienPropose": "Entretien proposé",
+      "entretienProgramme": "Entretien programmé",
+      "entretienPasse": "Entretien passé",
+      "attente": "En attente",
+      "acceptee": "Acceptée",
+      "refusee": "Refusée"
     }
   },
   "siteWeb": {
@@ -903,6 +908,15 @@
     "documents_one": "Document partagé ({{count}})",
     "documents_other": "Documents partagés ({{count}})",
     "partager": "Partager un document",
-    "tropLourd": "Le document dépasse 3 Mo."
+    "tropLourd": "Le document dépasse 3 Mo.",
+    "entretien": {
+      "titre": "Entretien — {{offre}}",
+      "avec": "Entretien en ligne · avec {{nom}}",
+      "quand": "Entretien le {{quand}} ({{relatif}}).",
+      "prevu": "Prévu le {{quand}}",
+      "retour": "Retour à l’entretien",
+      "terminer": "Terminer l’entretien",
+      "termine": "Entretien terminé : écrivez votre compte rendu."
+    }
   }
 }

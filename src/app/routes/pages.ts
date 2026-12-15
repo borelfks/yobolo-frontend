@@ -46,7 +46,7 @@ export const MesConsultations = page(() => import('@/modules/consultation/consul
 export const ConsultationsEspace = page(() => import('@/modules/consultation/consultants/pages/MesConsultations'), 'ConsultationsEspace')
 export const OffresEmploi = page(() => import('@/modules/emploi/candidat/pages/OffresEmploi'), 'OffresEmploi')
 export const OffreEmploi = page(() => import('@/modules/emploi/candidat/pages/OffreEmploi'), 'OffreEmploi')
-export const BureauPrive = page(() => import('@/modules/emploi/candidat/pages/BureauPrive'), 'BureauPrive')
+export const EntretienCandidature = page(() => import('@/modules/emploi/candidat/pages/EntretienCandidature'), 'EntretienCandidature')
 export const EntrepriseEmploi = page(() => import('@/modules/emploi/candidat/pages/EntrepriseEmploi'), 'EntrepriseEmploi')
 export const MesPublications = page(() => import('@/modules/communaute/accueil/pages/MesPublications'), 'MesPublications')
 export const MesCandidatures = page(() => import('@/modules/emploi/candidat/pages/MesCandidatures'), 'MesCandidatures')

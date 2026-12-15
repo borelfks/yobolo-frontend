@@ -20,7 +20,7 @@
       "nouvelles_other": "{{count}} new",
       "aExaminer": "To review",
       "aExaminerDetail": "New applications",
-      "retenus": "Shortlisted candidates",
+      "retenus": "Accepted candidates",
       "retenusDetail_one": "for {{count}} offer",
       "retenusDetail_other": "for {{count}} offers"
     },
@@ -84,7 +84,8 @@
       "texte": "All your applications, from receipt to your decision.",
       "recues": "Applications received",
       "examinees": "Applications reviewed",
-      "retenues": "Shortlisted candidates"
+      "retenues": "Accepted candidates",
+      "entretiens": "Interviews"
     },
     "entretiens": {
       "titre": "Upcoming interviews",
@@ -348,15 +349,12 @@
   },
   "candidatures": {
     "titre": "Applications",
-    "sousTitre": "The applications received for your offers. The candidate is told when you shortlist or decline their application. “Verified profile”: their professional profile is validated by YIBOLO.",
+    "sousTitre": "Applications received for your offers and their status: new, interview, on hold, accepted or declined. The candidate sees the same status. “Verified profile”: their professional profile is validated by YIBOLO.",
     "liste": "Applications",
     "recherche": "Search a candidate…",
     "offre": "Offer",
     "toutesOffres": "Offer: All",
     "toutes": "All ({{count}})",
-    "nouvelles": "New ({{count}})",
-    "retenues": "Shortlisted ({{count}})",
-    "refusees": "Declined ({{count}})",
     "colonnes": {
       "candidat": "Candidate",
       "offre": "Offer",
@@ -369,18 +367,18 @@
     "videTexte": "Applications to your offers will arrive here.",
     "videRecherche": "No application matches your search.",
     "voir": "View the file",
-    "retenir": "Shortlist",
+    "retenir": "Accept",
     "refuser": "Decline",
     "refuserAria": "Decline {{nom}}’s application",
     "annuler": "Undo the decision",
-    "retenue": "{{nom}} is shortlisted: the candidate has been notified.",
+    "retenue": "{{nom}} is accepted: the candidate is notified.",
     "refusee": "{{nom}}’s application is declined: the candidate has been notified.",
     "remise": "{{nom}}’s application is “New” again.",
     "notification": {
-      "retenueTitre": "Your application is shortlisted",
-      "retenueTexte": "{{entreprise}} shortlisted your application for “{{offre}}”. The company will contact you.",
+      "retenueTitre": "Your application is accepted",
+      "retenueTexte": "{{entreprise}} accepted your application for “{{offre}}”. The company will contact you.",
       "refuseeTitre": "Reply to your application",
-      "refuseeTexte": "{{entreprise}} did not select your application for “{{offre}}”.",
+      "refuseeTexte": "{{entreprise}} declined your application for “{{offre}}”.",
       "motif": "Reason: {{motif}}.",
       "attenteTitre": "Your application is on hold",
       "attenteTexte": "{{entreprise}} is keeping your application for “{{offre}}” and will decide later."
@@ -438,8 +436,14 @@
     "suggeres": "Profiles suggested by YIBOLO",
     "suggeresPour": "For which offer?",
     "attente": "{{nom}}’s application is on hold: the candidate is notified.",
-    "enAttente": "On hold ({{count}})",
-    "mettreEnAttente": "Put on hold"
+    "mettreEnAttente": "Put on hold",
+    "puces": {
+      "nouvelle": "New ({{count}})",
+      "entretien": "Interviews ({{count}})",
+      "attente": "On hold ({{count}})",
+      "acceptee": "Accepted ({{count}})",
+      "refusee": "Declined ({{count}})"
+    }
   },
   "talents": {
     "titre": "Talents",
@@ -605,7 +609,7 @@
       "recuesDetail": "Since publication",
       "nouvelles": "New applications",
       "nouvellesDetail": "To review",
-      "retenues": "Shortlisted candidates",
+      "retenues": "Accepted candidates",
       "retenuesDetail_one": "{{count}} declined",
       "retenuesDetail_other": "{{count}} declined"
     },
@@ -615,10 +619,13 @@
       "titre": "Applications by stage",
       "total_one": "Total: {{count}} application",
       "total_other": "Total: {{count}} applications",
-      "nouvelle": "New",
-      "retenue": "Shortlisted",
-      "refusee": "Declined",
-      "attente": "On hold"
+      "etats": {
+        "nouvelle": "New",
+        "entretien": "Interviews",
+        "attente": "On hold",
+        "acceptee": "Accepted",
+        "refusee": "Declined"
+      }
     },
     "competences": {
       "titre": "Most frequent skills among candidates",
@@ -651,7 +658,7 @@
       "creneau": "2. Propose a slot",
       "recap": "3. Send the invitation"
     },
-    "enLigneAide": "For an online interview, YIBOLO opens a private office for both parties on the day of the interview, once the slot is confirmed.",
+    "enLigneAide": "For an online interview, each party joins from its page on the scheduled day, once the slot is confirmed.",
     "adresse": "Interview address",
     "adresseExemple": "E.g. Boulevard de la Liberté, SCD building, Akwa, Douala",
     "date": "Day",
@@ -670,13 +677,6 @@
       "heure": "Choose a time.",
       "adresse": "Enter the interview address.",
       "candidat": "Choose the candidate."
-    },
-    "faits": {
-      "format": "Format",
-      "date": "Date",
-      "heure": "Time",
-      "adresse": "Address",
-      "note": "Note"
     },
     "chiffresTitre": "Your interviews",
     "chiffres": {
@@ -702,7 +702,7 @@
     "enLigne": "Online on YIBOLO",
     "presentielA": "In person — {{adresse}}",
     "aTerminer": "The day has passed: mark the interview as done.",
-    "bureau": "Open the private office",
+    "bureau": "Join the interview",
     "details": "Details",
     "detailTitre": "Interview details",
     "detailSousTitre": "{{nom}} · {{offre}}",
@@ -754,7 +754,7 @@
     "decision": {
       "titre": "Company decision",
       "aide": "The candidate is notified of your decision.",
-      "nePasRetenir": "Do not shortlist",
+      "nePasRetenir": "Decline",
       "envoyee": "Your decision has been sent to the candidate. You can undo it from the applications list."
     }
   }

@@ -48,8 +48,8 @@ export const ROUTES = {
   offre: (id: string, tab?: string) => withTab(`/emploi/offres/${encodeURIComponent(id)}`, tab),
   /** La page publique d'une entreprise : ce qu'elle est et ses offres en cours (images du client, 2026-12-15). */
   entrepriseEmploi: (id: string) => `/emploi/entreprises/${encodeURIComponent(id)}`,
-  /** Le Bureau privé d'un entretien en ligne (le candidat et l'entreprise). */
-  bureauPrive: (entretien: string) => `/emploi/entretiens/${encodeURIComponent(entretien)}/bureau`,
+  /** L'entretien d'une candidature, vu par le candidat (`rejoindre` : ouvrir l'appel tout de suite). */
+  entretienCandidature: (id: string, rejoindre = false) => `/candidatures/entretiens/${encodeURIComponent(id)}${rejoindre ? '?rejoindre=1' : ''}`,
   /** Les candidatures envoyées par une personne (menu du compte). */
   candidatures: '/candidatures',
   mesPublications: '/mes-publications',
@@ -142,7 +142,8 @@ export const ROUTES = {
     entretiens: (vue?: string) => (vue ? `/pro/entreprise/entretiens?vue=${vue}` : '/pro/entreprise/entretiens'),
     /** Proposer un entretien, pour une candidature si elle est donnée. */
     nouvelEntretien: (candidature?: string) => (candidature ? `/pro/entreprise/entretiens/nouveau?candidature=${encodeURIComponent(candidature)}` : '/pro/entreprise/entretiens/nouveau'),
-    entretien: (id: string) => `/pro/entreprise/entretiens/${encodeURIComponent(id)}`,
+    /** La page d'un entretien (`rejoindre` : ouvrir l'appel tout de suite). */
+    entretien: (id: string, rejoindre = false) => `/pro/entreprise/entretiens/${encodeURIComponent(id)}${rejoindre ? '?rejoindre=1' : ''}`,
     modifierEntretien: (id: string) => `/pro/entreprise/entretiens/${encodeURIComponent(id)}/modifier`,
     /** Les candidatures, filtrées sur une offre si `offre` est donnée. */
     candidatures: (offre?: string) => (offre ? `/pro/entreprise/candidatures?offre=${encodeURIComponent(offre)}` : '/pro/entreprise/candidatures'),
@@ -209,7 +210,7 @@ export const ROUTE_PATTERNS = {
   creerEspace: 'creer-un-espace/{-$type}',
   offre: 'emploi/offres/$id/{-$tab}',
   entrepriseEmploi: 'emploi/entreprises/$id',
-  bureauPrive: 'emploi/entretiens/$id/bureau',
+  entretienCandidature: 'candidatures/entretiens/$id',
   candidatures: 'candidatures',
   mesPublications: 'mes-publications',
   profilPro: 'profil-professionnel/{-$tab}',

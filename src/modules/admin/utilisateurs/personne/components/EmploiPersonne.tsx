@@ -13,6 +13,7 @@ import { Button } from '@/shared/shadcn/button'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { CLE_STATUT_PROFIL_PRO, postesRecherches, TON_PROFIL_PRO } from '@/shared/utils/emploi'
 import { tailleFichier, telecharger } from '@/shared/utils/fichiers'
+import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
 
 /** Une ligne « intitulé : valeur ». */
 function Ligne({ cle, valeur }: { cle: string; valeur?: string }) {
@@ -109,6 +110,7 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
 
 /** Personne › Candidatures : les offres auxquelles elle a postulé, l'entreprise, la date, la mention et le statut. */
 export function CandidaturesPersonne({ compteId }: { compteId: string }) {
+  const etat = useEtatCandidature()
   const { t } = useTranslation('admin-utilisateurs', { keyPrefix: 'profilPro' })
   const candidatures = useCandidaturesCompte(compteId)
   const verifiee = useCandidatureVerifiee()
@@ -130,7 +132,7 @@ export function CandidaturesPersonne({ compteId }: { compteId: string }) {
               fin={
                 <span className="flex flex-wrap gap-1.5">
                   {verifiee(c) && <BadgeVerifie />}
-                  <BadgeCandidature statut={c.statut} />
+                  <BadgeCandidature etat={etat(c)} candidat />
                 </span>
               }
             />

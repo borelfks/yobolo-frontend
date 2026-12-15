@@ -9,6 +9,7 @@ import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { VoirContenu } from '@/modules/admin/moderation/components/VoirContenu'
 import { CelluleIdentite } from '@/modules/admin/utilisateurs/components/Blocs'
 import type { CandidatureFiche, OffreFiche } from '@/modules/admin/utilisateurs/entreprise/hooks/useFicheEntreprise'
+import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
 
 /** Entreprise › Offres : chaque offre publiée (contrat, lieu, candidatures, date limite, état). */
 export function OffresDeLEntreprise({ offres }: { offres: OffreFiche[] }) {
@@ -50,6 +51,7 @@ export function OffresDeLEntreprise({ offres }: { offres: OffreFiche[] }) {
 
 /** Entreprise › Candidatures : les dossiers reçus pour ses offres, avec leur statut. */
 export function CandidaturesDeLEntreprise({ candidatures }: { candidatures: CandidatureFiche[] }) {
+  const etat = useEtatCandidature()
   const { t } = useTranslation('admin-utilisateurs', { keyPrefix: 'entreprise.candidatures' })
   return (
     <TableauDonnees<CandidatureFiche>
@@ -63,7 +65,7 @@ export function CandidaturesDeLEntreprise({ candidatures }: { candidatures: Cand
         { id: 'offre', entete: t('colonnes.offre'), largeur: 'minmax(0, 1.3fr)', cellule: (c) => c.offre },
         { id: 'recue', entete: t('colonnes.recue'), largeur: '120px', cellule: (c) => dateRelative(c.le) },
         { id: 'pieces', entete: t('colonnes.pieces'), largeur: 'minmax(0, 1fr)', cellule: (c) => c.pieces.map((p) => p.nom).join(', ') },
-        { id: 'statut', entete: t('colonnes.statut'), largeur: '110px', cellule: (c) => <BadgeCandidature statut={c.statut} /> },
+        { id: 'statut', entete: t('colonnes.statut'), largeur: '110px', cellule: (c) => <BadgeCandidature etat={etat(c)} /> },
       ]}
       vide={{ titre: t('vide') }}
     />

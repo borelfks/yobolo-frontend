@@ -20,7 +20,7 @@
       "nouvelles_other": "{{count}} nouvelles",
       "aExaminer": "À examiner",
       "aExaminerDetail": "Candidatures nouvelles",
-      "retenus": "Candidats retenus",
+      "retenus": "Candidats acceptés",
       "retenusDetail_one": "sur {{count}} offre",
       "retenusDetail_other": "sur {{count}} offres"
     },
@@ -84,7 +84,8 @@
       "texte": "Toutes vos candidatures, de leur réception à votre décision.",
       "recues": "Candidatures reçues",
       "examinees": "Dossiers examinés",
-      "retenues": "Candidats retenus"
+      "retenues": "Candidats acceptés",
+      "entretiens": "Entretiens"
     },
     "entretiens": {
       "titre": "Entretiens à venir",
@@ -348,15 +349,12 @@
   },
   "candidatures": {
     "titre": "Candidatures",
-    "sousTitre": "Les dossiers reçus pour vos offres. Le candidat est prévenu quand vous le retenez ou refusez sa candidature. « Profil vérifié » : son profil professionnel est validé par YIBOLO.",
+    "sousTitre": "Les dossiers reçus pour vos offres et leur état : nouvelle, entretien, en attente, acceptée ou refusée. Le candidat voit le même état. « Profil vérifié » : son profil professionnel est validé par YIBOLO.",
     "liste": "Candidatures",
     "recherche": "Rechercher un candidat…",
     "offre": "Offre",
     "toutesOffres": "Offre : Toutes",
     "toutes": "Toutes ({{count}})",
-    "nouvelles": "Nouvelles ({{count}})",
-    "retenues": "Retenues ({{count}})",
-    "refusees": "Refusées ({{count}})",
     "colonnes": {
       "candidat": "Candidat",
       "offre": "Offre",
@@ -369,18 +367,18 @@
     "videTexte": "Les candidatures à vos offres arriveront ici.",
     "videRecherche": "Aucune candidature ne correspond à votre recherche.",
     "voir": "Voir le dossier",
-    "retenir": "Retenir",
+    "retenir": "Accepter",
     "refuser": "Refuser",
     "refuserAria": "Refuser la candidature de {{nom}}",
     "annuler": "Annuler la décision",
-    "retenue": "{{nom}} est retenu(e) : le candidat est prévenu.",
+    "retenue": "{{nom}} est accepté(e) : le candidat est prévenu.",
     "refusee": "La candidature de {{nom}} est refusée : le candidat est prévenu.",
     "remise": "La candidature de {{nom}} redevient « Nouvelle ».",
     "notification": {
-      "retenueTitre": "Votre candidature est retenue",
-      "retenueTexte": "{{entreprise}} a retenu votre candidature pour « {{offre}} ». L’entreprise va vous contacter.",
+      "retenueTitre": "Votre candidature est acceptée",
+      "retenueTexte": "{{entreprise}} a accepté votre candidature pour « {{offre}} ». L’entreprise va vous contacter.",
       "refuseeTitre": "Réponse à votre candidature",
-      "refuseeTexte": "{{entreprise}} n’a pas retenu votre candidature pour « {{offre}} ».",
+      "refuseeTexte": "{{entreprise}} a refusé votre candidature pour « {{offre}} ».",
       "motif": "Motif : {{motif}}.",
       "attenteTitre": "Votre candidature est en attente",
       "attenteTexte": "{{entreprise}} garde votre candidature pour « {{offre}} » et prendra sa décision plus tard."
@@ -438,8 +436,14 @@
     "suggeres": "Profils suggérés par YIBOLO",
     "suggeresPour": "Pour quelle offre ?",
     "attente": "La candidature de {{nom}} est mise en attente : le candidat est prévenu.",
-    "enAttente": "En attente ({{count}})",
-    "mettreEnAttente": "Mettre en attente"
+    "mettreEnAttente": "Mettre en attente",
+    "puces": {
+      "nouvelle": "Nouvelles ({{count}})",
+      "entretien": "Entretiens ({{count}})",
+      "attente": "En attente ({{count}})",
+      "acceptee": "Acceptées ({{count}})",
+      "refusee": "Refusées ({{count}})"
+    }
   },
   "talents": {
     "titre": "Talents",
@@ -605,7 +609,7 @@
       "recuesDetail": "Depuis la publication",
       "nouvelles": "Nouvelles candidatures",
       "nouvellesDetail": "À examiner",
-      "retenues": "Candidats retenus",
+      "retenues": "Candidats acceptés",
       "retenuesDetail_one": "{{count}} refusée",
       "retenuesDetail_other": "{{count}} refusées"
     },
@@ -615,10 +619,13 @@
       "titre": "Répartition des candidatures",
       "total_one": "Total : {{count}} candidature",
       "total_other": "Total : {{count}} candidatures",
-      "nouvelle": "Nouvelles",
-      "retenue": "Retenues",
-      "refusee": "Refusées",
-      "attente": "En attente"
+      "etats": {
+        "nouvelle": "Nouvelles",
+        "entretien": "Entretiens",
+        "attente": "En attente",
+        "acceptee": "Acceptées",
+        "refusee": "Refusées"
+      }
     },
     "competences": {
       "titre": "Compétences les plus fréquentes chez les candidats",
@@ -651,7 +658,7 @@
       "creneau": "2. Proposer un créneau",
       "recap": "3. Envoyer l’invitation"
     },
-    "enLigneAide": "Pour l’entretien en ligne, YIBOLO ouvre un Bureau privé accessible aux deux parties, le jour de l’entretien, une fois le créneau confirmé.",
+    "enLigneAide": "Pour l’entretien en ligne, chacun le rejoint depuis sa page, le jour prévu, une fois le créneau confirmé.",
     "adresse": "Adresse de l’entretien",
     "adresseExemple": "Ex. : Boulevard de la Liberté, immeuble SCD, Akwa, Douala",
     "date": "Jour",
@@ -670,13 +677,6 @@
       "heure": "Choisissez une heure.",
       "adresse": "Indiquez l’adresse de l’entretien.",
       "candidat": "Choisissez le candidat."
-    },
-    "faits": {
-      "format": "Format",
-      "date": "Date",
-      "heure": "Heure",
-      "adresse": "Adresse",
-      "note": "Note"
     },
     "chiffresTitre": "Vos entretiens",
     "chiffres": {
@@ -702,7 +702,7 @@
     "enLigne": "En ligne sur YIBOLO",
     "presentielA": "Présentiel — {{adresse}}",
     "aTerminer": "Le jour est passé : marquez l’entretien comme terminé.",
-    "bureau": "Ouvrir le Bureau privé",
+    "bureau": "Rejoindre l’entretien",
     "details": "Détails",
     "detailTitre": "Détail de l’entretien",
     "detailSousTitre": "{{nom}} · {{offre}}",
@@ -754,7 +754,7 @@
     "decision": {
       "titre": "Décision de l’entreprise",
       "aide": "Le candidat est prévenu de votre décision.",
-      "nePasRetenir": "Ne pas retenir",
+      "nePasRetenir": "Refuser",
       "envoyee": "Votre décision est envoyée au candidat. Vous pouvez l’annuler depuis la liste des candidatures."
     }
   }

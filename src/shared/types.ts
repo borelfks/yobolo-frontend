@@ -770,7 +770,7 @@ export type PaiementConsultation = {
 }
 /** Un message de la salle de consultation (conversation), avec un document partagé éventuel. */
 /** Un message de la salle de consultation (`rendezVousId`) ou d'une mission (`missionId`), avec un document partagé éventuel. */
-export type MessageConsultation = { id: string; rendezVousId?: string; missionId?: string; /** Le Bureau privé d'un entretien d'embauche (Emploi). */ entretienId?: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
+export type MessageConsultation = { id: string; rendezVousId?: string; missionId?: string; /** Les échanges d'un entretien d'embauche (Emploi). */ entretienId?: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
 
 /* --- Consultation : la mission, le devis comparatif, les retraits (lots 5 à 7, 2026-12-10) --- */
 
@@ -1344,7 +1344,7 @@ export type StatutCandidature = 'nouvelle' | 'retenue' | 'refusee' | 'attente'
 
 /** Un entretien : proposé par l'entreprise, confirmé (ou décliné) par le candidat, terminé, ou annulé. */
 export type StatutEntretien = 'propose' | 'confirme' | 'termine' | 'annule'
-/** En ligne (le Bureau privé : la salle de YIBOLO) ou en présentiel (à une adresse). */
+/** En ligne sur YIBOLO (on le rejoint depuis la page de l'entretien) ou en présentiel (à une adresse). */
 export type FormatEntretien = 'enLigne' | 'presentiel'
 /** Le compte rendu interne de l'entreprise : jamais vu par le candidat. */
 export type CompteRenduEntretien = { points: string; observations: string; approfondir?: string; suite: 'poursuivre' | 'plusTard'; le: string }

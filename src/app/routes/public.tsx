@@ -29,7 +29,7 @@ import {
   MesParametres,
   MonProfil,
   NotFound,
-  OffreEmploi, EntrepriseEmploi, BureauPrive,
+  OffreEmploi, EntrepriseEmploi, EntretienCandidature,
   OffresEmploi,
   PermisDetail,
   ProfilProfessionnel,
@@ -103,8 +103,8 @@ export const routesPubliques = cadre.addChildren([
   page(P.offre, OffreEmploi),
   // La page d'une entreprise ; l'entreprise y voit l'aperçu de la sienne (« Voir ma page publique »).
   page(P.entrepriseEmploi, EntrepriseEmploi, ['entreprise']),
-  // Le Bureau privé d'un entretien : le candidat (espace personnel) et l'entreprise (son espace).
-  page(P.bureauPrive, BureauPrive, ['entreprise']),
+  // L'entretien d'une candidature, vu par le candidat : il le confirme et le rejoint ici.
+  page(P.entretienCandidature, EntretienCandidature),
   page(P.candidatures, MesCandidatures),
   // « Mes publications » : une page du compte (espace personnel), comme avant ; aussi dans l'espace consultant.
   page(P.mesPublications, MesPublications, ['consultant']),

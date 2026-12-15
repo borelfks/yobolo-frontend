@@ -456,12 +456,6 @@
       "bientot": "Closing soon",
       "fermee": "Closed"
     },
-    "candidatures": {
-      "nouvelle": "New",
-      "retenue": "Shortlisted",
-      "refusee": "Declined",
-      "attente": "On hold"
-    },
     "statuts": {
       "enAttente": "Awaiting validation",
       "validee": "Validated",
@@ -488,12 +482,6 @@
     "typesDiplome": {
       "diplome": "Diploma",
       "certification": "Certification"
-    },
-    "candidaturesCandidat": {
-      "nouvelle": "Sent",
-      "retenue": "Shortlisted",
-      "refusee": "Not shortlisted",
-      "attente": "On hold"
     },
     "verifie": "Verified profile",
     "salaireMois": "{{montant}} / month",
@@ -529,8 +517,8 @@
         "annule": "Cancelled",
         "decline": "Declined by the candidate"
       },
-      "bureau": "Open the private office",
-      "bureauAide": "The private office opens on the day of the interview, once the slot is confirmed.",
+      "bureau": "Join the interview",
+      "bureauAide": "You will join the online interview here on the scheduled day, once the slot is confirmed.",
       "notifications": {
         "proposeTitre": "Interview invitation",
         "modifieTitre": "Interview: new slot proposed",
@@ -543,7 +531,24 @@
         "annuleTitre": "Interview cancelled",
         "annuleTexte": "{{entreprise}} cancelled the interview on {{quand}}.",
         "motif": "Message: {{motif}}"
+      },
+      "faits": {
+        "format": "Format",
+        "date": "Date",
+        "heure": "Time",
+        "adresse": "Address",
+        "note": "Note"
       }
+    },
+    "etatsCandidature": {
+      "nouvelle": "New",
+      "envoyee": "Sent",
+      "entretienPropose": "Interview proposed",
+      "entretienProgramme": "Interview scheduled",
+      "entretienPasse": "Interview done",
+      "attente": "On hold",
+      "acceptee": "Accepted",
+      "refusee": "Declined"
     }
   },
   "siteWeb": {
@@ -903,6 +908,15 @@
     "documents_one": "Shared document ({{count}})",
     "documents_other": "Shared documents ({{count}})",
     "partager": "Share a document",
-    "tropLourd": "The document is over 3 MB."
+    "tropLourd": "The document is over 3 MB.",
+    "entretien": {
+      "titre": "Interview — {{offre}}",
+      "avec": "Online interview · with {{nom}}",
+      "quand": "Interview on {{quand}} ({{relatif}}).",
+      "prevu": "Scheduled on {{quand}}",
+      "retour": "Back to the interview",
+      "terminer": "End the interview",
+      "termine": "Interview done: write your report."
+    }
   }
 }

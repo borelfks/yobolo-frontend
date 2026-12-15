@@ -13,7 +13,7 @@ import { formaterDate } from '@/shared/utils/dates'
 import { correspondance, postesRecherches, profilVerifie } from '@/shared/utils/emploi'
 import { tailleFichier } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
-import { entretienDe } from '@/shared/utils/entretiens'
+import { entretienDe, etatCandidature, peutProposer } from '@/shared/utils/entretiens'
 
 /** Une ligne du dossier : intitulé à gauche, valeur à droite. */
 function Info({ nom, children }: { nom: string; children: ReactNode }) {
@@ -63,7 +63,7 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
                 <Lien to={ROUTES.entreprise.entretien(entretien.id)}>{t('dossier.voirEntretien')}</Lien>
               </Button>
             ) : (
-              c.statut !== 'refusee' && (
+              peutProposer(etatCandidature(c, entretiens)) && (
                 <Button asChild variant="secondary">
                   <Lien to={ROUTES.entreprise.nouvelEntretien(c.id)}>{t('dossier.proposerEntretien')}</Lien>
                 </Button>
@@ -89,7 +89,7 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
       {c && (
         <>
           <div className="-mt-3 flex flex-wrap items-center gap-2">
-            <BadgeCandidature statut={c.statut} />
+            <BadgeCandidature etat={etatCandidature(c, entretiens)} />
             {verifiee(c) && <BadgeVerifie long />}
             {profil && profilVerifie(profil) && profil.visibilite.profil && c.compteId && (
               <Lien to={ROUTES.entreprise.talent(c.compteId)} className="text-sm font-bold">

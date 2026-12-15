@@ -21,7 +21,7 @@ import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
 /*
  * Une salle en ligne, simulée en attendant LiveKit : la salle de consultation
- * (Consultation) et le Bureau privé d'un entretien (Emploi) ; un seul code.
+ * (Consultation) et l'entretien d'embauche en ligne (Emploi) ; un seul code.
  * Textes : common, `salle`.
  */
 
@@ -47,7 +47,7 @@ export function TuileSalle({ nom, photo, civilite, sousTitre, muet, grande }: Pe
   )
 }
 
-/** Le fil d'une conversation : un rendez-vous (salle de consultation), une mission ou un entretien (Bureau privé). */
+/** Le fil d'une conversation : un rendez-vous (salle de consultation), une mission ou un entretien d'embauche. */
 export type FilConversation = { rendezVousId: string } | { missionId: string } | { entretienId: string }
 
 /** Une conversation et ses documents partagés, gardés avec leur fil. `ouvert` : on peut encore écrire. */
@@ -128,11 +128,14 @@ export function Conversation({ fil, ouvert, moi, nomMoi }: { fil: FilConversatio
 /** Le micro et la caméra de qui entre dans la salle (gardés de l'accueil à l'appel). */
 export type ReglagesSalle = { micro: boolean; camera: boolean; setMicro: (v: boolean) => void; setCamera: (v: boolean) => void }
 
+/** Où mène le retour (ou « Quitter ») : une autre page (`vers`), ou rester sur la page (`onClick`, l'entretien d'embauche). */
+export type RetourSalle = { vers: string; libelle: string } | { onClick: () => void; libelle: string }
+
 /**
  * L'accueil de la salle : le titre, avec qui, sa propre tuile, le micro et la
  * caméra, quand (`info`), « Entrer dans la salle » et le retour.
  */
-export function AccueilSalle({ titre, sousTitre, moi, reglages, info, onEntrer, retour }: { titre: string; sousTitre: string; moi: PersonneSalle; reglages: ReglagesSalle; info: ReactNode; onEntrer: () => void; retour: { vers: string; libelle: string } }) {
+export function AccueilSalle({ titre, sousTitre, moi, reglages, info, onEntrer, retour }: { titre: string; sousTitre: string; moi: PersonneSalle; reglages: ReglagesSalle; info: ReactNode; onEntrer: () => void; retour: RetourSalle }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const { micro, camera, setMicro, setCamera } = reglages
   return (
@@ -155,9 +158,15 @@ export function AccueilSalle({ titre, sousTitre, moi, reglages, info, onEntrer, 
       <Encadre ton="info">{info}</Encadre>
       <div className="flex flex-wrap gap-2">
         <Button onClick={onEntrer}>{t('entrer')}</Button>
-        <Button asChild variant="secondary">
-          <Lien to={retour.vers}>{retour.libelle}</Lien>
-        </Button>
+        {'vers' in retour ? (
+          <Button asChild variant="secondary">
+            <Lien to={retour.vers}>{retour.libelle}</Lien>
+          </Button>
+        ) : (
+          <Button variant="secondary" onClick={retour.onClick}>
+            {retour.libelle}
+          </Button>
+        )}
       </div>
       <p className="text-xs text-muted-foreground">{t('simule')}</p>
     </Carte>
@@ -169,7 +178,7 @@ export function AccueilSalle({ titre, sousTitre, moi, reglages, info, onEntrer, 
  * micro, caméra, partage d'écran, « Quitter », et l'action de fin (`terminer`,
  * pour qui mène la séance) ; à droite, `panneau` (conversation, notes).
  */
-export function AppelSalle({ titre, quand, autre, moi, reglages, retour, terminer, panneau }: { titre: string; quand: string; autre: PersonneSalle; moi: PersonneSalle; reglages: ReglagesSalle; retour: string; terminer?: { libelle: string; onClick: () => void }; panneau: ReactNode }) {
+export function AppelSalle({ titre, quand, autre, moi, reglages, retour, terminer, panneau }: { titre: string; quand: string; autre: PersonneSalle; moi: PersonneSalle; reglages: ReglagesSalle; /** « Quitter » : une autre page, ou une action (rester sur la page). */ retour: string | (() => void); terminer?: { libelle: string; onClick: () => void }; panneau: ReactNode }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const navigate = useNavigate()
   const [partage, setPartage] = useState(false)
@@ -197,7 +206,7 @@ export function AppelSalle({ titre, quand, autre, moi, reglages, retour, termine
           <Button type="button" variant={partage ? 'default' : 'secondary'} size="icon" aria-label={t('partagerEcran')} aria-pressed={partage} onClick={() => setPartage(!partage)}>
             <MonitorUp />
           </Button>
-          <Button type="button" variant="destructive-solid" onClick={() => void navigate({ href: retour })}>
+          <Button type="button" variant="destructive-solid" onClick={() => (typeof retour === 'string' ? void navigate({ href: retour }) : retour())}>
             <PhoneOff aria-hidden />
             {t('quitter')}
           </Button>

@@ -16,18 +16,17 @@ import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import type { Candidature, StatutCandidature } from '@/shared/types'
+import type { Candidature } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { dateRelative } from '@/shared/utils/dates'
-import { STATUTS_CANDIDATURE } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
-import { entretienDe } from '@/shared/utils/entretiens'
+import { entretienDe, FILTRES_ETAT, filtreDeLEtat, type FiltreEtat } from '@/shared/utils/entretiens'
+import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
+import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
 import { EntretienCandidat } from '@/modules/emploi/candidat/components/EntretienCandidat'
 
-type Filtre = 'toutes' | StatutCandidature
-const FILTRES: Filtre[] = ['toutes', ...STATUTS_CANDIDATURE]
-/** Le badge d'une candidature, vue par la personne : Envoyée (bleu), Retenue (vert), Non retenue (gris). */
-const TON = { nouvelle: 'blue', attente: 'amber', retenue: 'green', refusee: 'gray' } as const satisfies Record<StatutCandidature, string>
+type Filtre = 'toutes' | FiltreEtat
+const FILTRES: Filtre[] = ['toutes', ...FILTRES_ETAT]
 
 /**
  * « Mes candidatures » (canevas, menu du compte) : la page « Mes favoris »,
@@ -52,7 +51,6 @@ export function MesCandidatures() {
 
 function ListeCandidatures() {
   const { t } = useTranslation('candidat')
-  const { t: tc } = useTranslation()
   const { account } = useSession()
   const [parametres] = useParametresRecherche()
   const { contrat } = useLibellesEmploi()
@@ -61,9 +59,11 @@ function ListeCandidatures() {
   const offres = useOffresResumees({ fermees: true })
   const [aRetirer, setARetirer] = useState<Candidature | null>(null)
   const entretiens = useCollection('entretiens')
+  const etatDe = useEtatCandidature()
   const filtre: Filtre = FILTRES.find((f) => f === parametres.get('statut')) ?? 'toutes'
-  const nombre = (f: Filtre) => candidatures.filter((c) => f === 'toutes' || c.statut === f).length
-  const affichees = candidatures.filter((c) => filtre === 'toutes' || c.statut === filtre)
+  // Le même état que chez l'entreprise (avec l'entretien) : « des statuts cohérents ».
+  const nombre = (f: Filtre) => candidatures.filter((c) => f === 'toutes' || filtreDeLEtat(etatDe(c)) === f).length
+  const affichees = candidatures.filter((c) => filtre === 'toutes' || filtreDeLEtat(etatDe(c)) === filtre)
   const offreDe = (c: Candidature) => offres.find((o) => o.id === c.offreId)
 
   const retirer = async () => {
@@ -80,7 +80,10 @@ function ListeCandidatures() {
     setARetirer(null)
   }
 
-  const etat = (c: Candidature) => (c.statut === 'refusee' ? (c.motif ? t('candidatures.etat.refusee', { motif: c.motif }) : t('candidatures.etat.refuseeSansMotif')) : t(`candidatures.etat.${c.statut}`))
+  const etat = (c: Candidature) => {
+    const x = etatDe(c)
+    return x === 'refusee' ? (c.motif ? t('candidatures.etat.refusee', { motif: c.motif }) : t('candidatures.etat.refuseeSansMotif')) : t(`candidatures.etat.${x}`)
+  }
 
   return (
     <CarteCompte>
@@ -100,7 +103,7 @@ function ListeCandidatures() {
                 image={o && <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-full text-2xl" />}
                 badges={
                   <>
-                    <Badge variant={TON[c.statut]}>{tc(`emploi.candidaturesCandidat.${c.statut}`)}</Badge>
+                    <BadgeCandidature etat={etatDe(c)} candidat />
                     {o && <Badge variant="gray">{contrat(o)}</Badge>}
                   </>
                 }

@@ -184,18 +184,22 @@
     "filtres": {
       "toutes": "All ({{count}})",
       "nouvelle": "Sent ({{count}})",
-      "retenue": "Shortlisted ({{count}})",
-      "refusee": "Not shortlisted ({{count}})",
-      "attente": "On hold ({{count}})"
+      "refusee": "Declined ({{count}})",
+      "attente": "On hold ({{count}})",
+      "entretien": "Interviews ({{count}})",
+      "acceptee": "Accepted ({{count}})"
     },
     "envoyee": "Sent {{quand}}",
     "envoyeeVerifie": "Sent {{quand}} with the “Verified profile” label",
     "etat": {
       "nouvelle": "under review",
-      "retenue": "the company will contact you",
       "refusee": "reason: {{motif}}",
-      "refuseeSansMotif": "the company did not shortlist your application",
-      "attente": "the company will decide later"
+      "refuseeSansMotif": "the company declined your application",
+      "attente": "the company will decide later",
+      "entretienPropose": "the company offers you an interview: confirm it",
+      "entretienProgramme": "your interview is scheduled",
+      "entretienPasse": "the company is preparing its answer",
+      "acceptee": "the company will contact you"
     },
     "voirOffre": "See the offer",
     "retirer": "Withdraw my application",
@@ -432,33 +436,25 @@
     "verifiees": "YIBOLO companies are verified before publishing.",
     "voirEntreprise": "See the company and its offers"
   },
-  "bureau": {
-    "titre": "Interview — {{offre}}",
-    "avec": "Private office · with {{nom}}",
-    "quand": "Interview on {{quand}} ({{relatif}}).",
-    "prevu": "Scheduled on {{quand}}",
-    "retourEntreprise": "Back to the interview",
-    "retourCandidat": "Back to my applications",
-    "termine": "This interview is over: the private office is closed.",
-    "annule": "This interview is cancelled: the private office is closed.",
-    "presentiel": "This interview takes place in person.",
-    "terminer": "End the interview",
-    "termineToast": "Interview done: write your report."
-  },
   "entretien": {
     "titre": "Interview",
     "quand": "{{format}}, on {{quand}}",
-    "note": "Company’s note: {{note}}",
     "confirmer": "Confirm the interview",
     "decliner": "I can’t make it",
     "confirme": "Interview confirmed: {{entreprise}} is notified.",
-    "echanger": "Message the company",
     "declinerTitre": "You can’t make it?",
     "declinerTexte": "{{entreprise}} will be notified and can offer you another slot.",
     "declinerMessage": "A note for the company (optional)",
     "annuler": "Back",
     "declineToast": "The company is notified.",
     "echangesTitre": "Messages with {{entreprise}}",
-    "fermer": "Close"
+    "voir": "See the interview",
+    "ariane": "My applications",
+    "titrePage": "Interview — {{offre}}",
+    "declinee": "You declined this interview.",
+    "annulee": "The company cancelled this interview.",
+    "termine": "Interview done: {{entreprise}} is preparing its answer. You will be notified.",
+    "retour": "My applications",
+    "proposeLe": "Proposed on {{quand}}"
   }
 }

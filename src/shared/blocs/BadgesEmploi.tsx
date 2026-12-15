@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/shared/shadcn/badge'
-import type { Entretien, StatutCandidature, StatutEntreprise } from '@/shared/types'
-import { CLE_STATUT_ENTREPRISE, TON_CANDIDATURE, TON_ENTREPRISE, TON_ETAT_OFFRE, type EtatOffre } from '@/shared/utils/emploi'
+import type { Entretien, StatutEntreprise } from '@/shared/types'
+import { TON_ETAT_CANDIDATURE, type EtatCandidature } from '@/shared/utils/entretiens'
+import { CLE_STATUT_ENTREPRISE, TON_ENTREPRISE, TON_ETAT_OFFRE, type EtatOffre } from '@/shared/utils/emploi'
 
 /*
  * Les statuts de l'univers Emploi, dans un badge de leur couleur : servent à
@@ -14,10 +15,14 @@ export function BadgeEtatOffre({ etat }: { etat: EtatOffre }) {
   return <Badge variant={TON_ETAT_OFFRE[etat]}>{t(`emploi.etats.${etat}`)}</Badge>
 }
 
-/** Le statut d'une candidature (« Nouvelle », « Retenue », « Refusée »). */
-export function BadgeCandidature({ statut }: { statut: StatutCandidature }) {
+/**
+ * L'état d'une candidature, le même partout (« Nouvelle », « Entretien
+ * proposé », « Entretien programmé », « Entretien passé », « En attente »,
+ * « Acceptée », « Refusée ») ; `candidat` : « Envoyée » au lieu de « Nouvelle ».
+ */
+export function BadgeCandidature({ etat, candidat = false }: { etat: EtatCandidature; candidat?: boolean }) {
   const { t } = useTranslation()
-  return <Badge variant={TON_CANDIDATURE[statut]}>{t(`emploi.candidatures.${statut}`)}</Badge>
+  return <Badge variant={TON_ETAT_CANDIDATURE[etat]}>{t(`emploi.etatsCandidature.${candidat && etat === 'nouvelle' ? 'envoyee' : etat}`)}</Badge>
 }
 
 /** La validation d'une entreprise par YIBOLO (« En attente de validation », « Validée », « Refusée »). */

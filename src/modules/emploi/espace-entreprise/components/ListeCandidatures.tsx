@@ -16,8 +16,10 @@ import { FenetreRefus } from '@/modules/emploi/espace-entreprise/components/Fene
 import { FenetreDossier } from '@/modules/emploi/espace-entreprise/components/FenetreDossier'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 import { useDecisionCandidature } from '@/modules/emploi/espace-entreprise/hooks/useDecisionCandidature'
+import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
+import { FILTRES_ETAT, filtreDeLEtat, type FiltreEtat } from '@/shared/utils/entretiens'
 
-type Filtre = 'toutes' | 'verifies' | StatutCandidature
+type Filtre = 'toutes' | 'verifies' | FiltreEtat
 type Tri = 'verifies' | 'recentes'
 
 /**
@@ -42,15 +44,17 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
     return { src: c?.avatar || undefined, civilite: c?.civilite }
   }
   const deciderSur = useDecisionCandidature()
+  const etat = useEtatCandidature()
   if (!entreprise) return <MessagePage type="404" />
 
   const offre = offreFixe ?? recherche.get('offre') ?? 'toutes'
   const titreOffre = (id: string) => offres.find((o) => o.id === id)?.titre ?? '—'
   const deLOffre = candidatures.filter((c) => offre === 'toutes' || c.offreId === offre)
-  const nombre = (s: StatutCandidature) => deLOffre.filter((c) => c.statut === s).length
+  // Les puces suivent l'état de la candidature (avec son entretien), le même que chez le candidat.
+  const nombre = (f: FiltreEtat) => deLOffre.filter((c) => filtreDeLEtat(etat(c)) === f).length
   // « Profils vérifiés d’abord » (canevas) : à date égale, les plus récentes en premier.
   const visibles = deLOffre
-    .filter((c) => filtre === 'toutes' || (filtre === 'verifies' ? verifiee(c) : c.statut === filtre))
+    .filter((c) => filtre === 'toutes' || (filtre === 'verifies' ? verifiee(c) : filtreDeLEtat(etat(c)) === filtre))
     .sort((a, b) => (tri === 'verifies' ? Number(verifiee(b)) - Number(verifiee(a)) : 0) || b.le.localeCompare(a.le))
   const choisirOffre = (v: string) => setRecherche(v === 'toutes' ? new URLSearchParams() : new URLSearchParams({ offre: v }), { replace: true })
 
@@ -77,10 +81,11 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
           <ToggleGroup type="single" variant="outline" value={filtre} onValueChange={(v) => v && setFiltre(v as Filtre)} aria-label={t('colonnes.statut')} className="flex-wrap">
             <ToggleGroupItem value="toutes">{t('toutes', { count: deLOffre.length })}</ToggleGroupItem>
             <ToggleGroupItem value="verifies">{t('verifies', { count: deLOffre.filter(verifiee).length })}</ToggleGroupItem>
-            <ToggleGroupItem value="nouvelle">{t('nouvelles', { count: nombre('nouvelle') })}</ToggleGroupItem>
-            <ToggleGroupItem value="attente">{t('enAttente', { count: nombre('attente') })}</ToggleGroupItem>
-            <ToggleGroupItem value="retenue">{t('retenues', { count: nombre('retenue') })}</ToggleGroupItem>
-            <ToggleGroupItem value="refusee">{t('refusees', { count: nombre('refusee') })}</ToggleGroupItem>
+            {FILTRES_ETAT.map((f) => (
+              <ToggleGroupItem key={f} value={f}>
+                {t(`puces.${f}`, { count: nombre(f) })}
+              </ToggleGroupItem>
+            ))}
           </ToggleGroup>
         }
         colonnes={[
@@ -104,7 +109,7 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
           ...(offreFixe ? [] : [{ id: 'offre', entete: t('colonnes.offre'), largeur: 'minmax(0, 1.3fr)', cellule: (c: Candidature) => titreOffre(c.offreId) }]),
           { id: 'recue', entete: t('colonnes.recue'), largeur: '120px', cellule: (c) => <span className="text-muted-foreground">{dateRelative(c.le)}</span> },
           { id: 'pieces', entete: t('colonnes.pieces'), largeur: '110px', cellule: (c) => <span className="text-meta text-muted-foreground">{c.pieces.map((p) => p.nom).join(', ') || t('dossier.aucunePiece')}</span> },
-          { id: 'statut', entete: t('colonnes.statut'), largeur: '110px', cellule: (c) => <BadgeCandidature statut={c.statut} /> },
+          { id: 'statut', entete: t('colonnes.statut'), largeur: '110px', cellule: (c) => <BadgeCandidature etat={etat(c)} /> },
         ]}
         largeurActions="250px"
         actions={(c) => (

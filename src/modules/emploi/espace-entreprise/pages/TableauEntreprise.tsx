@@ -20,6 +20,7 @@ import { useCollection } from '@/data'
 import { ApercuEntreprise } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
+import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
 
 /**
  * Tableau de bord de l'espace entreprise (canevas « Entreprise › Tableau de
@@ -42,6 +43,7 @@ function Tableau() {
   // La photo d'un candidat (son compte) ; sans photo, sa silhouette selon sa civilité.
   const comptes = useComptes()
   const entretiens = useCollection('entretiens')
+  const etat = useEtatCandidature()
   const candidat = (compteId?: string) => comptes.find((x) => x.id === compteId)
   if (!entreprise) return <MessagePage type="404" />
 
@@ -58,7 +60,8 @@ function Tableau() {
   const points = serieCandidatures(recues30, depuis, aujourdhui, false).points.map((p) => ({ date: formaterDate(p.le, 'jourMois'), vues: p.valeur }))
   const etapesEntonnoir = [
     { id: 'recues' as const, n: candidatures.length },
-    { id: 'examinees' as const, n: candidatures.length - nouvelles.length },
+    { id: 'examinees' as const, n: candidatures.filter((c) => etat(c) !== 'nouvelle').length },
+    { id: 'entretiens' as const, n: candidatures.filter((c) => entretiens.some((e) => e.candidatureId === c.id && e.statut !== 'annule')).length },
     { id: 'retenues' as const, n: retenues.length },
   ]
 
@@ -175,7 +178,7 @@ function Tableau() {
             <ul>
               {candidatures.slice(0, 3).map((c) => (
                 <li key={c.id}>
-                  <Rangee debut={<Portrait src={candidat(c.compteId)?.avatar || undefined} civilite={candidat(c.compteId)?.civilite} taille="moyenne" />} titre={c.nom} detail={t('ilYA', { offre: titreOffre(c.offreId), quand: dateRelative(c.le) })} fin={<BadgeCandidature statut={c.statut} />} />
+                  <Rangee debut={<Portrait src={candidat(c.compteId)?.avatar || undefined} civilite={candidat(c.compteId)?.civilite} taille="moyenne" />} titre={c.nom} detail={t('ilYA', { offre: titreOffre(c.offreId), quand: dateRelative(c.le) })} fin={<BadgeCandidature etat={etat(c)} />} />
                 </li>
               ))}
             </ul>

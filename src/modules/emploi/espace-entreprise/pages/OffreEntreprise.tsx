@@ -23,6 +23,8 @@ import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
 import { etatOffre } from '@/shared/utils/emploi'
+import { FILTRES_ETAT, filtreDeLEtat } from '@/shared/utils/entretiens'
+import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -54,6 +56,7 @@ function Detail() {
   const { contrat, lieu } = useLibellesEmploi()
   const evenements = useEvenements(entreprise?.id ?? '')
   const profils = useProfilsPro()
+  const etatDe = useEtatCandidature()
   // L'offre telle que les candidats la lisent (avec son entreprise), même si elle n'est pas encore publiée.
   const lue = useOffresResumees({ fermees: true, toutes: true }).find((x) => x.id === id)
   const [aSupprimer, setASupprimer] = useState(false)
@@ -63,13 +66,14 @@ function Detail() {
 
   const etat = etatOffre(o, aujourdhui)
   const siennes = candidatures.filter((c) => c.offreId === o.id)
-  const nombre = { nouvelle: 0, attente: 0, retenue: 0, refusee: 0 }
-  for (const c of siennes) nombre[c.statut] += 1
+  // La répartition suit l'état de chaque candidature (avec son entretien), le même que chez le candidat.
+  const nombre = { nouvelle: 0, entretien: 0, attente: 0, acceptee: 0, refusee: 0 }
+  for (const c of siennes) nombre[filtreDeLEtat(etatDe(c))] += 1
   const vues = evenements.filter((e) => e.type === 'vueOffre' && e.offreId === o.id).length
   const serie = serieCandidatures(siennes, parseISO(o.le), aujourdhui, true)
   const points = serie.points.map((p) => ({ date: serie.parSemaine ? tp('courbe.semaineDu', { date: formaterDate(p.le, 'jourMois') }) : formaterDate(p.le, 'jourMois'), vues: p.valeur }))
   const competences = competencesFrequentes(siennes, profils)
-  const maxEtape = Math.max(1, nombre.nouvelle, nombre.attente, nombre.retenue, nombre.refusee)
+  const maxEtape = Math.max(1, ...Object.values(nombre))
   const part = (n: number) => tp('pourcent', { n: siennes.length ? Math.round((n / siennes.length) * 100) : 0 })
   const vide = (texte: string) => <p className="rounded-md bg-muted px-3.5 py-3 text-sm text-muted-foreground">{texte}</p>
 
@@ -120,7 +124,7 @@ function Detail() {
             { nom: t('chiffres.vues'), valeur: num(vues), detail: t('chiffres.vuesDetail') },
             { nom: t('chiffres.recues'), valeur: num(siennes.length), detail: t('chiffres.recuesDetail') },
             { nom: t('chiffres.nouvelles'), valeur: num(nombre.nouvelle), detail: t('chiffres.nouvellesDetail') },
-            { nom: t('chiffres.retenues'), valeur: num(nombre.retenue), detail: t('chiffres.retenuesDetail', { count: nombre.refusee }) },
+            { nom: t('chiffres.retenues'), valeur: num(nombre.acceptee), detail: t('chiffres.retenuesDetail', { count: nombre.refusee }) },
           ]}
         />
       </CartePro>
@@ -131,7 +135,7 @@ function Detail() {
         <CartePro titre={t('repartition.titre')} description={t('repartition.total', { count: siennes.length })}>
           {siennes.length === 0
             ? vide(t('vides.repartition'))
-            : (['nouvelle', 'attente', 'retenue', 'refusee'] as const).map((s) => <BarreRepartition key={s} nom={t(`repartition.${s}`)} valeur={num(nombre[s])} part={part(nombre[s])} relatif={(nombre[s] / maxEtape) * 100} />)}
+            : FILTRES_ETAT.map((s) => <BarreRepartition key={s} nom={t(`repartition.etats.${s}`)} valeur={num(nombre[s])} part={part(nombre[s])} relatif={(nombre[s] / maxEtape) * 100} />)}
         </CartePro>
       </div>
       {competences.length > 0 && (

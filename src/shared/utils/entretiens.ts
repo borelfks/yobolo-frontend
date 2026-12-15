@@ -8,14 +8,14 @@ import { ROUTES } from '@/shared/utils/routes'
 
 /*
  * Les entretiens d'embauche (images du client, 2026-12-15) : l'entreprise
- * propose un entretien (en ligne dans le Bureau privé, ou en présentiel), le
+ * propose un entretien (en ligne sur YIBOLO, ou en présentiel), le
  * candidat le confirme ou le décline, il a lieu, l'entreprise le termine, écrit
  * son compte rendu interne et décide. Chacun est prévenu de ce que fait l'autre.
  * Les notifications sont écrites en français, comme les données.
  */
 
-/** Le Bureau privé s'ouvre le jour d'un entretien en ligne confirmé. */
-export const bureauOuvert = (e: Pick<Entretien, 'statut' | 'format' | 'quand'>, maintenant: Date) => e.statut === 'confirme' && e.format === 'enLigne' && isSameDay(new Date(e.quand), maintenant)
+/** On rejoint un entretien en ligne confirmé depuis sa page, le jour prévu. */
+export const peutRejoindre = (e: Pick<Entretien, 'statut' | 'format' | 'quand'>, maintenant: Date) => e.statut === 'confirme' && e.format === 'enLigne' && isSameDay(new Date(e.quand), maintenant)
 
 /** L'entretien peut être marqué terminé par l'entreprise à partir de son jour. */
 export const peutTerminer = (e: Pick<Entretien, 'statut' | 'quand'>, maintenant: Date) => e.statut === 'confirme' && new Date(e.quand).getTime() <= endOfDay(maintenant).getTime()
@@ -32,6 +32,28 @@ export function vueDe(e: Pick<Entretien, 'statut'>): VueEntretiens {
 
 /** Un entretien confirmé dont le jour est passé : à marquer terminé. */
 export const enRetard = (e: Pick<Entretien, 'statut' | 'quand'>, maintenant: Date) => e.statut === 'confirme' && new Date(e.quand).getTime() < startOfDay(maintenant).getTime()
+
+/**
+ * L'état d'une candidature, le même chez l'entreprise et chez le candidat
+ * (« des statuts cohérents », 2026-12-15) : la décision de l'entreprise
+ * (acceptée, en attente, refusée) l'emporte ; sinon, l'entretien en cours
+ * (proposé, programmé, passé) ; sinon, nouvelle (« Envoyée » pour le candidat).
+ */
+export type EtatCandidature = 'nouvelle' | 'entretienPropose' | 'entretienProgramme' | 'entretienPasse' | 'attente' | 'acceptee' | 'refusee'
+export function etatCandidature(c: Pick<Candidature, 'id' | 'statut'>, entretiens: Entretien[]): EtatCandidature {
+  if (c.statut === 'retenue') return 'acceptee'
+  if (c.statut === 'refusee') return 'refusee'
+  if (c.statut === 'attente') return 'attente'
+  const e = entretienDe(entretiens, c.id)
+  return e?.statut === 'propose' ? 'entretienPropose' : e?.statut === 'confirme' ? 'entretienProgramme' : e?.statut === 'termine' ? 'entretienPasse' : 'nouvelle'
+}
+export const TON_ETAT_CANDIDATURE = { nouvelle: 'blue', entretienPropose: 'outline', entretienProgramme: 'violet', entretienPasse: 'gray', attente: 'amber', acceptee: 'green', refusee: 'red' } as const satisfies Record<EtatCandidature, string>
+/** Les filtres des listes de candidatures : les trois états d'un entretien sont réunis. */
+export const FILTRES_ETAT = ['nouvelle', 'entretien', 'attente', 'acceptee', 'refusee'] as const
+export type FiltreEtat = (typeof FILTRES_ETAT)[number]
+export const filtreDeLEtat = (e: EtatCandidature): FiltreEtat => (e === 'entretienPropose' || e === 'entretienProgramme' || e === 'entretienPasse' ? 'entretien' : e)
+/** On propose un entretien à une candidature nouvelle ou en attente, qui n'en a pas déjà un. */
+export const peutProposer = (e: EtatCandidature) => e === 'nouvelle' || e === 'attente'
 
 /** L'entretien en cours d'une candidature (le dernier qui n'est pas annulé), s'il y en a un. */
 export const entretienDe = (entretiens: Entretien[], candidatureId: string) =>
@@ -52,6 +74,7 @@ export type PropositionEntretien = { format: FormatEntretien; adresse?: string; 
 export async function proposerEntretien(c: Candidature, entreprise: { nom: string }, offre: { titre: string }, p: PropositionEntretien, ancien?: Entretien) {
   const t = fr()
   const champs = { format: p.format, adresse: p.format === 'presentiel' ? p.adresse : undefined, quand: p.quand, note: p.note || undefined, statut: 'propose' as const, proposeLe: new Date().toISOString(), confirmeLe: undefined }
+  if (c.statut === 'attente') await data.update('candidatures', c.id, { statut: 'nouvelle' })
   const e = ancien ? ((await data.update('entretiens', ancien.id, champs)) ?? { ...ancien, ...champs }) : await data.create('entretiens', { ...champs, candidatureId: c.id, offreId: c.offreId, entrepriseId: c.entrepriseId, compteId: c.compteId, candidatNom: c.nom }, 'entretien')
   if (c.compteId)
     await notifier(c.compteId, {
@@ -90,3 +113,8 @@ export const terminerEntretien = (e: Entretien) => data.update('entretiens', e.i
 
 /** Le compte rendu interne de l'entreprise (jamais vu par le candidat). */
 export const enregistrerCompteRendu = (e: Entretien, cr: Omit<CompteRenduEntretien, 'le'>) => data.update('entretiens', e.id, { compteRendu: { ...cr, le: new Date().toISOString() } })
+
+/** Une décision sur la candidature (acceptée, en attente, refusée) clôt son entretien proposé ou programmé. */
+export async function cloreEntretien(entretiens: Entretien[], candidatureId: string) {
+  for (const e of entretiens.filter((x) => x.candidatureId === candidatureId && (x.statut === 'propose' || x.statut === 'confirme'))) await data.update('entretiens', e.id, { statut: 'annule', annulePar: 'entreprise', annuleLe: new Date().toISOString() })
+}

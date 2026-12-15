@@ -15,7 +15,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { Entretien } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
-import { bureauOuvert, enRetard, vueDe, VUES_ENTRETIENS, type VueEntretiens } from '@/shared/utils/entretiens'
+import { peutRejoindre, enRetard, vueDe, VUES_ENTRETIENS, type VueEntretiens } from '@/shared/utils/entretiens'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -23,7 +23,7 @@ import { ROUTES } from '@/shared/utils/routes'
  * « Entretiens » (image du client) : les chiffres (à confirmer, à venir,
  * terminés), les onglets À confirmer · À venir · Terminés · Annulés (dans
  * l'adresse), puis chaque entretien : le jour et l'heure, le candidat et le
- * poste, le format, son état ; « Ouvrir le Bureau privé » le jour d'un entretien
+ * poste, le format, son état ; « Rejoindre l'entretien » le jour d'un entretien
  * en ligne confirmé, « Détails ». « Proposer un entretien » en tête.
  */
 export function EntretiensEntreprise() {
@@ -118,9 +118,9 @@ function Liste() {
                     fin={
                       <span className="flex flex-wrap items-center gap-2">
                         <BadgeEntretien e={e} />
-                        {bureauOuvert(e, maintenant) && (
+                        {peutRejoindre(e, maintenant) && (
                           <Button asChild size="sm">
-                            <Lien to={ROUTES.bureauPrive(e.id)}>{t('bureau')}</Lien>
+                            <Lien to={ROUTES.entreprise.entretien(e.id, true)}>{t('bureau')}</Lien>
                           </Button>
                         )}
                         <Button asChild variant="outline" size="sm">

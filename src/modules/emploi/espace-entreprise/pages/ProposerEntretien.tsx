@@ -21,7 +21,7 @@ import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { FormatEntretien } from '@/shared/types'
 import { formaterDate, jourISO } from '@/shared/utils/dates'
-import { entretienDe, proposerEntretien } from '@/shared/utils/entretiens'
+import { etatCandidature, peutProposer, proposerEntretien } from '@/shared/utils/entretiens'
 import { allerALErreur } from '@/shared/utils/erreurs'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -34,7 +34,7 @@ const FORMATS: { valeur: FormatEntretien; icone: typeof MonitorPlay }[] = [
 
 /**
  * « Proposer un entretien » (image du client) : le candidat, puis 1. le format
- * (en ligne sur YIBOLO, dans le Bureau privé, ou en présentiel à une adresse),
+ * (en ligne sur YIBOLO, qu'on rejoint depuis la page de l'entretien, ou en présentiel à une adresse),
  * 2. le créneau (jour, heure, note facultative), 3. le récapitulatif ;
  * « Envoyer la proposition » : le candidat est prévenu et doit confirmer. Sert
  * aussi à modifier une proposition (`/entretiens/:id/modifier`).
@@ -58,8 +58,8 @@ function Formulaire() {
   const ancien = id ? entretiens.find((e) => e.id === id && e.entrepriseId === entreprise?.id) : undefined
   const candidatureId = ancien?.candidatureId ?? params.get('candidature') ?? ''
   const c = candidatures.find((x) => x.id === candidatureId)
-  // On propose un entretien à un candidat qui n'est pas refusé et qui n'en a pas déjà un.
-  const possibles = candidatures.filter((x) => x.statut !== 'refusee' && !entretienDe(entretiens, x.id))
+  // On propose un entretien à une candidature nouvelle ou en attente, sans entretien en cours.
+  const possibles = candidatures.filter((x) => peutProposer(etatCandidature(x, entretiens)))
   const aujourdhuiISO = jourISO(aujourdhui)
   const schema = useMemo(
     () =>

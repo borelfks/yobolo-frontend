@@ -5,7 +5,8 @@ import { toast } from 'sonner'
 import { CircleCheck, CircleDashed, CircleX, Clock, Pencil, Video } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { EnTeteCandidat, FaitsEntretien } from '@/modules/emploi/espace-entreprise/components/BlocsEntretien'
+import { EnTeteCandidat } from '@/modules/emploi/espace-entreprise/components/BlocsEntretien'
+import { FaitsEntretien } from '@/shared/blocs/FaitsEntretien'
 import { FenetreRefus } from '@/modules/emploi/espace-entreprise/components/FenetreRefus'
 import { useDecisionCandidature } from '@/modules/emploi/espace-entreprise/hooks/useDecisionCandidature'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
@@ -23,14 +24,17 @@ import { Textarea } from '@/shared/shadcn/textarea'
 import type { Candidature, CompteRenduEntretien, Entretien } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
-import { annulerEntretien, bureauOuvert, enregistrerCompteRendu, peutTerminer, terminerEntretien } from '@/shared/utils/entretiens'
+import { annulerEntretien, enregistrerCompteRendu, peutRejoindre, peutTerminer, terminerEntretien } from '@/shared/utils/entretiens'
+import { SalleEntretien } from '@/shared/blocs/SalleEntretien'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
+import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * « Détail de l'entretien » (images du client) : le candidat, les détails, son
  * avancement (proposition, confirmation, entretien, compte rendu) ; « Modifier
- * la proposition », « Annuler l'entretien » ; le Bureau privé le jour d'un
- * entretien en ligne confirmé ; « Marquer comme terminé » ; puis le compte
+ * la proposition », « Annuler l'entretien » ; « Rejoindre l'entretien » (l'appel
+ * s'ouvre dans la page) le jour d'un entretien en ligne confirmé ; « Marquer comme terminé » ; puis le compte
  * rendu interne (jamais vu par le candidat), la décision (retenir, mettre en
  * attente, ne pas retenir) et les échanges avec le candidat.
  */
@@ -53,8 +57,23 @@ function Detail() {
   const [annuler, setAnnuler] = useState(false)
   const [motif, setMotif] = useState('')
   const [terminer, setTerminer] = useState(false)
+  const [params, setParams] = useParametresRecherche()
+  const [salle, setSalle] = useState(params.get('rejoindre') === '1')
   const c = candidatures.find((x) => x.id === e?.candidatureId)
   if (!entreprise || !account || !e || !c) return <MessagePage type="404" />
+  // L'appel s'ouvre dans la page de l'entretien ; « Quitter » y revient.
+  if (salle && peutRejoindre(e, maintenant))
+    return (
+      <SalleEntretien
+        e={e}
+        moi={account}
+        estEntreprise
+        onQuitter={() => {
+          setSalle(false)
+          if (params.get('rejoindre')) setParams(new URLSearchParams(), { replace: true })
+        }}
+      />
+    )
   const offre = offres.find((o) => o.id === e.offreId)
   const actif = e.statut === 'propose' || e.statut === 'confirme'
 
@@ -109,22 +128,14 @@ function Detail() {
         <div className="flex min-w-0 flex-col gap-2">
           <CartePro titre={t('avancement.titre')}>
             <Avancement e={e} />
+            {/* Un entretien en ligne se rejoint ici, le jour prévu, une fois confirmé (« il rejoint juste »). */}
             {e.format === 'enLigne' && actif && (
               <>
-                {bureauOuvert(e, maintenant) ? (
-                  <Button asChild>
-                    <Lien to={ROUTES.bureauPrive(e.id)}>
-                      <Video aria-hidden />
-                      {t('bureau')}
-                    </Lien>
-                  </Button>
-                ) : (
-                  <Button disabled>
-                    <Video aria-hidden />
-                    {t('bureau')}
-                  </Button>
-                )}
-                <p className="text-xs text-muted-foreground">{tc('emploi.entretiens.bureauAide')}</p>
+                <Button disabled={!peutRejoindre(e, maintenant)} onClick={() => setSalle(true)}>
+                  <Video aria-hidden />
+                  {tc('emploi.entretiens.bureau')}
+                </Button>
+                {!peutRejoindre(e, maintenant) && <p className="text-xs text-muted-foreground">{tc('emploi.entretiens.bureauAide')}</p>}
               </>
             )}
             {peutTerminer(e, maintenant) && (
@@ -249,9 +260,10 @@ function Decision({ c, offre }: { c: Candidature; offre?: string }) {
   const { t: tca } = useTranslation('entreprise', { keyPrefix: 'candidatures' })
   const decider = useDecisionCandidature()
   const [refus, setRefus] = useState<Candidature | null>(null)
+  const etat = useEtatCandidature()
   const ouverte = c.statut === 'nouvelle' || c.statut === 'attente'
   return (
-    <CartePro titre={t('titre')} description={ouverte ? t('aide') : undefined} action={<BadgeCandidature statut={c.statut} />}>
+    <CartePro titre={t('titre')} description={ouverte ? t('aide') : undefined} action={<BadgeCandidature etat={etat(c)} />}>
       {ouverte ? (
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => void decider(c, 'retenue')}>{tca('retenir')}</Button>
