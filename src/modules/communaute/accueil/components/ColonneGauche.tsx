@@ -10,6 +10,7 @@ import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
+import { useMaFiche } from '@/modules/communaute/accueil/hooks/useMaFiche'
 
 /** Une ligne de raccourci : un libellé et son chiffre en bleu (12 px, demi-gras). */
 function LigneRaccourci({ vers, onClick, actif, children, chiffre }: { vers?: string; onClick?: () => void; actif?: boolean; children: ReactNode; chiffre: ReactNode }) {
@@ -43,6 +44,8 @@ export function CarteMoi() {
   const { t } = useTranslation('accueil')
   const moi = useMoi()
   const { filtres, changer } = useFiltresDuFil()
+  // « Mes publications » : pour qui a un espace consultant (il publie depuis le fil).
+  const aUneFiche = !!useMaFiche().fiche
   if (!moi) return null
   const classeTete = '-mt-9 flex flex-col items-center gap-1 px-3 pb-3.5 text-center text-foreground no-underline'
   const tete = (
@@ -72,7 +75,7 @@ export function CarteMoi() {
           </LigneRaccourci>
         ) : (
           <>
-            {moi.estConsultant && (
+            {aUneFiche && (
               <LigneRaccourci vers={ROUTES.mesPublications} chiffre="→">
                 {t('moi.mesPublications')}
               </LigneRaccourci>

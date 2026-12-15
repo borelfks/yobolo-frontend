@@ -14,7 +14,7 @@
   - **entreprise** : la Consultation, comme une école ;
   - **consultant** : son aperçu (sa page), la salle, « Mes publications » (dans son espace) et la lecture d'une publication ;
   - tous : Aide et contact, Conditions générales, Notifications (la page mène une école et une entreprise aux leurs), « Créer un espace ».
-- **L'espace personnel fait tout le reste** : le fil de l'accueil, École, Consultation (comme client), Emploi (postuler, Mes candidatures), Mes favoris, les avis. Un espace ne garde **pas de favoris** (`FavorisDuCompte`).
+- **L'espace personnel fait tout le reste** : le fil de l'accueil (avec, en tête, « Que voulez-vous partager ? » pour qui a un espace consultant : on y publie au nom du consultant, et « Mes publications » dans la colonne), École, Consultation (comme client), Emploi (postuler, Mes candidatures), Mes favoris, les avis. Un espace ne garde **pas de favoris** (`FavorisDuCompte`).
 - Après la connexion : le tableau de bord de l'espace où la personne était (`espaceActif`), sinon l'accueil ; la première page d'un espace (`account.home`) est son tableau de bord.
 - Code : `modules/compte/auth/espaces.ts` (`espacesDe`, `estEspace`, `genreEspace`, `accueilEspace`), `useSession` (`personne`, `espaces`, `changerEspace`), `app/layouts/espaces/` (`BasculeEspaceProvider`, `GardeEspace`, `TuileEspace`, `useResumeEspace`), page `CreerEspace`.
 
