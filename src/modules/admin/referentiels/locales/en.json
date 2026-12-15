@@ -406,6 +406,10 @@
     "profils_other": "{{count}} profiles",
     "entreprises_one": "{{count}} company",
     "entreprises_other": "{{count}} companies",
-    "aucun": "Not used yet"
+    "aucun": "Not used yet",
+    "typesEmploi": {
+      "titre": "Job contract types",
+      "sous": "The contract of a “Job” offer (permanent by default)."
+    }
   }
 }

@@ -9,6 +9,7 @@ import { CarteOffreEntreprise } from '@/modules/emploi/candidat/components/Carte
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
+import { CarteLieu } from '@/shared/blocs/CarteLieu'
 import { Encadre } from '@/shared/blocs/Formulaire'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
@@ -138,6 +139,8 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
         <Carte className="gap-2">
           <TitreCarte niveau={3}>{t('localisation')}</TitreCarte>
           <p className="text-sm text-foreground-soft">{[e.adresse, lieu, e.region].filter(Boolean).join(' · ')}</p>
+          {/* La position choisie dans Profil › Coordonnées, sinon le quartier (comme une école). */}
+          <CarteLieu quartier={e.quartier} ville={e.ville} position={e.position} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} className="h-40" />
           {e.siteWeb && (
             <a href={e.siteWeb.startsWith('http') ? e.siteWeb : `https://${e.siteWeb}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm font-bold [overflow-wrap:anywhere] text-primary">
               <Globe className="size-4 shrink-0" aria-hidden />
@@ -146,18 +149,6 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
           )}
         </Carte>
       </div>
-      {(e.avantages?.length ?? 0) > 0 && (
-        <Carte className="gap-2">
-          <TitreCarte niveau={3}>{t('avantages')}</TitreCarte>
-          <div className="flex flex-wrap gap-1.5">
-            {e.avantages!.map((a) => (
-              <Badge key={a} variant="gray" className="h-auto min-h-[30px] max-w-full rounded-sm px-3 py-1 text-meta whitespace-normal [overflow-wrap:anywhere]">
-                {a}
-              </Badge>
-            ))}
-          </div>
-        </Carte>
-      )}
       <section id="offres-entreprise" aria-labelledby="titre-offres-entreprise" className="flex scroll-mt-24 flex-col gap-3 px-4 pt-2 sm:px-0">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="titre-offres-entreprise" className="text-titre-sm font-extrabold tracking-[-0.01em] text-foreground">

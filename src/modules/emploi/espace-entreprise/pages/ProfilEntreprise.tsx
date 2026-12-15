@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useParams } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import { aChange } from '@/shared/utils/modifications'
@@ -13,18 +13,21 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ModaleSiteWeb } from '@/shared/blocs/ModaleSiteWeb'
 import { useProposerSiteWeb } from '@/shared/hooks/useProposerSiteWeb'
 import { useDecoupage, useDomainesActivite } from '@/data/hooks'
-import { BoutonFichier, CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
+import { BoutonFichier, CartePro, EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { CaseACocher, Champ, ChampTelephone, ListeDeroulante, ListeMultiple, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
+import { CarteLieu } from '@/shared/blocs/CarteLieu'
+import { PositionCarte } from '@/shared/blocs/PositionCarte'
+import { ListeTelephones } from '@/shared/blocs/ListeTelephones'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { Entreprise, Lieu, TailleEntreprise } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
 import { FONCTIONS_ENTREPRISE, TAILLES_ENTREPRISE } from '@/shared/utils/emploi'
-import { lireFichier, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
+import { joindreFichier, lireFichier, TAILLE_MAX_DOCUMENT, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { ROUTES } from '@/shared/utils/routes'
 import { Lien } from '@/shared/ui/Lien'
@@ -39,7 +42,7 @@ const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 
 /**
  * « Profil de l'entreprise » (canevas « Entreprise › Profil ») : trois onglets
- * dans l'adresse, Informations générales (logo, présentation, avantages),
+ * dans l'adresse, Informations générales (logo, présentation),
  * Coordonnées, Documents (RCCM et NIU vérifiés par YIBOLO, en lecture).
  */
 export function ProfilEntreprise() {
@@ -103,7 +106,6 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
   const actifs = useDomainesActivite()
   const anciens = useCollection('domainesExpertise').filter((d) => entreprise.domaines.includes(d.id) && !actifs.some((a) => a.id === d.id))
   const domaines = [...actifs, ...anciens]
-  const [avantages, setAvantages] = useState<string[]>(entreprise.avantages ?? [])
   const { account } = useSession()
   // Sans site web : « Vous n’avez pas encore de site web ? » (comme pour une école).
   const site = useProposerSiteWeb(account?.id)
@@ -123,7 +125,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
   const depart = () => ({ nom: entreprise.nom, sigle: entreprise.sigle ?? '', domaines: entreprise.domaines, taille: entreprise.taille as string, anneeCreation: entreprise.anneeCreation ?? '', siteWeb: entreprise.siteWeb ?? '', presentation: entreprise.presentation ?? '' })
   const { register, handleSubmit, watch, setValue, reset, formState } = useForm({ resolver: zodResolver(schema), mode: 'onTouched', defaultValues: depart() })
   const e = formState.errors
-  const modifie = aChange({ ...watch(), avantages }, { ...depart(), avantages: entreprise.avantages ?? [] })
+  const modifie = aChange(watch(), depart())
   // Le logo est enregistré dès qu'il est choisi.
   const changerLogo = async (f: File) => {
     if (f.size > TAILLE_MAX_PHOTO) return void toast.error(t('infos.logoTropLourd'))
@@ -140,7 +142,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         void handleSubmit((v) =>
           enregistrer(
             entreprise.id,
-            { nom: v.nom.trim(), sigle: v.sigle || undefined, domaines: v.domaines, taille: v.taille as TailleEntreprise, anneeCreation: v.anneeCreation || undefined, siteWeb: v.siteWeb || undefined, presentation: v.presentation || undefined, avantages: avantages.length ? avantages : undefined },
+            { nom: v.nom.trim(), sigle: v.sigle || undefined, domaines: v.domaines, taille: v.taille as TailleEntreprise, anneeCreation: v.anneeCreation || undefined, siteWeb: v.siteWeb || undefined, presentation: v.presentation || undefined },
             t('enregistre'),
             tc('errors.save'),
           ).then((ok) => ok && site.proposer(v.siteWeb)),
@@ -188,19 +190,13 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         <Champ id="p-presentation" label={t('infos.presentation')} aide={t('infos.presentationAide')} erreur={e.presentation?.message}>
           <Textarea id="p-presentation" className="h-[130px]" maxLength={1000} placeholder={t('infos.presentationExemple')} aria-invalid={!!e.presentation || undefined} {...register('presentation')} />
         </Champ>
-        <Champ id="p-avantages" label={t('infos.avantages')} facultatif>
-          <ListeLibre id="p-avantages" valeurs={avantages} onChange={setAvantages} maxLength={60} textes={{ aria: (n) => t('infos.avantage', { n }), retirer: (n) => t('infos.retirerAvantage', { n }), ajouter: t('infos.ajouterAvantage'), exemple: t('infos.avantageExemple') }} />
-        </Champ>
       </CartePro>
       <PiedFormulaire modifie={modifie}>
         <Button
           type="button"
           variant="outline"
           disabled={!modifie}
-          onClick={() => {
-            reset(depart())
-            setAvantages(entreprise.avantages ?? [])
-          }}
+          onClick={() => reset(depart())}
         >
           {t('annuler')}
         </Button>
@@ -223,6 +219,8 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
         responsable: z.string().trim(),
         fonction: z.string(),
         telephone: z.string().refine(numeroValide, t('erreurs.telephone')),
+        // Ses autres numéros : vides, ils ne sont pas gardés ; saisis, ils doivent être valides.
+        autres: z.array(z.string().refine((v) => !v.trim() || numeroValide(v), t('erreurs.telephone'))),
         whatsapp: z.boolean(),
         email: z.email(t('erreurs.email')),
         region: z.string().min(1, tc('geographie.erreurs.region')),
@@ -237,6 +235,7 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
     responsable: entreprise.responsable ?? '',
     fonction: entreprise.fonction ?? '',
     telephone: chiffresDuNumero(entreprise.telephone).slice(-9),
+    autres: (entreprise.autresTelephones ?? []).map((n) => chiffresDuNumero(n).slice(-9)),
     whatsapp: entreprise.whatsapp ?? false,
     email: entreprise.email,
     region: entreprise.region,
@@ -249,6 +248,7 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
   const e = formState.errors
   const modifie = aChange(watch(), depart())
   const lieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
+  const autres = watch('autres')
   return (
     <form
       noValidate
@@ -256,7 +256,7 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
         void handleSubmit((v) =>
           enregistrer(
             entreprise.id,
-            { responsable: v.responsable || undefined, fonction: v.fonction || undefined, telephone: formaterNumero(v.telephone), whatsapp: v.whatsapp, email: v.email.trim(), region: v.region, departement: v.departement, arrondissement: v.arrondissement, ville: villeDuLieu(v, arrondissements), quartier: v.quartier.trim(), adresse: v.adresse || undefined },
+            { responsable: v.responsable || undefined, fonction: v.fonction || undefined, telephone: formaterNumero(v.telephone), autresTelephones: v.autres.filter((n) => n.trim()).map(formaterNumero), whatsapp: v.whatsapp, email: v.email.trim(), region: v.region, departement: v.departement, arrondissement: v.arrondissement, ville: villeDuLieu(v, arrondissements), quartier: v.quartier.trim(), adresse: v.adresse || undefined },
             t('enregistre'),
             tc('errors.save'),
           ),
@@ -280,6 +280,8 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
             <Input id="c-email" type="email" aria-invalid={!!e.email || undefined} {...register('email')} />
           </Champ>
         </div>
+        {/* Plusieurs numéros (2026-12-15) : le bloc commun à l'école et à l'entreprise. */}
+        <ListeTelephones id="c-autres" valeurs={autres} onChange={(v) => setValue('autres', v, { shouldValidate: formState.isSubmitted })} erreurs={autres.map((_, i) => e.autres?.[i]?.message)} />
         <ChampsLieu
           titre={t('coordonnees.lieu')}
           valeur={lieu}
@@ -291,6 +293,13 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
         <Champ id="c-adresse" label={t('coordonnees.adresse')}>
           <Input id="c-adresse" placeholder={t('coordonnees.adresseExemple')} {...register('adresse')} />
         </Champ>
+      </CartePro>
+      {/* La carte, comme pour une école : la position exacte (ma position actuelle ou un lien Google Maps), sinon le quartier. */}
+      <CartePro titre={t('coordonnees.carte')}>
+        <div className="grid items-start gap-3.5 lg:grid-cols-2">
+          <CarteLieu quartier={entreprise.quartier} ville={entreprise.ville} position={entreprise.position} lieu={`${entreprise.sigle || entreprise.nom}, ${entreprise.quartier}, ${entreprise.ville}`} />
+          <PositionCarte genre="entreprise" position={entreprise.position} quartier={entreprise.quartier} onEnregistrer={(position) => data.update('entreprises', entreprise.id, { position })} />
+        </div>
       </CartePro>
       <PiedFormulaire modifie={modifie}>
         <Button type="button" variant="outline" disabled={!modifie} onClick={() => reset(depart())}>
@@ -304,17 +313,30 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
   )
 }
 
+/**
+ * Documents : les quatre pièces que YIBOLO vérifie (registre du commerce,
+ * identifiant fiscal, justificatif d'adresse, pièce d'identité du représentant
+ * légal). Une pièce qui manque se joint, une pièce se remplace ; enregistrée
+ * tout de suite. Une entreprise refusée qui envoie une pièce repart « En attente ».
+ */
 function Documents({ entreprise }: { entreprise: Entreprise }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'profil.documents' })
+  const { t: tc } = useTranslation()
   const fichiers = useCollection('fichiers')
-  const piece = (nom: string, detail: string, fichierId?: string) => {
-    const f = fichiers.find((x) => x.id === fichierId)
+  const joindre = async (champ: 'rccmFichierId' | 'niuFichierId' | 'adresseFichierId' | 'representantFichierId', f: File) => {
+    if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(tc('accords.erreurs.tropLourd'))
+    const refusee = entreprise.statut === 'Refusée'
+    const fichier = await joindreFichier(f)
+    await enregistrer(entreprise.id, { [champ]: fichier.id, ...(refusee ? { statut: 'En attente' as const, motifRefus: undefined } : {}) }, refusee ? t('renvoyee') : t('jointe'), tc('errors.save'))
+  }
+  const piece = (nom: string, detail: string, champ: 'rccmFichierId' | 'niuFichierId' | 'adresseFichierId' | 'representantFichierId') => {
+    const f = fichiers.find((x) => x.id === entreprise[champ])
     return (
       <li className="flex flex-wrap items-center gap-3 border-t border-border py-3.5">
         <FileText className="size-5 shrink-0 text-primary" aria-hidden />
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <b className="text-ui text-foreground">{nom}</b>
-          <span className="text-meta text-muted-foreground">{detail}</span>
+          <span className="text-meta text-muted-foreground">{f ? `${detail} · ${f.nom}` : detail}</span>
         </span>
         {f ? (
           <Button asChild variant="outline" size="sm">
@@ -325,14 +347,18 @@ function Documents({ entreprise }: { entreprise: Entreprise }) {
         ) : (
           <span className="text-meta text-muted-foreground">{t('absent')}</span>
         )}
+        <BoutonFichier label={f ? t('remplacer') : t('joindre')} accept=".pdf,.jpg,.jpeg,.png" onFichier={(x) => void joindre(champ, x)} />
       </li>
     )
   }
   return (
     <CartePro titre={t('titre')} description={t('texte')}>
       <ul>
-        {piece(t('rccm'), t('rccmDetail', { numero: entreprise.rccm, date: formaterDate(parseISO(entreprise.dateRccm), 'longue') }), entreprise.rccmFichierId)}
-        {piece(t('niu'), entreprise.niu, entreprise.niuFichierId)}
+        {piece(tc('emploi.pieces.noms.rccm'), t('rccmDetail', { numero: entreprise.rccm, date: formaterDate(parseISO(entreprise.dateRccm), 'longue') }), 'rccmFichierId')}
+        {piece(tc('emploi.pieces.noms.niu'), entreprise.niu, 'niuFichierId')}
+        {/* Les deux autres pièces vérifiées par YIBOLO (images du client, 2026-12-15). */}
+        {piece(tc('emploi.pieces.noms.adresse'), t('adresseDetail'), 'adresseFichierId')}
+        {piece(tc('emploi.pieces.noms.representant'), t('representantDetail'), 'representantFichierId')}
       </ul>
     </CartePro>
   )

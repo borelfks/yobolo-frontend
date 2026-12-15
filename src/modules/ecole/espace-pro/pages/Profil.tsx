@@ -20,7 +20,7 @@ import { Medias } from '@/modules/ecole/espace-pro/components/profil/Medias'
 import { ModaleSiteWeb } from '@/shared/blocs/ModaleSiteWeb'
 import { useProposerSiteWeb } from '@/shared/hooks/useProposerSiteWeb'
 import { useFormationsEcole } from '@/modules/ecole/espace-pro/hooks/useFormationsEcole'
-import { patchEtablissement, prefixer, sousCles, type ProfilForm, type Valeurs } from '@/modules/ecole/espace-pro/proData'
+import { lireAtouts, patchEtablissement, prefixer, sousCles, type ProfilForm, type Valeurs } from '@/modules/ecole/espace-pro/proData'
 import { PiedFormulaire } from '@/shared/blocs/Formulaire'
 
 const ONGLETS = ['', 'coordonnees', 'agrement', 'medias'] as const
@@ -79,6 +79,7 @@ function ProfilEcole() {
     const aVerifier = (champ: string, sur: Onglet) => onglet === sur || champ in saisie
     if (aVerifier('nom', '') && !form.texte('nom', ecole.nom).trim()) e.nom = t('erreurs.nom')
     if (aVerifier('telephone', 'coordonnees') && !numeroValide(form.texte('telephone', ecole.telephone))) e.telephone = t('erreurs.telephone')
+    if (aVerifier('autresTelephones', 'coordonnees') && lireAtouts(form.texte('autresTelephones', '[]')).some((n) => n.trim() && !numeroValide(n))) e.autresTelephones = t('erreurs.telephone')
     if (aVerifier('email', 'coordonnees') && !EMAIL.test(form.texte('email', ecole.email).trim())) e.email = t('erreurs.email')
     if (aVerifier('niu', 'agrement') && !form.texte('niu', ecole.niu ?? '').trim()) e.niu = t('erreurs.niu')
     setErreurs(e)
@@ -93,7 +94,7 @@ function ProfilEcole() {
     try {
       if (accordsRef.current && !(await accordsRef.current.enregistrer())) return
       const valeurs: Valeurs = { ...enregistres, ...saisie }
-      for (const cle of ['telephone', 'telephone2'] as const) if (typeof valeurs[cle] === 'string' && valeurs[cle]) valeurs[cle] = numeroPropre(valeurs[cle] as string)
+      for (const cle of ['telephone'] as const) if (typeof valeurs[cle] === 'string' && valeurs[cle]) valeurs[cle] = numeroPropre(valeurs[cle] as string)
       await data.put('parametres', { id: ecole.id, valeurs: { ...reglages, ...prefixer('profil', valeurs) } })
       const patch = patchEtablissement(valeurs)
       if (Object.keys(patch).length > 0) await data.update('etablissements', ecole.id, patch)

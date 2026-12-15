@@ -66,7 +66,6 @@ export function InfosEntreprise({ f, tuiles }: { f: FicheEntrepriseDonnees; tuil
             { cle: 'annee', libelle: t('entreprise.infos.annee'), valeur: e.anneeCreation ?? nr },
             { cle: 'site', libelle: t('entreprise.infos.site'), valeur: e.siteWeb ?? nr },
             { cle: 'presentation', libelle: t('entreprise.infos.presentation'), valeur: e.presentation ?? nr },
-            { cle: 'avantages', libelle: t('entreprise.infos.avantages'), valeur: e.avantages?.length ? e.avantages.join(' · ') : nr },
           ]}
         />
         <SectionInfos
@@ -76,6 +75,7 @@ export function InfosEntreprise({ f, tuiles }: { f: FicheEntrepriseDonnees; tuil
             { cle: 'responsable', libelle: t('entreprise.coordonnees.responsable'), valeur: e.responsable ?? nr },
             { cle: 'fonction', libelle: t('entreprise.coordonnees.fonction'), valeur: fonction },
             { cle: 'tel', libelle: t('ecole.infos.telephone'), valeur: e.whatsapp ? t('entreprise.coordonnees.whatsapp', { numero: e.telephone }) : e.telephone },
+            { cle: 'autresTel', libelle: t('entreprise.infos.autresTelephones'), valeur: e.autresTelephones?.length ? e.autresTelephones.join(' · ') : nr },
             { cle: 'email', libelle: t('ecole.infos.email'), valeur: e.email },
             { cle: 'region', libelle: t('ecole.infos.region'), valeur: e.region || nr },
             { cle: 'dep', libelle: t('ecole.infos.departement'), valeur: f.departement ?? nr },

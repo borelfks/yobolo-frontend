@@ -9,6 +9,10 @@ import { lireSelection, optionsDuFiltre, parmi, passeFiltres } from '@/modules/e
 import { VignetteTalent } from '@/modules/emploi/espace-entreprise/components/talents/VignetteTalent'
 import { DISPOS, dispoDe, FILTRES_TALENTS, PAR_PAGE_TALENTS, texteTalent, TRIS_TALENTS, trierTalents, valeursTalent, type FiltreTalent } from '@/modules/emploi/espace-entreprise/entrepriseTalents'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
+import { Encadre } from '@/shared/blocs/Formulaire'
+import { Lien } from '@/shared/ui/Lien'
+import { Sparkles } from 'lucide-react'
+import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
@@ -38,6 +42,7 @@ function ListeTalents() {
   const noms = useNomsDomaines()
   const tous = useTalents().map((x) => ({ ...x, domainesNoms: noms(x.profil.domaines) }))
   const [params, setParams] = useParametresRecherche()
+  const { offres } = useMonEntreprise()
   const selection = lireSelection(params, FILTRES_TALENTS)
   const dispo = DISPOS.find((d) => d === params.get('dispo'))
   const permis = params.get('permis') === '1'
@@ -66,7 +71,8 @@ function ListeTalents() {
       p.delete(f)
       valeurs.forEach((v) => p.append(f, v))
     })
-  const toutEffacer = () => modifier((p) => [...FILTRES_TALENTS, 'permis', 'q'].forEach((k) => p.delete(k)))
+  const toutEffacer = () => modifier((p) => [...FILTRES_TALENTS, 'permis', 'q', 'offre'].forEach((k) => p.delete(k)))
+  const suggestion = offres.find((o) => o.id === params.get('offre'))
   const aFiltres = FILTRES_TALENTS.some((f) => selection[f].length > 0) || permis || !!q
   const libelle = (f: FiltreTalent, v: string) =>
     f === 'niveau' ? tc(`emploi.niveaux.${v as (typeof NIVEAUX_ETUDES)[number]}`) : f === 'experience' ? tc(`emploi.experiences.${v as (typeof EXPERIENCES)[number]}`) : f === 'contrat' ? tc(`emploi.contrats.${v as (typeof CONTRATS)[number]}`) : v
@@ -119,6 +125,15 @@ function ListeTalents() {
           </RangeePilules>
         }
       />
+      {/* Venu de « Profils suggérés par YIBOLO » : l'offre pour laquelle les filtres sont posés. */}
+      {suggestion && (
+        <Encadre ton="info" icone={Sparkles} className="max-sm:mx-3">
+          {t('suggestion', { offre: suggestion.titre })}{' '}
+          <Lien to={ROUTES.entreprise.candidatures(suggestion.id)} className="font-bold whitespace-nowrap text-primary">
+            {t('suggestionCandidatures')}
+          </Lien>
+        </Encadre>
+      )}
       <BarreResultats
         texte={resultats}
         tri={{

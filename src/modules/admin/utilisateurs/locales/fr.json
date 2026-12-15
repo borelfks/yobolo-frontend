@@ -717,7 +717,8 @@
       "annee": "Année de création",
       "site": "Site web",
       "presentation": "Présentation",
-      "avantages": "Pourquoi la rejoindre"
+      "avantages": "Pourquoi la rejoindre",
+      "autresTelephones": "Autres numéros"
     },
     "coordonnees": {
       "titre": "Coordonnées",
@@ -740,7 +741,9 @@
       "decidee": "Décidée le {{date}} par {{par}}",
       "peutPublier": "Peut publier des offres et chercher des talents.",
       "nePeutPas": "Ne peut pas encore publier d’offre.",
-      "motif": "Motif du refus : {{motif}}"
+      "motif": "Motif du refus : {{motif}}",
+      "adresseDetail": "Facture, bail ou attestation de domiciliation",
+      "representantDetail": "Carte nationale d’identité, passeport ou carte de séjour"
     },
     "validation": {
       "titre": "Validation par YIBOLO",

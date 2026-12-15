@@ -406,6 +406,10 @@
     "profils_other": "{{count}} profils",
     "entreprises_one": "{{count}} entreprise",
     "entreprises_other": "{{count}} entreprises",
-    "aucun": "Pas encore utilisé"
+    "aucun": "Pas encore utilisé",
+    "typesEmploi": {
+      "titre": "Types de contrat d’un emploi",
+      "sous": "Le contrat d’une offre « Emploi » (CDI par défaut)."
+    }
   }
 }

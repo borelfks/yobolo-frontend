@@ -51,7 +51,7 @@ function versAutoEcole(e: Etablissement, avis: AvisAutoEcole[], inscriptions: In
     permis: e.permis ?? [],
     creation: Number(e.anneeCreation) || 0,
     telephone: e.telephone,
-    telephone2: e.telephone2,
+    autresTelephones: e.autresTelephones,
     whatsapp: e.whatsapp,
     email: e.email,
     site: e.siteWeb ?? '',

@@ -40,8 +40,8 @@ export type Etablissement = {
   permis?: PermisCode[]
   tarifs?: Partial<Record<PermisCode, number>>
   inclus?: string[]
-  /** Téléphone secondaire (Profil › Coordonnées). */
-  telephone2?: string
+  /** Ses autres numéros (Profil › Coordonnées, « Ajouter un numéro », 2026-12-15). */
+  autresTelephones?: string[]
   /** Le téléphone principal est aussi son WhatsApp (Profil › Coordonnées) ; absent : oui. */
   whatsapp?: boolean
   /** Numéro de contribuable (Profil › Agrément & documents). Les accords d'ouverture sont dans la table `accordsEtablissement`. */
@@ -178,7 +178,7 @@ export type AutoEcole = {
   permis: PermisCode[]
   creation: number
   telephone: string
-  telephone2?: string
+  autresTelephones?: string[]
   /** Le téléphone principal est aussi son WhatsApp ; absent : oui. */
   whatsapp?: boolean
   email: string
@@ -1134,6 +1134,8 @@ export type Entreprise = {
   fonction?: string
   telephone: string
   whatsapp?: boolean
+  /** Ses autres numéros (« une entreprise peut avoir plusieurs numéros », 2026-12-15). */
+  autresTelephones?: string[]
   email: string
   region: string
   departement?: string
@@ -1141,20 +1143,24 @@ export type Entreprise = {
   ville: string
   quartier: string
   adresse?: string
+  /** Sa position exacte sur la carte (Profil › Coordonnées) ; sans elle, la carte montre son quartier. */
+  position?: PositionCarte
   logo?: string
   /** Sa bannière (photo large) : en haut de ses offres, de son profil et de sa fiche dans l'admin. */
   banniere?: string
   presentation?: string
   anneeCreation?: string
   siteWeb?: string
-  /** « Pourquoi nous rejoindre » : avantages offerts aux salariés. */
-  avantages?: string[]
   /** Registre du commerce : numéro, date d'immatriculation (AAAA-MM-JJ), extrait (table `fichiers`). */
   rccm: string
   dateRccm: string
   rccmFichierId?: string
   niu: string
   niuFichierId?: string
+  /** Justificatif d'adresse de l'entreprise (table `fichiers`). */
+  adresseFichierId?: string
+  /** Pièce d'identité du représentant légal (table `fichiers`). */
+  representantFichierId?: string
   statut: StatutEntreprise
   /** Validation ou refus par l'équipe YIBOLO : quand, par qui, pourquoi (refus). */
   decideeLe?: string
@@ -1166,6 +1172,8 @@ export type Entreprise = {
 
 /** Les trois types d'offre de YIBOLO (images du client, demande du 2026-12-15) : un emploi, un stage, un contrat d'apprentissage. */
 export type TypeContrat = 'Emploi' | 'Stage' | 'Apprentissage'
+/** Le contrat d'une offre « Emploi » (« Type de contrat / d’emploi », image du client) : CDI ou CDD (avec sa durée) ; rien d'autre (2026-12-15). */
+export type TypeEmploi = 'CDI' | 'CDD'
 /** Ce que coûte un apprentissage à l'apprenti : il paie, ou c'est gratuit (pas de rémunération, demande du 2026-12-05). */
 export type FinancementApprentissage = 'payant' | 'gratuit'
 export type ModeTravail = 'site' | 'hybride' | 'teletravail'
@@ -1182,7 +1190,9 @@ export type Offre = {
   /** Postes ouverts (places, pour un apprentissage). */
   postes: number
   contrat: TypeContrat
-  /** Durée d'un stage ou d'un apprentissage, en mois. */
+  /** Le contrat d'une offre « Emploi » (CDI par défaut). */
+  typeEmploi?: TypeEmploi
+  /** Durée d'un CDD, d'un stage ou d'un apprentissage, en mois. */
   dureeMois?: number
   mode: ModeTravail
   region: string

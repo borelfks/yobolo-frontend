@@ -134,16 +134,23 @@
       "email": "Email",
       "lieu": "Localisation du siège",
       "adresse": "Adresse précise",
-      "adresseExemple": "Rue, immeuble, étage, repère"
+      "adresseExemple": "Rue, immeuble, étage, repère",
+      "carte": "Sur la carte"
     },
     "documents": {
       "titre": "Documents de l’entreprise",
-      "texte": "Les documents vérifiés par YIBOLO. Pour les changer, écrivez-nous depuis « Aide et contact ».",
+      "texte": "Les documents que YIBOLO vérifie. Joignez ceux qui manquent ; remplacez un document refusé ou périmé.",
       "rccm": "Registre du commerce (RCCM)",
       "rccmDetail": "N° {{numero}} · immatriculée le {{date}}",
       "niu": "Numéro de contribuable (NIU)",
       "voir": "Voir le document",
-      "absent": "Document non joint"
+      "absent": "Document non joint",
+      "adresseDetail": "Facture, bail ou attestation de domiciliation",
+      "representantDetail": "Carte nationale d’identité, passeport ou carte de séjour",
+      "joindre": "Joindre le document",
+      "remplacer": "Remplacer",
+      "jointe": "Document enregistré : YIBOLO le vérifiera.",
+      "renvoyee": "Document enregistré : votre entreprise est de nouveau envoyée à YIBOLO pour vérification."
     },
     "erreurs": {
       "nom": "Indiquez la raison sociale.",
@@ -329,7 +336,9 @@
       "Emploi": "Recrutement pour un poste au sein de l’entreprise.",
       "Stage": "Expérience encadrée avec période de stage.",
       "Apprentissage": "Formation pratique en entreprise, selon un contrat payant par l’apprenti."
-    }
+    },
+    "typeEmploi": "Type de contrat / d’emploi",
+    "dureeCdd": "Durée du CDD (mois)"
   },
   "candidatures": {
     "titre": "Candidatures",
@@ -415,7 +424,9 @@
       "confirmer": "Refuser la candidature",
       "erreurMotif": "Choisissez un motif.",
       "erreurAutre": "Précisez le motif."
-    }
+    },
+    "suggeres": "Profils suggérés par YIBOLO",
+    "suggeresPour": "Pour quelle offre ?"
   },
   "talents": {
     "titre": "Talents",
@@ -515,7 +526,9 @@
       "aucunAvis": "Aucune entreprise n’a encore donné son avis sur ce talent.",
       "introuvable": "Ce talent n’est plus visible.",
       "postes": "Postes recherchés"
-    }
+    },
+    "suggestion": "Profils suggérés par YIBOLO pour « {{offre}} » : même domaine et même type d’offre. Retirez un filtre pour en voir plus.",
+    "suggestionCandidatures": "Voir les candidatures de l’offre"
   },
   "statistiques": {
     "titre": "Statistiques",

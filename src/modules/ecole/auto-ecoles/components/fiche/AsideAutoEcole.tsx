@@ -40,7 +40,11 @@ export function ContactAutoEcole({ a, visible, apercu = false }: { a: AutoEcole;
       {visible.contacts && (
         <>
           <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{a.telephone}</p>
-          {a.telephone2 && <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{a.telephone2}</p>}
+          {a.autresTelephones?.map((n) => (
+            <p key={n} className="text-sm [overflow-wrap:anywhere] text-foreground-soft">
+              {n}
+            </p>
+          ))}
           <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{a.email}</p>
         </>
       )}

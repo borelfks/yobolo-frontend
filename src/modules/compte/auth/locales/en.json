@@ -220,8 +220,11 @@
         "taille": "Give the size of your company.",
         "rccm": "Enter your RCCM number.",
         "dateRccm": "Enter the registration date.",
-        "extrait": "Attach the RCCM extract."
-      }
+        "extrait": "Attach the RCCM extract.",
+        "adresse": "Attach the proof of company address.",
+        "representant": "Attach the legal representative’s ID."
+      },
+      "piecesTitre": "Address and legal representative"
     },
     "consultant": {
       "prenomExemple": "E.g. Alain",

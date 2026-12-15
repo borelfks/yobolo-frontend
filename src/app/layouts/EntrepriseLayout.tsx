@@ -15,7 +15,7 @@ import { nomsDesDomaines } from '@/data/hooks'
 const ICONES_STATUT = { enAttente: Clock, validee: BadgeCheck, refusee: OctagonX } as const
 const COULEURS_STATUT = { enAttente: 'text-warning-strong', validee: 'text-success', refusee: 'text-destructive-hover' } as const
 
-/** Le menu de l'espace entreprise : l'entreprise (logo, nom, domaine et ville, statut de validation), puis les rubriques. */
+/** Le menu de l'espace entreprise : l'entreprise (logo, nom, domaine et ville, statut de validation, « Voir ma page publique → »), puis les rubriques. */
 function MenuEntreprise({ onNavigate, enTete }: { onNavigate?: () => void; enTete?: ReactNode }) {
   const { t } = useTranslation('layout')
   const { account } = useSession()
@@ -39,6 +39,8 @@ function MenuEntreprise({ onNavigate, enTete }: { onNavigate?: () => void; enTet
             {t(`entreprise.${cle}`)}
           </span>
         }
+        // Comme une école : sa page publique (son aperçu), sous son nom.
+        lien={{ to: ROUTES.entrepriseEmploi(entreprise.id), label: t('pro.pagePublique') }}
         onNavigate={onNavigate}
         enTete={enTete}
       />

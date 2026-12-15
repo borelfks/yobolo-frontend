@@ -16,7 +16,11 @@ export function ContactEtablissement({ e, apercu = false }: { e: Etablissement; 
       <TitreCarte className="text-base">{t('fiche.aside.contacter')}</TitreCarte>
       {/* Un e-mail long passe à la ligne au lieu de sortir de la carte. */}
       <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.telephone}</p>
-      {e.telephone2 && <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.telephone2}</p>}
+      {e.autresTelephones?.map((n) => (
+            <p key={n} className="text-sm [overflow-wrap:anywhere] text-foreground-soft">
+              {n}
+            </p>
+          ))}
       <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.email}</p>
       {e.siteWeb && (
         <a href={lienSiteWeb(e.siteWeb)} target="_blank" rel="noreferrer" className="text-sm font-semibold [overflow-wrap:anywhere] text-primary no-underline hover:underline">

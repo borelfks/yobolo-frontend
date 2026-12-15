@@ -1,4 +1,5 @@
 import { dateDesDonnees } from '@/shared/utils/dates'
+import { formaterNumero } from '@/shared/utils/telephone'
 import type { Etablissement, ModeCours, SemestreProgramme, TypeEcole } from '@/shared/types'
 
 /**
@@ -66,7 +67,7 @@ export function lireAtouts(texte: string): string[] {
 export function patchEtablissement(valeurs: Valeurs): Partial<Etablissement> {
   const patch: Partial<Etablissement> = {}
   const s = (cle: string) => (typeof valeurs[cle] === 'string' ? (valeurs[cle] as string) : undefined)
-  const champs = ['nom', 'sigle', 'description', 'region', 'departement', 'arrondissement', 'ville', 'quartier', 'telephone', 'email', 'anneeCreation', 'lieuDit', 'adresse', 'siteWeb', 'niu', 'telephone2'] as const
+  const champs = ['nom', 'sigle', 'description', 'region', 'departement', 'arrondissement', 'ville', 'quartier', 'telephone', 'email', 'anneeCreation', 'lieuDit', 'adresse', 'siteWeb', 'niu'] as const
   for (const champ of champs) {
     const v = s(champ)
     if (v !== undefined) patch[champ] = v
@@ -78,6 +79,9 @@ export function patchEtablissement(valeurs: Valeurs): Partial<Etablissement> {
   // Les points forts (Profil › Informations générales) : la liste saisie, sans les lignes vides.
   const atouts = s('atouts')
   if (atouts !== undefined) patch.atouts = lireAtouts(atouts).map((a) => a.trim()).filter(Boolean)
+  // Les autres numéros (Profil › Coordonnées) : la liste saisie, sans les lignes vides, au format des données.
+  const autres = s('autresTelephones')
+  if (autres !== undefined) patch.autresTelephones = lireAtouts(autres).filter((n) => n.trim()).map(formaterNumero)
   return patch
 }
 

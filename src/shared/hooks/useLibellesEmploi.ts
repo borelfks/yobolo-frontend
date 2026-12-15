@@ -1,18 +1,21 @@
 import { useTranslation } from 'react-i18next'
 import type { Offre } from '@/shared/types'
-import { CONTRATS_A_DUREE, estApprentissage } from '@/shared/utils/emploi'
+import { aUneDuree, estApprentissage } from '@/shared/utils/emploi'
 import { fcfa } from '@/shared/utils/format'
 
 /**
- * Les libellés d'une offre, dans la langue choisie (common, emploi.*) : contrat
- * avec sa durée (« CDD · 6 mois »), salaire (« 350 000 – 450 000 FCFA / mois » ;
+ * Les libellés d'une offre, dans la langue choisie (common, emploi.*) : type
+ * d'offre, contrat et durée (« Emploi · CDD · 6 mois »), salaire (« 350 000 – 450 000 FCFA / mois » ;
  * rien quand l'entreprise ne l'a pas saisi), lieu (« Douala, Akwa »). Servent à la personne, à
  * l'entreprise et à l'administration.
  */
 export function useLibellesEmploi() {
   const { t } = useTranslation()
-  const contrat = (o: Pick<Offre, 'contrat' | 'dureeMois'>) =>
-    o.dureeMois && CONTRATS_A_DUREE.includes(o.contrat) ? t('emploi.contratDuree', { contrat: t(`emploi.contrats.${o.contrat}`), count: o.dureeMois }) : t(`emploi.contrats.${o.contrat}`)
+  const contrat = (o: Pick<Offre, 'contrat' | 'dureeMois' | 'typeEmploi'>) => {
+    // Un emploi dit son contrat (« Emploi · CDI ») ; un CDD, un stage, un apprentissage, leur durée.
+    const nom = o.contrat === 'Emploi' && o.typeEmploi ? t('emploi.contratType', { contrat: t('emploi.contrats.Emploi'), type: t(`emploi.typesEmploi.${o.typeEmploi}`) }) : t(`emploi.contrats.${o.contrat}`)
+    return o.dureeMois && aUneDuree(o) ? t('emploi.contratDuree', { contrat: nom, count: o.dureeMois }) : nom
+  }
   const salaire = (min?: number, max?: number): string | undefined => {
     if (!min && !max) return undefined
     if (min && max && min !== max) return t('emploi.salaireEntre', { min: fcfa(min).replace(/\s*FCFA$/, ''), max: fcfa(max) })

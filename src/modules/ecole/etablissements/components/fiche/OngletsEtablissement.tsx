@@ -384,7 +384,7 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
             <dl>
               {/* Contacts et adresse : seulement si l'établissement les montre (Paramètres › Préférences). */}
               {visible.contacts && <LigneInfo cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
-              {visible.contacts && e.telephone2 && <LigneInfo cle={r('telephone2')} valeur={e.telephone2} />}
+              {visible.contacts && !!e.autresTelephones?.length && <LigneInfo cle={r('telephone2')} valeur={e.autresTelephones.join(' · ')} />}
               {visible.contacts && <LigneInfo cle={r('email')} valeur={e.email} />}
               {e.siteWeb && (
                 <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">

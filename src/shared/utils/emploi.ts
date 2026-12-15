@@ -1,6 +1,6 @@
 import { differenceInCalendarDays, parseISO } from 'date-fns'
 import { BriefcaseBusiness, GraduationCap, Handshake, type LucideIcon } from 'lucide-react'
-import type { DisponibiliteEmploi, FinancementApprentissage, ExperienceDemandee, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutCandidature, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat } from '@/shared/types'
+import type { TypeEmploi, DisponibiliteEmploi, FinancementApprentissage, ExperienceDemandee, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutCandidature, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat } from '@/shared/types'
 
 /*
  * L'univers Emploi : les listes de choix (libellés : common, emploi.<liste>.<clé>)
@@ -14,8 +14,12 @@ export const FONCTIONS_ENTREPRISE = ['directeurGeneral', 'gerant', 'responsableR
 export const CONTRATS: readonly TypeContrat[] = ['Emploi', 'Stage', 'Apprentissage']
 /** L'icône d'un type d'offre (images du client) : une mallette, un mortier, une poignée de main. */
 export const ICONE_CONTRAT: Record<TypeContrat, LucideIcon> = { Emploi: BriefcaseBusiness, Stage: GraduationCap, Apprentissage: Handshake }
-/** Les types d'offre qui ont une durée (en mois). */
+/** Le contrat d'une offre « Emploi » (image du client : « Type de contrat / d’emploi »). */
+export const TYPES_EMPLOI: readonly TypeEmploi[] = ['CDI', 'CDD']
+/** Les types d'offre qui ont une durée (en mois) ; un emploi en CDD aussi (`aUneDuree`). */
 export const CONTRATS_A_DUREE: readonly TypeContrat[] = ['Stage', 'Apprentissage']
+/** Une offre a une durée : un stage, un apprentissage, un emploi en CDD. */
+export const aUneDuree = (o: Pick<Offre, 'contrat' | 'typeEmploi'>) => CONTRATS_A_DUREE.includes(o.contrat) || (o.contrat === 'Emploi' && o.typeEmploi === 'CDD')
 /** Un apprentissage : un métier appris dans l'entreprise, souvent payé par l'apprenti ; coût, places, début, ce qu'on apprend et obtient (demande du 2026-12-05). */
 export const estApprentissage = (o: Pick<Offre, 'contrat'>) => o.contrat === 'Apprentissage'
 export const FINANCEMENTS: readonly FinancementApprentissage[] = ['payant', 'gratuit']
@@ -97,3 +101,4 @@ export const piecesDemandees = (o: Pick<Offre, 'lettre' | 'diplomes'>): PieceDem
 
 /** Le CV d'une candidature à un apprentissage est facultatif : un apprenti n'en a souvent pas. */
 export const cvFacultatif = (o: Pick<Offre, 'contrat'>) => estApprentissage(o)
+

@@ -717,7 +717,8 @@
       "annee": "Year founded",
       "site": "Website",
       "presentation": "About",
-      "avantages": "Why join"
+      "avantages": "Why join",
+      "autresTelephones": "Other numbers"
     },
     "coordonnees": {
       "titre": "Contact details",
@@ -740,7 +741,9 @@
       "decidee": "Decided on {{date}} by {{par}}",
       "peutPublier": "Can publish offers and search for talents.",
       "nePeutPas": "Cannot publish offers yet.",
-      "motif": "Reason for declining: {{motif}}"
+      "motif": "Reason for declining: {{motif}}",
+      "adresseDetail": "Bill, lease or domiciliation certificate",
+      "representantDetail": "National ID card, passport or residence permit"
     },
     "validation": {
       "titre": "Validation by YIBOLO",

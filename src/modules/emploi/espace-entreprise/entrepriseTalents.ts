@@ -1,4 +1,6 @@
 import type { Talent } from '@/data/hooks'
+import type { Offre } from '@/shared/types'
+import { ROUTES } from '@/shared/utils/routes'
 
 /*
  * La recherche de talents de l'entreprise (canevas « Talents ») : les filtres
@@ -38,4 +40,17 @@ export function trierTalents<T extends Talent>(liste: T[], tri: TriTalents) {
   if (tri === 'nom') return copie.sort((a, b) => a.compte.name.localeCompare(b.compte.name))
   if (tri === 'recents') return copie.sort((a, b) => (b.profil.le ?? '').localeCompare(a.profil.le ?? ''))
   return copie.sort((a, b) => b.note - a.note || b.avis - a.avis || a.compte.name.localeCompare(b.compte.name))
+}
+
+/**
+ * « Profils suggérés par YIBOLO » pour une offre : les talents filtrés sur ses
+ * domaines (`domainesNoms`) et son type d'offre, avec l'offre dans l'adresse
+ * (`offre`) pour le rappeler en tête de la liste.
+ */
+export function talentsPourOffre(o: Pick<Offre, 'id' | 'contrat'>, domainesNoms: string[]) {
+  const p = new URLSearchParams()
+  domainesNoms.forEach((d) => p.append('domaine', d))
+  p.set('contrat', o.contrat)
+  p.set('offre', o.id)
+  return `${ROUTES.entreprise.talents}?${p.toString()}`
 }

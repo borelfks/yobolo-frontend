@@ -33,25 +33,9 @@ export type ProNavItem = {
 export const proNav: ProNavItem[] = [
   { labelKey: 'pro.nav.dashboard', to: ROUTES.pro.root, icon: LayoutDashboard, end: true },
   { labelKey: 'pro.nav.profile', to: ROUTES.pro.profile(), icon: Building2 },
-  {
-    labelKey: 'pro.nav.trainings',
-    to: ROUTES.pro.trainings,
-    icon: GraduationCap,
-    children: [
-      { labelKey: 'pro.nav.manageTrainings', to: ROUTES.pro.trainings },
-      { labelKey: 'pro.nav.newTraining', to: ROUTES.pro.newTraining },
-    ],
-  },
-  {
-    labelKey: 'pro.nav.contents',
-    to: ROUTES.pro.contents(),
-    icon: FileText,
-    children: [
-      { labelKey: 'pro.nav.news', to: ROUTES.pro.contents() },
-      { labelKey: 'pro.nav.documents', to: ROUTES.pro.contents('documents') },
-      { labelKey: 'pro.nav.faq', to: ROUTES.pro.contents('faq') },
-    ],
-  },
+  // Sans sous-rubriques (« retire les doublons », 2026-12-15) : la liste des formations a son bouton « Créer une formation », Contenus a ses onglets.
+  { labelKey: 'pro.nav.trainings', to: ROUTES.pro.trainings, icon: GraduationCap },
+  { labelKey: 'pro.nav.contents', to: ROUTES.pro.contents(), icon: FileText },
   { labelKey: 'pro.nav.statistics', to: ROUTES.pro.statistics, icon: ChartColumn },
   { labelKey: 'pro.nav.consultations', to: ROUTES.pro.consultations, icon: Handshake },
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
@@ -73,7 +57,7 @@ export const proNavCentre: ProNavItem[] = proNav.map((i) =>
   i.labelKey === 'pro.nav.profile'
     ? { ...i, labelKey: 'pro.nav.profileCentre' }
     : i.labelKey === 'pro.nav.trainings'
-      ? { ...i, labelKey: 'pro.nav.trainingsCentre', icon: Languages, children: [{ labelKey: 'pro.nav.manageCourses', to: ROUTES.pro.trainings }, { labelKey: 'pro.nav.newCourse', to: ROUTES.pro.newTraining }] }
+      ? { ...i, labelKey: 'pro.nav.trainingsCentre', icon: Languages }
       : i,
 )
 

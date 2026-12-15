@@ -21,9 +21,9 @@ import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
-import type { ExperienceDemandee, FinancementApprentissage, Lieu, ModeTravail, NiveauEtudes, Offre, PermisCode, TypeContrat } from '@/shared/types'
+import type { ExperienceDemandee, FinancementApprentissage, Lieu, ModeTravail, NiveauEtudes, Offre, PermisCode, TypeContrat, TypeEmploi } from '@/shared/types'
 import { jourISO } from '@/shared/utils/dates'
-import { CONTRATS, CONTRATS_A_DUREE, ICONE_CONTRAT, EXPERIENCES, FINANCEMENTS, LANGUES_OFFICIELLES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import { aUneDuree, CONTRATS, ICONE_CONTRAT, TYPES_EMPLOI, EXPERIENCES, FINANCEMENTS, LANGUES_OFFICIELLES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { ROUTES } from '@/shared/utils/routes'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
@@ -59,10 +59,10 @@ function Edition() {
   const modele = existante ?? offres.find((o) => o.id === recherche.get('copie'))
   if (!entreprise) return <MessagePage type="404" />
   if (id && !existante) return <MessagePage type="404" />
-  return <Formulaire key={id ?? 'nouvelle'} entrepriseId={entreprise.id} lieuSiege={entreprise} avantagesEntreprise={entreprise.avantages ?? []} domainesEntreprise={entreprise.domaines} offre={existante} modele={modele} aujourdhui={aujourdhui} peutPublier={peutPublier || !!existante} bandeau={<BandeauValidation entreprise={entreprise} />} />
+  return <Formulaire key={id ?? 'nouvelle'} entrepriseId={entreprise.id} lieuSiege={entreprise} domainesEntreprise={entreprise.domaines} offre={existante} modele={modele} aujourdhui={aujourdhui} peutPublier={peutPublier || !!existante} bandeau={<BandeauValidation entreprise={entreprise} />} />
 }
 
-function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntreprise, offre, modele, aujourdhui, peutPublier, bandeau }: { entrepriseId: string; lieuSiege: Partial<Lieu>; avantagesEntreprise: string[]; domainesEntreprise: string[]; offre?: Offre; modele?: Offre; aujourdhui: Date; peutPublier: boolean; bandeau: ReactNode }) {
+function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele, aujourdhui, peutPublier, bandeau }: { entrepriseId: string; lieuSiege: Partial<Lieu>; domainesEntreprise: string[]; offre?: Offre; modele?: Offre; aujourdhui: Date; peutPublier: boolean; bandeau: ReactNode }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'edition' })
   const { t: tc } = useTranslation()
   const { t: te } = useTranslation('entreprise')
@@ -71,7 +71,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
   const [missions, setMissions] = useState<string[]>(modele?.missions ?? [])
   const [competences, setCompetences] = useState<string[]>(modele?.competences ?? [])
   const [diplomesSouhaites, setDiplomesSouhaites] = useState<string[]>(modele?.diplomesSouhaites ?? [])
-  const [avantages, setAvantages] = useState<string[]>(modele?.avantages ?? avantagesEntreprise)
+  const [avantages, setAvantages] = useState<string[]>(modele?.avantages ?? [])
   const [langues, setLangues] = useState<string[]>(modele?.langues ?? ['Français'])
   const [permis, setPermis] = useState<PermisCode[]>(modele?.permis ?? [])
   const [materiel, setMateriel] = useState<string[]>(modele?.materiel ?? [])
@@ -87,6 +87,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
           domaines: z.array(z.string()).min(1, t('erreurs.domaine')),
           postes: z.string().refine((v) => Number.isInteger(Number(v)) && Number(v) >= 1, t('erreurs.postes')),
           contrat: z.string(),
+          typeEmploi: z.string(),
           dureeMois: z.string(),
           mode: z.string(),
           region: z.string().min(1, t('erreurs.lieu')),
@@ -108,7 +109,7 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
           lettre: z.boolean(),
           diplomes: z.boolean(),
         })
-        .refine((v) => !CONTRATS_A_DUREE.includes(v.contrat as TypeContrat) || Number(chiffres(v.dureeMois)) >= 1, { path: ['dureeMois'], message: t('erreurs.duree') })
+        .refine((v) => !aUneDuree({ contrat: v.contrat as TypeContrat, typeEmploi: v.typeEmploi as TypeEmploi }) || Number(chiffres(v.dureeMois)) >= 1, { path: ['dureeMois'], message: t('erreurs.duree') })
         // Un apprentissage n'a pas d'expérience demandée ; payant, il a un coût.
         .refine((v) => v.contrat === 'Apprentissage' || !!v.experience, { path: ['experience'], message: t('erreurs.experience') })
         .refine((v) => v.contrat !== 'Apprentissage' || v.financement !== 'payant' || Number(chiffres(v.cout)) >= 1, { path: ['cout'], message: t('erreurs.cout') })
@@ -130,6 +131,8 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
       domaines: modele?.domaines ?? domainesEntreprise.slice(0, 1),
       postes: String(modele?.postes ?? 1),
       contrat: modele?.contrat ?? 'Emploi',
+      // Un emploi est en CDI par défaut (image du client).
+      typeEmploi: modele?.typeEmploi ?? 'CDI',
       dureeMois: modele?.dureeMois ? String(modele.dureeMois) : '',
       mode: modele?.mode ?? 'site',
       region: lieu.region ?? '',
@@ -156,6 +159,8 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
   const e = formState.errors
   const contrat = watch('contrat') as TypeContrat
   const apprenti = contrat === 'Apprentissage'
+  const typeEmploi = watch('typeEmploi') as TypeEmploi
+  const avecDuree = aUneDuree({ contrat, typeEmploi })
   const financement = watch('financement') as FinancementApprentissage
   // Les langues : le français et l'anglais pour une offre ; toutes celles de l'admin pour un apprentissage (et celles déjà choisies, même désactivées depuis).
   const permises = apprenti ? proposees : proposees.filter((l) => LANGUES_OFFICIELLES.includes(l))
@@ -180,7 +185,8 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
       domaines: v.domaines,
       postes: Number(v.postes),
       contrat: v.contrat as TypeContrat,
-      dureeMois: CONTRATS_A_DUREE.includes(v.contrat as TypeContrat) ? Number(chiffres(v.dureeMois)) : undefined,
+      typeEmploi: v.contrat === 'Emploi' ? (v.typeEmploi as TypeEmploi) : undefined,
+      dureeMois: aUneDuree({ contrat: v.contrat as TypeContrat, typeEmploi: v.typeEmploi as TypeEmploi }) ? Number(chiffres(v.dureeMois)) : undefined,
       mode: v.mode as ModeTravail,
       region: v.region,
       departement: v.departement,
@@ -264,8 +270,14 @@ function Formulaire({ entrepriseId, lieuSiege, avantagesEntreprise, domainesEntr
           <Champ id="o-domaines" label={t('domaine')} requis aide={e.domaines ? undefined : t('domaineAide')} erreur={e.domaines?.message} className="lg:max-w-[50%]">
             <ListeMultiple id="o-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
           </Champ>
-          {CONTRATS_A_DUREE.includes(contrat) && (
-            <Champ id="o-duree" label={t('duree')} requis erreur={e.dureeMois?.message} className="max-w-[240px]">
+          {/* Un emploi : son contrat (« Type de contrat / d’emploi », CDI par défaut) ; un CDD a sa durée. */}
+          {contrat === 'Emploi' && (
+            <Champ id="o-type-emploi" label={t('typeEmploi')} requis className="lg:max-w-[50%]">
+              <ListeDeroulante id="o-type-emploi" valeur={typeEmploi} onChange={(v) => v && setValue('typeEmploi', v, { shouldValidate: valider })} options={TYPES_EMPLOI.map((x) => ({ value: x, label: tc(`emploi.typesEmploi.${x}`) }))} />
+            </Champ>
+          )}
+          {avecDuree && (
+            <Champ id="o-duree" label={contrat === 'Emploi' ? t('dureeCdd') : t('duree')} requis erreur={e.dureeMois?.message} className="max-w-[240px]">
               <Input id="o-duree" inputMode="numeric" placeholder={t('dureeExemple')} aria-invalid={!!e.dureeMois || undefined} {...register('dureeMois')} />
             </Champ>
           )}

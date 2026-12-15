@@ -81,8 +81,7 @@ export function FaitsOffre({ offre: o }: { offre: OffreResumee }) {
 }
 
 /**
- * Les détails : lieu, mode, postes ; description ; missions ; avantages (ceux
- * de l'entreprise) ; pièces demandées. Un apprentissage : lieu, places et
+ * Les détails : lieu, mode, postes ; description ; missions ; avantages ; pièces demandées. Un apprentissage : lieu, places et
  * début ; ce qu'on apprend, ce qu'on obtient à la fin, le matériel à apporter.
  */
 export function DetailsOffre({ offre: o }: { offre: OffreResumee }) {
@@ -90,8 +89,8 @@ export function DetailsOffre({ offre: o }: { offre: OffreResumee }) {
   const { t: tc } = useTranslation()
   const { lieu } = useLibellesEmploi()
   const apprenti = estApprentissage(o)
-  // Les avantages de l'offre ; une offre qui n'en a pas reprend ceux de l'entreprise.
-  const avantages = o.avantages ?? o.entreprise.avantages ?? []
+  // Les avantages se saisissent dans l'offre seulement (plus dans le profil de l'entreprise, 2026-12-15).
+  const avantages = o.avantages ?? []
   const materiel = o.materiel ?? []
   const nomPiece = (p: PieceDemandee) => (p === 'cv' && cvFacultatif(o) ? t('offre.cvFacultatif') : t(`offre.piecesNoms.${p}`))
   return (

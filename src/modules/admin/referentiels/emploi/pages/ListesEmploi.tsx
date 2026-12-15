@@ -8,7 +8,7 @@ import { Conseil } from '@/shared/blocs/Formulaire'
 import { Rangee } from '@/shared/blocs/Rangees'
 import { SkeletonTable, SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Badge } from '@/shared/shadcn/badge'
-import { CONTRATS, EXPERIENCES, FONCTIONS_ENTREPRISE, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import { CONTRATS, EXPERIENCES, FONCTIONS_ENTREPRISE, NIVEAUX_ETUDES, TYPES_EMPLOI } from '@/shared/utils/emploi'
 
 /** Une liste fixe de l'Emploi : chaque valeur, le nombre d'offres, de profils ou d'entreprises qui l'utilisent. */
 function ListeFixe({ titre, sous, lignes }: { titre: string; sous: string; lignes: { nom: string; usage: string }[] }) {
@@ -63,6 +63,11 @@ function Listes() {
         titre={t('contrats.titre')}
         sous={t('contrats.sous')}
         lignes={CONTRATS.map((c) => ({ nom: tc(`emploi.contrats.${c}`), usage: usage(offres.filter((o) => o.contrat === c).length, profils.filter((p) => p.contrats.includes(c)).length) }))}
+      />
+      <ListeFixe
+        titre={t('typesEmploi.titre')}
+        sous={t('typesEmploi.sous')}
+        lignes={TYPES_EMPLOI.map((x) => ({ nom: tc(`emploi.typesEmploi.${x}`), usage: usage(offres.filter((o) => o.contrat === 'Emploi' && (o.typeEmploi ?? 'CDI') === x).length, 0) }))}
       />
       <ListeFixe
         titre={t('niveaux.titre')}

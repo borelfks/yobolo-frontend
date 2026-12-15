@@ -5,6 +5,7 @@ import { Eye, MonitorSmartphone, Pencil } from 'lucide-react'
 import { parseISO } from 'date-fns'
 import { useEvenements, useOffresResumees, useProfilsPro } from '@/data/hooks'
 import { BarreRepartition, CourbeVisites } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
+import { BoutonProfilsSuggeres } from '@/modules/emploi/espace-entreprise/components/BoutonProfilsSuggeres'
 import { ConfirmerSuppressionOffre } from '@/modules/emploi/espace-entreprise/components/ConfirmerSuppressionOffre'
 import { ListeCandidatures } from '@/modules/emploi/espace-entreprise/components/ListeCandidatures'
 import { competencesFrequentes, serieCandidatures } from '@/modules/emploi/espace-entreprise/entrepriseStatistiques'
@@ -93,6 +94,7 @@ function Detail() {
                 {o.fermee ? t('rouvrir') : t('fermer')}
               </Button>
             )}
+            <BoutonProfilsSuggeres offreId={o.id} />
             <MenuPlus
               label={t('plus')}
               className="border border-border max-lg:w-full"

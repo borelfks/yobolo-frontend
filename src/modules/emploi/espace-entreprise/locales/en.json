@@ -134,16 +134,23 @@
       "email": "Email",
       "lieu": "Head office location",
       "adresse": "Exact address",
-      "adresseExemple": "Street, building, floor, landmark"
+      "adresseExemple": "Street, building, floor, landmark",
+      "carte": "On the map"
     },
     "documents": {
       "titre": "Company documents",
-      "texte": "The documents checked by YIBOLO. To change them, contact us from “Help and contact”.",
+      "texte": "The documents YIBOLO checks. Attach the missing ones; replace a declined or expired document.",
       "rccm": "Trade register (RCCM)",
       "rccmDetail": "No. {{numero}} · registered on {{date}}",
       "niu": "Taxpayer number (NIU)",
       "voir": "View the document",
-      "absent": "Document not attached"
+      "absent": "Document not attached",
+      "adresseDetail": "Bill, lease or domiciliation certificate",
+      "representantDetail": "National ID card, passport or residence permit",
+      "joindre": "Attach the document",
+      "remplacer": "Replace",
+      "jointe": "Document saved: YIBOLO will check it.",
+      "renvoyee": "Document saved: your company is sent to YIBOLO for review again."
     },
     "erreurs": {
       "nom": "Enter the company name.",
@@ -329,7 +336,9 @@
       "Emploi": "Recruitment for a position within the company.",
       "Stage": "Supervised experience over an internship period.",
       "Apprentissage": "Hands-on training in the company, under a contract paid by the apprentice."
-    }
+    },
+    "typeEmploi": "Contract / employment type",
+    "dureeCdd": "Fixed-term length (months)"
   },
   "candidatures": {
     "titre": "Applications",
@@ -415,7 +424,9 @@
       "confirmer": "Decline the application",
       "erreurMotif": "Choose a reason.",
       "erreurAutre": "Specify the reason."
-    }
+    },
+    "suggeres": "Profiles suggested by YIBOLO",
+    "suggeresPour": "For which offer?"
   },
   "talents": {
     "titre": "Talents",
@@ -515,7 +526,9 @@
       "aucunAvis": "No company has reviewed this talent yet.",
       "introuvable": "This talent is no longer visible.",
       "postes": "Positions sought"
-    }
+    },
+    "suggestion": "Profiles suggested by YIBOLO for “{{offre}}”: same sector and same offer type. Remove a filter to see more.",
+    "suggestionCandidatures": "See the offer’s applications"
   },
   "statistiques": {
     "titre": "Statistics",

@@ -220,8 +220,11 @@
         "taille": "Indiquez la taille de votre entreprise.",
         "rccm": "Indiquez votre numéro RCCM.",
         "dateRccm": "Indiquez la date d’immatriculation.",
-        "extrait": "Joignez l’extrait du RCCM."
-      }
+        "extrait": "Joignez l’extrait du RCCM.",
+        "adresse": "Joignez le justificatif d’adresse de l’entreprise.",
+        "representant": "Joignez la pièce d’identité du représentant légal."
+      },
+      "piecesTitre": "Adresse et représentant légal"
     },
     "consultant": {
       "prenomExemple": "Ex. : Alain",

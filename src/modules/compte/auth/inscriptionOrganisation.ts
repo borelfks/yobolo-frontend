@@ -12,7 +12,7 @@ import { joindreFichier, tailleFichier } from '@/shared/utils/fichiers'
 /** Les documents d'une école : accords de création et d'ouverture, NIU et son certificat. */
 export type DocumentsEcoleSaisis = { creation: AccordSaisi[]; ouverture: AccordSaisi[]; niu: string; certificat: File | null }
 /** Les documents d'une entreprise : registre du commerce (numéro, date, extrait), NIU et son certificat. */
-export type DocumentsEntrepriseSaisis = { rccm: string; dateRccm: string; extrait: File; niu: string; certificat: File }
+export type DocumentsEntrepriseSaisis = { rccm: string; dateRccm: string; extrait: File; niu: string; certificat: File; adresse: File; representant: File }
 
 /** Un diplôme ou une certification saisi à l'inscription d'un consultant, avec son document. */
 export type DiplomeSaisi = { intitule: string; organisme: string; annee: string; document: File }
@@ -90,6 +90,8 @@ export async function creerEntreprise(brouillon: Compte, d: DocumentsEntrepriseS
       rccmFichierId: await joindre(d.extrait),
       niu: d.niu,
       niuFichierId: await joindre(d.certificat),
+      adresseFichierId: await joindre(d.adresse),
+      representantFichierId: await joindre(d.representant),
       statut: 'En attente',
       le: new Date().toISOString(),
     },

@@ -41,7 +41,7 @@
 | Établissement vérifié · Agréée | badges de confiance |
 | Voir les informations · Voir le profil | ouvrir une fiche |
 
-**Menus de l'espace pro (libellés exacts) :** Tableau de bord · Profil de l'établissement · Formations (Gérer les formations, Créer une formation) · Contenus et informations (Contenus & actualités, Documents à télécharger, FAQ (Questions fréquentes)) · Statistiques · Paramètres.
+**Menus de l'espace pro (libellés exacts) :** Tableau de bord · Profil de l'établissement · Formations · Contenus et informations · Statistiques · Consultations · Paramètres (sans sous-rubriques depuis le 2026-12-15).
 
 **Statut d'une formation :** aucun : une formation enregistrée est publiée (plus de « Brouillon » depuis le 2026-12-01, plus de « En attente » depuis le 2026-11-27).
 
