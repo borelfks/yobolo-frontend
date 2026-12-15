@@ -185,7 +185,8 @@
       "toutes": "Toutes ({{count}})",
       "nouvelle": "Envoyées ({{count}})",
       "retenue": "Retenues ({{count}})",
-      "refusee": "Non retenues ({{count}})"
+      "refusee": "Non retenues ({{count}})",
+      "attente": "En attente ({{count}})"
     },
     "envoyee": "Envoyée {{quand}}",
     "envoyeeVerifie": "Envoyée {{quand}} avec la mention « Profil vérifié »",
@@ -193,7 +194,8 @@
       "nouvelle": "en cours d’examen",
       "retenue": "l’entreprise va vous contacter",
       "refusee": "motif : {{motif}}",
-      "refuseeSansMotif": "l’entreprise n’a pas retenu votre candidature"
+      "refuseeSansMotif": "l’entreprise n’a pas retenu votre candidature",
+      "attente": "l’entreprise prendra sa décision plus tard"
     },
     "voirOffre": "Voir l’offre",
     "retirer": "Retirer ma candidature",
@@ -429,5 +431,34 @@
     "aucuneTexte": "Cette entreprise n’a pas d’offre en ligne pour le moment.",
     "verifiees": "Les entreprises de YIBOLO sont vérifiées avant publication.",
     "voirEntreprise": "Voir l’entreprise et ses offres"
+  },
+  "bureau": {
+    "titre": "Entretien — {{offre}}",
+    "avec": "Bureau privé · avec {{nom}}",
+    "quand": "Entretien le {{quand}} ({{relatif}}).",
+    "prevu": "Prévu le {{quand}}",
+    "retourEntreprise": "Retour à l’entretien",
+    "retourCandidat": "Retour à mes candidatures",
+    "termine": "Cet entretien est terminé : le Bureau privé est fermé.",
+    "annule": "Cet entretien est annulé : le Bureau privé est fermé.",
+    "presentiel": "Cet entretien a lieu en présentiel.",
+    "terminer": "Terminer l’entretien",
+    "termineToast": "Entretien terminé : écrivez votre compte rendu."
+  },
+  "entretien": {
+    "titre": "Entretien",
+    "quand": "{{format}}, le {{quand}}",
+    "note": "Note de l’entreprise : {{note}}",
+    "confirmer": "Confirmer l’entretien",
+    "decliner": "Je ne peux pas",
+    "confirme": "Entretien confirmé : {{entreprise}} est prévenue.",
+    "echanger": "Échanger avec l’entreprise",
+    "declinerTitre": "Vous ne pouvez pas venir ?",
+    "declinerTexte": "{{entreprise}} sera prévenue et pourra vous proposer un autre créneau.",
+    "declinerMessage": "Un mot pour l’entreprise (facultatif)",
+    "annuler": "Retour",
+    "declineToast": "L’entreprise est prévenue.",
+    "echangesTitre": "Échanges avec {{entreprise}}",
+    "fermer": "Fermer"
   }
 }

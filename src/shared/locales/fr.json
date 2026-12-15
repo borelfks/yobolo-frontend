@@ -459,7 +459,8 @@
     "candidatures": {
       "nouvelle": "Nouvelle",
       "retenue": "Retenue",
-      "refusee": "Refusée"
+      "refusee": "Refusée",
+      "attente": "En attente"
     },
     "statuts": {
       "enAttente": "En attente de validation",
@@ -491,7 +492,8 @@
     "candidaturesCandidat": {
       "nouvelle": "Envoyée",
       "retenue": "Retenue",
-      "refusee": "Non retenue"
+      "refusee": "Non retenue",
+      "attente": "En attente"
     },
     "verifie": "Profil vérifié",
     "salaireMois": "{{montant}} / mois",
@@ -514,7 +516,35 @@
       "CDI": "CDI",
       "CDD": "CDD"
     },
-    "contratType": "{{contrat}} · {{type}}"
+    "contratType": "{{contrat}} · {{type}}",
+    "entretiens": {
+      "formats": {
+        "enLigne": "En ligne sur YIBOLO",
+        "presentiel": "En présentiel"
+      },
+      "statuts": {
+        "propose": "En attente de confirmation",
+        "confirme": "Confirmé",
+        "termine": "Terminé",
+        "annule": "Annulé",
+        "decline": "Décliné par le candidat"
+      },
+      "bureau": "Ouvrir le Bureau privé",
+      "bureauAide": "Le Bureau privé s’ouvre le jour de l’entretien, une fois le créneau confirmé.",
+      "notifications": {
+        "proposeTitre": "Invitation à un entretien",
+        "modifieTitre": "Entretien : nouveau créneau proposé",
+        "proposeTexteEnLigne": "{{entreprise}} vous propose un entretien en ligne pour « {{offre}} », le {{quand}}. Confirmez le créneau dans Mes candidatures.",
+        "proposeTextePresentiel": "{{entreprise}} vous propose un entretien en présentiel pour « {{offre}} », le {{quand}}. Confirmez le créneau dans Mes candidatures.",
+        "confirmeTitre": "Entretien confirmé",
+        "confirmeTexte": "{{nom}} a confirmé l’entretien du {{quand}}.",
+        "declineTitre": "Entretien décliné",
+        "declineTexte": "{{nom}} ne peut pas venir à l’entretien du {{quand}}. Proposez-lui un autre créneau.",
+        "annuleTitre": "Entretien annulé",
+        "annuleTexte": "{{entreprise}} a annulé l’entretien du {{quand}}.",
+        "motif": "Message : {{motif}}"
+      }
+    }
   },
   "siteWeb": {
     "titre": "Vous n’avez pas encore de site web ?",
@@ -849,5 +879,30 @@
     "autre": "Téléphone {{n}}",
     "retirer": "Retirer le téléphone {{n}}",
     "ajouter": "Ajouter un numéro"
+  },
+  "salle": {
+    "micro": "Micro",
+    "camera": "Caméra",
+    "microCoupe": "micro coupé",
+    "cameraCoupee": "caméra coupée",
+    "entrer": "Entrer dans la salle",
+    "simule": "Appel simulé : l’appel vidéo arrivera avec la mise en ligne de YIBOLO. La conversation et les documents sont bien gardés.",
+    "vous": "Vous",
+    "ecranPartage": "Écran de {{nom}}",
+    "couperMicro": "Couper le micro",
+    "activerMicro": "Activer le micro",
+    "couperCamera": "Couper la caméra",
+    "activerCamera": "Activer la caméra",
+    "partagerEcran": "Partager l’écran",
+    "quitter": "Quitter",
+    "conversation": "Conversation",
+    "aucunMessage": "Aucun message pour l’instant.",
+    "ecrire": "Écrire un message",
+    "envoyer": "Envoyer",
+    "documentPartage": "Document partagé : {{nom}}",
+    "documents_one": "Document partagé ({{count}})",
+    "documents_other": "Documents partagés ({{count}})",
+    "partager": "Partager un document",
+    "tropLourd": "Le document dépasse 3 Mo."
   }
 }

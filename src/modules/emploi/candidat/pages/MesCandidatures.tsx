@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BriefcaseBusiness } from 'lucide-react'
 import { toast } from 'sonner'
-import { data } from '@/data'
+import { data, useCollection } from '@/data'
 import { useCandidaturesCompte, useCandidatureVerifiee, useOffresResumees } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -21,11 +21,13 @@ import { Lien } from '@/shared/ui/Lien'
 import { dateRelative } from '@/shared/utils/dates'
 import { STATUTS_CANDIDATURE } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
+import { entretienDe } from '@/shared/utils/entretiens'
+import { EntretienCandidat } from '@/modules/emploi/candidat/components/EntretienCandidat'
 
 type Filtre = 'toutes' | StatutCandidature
 const FILTRES: Filtre[] = ['toutes', ...STATUTS_CANDIDATURE]
 /** Le badge d'une candidature, vue par la personne : Envoyée (bleu), Retenue (vert), Non retenue (gris). */
-const TON = { nouvelle: 'blue', retenue: 'green', refusee: 'gray' } as const satisfies Record<StatutCandidature, string>
+const TON = { nouvelle: 'blue', attente: 'amber', retenue: 'green', refusee: 'gray' } as const satisfies Record<StatutCandidature, string>
 
 /**
  * « Mes candidatures » (canevas, menu du compte) : la page « Mes favoris »,
@@ -58,6 +60,7 @@ function ListeCandidatures() {
   const verifiee = useCandidatureVerifiee()
   const offres = useOffresResumees({ fermees: true })
   const [aRetirer, setARetirer] = useState<Candidature | null>(null)
+  const entretiens = useCollection('entretiens')
   const filtre: Filtre = FILTRES.find((f) => f === parametres.get('statut')) ?? 'toutes'
   const nombre = (f: Filtre) => candidatures.filter((c) => f === 'toutes' || c.statut === f).length
   const affichees = candidatures.filter((c) => filtre === 'toutes' || c.statut === filtre)
@@ -66,6 +69,8 @@ function ListeCandidatures() {
   const retirer = async () => {
     if (!aRetirer) return
     try {
+      // Ses entretiens partent avec elle : l'entreprise ne les voit plus.
+      for (const x of entretiens.filter((x) => x.candidatureId === aRetirer.id)) await data.remove('entretiens', x.id)
       await data.remove('candidatures', aRetirer.id)
       toast(t('candidatures.retiree'))
     } catch (e) {
@@ -101,7 +106,13 @@ function ListeCandidatures() {
                 }
                 titre={o?.titre ?? '—'}
                 sous={o ? `${o.entreprise.nom} · ${o.ville}` : undefined}
-                details={`${envoyee} · ${etat(c)}`}
+                details={
+                  <>
+                    {`${envoyee} · ${etat(c)}`}
+                    {/* L'entretien proposé par l'entreprise (images du client, 2026-12-15). */}
+                    {entretienDe(entretiens, c.id) && <EntretienCandidat e={entretienDe(entretiens, c.id)!} entreprise={o?.entreprise.nom ?? ''} />}
+                  </>
+                }
                 actions={
                   <>
                     {o && (

@@ -63,13 +63,13 @@ function Detail() {
 
   const etat = etatOffre(o, aujourdhui)
   const siennes = candidatures.filter((c) => c.offreId === o.id)
-  const nombre = { nouvelle: 0, retenue: 0, refusee: 0 }
+  const nombre = { nouvelle: 0, attente: 0, retenue: 0, refusee: 0 }
   for (const c of siennes) nombre[c.statut] += 1
   const vues = evenements.filter((e) => e.type === 'vueOffre' && e.offreId === o.id).length
   const serie = serieCandidatures(siennes, parseISO(o.le), aujourdhui, true)
   const points = serie.points.map((p) => ({ date: serie.parSemaine ? tp('courbe.semaineDu', { date: formaterDate(p.le, 'jourMois') }) : formaterDate(p.le, 'jourMois'), vues: p.valeur }))
   const competences = competencesFrequentes(siennes, profils)
-  const maxEtape = Math.max(1, nombre.nouvelle, nombre.retenue, nombre.refusee)
+  const maxEtape = Math.max(1, nombre.nouvelle, nombre.attente, nombre.retenue, nombre.refusee)
   const part = (n: number) => tp('pourcent', { n: siennes.length ? Math.round((n / siennes.length) * 100) : 0 })
   const vide = (texte: string) => <p className="rounded-md bg-muted px-3.5 py-3 text-sm text-muted-foreground">{texte}</p>
 
@@ -131,7 +131,7 @@ function Detail() {
         <CartePro titre={t('repartition.titre')} description={t('repartition.total', { count: siennes.length })}>
           {siennes.length === 0
             ? vide(t('vides.repartition'))
-            : (['nouvelle', 'retenue', 'refusee'] as const).map((s) => <BarreRepartition key={s} nom={t(`repartition.${s}`)} valeur={num(nombre[s])} part={part(nombre[s])} relatif={(nombre[s] / maxEtape) * 100} />)}
+            : (['nouvelle', 'attente', 'retenue', 'refusee'] as const).map((s) => <BarreRepartition key={s} nom={t(`repartition.${s}`)} valeur={num(nombre[s])} part={part(nombre[s])} relatif={(nombre[s] / maxEtape) * 100} />)}
         </CartePro>
       </div>
       {competences.length > 0 && (

@@ -1,0 +1,6 @@
+[
+  {"id": "entretien-scd-jean", "candidatureId": "cand-jean-1", "offreId": "scd-comptable", "entrepriseId": "scd", "compteId": "compte-jean-dupont", "candidatNom": "Jean Dupont", "format": "enLigne", "quand": "J+0 18:00", "note": "Échanger sur votre expérience en comptabilité générale et sur Sage Comptabilité.", "statut": "propose", "proposeLe": "J-0 08:30"},
+  {"id": "entretien-scd-kamga", "candidatureId": "cand-4", "offreId": "scd-commercial", "entrepriseId": "scd", "compteId": "compte-p5", "candidatNom": "Junior Kamga", "format": "presentiel", "adresse": "Boulevard de la Liberté, immeuble SCD, Akwa, Douala", "quand": "J+1 09:00", "statut": "confirme", "proposeLe": "J-2 10:00", "confirmeLe": "J-1 18:20"},
+  {"id": "entretien-scd-mbida", "candidatureId": "cand-2", "offreId": "scd-comptable", "entrepriseId": "scd", "compteId": "compte-p3", "candidatNom": "Arnaud Mbida", "format": "enLigne", "quand": "J+3 10:00", "note": "Prévoir vos relevés de notes du BTS.", "statut": "propose", "proposeLe": "J-0 07:45"},
+  {"id": "entretien-scd-ekane", "candidatureId": "cand-7", "offreId": "scd-stage-marketing", "entrepriseId": "scd", "compteId": "compte-p8", "candidatNom": "Ruth Ekane", "format": "enLigne", "quand": "J-2 14:00", "statut": "termine", "proposeLe": "J-6 09:00", "confirmeLe": "J-5 12:10", "termineLe": "J-2 14:50"}
+]

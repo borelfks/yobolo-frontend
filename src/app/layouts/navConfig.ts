@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Handshake, House, Inbox, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Star, Users, Video, Wallet } from 'lucide-react'
+import { CalendarClock, Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Handshake, House, Inbox, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Star, Users, Video, Wallet } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -68,6 +68,7 @@ export const entrepriseNav: ProNavItem[] = [
   // Sans sous-rubriques : « Gérer les offres » doublait la rubrique, « Publier une offre » le bouton de la liste (demande du 2026-12-15).
   { labelKey: 'entreprise.nav.offres', to: ROUTES.entreprise.offres, icon: Briefcase },
   { labelKey: 'entreprise.nav.candidatures', to: ROUTES.entreprise.candidatures(), icon: UserCheck },
+  { labelKey: 'entreprise.nav.entretiens', to: ROUTES.entreprise.entretiens(), icon: CalendarClock },
   { labelKey: 'entreprise.nav.talents', to: ROUTES.entreprise.talents, icon: Users },
   { labelKey: 'entreprise.nav.statistiques', to: ROUTES.entreprise.statistiques, icon: ChartColumn },
   { labelKey: 'entreprise.nav.consultations', to: ROUTES.entreprise.consultations, icon: Handshake },

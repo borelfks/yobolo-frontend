@@ -1,9 +1,7 @@
 import { useCandidatureVerifiee, useComptes } from '@/data/hooks'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import { X } from 'lucide-react'
-import { data } from '@/data'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 import { Portrait } from '@/shared/blocs/Rangees'
@@ -12,13 +10,12 @@ import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { Candidature, StatutCandidature } from '@/shared/types'
-import { dateRelative, horodatage } from '@/shared/utils/dates'
-import { notifier } from '@/shared/utils/notifications'
-import { ROUTES } from '@/shared/utils/routes'
+import { dateRelative } from '@/shared/utils/dates'
 import { BadgeCandidature, BadgeVerifie } from '@/shared/blocs/BadgesEmploi'
 import { FenetreRefus } from '@/modules/emploi/espace-entreprise/components/FenetreRefus'
 import { FenetreDossier } from '@/modules/emploi/espace-entreprise/components/FenetreDossier'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
+import { useDecisionCandidature } from '@/modules/emploi/espace-entreprise/hooks/useDecisionCandidature'
 
 type Filtre = 'toutes' | 'verifies' | StatutCandidature
 type Tri = 'verifies' | 'recentes'
@@ -31,7 +28,6 @@ type Tri = 'verifies' | 'recentes'
  */
 export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'candidatures' })
-  const { t: tc } = useTranslation()
   const { entreprise, offres, candidatures } = useMonEntreprise()
   const [recherche, setRecherche] = useParametresRecherche()
   const [filtre, setFiltre] = useState<Filtre>('toutes')
@@ -45,6 +41,7 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
     const c = comptes.find((x) => x.id === compteId)
     return { src: c?.avatar || undefined, civilite: c?.civilite }
   }
+  const deciderSur = useDecisionCandidature()
   if (!entreprise) return <MessagePage type="404" />
 
   const offre = offreFixe ?? recherche.get('offre') ?? 'toutes'
@@ -58,25 +55,7 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
   const choisirOffre = (v: string) => setRecherche(v === 'toutes' ? new URLSearchParams() : new URLSearchParams({ offre: v }), { replace: true })
 
   const decider = async (c: Candidature, statut: StatutCandidature, motif?: string, message?: string) => {
-    try {
-      await data.update('candidatures', c.id, { statut, motif: statut === 'refusee' ? motif : undefined })
-      // Le candidat est prévenu d'une décision (pas d'un retour à « Nouvelle »).
-      if (c.compteId && statut !== 'nouvelle') {
-        const valeurs = { entreprise: entreprise.nom, offre: titreOffre(c.offreId) }
-        await notifier(c.compteId, {
-          type: 'candidature',
-          vers: ROUTES.candidatures,
-          titre: statut === 'retenue' ? t('notification.retenueTitre') : t('notification.refuseeTitre'),
-          texte: statut === 'retenue' ? t('notification.retenueTexte', valeurs) : [t('notification.refuseeTexte', valeurs), motif && t('notification.motif', { motif }), message].filter(Boolean).join(' '),
-          quand: horodatage(),
-        })
-      }
-      toast.success(statut === 'retenue' ? t('retenue', { nom: c.nom }) : statut === 'refusee' ? t('refusee', { nom: c.nom }) : t('remise', { nom: c.nom }))
-      setOuverte(null)
-    } catch (e) {
-      console.error(e)
-      toast.error(tc('errors.save'))
-    }
+    if (await deciderSur(c, statut, motif, message)) setOuverte(null)
   }
   const dossier = candidatures.find((c) => c.id === ouverte) ?? null
 
@@ -99,6 +78,7 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
             <ToggleGroupItem value="toutes">{t('toutes', { count: deLOffre.length })}</ToggleGroupItem>
             <ToggleGroupItem value="verifies">{t('verifies', { count: deLOffre.filter(verifiee).length })}</ToggleGroupItem>
             <ToggleGroupItem value="nouvelle">{t('nouvelles', { count: nombre('nouvelle') })}</ToggleGroupItem>
+            <ToggleGroupItem value="attente">{t('enAttente', { count: nombre('attente') })}</ToggleGroupItem>
             <ToggleGroupItem value="retenue">{t('retenues', { count: nombre('retenue') })}</ToggleGroupItem>
             <ToggleGroupItem value="refusee">{t('refusees', { count: nombre('refusee') })}</ToggleGroupItem>
           </ToggleGroup>
@@ -132,7 +112,7 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
             <Button variant="outline" size="sm" onClick={() => setOuverte(c.id)}>
               {t('voir')}
             </Button>
-            {c.statut === 'nouvelle' ? (
+            {c.statut === 'nouvelle' || c.statut === 'attente' ? (
               <>
                 <Button variant="outline" size="sm" className="border-success text-success" onClick={() => void decider(c, 'retenue')}>
                   {t('retenir')}

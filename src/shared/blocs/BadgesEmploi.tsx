@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/shared/shadcn/badge'
-import type { StatutCandidature, StatutEntreprise } from '@/shared/types'
+import type { Entretien, StatutCandidature, StatutEntreprise } from '@/shared/types'
 import { CLE_STATUT_ENTREPRISE, TON_CANDIDATURE, TON_ENTREPRISE, TON_ETAT_OFFRE, type EtatOffre } from '@/shared/utils/emploi'
 
 /*
@@ -24,6 +24,14 @@ export function BadgeCandidature({ statut }: { statut: StatutCandidature }) {
 export function BadgeEntreprise({ statut }: { statut: StatutEntreprise }) {
   const { t } = useTranslation()
   return <Badge variant={TON_ENTREPRISE[statut]}>{t(`emploi.statuts.${CLE_STATUT_ENTREPRISE[statut]}`)}</Badge>
+}
+
+/** L'état d'un entretien (« En attente de confirmation », « Confirmé », « Terminé », « Annulé », « Décliné par le candidat »). */
+export function BadgeEntretien({ e }: { e: Pick<Entretien, 'statut' | 'annulePar'> }) {
+  const { t } = useTranslation()
+  const cle = e.statut === 'annule' && e.annulePar === 'candidat' ? 'decline' : e.statut
+  const ton = { propose: 'amber', confirme: 'green', termine: 'gray', annule: 'red', decline: 'red' } as const
+  return <Badge variant={ton[cle]}>{t(`emploi.entretiens.statuts.${cle}`)}</Badge>
 }
 
 /** « ✓ Profil vérifié » : le profil professionnel du candidat est validé par YIBOLO (`long` : « … par YIBOLO »). */

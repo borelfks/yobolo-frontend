@@ -1,0 +1,181 @@
+import { useMemo } from 'react'
+import { useNavigate, useParams } from '@tanstack/react-router'
+import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { toast } from 'sonner'
+import { format, parseISO } from 'date-fns'
+import { MapPin, MonitorPlay } from 'lucide-react'
+import { useCollection } from '@/data'
+import { EnTeteCandidat } from '@/modules/emploi/espace-entreprise/components/BlocsEntretien'
+import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
+import { CartePro, EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
+import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
+import { MessagePage } from '@/shared/blocs/Etats'
+import { Champ, Encadre, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
+import { Button } from '@/shared/shadcn/button'
+import { Input } from '@/shared/shadcn/input'
+import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
+import { Textarea } from '@/shared/shadcn/textarea'
+import type { FormatEntretien } from '@/shared/types'
+import { formaterDate, jourISO } from '@/shared/utils/dates'
+import { entretienDe, proposerEntretien } from '@/shared/utils/entretiens'
+import { allerALErreur } from '@/shared/utils/erreurs'
+import { ROUTES } from '@/shared/utils/routes'
+
+/** Les heures proposées pour un entretien, de 7 h à 18 h 30, toutes les demi-heures. */
+const HEURES = Array.from({ length: 24 }, (_, i) => `${String(7 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`)
+const FORMATS: { valeur: FormatEntretien; icone: typeof MonitorPlay }[] = [
+  { valeur: 'enLigne', icone: MonitorPlay },
+  { valeur: 'presentiel', icone: MapPin },
+]
+
+/**
+ * « Proposer un entretien » (image du client) : le candidat, puis 1. le format
+ * (en ligne sur YIBOLO, dans le Bureau privé, ou en présentiel à une adresse),
+ * 2. le créneau (jour, heure, note facultative), 3. le récapitulatif ;
+ * « Envoyer la proposition » : le candidat est prévenu et doit confirmer. Sert
+ * aussi à modifier une proposition (`/entretiens/:id/modifier`).
+ */
+export function ProposerEntretien() {
+  return (
+    <ChargementDonnees fallback={<SquelettePro cartes={3} />}>
+      <Formulaire />
+    </ChargementDonnees>
+  )
+}
+
+function Formulaire() {
+  const { t } = useTranslation('entreprise', { keyPrefix: 'entretiens' })
+  const { t: tc } = useTranslation()
+  const navigate = useNavigate()
+  const { id } = useParams({ strict: false }) as { id?: string }
+  const [params, setParams] = useParametresRecherche()
+  const { entreprise, candidatures, offres, aujourdhui } = useMonEntreprise()
+  const entretiens = useCollection('entretiens')
+  const ancien = id ? entretiens.find((e) => e.id === id && e.entrepriseId === entreprise?.id) : undefined
+  const candidatureId = ancien?.candidatureId ?? params.get('candidature') ?? ''
+  const c = candidatures.find((x) => x.id === candidatureId)
+  // On propose un entretien à un candidat qui n'est pas refusé et qui n'en a pas déjà un.
+  const possibles = candidatures.filter((x) => x.statut !== 'refusee' && !entretienDe(entretiens, x.id))
+  const aujourdhuiISO = jourISO(aujourdhui)
+  const schema = useMemo(
+    () =>
+      z
+        .object({
+          format: z.enum(['enLigne', 'presentiel']),
+          adresse: z.string().trim(),
+          date: z.string().refine((v) => !!v && v >= aujourdhuiISO, t('erreurs.date')),
+          heure: z.string().min(1, t('erreurs.heure')),
+          note: z.string().trim().max(500),
+        })
+        .refine((v) => v.format === 'enLigne' || v.adresse.length >= 5, { path: ['adresse'], message: t('erreurs.adresse') }),
+    [t, aujourdhuiISO],
+  )
+  const siege = [entreprise?.adresse, entreprise?.quartier, entreprise?.ville].filter(Boolean).join(', ')
+  const { register, handleSubmit, watch, setValue, formState } = useForm({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      format: ancien?.format ?? ('enLigne' as FormatEntretien),
+      adresse: ancien?.adresse ?? siege,
+      date: ancien ? jourISO(ancien.quand) : '',
+      heure: ancien ? format(parseISO(ancien.quand), 'HH:mm') : '10:00',
+      note: ancien?.note ?? '',
+    },
+  })
+  if (!entreprise || (id && !ancien) || (ancien && ancien.statut !== 'propose' && ancien.statut !== 'confirme')) return <MessagePage type="404" />
+  const e = formState.errors
+  const formatChoisi = watch('format')
+  const date = watch('date')
+  const offre = offres.find((o) => o.id === c?.offreId)
+  const modifie = formState.isDirty || (!ancien && !!c)
+
+  const envoyer = handleSubmit(
+    async (v) => {
+      if (!c || !offre) return void toast.error(t('erreurs.candidat'))
+      try {
+        const entretien = await proposerEntretien(c, entreprise, offre, { format: v.format, adresse: v.adresse, quand: parseISO(`${v.date}T${v.heure}`).toISOString(), note: v.note }, ancien)
+        toast.success(t(ancien ? 'modifie' : 'envoye', { nom: c.nom }))
+        void navigate({ href: ROUTES.entreprise.entretien(entretien.id), ignoreBlocker: true })
+      } catch (err) {
+        console.error(err)
+        toast.error(tc('errors.save'))
+      }
+    },
+    () => allerALErreur(),
+  )
+
+  return (
+    <form noValidate onSubmit={(ev) => void envoyer(ev)} className="flex flex-col gap-2">
+      <EntetePro
+        racine={{ label: tc('espacePro.filEntreprise'), to: ROUTES.entreprise.root }}
+        miettes={[{ label: t('titre'), to: ROUTES.entreprise.entretiens() }, { label: ancien ? t('modifierTitre') : t('proposerTitre') }]}
+        titre={ancien ? t('modifierTitre') : t('proposerTitre')}
+        sousTitre={t('proposerSousTitre')}
+      />
+      <CartePro titre={t('candidat')}>
+        {/* Sans candidature dans l'adresse : on choisit le candidat. */}
+        {!ancien && (
+          <Champ id="e-candidat" label={t('choisirCandidat')} requis>
+            <ListeDeroulante
+              id="e-candidat"
+              valeur={candidatureId}
+              onChange={(v) => setParams(new URLSearchParams({ candidature: v }), { replace: true })}
+              placeholder={possibles.length ? t('choisirCandidatAide') : t('aucunCandidat')}
+              options={possibles.map((x) => ({ value: x.id, label: `${x.nom} · ${offres.find((o) => o.id === x.offreId)?.titre ?? ''}` }))}
+            />
+          </Champ>
+        )}
+        {c && <EnTeteCandidat c={c} offre={offre?.titre} />}
+      </CartePro>
+      <CartePro titre={t('etapes.format')}>
+        <RadioGroup value={formatChoisi} onValueChange={(v) => setValue('format', v as FormatEntretien, { shouldDirty: true })} aria-label={t('etapes.format')} className="grid gap-3 sm:grid-cols-2">
+          {FORMATS.map(({ valeur, icone: Icone }) => (
+            <RadioGroupCard key={valeur} value={valeur}>
+              <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-secondary text-muted-foreground group-data-[state=checked]:bg-primary group-data-[state=checked]:text-primary-foreground">
+                <Icone className="size-[22px]" aria-hidden />
+              </span>
+              <b className="text-base">{tc(`emploi.entretiens.formats.${valeur}`)}</b>
+            </RadioGroupCard>
+          ))}
+        </RadioGroup>
+        {formatChoisi === 'enLigne' ? (
+          <Encadre ton="info">{t('enLigneAide')}</Encadre>
+        ) : (
+          <Champ id="e-adresse" label={t('adresse')} requis erreur={e.adresse?.message}>
+            <Input id="e-adresse" placeholder={t('adresseExemple')} aria-invalid={!!e.adresse || undefined} {...register('adresse')} />
+          </Champ>
+        )}
+      </CartePro>
+      <CartePro titre={t('etapes.creneau')}>
+        <div className="grid items-start gap-3.5 sm:grid-cols-2">
+          <Champ id="e-date" label={t('date')} requis erreur={e.date?.message}>
+            <Input id="e-date" type="date" min={aujourdhuiISO} aria-invalid={!!e.date || undefined} {...register('date')} />
+          </Champ>
+          <Champ id="e-heure" label={t('heure')} requis erreur={e.heure?.message}>
+            <ListeDeroulante id="e-heure" valeur={watch('heure')} onChange={(v) => setValue('heure', v, { shouldDirty: true })} options={HEURES.map((h) => ({ value: h, label: h }))} />
+          </Champ>
+        </div>
+        <Champ id="e-note" label={t('note')} facultatif>
+          <Textarea id="e-note" rows={3} maxLength={500} placeholder={t('noteExemple')} {...register('note')} />
+        </Champ>
+      </CartePro>
+      <CartePro titre={t('etapes.recap')}>
+        <p className="text-sm text-foreground-soft">
+          {date ? t('recap', { format: tc(`emploi.entretiens.formats.${formatChoisi}`), date: formaterDate(date, 'longue'), heure: watch('heure') }) : t('recapVide')}
+        </p>
+        <Encadre ton="info">{t('confirmation')}</Encadre>
+      </CartePro>
+      <PiedFormulaire modifie={modifie}>
+        <Button type="button" variant="outline" onClick={() => void navigate({ href: ancien ? ROUTES.entreprise.entretien(ancien.id) : ROUTES.entreprise.entretiens(), ignoreBlocker: true })}>
+          {t('annuler')}
+        </Button>
+        <Button type="submit" loading={formState.isSubmitting} disabled={!c}>
+          {t('envoyer')}
+        </Button>
+      </PiedFormulaire>
+    </form>
+  )
+}

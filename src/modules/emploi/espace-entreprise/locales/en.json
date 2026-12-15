@@ -85,6 +85,12 @@
       "recues": "Applications received",
       "examinees": "Applications reviewed",
       "retenues": "Shortlisted candidates"
+    },
+    "entretiens": {
+      "titre": "Upcoming interviews",
+      "toutVoir": "See all interviews",
+      "vide": "No interview planned. Propose one from a candidate’s file.",
+      "voir": "Details"
     }
   },
   "profil": {
@@ -375,7 +381,9 @@
       "retenueTexte": "{{entreprise}} shortlisted your application for “{{offre}}”. The company will contact you.",
       "refuseeTitre": "Reply to your application",
       "refuseeTexte": "{{entreprise}} did not select your application for “{{offre}}”.",
-      "motif": "Reason: {{motif}}."
+      "motif": "Reason: {{motif}}.",
+      "attenteTitre": "Your application is on hold",
+      "attenteTexte": "{{entreprise}} is keeping your application for “{{offre}}” and will decide later."
     },
     "dossier": {
       "titre": "{{nom}}’s file",
@@ -400,7 +408,9 @@
       "diplomes": "Diplomas / certifications",
       "telephone": "Phone",
       "email": "Email",
-      "aucunePiece": "No attachment"
+      "aucunePiece": "No attachment",
+      "voirEntretien": "See the interview",
+      "proposerEntretien": "Propose an interview"
     },
     "verifies": "Verified profiles ({{count}})",
     "tri": "Sort",
@@ -426,7 +436,10 @@
       "erreurAutre": "Specify the reason."
     },
     "suggeres": "Profiles suggested by YIBOLO",
-    "suggeresPour": "For which offer?"
+    "suggeresPour": "For which offer?",
+    "attente": "{{nom}}’s application is on hold: the candidate is notified.",
+    "enAttente": "On hold ({{count}})",
+    "mettreEnAttente": "Put on hold"
   },
   "talents": {
     "titre": "Talents",
@@ -604,7 +617,8 @@
       "total_other": "Total: {{count}} applications",
       "nouvelle": "New",
       "retenue": "Shortlisted",
-      "refusee": "Declined"
+      "refusee": "Declined",
+      "attente": "On hold"
     },
     "competences": {
       "titre": "Most frequent skills among candidates",
@@ -620,5 +634,128 @@
     "candidatures_other": "Applications to this offer ({{count}})",
     "parJour": "Running total per day",
     "parSemaine": "Running total per week"
+  },
+  "entretiens": {
+    "titre": "Interviews",
+    "sousTitre": "Follow your proposals and appointments with candidates.",
+    "proposerTitre": "Propose an interview",
+    "modifierTitre": "Change the proposal",
+    "proposerSousTitre": "Invite the candidate to an interview to discuss their application.",
+    "candidat": "Candidate",
+    "choisirCandidat": "Candidate",
+    "choisirCandidatAide": "Choose a candidate",
+    "aucunCandidat": "No candidate without an interview",
+    "candidaturePour": "Application for: {{offre}}",
+    "etapes": {
+      "format": "1. Choose the format",
+      "creneau": "2. Propose a slot",
+      "recap": "3. Send the invitation"
+    },
+    "enLigneAide": "For an online interview, YIBOLO opens a private office for both parties on the day of the interview, once the slot is confirmed.",
+    "adresse": "Interview address",
+    "adresseExemple": "E.g. Boulevard de la Liberté, SCD building, Akwa, Douala",
+    "date": "Day",
+    "heure": "Time",
+    "note": "Note for the interview",
+    "noteExemple": "E.g. topics, documents to bring, participants…",
+    "recap": "{{format}}, on {{date}} at {{heure}}.",
+    "recapVide": "Choose the day of the interview.",
+    "confirmation": "The candidate is notified and must confirm the slot. Recruitment exchanges stay on YIBOLO.",
+    "annuler": "Cancel",
+    "envoyer": "Send the proposal",
+    "envoye": "Proposal sent to {{nom}}.",
+    "modifie": "New proposal sent to {{nom}}.",
+    "erreurs": {
+      "date": "Choose a day from today.",
+      "heure": "Choose a time.",
+      "adresse": "Enter the interview address.",
+      "candidat": "Choose the candidate."
+    },
+    "faits": {
+      "format": "Format",
+      "date": "Date",
+      "heure": "Time",
+      "adresse": "Address",
+      "note": "Note"
+    },
+    "chiffresTitre": "Your interviews",
+    "chiffres": {
+      "aConfirmer": "To confirm",
+      "aVenir": "Confirmed, upcoming",
+      "termines": "Done"
+    },
+    "vuesAria": "Interview status",
+    "vues": {
+      "aConfirmer": "To confirm ({{count}})",
+      "aVenir": "Upcoming ({{count}})",
+      "termines": "Done ({{count}})",
+      "annules": "Cancelled ({{count}})"
+    },
+    "vides": {
+      "aConfirmer": "No proposal awaiting confirmation.",
+      "aVenir": "No upcoming interview. Propose one from a candidate’s file.",
+      "termines": "No interview done.",
+      "annules": "No cancelled interview."
+    },
+    "aujourdhui": "Today",
+    "demain": "Tomorrow",
+    "enLigne": "Online on YIBOLO",
+    "presentielA": "In person — {{adresse}}",
+    "aTerminer": "The day has passed: mark the interview as done.",
+    "bureau": "Open the private office",
+    "details": "Details",
+    "detailTitre": "Interview details",
+    "detailSousTitre": "{{nom}} · {{offre}}",
+    "modifier": "Change the proposal",
+    "annulerEntretien": "Cancel the interview",
+    "voirCandidatures": "See the offer’s applications",
+    "detailsTitre": "Interview details",
+    "declinee": "The candidate declined on {{quand}}.",
+    "annulee": "You cancelled the interview on {{quand}}.",
+    "message": "Message: {{motif}}",
+    "avancement": {
+      "titre": "Interview progress",
+      "proposition": "Proposal sent",
+      "confirmation": "Candidate’s confirmation",
+      "entretien": "Interview",
+      "compteRendu": "Report",
+      "enAttente": "pending",
+      "declinee": "declined",
+      "annulee": "cancelled"
+    },
+    "marquerTermine": "Mark the interview as done",
+    "echanges": "Messages with the candidate",
+    "echangesAide": "The candidate sees these messages in My applications.",
+    "annulerTitre": "Cancel the interview?",
+    "annulerTexte": "{{nom}} will be notified. You can propose another interview from their file.",
+    "annulerMessage": "A note for the candidate (optional)",
+    "garder": "Back",
+    "annuleToast": "Interview cancelled: the candidate is notified.",
+    "terminerTitre": "Mark the interview as done?",
+    "terminerTexte": "You can then write your report and make your decision.",
+    "termineToast": "Interview done: write your report.",
+    "compteRendu": {
+      "titre": "Internal report",
+      "aide": "For your team only: never shared with the candidate.",
+      "points": "Topics covered",
+      "pointsExemple": "E.g. background, motivation, availability…",
+      "observations": "Team observations",
+      "observationsExemple": "E.g. highlights, points of attention…",
+      "approfondir": "Points to explore further",
+      "suite": "Next step",
+      "suites": {
+        "poursuivre": "Continue the process",
+        "plusTard": "Decide later"
+      },
+      "enregistrer": "Save the report",
+      "enregistre": "Report saved.",
+      "requis": "Write at least a few words."
+    },
+    "decision": {
+      "titre": "Company decision",
+      "aide": "The candidate is notified of your decision.",
+      "nePasRetenir": "Do not shortlist",
+      "envoyee": "Your decision has been sent to the candidate. You can undo it from the applications list."
+    }
   }
 }

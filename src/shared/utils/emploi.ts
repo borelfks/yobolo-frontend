@@ -28,7 +28,7 @@ export const LANGUES_OFFICIELLES = ['Français', 'Anglais']
 export const MODES_TRAVAIL: readonly ModeTravail[] = ['site', 'hybride', 'teletravail']
 export const NIVEAUX_ETUDES: readonly NiveauEtudes[] = ['aucun', 'bepc', 'bac', 'bac2', 'licence', 'master', 'doctorat']
 export const EXPERIENCES: readonly ExperienceDemandee[] = ['debutant', '1-2', '3-5', '5+']
-export const STATUTS_CANDIDATURE: readonly StatutCandidature[] = ['nouvelle', 'retenue', 'refusee']
+export const STATUTS_CANDIDATURE: readonly StatutCandidature[] = ['nouvelle', 'attente', 'retenue', 'refusee']
 export const DISPONIBILITES: readonly DisponibiliteEmploi[] = ['immediate', 'unMois', 'troisMois', 'enPoste']
 export const NIVEAUX_LANGUE: readonly NiveauLangue[] = ['debutant', 'intermediaire', 'courant', 'maternelle']
 
@@ -49,7 +49,7 @@ export const joursRestants = (o: Pick<Offre, 'dateLimite'>, aujourdhui: Date) =>
 
 /** La couleur du badge d'un état ou d'un statut. */
 export const TON_ETAT_OFFRE = { enLigne: 'green', bientot: 'amber', fermee: 'gray' } as const satisfies Record<EtatOffre, string>
-export const TON_CANDIDATURE = { nouvelle: 'blue', retenue: 'green', refusee: 'red' } as const satisfies Record<StatutCandidature, string>
+export const TON_CANDIDATURE = { nouvelle: 'blue', attente: 'amber', retenue: 'green', refusee: 'red' } as const satisfies Record<StatutCandidature, string>
 export const TON_ENTREPRISE = { 'En attente': 'amber', Validée: 'green', Refusée: 'red' } as const satisfies Record<StatutEntreprise, string>
 /** La clé de traduction d'un statut d'entreprise (common, emploi.statuts.<clé>). */
 export const CLE_STATUT_ENTREPRISE = { 'En attente': 'enAttente', Validée: 'validee', Refusée: 'refusee' } as const satisfies Record<StatutEntreprise, string>

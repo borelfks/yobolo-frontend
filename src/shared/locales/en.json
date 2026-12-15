@@ -459,7 +459,8 @@
     "candidatures": {
       "nouvelle": "New",
       "retenue": "Shortlisted",
-      "refusee": "Declined"
+      "refusee": "Declined",
+      "attente": "On hold"
     },
     "statuts": {
       "enAttente": "Awaiting validation",
@@ -491,7 +492,8 @@
     "candidaturesCandidat": {
       "nouvelle": "Sent",
       "retenue": "Shortlisted",
-      "refusee": "Not shortlisted"
+      "refusee": "Not shortlisted",
+      "attente": "On hold"
     },
     "verifie": "Verified profile",
     "salaireMois": "{{montant}} / month",
@@ -514,7 +516,35 @@
       "CDI": "Permanent",
       "CDD": "Fixed-term"
     },
-    "contratType": "{{contrat}} · {{type}}"
+    "contratType": "{{contrat}} · {{type}}",
+    "entretiens": {
+      "formats": {
+        "enLigne": "Online on YIBOLO",
+        "presentiel": "In person"
+      },
+      "statuts": {
+        "propose": "Awaiting confirmation",
+        "confirme": "Confirmed",
+        "termine": "Done",
+        "annule": "Cancelled",
+        "decline": "Declined by the candidate"
+      },
+      "bureau": "Open the private office",
+      "bureauAide": "The private office opens on the day of the interview, once the slot is confirmed.",
+      "notifications": {
+        "proposeTitre": "Interview invitation",
+        "modifieTitre": "Interview: new slot proposed",
+        "proposeTexteEnLigne": "{{entreprise}} invites you to an online interview for “{{offre}}” on {{quand}}. Confirm the slot in My applications.",
+        "proposeTextePresentiel": "{{entreprise}} invites you to an in-person interview for “{{offre}}” on {{quand}}. Confirm the slot in My applications.",
+        "confirmeTitre": "Interview confirmed",
+        "confirmeTexte": "{{nom}} confirmed the interview on {{quand}}.",
+        "declineTitre": "Interview declined",
+        "declineTexte": "{{nom}} cannot attend the interview on {{quand}}. Offer another slot.",
+        "annuleTitre": "Interview cancelled",
+        "annuleTexte": "{{entreprise}} cancelled the interview on {{quand}}.",
+        "motif": "Message: {{motif}}"
+      }
+    }
   },
   "siteWeb": {
     "titre": "You don’t have a website yet?",
@@ -849,5 +879,30 @@
     "autre": "Phone {{n}}",
     "retirer": "Remove phone {{n}}",
     "ajouter": "Add a number"
+  },
+  "salle": {
+    "micro": "Microphone",
+    "camera": "Camera",
+    "microCoupe": "muted",
+    "cameraCoupee": "camera off",
+    "entrer": "Enter the room",
+    "simule": "Simulated call: video calls will arrive when YIBOLO goes live. The conversation and documents are kept.",
+    "vous": "You",
+    "ecranPartage": "{{nom}}’s screen",
+    "couperMicro": "Mute",
+    "activerMicro": "Unmute",
+    "couperCamera": "Turn camera off",
+    "activerCamera": "Turn camera on",
+    "partagerEcran": "Share screen",
+    "quitter": "Leave",
+    "conversation": "Conversation",
+    "aucunMessage": "No messages yet.",
+    "ecrire": "Write a message",
+    "envoyer": "Send",
+    "documentPartage": "Document shared: {{nom}}",
+    "documents_one": "Shared document ({{count}})",
+    "documents_other": "Shared documents ({{count}})",
+    "partager": "Share a document",
+    "tropLourd": "The document is over 3 MB."
   }
 }

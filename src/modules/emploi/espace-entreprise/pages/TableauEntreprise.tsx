@@ -15,7 +15,8 @@ import { ROUTES } from '@/shared/utils/routes'
 import { parseISO, subDays } from 'date-fns'
 import { BarreRepartition, CourbeVisites } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
 import { serieCandidatures } from '@/modules/emploi/espace-entreprise/entrepriseStatistiques'
-import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
+import { BadgeCandidature, BadgeEntretien } from '@/shared/blocs/BadgesEmploi'
+import { useCollection } from '@/data'
 import { ApercuEntreprise } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
@@ -40,6 +41,7 @@ function Tableau() {
   const { entreprise, offres, candidatures, domaine, aujourdhui, peutPublier } = useMonEntreprise()
   // La photo d'un candidat (son compte) ; sans photo, sa silhouette selon sa civilité.
   const comptes = useComptes()
+  const entretiens = useCollection('entretiens')
   const candidat = (compteId?: string) => comptes.find((x) => x.id === compteId)
   if (!entreprise) return <MessagePage type="404" />
 
@@ -49,6 +51,7 @@ function Tableau() {
   const nouvelles = candidatures.filter((c) => c.statut === 'nouvelle')
   const retenues = candidatures.filter((c) => c.statut === 'retenue')
   const titreOffre = (id: string) => offres.find((o) => o.id === id)?.titre ?? '—'
+  const prochains = entretiens.filter((e) => e.entrepriseId === entreprise.id && (e.statut === 'propose' || e.statut === 'confirme')).sort((a, b) => a.quand.localeCompare(b.quand)).slice(0, 3)
   // Les candidatures des 30 derniers jours, jour par jour, et l'entonnoir : reçues, examinées (une décision prise), retenues.
   const depuis = subDays(aujourdhui, 29)
   const recues30 = candidatures.filter((c) => new Date(c.le).getTime() >= depuis.getTime())
@@ -122,6 +125,39 @@ function Tableau() {
             ))}
           </CartePro>
         </div>
+        {/* Les prochains entretiens (image du client « Bonjour, Mboa Énergies ») : à confirmer ou confirmés, le plus proche d'abord. */}
+        <CartePro
+          titre={t('entretiens.titre')}
+          action={
+            <Button asChild variant="link">
+              <Lien to={ROUTES.entreprise.entretiens()}>{t('entretiens.toutVoir')}</Lien>
+            </Button>
+          }
+        >
+          {prochains.length === 0 ? (
+            <p className="border-t border-border pt-3.5 text-sm text-muted-foreground">{t('entretiens.vide')}</p>
+          ) : (
+            <ul>
+              {prochains.map((e) => (
+                <li key={e.id}>
+                  <Rangee
+                    debut={<Portrait src={candidat(e.compteId)?.avatar || undefined} civilite={candidat(e.compteId)?.civilite} taille="moyenne" />}
+                    titre={e.candidatNom}
+                    detail={`${formaterDate(e.quand, 'dateHeure')} · ${tc(`emploi.entretiens.formats.${e.format}`)}`}
+                    fin={
+                      <span className="flex flex-wrap items-center gap-2">
+                        <BadgeEntretien e={e} />
+                        <Button asChild variant="outline" size="sm">
+                          <Lien to={ROUTES.entreprise.entretien(e.id)}>{t('entretiens.voir')}</Lien>
+                        </Button>
+                      </span>
+                    }
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+        </CartePro>
         <CarteAFaire taches={taches} />
         <CartePro
           titre={t('dernieres.titre')}

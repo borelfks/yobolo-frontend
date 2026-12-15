@@ -85,6 +85,12 @@
       "recues": "Candidatures reçues",
       "examinees": "Dossiers examinés",
       "retenues": "Candidats retenus"
+    },
+    "entretiens": {
+      "titre": "Entretiens à venir",
+      "toutVoir": "Voir tous les entretiens",
+      "vide": "Aucun entretien prévu. Proposez-en un depuis le dossier d’un candidat.",
+      "voir": "Détails"
     }
   },
   "profil": {
@@ -375,7 +381,9 @@
       "retenueTexte": "{{entreprise}} a retenu votre candidature pour « {{offre}} ». L’entreprise va vous contacter.",
       "refuseeTitre": "Réponse à votre candidature",
       "refuseeTexte": "{{entreprise}} n’a pas retenu votre candidature pour « {{offre}} ».",
-      "motif": "Motif : {{motif}}."
+      "motif": "Motif : {{motif}}.",
+      "attenteTitre": "Votre candidature est en attente",
+      "attenteTexte": "{{entreprise}} garde votre candidature pour « {{offre}} » et prendra sa décision plus tard."
     },
     "dossier": {
       "titre": "Dossier de {{nom}}",
@@ -400,7 +408,9 @@
       "diplomes": "Diplômes / certifications",
       "telephone": "Téléphone",
       "email": "E-mail",
-      "aucunePiece": "Aucune pièce jointe"
+      "aucunePiece": "Aucune pièce jointe",
+      "voirEntretien": "Voir l’entretien",
+      "proposerEntretien": "Proposer un entretien"
     },
     "verifies": "Profils vérifiés ({{count}})",
     "tri": "Trier",
@@ -426,7 +436,10 @@
       "erreurAutre": "Précisez le motif."
     },
     "suggeres": "Profils suggérés par YIBOLO",
-    "suggeresPour": "Pour quelle offre ?"
+    "suggeresPour": "Pour quelle offre ?",
+    "attente": "La candidature de {{nom}} est mise en attente : le candidat est prévenu.",
+    "enAttente": "En attente ({{count}})",
+    "mettreEnAttente": "Mettre en attente"
   },
   "talents": {
     "titre": "Talents",
@@ -604,7 +617,8 @@
       "total_other": "Total : {{count}} candidatures",
       "nouvelle": "Nouvelles",
       "retenue": "Retenues",
-      "refusee": "Refusées"
+      "refusee": "Refusées",
+      "attente": "En attente"
     },
     "competences": {
       "titre": "Compétences les plus fréquentes chez les candidats",
@@ -620,5 +634,128 @@
     "candidatures_other": "Candidatures à cette offre ({{count}})",
     "parJour": "Cumul par jour",
     "parSemaine": "Cumul par semaine"
+  },
+  "entretiens": {
+    "titre": "Entretiens",
+    "sousTitre": "Suivez les propositions et les rendez-vous avec les candidats.",
+    "proposerTitre": "Proposer un entretien",
+    "modifierTitre": "Modifier la proposition",
+    "proposerSousTitre": "Invitez le candidat à un entretien pour échanger sur sa candidature.",
+    "candidat": "Candidat",
+    "choisirCandidat": "Candidat",
+    "choisirCandidatAide": "Choisir un candidat",
+    "aucunCandidat": "Aucun candidat sans entretien",
+    "candidaturePour": "Candidature pour : {{offre}}",
+    "etapes": {
+      "format": "1. Choisir le format",
+      "creneau": "2. Proposer un créneau",
+      "recap": "3. Envoyer l’invitation"
+    },
+    "enLigneAide": "Pour l’entretien en ligne, YIBOLO ouvre un Bureau privé accessible aux deux parties, le jour de l’entretien, une fois le créneau confirmé.",
+    "adresse": "Adresse de l’entretien",
+    "adresseExemple": "Ex. : Boulevard de la Liberté, immeuble SCD, Akwa, Douala",
+    "date": "Jour",
+    "heure": "Heure",
+    "note": "Note pour l’entretien",
+    "noteExemple": "Ex. : points à aborder, documents à prévoir, participants…",
+    "recap": "{{format}}, le {{date}} à {{heure}}.",
+    "recapVide": "Choisissez le jour de l’entretien.",
+    "confirmation": "Le candidat est prévenu et doit confirmer le créneau. Les échanges liés au recrutement restent dans YIBOLO.",
+    "annuler": "Annuler",
+    "envoyer": "Envoyer la proposition",
+    "envoye": "Proposition envoyée à {{nom}}.",
+    "modifie": "Nouvelle proposition envoyée à {{nom}}.",
+    "erreurs": {
+      "date": "Choisissez un jour à partir d’aujourd’hui.",
+      "heure": "Choisissez une heure.",
+      "adresse": "Indiquez l’adresse de l’entretien.",
+      "candidat": "Choisissez le candidat."
+    },
+    "faits": {
+      "format": "Format",
+      "date": "Date",
+      "heure": "Heure",
+      "adresse": "Adresse",
+      "note": "Note"
+    },
+    "chiffresTitre": "Vos entretiens",
+    "chiffres": {
+      "aConfirmer": "À confirmer",
+      "aVenir": "Confirmés à venir",
+      "termines": "Terminés"
+    },
+    "vuesAria": "État des entretiens",
+    "vues": {
+      "aConfirmer": "À confirmer ({{count}})",
+      "aVenir": "À venir ({{count}})",
+      "termines": "Terminés ({{count}})",
+      "annules": "Annulés ({{count}})"
+    },
+    "vides": {
+      "aConfirmer": "Aucune proposition en attente de confirmation.",
+      "aVenir": "Aucun entretien à venir. Proposez-en un depuis le dossier d’un candidat.",
+      "termines": "Aucun entretien terminé.",
+      "annules": "Aucun entretien annulé."
+    },
+    "aujourdhui": "Aujourd’hui",
+    "demain": "Demain",
+    "enLigne": "En ligne sur YIBOLO",
+    "presentielA": "Présentiel — {{adresse}}",
+    "aTerminer": "Le jour est passé : marquez l’entretien comme terminé.",
+    "bureau": "Ouvrir le Bureau privé",
+    "details": "Détails",
+    "detailTitre": "Détail de l’entretien",
+    "detailSousTitre": "{{nom}} · {{offre}}",
+    "modifier": "Modifier la proposition",
+    "annulerEntretien": "Annuler l’entretien",
+    "voirCandidatures": "Voir les candidatures de l’offre",
+    "detailsTitre": "Détails de l’entretien",
+    "declinee": "Le candidat a décliné le {{quand}}.",
+    "annulee": "Vous avez annulé l’entretien le {{quand}}.",
+    "message": "Message : {{motif}}",
+    "avancement": {
+      "titre": "Avancement de l’entretien",
+      "proposition": "Proposition envoyée",
+      "confirmation": "Confirmation du candidat",
+      "entretien": "Entretien",
+      "compteRendu": "Compte rendu",
+      "enAttente": "en attente",
+      "declinee": "déclinée",
+      "annulee": "annulée"
+    },
+    "marquerTermine": "Marquer l’entretien comme terminé",
+    "echanges": "Échanges avec le candidat",
+    "echangesAide": "Le candidat voit ces messages depuis Mes candidatures.",
+    "annulerTitre": "Annuler l’entretien ?",
+    "annulerTexte": "{{nom}} sera prévenu. Vous pourrez proposer un autre entretien depuis son dossier.",
+    "annulerMessage": "Un mot pour le candidat (facultatif)",
+    "garder": "Retour",
+    "annuleToast": "Entretien annulé : le candidat est prévenu.",
+    "terminerTitre": "Marquer l’entretien comme terminé ?",
+    "terminerTexte": "Vous pourrez ensuite écrire votre compte rendu et prendre votre décision.",
+    "termineToast": "Entretien terminé : écrivez votre compte rendu.",
+    "compteRendu": {
+      "titre": "Compte rendu interne",
+      "aide": "Réservé à votre équipe : il n’est jamais transmis au candidat.",
+      "points": "Points abordés",
+      "pointsExemple": "Ex. : parcours, motivations, disponibilité…",
+      "observations": "Observations de l’équipe",
+      "observationsExemple": "Ex. : éléments marquants, points d’attention…",
+      "approfondir": "Points à approfondir",
+      "suite": "Suite envisagée",
+      "suites": {
+        "poursuivre": "Poursuivre le processus",
+        "plusTard": "Décider plus tard"
+      },
+      "enregistrer": "Enregistrer le compte rendu",
+      "enregistre": "Compte rendu enregistré.",
+      "requis": "Écrivez au moins quelques mots."
+    },
+    "decision": {
+      "titre": "Décision de l’entreprise",
+      "aide": "Le candidat est prévenu de votre décision.",
+      "nePasRetenir": "Ne pas retenir",
+      "envoyee": "Votre décision est envoyée au candidat. Vous pouvez l’annuler depuis la liste des candidatures."
+    }
   }
 }

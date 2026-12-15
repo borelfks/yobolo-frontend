@@ -18,7 +18,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  */
 
 /** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
-export const VERSION_DONNEES = '109'
+export const VERSION_DONNEES = '110'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -83,7 +83,9 @@ function datesDeLaCopie(ligne: unknown, maintenant: Date): unknown {
   if ('quand' in l) l.quand = moment(l.quand, maintenant)
   if (Array.isArray(l.creneaux)) l.creneaux = (l.creneaux as unknown[]).map((c) => moment(c, maintenant))
   // Une mission : ses étapes (échéance « J+10 »), ses livrables déposés, ses dates ; un devis envoyé.
-  for (const k of ['envoyeLe', 'accepteeLe', 'termineeLe', 'confirmeeLe', 'repondueLe']) if (k in l) l[k] = horodatage(l[k], maintenant)
+  // Un entretien d'embauche : proposé, confirmé, terminé (« J-2 09:00 ») ; son compte rendu.
+  for (const k of ['envoyeLe', 'accepteeLe', 'termineeLe', 'confirmeeLe', 'repondueLe', 'proposeLe', 'confirmeLe', 'termineLe', 'annuleLe']) if (k in l) l[k] = horodatage(l[k], maintenant)
+  if (l.compteRendu && typeof l.compteRendu === 'object') l.compteRendu = { ...(l.compteRendu as Record<string, unknown>), le: horodatage((l.compteRendu as Record<string, unknown>).le, maintenant) }
   // La période souhaitée d'une demande de mission (« J+20 » au « J+45 »).
   if (l.periode && typeof l.periode === 'object') {
     const p = l.periode as Record<string, unknown>

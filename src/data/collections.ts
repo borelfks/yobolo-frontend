@@ -2,6 +2,7 @@ import type {
   Entreprise,
   Offre,
   Candidature,
+  Entretien,
   ProfilPro,
   AvisTalent,
   LangueEmploi,
@@ -169,6 +170,7 @@ export type Collections = {
   entreprises: Entreprise
   offres: Offre
   candidatures: Candidature
+  entretiens: Entretien
   profilsPro: ProfilPro
   avisTalents: AvisTalent
   languesEmploi: LangueEmploi
@@ -254,6 +256,7 @@ export const COLLECTIONS = [
   'entreprises',
   'offres',
   'candidatures',
+  'entretiens',
   'profilsPro',
   'avisTalents',
   'languesEmploi',

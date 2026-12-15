@@ -770,7 +770,7 @@ export type PaiementConsultation = {
 }
 /** Un message de la salle de consultation (conversation), avec un document partagé éventuel. */
 /** Un message de la salle de consultation (`rendezVousId`) ou d'une mission (`missionId`), avec un document partagé éventuel. */
-export type MessageConsultation = { id: string; rendezVousId?: string; missionId?: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
+export type MessageConsultation = { id: string; rendezVousId?: string; missionId?: string; /** Le Bureau privé d'un entretien d'embauche (Emploi). */ entretienId?: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
 
 /* --- Consultation : la mission, le devis comparatif, les retraits (lots 5 à 7, 2026-12-10) --- */
 
@@ -1337,7 +1337,43 @@ export type AvisTalent = {
 /** Une langue proposée dans l'Emploi (offres, profil professionnel), tenue par l'admin (Référentiels › Emploi). */
 export type LangueEmploi = { id: string; nom: string }
 
-export type StatutCandidature = 'nouvelle' | 'retenue' | 'refusee'
+/** Le statut d'une candidature : nouvelle, retenue, refusée, ou mise en attente (décision prise plus tard, 2026-12-15). */
+export type StatutCandidature = 'nouvelle' | 'retenue' | 'refusee' | 'attente'
+
+/* --- Entretiens d'embauche (images du client, 2026-12-15) --- */
+
+/** Un entretien : proposé par l'entreprise, confirmé (ou décliné) par le candidat, terminé, ou annulé. */
+export type StatutEntretien = 'propose' | 'confirme' | 'termine' | 'annule'
+/** En ligne (le Bureau privé : la salle de YIBOLO) ou en présentiel (à une adresse). */
+export type FormatEntretien = 'enLigne' | 'presentiel'
+/** Le compte rendu interne de l'entreprise : jamais vu par le candidat. */
+export type CompteRenduEntretien = { points: string; observations: string; approfondir?: string; suite: 'poursuivre' | 'plusTard'; le: string }
+/** Un entretien proposé à un candidat (table `entretiens`) ; sa conversation est dans `messagesConsultation` (`entretienId`). */
+export type Entretien = {
+  id: string
+  candidatureId: string
+  offreId: string
+  entrepriseId: string
+  /** Le compte du candidat (prévenu, il confirme). */
+  compteId?: string
+  candidatNom: string
+  format: FormatEntretien
+  /** L'adresse d'un entretien en présentiel. */
+  adresse?: string
+  /** Le jour et l'heure (ISO). */
+  quand: string
+  note?: string
+  statut: StatutEntretien
+  /** Proposition (ou dernière modification), horodatage ISO. */
+  proposeLe: string
+  confirmeLe?: string
+  /** Annulé par l'entreprise, ou décliné par le candidat. */
+  annulePar?: 'entreprise' | 'candidat'
+  annuleLe?: string
+  motif?: string
+  termineLe?: string
+  compteRendu?: CompteRenduEntretien
+}
 /** Une candidature à une offre (table `candidatures`). */
 export type Candidature = {
   id: string

@@ -13,6 +13,7 @@ import { formaterDate } from '@/shared/utils/dates'
 import { correspondance, postesRecherches, profilVerifie } from '@/shared/utils/emploi'
 import { tailleFichier } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
+import { entretienDe } from '@/shared/utils/entretiens'
 
 /** Une ligne du dossier : intitulé à gauche, valeur à droite. */
 function Info({ nom, children }: { nom: string; children: ReactNode }) {
@@ -36,9 +37,11 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
   const { t: tc } = useTranslation()
   const compte = useCollection('comptes').find((c) => c.id === candidature?.compteId)
   const fichiers = useCollection('fichiers')
+  const entretiens = useCollection('entretiens')
   const profil = useProfilPro(candidature?.compteId)
   const verifiee = useCandidatureVerifiee()
   const c = candidature
+  const entretien = c ? entretienDe(entretiens, c.id) : undefined
   const email = compte?.identifiant.includes('@') ? compte.identifiant : ''
   const telephone = compte ? [compte.telephone, compte.whatsapp ? t('dossier.whatsapp') : ''].filter(Boolean).join(' · ') : ''
   const corr = offre && profil?.niveau && profil.experience ? correspondance(offre, profil) : undefined
@@ -54,11 +57,28 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
             <Button variant="outline" onClick={onFermer}>
               {t('dossier.fermer')}
             </Button>
-            {c.statut === 'nouvelle' && (
+            {/* L'entretien de la candidature : le voir, ou en proposer un (images du client, 2026-12-15). */}
+            {entretien ? (
+              <Button asChild variant="secondary">
+                <Lien to={ROUTES.entreprise.entretien(entretien.id)}>{t('dossier.voirEntretien')}</Lien>
+              </Button>
+            ) : (
+              c.statut !== 'refusee' && (
+                <Button asChild variant="secondary">
+                  <Lien to={ROUTES.entreprise.nouvelEntretien(c.id)}>{t('dossier.proposerEntretien')}</Lien>
+                </Button>
+              )
+            )}
+            {(c.statut === 'nouvelle' || c.statut === 'attente') && (
               <>
                 <Button variant="outline" className="border-destructive text-destructive-hover" onClick={() => onDecider(c, 'refusee')}>
                   {t('refuser')}
                 </Button>
+                {c.statut === 'nouvelle' && (
+                  <Button variant="outline" onClick={() => onDecider(c, 'attente')}>
+                    {t('mettreEnAttente')}
+                  </Button>
+                )}
                 <Button onClick={() => onDecider(c, 'retenue')}>{t('retenir')}</Button>
               </>
             )}
