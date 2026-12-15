@@ -96,6 +96,7 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
                   .join(' · ')}
               </Info>
             )}
+            {profil && (profil.outils?.length ?? 0) > 0 && <Info nom={t('dossier.outils')}>{profil.outils!.join(', ')}</Info>}
             {profil && profil.diplomes.length > 0 && <Info nom={t('dossier.diplomes')}>{profil.diplomes.map((d) => `${d.intitule} (${d.etablissement}, ${d.annee})`).join(' · ')}</Info>}
             {c.ville && <Info nom={t('dossier.ville')}>{c.ville}</Info>}
             {telephone && <Info nom={t('dossier.telephone')}>{telephone}</Info>}

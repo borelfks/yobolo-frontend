@@ -1302,6 +1302,8 @@ export type ProfilPro = {
   diplomes: DiplomePro[]
   experiences: ExperiencePro[]
   competences: string[]
+  /** Les outils maîtrisés : logiciels, machines, matériel (« Excel », « Sage », « AutoCAD »), 2026-12-15. */
+  outils?: string[]
   langues: { langue: string; niveau: NiveauLangue }[]
   cvFichierId?: string
   cvNom?: string

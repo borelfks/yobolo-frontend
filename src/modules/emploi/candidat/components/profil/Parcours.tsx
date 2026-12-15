@@ -18,8 +18,8 @@ import { joindreFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from 
 import { aChange } from '@/shared/utils/modifications'
 
 /** Ce que l'onglet modifie dans le profil. */
-type SaisieParcours = Pick<ProfilPro, 'diplomes' | 'experiences' | 'competences' | 'langues' | 'cvFichierId' | 'cvNom'> & { niveau: NiveauEtudes | ''; experience: ExperienceDemandee | '' }
-const saisieDe = (p: ProfilPro): SaisieParcours => ({ niveau: p.niveau ?? '', experience: p.experience ?? '', diplomes: p.diplomes, experiences: p.experiences, competences: p.competences, langues: p.langues, cvFichierId: p.cvFichierId, cvNom: p.cvNom })
+type SaisieParcours = Pick<ProfilPro, 'diplomes' | 'experiences' | 'competences' | 'langues' | 'cvFichierId' | 'cvNom'> & { outils: string[]; niveau: NiveauEtudes | ''; experience: ExperienceDemandee | '' }
+const saisieDe = (p: ProfilPro): SaisieParcours => ({ niveau: p.niveau ?? '', experience: p.experience ?? '', diplomes: p.diplomes, experiences: p.experiences, competences: p.competences, outils: p.outils ?? [], langues: p.langues, cvFichierId: p.cvFichierId, cvNom: p.cvNom })
 
 /** Un titre de partie du formulaire, et sa phrase d'appoint. */
 function Titre({ titre, texte }: { titre: string; texte?: string }) {
@@ -34,7 +34,7 @@ function Titre({ titre, texte }: { titre: string; texte?: string }) {
 /**
  * Onglet « 2. Parcours, diplômes et CV » du profil professionnel : niveau
  * d'études et diplômes / certifications (avec leur document), années
- * d'expérience et expériences, compétences et langues, CV. Tout ce qui change
+ * d'expérience et expériences, compétences, outils et langues, CV. Tout ce qui change
  * reste en attente : « Enregistrer » devient bleu, enregistre l'ensemble (et
  * envoie le profil à YIBOLO tant qu'il n'est pas vérifié) ; « Annuler » revient
  * à ce qui est enregistré.
@@ -167,6 +167,11 @@ export function Parcours({ compteId, profil }: { compteId: string; profil: Profi
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-bold">{t('parcours.competences')}</legend>
         <ListeEtiquettes valeurs={saisie.competences} onChange={(v) => changer({ competences: v })} placeholder={t('parcours.competenceExemple')} />
+      </fieldset>
+      {/* Les outils maîtrisés : logiciels, machines, matériel (2026-12-15). */}
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 text-sm font-bold">{t('parcours.outils')}</legend>
+        <ListeEtiquettes valeurs={saisie.outils} onChange={(v) => changer({ outils: v })} placeholder={t('parcours.outilExemple')} />
       </fieldset>
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-sm font-bold">{t('parcours.langues')}</legend>

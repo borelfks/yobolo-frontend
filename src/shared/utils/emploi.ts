@@ -78,7 +78,8 @@ const normaliser = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toL
 export function correspondance(o: Offre, p: ProfilPro) {
   const titre = normaliser(o.titre)
   const poste = p.metiers.find((m) => normaliser(m) && (titre.includes(normaliser(m)) || normaliser(m).includes(titre)))
-  const competences = p.competences.map(normaliser)
+  // Une compétence demandée par l'offre (« Excel ») peut figurer parmi les outils maîtrisés.
+  const competences = [...p.competences, ...(p.outils ?? [])].map(normaliser)
   const manquantes = o.competences.filter((c) => !competences.includes(normaliser(c)))
   const langues = p.langues.map((l) => normaliser(l.langue))
   return {

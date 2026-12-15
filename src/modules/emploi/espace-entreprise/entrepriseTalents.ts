@@ -32,8 +32,8 @@ export function valeursTalent(t: Talent & { domainesNoms: string[] }, f: FiltreT
   return [...new Set([...(t.compte.ville ? [t.compte.ville] : []), ...t.profil.villes])]
 }
 
-/** Le texte dans lequel cherche la recherche : nom, métiers, spécialités, domaines, compétences, villes. */
-export const texteTalent = (t: Talent & { domainesNoms: string[] }) => [t.compte.name, ...t.profil.metiers, ...t.profil.specialites, ...t.domainesNoms, ...t.profil.competences, ...t.profil.villes].join(' ').toLowerCase()
+/** Le texte dans lequel cherche la recherche : nom, métiers, spécialités, domaines, compétences, outils, villes. */
+export const texteTalent = (t: Talent & { domainesNoms: string[] }) => [t.compte.name, ...t.profil.metiers, ...t.profil.specialites, ...t.domainesNoms, ...t.profil.competences, ...(t.profil.outils ?? []), ...t.profil.villes].join(' ').toLowerCase()
 
 export function trierTalents<T extends Talent>(liste: T[], tri: TriTalents) {
   const copie = [...liste]

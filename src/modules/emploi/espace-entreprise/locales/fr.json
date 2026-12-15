@@ -405,7 +405,8 @@
       "diplomes": "Diplômes / certifications",
       "telephone": "Téléphone",
       "email": "E-mail",
-      "aucunePiece": "Aucune pièce jointe"
+      "aucunePiece": "Aucune pièce jointe",
+      "outils": "Outils maîtrisés"
     },
     "verifies": "Profils vérifiés ({{count}})",
     "tri": "Trier",
@@ -525,7 +526,7 @@
       "permis": "Permis de conduire",
       "depuis": "Sur YIBOLO depuis",
       "aucun": "Aucun",
-      "competencesLangues": "Compétences et langues",
+      "competencesLangues": "Compétences, outils et langues",
       "cvTitre": "CV",
       "cvInfos": "{{taille}} · PDF",
       "telecharger": "Télécharger",
@@ -550,7 +551,8 @@
       "avisNombre_other": "{{count}} avis",
       "aucunAvis": "Aucune entreprise n’a encore donné son avis sur ce talent.",
       "introuvable": "Ce talent n’est plus visible.",
-      "postes": "Postes recherchés"
+      "postes": "Postes recherchés",
+      "outils": "Outils maîtrisés"
     },
     "suggestion": "Profils suggérés par YIBOLO pour « {{offre}} » : même domaine et même type d’offre. Retirez un filtre pour en voir plus.",
     "suggestionCandidatures": "Voir les candidatures de l’offre"

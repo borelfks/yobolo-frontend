@@ -103,6 +103,12 @@ export function ApercuTalent({ talent, domaines }: { talent: Talent; domaines: s
       </CartePro>
       <CartePro titre={t('competencesLangues')}>
         {p.competences.length > 0 && <Etiquettes elements={p.competences} />}
+        {(p.outils?.length ?? 0) > 0 && (
+          <>
+            <b className="text-sm text-foreground">{t('outils')}</b>
+            <Etiquettes elements={p.outils!} />
+          </>
+        )}
         {p.langues.length > 0 && <Etiquettes elements={p.langues.map((l) => `${l.langue} · ${tc(`emploi.niveauxLangue.${l.niveau}`)}`)} />}
       </CartePro>
       {cv && (

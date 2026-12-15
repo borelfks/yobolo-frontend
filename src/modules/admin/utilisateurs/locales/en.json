@@ -830,7 +830,8 @@
       "refuse": "declined the professional profile of"
     },
     "domaines": "Fields",
-    "specialites": "Specialities"
+    "specialites": "Specialities",
+    "outils": "Tools mastered"
   },
   "ecoleAdmin": {
     "documents": "Documents",

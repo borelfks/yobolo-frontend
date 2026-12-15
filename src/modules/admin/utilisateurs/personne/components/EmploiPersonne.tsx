@@ -94,6 +94,7 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
           <Ligne cle={t('diplomes')} valeur={profil.diplomes.map((d) => `${d.intitule} (${d.etablissement}, ${d.annee})`).join(' · ')} />
           <Ligne cle={t('experiences')} valeur={profil.experiences.map((x) => `${x.poste} · ${x.entreprise}`).join(' · ')} />
           <Ligne cle={t('competences')} valeur={profil.competences.join(', ')} />
+          <Ligne cle={t('outils')} valeur={(profil.outils ?? []).join(', ')} />
           <Ligne cle={t('langues')} valeur={profil.langues.map((l) => `${l.langue} (${tc(`emploi.niveauxLangue.${l.niveau}`)})`).join(', ')} />
           <Ligne cle={t('apropos')} valeur={profil.apropos} />
         </dl>

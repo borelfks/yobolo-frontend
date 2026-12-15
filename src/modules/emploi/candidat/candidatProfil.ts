@@ -23,6 +23,7 @@ export const profilVide = (compteId: string): ProfilPro => ({
   diplomes: [],
   experiences: [],
   competences: [],
+  outils: [],
   langues: [],
   visibilite: { profil: true, salaire: false, ageNationalite: false, whatsapp: true },
 })

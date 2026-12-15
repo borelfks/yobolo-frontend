@@ -287,7 +287,7 @@
       "anneesChoisir": "Choisir une durée",
       "ajouterExperience": "+ Ajouter une expérience",
       "aucuneExperience": "Aucune expérience pour le moment.",
-      "competencesLangues": "Compétences et langues",
+      "competencesLangues": "Compétences, outils et langues",
       "competences": "Compétences",
       "competenceExemple": "Ajouter une compétence (ex. : SYSCOHADA)",
       "ajouter": "Ajouter",
@@ -310,7 +310,9 @@
       "renvoyer": "Renvoyer à YIBOLO",
       "aujourdhui": "aujourd’hui",
       "periode": "{{debut}} – {{fin}}",
-      "annuler": "Annuler"
+      "annuler": "Annuler",
+      "outils": "Outils maîtrisés",
+      "outilExemple": "Ajouter un outil (ex. : Excel, Sage Comptabilité, AutoCAD)"
     },
     "ligneDiplome": "{{type}} · {{etablissement}} · {{annee}}",
     "manque": "Avant d’envoyer votre profil, indiquez : {{liste}}.",

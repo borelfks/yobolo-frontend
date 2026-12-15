@@ -287,7 +287,7 @@
       "anneesChoisir": "Choose a duration",
       "ajouterExperience": "+ Add an experience",
       "aucuneExperience": "No experience yet.",
-      "competencesLangues": "Skills and languages",
+      "competencesLangues": "Skills, tools and languages",
       "competences": "Skills",
       "competenceExemple": "Add a skill (e.g. SYSCOHADA)",
       "ajouter": "Add",
@@ -310,7 +310,9 @@
       "renvoyer": "Send to YIBOLO again",
       "aujourdhui": "today",
       "periode": "{{debut}} – {{fin}}",
-      "annuler": "Cancel"
+      "annuler": "Cancel",
+      "outils": "Tools you master",
+      "outilExemple": "Add a tool (e.g. Excel, Sage Accounting, AutoCAD)"
     },
     "ligneDiplome": "{{type}} · {{etablissement}} · {{annee}}",
     "manque": "Before sending your profile, fill in: {{liste}}.",
