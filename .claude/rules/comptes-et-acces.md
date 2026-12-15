@@ -64,11 +64,7 @@ Les comptes de démo ouvrent **la personne** qui possède l'espace, dans cet esp
 | Espace (école, entreprise, consultant) suspendu | il **reste dans « Mes espaces »**, grisé, « Suspendu par YIBOLO » ; un clic n'y entre pas et affiche « … est suspendu par YIBOLO : vous ne pouvez plus y entrer. Écrivez-nous depuis « Aide et contact ». » ; ses pages ramènent à l'accueil ; la personne garde son espace personnel (décision du 2026-12-14) |
 | « Se déconnecter » | → `/connexion` |
 
-- Menu du compte (canevas « Menu du compte ouvert ») : en tête, le nom et « Voir mon profil » (personne) ou « Voir ma page publique » (école).
-  - Personne : Profil professionnel · Mes consultations · Mes candidatures · Mes favoris · Paramètres · Aide et contact · Se déconnecter.
-  - École : Profil de l'établissement · Statistiques · Consultations (`/pro/ecole/consultations`) · Paramètres (de l'espace pro) · Aide et contact · Se déconnecter.
-  - Entreprise : Mon espace entreprise · Offres d'emploi · Candidatures · Consultations (`/pro/entreprise/consultations`) · Aide et contact · Se déconnecter.
-  - Consultant : voir ci-dessous ; être client d'un autre consultant se fait dans l'espace personnel (« Mes consultations »).
+- Menu du compte (simplifié le 2026-12-15, « trop d'options ») : l'en-tête (photo, nom, rôle) qui mène à « Voir mon profil » (personne : « Mon compte » et ses pages : Profil professionnel, Mes publications, Mes consultations, Mes candidatures, Mes favoris, Notifications, Paramètres) ou « Voir ma page publique » (école, consultant) ou « Profil de l'entreprise » ; « Mes espaces » et « Créer un espace » ; Paramètres (de l'espace actif) · Aide et contact · Se déconnecter.
   - On donne un avis depuis l'onglet Avis d'une fiche (« Donner mon avis »).
 - « Voir ma page publique » ouvre un **aperçu** de la fiche de l'école : sans actions, seulement la navigation et « Répondre » aux avis (voir [avis-et-favoris.md](avis-et-favoris.md)).
 - Il n'y a pas de vraie sécurité (pas encore d'API) : ces gardes servent la démonstration. Ne pas ajouter de logique d'authentification réelle.

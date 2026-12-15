@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Bell, Briefcase, Building2, ChartColumn, ChevronDown, CircleHelp, FileText, Handshake, Heart, IdCard, LayoutDashboard, LogOut, Megaphone, SlidersVertical, UserCheck, type LucideIcon } from 'lucide-react'
+import { Bell, ChevronDown, CircleHelp, LogOut, SlidersVertical, type LucideIcon } from 'lucide-react'
 import { useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
@@ -40,8 +40,6 @@ function useResumeCompte() {
     estEcole,
     estEntreprise,
     estConsultant,
-    // Un centre linguistique : « Profil du centre ».
-    centre: ecole?.type === 'Centre linguistique',
     nom: entreprise?.nom ?? account.name,
     court: account.prenom ?? (ecole?.sigle || entreprise?.sigle || account.name.split(' ')[0] || account.name),
     role: ville ? `${role} · ${ville}` : role,
@@ -85,57 +83,29 @@ export function ClocheNotifications({ className }: { className?: string }) {
   )
 }
 
-type Entree = { icone: LucideIcon; cle: 'espaceConsultant' | 'notifications' | 'favoris' | 'parametres' | 'aide' | 'profilEtablissement' | 'profilCentre' | 'statistiques' | 'espaceEntreprise' | 'offres' | 'candidatures' | 'profilPro' | 'mesCandidatures' | 'mesPublications' | 'mesConsultations' | 'consultations'; vers: string }
+type Entree = { icone: LucideIcon; cle: 'parametres' | 'aide'; vers: string }
 
 /**
  * Le menu du compte du canevas (clic sur la photo) : photo, nom, rôle,
- * « Voir mon profil » (ou « Voir ma page publique »), les lieux du compte,
- * « Se déconnecter ». Sur téléphone, il s'ouvre sous la barre, sur toute la largeur.
+ * « Voir mon profil » (ou « Voir ma page publique »), « Mes espaces »,
+ * « Paramètres », « Aide et contact », « Se déconnecter ». Sur téléphone, il s'ouvre sous la barre, sur toute la largeur.
  */
 export function MenuCompte() {
   const { t } = useTranslation('layout')
-  const { signOut, personne, espaces } = useSession()
+  const { signOut } = useSession()
   const navigate = useNavigate()
   const [creation, setCreation] = useState(false)
-  const aUnConsultant = espaces.some((e) => e.role === 'consultant' && e.proprietaireId === personne?.id)
   // « Mes espaces » (une personne seulement ; l'équipe YIBOLO n'en a pas) ; pastille : des non lues dans un autre espace.
   const { mesEspaces, libres, ailleurs } = useMesEspaces()
   const r = useResumeCompte()
   if (!r) return null
-  // Dans un espace de travail, seulement ses rubriques (décision du 2026-12-14) ; le reste se fait dans l'espace personnel.
-  const entrees: Entree[] = r.estConsultant
-    ? [
-        { icone: LayoutDashboard, cle: 'espaceConsultant', vers: ROUTES.espaceConsultant.root },
-        { icone: Megaphone, cle: 'mesPublications', vers: ROUTES.mesPublications },
-        { icone: Bell, cle: 'notifications', vers: ROUTES.notifications },
-        { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
-      ]
-    : r.estEntreprise
-    ? [
-        { icone: LayoutDashboard, cle: 'espaceEntreprise', vers: ROUTES.entreprise.root },
-        { icone: Briefcase, cle: 'offres', vers: ROUTES.entreprise.offres },
-        { icone: UserCheck, cle: 'candidatures', vers: ROUTES.entreprise.candidatures() },
-        { icone: Handshake, cle: 'consultations', vers: ROUTES.entreprise.consultations },
-        { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
-      ]
-    : r.estEcole
-    ? [
-        { icone: Building2, cle: r.centre ? 'profilCentre' : 'profilEtablissement', vers: ROUTES.pro.profile() },
-        { icone: ChartColumn, cle: 'statistiques', vers: ROUTES.pro.statistics },
-        { icone: Handshake, cle: 'consultations', vers: ROUTES.pro.consultations },
-        { icone: SlidersVertical, cle: 'parametres', vers: ROUTES.pro.settings() },
-        { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
-      ]
-    : [
-        { icone: IdCard, cle: 'profilPro', vers: ROUTES.profilPro() },
-        // Qui a un espace consultant gère ses publications depuis son compte, comme avant (décision du 2026-12-15).
-        ...(aUnConsultant ? [{ icone: Megaphone, cle: 'mesPublications' as const, vers: ROUTES.mesPublications }] : []),
-        { icone: Handshake, cle: 'mesConsultations', vers: ROUTES.mesConsultations },
-        { icone: FileText, cle: 'mesCandidatures', vers: ROUTES.candidatures },
-        { icone: Heart, cle: 'favoris', vers: ROUTES.favorites },
-        { icone: SlidersVertical, cle: 'parametres', vers: ROUTES.parametres() },
-        { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
-      ]
+  // Peu d'options (« il y a trop d'options », décision du 2026-12-15), comme Facebook : le reste est dans « Mon compte »
+  // (ouvert par « Voir mon profil ») pour une personne, et dans le menu de gauche pour un espace de travail.
+  const parametres = r.estConsultant ? ROUTES.espaceConsultant.parametres() : r.estEntreprise ? ROUTES.entreprise.parametres() : r.estEcole ? ROUTES.pro.settings() : ROUTES.parametres()
+  const entrees: Entree[] = [
+    { icone: SlidersVertical, cle: 'parametres', vers: parametres },
+    { icone: CircleHelp, cle: 'aide', vers: ROUTES.help },
+  ]
   const photo = (classe: string) => <TuileEspace resume={r.resume} className={classe} />
   // Des lignes de 36 px sur ordinateur, 44 px sur téléphone (zone de toucher) : le menu reste court.
   const entree = 'min-h-11 gap-3 rounded-md px-3 text-sm font-semibold text-foreground focus:bg-background sm:min-h-9 sm:py-1.5 [&_svg]:size-5'
