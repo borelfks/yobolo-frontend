@@ -126,7 +126,7 @@ export function TableauDonnees<T extends RowData>({ label, donnees, colonnes, re
               </span>
             ))}
             {actions && (
-              <span role="cell" className="relative flex items-center justify-start gap-1.5 md:justify-end">
+              <span role="cell" className="relative flex flex-wrap items-center justify-start gap-1.5 md:justify-end">
                 {actions(ligne.original)}
               </span>
             )}

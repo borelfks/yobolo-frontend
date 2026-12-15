@@ -163,7 +163,7 @@
       "titreAttente": "Votre profil professionnel est en cours de validation",
       "titreRefuse": "Votre profil professionnel n’est pas validé",
       "sous": "Avant de postuler à « {{offre}} »",
-      "plusTitre": "Plus de chances d’être retenu",
+      "plusTitre": "Plus de chances d’être recruté",
       "plusTexte": "Les candidats au profil professionnel vérifié par YIBOLO portent la mention « Profil vérifié » chez le recruteur et apparaissent en premier dans sa liste.",
       "texteVide": "Votre profil professionnel n’est pas encore rempli. Comptez une dizaine de minutes : poste recherché, diplômes / certifications, expérience et CV. YIBOLO le vérifie ensuite.",
       "texteBrouillon": "Votre profil professionnel n’est pas encore envoyé à YIBOLO. Terminez-le et envoyez-le pour qu’il soit vérifié.",
@@ -187,7 +187,8 @@
       "refusee": "Refusées ({{count}})",
       "attente": "En attente ({{count}})",
       "entretien": "Entretiens ({{count}})",
-      "acceptee": "Acceptées ({{count}})"
+      "acceptee": "Acceptées ({{count}})",
+      "recrutee": "Recrutées ({{count}})"
     },
     "envoyee": "Envoyée {{quand}}",
     "envoyeeVerifie": "Envoyée {{quand}} avec la mention « Profil vérifié »",
@@ -199,7 +200,8 @@
       "entretienPropose": "l’entreprise vous propose un entretien : confirmez-le",
       "entretienProgramme": "votre entretien est programmé",
       "entretienPasse": "l’entreprise prépare sa réponse",
-      "acceptee": "l’entreprise va vous contacter"
+      "acceptee": "votre dossier est accepté : l’entreprise va vous proposer un entretien",
+      "recrutee": "félicitations, l’entreprise vous recrute : elle va vous contacter"
     },
     "voirOffre": "Voir l’offre",
     "retirer": "Retirer ma candidature",
@@ -217,7 +219,7 @@
     },
     "astuce": {
       "titre": "Astuce",
-      "texte": "Un profil professionnel complet et validé augmente vos chances d’être retenu."
+      "texte": "Un profil professionnel complet et validé augmente vos chances d’être recruté."
     }
   },
   "profil": {

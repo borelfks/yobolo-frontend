@@ -31,7 +31,8 @@ const FILTRES: Filtre[] = ['toutes', ...FILTRES_ETAT]
 /**
  * « Mes candidatures » (canevas, menu du compte) : la page « Mes favoris »,
  * avec les candidatures envoyées. Le filtre est dans l'adresse
- * (`/candidatures?statut=retenue`). Une candidature en cours d'examen peut être retirée.
+ * (`/candidatures?statut=acceptee`). Une candidature peut être retirée tant
+ * que l'entreprise n'a pas recruté ni refusé.
  */
 export function MesCandidatures() {
   return (
@@ -123,7 +124,8 @@ function ListeCandidatures() {
                         <Lien to={ROUTES.offre(o.id)}>{t('candidatures.voirOffre')}</Lien>
                       </Button>
                     )}
-                    {c.statut === 'nouvelle' && (
+                    {/* Retirer sa candidature : tant que l'entreprise n'a pas recruté ni refusé. */}
+                    {c.statut !== 'recrutee' && c.statut !== 'refusee' && (
                       <Button variant="outline" size="md" onClick={() => setARetirer(c)}>
                         {t('candidatures.retirer')}
                       </Button>

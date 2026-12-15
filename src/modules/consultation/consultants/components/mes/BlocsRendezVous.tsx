@@ -5,7 +5,7 @@ import { CalendarDays, Clock, CreditCard, Hash, MapPin, Video, Wallet } from 'lu
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ChampsPaiement } from '@/modules/consultation/consultants/components/ChampsPaiement'
-import { ChoixCreneau } from '@/modules/consultation/consultants/components/ChoixCreneau'
+import { ChoixCreneau } from '@/shared/blocs/ChoixCreneau'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { erreursPaiement, numeroDuPaiement, SAISIE_VIDE, type SaisiePaiement } from '@/modules/consultation/consultants/paiementClient'
 import { Fenetre } from '@/shared/blocs/Fenetre'

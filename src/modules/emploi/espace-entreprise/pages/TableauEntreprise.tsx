@@ -51,7 +51,7 @@ function Tableau() {
   const enLigne = etats.filter((x) => x.etat !== 'fermee')
   const bientot = etats.filter((x) => x.etat === 'bientot')
   const nouvelles = candidatures.filter((c) => c.statut === 'nouvelle')
-  const retenues = candidatures.filter((c) => c.statut === 'retenue')
+  const retenues = candidatures.filter((c) => c.statut === 'recrutee')
   const titreOffre = (id: string) => offres.find((o) => o.id === id)?.titre ?? '—'
   const prochains = entretiens.filter((e) => e.entrepriseId === entreprise.id && (e.statut === 'propose' || e.statut === 'confirme')).sort((a, b) => a.quand.localeCompare(b.quand)).slice(0, 3)
   // Les candidatures des 30 derniers jours, jour par jour, et l'entonnoir : reçues, examinées (une décision prise), retenues.
@@ -60,7 +60,8 @@ function Tableau() {
   const points = serieCandidatures(recues30, depuis, aujourdhui, false).points.map((p) => ({ date: formaterDate(p.le, 'jourMois'), vues: p.valeur }))
   const etapesEntonnoir = [
     { id: 'recues' as const, n: candidatures.length },
-    { id: 'examinees' as const, n: candidatures.filter((c) => etat(c) !== 'nouvelle').length },
+    // Un dossier accepté : accepté, en entretien ou recruté (et mis en attente ou refusé après un entretien).
+    { id: 'acceptees' as const, n: candidatures.filter((c) => c.statut === 'acceptee' || c.statut === 'recrutee' || entretiens.some((e) => e.candidatureId === c.id && e.statut !== 'annule')).length },
     { id: 'entretiens' as const, n: candidatures.filter((c) => entretiens.some((e) => e.candidatureId === c.id && e.statut !== 'annule')).length },
     { id: 'retenues' as const, n: retenues.length },
   ]

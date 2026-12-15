@@ -163,7 +163,7 @@
       "titreAttente": "Your professional profile is being validated",
       "titreRefuse": "Your professional profile is not validated",
       "sous": "Before applying for “{{offre}}”",
-      "plusTitre": "A better chance of being shortlisted",
+      "plusTitre": "A better chance of being hired",
       "plusTexte": "Candidates whose professional profile is verified by YIBOLO carry the “Verified profile” label for the recruiter and appear first in their list.",
       "texteVide": "Your professional profile is not filled in yet. Allow about ten minutes: job sought, diplomas / certifications, experience and CV. YIBOLO then checks it.",
       "texteBrouillon": "Your professional profile has not been sent to YIBOLO yet. Finish it and send it so that it can be checked.",
@@ -187,7 +187,8 @@
       "refusee": "Declined ({{count}})",
       "attente": "On hold ({{count}})",
       "entretien": "Interviews ({{count}})",
-      "acceptee": "Accepted ({{count}})"
+      "acceptee": "Accepted ({{count}})",
+      "recrutee": "Hired ({{count}})"
     },
     "envoyee": "Sent {{quand}}",
     "envoyeeVerifie": "Sent {{quand}} with the “Verified profile” label",
@@ -199,7 +200,8 @@
       "entretienPropose": "the company offers you an interview: confirm it",
       "entretienProgramme": "your interview is scheduled",
       "entretienPasse": "the company is preparing its answer",
-      "acceptee": "the company will contact you"
+      "acceptee": "your application is accepted: the company will offer you an interview",
+      "recrutee": "congratulations, the company is hiring you: it will contact you"
     },
     "voirOffre": "See the offer",
     "retirer": "Withdraw my application",
@@ -217,7 +219,7 @@
     },
     "astuce": {
       "titre": "Tip",
-      "texte": "A complete, validated professional profile improves your chance of being shortlisted."
+      "texte": "A complete, validated professional profile improves your chance of being hired."
     }
   },
   "profil": {

@@ -11,12 +11,12 @@ const JOURS = ['1', '2', '3', '4', '5', '6', '7'] as const
 /**
  * Choisir un créneau libre dans un calendrier du mois
  * (images du client) : les jours qui ont des créneaux libres sont marqués, on
- * clique un jour, puis une heure de ce jour. Demander une
- * consultation (le créneau souhaité), reporter, accepter une demande,
- * planifier un point d'étape. `vide` : le texte quand aucun créneau n'est libre.
+ * clique un jour, puis une heure de ce jour. Consultation (demander, reporter,
+ * accepter une demande, planifier un point d'étape) et Emploi (programmer un
+ * entretien) : un seul code. `vide` : le texte quand aucun créneau n'est libre.
  */
 export function ChoixCreneau({ creneaux, valeur, onChange, invalide, vide }: { creneaux: { jour: Date; heures: Date[] }[]; valeur: string[]; onChange: (v: string[]) => void; invalide?: boolean; vide?: string }) {
-  const { t } = useTranslation('consultation', { keyPrefix: 'creneau' })
+  const { t } = useTranslation('common', { keyPrefix: 'creneau' })
   const { t: tc } = useTranslation()
   const premierChoisi = creneaux.find((c) => valeur.some((v) => isSameDay(new Date(v), c.jour)))
   const [jour, setJour] = useState(() => (premierChoisi ?? creneaux[0])?.jour.toISOString())
@@ -91,7 +91,7 @@ export function ChoixCreneau({ creneaux, valeur, onChange, invalide, vide }: { c
       </div>
       <div className="flex flex-col gap-2">
         <b className="text-sm text-foreground first-letter:uppercase">{t('creneauxDu', { jour: formaterDate(duJour.jour, 'longue') })}</b>
-        <div role="group" aria-label={t('heures', { jour: formaterDate(duJour.jour, 'longue') })} className="grid grid-cols-3 gap-2 md:grid-cols-2">
+        <div role="group" aria-label={t('heures', { jour: formaterDate(duJour.jour, 'longue') })} className={cn('grid grid-cols-3 gap-2', duJour.heures.length > 8 ? 'md:grid-cols-3' : 'md:grid-cols-2')}>
           {duJour.heures.map((h) => {
             const iso = h.toISOString()
             const choisi = valeur.includes(iso)

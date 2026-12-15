@@ -20,7 +20,7 @@
       "nouvelles_other": "{{count}} nouvelles",
       "aExaminer": "À examiner",
       "aExaminerDetail": "Candidatures nouvelles",
-      "retenus": "Candidats acceptés",
+      "retenus": "Candidats recrutés",
       "retenusDetail_one": "sur {{count}} offre",
       "retenusDetail_other": "sur {{count}} offres"
     },
@@ -83,9 +83,9 @@
       "titre": "Entonnoir de recrutement",
       "texte": "Toutes vos candidatures, de leur réception à votre décision.",
       "recues": "Candidatures reçues",
-      "examinees": "Dossiers examinés",
-      "retenues": "Candidats acceptés",
-      "entretiens": "Entretiens"
+      "retenues": "Candidats recrutés",
+      "entretiens": "Entretiens",
+      "acceptees": "Dossiers acceptés"
     },
     "entretiens": {
       "titre": "Entretiens à venir",
@@ -349,7 +349,7 @@
   },
   "candidatures": {
     "titre": "Candidatures",
-    "sousTitre": "Les dossiers reçus pour vos offres et leur état : nouvelle, entretien, en attente, acceptée ou refusée. Le candidat voit le même état. « Profil vérifié » : son profil professionnel est validé par YIBOLO.",
+    "sousTitre": "Les dossiers reçus pour vos offres : acceptez un dossier, programmez l’entretien, puis recrutez, mettez en attente ou refusez. Le candidat voit le même état. « Profil vérifié » : son profil professionnel est validé par YIBOLO.",
     "liste": "Candidatures",
     "recherche": "Rechercher un candidat…",
     "offre": "Offre",
@@ -367,21 +367,20 @@
     "videTexte": "Les candidatures à vos offres arriveront ici.",
     "videRecherche": "Aucune candidature ne correspond à votre recherche.",
     "voir": "Voir le dossier",
-    "retenir": "Accepter",
     "refuser": "Refuser",
     "refuserAria": "Refuser la candidature de {{nom}}",
-    "annuler": "Annuler la décision",
-    "retenue": "{{nom}} est accepté(e) : le candidat est prévenu.",
     "refusee": "La candidature de {{nom}} est refusée : le candidat est prévenu.",
-    "remise": "La candidature de {{nom}} redevient « Nouvelle ».",
+    "remise": "La décision sur la candidature de {{nom}} est annulée.",
     "notification": {
-      "retenueTitre": "Votre candidature est acceptée",
-      "retenueTexte": "{{entreprise}} a accepté votre candidature pour « {{offre}} ». L’entreprise va vous contacter.",
       "refuseeTitre": "Réponse à votre candidature",
       "refuseeTexte": "{{entreprise}} a refusé votre candidature pour « {{offre}} ».",
       "motif": "Motif : {{motif}}.",
       "attenteTitre": "Votre candidature est en attente",
-      "attenteTexte": "{{entreprise}} garde votre candidature pour « {{offre}} » et prendra sa décision plus tard."
+      "attenteTexte": "{{entreprise}} garde votre candidature pour « {{offre}} » et prendra sa décision plus tard.",
+      "accepteeTitre": "Votre candidature est acceptée",
+      "accepteeTexte": "{{entreprise}} a accepté votre candidature pour « {{offre}} » et va vous proposer un entretien.",
+      "recruteeTitre": "Vous êtes recruté(e) !",
+      "recruteeTexte": "{{entreprise}} vous recrute pour « {{offre}} ». L’entreprise va vous contacter."
     },
     "dossier": {
       "titre": "Dossier de {{nom}}",
@@ -406,9 +405,7 @@
       "diplomes": "Diplômes / certifications",
       "telephone": "Téléphone",
       "email": "E-mail",
-      "aucunePiece": "Aucune pièce jointe",
-      "voirEntretien": "Voir l’entretien",
-      "proposerEntretien": "Proposer un entretien"
+      "aucunePiece": "Aucune pièce jointe"
     },
     "verifies": "Profils vérifiés ({{count}})",
     "tri": "Trier",
@@ -436,14 +433,25 @@
     "suggeres": "Profils suggérés par YIBOLO",
     "suggeresPour": "Pour quelle offre ?",
     "attente": "La candidature de {{nom}} est mise en attente : le candidat est prévenu.",
-    "mettreEnAttente": "Mettre en attente",
     "puces": {
       "nouvelle": "Nouvelles ({{count}})",
       "entretien": "Entretiens ({{count}})",
       "attente": "En attente ({{count}})",
       "acceptee": "Acceptées ({{count}})",
-      "refusee": "Refusées ({{count}})"
-    }
+      "refusee": "Refusées ({{count}})",
+      "recrutee": "Recrutées ({{count}})"
+    },
+    "actions": {
+      "accepter": "Accepter",
+      "programmer": "Programmer un entretien",
+      "voirEntretien": "Voir l’entretien",
+      "recruter": "Recruter",
+      "attente": "Mettre en attente",
+      "refuser": "Refuser",
+      "annuler": "Annuler la décision"
+    },
+    "acceptee": "Le dossier de {{nom}} est accepté : programmez l’entretien.",
+    "recrutee": "{{nom}} est recruté(e) : le candidat est prévenu."
   },
   "talents": {
     "titre": "Talents",
@@ -609,7 +617,7 @@
       "recuesDetail": "Depuis la publication",
       "nouvelles": "Nouvelles candidatures",
       "nouvellesDetail": "À examiner",
-      "retenues": "Candidats acceptés",
+      "retenues": "Candidats recrutés",
       "retenuesDetail_one": "{{count}} refusée",
       "retenuesDetail_other": "{{count}} refusées"
     },
@@ -624,7 +632,8 @@
         "entretien": "Entretiens",
         "attente": "En attente",
         "acceptee": "Acceptées",
-        "refusee": "Refusées"
+        "refusee": "Refusées",
+        "recrutee": "Recrutées"
       }
     },
     "competences": {
@@ -645,24 +654,22 @@
   "entretiens": {
     "titre": "Entretiens",
     "sousTitre": "Suivez les propositions et les rendez-vous avec les candidats.",
-    "proposerTitre": "Proposer un entretien",
+    "proposerTitre": "Programmer un entretien",
     "modifierTitre": "Modifier la proposition",
-    "proposerSousTitre": "Invitez le candidat à un entretien pour échanger sur sa candidature.",
+    "proposerSousTitre": "Invitez le candidat dont vous avez accepté le dossier à un entretien.",
     "candidat": "Candidat",
     "choisirCandidat": "Candidat",
     "choisirCandidatAide": "Choisir un candidat",
-    "aucunCandidat": "Aucun candidat sans entretien",
+    "aucunCandidat": "Aucune candidature acceptée sans entretien",
     "candidaturePour": "Candidature pour : {{offre}}",
     "etapes": {
       "format": "1. Choisir le format",
-      "creneau": "2. Proposer un créneau",
+      "creneau": "2. Choisir le jour et l’heure",
       "recap": "3. Envoyer l’invitation"
     },
     "enLigneAide": "Pour l’entretien en ligne, chacun le rejoint depuis sa page, le jour prévu, une fois le créneau confirmé.",
     "adresse": "Adresse de l’entretien",
     "adresseExemple": "Ex. : Boulevard de la Liberté, immeuble SCD, Akwa, Douala",
-    "date": "Jour",
-    "heure": "Heure",
     "note": "Note pour l’entretien",
     "noteExemple": "Ex. : points à aborder, documents à prévoir, participants…",
     "recap": "{{format}}, le {{date}} à {{heure}}.",
@@ -670,13 +677,14 @@
     "confirmation": "Le candidat est prévenu et doit confirmer le créneau. Les échanges liés au recrutement restent dans YIBOLO.",
     "annuler": "Annuler",
     "envoyer": "Envoyer la proposition",
-    "envoye": "Proposition envoyée à {{nom}}.",
+    "envoye": "Entretien programmé : {{nom}} doit confirmer le créneau.",
     "modifie": "Nouvelle proposition envoyée à {{nom}}.",
     "erreurs": {
       "date": "Choisissez un jour à partir d’aujourd’hui.",
       "heure": "Choisissez une heure.",
       "adresse": "Indiquez l’adresse de l’entretien.",
-      "candidat": "Choisissez le candidat."
+      "candidat": "Choisissez le candidat.",
+      "creneau": "Choisissez le jour et l’heure de l’entretien."
     },
     "chiffresTitre": "Vos entretiens",
     "chiffres": {
@@ -693,7 +701,7 @@
     },
     "vides": {
       "aConfirmer": "Aucune proposition en attente de confirmation.",
-      "aVenir": "Aucun entretien à venir. Proposez-en un depuis le dossier d’un candidat.",
+      "aVenir": "Aucun entretien à venir. Acceptez un dossier, puis programmez l’entretien.",
       "termines": "Aucun entretien terminé.",
       "annules": "Aucun entretien annulé."
     },
@@ -752,10 +760,12 @@
       "requis": "Écrivez au moins quelques mots."
     },
     "decision": {
-      "titre": "Décision de l’entreprise",
-      "aide": "Le candidat est prévenu de votre décision.",
-      "nePasRetenir": "Refuser",
-      "envoyee": "Votre décision est envoyée au candidat. Vous pouvez l’annuler depuis la liste des candidatures."
-    }
+      "titre": "Décision après l’entretien",
+      "aide": "Recrutez, mettez en attente ou refusez : le candidat est prévenu.",
+      "envoyee": "Votre décision est envoyée au candidat.",
+      "avantFin": "La décision se prend une fois l’entretien terminé."
+    },
+    "creneau": "Jour et heure",
+    "aucunCreneau": "Aucun créneau disponible."
   }
 }

@@ -1,7 +1,6 @@
 import { useCandidatureVerifiee, useComptes } from '@/data/hooks'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { X } from 'lucide-react'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 import { Portrait } from '@/shared/blocs/Rangees'
@@ -16,6 +15,7 @@ import { FenetreRefus } from '@/modules/emploi/espace-entreprise/components/Fene
 import { FenetreDossier } from '@/modules/emploi/espace-entreprise/components/FenetreDossier'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 import { useDecisionCandidature } from '@/modules/emploi/espace-entreprise/hooks/useDecisionCandidature'
+import { ActionsCandidature } from '@/modules/emploi/espace-entreprise/components/ActionsCandidature'
 import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
 import { FILTRES_ETAT, filtreDeLEtat, type FiltreEtat } from '@/shared/utils/entretiens'
 
@@ -108,29 +108,17 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
           },
           ...(offreFixe ? [] : [{ id: 'offre', entete: t('colonnes.offre'), largeur: 'minmax(0, 1.3fr)', cellule: (c: Candidature) => titreOffre(c.offreId) }]),
           { id: 'recue', entete: t('colonnes.recue'), largeur: '120px', cellule: (c) => <span className="text-muted-foreground">{dateRelative(c.le)}</span> },
-          { id: 'pieces', entete: t('colonnes.pieces'), largeur: '110px', cellule: (c) => <span className="text-meta text-muted-foreground">{c.pieces.map((p) => p.nom).join(', ') || t('dossier.aucunePiece')}</span> },
-          { id: 'statut', entete: t('colonnes.statut'), largeur: '110px', cellule: (c) => <BadgeCandidature etat={etat(c)} /> },
+          // Les pièces sont dans le dossier : la place va à l'état, qui peut être long (« Entretien à confirmer »).
+          { id: 'statut', entete: t('colonnes.statut'), largeur: '170px', cellule: (c) => <BadgeCandidature etat={etat(c)} /> },
         ]}
-        largeurActions="250px"
+        largeurActions="370px"
         actions={(c) => (
           <>
             <Button variant="outline" size="sm" onClick={() => setOuverte(c.id)}>
               {t('voir')}
             </Button>
-            {c.statut === 'nouvelle' || c.statut === 'attente' ? (
-              <>
-                <Button variant="outline" size="sm" className="border-success text-success" onClick={() => void decider(c, 'retenue')}>
-                  {t('retenir')}
-                </Button>
-                <Button variant="outline" size="icon-sm" className="border-destructive text-destructive-hover" aria-label={t('refuserAria', { nom: c.nom })} onClick={() => setARefuser(c)}>
-                  <X aria-hidden />
-                </Button>
-              </>
-            ) : (
-              <Button variant="outline" size="sm" onClick={() => void decider(c, 'nouvelle')}>
-                {t('annuler')}
-              </Button>
-            )}
+            {/* Les actions que permet l'état de la candidature : l'action principale et la croix « Refuser ». */}
+            <ActionsCandidature c={c} compact onDecider={(x, statut) => void decider(x, statut)} onRefuser={setARefuser} />
           </>
         )}
         vide={{ titre: t('videTitre'), texte: candidatures.length ? t('videRecherche') : t('videTexte') }}

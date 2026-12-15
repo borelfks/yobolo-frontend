@@ -703,7 +703,7 @@
       "candidatures": "Candidatures reçues",
       "nouvelles_one": "{{count}} nouvelle",
       "nouvelles_other": "{{count}} nouvelles",
-      "retenues": "Candidats retenus",
+      "retenues": "Candidats recrutés",
       "surCandidatures_one": "sur {{count}} candidature",
       "surCandidatures_other": "sur {{count}} candidatures"
     },

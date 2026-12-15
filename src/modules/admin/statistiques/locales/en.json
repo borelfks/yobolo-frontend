@@ -197,7 +197,7 @@
       "verifies": "Verified professional profiles",
       "aVerifier_one": "{{count}} to check",
       "aVerifier_other": "{{count}} to check",
-      "retenus": "Candidates shortlisted",
+      "retenus": "Hired candidates",
       "retenusDetail": "{{part}} of answers"
     },
     "suivies": {

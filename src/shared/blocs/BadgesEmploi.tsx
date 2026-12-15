@@ -22,7 +22,11 @@ export function BadgeEtatOffre({ etat }: { etat: EtatOffre }) {
  */
 export function BadgeCandidature({ etat, candidat = false }: { etat: EtatCandidature; candidat?: boolean }) {
   const { t } = useTranslation()
-  return <Badge variant={TON_ETAT_CANDIDATURE[etat]}>{t(`emploi.etatsCandidature.${candidat && etat === 'nouvelle' ? 'envoyee' : etat}`)}</Badge>
+  return (
+    <Badge variant={TON_ETAT_CANDIDATURE[etat]} className="h-auto min-h-6 max-w-full whitespace-normal">
+      {t(`emploi.etatsCandidature.${candidat && etat === 'nouvelle' ? 'envoyee' : etat}`)}
+    </Badge>
+  )
 }
 
 /** La validation d'une entreprise par YIBOLO (« En attente de validation », « Validée », « Refusée »). */

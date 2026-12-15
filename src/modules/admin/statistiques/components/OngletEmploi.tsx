@@ -35,7 +35,7 @@ export function OngletEmploi({ periode }: { periode: Periode }) {
   const recues = candidatures.filter((c) => instant(c.le) >= debut)
   const precedentes = candidatures.filter((c) => instant(c.le) >= avant && instant(c.le) < debut)
   const repondues = candidatures.filter((c) => c.statut !== 'nouvelle')
-  const retenues = candidatures.filter((c) => c.statut === 'retenue')
+  const retenues = candidatures.filter((c) => c.statut === 'recrutee')
   const verifies = profils.filter((p) => p.statut === 'Validé')
   const ecart = recues.length - precedentes.length
 

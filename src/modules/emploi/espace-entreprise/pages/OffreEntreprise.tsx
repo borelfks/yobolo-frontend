@@ -67,7 +67,7 @@ function Detail() {
   const etat = etatOffre(o, aujourdhui)
   const siennes = candidatures.filter((c) => c.offreId === o.id)
   // La répartition suit l'état de chaque candidature (avec son entretien), le même que chez le candidat.
-  const nombre = { nouvelle: 0, entretien: 0, attente: 0, acceptee: 0, refusee: 0 }
+  const nombre = { nouvelle: 0, acceptee: 0, entretien: 0, attente: 0, recrutee: 0, refusee: 0 }
   for (const c of siennes) nombre[filtreDeLEtat(etatDe(c))] += 1
   const vues = evenements.filter((e) => e.type === 'vueOffre' && e.offreId === o.id).length
   const serie = serieCandidatures(siennes, parseISO(o.le), aujourdhui, true)
@@ -124,7 +124,7 @@ function Detail() {
             { nom: t('chiffres.vues'), valeur: num(vues), detail: t('chiffres.vuesDetail') },
             { nom: t('chiffres.recues'), valeur: num(siennes.length), detail: t('chiffres.recuesDetail') },
             { nom: t('chiffres.nouvelles'), valeur: num(nombre.nouvelle), detail: t('chiffres.nouvellesDetail') },
-            { nom: t('chiffres.retenues'), valeur: num(nombre.acceptee), detail: t('chiffres.retenuesDetail', { count: nombre.refusee }) },
+            { nom: t('chiffres.retenues'), valeur: num(nombre.recrutee), detail: t('chiffres.retenuesDetail', { count: nombre.refusee }) },
           ]}
         />
       </CartePro>

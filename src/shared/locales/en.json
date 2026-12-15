@@ -543,12 +543,13 @@
     "etatsCandidature": {
       "nouvelle": "New",
       "envoyee": "Sent",
-      "entretienPropose": "Interview proposed",
+      "entretienPropose": "Interview to confirm",
       "entretienProgramme": "Interview scheduled",
       "entretienPasse": "Interview done",
       "attente": "On hold",
       "acceptee": "Accepted",
-      "refusee": "Declined"
+      "refusee": "Declined",
+      "recrutee": "Hired"
     }
   },
   "siteWeb": {
@@ -918,5 +919,19 @@
       "terminer": "End the interview",
       "termine": "Interview done: write your report."
     }
+  },
+  "creneau": {
+    "aucun": "No free slot in the next 3 weeks.",
+    "jours": "Available days",
+    "choisis_one": "{{count}} chosen",
+    "choisis_other": "{{count}} chosen",
+    "libres_one": "{{count}} free",
+    "libres_other": "{{count}} free",
+    "heures": "Free times on {{jour}}",
+    "moisPrecedent": "Previous month",
+    "moisSuivant": "Next month",
+    "legendeLibre": "Free slots",
+    "legendeChoisi": "Day shown",
+    "creneauxDu": "Slots on {{jour}}"
   }
 }

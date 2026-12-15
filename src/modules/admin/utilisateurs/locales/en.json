@@ -703,7 +703,7 @@
       "candidatures": "Applications received",
       "nouvelles_one": "{{count}} new",
       "nouvelles_other": "{{count}} new",
-      "retenues": "Shortlisted candidates",
+      "retenues": "Hired candidates",
       "surCandidatures_one": "out of {{count}} application",
       "surCandidatures_other": "out of {{count}} applications"
     },

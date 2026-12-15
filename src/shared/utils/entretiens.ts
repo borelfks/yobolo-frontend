@@ -34,26 +34,54 @@ export function vueDe(e: Pick<Entretien, 'statut'>): VueEntretiens {
 export const enRetard = (e: Pick<Entretien, 'statut' | 'quand'>, maintenant: Date) => e.statut === 'confirme' && new Date(e.quand).getTime() < startOfDay(maintenant).getTime()
 
 /**
- * L'état d'une candidature, le même chez l'entreprise et chez le candidat
- * (« des statuts cohérents », 2026-12-15) : la décision de l'entreprise
- * (acceptée, en attente, refusée) l'emporte ; sinon, l'entretien en cours
- * (proposé, programmé, passé) ; sinon, nouvelle (« Envoyée » pour le candidat).
+ * L'état d'une candidature, le même chez l'entreprise, chez le candidat et dans
+ * l'admin (« des statuts cohérents », 2026-12-15). Le parcours : Nouvelle →
+ * Acceptée (le dossier plaît : « Programmer un entretien ») → Entretien à
+ * confirmer → Entretien programmé → Entretien passé → Recrutée, En attente ou
+ * Refusée. Une décision (recrutée, en attente, refusée) l'emporte ; sinon
+ * l'entretien en cours ; sinon un entretien passé ; sinon nouvelle ou acceptée.
  */
-export type EtatCandidature = 'nouvelle' | 'entretienPropose' | 'entretienProgramme' | 'entretienPasse' | 'attente' | 'acceptee' | 'refusee'
+export type EtatCandidature = 'nouvelle' | 'acceptee' | 'entretienPropose' | 'entretienProgramme' | 'entretienPasse' | 'attente' | 'recrutee' | 'refusee'
 export function etatCandidature(c: Pick<Candidature, 'id' | 'statut'>, entretiens: Entretien[]): EtatCandidature {
-  if (c.statut === 'retenue') return 'acceptee'
-  if (c.statut === 'refusee') return 'refusee'
-  if (c.statut === 'attente') return 'attente'
+  if (c.statut === 'refusee' || c.statut === 'recrutee' || c.statut === 'attente') return c.statut
   const e = entretienDe(entretiens, c.id)
-  return e?.statut === 'propose' ? 'entretienPropose' : e?.statut === 'confirme' ? 'entretienProgramme' : e?.statut === 'termine' ? 'entretienPasse' : 'nouvelle'
+  if (e?.statut === 'propose') return 'entretienPropose'
+  if (e?.statut === 'confirme') return 'entretienProgramme'
+  if (e?.statut === 'termine') return 'entretienPasse'
+  return c.statut
 }
-export const TON_ETAT_CANDIDATURE = { nouvelle: 'blue', entretienPropose: 'outline', entretienProgramme: 'violet', entretienPasse: 'gray', attente: 'amber', acceptee: 'green', refusee: 'red' } as const satisfies Record<EtatCandidature, string>
+export const TON_ETAT_CANDIDATURE = { nouvelle: 'blue', acceptee: 'green', entretienPropose: 'outline', entretienProgramme: 'violet', entretienPasse: 'gray', attente: 'amber', recrutee: 'solid-green', refusee: 'red' } as const satisfies Record<EtatCandidature, string>
 /** Les filtres des listes de candidatures : les trois états d'un entretien sont réunis. */
-export const FILTRES_ETAT = ['nouvelle', 'entretien', 'attente', 'acceptee', 'refusee'] as const
+export const FILTRES_ETAT = ['nouvelle', 'acceptee', 'entretien', 'attente', 'recrutee', 'refusee'] as const
 export type FiltreEtat = (typeof FILTRES_ETAT)[number]
 export const filtreDeLEtat = (e: EtatCandidature): FiltreEtat => (e === 'entretienPropose' || e === 'entretienProgramme' || e === 'entretienPasse' ? 'entretien' : e)
-/** On propose un entretien à une candidature nouvelle ou en attente, qui n'en a pas déjà un. */
-export const peutProposer = (e: EtatCandidature) => e === 'nouvelle' || e === 'attente'
+/** On programme un entretien pour une candidature acceptée, qui n'en a pas en cours. */
+export const peutProposer = (e: EtatCandidature) => e === 'acceptee'
+
+/** Ce que l'entreprise peut faire d'une candidature, selon son état (liste, dossier, entretien : les mêmes actions partout). */
+export type ActionCandidature = 'accepter' | 'programmer' | 'voirEntretien' | 'recruter' | 'attente' | 'refuser' | 'annuler'
+export function actionsCandidature(c: Pick<Candidature, 'id' | 'statut'>, entretiens: Entretien[]): ActionCandidature[] {
+  const etat = etatCandidature(c, entretiens)
+  const apresEntretien = entretiens.some((e) => e.candidatureId === c.id && e.statut === 'termine')
+  switch (etat) {
+    case 'nouvelle':
+      return ['accepter', 'attente', 'refuser']
+    case 'acceptee':
+      return ['programmer', 'refuser']
+    case 'entretienPropose':
+    case 'entretienProgramme':
+      return ['voirEntretien', 'refuser']
+    case 'entretienPasse':
+      return ['recruter', 'attente', 'refuser', 'voirEntretien']
+    case 'attente':
+      // Mise en attente après l'entretien : on recrute ; avant : on accepte le dossier.
+      return apresEntretien ? ['recruter', 'refuser', 'voirEntretien'] : ['accepter', 'refuser']
+    default:
+      return ['annuler']
+  }
+}
+/** La décision que porte une action. */
+export const STATUT_DE_L_ACTION = { accepter: 'acceptee', recruter: 'recrutee', attente: 'attente', refuser: 'refusee', annuler: 'nouvelle' } as const satisfies Partial<Record<ActionCandidature, Candidature['statut']>>
 
 /** L'entretien en cours d'une candidature (le dernier qui n'est pas annulé), s'il y en a un. */
 export const entretienDe = (entretiens: Entretien[], candidatureId: string) =>
@@ -74,7 +102,6 @@ export type PropositionEntretien = { format: FormatEntretien; adresse?: string; 
 export async function proposerEntretien(c: Candidature, entreprise: { nom: string }, offre: { titre: string }, p: PropositionEntretien, ancien?: Entretien) {
   const t = fr()
   const champs = { format: p.format, adresse: p.format === 'presentiel' ? p.adresse : undefined, quand: p.quand, note: p.note || undefined, statut: 'propose' as const, proposeLe: new Date().toISOString(), confirmeLe: undefined }
-  if (c.statut === 'attente') await data.update('candidatures', c.id, { statut: 'nouvelle' })
   const e = ancien ? ((await data.update('entretiens', ancien.id, champs)) ?? { ...ancien, ...champs }) : await data.create('entretiens', { ...champs, candidatureId: c.id, offreId: c.offreId, entrepriseId: c.entrepriseId, compteId: c.compteId, candidatNom: c.nom }, 'entretien')
   if (c.compteId)
     await notifier(c.compteId, {

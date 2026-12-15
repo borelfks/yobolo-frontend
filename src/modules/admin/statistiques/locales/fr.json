@@ -197,7 +197,7 @@
       "verifies": "Profils professionnels vérifiés",
       "aVerifier_one": "{{count}} à vérifier",
       "aVerifier_other": "{{count}} à vérifier",
-      "retenus": "Candidats retenus",
+      "retenus": "Candidats recrutés",
       "retenusDetail": "{{part}} des réponses"
     },
     "suivies": {

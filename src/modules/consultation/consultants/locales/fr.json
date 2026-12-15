@@ -159,20 +159,6 @@
     "certifieeYibolo": "Vérifiée par YIBOLO",
     "demanderService": "Demander"
   },
-  "creneau": {
-    "aucun": "Aucun créneau libre dans les 3 prochaines semaines.",
-    "jours": "Jours disponibles",
-    "choisis_one": "{{count}} choisi",
-    "choisis_other": "{{count}} choisis",
-    "libres_one": "{{count}} libre",
-    "libres_other": "{{count}} libres",
-    "heures": "Heures libres le {{jour}}",
-    "moisPrecedent": "Mois précédent",
-    "moisSuivant": "Mois suivant",
-    "legendeLibre": "Créneaux libres",
-    "legendeChoisi": "Jour affiché",
-    "creneauxDu": "Créneaux du {{jour}}"
-  },
   "paiement": {
     "moyen": "Moyen de paiement",
     "carte": "Numéro de la carte",

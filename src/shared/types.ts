@@ -1337,8 +1337,13 @@ export type AvisTalent = {
 /** Une langue proposée dans l'Emploi (offres, profil professionnel), tenue par l'admin (Référentiels › Emploi). */
 export type LangueEmploi = { id: string; nom: string }
 
-/** Le statut d'une candidature : nouvelle, retenue, refusée, ou mise en attente (décision prise plus tard, 2026-12-15). */
-export type StatutCandidature = 'nouvelle' | 'retenue' | 'refusee' | 'attente'
+/**
+ * La décision de l'entreprise sur une candidature (2026-12-15) : nouvelle,
+ * acceptée (son dossier lui plaît : elle programme un entretien), mise en
+ * attente, recrutée (après l'entretien), refusée. L'état affiché tient aussi
+ * compte de l'entretien (`etatCandidature`).
+ */
+export type StatutCandidature = 'nouvelle' | 'acceptee' | 'attente' | 'recrutee' | 'refusee'
 
 /* --- Entretiens d'embauche (images du client, 2026-12-15) --- */
 

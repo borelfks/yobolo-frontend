@@ -42,7 +42,7 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 | Avis reçu | l'école |
 | Réponse de l'assistance | qui a écrit |
 | Candidature reçue | l'entreprise |
-| Candidature acceptée / mise en attente / refusée (avec le motif) | la personne ou le consultant |
+| Candidature acceptée (un entretien va lui être proposé) / mise en attente / recrutée / refusée (avec le motif) | la personne ou le consultant |
 | Entretien proposé, nouveau créneau, entretien annulé par l'entreprise | le candidat |
 | Entretien confirmé ou décliné par le candidat | l'entreprise |
 | Entreprise validée / refusée | l'entreprise |

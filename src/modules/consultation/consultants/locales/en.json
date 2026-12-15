@@ -159,20 +159,6 @@
     "certifieeYibolo": "Verified by YIBOLO",
     "demanderService": "Request"
   },
-  "creneau": {
-    "aucun": "No free slot in the next 3 weeks.",
-    "jours": "Available days",
-    "choisis_one": "{{count}} chosen",
-    "choisis_other": "{{count}} chosen",
-    "libres_one": "{{count}} free",
-    "libres_other": "{{count}} free",
-    "heures": "Free times on {{jour}}",
-    "moisPrecedent": "Previous month",
-    "moisSuivant": "Next month",
-    "legendeLibre": "Free slots",
-    "legendeChoisi": "Day shown",
-    "creneauxDu": "Slots on {{jour}}"
-  },
   "paiement": {
     "moyen": "Payment method",
     "carte": "Card number",

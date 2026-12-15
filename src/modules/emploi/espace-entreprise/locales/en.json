@@ -20,7 +20,7 @@
       "nouvelles_other": "{{count}} new",
       "aExaminer": "To review",
       "aExaminerDetail": "New applications",
-      "retenus": "Accepted candidates",
+      "retenus": "Hired candidates",
       "retenusDetail_one": "for {{count}} offer",
       "retenusDetail_other": "for {{count}} offers"
     },
@@ -83,9 +83,9 @@
       "titre": "Recruitment funnel",
       "texte": "All your applications, from receipt to your decision.",
       "recues": "Applications received",
-      "examinees": "Applications reviewed",
-      "retenues": "Accepted candidates",
-      "entretiens": "Interviews"
+      "retenues": "Hired candidates",
+      "entretiens": "Interviews",
+      "acceptees": "Accepted applications"
     },
     "entretiens": {
       "titre": "Upcoming interviews",
@@ -349,7 +349,7 @@
   },
   "candidatures": {
     "titre": "Applications",
-    "sousTitre": "Applications received for your offers and their status: new, interview, on hold, accepted or declined. The candidate sees the same status. “Verified profile”: their professional profile is validated by YIBOLO.",
+    "sousTitre": "Applications received for your offers: accept an application, schedule the interview, then hire, put on hold or decline. The candidate sees the same status. “Verified profile”: their professional profile is validated by YIBOLO.",
     "liste": "Applications",
     "recherche": "Search a candidate…",
     "offre": "Offer",
@@ -367,21 +367,20 @@
     "videTexte": "Applications to your offers will arrive here.",
     "videRecherche": "No application matches your search.",
     "voir": "View the file",
-    "retenir": "Accept",
     "refuser": "Decline",
     "refuserAria": "Decline {{nom}}’s application",
-    "annuler": "Undo the decision",
-    "retenue": "{{nom}} is accepted: the candidate is notified.",
-    "refusee": "{{nom}}’s application is declined: the candidate has been notified.",
-    "remise": "{{nom}}’s application is “New” again.",
+    "refusee": "{{nom}}’s application is declined: the candidate is notified.",
+    "remise": "The decision on {{nom}}’s application is undone.",
     "notification": {
-      "retenueTitre": "Your application is accepted",
-      "retenueTexte": "{{entreprise}} accepted your application for “{{offre}}”. The company will contact you.",
       "refuseeTitre": "Reply to your application",
       "refuseeTexte": "{{entreprise}} declined your application for “{{offre}}”.",
       "motif": "Reason: {{motif}}.",
       "attenteTitre": "Your application is on hold",
-      "attenteTexte": "{{entreprise}} is keeping your application for “{{offre}}” and will decide later."
+      "attenteTexte": "{{entreprise}} is keeping your application for “{{offre}}” and will decide later.",
+      "accepteeTitre": "Your application is accepted",
+      "accepteeTexte": "{{entreprise}} accepted your application for “{{offre}}” and will offer you an interview.",
+      "recruteeTitre": "You are hired!",
+      "recruteeTexte": "{{entreprise}} is hiring you for “{{offre}}”. The company will contact you."
     },
     "dossier": {
       "titre": "{{nom}}’s file",
@@ -406,9 +405,7 @@
       "diplomes": "Diplomas / certifications",
       "telephone": "Phone",
       "email": "Email",
-      "aucunePiece": "No attachment",
-      "voirEntretien": "See the interview",
-      "proposerEntretien": "Propose an interview"
+      "aucunePiece": "No attachment"
     },
     "verifies": "Verified profiles ({{count}})",
     "tri": "Sort",
@@ -436,14 +433,25 @@
     "suggeres": "Profiles suggested by YIBOLO",
     "suggeresPour": "For which offer?",
     "attente": "{{nom}}’s application is on hold: the candidate is notified.",
-    "mettreEnAttente": "Put on hold",
     "puces": {
       "nouvelle": "New ({{count}})",
       "entretien": "Interviews ({{count}})",
       "attente": "On hold ({{count}})",
       "acceptee": "Accepted ({{count}})",
-      "refusee": "Declined ({{count}})"
-    }
+      "refusee": "Declined ({{count}})",
+      "recrutee": "Hired ({{count}})"
+    },
+    "actions": {
+      "accepter": "Accept",
+      "programmer": "Schedule an interview",
+      "voirEntretien": "See the interview",
+      "recruter": "Hire",
+      "attente": "Put on hold",
+      "refuser": "Decline",
+      "annuler": "Undo the decision"
+    },
+    "acceptee": "{{nom}}’s application is accepted: schedule the interview.",
+    "recrutee": "{{nom}} is hired: the candidate is notified."
   },
   "talents": {
     "titre": "Talents",
@@ -609,7 +617,7 @@
       "recuesDetail": "Since publication",
       "nouvelles": "New applications",
       "nouvellesDetail": "To review",
-      "retenues": "Accepted candidates",
+      "retenues": "Hired candidates",
       "retenuesDetail_one": "{{count}} declined",
       "retenuesDetail_other": "{{count}} declined"
     },
@@ -624,7 +632,8 @@
         "entretien": "Interviews",
         "attente": "On hold",
         "acceptee": "Accepted",
-        "refusee": "Declined"
+        "refusee": "Declined",
+        "recrutee": "Hired"
       }
     },
     "competences": {
@@ -645,24 +654,22 @@
   "entretiens": {
     "titre": "Interviews",
     "sousTitre": "Follow your proposals and appointments with candidates.",
-    "proposerTitre": "Propose an interview",
+    "proposerTitre": "Schedule an interview",
     "modifierTitre": "Change the proposal",
-    "proposerSousTitre": "Invite the candidate to an interview to discuss their application.",
+    "proposerSousTitre": "Invite the candidate whose application you accepted to an interview.",
     "candidat": "Candidate",
     "choisirCandidat": "Candidate",
     "choisirCandidatAide": "Choose a candidate",
-    "aucunCandidat": "No candidate without an interview",
+    "aucunCandidat": "No accepted application without an interview",
     "candidaturePour": "Application for: {{offre}}",
     "etapes": {
       "format": "1. Choose the format",
-      "creneau": "2. Propose a slot",
+      "creneau": "2. Choose the day and time",
       "recap": "3. Send the invitation"
     },
     "enLigneAide": "For an online interview, each party joins from its page on the scheduled day, once the slot is confirmed.",
     "adresse": "Interview address",
     "adresseExemple": "E.g. Boulevard de la Liberté, SCD building, Akwa, Douala",
-    "date": "Day",
-    "heure": "Time",
     "note": "Note for the interview",
     "noteExemple": "E.g. topics, documents to bring, participants…",
     "recap": "{{format}}, on {{date}} at {{heure}}.",
@@ -670,13 +677,14 @@
     "confirmation": "The candidate is notified and must confirm the slot. Recruitment exchanges stay on YIBOLO.",
     "annuler": "Cancel",
     "envoyer": "Send the proposal",
-    "envoye": "Proposal sent to {{nom}}.",
+    "envoye": "Interview scheduled: {{nom}} must confirm the slot.",
     "modifie": "New proposal sent to {{nom}}.",
     "erreurs": {
       "date": "Choose a day from today.",
       "heure": "Choose a time.",
       "adresse": "Enter the interview address.",
-      "candidat": "Choose the candidate."
+      "candidat": "Choose the candidate.",
+      "creneau": "Choose the day and time of the interview."
     },
     "chiffresTitre": "Your interviews",
     "chiffres": {
@@ -693,7 +701,7 @@
     },
     "vides": {
       "aConfirmer": "No proposal awaiting confirmation.",
-      "aVenir": "No upcoming interview. Propose one from a candidate’s file.",
+      "aVenir": "No upcoming interview. Accept an application, then schedule the interview.",
       "termines": "No interview done.",
       "annules": "No cancelled interview."
     },
@@ -752,10 +760,12 @@
       "requis": "Write at least a few words."
     },
     "decision": {
-      "titre": "Company decision",
-      "aide": "The candidate is notified of your decision.",
-      "nePasRetenir": "Decline",
-      "envoyee": "Your decision has been sent to the candidate. You can undo it from the applications list."
-    }
+      "titre": "Decision after the interview",
+      "aide": "Hire, put on hold or decline: the candidate is notified.",
+      "envoyee": "Your decision has been sent to the candidate.",
+      "avantFin": "The decision is made once the interview is over."
+    },
+    "creneau": "Day and time",
+    "aucunCreneau": "No slot available."
   }
 }

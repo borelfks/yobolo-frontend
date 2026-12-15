@@ -543,12 +543,13 @@
     "etatsCandidature": {
       "nouvelle": "Nouvelle",
       "envoyee": "Envoyée",
-      "entretienPropose": "Entretien proposé",
+      "entretienPropose": "Entretien à confirmer",
       "entretienProgramme": "Entretien programmé",
       "entretienPasse": "Entretien passé",
       "attente": "En attente",
       "acceptee": "Acceptée",
-      "refusee": "Refusée"
+      "refusee": "Refusée",
+      "recrutee": "Recrutée"
     }
   },
   "siteWeb": {
@@ -918,5 +919,19 @@
       "terminer": "Terminer l’entretien",
       "termine": "Entretien terminé : écrivez votre compte rendu."
     }
+  },
+  "creneau": {
+    "aucun": "Aucun créneau libre dans les 3 prochaines semaines.",
+    "jours": "Jours disponibles",
+    "choisis_one": "{{count}} choisi",
+    "choisis_other": "{{count}} choisis",
+    "libres_one": "{{count}} libre",
+    "libres_other": "{{count}} libres",
+    "heures": "Heures libres le {{jour}}",
+    "moisPrecedent": "Mois précédent",
+    "moisSuivant": "Mois suivant",
+    "legendeLibre": "Créneaux libres",
+    "legendeChoisi": "Jour affiché",
+    "creneauxDu": "Créneaux du {{jour}}"
   }
 }

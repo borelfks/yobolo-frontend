@@ -42,7 +42,7 @@ function Contenu() {
   const nomCourt = e.sigle || e.nom
   const enLigne = f.offres.filter((o) => o.etat !== 'fermee').length
   const nouvelles = f.candidatures.filter((c) => c.statut === 'nouvelle').length
-  const retenues = f.candidatures.filter((c) => c.statut === 'retenue').length
+  const retenues = f.candidatures.filter((c) => c.statut === 'recrutee').length
   const date = (iso?: string) => (iso ? formaterDate(parseISO(iso), 'abregee') : '')
   const nomsOnglets = { documents: t('fiche.onglets.documents'), offres: t('entreprise.onglets.offres'), candidatures: t('entreprise.onglets.candidatures'), historique: t('fiche.onglets.historique') }
 

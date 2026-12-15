@@ -8,9 +8,10 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { EnTeteCandidat } from '@/modules/emploi/espace-entreprise/components/BlocsEntretien'
 import { FaitsEntretien } from '@/shared/blocs/FaitsEntretien'
 import { FenetreRefus } from '@/modules/emploi/espace-entreprise/components/FenetreRefus'
+import { ActionsCandidature } from '@/modules/emploi/espace-entreprise/components/ActionsCandidature'
 import { useDecisionCandidature } from '@/modules/emploi/espace-entreprise/hooks/useDecisionCandidature'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
-import { BadgeCandidature, BadgeEntretien } from '@/shared/blocs/BadgesEmploi'
+import { BadgeEntretien } from '@/shared/blocs/BadgesEmploi'
 import { CartePro, EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
@@ -254,31 +255,22 @@ function CompteRendu({ e }: { e: Entretien }) {
   )
 }
 
-/** La décision après l'entretien : retenir, mettre en attente, ne pas retenir (motif) ; le candidat est prévenu. */
+/**
+ * La décision après l'entretien : les actions que permet l'état de la
+ * candidature (Recruter, Mettre en attente, Refuser ; Annuler la décision),
+ * les mêmes que dans la liste et le dossier ; le candidat est prévenu.
+ */
 function Decision({ c, offre }: { c: Candidature; offre?: string }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'entretiens.decision' })
-  const { t: tca } = useTranslation('entreprise', { keyPrefix: 'candidatures' })
   const decider = useDecisionCandidature()
   const [refus, setRefus] = useState<Candidature | null>(null)
   const etat = useEtatCandidature()
-  const ouverte = c.statut === 'nouvelle' || c.statut === 'attente'
+  const decidee = etat(c) === 'recrutee' || etat(c) === 'refusee'
   return (
-    <CartePro titre={t('titre')} description={ouverte ? t('aide') : undefined} action={<BadgeCandidature etat={etat(c)} />}>
-      {ouverte ? (
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => void decider(c, 'retenue')}>{tca('retenir')}</Button>
-          {c.statut === 'nouvelle' && (
-            <Button variant="outline" onClick={() => void decider(c, 'attente')}>
-              {tca('mettreEnAttente')}
-            </Button>
-          )}
-          <Button variant="outline" className="border-destructive text-destructive-hover" onClick={() => setRefus(c)}>
-            {t('nePasRetenir')}
-          </Button>
-        </div>
-      ) : (
-        <p className="text-sm text-muted-foreground">{t('envoyee')}</p>
-      )}
+    <CartePro titre={t('titre')} description={decidee ? t('envoyee') : t('aide')}>
+      <div className="flex flex-wrap gap-2">
+        <ActionsCandidature c={c} sauf={['voirEntretien']} onDecider={(x, statut) => void decider(x, statut)} onRefuser={setRefus} />
+      </div>
       <FenetreRefus
         candidature={refus}
         offre={offre}
