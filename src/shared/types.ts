@@ -721,8 +721,8 @@ export type StatutRendezVous = 'aPayer' | 'confirme' | 'termine' | 'annule'
  * formation ; demande du 2026-12-15) : une date, en ligne ou dans un lieu,
  * des places, le prix d'une place. Les personnes et les organisations s'y
  * inscrivent et paient leurs places ; « fermée » : le consultant a fermé les
- * inscriptions (elle a lieu) ; « annulée » : par le consultant (tous les
- * inscrits sont remboursés). Complète, elle n'accepte plus d'inscription.
+ * inscriptions. Complète, elle n'accepte plus d'inscription. Pas d'annulation
+ * (décision du 2026-12-15).
  */
 export type SessionFormation = {
   id: string
@@ -738,8 +738,7 @@ export type SessionFormation = {
   places: number
   /** Le prix d'une place, en FCFA. */
   prix: number
-  statut: 'ouverte' | 'fermee' | 'annulee'
-  motifAnnulation?: string
+  statut: 'ouverte' | 'fermee'
   le: string
 }
 
@@ -763,8 +762,6 @@ export type InscriptionFormation = {
   /** Le prix total : prix d'une place × places. */
   montant: number
   paiementId?: string
-  statut: 'inscrite' | 'annulee'
-  annuleePar?: 'client' | 'consultant' | 'yibolo'
   avisId?: string
   le: string
 }

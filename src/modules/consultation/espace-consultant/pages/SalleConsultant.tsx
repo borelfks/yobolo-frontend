@@ -36,7 +36,7 @@ function Liste() {
   const inscriptions = useCollection('inscriptionsFormation')
   const [maintenant] = useState(() => new Date())
   const sessions = useCollection('sessionsFormation')
-    .filter((s) => s.expertId === moi?.id && s.mode === 'enLigne' && s.statut !== 'annulee' && finSession(s) > maintenant)
+    .filter((s) => s.expertId === moi?.id && s.mode === 'enLigne' && finSession(s) > maintenant)
     .sort((a, b) => a.quand.localeCompare(b.quand))
   if (!moi) return <MessagePage type="404" />
   return (

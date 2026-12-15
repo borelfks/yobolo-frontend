@@ -931,8 +931,7 @@
     "voirTout": "See all",
     "formations": "Training",
     "places_one": "{{count}} place",
-    "places_other": "{{count}} places",
-    "inscriptionAnnulee": "registration cancelled"
+    "places_other": "{{count}} places"
   },
   "revenus": {
     "titre": "Earnings & Payments",
@@ -1091,13 +1090,11 @@
     "videTexte": "Publish a date, online or at a venue, with its places and the price per place: clients will be able to register.",
     "groupes": {
       "aVenir": "Upcoming ({{count}})",
-      "passees": "Finished ({{count}})",
-      "annulees": "Cancelled ({{count}})"
+      "passees": "Finished ({{count}})"
     },
     "rejoindre": "Join the session",
     "inscrits_one": "{{count}} place taken",
     "inscrits_other": "{{count}} places taken",
-    "annuler": "Cancel the session",
     "aucunInscrit": "Nobody has registered for this session yet.",
     "listeInscrits": "Registered participants",
     "inscritLe": "registered {{quand}}",
@@ -1124,18 +1121,6 @@
         "places": "Enter a number of places between 1 and 1,000.",
         "prix": "Enter the price per place (0 if it is free)."
       }
-    },
-    "annulation": {
-      "titre": "Cancel the session?",
-      "sousTitre_one": "{{count}} participant will be refunded and notified, with your reason.",
-      "sousTitre_other": "{{count}} participants will be refunded and notified, with your reason.",
-      "motif": "Reason",
-      "motifExemple": "E.g.: venue unavailable that day; a new date is published.",
-      "erreur": "Explain briefly why the session is cancelled.",
-      "garder": "Keep the session",
-      "confirmer": "Cancel the session",
-      "faite_one": "Session cancelled: {{count}} participant refunded.",
-      "faite_other": "Session cancelled: {{count}} participants refunded."
     },
     "fermer": "Close registration",
     "rouvrir": "Reopen registration",

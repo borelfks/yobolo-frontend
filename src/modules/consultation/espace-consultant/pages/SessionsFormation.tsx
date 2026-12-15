@@ -13,27 +13,23 @@ import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks
 import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
-import { Fenetre } from '@/shared/blocs/Fenetre'
-import { Champ } from '@/shared/blocs/Formulaire'
 import { Portrait } from '@/shared/blocs/Rangees'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
-import { Textarea } from '@/shared/shadcn/textarea'
-import type { InscriptionFormation, ServiceConsultant, SessionFormation } from '@/shared/types'
+import type { InscriptionFormation, SessionFormation } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { dateRelative } from '@/shared/utils/dates'
 import { fcfa, num } from '@/shared/utils/format'
-import { annulerSession, etatSession, fermerInscriptions, inscritsDe, peutRejoindreSession, placesPrises } from '@/shared/utils/formations'
+import { etatSession, fermerInscriptions, inscritsDe, peutRejoindreSession, placesPrises } from '@/shared/utils/formations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * Les sessions d'une formation, dans l'espace du consultant (« Mes services »
  * › Sessions ; demande du 2026-12-15) : ses chiffres (sessions à venir,
  * inscrits, revenus nets), « Publier une session », puis chaque session (à
- * venir, terminées, annulées) avec ses inscrits (places, participants) ; une
+ * venir, terminées) avec ses inscrits (places, participants) ; une
  * session en ligne se rejoint le jour prévu (`?rejoindre=`) ; les inscriptions
- * se ferment ou se rouvrent (complète, elle se ferme seule) ; une session à
- * venir s'annule (motif : chaque inscrit est remboursé et prévenu).
+ * se ferment ou se rouvrent (complète, elle se ferme seule).
  */
 export function SessionsFormation() {
   return (
@@ -43,7 +39,7 @@ export function SessionsFormation() {
   )
 }
 
-type Groupe = 'aVenir' | 'passees' | 'annulees'
+type Groupe = 'aVenir' | 'passees'
 
 function Sessions() {
   const { t } = useTranslation('consultant', { keyPrefix: 'sessions' })
@@ -61,18 +57,16 @@ function Sessions() {
   const [maintenant] = useState(() => new Date())
   const [publier, setPublier] = useState(false)
   const [ouverte, setOuverte] = useState<string | null>(null)
-  const [aAnnuler, setAAnnuler] = useState<SessionFormation | null>(null)
   if (!moi || !service || !account) return <MessagePage type="404" />
 
   // Une session en ligne rejointe depuis cette page.
   const rejoindre = sessions.find((s) => s.id === params.get('rejoindre'))
   if (rejoindre && peutRejoindreSession(rejoindre, maintenant)) return <SalleSession s={rejoindre} service={service} moi={account} estConsultant onQuitter={() => void navigate({ href: ROUTES.espaceConsultant.sessions(service.id) })} />
 
-  const groupeDe = (s: SessionFormation): Groupe => (s.statut === 'annulee' ? 'annulees' : etatSession(s, maintenant) === 'passee' ? 'passees' : 'aVenir')
+  const groupeDe = (s: SessionFormation): Groupe => (etatSession(s, maintenant) === 'passee' ? 'passees' : 'aVenir')
   const groupes: { cle: Groupe; liste: SessionFormation[] }[] = [
     { cle: 'aVenir', liste: sessions.filter((s) => groupeDe(s) === 'aVenir').toSorted((a, b) => a.quand.localeCompare(b.quand)) },
     { cle: 'passees', liste: sessions.filter((s) => groupeDe(s) === 'passees').toSorted((a, b) => b.quand.localeCompare(a.quand)) },
-    { cle: 'annulees', liste: sessions.filter((s) => groupeDe(s) === 'annulees').toSorted((a, b) => b.quand.localeCompare(a.quand)) },
   ]
   const aVenir = groupes[0]!.liste
   const inscritsAVenir = aVenir.reduce((n, s) => n + placesPrises(s, inscriptions), 0)
@@ -110,11 +104,6 @@ function Sessions() {
         {groupe === 'aVenir' && etatSession(s, maintenant) === 'aVenir' && (
           <Button size="sm" variant="outline" onClick={() => void basculerInscriptions(s, s.statut === 'ouverte')}>
             {t(s.statut === 'ouverte' ? 'fermer' : 'rouvrir')}
-          </Button>
-        )}
-        {groupe === 'aVenir' && (
-          <Button size="sm" variant="ghost" className="text-destructive" onClick={() => setAAnnuler(s)}>
-            {t('annuler')}
           </Button>
         )}
       </>
@@ -169,7 +158,6 @@ function Sessions() {
         )
       )}
       {publier && <FenetreSession service={service} adresseParDefaut={moi.adresse} onFermer={() => setPublier(false)} />}
-      {aAnnuler && <FenetreAnnulerSession s={aAnnuler} service={service} nom={moi.nom} inscrits={inscritsDe(aAnnuler, inscriptions).length} onFermer={() => setAAnnuler(null)} />}
     </div>
   )
 }
@@ -199,52 +187,5 @@ function ListeInscrits({ liste }: { liste: InscriptionFormation[] }) {
         )
       })}
     </ul>
-  )
-}
-
-/** Annuler une session : le motif est envoyé à chaque inscrit, qui est remboursé. */
-function FenetreAnnulerSession({ s, service, nom, inscrits, onFermer }: { s: SessionFormation; service: ServiceConsultant; nom: string; inscrits: number; onFermer: () => void }) {
-  const { t } = useTranslation('consultant', { keyPrefix: 'sessions.annulation' })
-  const { t: tc } = useTranslation()
-  const [motif, setMotif] = useState('')
-  const [essai, setEssai] = useState(false)
-  const [envoi, setEnvoi] = useState(false)
-  const erreur = essai && motif.trim().length < 5 ? t('erreur') : undefined
-  const confirmer = async () => {
-    setEssai(true)
-    if (motif.trim().length < 5) return
-    setEnvoi(true)
-    try {
-      await annulerSession(s, service, { nom }, motif)
-      toast.success(t('faite', { count: inscrits }))
-      onFermer()
-    } catch (err) {
-      console.error(err)
-      toast.error(tc('errors.save'))
-    } finally {
-      setEnvoi(false)
-    }
-  }
-  return (
-    <Fenetre
-      ouverte
-      onFermer={onFermer}
-      titre={t('titre')}
-      sousTitre={t('sousTitre', { count: inscrits })}
-      pied={
-        <>
-          <Button variant="secondary" onClick={onFermer}>
-            {t('garder')}
-          </Button>
-          <Button variant="destructive-solid" loading={envoi} onClick={() => void confirmer()}>
-            {t('confirmer')}
-          </Button>
-        </>
-      }
-    >
-      <Champ id="annulation-motif" label={t('motif')} requis erreur={erreur}>
-        <Textarea id="annulation-motif" rows={3} maxLength={300} value={motif} onChange={(e) => setMotif(e.target.value)} aria-invalid={!!erreur || undefined} placeholder={t('motifExemple')} />
-      </Champ>
-    </Fenetre>
   )
 }

@@ -1,37 +1,39 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
-import { toast } from 'sonner'
 import { GraduationCap } from 'lucide-react'
 import { useCollection } from '@/data'
 import { SalleSession, VignetteDate } from '@/modules/consultation/consultants/components/formations/BlocsFormation'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { BadgeSession } from '@/shared/blocs/BadgesConsultation'
-import { LigneCompte } from '@/shared/blocs/CadreCompte'
+import { LigneCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
+import { DocumentPaiement } from '@/modules/consultation/consultants/components/mes/DocumentPaiement'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import type { Compte, InscriptionFormation, ServiceConsultant, SessionFormation } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { annulerInscription, etatSession, mesFormationsDe, participeA, peutRejoindreSession, rejoindreFormation } from '@/shared/utils/formations'
-import { mesConsultationsDe } from '@/shared/utils/rendezVous'
+import { etatSession, mesFormationsDe, participeA, peutRejoindreSession, recuFormationDe, rejoindreFormation } from '@/shared/utils/formations'
 import { fcfa } from '@/shared/utils/format'
-import { annulationGratuite, dateEtHeure } from '@/shared/utils/reservations'
+import { dateEtHeure } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Une inscription, avec sa session et sa formation (lues une fois). */
 type Ligne = { i: InscriptionFormation; s: SessionFormation; service: ServiceConsultant }
-type Groupe = 'aVenir' | 'passees' | 'annulees'
+type Groupe = 'aVenir' | 'passees'
+/** Les filtres de « Mes formations », comme ceux de « Mes consultations ». */
+const FILTRES = ['aVenir', 'passees', 'toutes'] as const
+type FiltreFormations = (typeof FILTRES)[number]
 
 /**
  * Les formations d'un client (personne : « Mes formations » ; école et
  * entreprise : l'onglet « Formations » de leurs Consultations) : ses
- * inscriptions aux sessions, à venir, passées, annulées, avec la ligne
- * commune de « Mon compte » (comme « Mes consultations », « Mes candidatures »). Une session en ligne
- * se rejoint le jour même ; une inscription s'annule (remboursée jusqu'à
- * l'annulation gratuite du consultant) ; après la session, « Donner mon avis ».
+ * inscriptions aux sessions, filtrées comme « Mes consultations » (À venir,
+ * Passées, Toutes ; dans l'adresse, `?vue=`), avec la ligne commune de « Mon
+ * compte ». Une session en ligne se rejoint le jour prévu ; après la session,
+ * « Donner mon avis ».
  */
 export function ListeFormations({ compte }: { compte: Compte }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mesFormations' })
@@ -40,9 +42,7 @@ export function ListeFormations({ compte }: { compte: Compte }) {
   const sessions = useCollection('sessionsFormation')
   const services = useCollection('servicesConsultant')
   const experts = useCollection('experts')
-  const dispos = useCollection('disponibilitesConsultant')
   const [maintenant] = useState(() => new Date())
-  const [aAnnuler, setAAnnuler] = useState<Ligne | null>(null)
   const [aNoter, setANoter] = useState<Ligne | null>(null)
   const avis = useCollection('avisConsultants')
   // Ses inscriptions : celles qu'il a payées, et celles où quelqu'un l'a inscrit comme participant.
@@ -53,14 +53,14 @@ export function ListeFormations({ compte }: { compte: Compte }) {
       const service = services.find((x) => x.id === i.serviceId)
       return s && service ? [{ i, s, service }] : []
     })
-  const groupeDe = ({ i, s }: Ligne): Groupe => (i.statut === 'annulee' || s.statut === 'annulee' ? 'annulees' : etatSession(s, maintenant) === 'passee' ? 'passees' : 'aVenir')
-  const groupes: { cle: Groupe; liste: Ligne[] }[] = [
-    { cle: 'aVenir', liste: lignes.filter((l) => groupeDe(l) === 'aVenir').toSorted((a, b) => a.s.quand.localeCompare(b.s.quand)) },
-    { cle: 'passees', liste: lignes.filter((l) => groupeDe(l) === 'passees').toSorted((a, b) => b.s.quand.localeCompare(a.s.quand)) },
-    { cle: 'annulees', liste: lignes.filter((l) => groupeDe(l) === 'annulees').toSorted((a, b) => b.s.quand.localeCompare(a.s.quand)) },
-  ]
-  // L'annulation gratuite du consultant (24 h par défaut), comme pour un rendez-vous.
-  const gratuite = (l: Ligne) => annulationGratuite(l.s, dispos.find((d) => d.id === l.s.expertId)?.annulation ?? 24, maintenant)
+  const groupeDe = ({ s }: Ligne): Groupe => (etatSession(s, maintenant) === 'passee' ? 'passees' : 'aVenir')
+  const aVenir = lignes.filter((l) => groupeDe(l) === 'aVenir').toSorted((a, b) => a.s.quand.localeCompare(b.s.quand))
+  const passees = lignes.filter((l) => groupeDe(l) === 'passees').toSorted((a, b) => b.s.quand.localeCompare(a.s.quand))
+  const listes: Record<FiltreFormations, Ligne[]> = { aVenir, passees, toutes: [...aVenir, ...passees] }
+  const [params] = useParametresRecherche()
+  const filtre = FILTRES.find((f) => f === params.get('vue')) ?? 'aVenir'
+  const base = mesFormationsDe(compte)
+  const liste = listes[filtre]
 
   if (lignes.length === 0)
     return (
@@ -99,82 +99,48 @@ export function ListeFormations({ compte }: { compte: Compte }) {
         </Button>
         {payeur(i) && i.paiementId && (
           <Button asChild variant="outline" size="md">
-            <Lien to={mesConsultationsDe(compte, 'recu', i.paiementId)}>{t('recu')}</Lien>
-          </Button>
-        )}
-        {groupe === 'aVenir' && payeur(i) && (
-          <Button variant="link" size="md" className="text-destructive" onClick={() => setAAnnuler(l)}>
-            {t('annuler')}
+            <Lien to={recuFormationDe(compte, i.paiementId)}>{t('recu')}</Lien>
           </Button>
         )}
       </>
     )
   }
-  const motifAnnulee = ({ i, s }: Ligne) => (i.annuleePar === 'consultant' || s.statut === 'annulee' ? t('annuleeConsultant', { motif: s.motifAnnulation ?? '' }) : i.annuleePar === 'yibolo' ? t('annuleeYibolo') : payeur(i) ? t('annuleeVous') : t('annuleePar', { nom: i.nom }))
   const lieu = (s: SessionFormation) => (s.mode === 'enLigne' ? tc('consultation.modesCourts.enLigne') : s.adresse || tc('consultation.modesCourts.presentiel'))
 
   return (
     <>
-      {groupes.map(
-        ({ cle, liste }) =>
-          liste.length > 0 && (
-            <section key={cle} aria-labelledby={`formations-${cle}`} className="flex flex-col">
-              <h2 id={`formations-${cle}`} className="pt-1 pb-2 text-base font-extrabold text-foreground">
-                {t(`groupes.${cle}`, { count: liste.length })}
-              </h2>
-              {liste.map((l) => {
-                const x = experts.find((e) => e.id === l.service.expertId)
-                return (
-                  <LigneCompte
-                    key={l.i.id}
-                    image={<VignetteDate quand={l.s.quand} annulee={cle === 'annulees'} />}
-                    badges={
-                      <>
-                        {cle === 'annulees' ? <Badge variant="red">{tc('consultation.statutsSession.annulee')}</Badge> : <BadgeSession etat={etatSession(l.s, maintenant)} />}
-                        <Badge variant="violet">{type(l.service)}</Badge>
-                        <Badge variant="gray">{tc(`consultation.modesCourts.${l.s.mode}`)}</Badge>
-                        {aDonneAvis(l.i) && <Badge variant="green">{t('avisDonne')}</Badge>}
-                      </>
-                    }
-                    titre={l.service.titre}
-                    sous={x ? [x.nom, x.titre].filter(Boolean).join(' · ') : undefined}
-                    details={
-                      cle === 'annulees'
-                        ? `${dateEtHeure(l.s.quand)} · ${motifAnnulee(l)}`
-                        : payeur(l.i)
-                          ? [dateEtHeure(l.s.quand), duree(l.s.duree), lieu(l.s), t('places', { count: l.i.places || 1 }), l.i.montant > 0 ? fcfa(l.i.montant) : t('gratuit'), t('pour', { noms: (l.i.participants ?? []).map((p) => (p.compteId === compte.id ? t('vous') : p.nom)).join(', ') })].join(' · ')
-                          : [dateEtHeure(l.s.quand), duree(l.s.duree), lieu(l.s), t('inscritPar', { nom: l.i.nom })].join(' · ')
-                    }
-                    actions={actions(l, cle)}
-                  />
-                )
-              })}
-            </section>
-          ),
+      <PucesCompte titre={t('filtres')} puces={FILTRES.map((f) => ({ cle: f, vers: f === 'aVenir' ? base : `${base}${base.includes('?') ? '&' : '?'}vue=${f}`, libelle: t(`groupes.${f}`, { count: listes[f].length }), actif: f === filtre }))} />
+      {liste.length === 0 ? (
+        <p className="py-6 text-center text-sm text-muted-foreground">{t(`videFiltre.${filtre}`)}</p>
+      ) : (
+        <div className="flex flex-col">
+          {liste.map((l) => {
+            const x = experts.find((e) => e.id === l.service.expertId)
+            return (
+              <LigneCompte
+                key={l.i.id}
+                image={<VignetteDate quand={l.s.quand} />}
+                badges={
+                  <>
+                    <BadgeSession etat={etatSession(l.s, maintenant)} />
+                    <Badge variant="violet">{type(l.service)}</Badge>
+                    <Badge variant="gray">{tc(`consultation.modesCourts.${l.s.mode}`)}</Badge>
+                    {aDonneAvis(l.i) && <Badge variant="green">{t('avisDonne')}</Badge>}
+                  </>
+                }
+                titre={l.service.titre}
+                sous={x ? [x.nom, x.titre].filter(Boolean).join(' · ') : undefined}
+                details={
+                  payeur(l.i)
+                    ? [dateEtHeure(l.s.quand), duree(l.s.duree), lieu(l.s), t('places', { count: l.i.places || 1 }), l.i.montant > 0 ? fcfa(l.i.montant) : t('gratuit'), t('pour', { noms: (l.i.participants ?? []).map((p) => (p.compteId === compte.id ? t('vous') : p.nom)).join(', ') })].join(' · ')
+                    : [dateEtHeure(l.s.quand), duree(l.s.duree), lieu(l.s), t('inscritPar', { nom: l.i.nom })].join(' · ')
+                }
+                actions={actions(l, groupeDe(l))}
+              />
+            )
+          })}
+        </div>
       )}
-      <AlertDialog open={!!aAnnuler} onOpenChange={(o) => !o && setAAnnuler(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('annulerTitre')}</AlertDialogTitle>
-            <AlertDialogDescription>{aAnnuler && (gratuite(aAnnuler) ? t('annulerRembourse') : t('annulerNonRembourse'))}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('garder')}</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive-solid"
-              onClick={async () => {
-                if (!aAnnuler) return
-                const rembourse = gratuite(aAnnuler)
-                await annulerInscription(aAnnuler.i, aAnnuler.s, aAnnuler.service, rembourse)
-                toast.success(rembourse ? t('annuleeRembourse') : t('annulee'))
-                setAAnnuler(null)
-              }}
-            >
-              {t('confirmerAnnulation')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
       {aNoter && (
         <ModaleAvis
           genre="consultant"
@@ -195,8 +161,15 @@ export function SalleFormationClient({ compte, sessionId }: { compte: Compte; se
   const s = useCollection('sessionsFormation').find((x) => x.id === sessionId)
   const service = useCollection('servicesConsultant').find((x) => x.id === s?.serviceId)
   // Seuls les participants (les personnes inscrites) entrent dans la salle.
-  const inscrit = useCollection('inscriptionsFormation').some((i) => i.sessionId === sessionId && i.statut === 'inscrite' && (i.participants ?? []).some((p) => p.compteId === compte.id))
+  const inscrit = useCollection('inscriptionsFormation').some((i) => i.sessionId === sessionId && (i.participants ?? []).some((p) => p.compteId === compte.id))
   const [maintenant] = useState(() => new Date())
   if (!s || !service || !inscrit || !peutRejoindreSession(s, maintenant)) return <MessagePage type="404" />
   return <SalleSession s={s} service={service} moi={compte} estConsultant={false} onQuitter={() => void navigate({ href: mesFormationsDe(compte) })} />
+}
+
+/** Le reçu d'une place payée, dans « Mes formations » : « Retour » y ramène. */
+export function RecuFormation({ compte, paiementId }: { compte: Compte; paiementId: string }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'mesFormations' })
+  const p = useCollection('paiementsConsultation').find((x) => x.id === paiementId && x.clientCompteId === compte.id && !!x.inscriptionId)
+  return p ? <DocumentPaiement p={p} retour={mesFormationsDe(compte)} libelleRetour={t('titre')} /> : <MessagePage type="404" />
 }

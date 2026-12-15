@@ -373,6 +373,50 @@
       "ecoles": "Find a school",
       "profil": "My professional profile",
       "consultations": "My consultations"
+    },
+    "graphiques": {
+      "candidatures": "Applications",
+      "consultations": "Consultations",
+      "formations": "Training",
+      "activite": {
+        "titre": "My activity over 6 months",
+        "texte_one": "{{count}} application, consultation or training",
+        "texte_other": "{{count}} applications, consultations and training sessions"
+      },
+      "depenses": {
+        "titre": "My spending over 6 months",
+        "texte": "{{total}} paid for consultations, missions and training",
+        "serie": "Paid"
+      },
+      "etats": {
+        "titre": "My applications",
+        "texte_one": "{{count}} application, by status",
+        "texte_other": "{{count}} applications, by status",
+        "vide": "No application yet.",
+        "nouvelle": "Sent",
+        "acceptee": "Accepted",
+        "entretien": "Interviews",
+        "attente": "On hold",
+        "recrutee": "Hired",
+        "refusee": "Declined"
+      },
+      "profil": {
+        "titre": "My professional profile",
+        "texte": "{{faites}} steps out of {{total}}",
+        "serie": "Completed",
+        "aria": "Professional profile {{pourcent}}% complete",
+        "fait": "Done",
+        "aFaire": "To do",
+        "etapes": {
+          "poste": "Job sought",
+          "domaines": "Fields",
+          "parcours": "Diplomas or experience",
+          "competences": "Skills",
+          "langues": "Languages",
+          "cv": "CV",
+          "valide": "Validated by YIBOLO"
+        }
+      }
     }
   }
 }

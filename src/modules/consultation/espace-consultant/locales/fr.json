@@ -931,8 +931,7 @@
     "voirTout": "Voir tout",
     "formations": "Formations",
     "places_one": "{{count}} place",
-    "places_other": "{{count}} places",
-    "inscriptionAnnulee": "inscription annulée"
+    "places_other": "{{count}} places"
   },
   "revenus": {
     "titre": "Revenus & Paiements",
@@ -1091,13 +1090,11 @@
     "videTexte": "Publiez une date, en ligne ou dans un lieu, avec ses places et le prix d’une place : les clients pourront s’y inscrire.",
     "groupes": {
       "aVenir": "À venir ({{count}})",
-      "passees": "Terminées ({{count}})",
-      "annulees": "Annulées ({{count}})"
+      "passees": "Terminées ({{count}})"
     },
     "rejoindre": "Rejoindre la session",
     "inscrits_one": "{{count}} place prise",
     "inscrits_other": "{{count}} places prises",
-    "annuler": "Annuler la session",
     "aucunInscrit": "Personne n’est encore inscrit à cette session.",
     "listeInscrits": "Les inscrits",
     "inscritLe": "inscrit {{quand}}",
@@ -1124,18 +1121,6 @@
         "places": "Indiquez un nombre de places entre 1 et 1 000.",
         "prix": "Indiquez le prix d’une place (0 si elle est gratuite)."
       }
-    },
-    "annulation": {
-      "titre": "Annuler la session ?",
-      "sousTitre_one": "{{count}} inscrit sera remboursé et prévenu, avec votre motif.",
-      "sousTitre_other": "{{count}} inscrits seront remboursés et prévenus, avec votre motif.",
-      "motif": "Motif",
-      "motifExemple": "Ex. : salle indisponible ce jour-là ; une nouvelle date est publiée.",
-      "erreur": "Expliquez en quelques mots pourquoi la session est annulée.",
-      "garder": "Garder la session",
-      "confirmer": "Annuler la session",
-      "faite_one": "Session annulée : {{count}} inscrit remboursé.",
-      "faite_other": "Session annulée : {{count}} inscrits remboursés."
     },
     "fermer": "Fermer les inscriptions",
     "rouvrir": "Rouvrir les inscriptions",

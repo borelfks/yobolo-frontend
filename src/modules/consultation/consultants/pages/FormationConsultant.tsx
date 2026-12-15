@@ -62,7 +62,7 @@ function Page() {
   const client = !apercu && account?.role !== 'consultant'
   const aVenir = sessions.filter((s) => etatSession(s, maintenant) === 'aVenir').toSorted((a, b) => a.quand.localeCompare(b.quand))
   // Inscrit à la session : il l'a payée ou il y participe.
-  const mienne = (s: SessionFormation) => inscriptions.find((i) => i.sessionId === s.id && i.statut === 'inscrite' && participeA(i, account?.id))
+  const mienne = (s: SessionFormation) => inscriptions.find((i) => i.sessionId === s.id && participeA(i, account?.id))
   const prochaine = aVenir.find((s) => !mienne(s) && !fermetureDe(s, inscriptions))
   const action = (s: SessionFormation) => {
     if (!client) return undefined

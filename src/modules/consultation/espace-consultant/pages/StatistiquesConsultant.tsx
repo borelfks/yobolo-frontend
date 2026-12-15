@@ -49,7 +49,7 @@ function Contenu() {
   const paiements = useCollection('paiementsConsultation').filter((p) => p.expertId === moi?.id && p.statut === 'paye' && dans(p.le))
   const avis = useVisibles('avisConsultants').filter((a) => a.expertId === moi?.id)
   // Les places réservées aux sessions de ses formations sur la période.
-  const inscriptions = useCollection('inscriptionsFormation').filter((i) => i.expertId === moi?.id && i.statut === 'inscrite' && dans(i.le))
+  const inscriptions = useCollection('inscriptionsFormation').filter((i) => i.expertId === moi?.id && dans(i.le))
   const placesDe = (serviceId: string) => inscriptions.filter((i) => i.serviceId === serviceId).reduce((n, i) => n + (i.places || 1), 0)
   if (!moi) return <MessagePage type="404" />
 

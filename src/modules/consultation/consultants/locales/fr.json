@@ -797,34 +797,28 @@
     "groupes": {
       "aVenir": "À venir ({{count}})",
       "passees": "Passées ({{count}})",
-      "annulees": "Annulées ({{count}})"
+      "toutes": "Toutes ({{count}})"
     },
     "rejoindre": "Rejoindre la session",
     "voir": "Voir la formation",
     "recu": "Reçu",
-    "annuler": "Annuler mon inscription",
     "donnerAvis": "Donner mon avis",
     "avisDonne": "Avis donné",
-    "annuleeConsultant": "annulée par le consultant : {{motif}}",
-    "annuleeVous": "vous avez annulé votre inscription",
-    "annulerTitre": "Annuler votre inscription ?",
-    "annulerRembourse": "Votre place vous sera remboursée.",
-    "annulerNonRembourse": "La session est trop proche : votre place ne vous sera pas remboursée.",
-    "garder": "Garder ma place",
-    "confirmerAnnulation": "Annuler mon inscription",
-    "annuleeRembourse": "Inscription annulée : votre place est remboursée.",
-    "annulee": "Inscription annulée.",
     "astuce": {
       "titre": "Bon à savoir :",
-      "texte": "une session en ligne se rejoint d’ici, le jour même, 15 minutes avant son début ; l’annulation est remboursée jusqu’à 24 h avant (selon le consultant)."
+      "texte": "une session en ligne se rejoint d’ici, le jour prévu."
     },
-    "annuleeYibolo": "annulée par YIBOLO, votre place est remboursée",
     "places_one": "{{count}} place",
     "places_other": "{{count}} places",
     "pour": "pour {{noms}}",
     "gratuit": "Gratuit",
     "inscritPar": "Inscrit(e) par {{nom}}",
-    "annuleePar": "votre place a été annulée par {{nom}}",
-    "vous": "vous"
+    "vous": "vous",
+    "filtres": "Filtrer mes formations",
+    "videFiltre": {
+      "aVenir": "Aucune formation à venir.",
+      "passees": "Aucune formation passée.",
+      "toutes": "Aucune formation."
+    }
   }
 }

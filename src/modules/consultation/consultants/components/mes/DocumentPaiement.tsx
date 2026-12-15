@@ -16,7 +16,7 @@ import { dateEtHeure } from '@/shared/utils/reservations'
  * le rendez-vous ou l'étape de mission, le moyen de paiement, le montant.
  * « Télécharger (PDF) » l'imprime seul (sans menu ni barre). Un seul code.
  */
-export function DocumentPaiement({ p, retour, facture }: { p: PaiementConsultation; retour: string; facture?: { emetteur: string; detail?: string } }) {
+export function DocumentPaiement({ p, retour, libelleRetour, facture }: { p: PaiementConsultation; retour: string; /** Le lien de retour (« Mes formations ») ; sinon « Mes consultations ». */ libelleRetour?: string; facture?: { emetteur: string; detail?: string } }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mes.recu' })
   const { t: tm } = useTranslation('consultation', { keyPrefix: 'mes' })
   const { t: tc } = useTranslation()
@@ -37,7 +37,7 @@ export function DocumentPaiement({ p, retour, facture }: { p: PaiementConsultati
         <Button asChild variant="link-muted" className="self-start px-0">
           <Lien to={retour}>
             <ArrowLeft aria-hidden />
-            {facture ? t('retourRevenus') : tm('retour')}
+            {libelleRetour ?? (facture ? t('retourRevenus') : tm('retour'))}
           </Lien>
         </Button>
         <Button onClick={() => window.print()}>

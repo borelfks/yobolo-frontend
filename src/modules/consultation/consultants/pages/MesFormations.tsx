@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { Navigate } from '@tanstack/react-router'
+import { Navigate, useParams } from '@tanstack/react-router'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { ListeFormations, SalleFormationClient } from '@/modules/consultation/consultants/components/mes/FormationsClient'
+import { ListeFormations, RecuFormation, SalleFormationClient } from '@/modules/consultation/consultants/components/mes/FormationsClient'
 import { AstuceCompte, CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { SkeletonList, SkeletonZone } from '@/shared/blocs/Squelettes'
@@ -23,8 +23,18 @@ export function MesFormations() {
   const { account } = useSession()
   const [params] = useParametresRecherche()
   const rejoindre = params.get('rejoindre')
+  const { id } = useParams({ strict: false }) as { id?: string }
   if (account && (account.ecoleId || account.role === 'entreprise')) return <Navigate to={mesFormationsDe(account)} replace />
   if (!account) return null
+  // Le reçu d'une place payée : dans « Mes formations ».
+  if (id)
+    return (
+      <CadreMonCompte page="formations">
+        <ChargementDonnees fallback={<SkeletonZone><SkeletonList rows={2} /></SkeletonZone>}>
+          <RecuFormation compte={account} paiementId={id} />
+        </ChargementDonnees>
+      </CadreMonCompte>
+    )
   if (rejoindre)
     return (
       <ChargementDonnees fallback={<SkeletonZone><SkeletonList rows={2} /></SkeletonZone>}>

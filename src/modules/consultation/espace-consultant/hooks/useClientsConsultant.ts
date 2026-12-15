@@ -61,7 +61,7 @@ export function useClientsConsultant(moi: Expert | undefined, maintenant: Date):
   for (const m of missions) ajouter(m.clientCompteId, m.clientNom, m.clientType).missions.push(m)
   for (const i of inscriptions) ajouter(i.compteId, i.nom, i.clientType).inscriptions.push(i)
   // Une inscription dont la session n'est pas encore passée : une prestation en cours.
-  const sessionAVenir = (i: InscriptionFormation) => { const s = sessions.find((x) => x.id === i.sessionId); return i.statut === 'inscrite' && !!s && s.statut !== 'annulee' && finSession(s) > maintenant }
+  const sessionAVenir = (i: InscriptionFormation) => { const s = sessions.find((x) => x.id === i.sessionId); return !!s && finSession(s) > maintenant }
   for (const p of paiements) par.get(p.clientCompteId)?.paiements.push(p)
   for (const a of avis) if (a.compteId) par.get(a.compteId)?.avis.push(a)
   const limite = subDays(maintenant, 90)

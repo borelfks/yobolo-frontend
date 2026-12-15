@@ -89,8 +89,6 @@ export async function rembourserParYibolo(p: PaiementConsultation, motif: string
   await rembourser(p.id)
   const r = (await data.list('rendezVous')).find((x) => x.id === p.rendezVousId)
   if (r && occupe(r)) await data.update('rendezVous', r.id, { statut: 'annule', annulePar: 'yibolo', motifAnnulation: motif.trim() || undefined })
-  // Une place à une session de formation : l'inscription est annulée.
-  if (p.inscriptionId) await data.update('inscriptionsFormation', p.inscriptionId, { statut: 'annulee', annuleePar: 'yibolo' })
   const f = fr()
   const client = (await data.list('comptes')).find((c) => c.id === p.clientCompteId)
   if (client) await prevenir(client.id, f('rembourseTitre'), f('rembourseTexte', { montant: fcfa(p.montant), titre: p.libelle, motif: motif.trim() }), mesConsultationsDe(client, 'paiements'))

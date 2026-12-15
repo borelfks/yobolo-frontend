@@ -7,7 +7,7 @@ import { CelluleContenu, CelluleTexte } from '@/modules/admin/moderation/compone
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { ajouterAuJournal } from '@/modules/admin/journal'
 import { BadgeDemande, BadgeMission, BadgePaiement, BadgeRendezVous, BadgeSession } from '@/shared/blocs/BadgesConsultation'
-import { etatSession, inscritsDe } from '@/shared/utils/formations'
+import { etatSession, fermetureDe, inscritsDe } from '@/shared/utils/formations'
 import { Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { EntetePage, FilAriane, OngletsPage } from '@/shared/blocs/EntetePage'
 import { Fenetre } from '@/shared/blocs/Fenetre'
@@ -137,9 +137,9 @@ function ListeSessions() {
       tuiles={
         <Grille colonnes="quatre">
           <TuileChiffre nom={t('sessions.tuiles.aVenir')} valeur={num(aVenir.length)} />
-          <TuileChiffre nom={t('sessions.tuiles.inscrits')} valeur={num(inscriptions.filter((i) => i.statut === 'inscrite').length)} />
+          <TuileChiffre nom={t('sessions.tuiles.inscrits')} valeur={num(inscriptions.length)} />
           <TuileChiffre nom={t('sessions.tuiles.remplissage')} valeur={placesAVenir ? pct(inscritsAVenir / placesAVenir) : '—'} />
-          <TuileChiffre nom={t('sessions.tuiles.annulees')} valeur={num(lignes.filter((s) => s.statut === 'annulee').length)} />
+          <TuileChiffre nom={t('sessions.tuiles.fermees')} valeur={num(aVenir.filter((s) => fermetureDe(s, inscriptions)).length)} />
         </Grille>
       }
       recherche={{ placeholder: t('recherche'), texte: (s) => `${titre(s.serviceId)} ${nom(s.expertId)} ${s.adresse ?? ''}` }}

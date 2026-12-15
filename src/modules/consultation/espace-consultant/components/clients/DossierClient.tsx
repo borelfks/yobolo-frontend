@@ -219,7 +219,7 @@ export function DossierClient({ c, moi, maintenant }: { c: ClientConsultant; moi
                       <Rangee
                         key={i.id}
                         titre={titreFormation(i.serviceId)}
-                        detail={[s ? formaterDate(s.quand, 'dateHeure') : '', t('places', { count: i.places || 1 }), fcfa(i.montant), i.statut === 'annulee' ? t('inscriptionAnnulee') : ''].filter(Boolean).join(' · ')}
+                        detail={[s ? formaterDate(s.quand, 'dateHeure') : '', t('places', { count: i.places || 1 }), fcfa(i.montant)].filter(Boolean).join(' · ')}
                         fin={
                           <Button asChild variant="outline" size="sm">
                             <Lien to={ROUTES.espaceConsultant.sessions(i.serviceId)}>{t('ouvrir')}</Lien>

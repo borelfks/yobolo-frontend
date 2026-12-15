@@ -1,10 +1,10 @@
 import i18next from 'i18next'
 import { addMinutes, isSameDay, parseISO } from 'date-fns'
 import { data } from '@/data'
-import type { Compte, Expert, InscriptionFormation, MoyenPaiement, ParticipantFormation, ServiceConsultant, SessionFormation } from '@/shared/types'
+import type { Compte, InscriptionFormation, MoyenPaiement, ParticipantFormation, ServiceConsultant, SessionFormation } from '@/shared/types'
 import { notifier, notifierLesFavoris } from '@/shared/utils/notifications'
 import { commissionDe, compteMasque, dateEtHeure, reference, typeClientDe } from '@/shared/utils/reservations'
-import { compteDuConsultant, mesConsultationsDe, prevenir, rembourser } from '@/shared/utils/rendezVous'
+import { compteDuConsultant, mesConsultationsDe, prevenir } from '@/shared/utils/rendezVous'
 import { ROUTES } from '@/shared/utils/routes'
 
 /*
@@ -19,18 +19,17 @@ import { ROUTES } from '@/shared/utils/routes'
 /** Les textes des notifications, en français comme les données. */
 const fr = () => i18next.getFixedT('fr', 'common', 'consultation.notif.formation')
 
-/** L'état d'une session, calculé à la lecture : annulée, à venir, en cours ou passée. */
-export type EtatSession = 'aVenir' | 'enCours' | 'passee' | 'annulee'
+/** L'état d'une session, calculé à la lecture : à venir, en cours ou passée. */
+export type EtatSession = 'aVenir' | 'enCours' | 'passee'
 export const finSession = (s: Pick<SessionFormation, 'quand' | 'duree'>) => addMinutes(parseISO(s.quand), s.duree)
 export function etatSession(s: SessionFormation, maintenant: Date): EtatSession {
-  if (s.statut === 'annulee') return 'annulee'
   if (parseISO(s.quand) > maintenant) return 'aVenir'
   return finSession(s) > maintenant ? 'enCours' : 'passee'
 }
-export const TON_SESSION = { aVenir: 'blue', enCours: 'green', passee: 'gray', annulee: 'red' } as const satisfies Record<EtatSession, string>
+export const TON_SESSION = { aVenir: 'blue', enCours: 'green', passee: 'gray' } as const satisfies Record<EtatSession, string>
 
 /** Les inscriptions valables d'une session, leurs places prises, et les places restantes. */
-export const inscritsDe = (s: Pick<SessionFormation, 'id'>, inscriptions: InscriptionFormation[]) => inscriptions.filter((i) => i.sessionId === s.id && i.statut === 'inscrite')
+export const inscritsDe = (s: Pick<SessionFormation, 'id'>, inscriptions: InscriptionFormation[]) => inscriptions.filter((i) => i.sessionId === s.id)
 export const placesPrises = (s: Pick<SessionFormation, 'id'>, inscriptions: InscriptionFormation[]) => inscritsDe(s, inscriptions).reduce((n, i) => n + (i.places || 1), 0)
 export const placesRestantes = (s: SessionFormation, inscriptions: InscriptionFormation[]) => Math.max(0, s.places - placesPrises(s, inscriptions))
 
@@ -51,10 +50,12 @@ export const prochaineSession = (serviceId: string, sessions: SessionFormation[]
   sessions.filter((s) => s.serviceId === serviceId && etatSession(s, maintenant) === 'aVenir' && !fermetureDe(s, inscriptions)).toSorted((a, b) => a.quand.localeCompare(b.quand))[0]
 
 /** Une session en ligne se rejoint le jour prévu, jusqu'à sa fin (comme un entretien d'embauche). */
-export const peutRejoindreSession = (s: SessionFormation, maintenant: Date) => s.mode === 'enLigne' && s.statut !== 'annulee' && isSameDay(parseISO(s.quand), maintenant) && finSession(s) > maintenant
+export const peutRejoindreSession = (s: SessionFormation, maintenant: Date) => s.mode === 'enLigne' && isSameDay(parseISO(s.quand), maintenant) && finSession(s) > maintenant
 
 /** Où un client retrouve ses formations : une personne dans « Mes formations », une école ou une entreprise dans les Consultations de son espace. */
 export const mesFormationsDe = (c: Pick<Compte, 'role' | 'ecoleId'>) => (c.role === 'entreprise' || c.ecoleId ? mesConsultationsDe(c, 'formations') : ROUTES.mesFormations)
+/** Le reçu d'une place payée, ouvert depuis « Mes formations » (une école ou une entreprise : dans l'onglet « Formations » de ses Consultations). */
+export const recuFormationDe = (c: Pick<Compte, 'role' | 'ecoleId'>, paiement: string) => (c.role === 'entreprise' || c.ecoleId ? `${mesFormationsDe(c)}/${encodeURIComponent(paiement)}` : ROUTES.recuFormation(paiement))
 /** Rejoindre une session en ligne depuis « Mes formations » (la salle s'ouvre dans la page). */
 export const rejoindreFormation = (c: Pick<Compte, 'role' | 'ecoleId'>, session: string) => `${mesFormationsDe(c)}?rejoindre=${encodeURIComponent(session)}`
 
@@ -81,7 +82,7 @@ export async function inscrire(s: SessionFormation, service: ServiceConsultant, 
   const montant = s.prix * places
   const i = await data.create(
     'inscriptionsFormation',
-    { reference: reference('INS'), sessionId: s.id, serviceId: service.id, expertId: s.expertId, compteId: client.id, nom: client.name, clientType: typeClientDe(client), places, participants, montant, statut: 'inscrite', le: new Date().toISOString() },
+    { reference: reference('INS'), sessionId: s.id, serviceId: service.id, expertId: s.expertId, compteId: client.id, nom: client.name, clientType: typeClientDe(client), places, participants, montant, le: new Date().toISOString() },
     'ins',
   )
   // Une session gratuite : rien à payer.
@@ -102,29 +103,4 @@ export async function inscrire(s: SessionFormation, service: ServiceConsultant, 
 /** Le consultant ferme les inscriptions d'une session (elle a lieu), ou les rouvre. */
 export async function fermerInscriptions(s: SessionFormation, fermer: boolean) {
   await data.update('sessionsFormation', s.id, { statut: fermer ? 'fermee' : 'ouverte' })
-}
-
-/** Celui qui a payé annule l'inscription : remboursée s'il le fait à temps (annulation gratuite du consultant) ; le consultant et les autres participants sont prévenus. */
-export async function annulerInscription(i: InscriptionFormation, s: SessionFormation, service: ServiceConsultant, rembourse: boolean) {
-  await data.update('inscriptionsFormation', i.id, { statut: 'annulee', annuleePar: 'client' })
-  if (i.paiementId && rembourse) await rembourser(i.paiementId)
-  const consultant = await compteDuConsultant(i.expertId)
-  if (consultant) await prevenir(consultant.id, fr()('desinscriptionTitre'), fr()('desinscriptionTexte', { nom: i.nom, titre: service.titre, quand: dateEtHeure(s.quand) }), ROUTES.espaceConsultant.sessions(service.id))
-  for (const p of (i.participants ?? []).filter((x) => x.compteId !== i.compteId)) await notifier(p.compteId, { type: 'consultation', titre: fr()('placeAnnuleeTitre'), texte: fr()('placeAnnuleeTexte', { nom: i.nom, titre: service.titre, quand: dateEtHeure(s.quand) }), vers: ROUTES.mesFormations })
-}
-
-/** Le consultant annule une session : chaque inscrit est remboursé et prévenu, avec le motif. */
-export async function annulerSession(s: SessionFormation, service: ServiceConsultant, moi: Pick<Expert, 'nom'>, motif: string) {
-  await data.update('sessionsFormation', s.id, { statut: 'annulee', motifAnnulation: motif.trim() })
-  const comptes = await data.list('comptes')
-  for (const i of inscritsDe(s, await data.list('inscriptionsFormation'))) {
-    await data.update('inscriptionsFormation', i.id, { statut: 'annulee', annuleePar: 'consultant' })
-    if (i.paiementId) await rembourser(i.paiementId)
-    // Celui qui a payé (remboursé) et chacun de ses participants.
-    const prevenus = new Set([i.compteId, ...(i.participants ?? []).map((p) => p.compteId)])
-    for (const id of prevenus) {
-      const c = comptes.find((x) => x.id === id)
-      if (c) await notifier(c.id, { type: 'consultation', titre: fr()('sessionAnnuleeTitre'), texte: fr()('sessionAnnuleeTexte', { consultant: moi.nom, titre: service.titre, quand: dateEtHeure(s.quand), motif: motif.trim() }), vers: mesFormationsDe(c) })
-    }
-  }
 }

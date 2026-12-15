@@ -10,7 +10,7 @@ import { useTextesService } from '@/modules/consultation/consultants/hooks/useTe
 import { ComparaisonDevis } from '@/modules/consultation/consultants/components/devis/ComparaisonDevis'
 import { DocumentPaiement } from '@/modules/consultation/consultants/components/mes/DocumentPaiement'
 import { DetailMission, ListeMissions } from '@/modules/consultation/consultants/components/mes/MissionsClient'
-import { ListeFormations, SalleFormationClient } from '@/modules/consultation/consultants/components/mes/FormationsClient'
+import { ListeFormations, RecuFormation, SalleFormationClient } from '@/modules/consultation/consultants/components/mes/FormationsClient'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { ModaleAvis } from '@/modules/ecole/avis/components/ModaleAvis'
 import { BadgeDemande, BadgePaiement, BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
@@ -54,6 +54,8 @@ export function ConsultationsClient() {
   const [params] = useParametresRecherche()
   const rejoindre = params.get('rejoindre')
   if (!account) return null
+  // Le reçu d'une place de formation, ouvert depuis l'onglet « Formations ».
+  if (id && tab === 'formations') return <RecuFormation compte={account} paiementId={id} />
   if (id && tab === 'recu') {
     const p = paiements.find((x) => x.id === id)
     return p ? <DocumentPaiement p={p} retour={mesConsultationsDe(account, 'paiements')} /> : <MessagePage type="404" />

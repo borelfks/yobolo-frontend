@@ -40,6 +40,8 @@ export const ROUTES = {
   mesConsultations: '/mes-consultations',
   /** « Mes formations » d'une personne : ses inscriptions aux sessions des formations des consultants (`?rejoindre=<session>` ouvre la session en ligne). */
   mesFormations: '/mes-formations',
+  /** Le reçu d'une place payée, dans « Mes formations ». */
+  recuFormation: (paiement: string) => `/mes-formations/recu/${encodeURIComponent(paiement)}`,
   /** Le tableau de bord d'une personne : la première page de « Mon compte ». */
   monCompte: '/mon-compte',
   /** La page d'une formation d'un consultant : ses sessions, « S’inscrire ». */
@@ -273,6 +275,7 @@ export const ROUTE_PATTERNS = {
   devisComparatif: 'consultation/devis',
   mesConsultations: 'mes-consultations/{-$tab}',
   mesFormations: 'mes-formations',
+  recuFormation: 'mes-formations/recu/$id',
   monCompte: 'mon-compte',
   formationConsultant: 'consultation/formations/$id',
   mesConsultationsDetail: 'mes-consultations/$tab/$id',

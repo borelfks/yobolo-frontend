@@ -35,7 +35,7 @@ export function BadgeMission({ statut }: { statut: StatutMission }) {
   return <Badge variant={TON_MISSION[statut]}>{t(`consultation.statutsMission.${statut}`)}</Badge>
 }
 
-/** Une session de formation : « À venir » (bleu), « En cours » (vert), « Terminée » (gris), « Annulée » (rouge). */
+/** Une session de formation : « À venir » (bleu), « En cours » (vert), « Terminée » (gris). */
 export function BadgeSession({ etat }: { etat: EtatSession }) {
   const { t } = useTranslation()
   return <Badge variant={TON_SESSION[etat]}>{t(`consultation.statutsSession.${etat}`)}</Badge>

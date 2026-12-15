@@ -58,8 +58,8 @@ function Services() {
   const paiements = useCollection('paiementsConsultation').filter((p) => p.expertId === moi?.id && p.statut === 'paye')
   const avis = useVisibles('avisConsultants').filter((a) => a.expertId === moi?.id)
   // Les inscriptions aux sessions de ses formations, et ses sessions à venir.
-  const inscriptions = useCollection('inscriptionsFormation').filter((i) => i.expertId === moi?.id && i.statut === 'inscrite')
-  const sessions = useCollection('sessionsFormation').filter((s) => s.expertId === moi?.id && s.statut === 'ouverte')
+  const inscriptions = useCollection('inscriptionsFormation').filter((i) => i.expertId === moi?.id)
+  const sessions = useCollection('sessionsFormation').filter((s) => s.expertId === moi?.id)
   // Le début de la période de 30 jours, fixé à l'ouverture de la page.
   const [depuis] = useState(() => subDays(new Date(), 30))
   const [maintenant] = useState(() => new Date())

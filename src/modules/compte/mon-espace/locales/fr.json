@@ -373,6 +373,50 @@
       "ecoles": "Trouver une école",
       "profil": "Mon profil professionnel",
       "consultations": "Mes consultations"
+    },
+    "graphiques": {
+      "candidatures": "Candidatures",
+      "consultations": "Consultations",
+      "formations": "Formations",
+      "activite": {
+        "titre": "Mon activité sur 6 mois",
+        "texte_one": "{{count}} candidature, consultation ou formation",
+        "texte_other": "{{count}} candidatures, consultations et formations"
+      },
+      "depenses": {
+        "titre": "Mes dépenses sur 6 mois",
+        "texte": "{{total}} payés en consultations, missions et formations",
+        "serie": "Payé"
+      },
+      "etats": {
+        "titre": "Mes candidatures",
+        "texte_one": "{{count}} candidature, par état",
+        "texte_other": "{{count}} candidatures, par état",
+        "vide": "Aucune candidature pour le moment.",
+        "nouvelle": "Envoyées",
+        "acceptee": "Acceptées",
+        "entretien": "Entretiens",
+        "attente": "En attente",
+        "recrutee": "Recrutées",
+        "refusee": "Refusées"
+      },
+      "profil": {
+        "titre": "Mon profil professionnel",
+        "texte": "{{faites}} étapes sur {{total}}",
+        "serie": "Complété",
+        "aria": "Profil professionnel complété à {{pourcent}} %",
+        "fait": "Fait",
+        "aFaire": "À faire",
+        "etapes": {
+          "poste": "Poste recherché",
+          "domaines": "Domaines",
+          "parcours": "Diplômes ou expériences",
+          "competences": "Compétences",
+          "langues": "Langues",
+          "cv": "CV",
+          "valide": "Validé par YIBOLO"
+        }
+      }
     }
   }
 }

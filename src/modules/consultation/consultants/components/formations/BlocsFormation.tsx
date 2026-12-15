@@ -15,7 +15,6 @@ import { Button } from '@/shared/shadcn/button'
 import { AccueilSalle, AppelSalle, Conversation } from '@/shared/blocs/Salle'
 import type { Compte, MoyenPaiement, ParticipantFormation, ServiceConsultant, SessionFormation } from '@/shared/types'
 import { Fenetre } from '@/shared/blocs/Fenetre'
-import { cn } from '@/shared/utils/cn'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
 import { dejaInscrit, etatSession, fermetureDe, inscrire, MOYENS_MOBILE, placesPrises, placesRestantes } from '@/shared/utils/formations'
@@ -43,9 +42,9 @@ export function FaitsSession({ s, places, colonnes = 2 }: { s: SessionFormation;
 }
 
 /** La vignette d'une session dans une liste « Mon compte » (à la place d'une photo) : le jour, le mois, l'heure. */
-export function VignetteDate({ quand, annulee = false }: { quand: string; annulee?: boolean }) {
+export function VignetteDate({ quand }: { quand: string }) {
   return (
-    <span aria-hidden className={cn('flex size-full flex-col items-center justify-center gap-0.5 rounded-md', annulee ? 'bg-secondary text-muted-foreground' : 'bg-primary-wash text-primary')}>
+    <span aria-hidden className="flex size-full flex-col items-center justify-center gap-0.5 rounded-md bg-primary-wash text-primary">
       <b className="text-chiffre leading-none font-extrabold lg:text-titre">{formaterDate(quand, 'jourMois').split(' ')[0]}</b>
       <span className="text-sm font-bold uppercase lg:text-xs">{formaterDate(quand, 'jourMois').split(' ').slice(1).join(' ')}</span>
       <span className="text-ui font-semibold lg:text-meta">{formaterDate(quand, 'heure')}</span>

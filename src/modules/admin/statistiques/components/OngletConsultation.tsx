@@ -31,7 +31,7 @@ export function OngletConsultation({ periode }: { periode: Periode }) {
   const paiements = useCollection('paiementsConsultation').filter((p) => p.statut === 'paye' && dans(p.le))
   const services = useVisibles('servicesConsultant').filter((s) => s.actif)
   const avis = useVisibles('avisConsultants')
-  const inscriptions = useCollection('inscriptionsFormation').filter((i) => i.statut === 'inscrite' && dans(i.le))
+  const inscriptions = useCollection('inscriptionsFormation').filter((i) => dans(i.le))
   const paye = paiements.reduce((n, p) => n + p.montant, 0)
   const part = paiements.reduce((n, p) => n + p.commission, 0)
   const note = avis.length ? Math.round((avis.reduce((n, a) => n + a.note, 0) / avis.length) * 10) / 10 : 0

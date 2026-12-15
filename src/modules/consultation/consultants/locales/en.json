@@ -797,34 +797,28 @@
     "groupes": {
       "aVenir": "Upcoming ({{count}})",
       "passees": "Past ({{count}})",
-      "annulees": "Cancelled ({{count}})"
+      "toutes": "All ({{count}})"
     },
     "rejoindre": "Join the session",
     "voir": "See the training",
     "recu": "Receipt",
-    "annuler": "Cancel my registration",
     "donnerAvis": "Leave a review",
     "avisDonne": "Review given",
-    "annuleeConsultant": "cancelled by the consultant: {{motif}}",
-    "annuleeVous": "you cancelled your registration",
-    "annulerTitre": "Cancel your registration?",
-    "annulerRembourse": "Your place will be refunded.",
-    "annulerNonRembourse": "The session is too close: your place will not be refunded.",
-    "garder": "Keep my place",
-    "confirmerAnnulation": "Cancel my registration",
-    "annuleeRembourse": "Registration cancelled: your place is refunded.",
-    "annulee": "Registration cancelled.",
     "astuce": {
       "titre": "Good to know:",
-      "texte": "an online session is joined from here on the day, 15 minutes before it starts; cancellation is refunded up to 24 h before (depending on the consultant)."
+      "texte": "an online session is joined from here, on the scheduled day."
     },
-    "annuleeYibolo": "cancelled by YIBOLO, your place is refunded",
     "places_one": "{{count}} place",
     "places_other": "{{count}} places",
     "pour": "for {{noms}}",
     "gratuit": "Free",
     "inscritPar": "Registered by {{nom}}",
-    "annuleePar": "your place was cancelled by {{nom}}",
-    "vous": "you"
+    "vous": "you",
+    "filtres": "Filter my training",
+    "videFiltre": {
+      "aVenir": "No upcoming training.",
+      "passees": "No past training.",
+      "toutes": "No training."
+    }
   }
 }

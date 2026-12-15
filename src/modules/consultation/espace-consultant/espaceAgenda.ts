@@ -40,7 +40,6 @@ export type ElementAgenda = RendezVous & { session?: { serviceId: string; prises
 /** Les sessions du consultant (sauf les annulées), à la forme des rendez-vous. */
 export function sessionsDansAgenda(sessions: SessionFormation[], services: ServiceConsultant[], inscriptions: InscriptionFormation[], maintenant: Date): ElementAgenda[] {
   return sessions
-    .filter((s) => s.statut !== 'annulee')
     .map((s) => ({
       id: s.id,
       reference: '',

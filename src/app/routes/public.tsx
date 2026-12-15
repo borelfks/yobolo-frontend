@@ -106,6 +106,7 @@ export const routesPubliques = cadre.addChildren([
   page(P.mesConsultationsDetail, MesConsultations, CLIENTS),
   // « Mes formations » mène une école et une entreprise à l'onglet « Formations » de leurs Consultations.
   page(P.mesFormations, MesFormations, CLIENTS),
+  page(P.recuFormation, MesFormations, CLIENTS),
   page(P.monCompte, TableauDeBord),
   page(ROUTES.emploi, OffresEmploi),
   page(P.offre, OffreEmploi),
