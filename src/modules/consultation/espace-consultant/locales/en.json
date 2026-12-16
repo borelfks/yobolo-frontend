@@ -1058,7 +1058,14 @@
     "missions": "Assignments",
     "clients": "Your clients, by type",
     "clientsUnite": "client(s)",
-    "aucunClient": "No clients"
+    "aucunClient": "No clients",
+    "courbe": "Views of your page",
+    "parJour": "Per day",
+    "parSemaine": "Per week",
+    "jour": "Day",
+    "semaine": "Week",
+    "semaineDu": "wk of {{date}}",
+    "aucuneVue": "Nobody has viewed your page in this period yet."
   },
   "parametres": {
     "titre": "Settings",

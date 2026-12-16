@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Eye, UserCheck } from 'lucide-react'
 import { isSameDay, subDays } from 'date-fns'
 import { useEvenements, useStatistiques } from '@/data/hooks'
-import { BarreRepartition, CourbeVisites, LigneClassement } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
+import { CourbeVisites, LigneClassement } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
+import { AnneauRepartition } from '@/shared/blocs/Repartitions'
 import { BandeauChiffres, CartePro, EntetePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Pastille } from '@/shared/blocs/Rangees'
@@ -70,7 +71,6 @@ function Chiffres() {
   const parSemaine = jours > 31
   const points = stats.serie.map((p) => ({ date: parSemaine ? tp('courbe.semaineDu', { date: formaterDate(new Date(p.le), 'jourMois') }) : formaterDate(new Date(p.le), 'jourMois'), vues: p.value }))
   const totalSources = stats.sources.reduce((s, x) => s + x.value, 0)
-  const maxSource = Math.max(1, ...stats.sources.map((s) => s.value))
   const top = offres
     .map((o) => ({ id: o.id, nom: o.titre, vues: stats.vuesFormations[o.id] ?? 0, recues: candidatures.filter((c) => c.offreId === o.id).length }))
     .filter((x) => x.vues > 0)
@@ -113,9 +113,7 @@ function Chiffres() {
       </CartePro>
       <div className="grid gap-2 lg:grid-cols-2">
         <CartePro titre={tp('sources.titre')}>
-          {totalSources === 0
-            ? vide(t('vides.sources'))
-            : stats.sources.map((s) => <BarreRepartition key={s.id} nom={t(`sources.${s.id}`)} valeur={num(s.value)} part={tp('pourcent', { n: Math.round((s.value / totalSources) * 100) })} relatif={(s.value / maxSource) * 100} />)}
+          {totalSources === 0 ? vide(t('vides.sources')) : <AnneauRepartition nom={tp('sources.titre')} lignes={stats.sources.map((s) => ({ nom: t(`sources.${s.id}`), valeur: s.value }))} unite={tp('sources.unite')} />}
         </CartePro>
         <CartePro titre={t('top')}>
           {top.length === 0

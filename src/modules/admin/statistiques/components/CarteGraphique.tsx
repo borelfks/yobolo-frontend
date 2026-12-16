@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { CarteSection } from '@/shared/blocs/Cartes'
+import { AnneauRepartition, ColonnesRepartition } from '@/shared/blocs/Repartitions'
 import { Button } from '@/shared/shadcn/button'
 import { num, pct } from '@/shared/utils/format'
 
@@ -12,6 +13,8 @@ export type LigneGraphique = { nom: string; valeur: number }
  * - `nombre` : « 1 234 vues · 38 % » (unité et part facultatives) ;
  * - `part` : la valeur est déjà une part (0,38 → « 38 % ») ;
  * - `note` : « 4,7 / 5 ».
+ * `forme` : en anneau (parts d'un tout) ou en colonnes (peu de catégories)
+ * plutôt qu'en barres, pour varier les graphiques d'un onglet.
  */
 export function CarteGraphique({
   titre,
@@ -20,6 +23,7 @@ export function CarteGraphique({
   total,
   unite,
   mode = 'nombre',
+  forme = 'barres',
 }: {
   titre: string
   sous: string
@@ -29,6 +33,7 @@ export function CarteGraphique({
   /** Unité après la valeur (« vues »), selon le nombre. */
   unite?: (n: number) => string
   mode?: 'nombre' | 'part' | 'note'
+  forme?: 'barres' | 'anneau' | 'colonnes'
 }) {
   const { t } = useTranslation('admin-statistiques')
   const max = Math.max(...lignes.map((l) => l.valeur), mode === 'note' ? 5 : 0, 1e-9)
@@ -37,6 +42,7 @@ export function CarteGraphique({
     if (mode === 'note') return t('graphiques.note', { note: num(l.valeur) })
     return unite ? `${num(l.valeur)} ${unite(l.valeur)}` : num(l.valeur)
   }
+  const texteValeur = (v: number) => texte({ nom: '', valeur: v })
 
   // « Exporter (CSV) » : le tableau de la carte, en fichier CSV (séparateur « ; », lisible par un tableur).
   const exporter = () => {
@@ -63,6 +69,10 @@ export function CarteGraphique({
       </div>
       {lignes.length === 0 ? (
         <p className="py-2 text-sm text-muted-foreground">{t('graphiques.vide')}</p>
+      ) : forme === 'anneau' ? (
+        <AnneauRepartition nom={titre} lignes={lignes} texte={mode === 'nombre' ? undefined : texteValeur} />
+      ) : forme === 'colonnes' ? (
+        <ColonnesRepartition nom={titre} lignes={lignes} texte={mode === 'nombre' ? undefined : texteValeur} />
       ) : (
         <ul className="flex flex-col gap-3">
           {lignes.map((l) => (

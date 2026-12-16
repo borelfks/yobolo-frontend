@@ -226,6 +226,14 @@
       "validees": "Validées",
       "attente": "En attente",
       "refusees": "Refusées"
+    },
+    "courbe": {
+      "titre": "Candidatures reçues",
+      "uniteJour": "Candidatures par jour",
+      "uniteSemaine": "Candidatures par semaine",
+      "entete": "Candidatures",
+      "quoi_one": "candidature",
+      "quoi_other": "candidatures"
     }
   },
   "consultation": {

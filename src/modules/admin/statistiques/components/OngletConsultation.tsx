@@ -60,8 +60,8 @@ export function OngletConsultation({ periode }: { periode: Periode }) {
         <TuileChiffre nom={t('note')} valeur={avis.length ? `${num(note)} / 5` : '—'} detail={t('avis', { count: avis.length })} />
       </Grille>
       <div className="grid gap-3 lg:grid-cols-2">
-        <BarresHorizontales id="cs-clients" titre={t('clients')} lignes={parType} total={clients.size || undefined} />
-        <BarresHorizontales id="cs-modes" titre={t('modes')} lignes={parMode} total={actifs.length || undefined} unite={t('rdvUnite')} />
+        <BarresHorizontales id="cs-clients" forme="anneau" titre={t('clients')} lignes={parType} total={clients.size || undefined} />
+        <BarresHorizontales id="cs-modes" forme="colonnes" titre={t('modes')} lignes={parMode} total={actifs.length || undefined} unite={t('rdvUnite')} />
         <BarresHorizontales id="cs-services" titre={t('servicesType')} lignes={parService} unite={t('servicesUnite')} />
         <BarresHorizontales id="cs-plus" titre={t('plusDemandes')} lignes={plusDemandes.length ? plusDemandes : [{ nom: t('aucun'), valeur: 0, note: '—' }]} />
       </div>

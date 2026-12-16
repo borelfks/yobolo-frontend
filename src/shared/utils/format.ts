@@ -38,3 +38,6 @@ export function initials(name: string) {
 export function pct(part: number) {
   return new Intl.NumberFormat(currentLocale(), { style: 'percent', maximumFractionDigits: 0 }).format(part)
 }
+
+/** Un nombre court (« 1,1 M », « 652 k ») : le centre d'un anneau, où un montant entier ne tient pas. */
+export const nombreCourt = (v: number) => (v >= 1_000_000 ? `${num(Math.round(v / 100_000) / 10)} M` : v >= 10_000 ? `${num(Math.round(v / 1000))} k` : num(v))

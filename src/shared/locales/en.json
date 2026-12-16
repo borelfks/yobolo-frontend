@@ -398,7 +398,9 @@
     "semaineDu": "Week of {{date}}"
   },
   "graphique": {
-    "resume": "{{nom}}: {{total}} over the period"
+    "resume": "{{nom}}: {{total}} over the period",
+    "autres": "Others",
+    "vide": "No data for this period yet."
   },
   "tableau": {
     "actions": "Actions",

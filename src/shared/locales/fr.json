@@ -398,7 +398,9 @@
     "semaineDu": "Semaine du {{date}}"
   },
   "graphique": {
-    "resume": "{{nom}} : {{total}} sur la période"
+    "resume": "{{nom}} : {{total}} sur la période",
+    "autres": "Autres",
+    "vide": "Pas encore de données sur la période."
   },
   "tableau": {
     "actions": "Actions",

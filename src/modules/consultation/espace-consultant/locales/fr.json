@@ -1058,7 +1058,14 @@
     "missions": "Missions",
     "clients": "Vos clients, par type",
     "clientsUnite": "client(s)",
-    "aucunClient": "Aucun client"
+    "aucunClient": "Aucun client",
+    "courbe": "Vues de votre page",
+    "parJour": "Par jour",
+    "parSemaine": "Par semaine",
+    "jour": "Jour",
+    "semaine": "Semaine",
+    "semaineDu": "sem. du {{date}}",
+    "aucuneVue": "Personne n’a encore vu votre page sur la période."
   },
   "parametres": {
     "titre": "Paramètres",

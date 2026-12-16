@@ -226,6 +226,14 @@
       "validees": "Validated",
       "attente": "Pending",
       "refusees": "Declined"
+    },
+    "courbe": {
+      "titre": "Applications received",
+      "uniteJour": "Applications per day",
+      "uniteSemaine": "Applications per week",
+      "entete": "Applications",
+      "quoi_one": "application",
+      "quoi_other": "applications"
     }
   },
   "consultation": {

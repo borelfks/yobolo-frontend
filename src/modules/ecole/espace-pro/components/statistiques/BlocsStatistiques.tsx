@@ -28,7 +28,7 @@ export function CourbeVisites({ points, enteteDate, libelle }: { points: PointCo
           <XAxis dataKey="date" tickLine={false} axisLine={false} minTickGap={24} />
           <YAxis orientation="right" tickLine={false} axisLine={false} width={34} allowDecimals={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Area dataKey="vues" type="linear" stroke="var(--color-vues)" fill="var(--color-vues)" fillOpacity={0.1} strokeWidth={2} />
+          <Area dataKey="vues" type="linear" stroke="var(--color-vues)" fill="var(--color-vues)" fillOpacity={0.1} strokeWidth={2} isAnimationActive={false} />
         </AreaChart>
       </ChartContainer>
       <Button variant="link" className="self-start text-meta" aria-expanded={tableau} onClick={() => setTableau((x) => !x)}>

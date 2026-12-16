@@ -12,8 +12,9 @@ import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
+import { AnneauRepartition } from '@/shared/blocs/Repartitions'
 import { BandeauChiffres, CartePro, EntetePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
-import { BarreRepartition, CourbeVisites, LigneClassement } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
+import { CourbeVisites, LigneClassement } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
 import { formaterDate } from '@/shared/utils/dates'
 import { Pastille } from '@/shared/blocs/Rangees'
 
@@ -66,7 +67,6 @@ function Chiffres() {
   const parSemaine = jours > 31
   const points = stats.serie.map((p) => ({ date: parSemaine ? t('courbe.semaineDu', { date: formaterDate(new Date(p.le), 'jourMois') }) : formaterDate(new Date(p.le), 'jourMois'), vues: p.value }))
   const totalSources = stats.sources.reduce((s, x) => s + x.value, 0)
-  const maxSource = Math.max(1, ...stats.sources.map((s) => s.value))
   // Les plus consultés : ses formations, ou ses permis pour une auto-école (vues de `<auto-école>:<code>`).
   const autoEcole = ecole.type === 'Auto-école'
   const consultes = autoEcole
@@ -102,9 +102,7 @@ function Chiffres() {
       </CartePro>
       <div className="grid gap-2 lg:grid-cols-2">
         <CartePro titre={t('sources.titre')}>
-          {totalSources === 0
-            ? vide(t('vides.sources'))
-            : stats.sources.map((s) => <BarreRepartition key={s.id} nom={t(`sources.${s.id}`)} valeur={num(s.value)} part={t('pourcent', { n: Math.round((s.value / totalSources) * 100) })} relatif={(s.value / maxSource) * 100} />)}
+          {totalSources === 0 ? vide(t('vides.sources')) : <AnneauRepartition nom={t('sources.titre')} lignes={stats.sources.map((s) => ({ nom: t(`sources.${s.id}`), valeur: s.value }))} unite={t('sources.unite')} />}
         </CartePro>
         <CartePro titre={autoEcole ? t('topPermis.titre') : t('top.titre')}>
           {top.length === 0 ? vide(autoEcole ? t('topPermis.vide') : t('vides.top')) : top.map((x, i) => <LigneClassement key={x.id} rang={i + 1} nom={x.nom} vues={t('top.vues', { count: x.vues, n: num(x.vues) })} relatif={(x.vues / top[0]!.vues) * 100} to={x.to} />)}

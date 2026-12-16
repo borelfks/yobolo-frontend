@@ -62,8 +62,9 @@ export function OngletAudience({ periode }: { periode: Periode }) {
         quoi={(n) => t('audience.quoi', { count: n })}
       />
       <Grille colonnes="deux">
-        <CarteGraphique titre={t('audience.sources.titre')} sous={t('audience.sources.sous')} lignes={s.sources} mode="part" />
+        <CarteGraphique forme="anneau" titre={t('audience.sources.titre')} sous={t('audience.sources.sous')} lignes={s.sources} mode="part" />
         <CarteGraphique
+          forme="colonnes"
           titre={t('audience.jours.titre')}
           sous={t('audience.jours.sous')}
           lignes={s.joursSemaine.map((j) => ({ nom: nomJour(j.date), valeur: j.valeur }))}
@@ -106,7 +107,7 @@ export function OngletEcole({ periode }: { periode: Periode }) {
         quoi={vues}
       />
       <Grille colonnes="deux">
-        <CarteGraphique titre={t('ecole.parType.titre')} sous={t('ecole.parType.sous', { count: etablissements })} lignes={s.parType.map((l) => ({ ...l, nom: type(l.nom) }))} total={etablissements} />
+        <CarteGraphique forme="anneau" titre={t('ecole.parType.titre')} sous={t('ecole.parType.sous', { count: etablissements })} lignes={s.parType.map((l) => ({ ...l, nom: type(l.nom) }))} total={etablissements} />
         <CarteGraphique titre={t('ecole.parRegion.titre')} sous={t('ecole.parRegion.sous')} lignes={s.parRegion} total={etablissements} />
         <CarteGraphique
           titre={t('ecole.parDomaine.titre')}
@@ -114,7 +115,7 @@ export function OngletEcole({ periode }: { periode: Periode }) {
           lignes={[...s.parDomaine.lignes, ...(s.parDomaine.reste ? [{ nom: t('ecole.parDomaine.autres', { count: s.parDomaine.reste.nombre }), valeur: s.parDomaine.reste.valeur }] : [])]}
           total={s.publiees}
         />
-        <CarteGraphique titre={t('ecole.parDiplome.titre')} sous={t('ecole.parDiplome.sous')} lignes={s.parDiplome} total={s.publiees} />
+        <CarteGraphique forme="colonnes" titre={t('ecole.parDiplome.titre')} sous={t('ecole.parDiplome.sous')} lignes={s.parDiplome} total={s.publiees} />
         <CarteGraphique titre={t('ecole.notes.titre')} sous={t('ecole.notes.sous')} lignes={s.notesParType.map((l) => ({ ...l, nom: type(l.nom) }))} mode="note" />
       </Grille>
     </>
@@ -146,8 +147,8 @@ export function OngletAccueil({ periode }: { periode: Periode }) {
         quoi={lectures}
       />
       <Grille colonnes="deux">
-        <CarteGraphique titre={t('accueil.parDomaine.titre')} sous={t('accueil.parDomaine.sous', { count: s.publications })} lignes={s.parDomaine} total={s.publications} />
-        <CarteGraphique titre={t('accueil.sujets.titre')} sous={t('accueil.sujets.sous', { count: s.sujets.total })} lignes={s.sujets.lignes} unite={(n) => t('accueil.publications', { count: n })} />
+        <CarteGraphique forme="anneau" titre={t('accueil.parDomaine.titre')} sous={t('accueil.parDomaine.sous', { count: s.publications })} lignes={s.parDomaine} total={s.publications} />
+        <CarteGraphique forme="colonnes" titre={t('accueil.sujets.titre')} sous={t('accueil.sujets.sous', { count: s.sujets.total })} lignes={s.sujets.lignes} unite={(n) => t('accueil.publications', { count: n })} />
         <CarteGraphique titre={t('accueil.experts.titre')} sous={t('accueil.experts.sous')} lignes={s.expertsLus} unite={lectures} />
         <CarteGraphique titre={t('accueil.plusLues.titre')} sous={t('accueil.plusLues.sous')} lignes={s.plusLues} unite={lectures} />
       </Grille>
@@ -192,7 +193,7 @@ export function OngletComptes({ periode }: { periode: Periode }) {
         quoi={(n) => t('comptes.quoi', { count: n })}
       />
       <Grille colonnes="deux">
-        <CarteGraphique titre={t('comptes.parType.titre')} sous={t('comptes.parType.sous', { total: num(s.total) })} lignes={[...types, { nom: t('comptes.parType.entreprises'), valeur: s.parType.entreprises }]} total={s.total} />
+        <CarteGraphique forme="anneau" titre={t('comptes.parType.titre')} sous={t('comptes.parType.sous', { total: num(s.total) })} lignes={[...types, { nom: t('comptes.parType.entreprises'), valeur: s.parType.entreprises }]} total={s.total} />
         <CarteGraphique
           titre={t('comptes.parRegion.titre')}
           sous={t('comptes.parRegion.sous')}
@@ -200,6 +201,7 @@ export function OngletComptes({ periode }: { periode: Periode }) {
           mode="part"
         />
         <CarteGraphique
+          forme="colonnes"
           titre={t('comptes.statuts.titre')}
           sous={t('comptes.statuts.sous')}
           lignes={[

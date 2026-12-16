@@ -7,14 +7,17 @@ import { CarteSection, Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { etatOffre } from '@/shared/utils/emploi'
 import { num, pct } from '@/shared/utils/format'
-import type { Periode } from '@/shared/utils/periodes'
+import { jourISO } from '@/shared/utils/dates'
+import { points, type Periode } from '@/shared/utils/periodes'
 import { CarteGraphique } from './CarteGraphique'
+import { CourbeStatistiques } from './CourbeStatistiques'
 
 /**
  * Onglet Emploi des statistiques (planche « AdminStatistiquesEmploi ») : offres
  * en ligne, candidatures, profils professionnels vérifiés, candidats retenus ;
- * les offres les plus suivies (vues mesurées, enregistrements, candidatures,
- * avec la mention « Profil vérifié ») ; profils professionnels et entreprises.
+ * la courbe des candidatures reçues ; les offres les plus suivies (vues
+ * mesurées, enregistrements, candidatures, avec la mention « Profil vérifié ») ;
+ * profils professionnels (colonnes) et entreprises (barres).
  */
 export function OngletEmploi({ periode }: { periode: Periode }) {
   const { t } = useTranslation('admin-statistiques', { keyPrefix: 'emploi' })
@@ -38,6 +41,8 @@ export function OngletEmploi({ periode }: { periode: Periode }) {
   const retenues = candidatures.filter((c) => c.statut === 'recrutee')
   const verifies = profils.filter((p) => p.statut === 'Validé')
   const ecart = recues.length - precedentes.length
+  // Les candidatures reçues par jour (par semaine au-delà de 30 jours).
+  const courbe = points(periode, (jour) => candidatures.filter((c) => jourISO(new Date(c.le)) === jour).length, jourISO(maintenant))
 
   const lignes = offres
     .map((o) => {
@@ -65,6 +70,14 @@ export function OngletEmploi({ periode }: { periode: Periode }) {
           <TuileChiffre nom={t('tuiles.retenus')} valeur={num(retenues.length)} detail={t('tuiles.retenusDetail', { part: pct(repondues.length ? retenues.length / repondues.length : 0) })} />
         </Grille>
       </CarteSection>
+      <CourbeStatistiques
+        id="courbe-candidatures"
+        titre={t('courbe.titre')}
+        unite={t(jours > 30 ? 'courbe.uniteSemaine' : 'courbe.uniteJour')}
+        entete={t('courbe.entete')}
+        points={courbe}
+        quoi={(n) => t('courbe.quoi', { count: n })}
+      />
       <TableauDonnees
         label={t('suivies.titre')}
         donnees={lignes}
@@ -91,6 +104,7 @@ export function OngletEmploi({ periode }: { periode: Periode }) {
       />
       <Grille colonnes="deux">
         <CarteGraphique
+          forme="colonnes"
           titre={t('profils.titre')}
           sous={t('profils.sous')}
           lignes={[

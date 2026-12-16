@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO, subDays } from 'date-fns'
+import { CourbeVisites } from '@/modules/ecole/espace-pro/components/statistiques/BlocsStatistiques'
 import { useCollection } from '@/data'
 import { useVisibles } from '@/data/hooks'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
@@ -13,16 +14,18 @@ import { ChoixPeriode } from '@/shared/blocs/ChoixPeriode'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { Button } from '@/shared/shadcn/button'
 import type { TypeClient, TypeService } from '@/shared/types'
+import { formaterDate, jourISO } from '@/shared/utils/dates'
 import { fcfa, num, pct } from '@/shared/utils/format'
-import type { Periode } from '@/shared/utils/periodes'
+import { points, type Periode } from '@/shared/utils/periodes'
 
 const TYPES_CLIENT: TypeClient[] = ['personne', 'entreprise', 'ecole', 'consultant']
 
 /**
  * « Statistiques » du consultant (canevas, page 9), sur la période choisie :
  * vues de sa page (mesurées), demandes reçues et taux d'acceptation, revenus
- * nets, consultations, formations et packs réservés, note ; les services les
- * plus réservés, la répartition des revenus, ses clients par type. Tout est calculé.
+ * nets, consultations, formations et packs réservés, note ; la courbe des vues
+ * de sa page ; les services les plus réservés (barres), la répartition des
+ * revenus (anneau), ses clients par type (colonnes). Tout est calculé.
  */
 export function StatistiquesConsultant() {
   return (
@@ -40,7 +43,8 @@ function Contenu() {
   const [maintenant] = useState(() => new Date())
   const depuis = subDays(maintenant, Number(periode))
   const dans = (iso: string) => parseISO(iso) >= depuis
-  const vues = useCollection('evenements').filter((e) => e.type === 'vueConsultant' && e.etablissementId === moi?.id && dans(e.le)).length
+  const sesVues = useCollection('evenements').filter((e) => e.type === 'vueConsultant' && e.etablissementId === moi?.id && dans(e.le))
+  const vues = sesVues.length
   const services = useCollection('servicesConsultant').filter((s) => s.expertId === moi?.id)
   const demandes = useCollection('demandesConsultation').filter((d) => d.expertId === moi?.id && dans(d.le))
   const tousRdv = useCollection('rendezVous').filter((r) => r.expertId === moi?.id)
@@ -84,6 +88,8 @@ function Contenu() {
   for (const m of missions) clients.set(m.clientCompteId, m.clientType)
   for (const d of demandes) clients.set(d.clientCompteId, d.clientType)
   for (const i of inscriptions) clients.set(i.compteId, i.clientType)
+  // La courbe des vues de sa page : par jour, par semaine au-delà de 30 jours.
+  const courbe = points(periode, (jour) => sesVues.filter((e) => jourISO(parseISO(e.le)) === jour).length, jourISO(maintenant)).map((p) => ({ date: p.semaine ? t('semaineDu', { date: formaterDate(p.date, 'jourMois') }) : formaterDate(p.date, 'jourMois'), vues: p.valeur }))
   const parType = TYPES_CLIENT.map((type) => ({ nom: tc(`consultation.typesClient.${type}`), valeur: [...clients.values()].filter((x) => x === type).length })).filter((l) => l.valeur > 0)
   return (
     <div className="flex flex-col gap-2">
@@ -101,11 +107,14 @@ function Contenu() {
       <CartePro titre={t('chiffres')} titreMasque>
         <BandeauChiffres colonnes={4} colonnesMobile={2} chiffres={chiffres} />
       </CartePro>
+      <CartePro titre={t('courbe')} action={<span className="text-xs text-muted-foreground">{t(Number(periode) > 30 ? 'parSemaine' : 'parJour')}</span>}>
+        {vues === 0 ? <p className="py-2 text-sm text-muted-foreground">{t('aucuneVue')}</p> : <CourbeVisites points={courbe} enteteDate={t(Number(periode) > 30 ? 'semaine' : 'jour')} />}
+      </CartePro>
       <div className="grid gap-2 lg:grid-cols-2">
         <BarresHorizontales id="stat-services" titre={t('plusReserves')} lignes={plusReserves.length ? plusReserves : [{ nom: t('aucuneReservation'), valeur: 0, note: '—' }]} unite={t('reservations')} />
-        <BarresHorizontales id="stat-revenus" titre={t('repartition')} lignes={repartition} total={repartition.reduce((n, l) => n + l.valeur, 0) || undefined} unite="FCFA" />
+        <BarresHorizontales id="stat-revenus" forme="anneau" titre={t('repartition')} lignes={repartition} unite="FCFA" />
       </div>
-      <BarresHorizontales id="stat-clients" titre={t('clients')} lignes={parType.length ? parType : [{ nom: t('aucunClient'), valeur: 0, note: '—' }]} total={clients.size || undefined} unite={t('clientsUnite')} />
+      <BarresHorizontales id="stat-clients" forme="colonnes" titre={t('clients')} lignes={parType} />
     </div>
   )
 }
