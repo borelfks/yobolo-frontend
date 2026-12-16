@@ -725,7 +725,6 @@
     "complet": "Full",
     "restantes_one": "{{count}} place left",
     "restantes_other": "{{count}} places left",
-    "inscritsSur": "{{n}} places taken out of {{places}}",
     "inscrit": "Registered",
     "sInscrire": "Register",
     "sInscrireProchaine": "Register for the next session",
@@ -791,7 +790,9 @@
     "horairesJour": "{{debut}} – {{fin}}",
     "horairesChaqueJour": "{{debut}} – {{fin}}, each day",
     "duAu_one": "From {{du}} to {{au}}",
-    "duAu_other": "From {{du}} to {{au}} ({{count}} days)"
+    "duAu_other": "From {{du}} to {{au}} ({{count}} days)",
+    "inscritsSur_one": "{{n}} place taken out of {{places}}",
+    "inscritsSur_other": "{{n}} places taken out of {{places}}"
   },
   "mesFormations": {
     "titre": "My training",
@@ -824,6 +825,7 @@
       "aVenir": "No upcoming training.",
       "passees": "No past training.",
       "toutes": "No training."
-    }
+    },
+    "suivies": "Courses I attend"
   }
 }

@@ -20,7 +20,7 @@ export function usePlacesTexte() {
 export function useInscritsTexte() {
   const { t } = useTranslation('consultation', { keyPrefix: 'formation' })
   const inscriptions = useCollection('inscriptionsFormation')
-  return (s: SessionFormation) => t('inscritsSur', { n: num(placesPrises(s, inscriptions)), places: num(s.places) })
+  return (s: SessionFormation) => t('inscritsSur', { count: placesPrises(s, inscriptions), n: num(placesPrises(s, inscriptions)), places: num(s.places) })
 }
 
 /**

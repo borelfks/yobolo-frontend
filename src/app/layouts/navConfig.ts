@@ -80,6 +80,8 @@ export const consultantNav: ProNavItem[] = [
   { labelKey: 'consultant.nav.profil', to: ROUTES.espaceConsultant.profil(), icon: UserRound },
   // Plus de sous-rubriques « Consultations », « Séminaires & Conférences » (doublons des filtres de la page, 2026-12-15).
   { labelKey: 'consultant.nav.services', to: ROUTES.espaceConsultant.services, icon: MessagesSquare },
+  // Les sessions qu'il donne (inscrits, rejoindre le jour prévu, revenus) et les formations qu'il suit (demande du 2026-12-16).
+  { labelKey: 'consultant.nav.sessions', to: ROUTES.espaceConsultant.sessions(), icon: GraduationCap },
   { labelKey: 'consultant.nav.agenda', to: ROUTES.espaceConsultant.agenda(), icon: CalendarDays },
   { labelKey: 'consultant.nav.salle', to: ROUTES.espaceConsultant.salle, icon: Video },
   { labelKey: 'consultant.nav.demandes', to: ROUTES.espaceConsultant.demandes, icon: Inbox },

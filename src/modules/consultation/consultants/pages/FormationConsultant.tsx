@@ -19,7 +19,7 @@ import { Encadre } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import type { SessionFormation } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { etatSession, fermetureDe, mesFormationsDe, participeA } from '@/shared/utils/formations'
+import { etatSession, fermetureDe, mesFormationsDe, suit } from '@/shared/utils/formations'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -56,11 +56,13 @@ function Page() {
   // La formation d'un consultant visible (ou la sienne, en aperçu), en ligne et pas masquée par YIBOLO.
   if (!service || !c || !c.services.some((s) => s.id === service.id)) return <MessagePage type="404" />
   const apercu = account?.consultantId === c.id
-  // On s'inscrit depuis son espace personnel, une école ou une entreprise (comme « Demander ») ; pas depuis un espace consultant.
-  const client = !apercu && account?.role !== 'consultant'
+  // On s'inscrit depuis son espace personnel, une école, une entreprise ou un espace consultant (un consultant suit aussi des formations) ; pas à la sienne.
+  const client = !apercu
+  // « Pour votre équipe » se demande comme une consultation : pas depuis un espace consultant.
+  const equipe = client && account?.role !== 'consultant'
   const aVenir = sessions.filter((s) => etatSession(s, maintenant) === 'aVenir').toSorted((a, b) => a.quand.localeCompare(b.quand))
   // Inscrit à la session : il l'a payée ou il y participe.
-  const mienne = (s: SessionFormation) => inscriptions.find((i) => i.sessionId === s.id && participeA(i, account?.id))
+  const mienne = (s: SessionFormation) => inscriptions.find((i) => i.sessionId === s.id && suit(i, account ?? undefined))
   const prochaine = aVenir.find((s) => !mienne(s) && !fermetureDe(s, inscriptions))
   const action = (s: SessionFormation) => {
     if (!client) return undefined
@@ -122,7 +124,7 @@ function Page() {
                 </span>
               )}
             </Carte>
-            {client && (
+            {equipe && (
               <Carte className="gap-2 p-4">
                 <TitreCarte niveau={3}>
                   <UsersRound className="size-5 text-primary" aria-hidden /> {t('equipe.titre')}

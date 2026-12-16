@@ -16,7 +16,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { Compte, InscriptionFormation, ServiceConsultant, SessionFormation } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { etatSession, mesFormationsDe, participeA, peutRejoindreSession, recuFormationDe, rejoindreFormation } from '@/shared/utils/formations'
+import { comptesQuiSuivent, etatSession, mesFormationsDe, peutRejoindreSession, recuFormationDe, rejoindreFormation, suit } from '@/shared/utils/formations'
 import { fcfa } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -48,7 +48,7 @@ export function ListeFormations({ compte }: { compte: Compte }) {
   const avis = useCollection('avisConsultants')
   // Ses inscriptions : celles qu'il a payées, et celles où quelqu'un l'a inscrit comme participant.
   const lignes = useCollection('inscriptionsFormation')
-    .filter((i) => participeA(i, compte.id))
+    .filter((i) => suit(i, compte))
     .flatMap((i) => {
       const s = sessions.find((x) => x.id === i.sessionId)
       const service = services.find((x) => x.id === i.serviceId)
@@ -78,9 +78,11 @@ export function ListeFormations({ compte }: { compte: Compte }) {
       />
     )
 
-  const payeur = (i: InscriptionFormation) => i.compteId === compte.id
-  const participant = (i: InscriptionFormation) => (i.participants ?? []).some((p) => p.compteId === compte.id)
-  const aDonneAvis = (i: InscriptionFormation) => avis.some((a) => a.inscriptionId === i.id && a.compteId === compte.id)
+  // Un espace consultant suit aussi les formations de la personne qui le possède : celles qu'elle a payées ont leur reçu.
+  const ids = comptesQuiSuivent(compte)
+  const payeur = (i: InscriptionFormation) => ids.includes(i.compteId)
+  const participant = (i: InscriptionFormation) => (i.participants ?? []).some((p) => ids.includes(p.compteId))
+  const aDonneAvis = (i: InscriptionFormation) => avis.some((a) => a.inscriptionId === i.id && !!a.compteId && ids.includes(a.compteId))
   const actions = (l: Ligne, groupe: Groupe) => {
     const { i, s, service } = l
     return (
@@ -133,7 +135,7 @@ export function ListeFormations({ compte }: { compte: Compte }) {
                 sous={x ? [x.nom, x.titre].filter(Boolean).join(' · ') : undefined}
                 details={
                   payeur(l.i)
-                    ? [datesDe(l.s), lieu(l.s), t('places', { count: l.i.places || 1 }), l.i.montant > 0 ? fcfa(l.i.montant) : t('gratuit'), t('pour', { noms: (l.i.participants ?? []).map((p) => (p.compteId === compte.id ? t('vous') : p.nom)).join(', ') })].join(' · ')
+                    ? [datesDe(l.s), lieu(l.s), t('places', { count: l.i.places || 1 }), l.i.montant > 0 ? fcfa(l.i.montant) : t('gratuit'), t('pour', { noms: (l.i.participants ?? []).map((p) => (ids.includes(p.compteId) ? t('vous') : p.nom)).join(', ') })].join(' · ')
                     : [datesDe(l.s), lieu(l.s), t('inscritPar', { nom: l.i.nom })].join(' · ')
                 }
                 actions={actions(l, groupeDe(l))}
@@ -162,7 +164,8 @@ export function SalleFormationClient({ compte, sessionId }: { compte: Compte; se
   const s = useCollection('sessionsFormation').find((x) => x.id === sessionId)
   const service = useCollection('servicesConsultant').find((x) => x.id === s?.serviceId)
   // Seuls les participants (les personnes inscrites) entrent dans la salle.
-  const inscrit = useCollection('inscriptionsFormation').some((i) => i.sessionId === sessionId && (i.participants ?? []).some((p) => p.compteId === compte.id))
+  const ids = comptesQuiSuivent(compte)
+  const inscrit = useCollection('inscriptionsFormation').some((i) => i.sessionId === sessionId && (i.participants ?? []).some((p) => ids.includes(p.compteId)))
   const [maintenant] = useState(() => new Date())
   if (!s || !service || !inscrit || !peutRejoindreSession(s, maintenant)) return <MessagePage type="404" />
   return <SalleSession s={s} service={service} moi={compte} estConsultant={false} onQuitter={() => void navigate({ href: mesFormationsDe(compte) })} />
@@ -171,6 +174,8 @@ export function SalleFormationClient({ compte, sessionId }: { compte: Compte; se
 /** Le reçu d'une place payée, dans « Mes formations » : « Retour » y ramène. */
 export function RecuFormation({ compte, paiementId }: { compte: Compte; paiementId: string }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mesFormations' })
-  const p = useCollection('paiementsConsultation').find((x) => x.id === paiementId && x.clientCompteId === compte.id && !!x.inscriptionId)
-  return p ? <DocumentPaiement p={p} retour={mesFormationsDe(compte)} libelleRetour={t('titre')} /> : <MessagePage type="404" />
+  const ids = comptesQuiSuivent(compte)
+  const p = useCollection('paiementsConsultation').find((x) => x.id === paiementId && ids.includes(x.clientCompteId) && !!x.inscriptionId)
+  // Un espace consultant les retrouve dans « Sessions de formation › Formations suivies ».
+  return p ? <DocumentPaiement p={p} retour={mesFormationsDe(compte)} libelleRetour={compte.role === 'consultant' ? t('suivies') : t('titre')} /> : <MessagePage type="404" />
 }

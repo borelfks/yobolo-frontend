@@ -1108,17 +1108,19 @@
       "remplissage": "{{pct}}% of places",
       "passees": "Finished sessions",
       "revenus": "Training revenue",
-      "revenusDetail": "net, after YIBOLO’s 10%"
+      "revenusDetail": "net, after YIBOLO’s 10%",
+      "aujourdhui": "Today",
+      "revenusTous": "Training revenue",
+      "ceMois": "including {{montant}} this month"
     },
     "vide": "No session yet",
     "videTexte": "Publish a date, online or at a venue, with its places and the price per place: clients will be able to register.",
     "groupes": {
       "aVenir": "Upcoming ({{count}})",
-      "passees": "Finished ({{count}})"
+      "passees": "Finished ({{count}})",
+      "aujourdhui": "Today ({{count}})"
     },
     "rejoindre": "Join the session",
-    "inscrits_one": "{{count}} place taken",
-    "inscrits_other": "{{count}} places taken",
     "aucunInscrit": "Nobody has registered for this session yet.",
     "listeInscrits": "Registered participants",
     "inscritLe": "registered {{quand}}",
@@ -1161,6 +1163,51 @@
     "places_one": "{{count}} place",
     "places_other": "{{count}} places",
     "participants": "Participants: {{noms}}",
-    "gratuit": "Free"
+    "gratuit": "Free",
+    "rubrique": {
+      "titre": "Training sessions",
+      "sousTitre": "Your sessions, who registered, and what your training courses earn. On the day, join an online session from here.",
+      "sousTitreSuivies": "Other consultants’ training courses you are registered for: join them on the day.",
+      "onglets": {
+        "mes": "My sessions",
+        "suivies": "Courses I attend"
+      },
+      "trouver": "Find a training course",
+      "filtreFormation": "Training course",
+      "toutes": "All training courses",
+      "revenusParFormation": "By training course",
+      "vendues_one": "{{count}} place sold",
+      "vendues_other": "{{count}} places sold",
+      "aucuneFormation": "You have no training course yet",
+      "aucuneFormationTexte": "Create a training course with its sessions: clients register and you follow them here.",
+      "creer": "Create a training course",
+      "revenus": "Training revenue",
+      "voirRevenus": "See Revenue & Payments",
+      "liste": "Your sessions",
+      "filtreVue": "Sessions to show",
+      "vues": {
+        "aVenir": "Upcoming ({{count}})",
+        "passees": "Finished ({{count}})",
+        "toutes": "All ({{count}})"
+      },
+      "videVue": {
+        "aVenir": "No upcoming session: publish one.",
+        "passees": "No finished session.",
+        "toutes": "No session."
+      },
+      "unite": "sessions",
+      "actionsSession": "More session actions",
+      "aujourdhuiTexte": "Join an online session from here, until it ends."
+    },
+    "voirInscrits_one": "Participants ({{count}})",
+    "voirInscrits_other": "Participants ({{count}})",
+    "masquerInscrits": "Hide participants",
+    "confirmerFermer": {
+      "titre": "Close registration?",
+      "texte": "Nobody else will be able to register for this “{{titre}}” session. The {{places}} places already taken remain. You can reopen registration.",
+      "garder": "Keep open"
+    },
+    "voirInscritsPlaces_one": "See who registered ({{count}} place)",
+    "voirInscritsPlaces_other": "See who registered ({{count}} places)"
   }
 }

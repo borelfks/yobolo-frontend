@@ -1108,17 +1108,19 @@
       "remplissage": "{{pct}} % des places",
       "passees": "Sessions terminées",
       "revenus": "Revenus de la formation",
-      "revenusDetail": "net, après les 10 % de YIBOLO"
+      "revenusDetail": "net, après les 10 % de YIBOLO",
+      "aujourdhui": "Aujourd’hui",
+      "revenusTous": "Revenus des formations",
+      "ceMois": "dont {{montant}} ce mois-ci"
     },
     "vide": "Aucune session pour le moment",
     "videTexte": "Publiez une date, en ligne ou dans un lieu, avec ses places et le prix d’une place : les clients pourront s’y inscrire.",
     "groupes": {
       "aVenir": "À venir ({{count}})",
-      "passees": "Terminées ({{count}})"
+      "passees": "Terminées ({{count}})",
+      "aujourdhui": "Aujourd’hui ({{count}})"
     },
     "rejoindre": "Rejoindre la session",
-    "inscrits_one": "{{count}} place prise",
-    "inscrits_other": "{{count}} places prises",
     "aucunInscrit": "Personne n’est encore inscrit à cette session.",
     "listeInscrits": "Les inscrits",
     "inscritLe": "inscrit {{quand}}",
@@ -1161,6 +1163,51 @@
     "places_one": "{{count}} place",
     "places_other": "{{count}} places",
     "participants": "Participants : {{noms}}",
-    "gratuit": "Gratuit"
+    "gratuit": "Gratuit",
+    "rubrique": {
+      "titre": "Sessions de formation",
+      "sousTitre": "Vos sessions, leurs inscrits, et ce que vos formations vous rapportent. Le jour prévu, rejoignez une session en ligne d’ici.",
+      "sousTitreSuivies": "Les formations d’autres consultants où vous êtes inscrit(e) : rejoignez-les le jour prévu.",
+      "onglets": {
+        "mes": "Mes sessions",
+        "suivies": "Formations suivies"
+      },
+      "trouver": "Trouver une formation",
+      "filtreFormation": "Formation",
+      "toutes": "Toutes les formations",
+      "revenusParFormation": "Par formation",
+      "vendues_one": "{{count}} place vendue",
+      "vendues_other": "{{count}} places vendues",
+      "aucuneFormation": "Vous n’avez pas encore de formation",
+      "aucuneFormationTexte": "Créez une formation avec ses sessions : les clients s’y inscrivent et vous les suivez ici.",
+      "creer": "Créer une formation",
+      "revenus": "Revenus des formations",
+      "voirRevenus": "Voir Revenus & Paiements",
+      "liste": "Vos sessions",
+      "filtreVue": "Sessions à afficher",
+      "vues": {
+        "aVenir": "À venir ({{count}})",
+        "passees": "Terminées ({{count}})",
+        "toutes": "Toutes ({{count}})"
+      },
+      "videVue": {
+        "aVenir": "Aucune session à venir : publiez-en une.",
+        "passees": "Aucune session terminée.",
+        "toutes": "Aucune session."
+      },
+      "unite": "sessions",
+      "actionsSession": "Plus d’actions sur la session",
+      "aujourdhuiTexte": "Une session en ligne se rejoint d’ici, jusqu’à sa fin."
+    },
+    "voirInscrits_one": "Inscrits ({{count}})",
+    "voirInscrits_other": "Inscrits ({{count}})",
+    "masquerInscrits": "Masquer les inscrits",
+    "confirmerFermer": {
+      "titre": "Fermer les inscriptions ?",
+      "texte": "Plus personne ne pourra s’inscrire à cette session de « {{titre}} ». Les {{places}} places déjà prises restent. Vous pourrez rouvrir les inscriptions.",
+      "garder": "Garder ouvertes"
+    },
+    "voirInscritsPlaces_one": "Voir l’inscrit ({{count}} place)",
+    "voirInscritsPlaces_other": "Voir les inscrits ({{count}} places)"
   }
 }

@@ -175,8 +175,18 @@ export const ROUTES = {
     /** Créer un service : une consultation, une formation (`formation`) ou un pack (`pack`). */
     nouveauService: (type?: 'formation' | 'pack') => (type ? `/pro/consultant/services/nouveau?type=${type}` : '/pro/consultant/services/nouveau'),
     modifierService: (id: string) => `/pro/consultant/services/${encodeURIComponent(id)}/modifier`,
-    /** Les sessions d'une formation : les publier, voir les inscrits, annuler ; `rejoindre` ouvre la session en ligne. */
-    sessions: (service: string, rejoindre?: string) => `/pro/consultant/services/${encodeURIComponent(service)}/sessions${rejoindre ? `?rejoindre=${encodeURIComponent(rejoindre)}` : ''}`,
+    /**
+     * « Sessions de formation » : celles qu'il donne (toutes, ou celles d'une formation : `service`), leurs
+     * inscrits, ce qu'elles rapportent ; `rejoindre` ouvre la session en ligne.
+     */
+    sessions: (service?: string, rejoindre?: string) => {
+      const q = new URLSearchParams()
+      if (service) q.set('formation', service)
+      if (rejoindre) q.set('rejoindre', rejoindre)
+      return `/pro/consultant/sessions${q.size ? `?${q}` : ''}`
+    },
+    /** « Sessions de formation › Formations suivies » : celles où il est inscrit, comme participant. */
+    formationsSuivies: '/pro/consultant/sessions/suivies',
     /** Mes disponibilités : dans « Agenda & Rendez-vous » (images du client). */
     disponibilites: '/pro/consultant/agenda/disponibilites',
     /** « Demandes de prestations » : tout ce que les clients demandent, avec ce qui en sort (rendez-vous, missions, devis). */
@@ -289,7 +299,9 @@ export const ROUTE_PATTERNS = {
     services: 'services',
     nouveauService: 'services/nouveau',
     modifierService: 'services/$id/modifier',
-    sessions: 'services/$id/sessions',
+    sessions: 'sessions/{-$onglet}',
+    /** L'ancienne adresse des sessions d'une formation : la même page, filtrée sur la formation. */
+    sessionsFormation: 'services/$id/sessions',
     disponibilites: 'agenda/disponibilites',
     demandes: 'demandes',
     demande: 'demandes/$id',

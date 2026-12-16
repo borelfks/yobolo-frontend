@@ -725,7 +725,6 @@
     "complet": "Complet",
     "restantes_one": "{{count}} place restante",
     "restantes_other": "{{count}} places restantes",
-    "inscritsSur": "{{n}} places prises sur {{places}}",
     "inscrit": "Inscrit(e)",
     "sInscrire": "S’inscrire",
     "sInscrireProchaine": "S’inscrire à la prochaine session",
@@ -791,7 +790,9 @@
     "horairesJour": "{{debut}} – {{fin}}",
     "horairesChaqueJour": "{{debut}} – {{fin}}, chaque jour",
     "duAu_one": "Du {{du}} au {{au}}",
-    "duAu_other": "Du {{du}} au {{au}} ({{count}} jours)"
+    "duAu_other": "Du {{du}} au {{au}} ({{count}} jours)",
+    "inscritsSur_one": "{{n}} place prise sur {{places}}",
+    "inscritsSur_other": "{{n}} places prises sur {{places}}"
   },
   "mesFormations": {
     "titre": "Mes formations",
@@ -824,6 +825,7 @@
       "aVenir": "Aucune formation à venir.",
       "passees": "Aucune formation passée.",
       "toutes": "Aucune formation."
-    }
+    },
+    "suivies": "Formations suivies"
   }
 }

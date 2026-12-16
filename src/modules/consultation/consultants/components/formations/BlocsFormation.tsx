@@ -15,6 +15,7 @@ import { Button } from '@/shared/shadcn/button'
 import { AccueilSalle, AppelSalle, Conversation } from '@/shared/blocs/Salle'
 import type { Compte, MoyenPaiement, ParticipantFormation, ServiceConsultant, SessionFormation } from '@/shared/types'
 import { Fenetre } from '@/shared/blocs/Fenetre'
+import { cn } from '@/shared/utils/cn'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
 import { dejaInscrit, etatSession, fermetureDe, inscrire, MOYENS_MOBILE, placesPrises, placesRestantes } from '@/shared/utils/formations'
@@ -54,27 +55,36 @@ export function VignetteDate({ quand }: { quand: string }) {
 
 /**
  * Une session dans une liste : son jour en grand, son état, ses faits ;
- * `action` à droite (« S’inscrire », « Voir les inscrits »…).
+ * `action` à droite (« S’inscrire », « Voir les inscrits »…). `compacte` :
+ * les faits sur une ligne (« Sessions de formation » du consultant, où la
+ * liste peut être longue).
  */
-export function LigneSession({ s, places, action, enTete }: { s: SessionFormation; places?: string; action?: ReactNode; /** Au-dessus des faits (le titre de la formation dans « Mes formations »). */ enTete?: ReactNode }) {
+export function LigneSession({ s, places, action, enTete, compacte = false }: { s: SessionFormation; places?: string; action?: ReactNode; /** Au-dessus des faits (le titre de la formation dans « Mes formations »). */ enTete?: ReactNode; compacte?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'formation' })
+  const { ligne } = useDatesSession()
   const [maintenant] = useState(() => new Date())
   const inscriptions = useCollection('inscriptionsFormation')
   const etat = etatSession(s, maintenant)
   const fermeture = etat === 'aVenir' ? fermetureDe(s, inscriptions) : undefined
   return (
-    <article className="flex flex-col gap-3 border-t border-border py-4 first-of-type:border-t-0 sm:flex-row sm:items-start">
-      <span aria-hidden className="flex w-16 shrink-0 flex-col items-center rounded-lg bg-primary-wash py-2 text-primary">
-        <b className="text-titre-sm leading-none font-extrabold">{formaterDate(s.quand, 'jourMois').split(' ')[0]}</b>
+    <article className={cn('flex flex-col border-t border-border first-of-type:border-t-0 sm:flex-row sm:items-start', compacte ? 'gap-2.5 py-3' : 'gap-3 py-4')}>
+      <span aria-hidden className={cn('flex shrink-0 flex-col items-center rounded-lg bg-primary-wash text-primary', compacte ? 'w-14 py-1.5' : 'w-16 py-2')}>
+        <b className={cn('leading-none font-extrabold', compacte ? 'text-xl' : 'text-titre-sm')}>{formaterDate(s.quand, 'jourMois').split(' ')[0]}</b>
         <span className="text-xs font-bold uppercase">{formaterDate(s.quand, 'jourMois').split(' ').slice(1).join(' ')}</span>
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-2.5">
         <span className="flex flex-wrap items-center gap-2">
-          <BadgeSession etat={etat} />
+          {!(compacte && etat === 'aVenir') && <BadgeSession etat={etat} />}
           {fermeture && <Badge variant={fermeture === 'complet' ? 'amber' : 'gray'}>{t(fermeture === 'complet' ? 'complet' : 'fermee')}</Badge>}
           {enTete}
         </span>
-        <FaitsSession s={s} places={places} />
+        {compacte ? (
+          <p className="text-meta [overflow-wrap:anywhere] text-muted-foreground">
+            {[ligne(s), s.mode === 'enLigne' ? t('enLigne') : s.adresse || t('presentiel'), s.prix > 0 ? fcfa(s.prix) : t('gratuit'), places].filter(Boolean).join(' · ')}
+          </p>
+        ) : (
+          <FaitsSession s={s} places={places} />
+        )}
       </div>
       {action && <div className="flex shrink-0 flex-wrap gap-2 sm:flex-col sm:items-stretch">{action}</div>}
     </article>
@@ -95,8 +105,9 @@ export function FenetreInscription({ s, service, ouverte, onFermer, onInscrit }:
   const inscriptions = useCollection('inscriptionsFormation')
   const comptes = useCollection('comptes')
   const restantes = placesRestantes(s, inscriptions)
-  // Une personne vient elle-même (elle peut se retirer de la liste pour n'inscrire que d'autres personnes).
-  const [participants, setParticipants] = useState<ParticipantFormation[]>(() => (account?.role === 'utilisateur' && !dejaInscrit(s, inscriptions, account.id) ? [{ compteId: account.id, nom: account.name }] : []))
+  // Une personne vient elle-même (elle peut se retirer de la liste pour n'inscrire que d'autres personnes) ; depuis un espace consultant, la personne qui le possède.
+  const moiParticipant = account?.role === 'utilisateur' ? account.id : account?.role === 'consultant' ? account.proprietaireId : undefined
+  const [participants, setParticipants] = useState<ParticipantFormation[]>(() => (account && moiParticipant && !dejaInscrit(s, inscriptions, moiParticipant) ? [{ compteId: moiParticipant, nom: account.name }] : []))
   const [numero, setNumero] = useState('')
   const [erreur, setErreur] = useState('')
   const [envoi, setEnvoi] = useState(false)

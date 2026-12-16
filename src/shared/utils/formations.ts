@@ -47,6 +47,14 @@ export const MOYENS_MOBILE: readonly MoyenPaiement[] = ['mtn', 'orange']
 
 /** Le compte a-t-il accès à cette inscription : il l'a payée, ou il y participe ? */
 export const participeA = (i: Pick<InscriptionFormation, 'compteId' | 'participants'>, compteId?: string) => !!compteId && (i.compteId === compteId || (i.participants ?? []).some((p) => p.compteId === compteId))
+/**
+ * Les comptes au nom desquels on suit des formations : le compte, et pour un
+ * espace consultant la personne qui le possède (inscrite par elle-même ou
+ * par un autre, c'est elle qui participe).
+ */
+export const comptesQuiSuivent = (c: Pick<Compte, 'id' | 'role' | 'proprietaireId'>) => (c.role === 'consultant' && c.proprietaireId ? [c.id, c.proprietaireId] : [c.id])
+/** Le compte suit-il cette inscription (il l'a payée, ou il y participe, lui ou la personne de son espace) ? */
+export const suit = (i: Pick<InscriptionFormation, 'compteId' | 'participants'>, c?: Pick<Compte, 'id' | 'role' | 'proprietaireId'>) => !!c && comptesQuiSuivent(c).some((id) => participeA(i, id))
 /** Est-il déjà inscrit à la session (comme participant) ? */
 export const dejaInscrit = (s: Pick<SessionFormation, 'id'>, inscriptions: InscriptionFormation[], compteId: string) => inscritsDe(s, inscriptions).some((i) => (i.participants ?? []).some((p) => p.compteId === compteId))
 
@@ -62,11 +70,15 @@ export const prochaineSession = (serviceId: string, sessions: SessionFormation[]
 export const peutRejoindreSession = (s: SessionFormation, maintenant: Date) => s.mode === 'enLigne' && maintenant >= startOfDay(parseISO(s.quand)) && finSession(s) > maintenant
 
 /** Où un client retrouve ses formations : une personne dans « Mes formations », une école ou une entreprise dans les Consultations de son espace. */
-export const mesFormationsDe = (c: Pick<Compte, 'role' | 'ecoleId'>) => (c.role === 'entreprise' || c.ecoleId ? mesConsultationsDe(c, 'formations') : ROUTES.mesFormations)
+export const mesFormationsDe = (c: Pick<Compte, 'role' | 'ecoleId'>) => (c.role === 'entreprise' || c.ecoleId ? mesConsultationsDe(c, 'formations') : c.role === 'consultant' ? ROUTES.espaceConsultant.formationsSuivies : ROUTES.mesFormations)
 /** Le reçu d'une place payée, ouvert depuis « Mes formations » (une école ou une entreprise : dans l'onglet « Formations » de ses Consultations). */
-export const recuFormationDe = (c: Pick<Compte, 'role' | 'ecoleId'>, paiement: string) => (c.role === 'entreprise' || c.ecoleId ? `${mesFormationsDe(c)}/${encodeURIComponent(paiement)}` : ROUTES.recuFormation(paiement))
+export const recuFormationDe = (c: Pick<Compte, 'role' | 'ecoleId'>, paiement: string) =>
+  c.role === 'entreprise' || c.ecoleId ? `${mesFormationsDe(c)}/${encodeURIComponent(paiement)}` : c.role === 'consultant' ? `${ROUTES.espaceConsultant.formationsSuivies}?recu=${encodeURIComponent(paiement)}` : ROUTES.recuFormation(paiement)
 /** Rejoindre une session en ligne depuis « Mes formations » (la salle s'ouvre dans la page). */
-export const rejoindreFormation = (c: Pick<Compte, 'role' | 'ecoleId'>, session: string) => `${mesFormationsDe(c)}?rejoindre=${encodeURIComponent(session)}`
+export const rejoindreFormation = (c: Pick<Compte, 'role' | 'ecoleId'>, session: string) => {
+  const base = mesFormationsDe(c)
+  return `${base}${base.includes('?') ? '&' : '?'}rejoindre=${encodeURIComponent(session)}`
+}
 
 /** Ce que le consultant saisit pour une session (début, fin, lieu, places, prix d’une place). */
 export type ChampsSession = Pick<SessionFormation, 'quand' | 'fin' | 'mode' | 'adresse' | 'places' | 'prix'>
@@ -137,7 +149,8 @@ export async function inscrire(s: SessionFormation, service: ServiceConsultant, 
   }
   const consultant = await compteDuConsultant(s.expertId)
   if (consultant) await prevenir(consultant.id, fr()('inscriptionTitre'), fr()('inscriptionTexte', { count: places, nom: client.name, titre: service.titre, quand: dateEtHeure(s.quand) }), ROUTES.espaceConsultant.sessions(service.id))
-  for (const p of participants.filter((x) => x.compteId !== client.id)) await notifier(p.compteId, { type: 'consultation', titre: fr()('participantTitre'), texte: fr()('participantTexte', { nom: client.name, titre: service.titre, quand: dateEtHeure(s.quand) }), vers: ROUTES.mesFormations })
+  // Chaque participant inscrit par un autre (pas soi-même, ni la personne d'un espace consultant qui s'inscrit).
+  for (const p of participants.filter((x) => !comptesQuiSuivent(client).includes(x.compteId))) await notifier(p.compteId, { type: 'consultation', titre: fr()('participantTitre'), texte: fr()('participantTexte', { nom: client.name, titre: service.titre, quand: dateEtHeure(s.quand) }), vers: ROUTES.mesFormations })
   return i
 }
 

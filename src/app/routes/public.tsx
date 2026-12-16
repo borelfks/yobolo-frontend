@@ -91,8 +91,8 @@ export const routesPubliques = cadre.addChildren([
   page(P.drivingSchool, AutoEcoleProfil, ['ecole']),
   page(P.school, EcoleProfil, ['ecole']),
   page(P.schoolType, TypeListing),
-  // La Consultation : une école ou une entreprise y cherche un consultant et le demande, en son nom.
-  page(ROUTES.consultation, Consultants, CLIENTS),
+  // La Consultation : une école ou une entreprise y cherche un consultant et le demande, en son nom ; un consultant y trouve les formations qu'il veut suivre (2026-12-16).
+  page(ROUTES.consultation, Consultants, TOUS),
   page(P.demander, Demander, CLIENTS),
   page(P.comparer, Comparer, CLIENTS),
   page(P.devisComparatif, DevisComparatif, CLIENTS),
