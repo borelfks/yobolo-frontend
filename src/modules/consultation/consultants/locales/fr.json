@@ -481,7 +481,7 @@
       "ensuite": "Ensuite",
       "etapes_one": "{{count}} étape, payée à son tour",
       "etapes_other": "{{count}} étapes, payées à leur tour",
-      "accord": "J’accepte la proposition : elle tient lieu de convention de mission entre le consultant et moi.",
+      "accord": "J’accepte la proposition et je signe la convention de consultation (signature électronique).",
       "bouton": "Accepter et payer {{montant}}",
       "fait": "Proposition acceptée : la mission commence."
     },
@@ -576,11 +576,36 @@
       "suivi": "Suivi",
       "messages": "Messages ({{count}})",
       "proposition": "La proposition",
-      "paiements": "Paiements"
+      "paiements": "Paiements",
+      "convention": "La convention"
     },
     "avancement": {
       "etapes": "Étapes payées : {{n}} sur {{total}}",
       "livrables": "Livrables validés : {{n}} sur {{total}}"
+    },
+    "convention": {
+      "titre": "Convention de consultation",
+      "ref": "Réf. {{ref}} · {{date}}",
+      "telecharger": "Télécharger (PDF)",
+      "parties": "1. Les parties",
+      "consultant": "Le consultant",
+      "client": "Le client",
+      "objet": "2. Objet de la mission",
+      "objectifs": "3. Objectifs",
+      "livrables": "4. Livrables",
+      "etapes": "5. Étapes et paiements",
+      "echeance": "échéance le {{date}}",
+      "total": "Montant total",
+      "conditions": "6. Conditions",
+      "condition1": "Chaque étape est payée par le client sur YIBOLO (Mobile Money), à son tour ; le consultant commence l’étape une fois payée.",
+      "condition2": "YIBOLO retient 10 % de chaque paiement sur la part du consultant.",
+      "condition3": "Le consultant dépose ses livrables sur YIBOLO ; le client les valide ou demande des ajustements. La mission est terminée quand tout est payé et validé, et que le client le confirme.",
+      "condition4": "Les échanges et les documents de la mission restent confidentiels entre les parties et sont gardés sur YIBOLO.",
+      "signatures": "7. Signatures électroniques",
+      "signatureConsultant": "Le consultant : {{nom}}",
+      "signatureClient": "Le client : {{nom}}",
+      "signee": "Signée électroniquement le {{date}}",
+      "attente": "En attente : il signe en acceptant la proposition"
     }
   },
   "devis": {

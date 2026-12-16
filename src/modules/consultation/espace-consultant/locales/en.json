@@ -782,7 +782,7 @@
   "proposition": {
     "titre": "Send a proposal",
     "titreVersion": "Send a new version",
-    "sousTitre": "For {{client}} · once accepted, it serves as the agreement.",
+    "sousTitre": "For {{client}} · by sending it, you sign the consulting agreement; the client signs it by accepting.",
     "fil": "Proposal",
     "modification": "What the client asks ({{points}}): “{{detail}}”",
     "etapes": {

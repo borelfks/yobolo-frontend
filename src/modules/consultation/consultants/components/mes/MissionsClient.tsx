@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Briefcase } from 'lucide-react'
 import { useCollection } from '@/data'
-import { AFaireMission, AvancementMission, EtapesMission, LivrablesMission, OngletsMission, PaiementsMission, PropositionMission, SectionMission, SuiviMission, type TacheMission } from '@/modules/consultation/consultants/components/mission/BlocsMission'
+import { AFaireMission, AvancementMission, EtapesMission, LivrablesMission, OngletsMission, ConventionMission, PaiementsMission, SectionMission, SuiviMission, type TacheMission } from '@/modules/consultation/consultants/components/mission/BlocsMission'
 import { BadgeMission } from '@/shared/blocs/BadgesConsultation'
 import { FenetreAccepterMission, FenetreConfirmerFin, FenetreExaminer, FenetreModifierMission, FenetrePayerEtape, FenetreRefuserMission } from '@/modules/consultation/consultants/components/mission/FenetresClient'
 import { Conversation } from '@/shared/blocs/Salle'
@@ -172,7 +172,7 @@ export function DetailMission({ m, compte }: { m: Mission; compte: Compte }) {
         messages={<Conversation fil={{ missionId: m.id }} ouvert={m.statut !== 'refusee' && m.statut !== 'terminee'} moi={compte} nomMoi={m.clientNom} />}
         proposition={
           <>
-            <PropositionMission m={m} />
+            <ConventionMission m={m} />
             {m.pieces.length > 0 && (
               <SectionMission titre={t('pieces')}>
                 <div>
@@ -185,6 +185,7 @@ export function DetailMission({ m, compte }: { m: Mission; compte: Compte }) {
           </>
         }
         paiements={avant ? undefined : <PaiementsMission m={m} />}
+        convention={!!m.accepteeLe}
       />
       {fenetre?.genre === 'accepter' && <FenetreAccepterMission m={m} onFermer={() => setFenetre(null)} />}
       {fenetre?.genre === 'modifier' && <FenetreModifierMission m={m} onFermer={() => setFenetre(null)} />}

@@ -481,7 +481,7 @@
       "ensuite": "Then",
       "etapes_one": "{{count}} stage, paid in turn",
       "etapes_other": "{{count}} stages, paid in turn",
-      "accord": "I accept the proposal: it serves as the assignment agreement between the consultant and me.",
+      "accord": "I accept the proposal and sign the consulting agreement (electronic signature).",
       "bouton": "Accept and pay {{montant}}",
       "fait": "Proposal accepted: the assignment starts."
     },
@@ -576,11 +576,36 @@
       "suivi": "Progress",
       "messages": "Messages ({{count}})",
       "proposition": "The proposal",
-      "paiements": "Payments"
+      "paiements": "Payments",
+      "convention": "The agreement"
     },
     "avancement": {
       "etapes": "Stages paid: {{n}} of {{total}}",
       "livrables": "Deliverables approved: {{n}} of {{total}}"
+    },
+    "convention": {
+      "titre": "Consulting agreement",
+      "ref": "Ref. {{ref}} · {{date}}",
+      "telecharger": "Download (PDF)",
+      "parties": "1. The parties",
+      "consultant": "The consultant",
+      "client": "The client",
+      "objet": "2. Purpose of the assignment",
+      "objectifs": "3. Objectives",
+      "livrables": "4. Deliverables",
+      "etapes": "5. Stages and payments",
+      "echeance": "due on {{date}}",
+      "total": "Total amount",
+      "conditions": "6. Terms",
+      "condition1": "Each stage is paid by the client on YIBOLO (Mobile Money), in turn; the consultant starts a stage once it is paid.",
+      "condition2": "YIBOLO keeps 10% of each payment from the consultant’s share.",
+      "condition3": "The consultant submits deliverables on YIBOLO; the client approves them or asks for changes. The assignment ends when everything is paid and approved, and the client confirms it.",
+      "condition4": "Messages and documents of the assignment remain confidential between the parties and are kept on YIBOLO.",
+      "signatures": "7. Electronic signatures",
+      "signatureConsultant": "The consultant: {{nom}}",
+      "signatureClient": "The client: {{nom}}",
+      "signee": "Signed electronically on {{date}}",
+      "attente": "Pending: they sign by accepting the proposal"
     }
   },
   "devis": {

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
 import { CalendarPlus, CircleCheck, Upload } from 'lucide-react'
 import { useCollection } from '@/data'
-import { AFaireMission, AvancementMission, EtapesMission, LivrablesMission, OngletsMission, PaiementsMission, PropositionMission, SectionMission, type TacheMission } from '@/modules/consultation/consultants/components/mission/BlocsMission'
+import { AFaireMission, AvancementMission, EtapesMission, LivrablesMission, OngletsMission, ConventionMission, PaiementsMission, SectionMission, type TacheMission } from '@/modules/consultation/consultants/components/mission/BlocsMission'
 import { BadgeMission } from '@/shared/blocs/BadgesConsultation'
 import { Conversation } from '@/shared/blocs/Salle'
 import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
@@ -145,7 +145,7 @@ function Detail({ m, moi }: { m: Mission; moi: Expert }) {
           messages={account && <Conversation fil={{ missionId: m.id }} ouvert={m.statut !== 'refusee' && m.statut !== 'terminee'} moi={account} nomMoi={moi.nom} />}
           proposition={
             <>
-              <PropositionMission m={m} />
+              <ConventionMission m={m} />
               {m.pieces.length > 0 && (
                 <div>
                   {m.pieces.map((p) => (
@@ -156,6 +156,7 @@ function Detail({ m, moi }: { m: Mission; moi: Expert }) {
             </>
           }
           paiements={avant ? undefined : <PaiementsMission m={m} consultant />}
+          convention={!!m.accepteeLe}
         />
       </CartePro>
       {fenetre === 'deposer' && <FenetreDeposer m={m} onFermer={() => setFenetre(null)} />}

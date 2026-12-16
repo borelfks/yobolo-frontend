@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Check, CircleCheck, FileText, Hourglass } from 'lucide-react'
+import { ArrowRight, Check, CircleCheck, Download, FileText, Hourglass } from 'lucide-react'
 import { useCollection } from '@/data'
 import { Badge } from '@/shared/shadcn/badge'
 import { Progress } from '@/shared/shadcn/progress'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/shadcn/tabs'
 import { Button } from '@/shared/shadcn/button'
 import { BarreEtapes } from '@/shared/blocs/Formulaire'
+import { MarqueYibolo } from '@/shared/blocs/Marque'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import type { EtapeMission, LivrableMission, Mission } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
@@ -46,32 +47,6 @@ export function SuiviMission({ m }: { m: Pick<Mission, 'statut'> }) {
     <div className="flex flex-col gap-2">
       <b className="text-sm text-foreground">{t('titre')}</b>
       <BarreEtapes nombre={5} courante={rang} noms={(['etude', 'proposition', 'validation', 'paiement', 'realisation'] as const).map((e) => t(e))} />
-    </div>
-  )
-}
-
-/** La proposition : le contexte, les objectifs, les livrables prévus. */
-export function PropositionMission({ m }: { m: Pick<Mission, 'contexte' | 'objectifs' | 'livrables'> }) {
-  const { t } = useTranslation('consultation', { keyPrefix: 'mission' })
-  const liste = (titre: string, items: string[]) =>
-    items.length > 0 && (
-      <div className="flex flex-col gap-1.5">
-        <b className="text-sm text-foreground">{titre}</b>
-        <ul className="flex flex-col gap-1">
-          {items.map((x) => (
-            <li key={x} className="flex items-start gap-1.5 text-sm break-words text-foreground-soft">
-              <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
-              {x}
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="text-sm whitespace-pre-line text-foreground [overflow-wrap:anywhere]">{m.contexte}</p>
-      {liste(t('objectifs'), m.objectifs)}
-      {liste(t('livrablesPrevus'), m.livrables)}
     </div>
   )
 }
@@ -188,7 +163,7 @@ export function AFaireMission({ taches }: { taches: TacheMission[] }) {
   if (taches.length === 0) return null
   const attente = taches.every((x) => x.attente)
   return (
-    <section aria-label={attente ? t('titreAttente') : t('titre')} className={cn('flex flex-col gap-1 rounded-lg border p-4', attente ? 'border-border bg-background' : 'border-primary/30 bg-primary-wash')}>
+    <section data-imprimer="non" aria-label={attente ? t('titreAttente') : t('titre')} className={cn('flex flex-col gap-1 rounded-lg border p-4', attente ? 'border-border bg-background' : 'border-primary/30 bg-primary-wash')}>
       <b className="text-xs font-extrabold tracking-wide text-muted-foreground uppercase">{attente ? t('titreAttente') : t('titre')}</b>
       <ul className="flex flex-col">
         {taches.map((x) => (
@@ -231,14 +206,14 @@ export function AvancementMission({ m }: { m: Pick<Mission, 'etapes' | 'livres' 
  * (étapes et livrables), Messages (avec leur nombre), La proposition,
  * Paiements. `depart` : l'onglet ouvert d'abord.
  */
-export function OngletsMission({ depart, suivi, messages, nbMessages, proposition, paiements }: { depart: 'suivi' | 'proposition'; suivi: ReactNode; messages: ReactNode; nbMessages: number; proposition: ReactNode; paiements?: ReactNode }) {
+export function OngletsMission({ depart, suivi, messages, nbMessages, proposition, paiements, convention = false }: { depart: 'suivi' | 'proposition'; suivi: ReactNode; messages: ReactNode; nbMessages: number; proposition: ReactNode; paiements?: ReactNode; /** Acceptée, la proposition est la convention signée. */ convention?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mission.onglets' })
   return (
     <Tabs defaultValue={depart} className="gap-4">
-      <TabsList>
+      <TabsList data-imprimer="non">
         <TabsTrigger value="suivi">{t('suivi')}</TabsTrigger>
         <TabsTrigger value="messages">{t('messages', { count: nbMessages })}</TabsTrigger>
-        <TabsTrigger value="proposition">{t('proposition')}</TabsTrigger>
+        <TabsTrigger value="proposition">{convention ? t('convention') : t('proposition')}</TabsTrigger>
         {paiements && <TabsTrigger value="paiements">{t('paiements')}</TabsTrigger>}
       </TabsList>
       <TabsContent value="suivi" className="flex flex-col gap-4">
@@ -250,5 +225,99 @@ export function OngletsMission({ depart, suivi, messages, nbMessages, propositio
       </TabsContent>
       {paiements && <TabsContent value="paiements">{paiements}</TabsContent>}
     </Tabs>
+  )
+}
+
+/**
+ * La convention de consultation (demande du 2026-12-16 : « convention, je ne la vois pas ») :
+ * un document tiré de la mission (les parties, l'objet, les objectifs, les livrables, les
+ * étapes et leurs paiements, les conditions) et ses deux signatures électroniques : le
+ * consultant signe en envoyant sa proposition, le client en l'acceptant. « Télécharger (PDF) »
+ * l'imprime.
+ */
+export function ConventionMission({ m }: { m: Mission }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'mission.convention' })
+  const { t: tc } = useTranslation()
+  const x = useCollection('experts').find((e) => e.id === m.expertId)
+  const signature = (qui: string, le?: string) => (
+    <div className={cn('flex flex-col gap-1 rounded-md border p-3', le ? 'border-success/40 bg-success-soft' : 'border-dashed border-border')}>
+      <b className="text-sm text-foreground">{qui}</b>
+      <span className={cn('flex items-center gap-1.5 text-meta', le ? 'font-semibold text-success' : 'text-muted-foreground')}>
+        {le ? <CircleCheck className="size-4" aria-hidden /> : <Hourglass className="size-4" aria-hidden />}
+        {le ? t('signee', { date: formaterDate(le, 'dateHeure') }) : t('attente')}
+      </span>
+    </div>
+  )
+  const article = (titre: string, contenu: ReactNode) => (
+    <section className="flex flex-col gap-1.5">
+      <h3 className="text-sm font-extrabold text-foreground">{titre}</h3>
+      {contenu}
+    </section>
+  )
+  const liste = (items: string[]) => (
+    <ul className="flex list-disc flex-col gap-0.5 pl-5 text-sm text-foreground-soft">
+      {items.map((i) => (
+        <li key={i} className="break-words">
+          {i}
+        </li>
+      ))}
+    </ul>
+  )
+  return (
+    <article className="flex flex-col gap-4 rounded-lg border border-border bg-card p-4 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
+        <MarqueYibolo />
+        <span className="flex flex-col sm:items-end sm:text-right">
+          <h2 className="text-titre-sm font-extrabold text-foreground">{t('titre')}</h2>
+          <span className="text-sm font-semibold text-muted-foreground">{t('ref', { ref: m.reference, date: formaterDate(m.le, 'abregee') })}</span>
+        </span>
+      </div>
+      <Button data-imprimer="non" variant="secondary" size="md" className="self-start" onClick={() => window.print()}>
+        <Download aria-hidden /> {t('telecharger')}
+      </Button>
+      {article(
+        t('parties'),
+        <div className="grid gap-2 sm:grid-cols-2">
+          <p className="text-sm text-foreground">
+            <span className="block text-xs text-muted-foreground">{t('consultant')}</span>
+            <b>{x?.nom}</b>
+            {x?.titre && <span className="block text-foreground-soft">{x.titre}</span>}
+          </p>
+          <p className="text-sm text-foreground">
+            <span className="block text-xs text-muted-foreground">{t('client')}</span>
+            <b>{m.clientNom}</b>
+            <span className="block text-foreground-soft">{tc(`consultation.typesClient.${m.clientType}`)}</span>
+          </p>
+        </div>,
+      )}
+      {article(t('objet'), <p className="text-sm whitespace-pre-line text-foreground [overflow-wrap:anywhere]"><b>{m.titre}</b>. {m.contexte}</p>)}
+      {m.objectifs.length > 0 && article(t('objectifs'), liste(m.objectifs))}
+      {m.livrables.length > 0 && article(t('livrables'), liste(m.livrables))}
+      {article(
+        t('etapes'),
+        <ol className="flex flex-col text-sm">
+          {m.etapes.map((e, i) => (
+            <li key={e.id} className="flex flex-wrap justify-between gap-2 border-t border-border py-2 first:border-t-0">
+              <span className="text-foreground">
+                {i + 1}. {e.titre} <span className="text-muted-foreground">· {t('echeance', { date: formaterDate(e.echeance, 'abregee') })}</span>
+              </span>
+              <b className="text-foreground">{fcfa(e.montant)}</b>
+            </li>
+          ))}
+          <li className="flex justify-between border-t-2 border-foreground pt-2">
+            <b>{t('total')}</b>
+            <b>{fcfa(totalMission(m))}</b>
+          </li>
+        </ol>,
+      )}
+      {article(t('conditions'), liste([t('condition1'), t('condition2'), t('condition3'), t('condition4')]))}
+      {article(
+        t('signatures'),
+        <div className="grid gap-2 sm:grid-cols-2">
+          {signature(t('signatureConsultant', { nom: x?.nom ?? '' }), m.le)}
+          {signature(t('signatureClient', { nom: m.clientNom }), m.accepteeLe)}
+        </div>,
+      )}
+    </article>
   )
 }

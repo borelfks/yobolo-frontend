@@ -782,7 +782,7 @@
   "proposition": {
     "titre": "Envoyer une proposition",
     "titreVersion": "Envoyer une nouvelle version",
-    "sousTitre": "Pour {{client}} · acceptée, elle tient lieu de convention.",
+    "sousTitre": "Pour {{client}} · en l’envoyant, vous signez la convention de consultation ; le client la signe en l’acceptant.",
     "fil": "Proposition",
     "modification": "Ce que le client demande ({{points}}) : « {{detail}} »",
     "etapes": {
