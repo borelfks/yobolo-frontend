@@ -935,20 +935,17 @@
     "ajouter": "Ajouter un numéro"
   },
   "salle": {
-    "micro": "Micro",
-    "camera": "Caméra",
     "microCoupe": "micro coupé",
     "cameraCoupee": "caméra coupée",
     "entrer": "Entrer dans la salle",
     "simule": "Appel simulé : l’appel vidéo arrivera avec la mise en ligne de YIBOLO. La conversation et les documents sont bien gardés.",
     "vous": "Vous",
-    "ecranPartage": "Écran de {{nom}}",
     "couperMicro": "Couper le micro",
     "activerMicro": "Activer le micro",
     "couperCamera": "Couper la caméra",
     "activerCamera": "Activer la caméra",
     "partagerEcran": "Partager l’écran",
-    "quitter": "Quitter",
+    "quitter": "Quitter l’appel",
     "conversation": "Conversation",
     "aucunMessage": "Aucun message pour l’instant.",
     "ecrire": "Écrire un message",
@@ -966,7 +963,12 @@
       "retour": "Retour à l’entretien",
       "terminer": "Terminer l’entretien",
       "termine": "Entretien terminé : écrivez votre compte rendu."
-    }
+    },
+    "cameraEteinte": "Votre caméra est coupée",
+    "enCours": "En cours · {{duree}}",
+    "arreterPartage": "Arrêter de présenter",
+    "fermerPanneau": "Fermer le panneau",
+    "vousPresentez": "Vous présentez votre écran"
   },
   "creneau": {
     "aucun": "Aucun créneau libre dans les 3 prochaines semaines.",

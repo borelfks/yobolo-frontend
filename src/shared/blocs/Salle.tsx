@@ -1,26 +1,27 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { FileText, Mic, MicOff, MonitorUp, PhoneOff, Send, Video, VideoOff } from 'lucide-react'
+import { CalendarClock, CircleCheck, FileText, Mic, MicOff, MonitorUp, PhoneOff, Send, Video, VideoOff, X, type LucideIcon } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 import { data, useCollection } from '@/data'
 import { BoutonFichier } from '@/shared/blocs/BlocsPro'
 import { Carte } from '@/shared/blocs/Fiche'
-import { Encadre } from '@/shared/blocs/Formulaire'
 import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 import { RangeePiece } from '@/shared/blocs/RangeePiece'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { Button } from '@/shared/shadcn/button'
-import { Switch } from '@/shared/shadcn/switch'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { Compte } from '@/shared/types'
+import { useEstMobile } from '@/shared/hooks/useEstMobile'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
 import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
 /*
- * Une salle en ligne, simulée en attendant LiveKit : la salle de consultation
+ * Une salle en ligne, simulée en attendant LiveKit, sur le modèle des
+ * applications de réunion (demande du 2026-12-16 : « comme Google Meet, en
+ * respectant l'app ») : la salle de consultation, la session de formation
  * (Consultation) et l'entretien d'embauche en ligne (Emploi) ; un seul code.
  * Textes : common, `salle`.
  */
@@ -28,20 +29,30 @@ import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 /** Une personne dans la salle : son nom, sa photo (ou sa silhouette). */
 export type PersonneSalle = { nom: string; photo?: string; civilite?: string; sousTitre?: string }
 
-/** Une personne dans la salle : sa photo (ou sa silhouette selon sa civilité) sur fond sombre, son nom, son micro coupé. */
-export function TuileSalle({ nom, photo, civilite, sousTitre, muet, grande }: PersonneSalle & { muet?: boolean; grande?: boolean }) {
+/**
+ * Une personne dans la salle (une vidéo, simulée) : sa photo (ou sa silhouette
+ * selon sa civilité) sur fond sombre, son nom en bas à gauche, le micro coupé
+ * en haut à droite. `remplir` : toute la place de son cadre (la personne en
+ * grand) ; sinon une vignette au format d'une vidéo.
+ */
+export function TuileSalle({ nom, photo, civilite, sousTitre, muet, grande, remplir, className }: PersonneSalle & { muet?: boolean; grande?: boolean; remplir?: boolean; className?: string }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   return (
-    <div className={cn('relative grid place-items-center overflow-hidden rounded-lg bg-foreground', grande ? 'min-h-[260px] sm:min-h-[380px]' : 'min-h-[120px] sm:min-h-[160px]')}>
-      <Avatar className={cn('shrink-0', grande ? 'size-28 text-titre' : 'size-16 text-xl')} title={nom}>
+    <div className={cn('relative grid place-items-center overflow-hidden rounded-xl bg-primary-foreground/10', remplir ? 'h-full min-h-0 w-full' : 'aspect-video w-full', className)}>
+      <Avatar className={cn('shrink-0 ring-4 ring-primary-foreground/10', grande ? 'size-20 text-titre sm:size-32' : 'size-12 text-base sm:size-16')} title={nom}>
         {photo && <AvatarImage src={photo} alt="" className="object-cover" />}
         <AvatarFallback>
           <ImageParDefaut civilite={civilite} />
         </AvatarFallback>
       </Avatar>
-      <span className="absolute bottom-2.5 left-2.5 flex max-w-[calc(100%-20px)] flex-col rounded-md bg-noir/70 px-2.5 py-1 text-primary-foreground">
-        <b className="truncate text-sm">{nom}</b>
-        {(sousTitre || muet) && <span className="truncate text-xs">{[sousTitre, muet && t('microCoupe')].filter(Boolean).join(' · ')}</span>}
+      {muet && (
+        <span role="img" aria-label={t('microCoupe')} className="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full bg-noir/60 text-primary-foreground">
+          <MicOff className="size-4" aria-hidden />
+        </span>
+      )}
+      <span className="absolute bottom-2.5 left-3 flex max-w-[calc(100%-24px)] flex-col text-primary-foreground [text-shadow:0_1px_2px_rgb(0_0_0/0.6)]">
+        <b className={cn('truncate', grande ? 'text-sm sm:text-base' : 'text-xs sm:text-sm')}>{nom}</b>
+        {sousTitre && <span className="truncate text-xs text-primary-foreground/80">{sousTitre}</span>}
       </span>
     </div>
   )
@@ -51,7 +62,7 @@ export function TuileSalle({ nom, photo, civilite, sousTitre, muet, grande }: Pe
 export type FilConversation = { rendezVousId: string } | { missionId: string } | { entretienId: string } | { sessionId: string }
 
 /** Une conversation et ses documents partagés, gardés avec leur fil. `ouvert` : on peut encore écrire. */
-export function Conversation({ fil, ouvert, moi, nomMoi }: { fil: FilConversation; ouvert: boolean; moi: Compte; nomMoi: string }) {
+export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false }: { fil: FilConversation; ouvert: boolean; moi: Compte; nomMoi: string; /** Dans le panneau de l'appel : la conversation prend toute la hauteur. */ remplir?: boolean }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const { t: tc } = useTranslation()
   const messages = useCollection('messagesConsultation')
@@ -76,8 +87,8 @@ export function Conversation({ fil, ouvert, moi, nomMoi }: { fil: FilConversatio
   }
   const pieces = messages.filter((m) => m.piece)
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <ol aria-label={t('conversation')} className="flex max-h-[360px] min-h-[160px] flex-1 flex-col gap-2 overflow-y-auto">
+    <div className={cn('flex min-h-0 flex-1 flex-col gap-3', remplir && 'h-full')}>
+      <ol aria-label={t('conversation')} className={cn('flex min-h-[160px] flex-1 flex-col gap-2 overflow-y-auto', !remplir && 'max-h-[360px]')}>
         {messages.length === 0 && <li className="text-sm text-muted-foreground">{t('aucunMessage')}</li>}
         {messages.map((m) => {
           const mien = m.auteurCompteId === moi.id
@@ -131,93 +142,197 @@ export type ReglagesSalle = { micro: boolean; camera: boolean; setMicro: (v: boo
 /** Où mène le retour (ou « Quitter ») : une autre page (`vers`), ou rester sur la page (`onClick`, l'entretien d'embauche). */
 export type RetourSalle = { vers: string; libelle: string } | { onClick: () => void; libelle: string }
 
+/** Un bouton rond de la salle (micro, caméra, écran, panneaux) : gris quand il est actif, rouge quand il est coupé, bleu quand il est allumé. */
+function BoutonRond({ libelle, etat, onClick, children, className }: { libelle: string; etat: 'normal' | 'coupe' | 'allume'; onClick: () => void; children: ReactNode; className?: string }) {
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      title={libelle}
+      aria-label={libelle}
+      aria-pressed={etat !== 'normal'}
+      onClick={onClick}
+      className={cn(
+        'size-11 shrink-0 rounded-full sm:size-12 [&_svg]:size-5',
+        etat === 'coupe' && 'bg-destructive text-primary-foreground hover:bg-destructive/90 hover:text-primary-foreground',
+        etat === 'allume' && 'bg-primary-soft text-primary hover:bg-primary-soft/90 hover:text-primary',
+        etat === 'normal' && 'bg-primary-foreground/15 text-primary-foreground hover:bg-primary-foreground/25 hover:text-primary-foreground',
+        className,
+      )}
+    >
+      {children}
+    </Button>
+  )
+}
+
 /**
- * L'accueil de la salle : le titre, avec qui, sa propre tuile, le micro et la
- * caméra, quand (`info`), « Entrer dans la salle » et le retour.
+ * L'accueil de la salle (avant d'entrer, comme les applications de réunion) :
+ * à gauche l'aperçu de sa vidéo avec le micro et la caméra en boutons ronds ;
+ * à droite le titre, avec qui, quand (`info`), « Entrer dans la salle » et le
+ * retour.
  */
 export function AccueilSalle({ titre, sousTitre, moi, reglages, info, onEntrer, retour }: { titre: string; sousTitre: string; moi: PersonneSalle; reglages: ReglagesSalle; info: ReactNode; onEntrer: () => void; retour: RetourSalle }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const { micro, camera, setMicro, setCamera } = reglages
   return (
-    <Carte className="mx-auto w-full max-w-[720px] gap-4 p-5">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-titre-sm font-extrabold text-foreground">{titre}</h1>
-        <p className="text-sm text-muted-foreground">{sousTitre}</p>
-      </div>
-      <TuileSalle nom={moi.nom} photo={moi.photo} civilite={moi.civilite} sousTitre={camera ? undefined : t('cameraCoupee')} muet={!micro} grande />
-      <div className="flex flex-wrap gap-5">
-        <label className="flex items-center gap-2 text-sm font-semibold">
-          <Switch checked={micro} onCheckedChange={setMicro} />
-          {t('micro')}
-        </label>
-        <label className="flex items-center gap-2 text-sm font-semibold">
-          <Switch checked={camera} onCheckedChange={setCamera} />
-          {t('camera')}
-        </label>
-      </div>
-      <Encadre ton="info">{info}</Encadre>
-      <div className="flex flex-wrap gap-2">
-        <Button onClick={onEntrer}>{t('entrer')}</Button>
-        {'vers' in retour ? (
-          <Button asChild variant="secondary">
-            <Lien to={retour.vers}>{retour.libelle}</Lien>
+    <Carte className="mx-auto w-full max-w-[1040px] p-4 sm:p-6">
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
+        <div className="relative overflow-hidden rounded-xl bg-foreground">
+          {camera ? (
+            <TuileSalle nom={moi.nom} photo={moi.photo} civilite={moi.civilite} muet={!micro} grande />
+          ) : (
+            <div className="grid aspect-video w-full place-items-center text-sm font-semibold text-primary-foreground">{t('cameraEteinte')}</div>
+          )}
+          <div className="absolute inset-x-0 bottom-3 flex justify-center gap-3">
+            <BoutonRond libelle={micro ? t('couperMicro') : t('activerMicro')} etat={micro ? 'normal' : 'coupe'} onClick={() => setMicro(!micro)}>
+              {micro ? <Mic /> : <MicOff />}
+            </BoutonRond>
+            <BoutonRond libelle={camera ? t('couperCamera') : t('activerCamera')} etat={camera ? 'normal' : 'coupe'} onClick={() => setCamera(!camera)}>
+              {camera ? <Video /> : <VideoOff />}
+            </BoutonRond>
+          </div>
+        </div>
+        <div className="flex flex-col items-center gap-4 text-center">
+          <div className="flex flex-col gap-1.5">
+            <h1 className="text-titre-sm font-extrabold text-foreground">{titre}</h1>
+            <p className="text-sm text-muted-foreground">{sousTitre}</p>
+          </div>
+          <p className="flex items-start gap-2 rounded-md bg-primary-wash px-3 py-2 text-left text-meta font-semibold text-foreground">
+            <CalendarClock className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+            <span>{info}</span>
+          </p>
+          <Button size="lg" className="w-full max-w-64" onClick={onEntrer}>
+            {t('entrer')}
           </Button>
-        ) : (
-          <Button variant="secondary" onClick={retour.onClick}>
-            {retour.libelle}
-          </Button>
-        )}
+          {'vers' in retour ? (
+            <Button asChild variant="link" size="sm">
+              <Lien to={retour.vers}>{retour.libelle}</Lien>
+            </Button>
+          ) : (
+            <Button variant="link" size="sm" onClick={retour.onClick}>
+              {retour.libelle}
+            </Button>
+          )}
+        </div>
       </div>
-      <p className="text-xs text-muted-foreground">{t('simule')}</p>
+      <p className="mt-5 border-t border-border pt-3 text-center text-xs text-muted-foreground">{t('simule')}</p>
     </Carte>
   )
 }
 
+/** Un panneau de l'appel, ouvert à droite (la conversation, les notes du consultant…). */
+export type PanneauSalle = { id: string; libelle: string; icone: LucideIcon; contenu: ReactNode }
+
+/** Une durée en « 03:12 » ou « 1:03:12 ». */
+const duree = (secondes: number) => {
+  const h = Math.floor(secondes / 3600)
+  const m = String(Math.floor((secondes % 3600) / 60)).padStart(2, '0')
+  const s = String(secondes % 60).padStart(2, '0')
+  return h ? `${h}:${m}:${s}` : `${m}:${s}`
+}
+
 /**
- * L'appel : la grande tuile de l'autre (ou l'écran partagé), sa propre tuile,
- * micro, caméra, partage d'écran, « Quitter », et l'action de fin (`terminer`,
- * pour qui mène la séance) ; à droite, `panneau` (conversation, notes).
+ * L'appel, en plein écran (comme les applications de réunion) : la personne
+ * en grand (ou l'écran partagé), sa propre vignette dans un coin, la durée de
+ * l'appel ; en bas, l'heure et le titre, les boutons ronds (micro, caméra,
+ * partage d'écran, raccrocher), les panneaux (conversation, notes) qui
+ * s'ouvrent à droite, et l'action de fin (`terminer`, pour qui mène la séance).
  */
-export function AppelSalle({ titre, quand, autre, moi, reglages, retour, terminer, panneau }: { titre: string; quand: string; autre: PersonneSalle; moi: PersonneSalle; reglages: ReglagesSalle; /** « Quitter » : une autre page, ou une action (rester sur la page). */ retour: string | (() => void); terminer?: { libelle: string; onClick: () => void }; panneau: ReactNode }) {
+export function AppelSalle({ titre, quand, autre, moi, reglages, retour, terminer, panneaux }: { titre: string; quand: string; autre: PersonneSalle; moi: PersonneSalle; reglages: ReglagesSalle; /** « Quitter » : une autre page, ou une action (rester sur la page). */ retour: string | (() => void); terminer?: { libelle: string; onClick: () => void }; panneaux: PanneauSalle[] }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const navigate = useNavigate()
+  const estMobile = useEstMobile()
   const [partage, setPartage] = useState(false)
+  // Sur ordinateur, la conversation est ouverte dès l'entrée ; sur téléphone, elle s'ouvre par son bouton.
+  const [ouvert, setOuvert] = useState<string | null>(() => (estMobile ? null : (panneaux[0]?.id ?? null)))
+  const [debut] = useState(() => Date.now())
+  const [maintenant, setMaintenant] = useState(() => Date.now())
+  useEffect(() => {
+    const minuteur = window.setInterval(() => setMaintenant(Date.now()), 1000)
+    return () => window.clearInterval(minuteur)
+  }, [])
   const { micro, camera, setMicro, setCamera } = reglages
-  const bascule = (actif: boolean, libelle: string, Icone: typeof Mic, IconeCoupee: typeof Mic, onClick: () => void) => (
-    <Button type="button" variant={actif ? 'secondary' : 'destructive-solid'} size="icon" aria-label={libelle} aria-pressed={!actif} onClick={onClick}>
-      {actif ? <Icone /> : <IconeCoupee />}
-    </Button>
-  )
+  const panneau = panneaux.find((p) => p.id === ouvert)
+  const quitter = () => (typeof retour === 'string' ? void navigate({ href: retour }) : retour())
   return (
-    <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_380px]">
-      <section aria-label={titre} className="flex flex-col gap-3 bg-noir p-3 sm:rounded-lg">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-primary-foreground">
-          <h1 className="text-base font-extrabold">{titre}</h1>
-          <span className="text-xs">{quand}</span>
+    <section aria-label={titre} className="fixed inset-0 z-50 flex flex-col bg-foreground text-primary-foreground">
+      <div className="relative flex min-h-0 flex-1 gap-3 p-2 sm:p-4">
+        <div className="relative flex min-w-0 flex-1">
+          {partage ? (
+            <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-xl bg-primary-foreground/10 px-4 text-center">
+              <MonitorUp className="size-12 text-primary-foreground/70" aria-hidden />
+              <b className="text-base sm:text-lg">{t('vousPresentez')}</b>
+              <Button type="button" variant="secondary" size="sm" onClick={() => setPartage(false)}>
+                {t('arreterPartage')}
+              </Button>
+            </div>
+          ) : (
+            <TuileSalle nom={autre.nom} photo={autre.photo} civilite={autre.civilite} sousTitre={autre.sousTitre} grande remplir />
+          )}
+          <span className="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-noir/50 px-3 py-1 text-xs font-semibold">
+            <span aria-hidden className="size-2 rounded-full bg-destructive" />
+            {t('enCours', { duree: duree(Math.max(0, Math.floor((maintenant - debut) / 1000))) })}
+          </span>
+          <div className="absolute right-3 bottom-3 flex w-32 flex-col gap-2 sm:w-56">
+            {partage && <TuileSalle nom={autre.nom} photo={autre.photo} civilite={autre.civilite} className="bg-foreground shadow-floating ring-1 ring-primary-foreground/15" />}
+            {camera ? (
+              <TuileSalle nom={t('vous')} photo={moi.photo} civilite={moi.civilite} muet={!micro} className="bg-foreground shadow-floating ring-1 ring-primary-foreground/15" />
+            ) : (
+              <div className="relative grid aspect-video w-full place-items-center rounded-xl bg-foreground text-xs font-semibold shadow-floating ring-1 ring-primary-foreground/15">
+                {t('vous')} · {t('cameraCoupee')}
+              </div>
+            )}
+          </div>
         </div>
-        <TuileSalle nom={partage ? t('ecranPartage', { nom: moi.nom }) : autre.nom} photo={partage ? moi.photo : autre.photo} civilite={partage ? moi.civilite : autre.civilite} sousTitre={partage ? undefined : autre.sousTitre} grande />
-        <div className="grid grid-cols-2 gap-3 sm:w-[340px] sm:self-end">
-          <TuileSalle nom={t('vous')} photo={moi.photo} civilite={moi.civilite} sousTitre={camera ? undefined : t('cameraCoupee')} muet={!micro} />
-          {partage && <TuileSalle nom={autre.nom} photo={autre.photo} civilite={autre.civilite} />}
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-          {bascule(micro, micro ? t('couperMicro') : t('activerMicro'), Mic, MicOff, () => setMicro(!micro))}
-          {bascule(camera, camera ? t('couperCamera') : t('activerCamera'), Video, VideoOff, () => setCamera(!camera))}
-          <Button type="button" variant={partage ? 'default' : 'secondary'} size="icon" aria-label={t('partagerEcran')} aria-pressed={partage} onClick={() => setPartage(!partage)}>
+        {panneau && (
+          <aside aria-label={panneau.libelle} className="flex min-h-0 flex-col overflow-hidden bg-card text-foreground max-lg:absolute max-lg:inset-0 max-lg:z-10 lg:w-[360px] lg:rounded-xl">
+            <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+              <h2 className="text-base font-extrabold">{panneau.libelle}</h2>
+              <Button type="button" variant="ghost" size="icon-sm" aria-label={t('fermerPanneau')} onClick={() => setOuvert(null)}>
+                <X />
+              </Button>
+            </div>
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">{panneau.contenu}</div>
+          </aside>
+        )}
+      </div>
+      <div className="flex shrink-0 items-center justify-center gap-2 px-3 pt-1 pb-3 sm:justify-between sm:px-5 sm:pb-4">
+        <p className="hidden min-w-0 flex-1 items-center gap-2 text-sm md:flex">
+          <b className="shrink-0">{formaterDate(new Date(maintenant), 'heure')}</b>
+          <span aria-hidden className="text-primary-foreground/40">|</span>
+          <span className="truncate" title={quand}>
+            {titre}
+          </span>
+        </p>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <BoutonRond libelle={micro ? t('couperMicro') : t('activerMicro')} etat={micro ? 'normal' : 'coupe'} onClick={() => setMicro(!micro)}>
+            {micro ? <Mic /> : <MicOff />}
+          </BoutonRond>
+          <BoutonRond libelle={camera ? t('couperCamera') : t('activerCamera')} etat={camera ? 'normal' : 'coupe'} onClick={() => setCamera(!camera)}>
+            {camera ? <Video /> : <VideoOff />}
+          </BoutonRond>
+          <BoutonRond libelle={partage ? t('arreterPartage') : t('partagerEcran')} etat={partage ? 'allume' : 'normal'} onClick={() => setPartage(!partage)}>
             <MonitorUp />
-          </Button>
-          <Button type="button" variant="destructive-solid" onClick={() => (typeof retour === 'string' ? void navigate({ href: retour }) : retour())}>
+          </BoutonRond>
+          <Button type="button" variant="destructive-solid" title={t('quitter')} aria-label={t('quitter')} onClick={quitter} className="h-11 w-14 shrink-0 rounded-full sm:h-12 sm:w-16 [&_svg]:size-5">
             <PhoneOff aria-hidden />
-            {t('quitter')}
           </Button>
+        </div>
+        <div className="flex items-center justify-end gap-2 sm:flex-1 sm:gap-3">
+          {panneaux.map((p) => (
+            <BoutonRond key={p.id} libelle={p.libelle} etat={ouvert === p.id ? 'allume' : 'normal'} onClick={() => setOuvert(ouvert === p.id ? null : p.id)}>
+              <p.icone />
+            </BoutonRond>
+          ))}
           {terminer && (
-            <Button type="button" onClick={terminer.onClick}>
-              {terminer.libelle}
+            <Button type="button" onClick={terminer.onClick} className="shrink-0 max-sm:size-11 max-sm:p-0" title={terminer.libelle} aria-label={terminer.libelle}>
+              <CircleCheck aria-hidden />
+              <span className="max-sm:sr-only">{terminer.libelle}</span>
             </Button>
           )}
         </div>
-      </section>
-      <Carte className="gap-3 p-4">{panneau}</Carte>
-    </div>
+      </div>
+    </section>
   )
 }

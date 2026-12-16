@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useCollection } from '@/data'
-import { TitreCarte } from '@/shared/blocs/Fiche'
+import { MessageSquare } from 'lucide-react'
 import { AccueilSalle, AppelSalle, Conversation } from '@/shared/blocs/Salle'
 import type { Compte, Entretien } from '@/shared/types'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
@@ -48,12 +48,7 @@ export function SalleEntretien({ e, moi, estEntreprise, onQuitter }: { e: Entret
       reglages={reglages}
       retour={onQuitter}
       terminer={estEntreprise ? { libelle: t('terminer'), onClick: () => void terminer() } : undefined}
-      panneau={
-        <>
-          <TitreCarte niveau={3}>{tc('salle.conversation')}</TitreCarte>
-          <Conversation fil={{ entretienId: e.id }} ouvert moi={moi} nomMoi={lui.nom} />
-        </>
-      }
+      panneaux={[{ id: 'conversation', libelle: tc('salle.conversation'), icone: MessageSquare, contenu: <Conversation fil={{ entretienId: e.id }} ouvert moi={moi} nomMoi={lui.nom} remplir /> }]}
     />
   )
 }

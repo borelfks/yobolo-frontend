@@ -935,20 +935,17 @@
     "ajouter": "Add a number"
   },
   "salle": {
-    "micro": "Microphone",
-    "camera": "Camera",
     "microCoupe": "muted",
     "cameraCoupee": "camera off",
     "entrer": "Enter the room",
     "simule": "Simulated call: video calls will arrive when YIBOLO goes live. The conversation and documents are kept.",
     "vous": "You",
-    "ecranPartage": "{{nom}}’s screen",
     "couperMicro": "Mute",
     "activerMicro": "Unmute",
     "couperCamera": "Turn camera off",
     "activerCamera": "Turn camera on",
     "partagerEcran": "Share screen",
-    "quitter": "Leave",
+    "quitter": "Leave the call",
     "conversation": "Conversation",
     "aucunMessage": "No messages yet.",
     "ecrire": "Write a message",
@@ -966,7 +963,12 @@
       "retour": "Back to the interview",
       "terminer": "End the interview",
       "termine": "Interview done: write your report."
-    }
+    },
+    "cameraEteinte": "Your camera is off",
+    "enCours": "In progress · {{duree}}",
+    "arreterPartage": "Stop presenting",
+    "fermerPanneau": "Close the panel",
+    "vousPresentez": "You are presenting your screen"
   },
   "creneau": {
     "aucun": "No free slot in the next 3 weeks.",

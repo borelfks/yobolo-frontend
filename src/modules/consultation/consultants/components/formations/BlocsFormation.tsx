@@ -1,13 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { CalendarDays, Clock, MapPin, Plus, Users, Video, Wallet, X } from 'lucide-react'
+import { CalendarDays, Clock, MapPin, MessageSquare, Plus, Users, Video, Wallet, X } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { FenetrePaiement } from '@/modules/consultation/consultants/components/mes/BlocsRendezVous'
 import { useDatesSession } from '@/modules/consultation/consultants/hooks/useTextesSession'
 import { BadgeSession } from '@/shared/blocs/BadgesConsultation'
-import { Fait, TitreCarte } from '@/shared/blocs/Fiche'
+import { Fait } from '@/shared/blocs/Fiche'
 import { Champ, ChampTelephone } from '@/shared/blocs/Formulaire'
 import { Portrait } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
@@ -269,12 +269,7 @@ export function SalleSession({ s, service, moi, estConsultant, onQuitter }: { s:
       moi={lui}
       reglages={reglages}
       retour={onQuitter}
-      panneau={
-        <>
-          <TitreCarte niveau={3}>{tc('salle.conversation')}</TitreCarte>
-          <Conversation fil={{ sessionId: s.id }} ouvert moi={moi} nomMoi={lui.nom} />
-        </>
-      }
+      panneaux={[{ id: 'conversation', libelle: tc('salle.conversation'), icone: MessageSquare, contenu: <Conversation fil={{ sessionId: s.id }} ouvert moi={moi} nomMoi={lui.nom} remplir /> }]}
     />
   )
 }

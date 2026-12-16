@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { CircleCheck } from 'lucide-react'
+import { CircleCheck, MessageSquare, NotebookPen } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { NotesSalle } from '@/modules/consultation/consultants/components/salle/BlocsSalle'
@@ -16,7 +16,6 @@ import { Encadre } from '@/shared/blocs/Formulaire'
 import { SkeletonCard, SkeletonZone } from '@/shared/blocs/Squelettes'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Button } from '@/shared/shadcn/button'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/shadcn/tabs'
 import type { Expert, RendezVous } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { dateRelative } from '@/shared/utils/dates'
@@ -113,22 +112,10 @@ function Appel({ r, estConsultant, autre, moi, reglages, retour }: { r: RendezVo
         reglages={reglages}
         retour={retour}
         terminer={estConsultant ? { libelle: t('terminer'), onClick: () => setFinir(true) } : undefined}
-        panneau={
-          <Tabs defaultValue="conversation" className="gap-3">
-            <TabsList>
-              <TabsTrigger value="conversation">{tc('salle.conversation')}</TabsTrigger>
-              {estConsultant && <TabsTrigger value="notes">{t('notes')}</TabsTrigger>}
-            </TabsList>
-            <TabsContent value="conversation">
-              <Conversation fil={{ rendezVousId: r.id }} ouvert={r.statut === 'confirme'} moi={account} nomMoi={moi.nom} />
-            </TabsContent>
-            {estConsultant && (
-              <TabsContent value="notes">
-                <NotesSalle r={r} />
-              </TabsContent>
-            )}
-          </Tabs>
-        }
+        panneaux={[
+          { id: 'conversation', libelle: tc('salle.conversation'), icone: MessageSquare, contenu: <Conversation fil={{ rendezVousId: r.id }} ouvert={r.statut === 'confirme'} moi={account} nomMoi={moi.nom} remplir /> },
+          ...(estConsultant ? [{ id: 'notes', libelle: t('notes'), icone: NotebookPen, contenu: <NotesSalle r={r} /> }] : []),
+        ]}
       />
       <AlertDialog open={finir} onOpenChange={setFinir}>
         <AlertDialogContent>
