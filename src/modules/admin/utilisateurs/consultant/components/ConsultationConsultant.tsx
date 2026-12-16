@@ -118,7 +118,8 @@ export function ServicesDuConsultant({ x }: { x: Expert }) {
   const masques = new Set(useCollection('moderations').map((m) => m.id))
   const { masquerService } = useVerificationConsultant(x)
   const masque = (s: ServiceConsultant) => masques.has(`servicesConsultant:${s.id}`)
-  const prix = (s: ServiceConsultant) => (s.tarif === undefined ? tc('consultation.tarifications.devis') : fcfa(s.tarif))
+  // Une formation : le prix d'une place de ses sessions (le plus bas), ou gratuite.
+  const prix = (s: ServiceConsultant) => (s.tarif === undefined ? tc('consultation.tarifications.devis') : s.type === 'formation' ? (s.tarif === 0 ? t('service.gratuite') : t('service.prixPlace', { prix: fcfa(s.tarif) })) : fcfa(s.tarif))
   return (
     <CarteSection titre={t('service.titre', { n: services.length })}>
       <p className="text-sm text-muted-foreground">{t('service.aide')}</p>

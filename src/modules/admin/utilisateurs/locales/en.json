@@ -685,7 +685,9 @@
         "retabli": "Service restored.",
         "motif": "Hidden by the YIBOLO team",
         "journalMasque": "Consultant service hidden",
-        "journalRetabli": "Consultant service restored"
+        "journalRetabli": "Consultant service restored",
+        "prixPlace": "From {{prix}} per place",
+        "gratuite": "Free"
       }
     }
   },

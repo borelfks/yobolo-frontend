@@ -685,7 +685,9 @@
         "retabli": "Service rétabli.",
         "motif": "Masqué par l’équipe YIBOLO",
         "journalMasque": "Service de consultant masqué",
-        "journalRetabli": "Service de consultant rétabli"
+        "journalRetabli": "Service de consultant rétabli",
+        "prixPlace": "À partir de {{prix}} la place",
+        "gratuite": "Gratuite"
       }
     }
   },
