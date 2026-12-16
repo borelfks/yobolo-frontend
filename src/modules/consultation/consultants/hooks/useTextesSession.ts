@@ -34,7 +34,7 @@ export function useDatesSession() {
   type Dates = Pick<SessionFormation, 'quand' | 'fin'>
   const date = (s: Dates) => {
     const jours = joursSession(s)
-    return jours > 1 ? t('duAu', { du: formaterDate(s.quand, 'jourMois'), au: formaterDate(s.fin, 'moyenne'), count: jours }) : formaterDate(s.quand, 'moyenne')
+    return jours > 1 ? t('duAu', { du: formaterDate(s.quand, 'jourMoisSimple'), au: formaterDate(s.fin, 'moyenne'), count: jours }) : formaterDate(s.quand, 'moyenne')
   }
   const horaires = (s: Dates) => t(joursSession(s) > 1 ? 'horairesChaqueJour' : 'horairesJour', { debut: formaterDate(s.quand, 'heure'), fin: formaterDate(s.fin, 'heure') })
   return {

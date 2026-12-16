@@ -1,22 +1,19 @@
 import { addDays, addMinutes, format, isBefore, parseISO } from 'date-fns'
-import type { ServiceConsultant, SessionFormation } from '@/shared/types'
+import type { SessionFormation } from '@/shared/types'
 import type { ChampsSession } from '@/shared/utils/formations'
 
 /*
  * La saisie d'une session de formation (formulaire d'une formation et
- * « Publier une session », un seul code) : du premier au dernier jour, de
- * l'heure de début à l'heure de fin chaque jour, en ligne ou dans un lieu,
+ * « Publier une session », un seul code) : une journée (sa date) ou
+ * plusieurs jours (du … au …), de l'heure de début à l'heure de fin chaque jour, en ligne ou dans un lieu,
  * les places et le prix d'une place.
  */
 
 export type ModeSession = SessionFormation['mode']
 /** Les champs d'une session, tels qu'on les tape. */
-export type SaisieSession = { du: string; au: string; debut: string; fin: string; mode: ModeSession; adresse: string; places: string; prix: string }
+export type SaisieSession = { /** Plusieurs jours (du … au …) ; sinon une journée : une seule date. */ plusieursJours: boolean; du: string; au: string; debut: string; fin: string; mode: ModeSession; adresse: string; places: string; prix: string }
 /** Les modes d'une formation qui conviennent à une session ouverte à tous (« Sur site » se demande pour une équipe). */
-export const modesDeSession = (modes: ServiceConsultant['modes']): ModeSession[] => {
-  const m = (['enLigne', 'presentiel'] as const).filter((x) => modes.includes(x))
-  return m.length > 0 ? m : ['enLigne', 'presentiel']
-}
+export const modesDeSession = (modes: readonly string[]): ModeSession[] => (['enLigne', 'presentiel'] as const).filter((m) => modes.includes(m))
 
 /** Ce qui ne va pas dans un champ (clé du message, `sessions.fenetre.erreurs`). */
 export type ErreurSession = 'jour' | 'au' | 'heures' | 'passee' | 'adresse' | 'places' | 'prix'
@@ -35,6 +32,7 @@ export const auParDefaut = (du: string, minutes?: number) => (du ? format(addDay
 export function saisieSession(defauts: { duree?: number; mode: ModeSession; adresse?: string; places?: number; prix?: number }): SaisieSession {
   const parJour = Math.min(defauts.duree ?? MINUTES_JOURNEE, MINUTES_JOURNEE)
   return {
+    plusieursJours: joursDeLaDuree(defauts.duree) > 1,
     du: '',
     au: '',
     debut: '09:00',
@@ -47,30 +45,33 @@ export function saisieSession(defauts: { duree?: number; mode: ModeSession; adre
 }
 
 /** Ce qui ne va pas dans une session (rien : elle peut être publiée). */
-export function erreursSession(v: SaisieSession, maintenant: Date, gratuite: boolean): ErreursSession {
+export function erreursSession(v: SaisieSession, maintenant: Date): ErreursSession {
   const e: ErreursSession = {}
   if (!v.du) e.du = 'jour'
-  if (v.du && (!v.au || v.au < v.du)) e.au = 'au'
+  if (v.plusieursJours && v.du && (!v.au || v.au <= v.du)) e.au = 'au'
   if (!v.debut || !v.fin || v.fin <= v.debut) e.fin = 'heures'
   else if (v.du && isBefore(parseISO(`${v.du}T${v.debut}`), maintenant)) e.debut = 'passee'
   if (v.mode === 'presentiel' && v.adresse.trim().length < 3) e.adresse = 'adresse'
   const places = Number(v.places)
   if (!(Number.isInteger(places) && places >= 1 && places <= 1000)) e.places = 'places'
   const prix = Number(v.prix)
-  if (!gratuite && !(v.prix.trim() !== '' && Number.isInteger(prix) && prix >= 0)) e.prix = 'prix'
+  if (!(v.prix.trim() !== '' && Number.isInteger(prix) && prix >= 0)) e.prix = 'prix'
   return e
 }
 
-/** Les champs enregistrés d'une session bien saisie (une formation gratuite : la place à 0). */
-export const versSession = (v: SaisieSession, gratuite: boolean): ChampsSession => ({
+/** Le dernier jour : celui saisi, ou le même pour une journée. */
+const dernierJour = (v: SaisieSession) => (v.plusieursJours && v.au ? v.au : v.du)
+
+/** Les champs enregistrés d'une session bien saisie (une place à 0 : session gratuite). */
+export const versSession = (v: SaisieSession): ChampsSession => ({
   quand: parseISO(`${v.du}T${v.debut}`).toISOString(),
-  fin: parseISO(`${v.au || v.du}T${v.fin}`).toISOString(),
+  fin: parseISO(`${dernierJour(v)}T${v.fin}`).toISOString(),
   mode: v.mode,
   adresse: v.mode === 'presentiel' ? v.adresse.trim() : undefined,
   places: Number(v.places),
-  prix: gratuite ? 0 : Number(v.prix),
+  prix: Number(v.prix),
 })
 
 /** Ses dates, si elles sont déjà lisibles (pour le résumé sous les champs). */
 export const datesLisibles = (v: SaisieSession): Pick<SessionFormation, 'quand' | 'fin'> | undefined =>
-  v.du && v.au >= v.du && v.debut && v.fin > v.debut ? { quand: parseISO(`${v.du}T${v.debut}`).toISOString(), fin: parseISO(`${v.au}T${v.fin}`).toISOString() } : undefined
+  v.du && dernierJour(v) >= v.du && v.debut && v.fin > v.debut ? { quand: parseISO(`${v.du}T${v.debut}`).toISOString(), fin: parseISO(`${dernierJour(v)}T${v.fin}`).toISOString() } : undefined

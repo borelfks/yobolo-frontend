@@ -23,6 +23,8 @@ const FORMES = {
   longueSimple: 'd MMMM yyyy',
   /** 15 nov. */
   jourMois: 'dd MMM',
+  /** 5 nov. (le début d'une période : « Du 5 nov. au 6 nov. 2026 ») */
+  jourMoisSimple: 'd MMM',
   /** janv. 2023 (une expérience, « 2023-01 ») */
   moisAnnee: 'MMM yyyy',
   /** janvier (le mois seul : une liste de mois) */

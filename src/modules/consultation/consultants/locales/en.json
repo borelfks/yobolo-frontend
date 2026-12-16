@@ -83,7 +83,7 @@
     "forfaitSeances": "{{seances}}-session bundle: {{prix}} (instead of {{avant}})",
     "attestation": "Certificate of attendance",
     "gratuite": "Free",
-    "place": "{{prix}} per place"
+    "place": "From {{prix}} per place"
   },
   "fiche": {
     "onglets": {
@@ -738,7 +738,7 @@
     "aucuneSessionApercu": "Publish a session from “My services”: clients will be able to register.",
     "equipe": {
       "titre": "For your team",
-      "texte": "Run this training for your team, on the date of your choice: {{prix}}.",
+      "texte": "Run this training for your team, on the date of your choice: the consultant will suggest a price.",
       "bouton": "Request for my team"
     },
     "inscription": {

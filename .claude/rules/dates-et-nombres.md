@@ -24,6 +24,7 @@ Interdit : `toLocaleDateString`, `Intl.DateTimeFormat`, `Intl.RelativeTimeFormat
 | `longue` | 15 novembre 2026 |
 | `longueSimple` | 5 novembre 2026 |
 | `jourMois` | 15 nov. |
+| `jourMoisSimple` | 5 nov. (début d'une période : « Du 5 nov. au 6 nov. 2026 ») |
 | `moisAnnee` | janv. 2023 |
 | `mois` | janvier (une liste de mois) |
 | `moisCourt` | juin, juil. (axe d'un graphique) |
