@@ -618,38 +618,11 @@
     "prochains": "Prochains rendez-vous",
     "voirTout": "Voir tout",
     "aucunProchain": "Aucun rendez-vous à venir.",
-    "salle": {
-      "titre": "Salle de consultation YIBOLO",
-      "texte": "Accédez à votre espace de consultation en ligne : vidéo, messages et documents partagés.",
-      "rejoindre": "Rejoindre la salle"
-    },
-    "rappels": {
-      "titre": "Conseils & Rappels",
-      "aucun": "Rien à signaler pour l’instant.",
-      "prochain": "Prochain rendez-vous {{quand}}",
-      "aPayer_one": "{{count}} rendez-vous attend le paiement du client",
-      "aPayer_other": "{{count}} rendez-vous attendent le paiement du client",
-      "aPayerTexte": "Il est confirmé dès que le client paie.",
-      "demandes_one": "{{count}} nouvelle demande à traiter",
-      "demandes_other": "{{count}} nouvelles demandes à traiter",
-      "demandesTexte": "Répondez vite : les clients choisissent souvent le premier qui répond.",
-      "dispo": "Indiquez vos disponibilités",
-      "dispoTexte": "Vos clients choisissent leurs créneaux parmi elles."
-    },
     "libreJour": "Aucun rendez-vous ce jour-là.",
     "nbJour_one": "{{count}} rendez-vous",
     "nbJour_other": "{{count}} rendez-vous",
     "plus": "+{{n}}",
-    "moisPrecedent": "Mois précédent",
-    "moisSuivant": "Mois suivant",
-    "legende": "Légende",
     "disponible": "Disponible",
-    "genres": {
-      "consultation": "Consultation",
-      "formation": "Séminaire / Conférence",
-      "pack": "Pack",
-      "point": "Point d’étape d’une mission"
-    },
     "session": "Session de formation",
     "sessionPlaces": "{{n}} places prises sur {{places}}"
   },

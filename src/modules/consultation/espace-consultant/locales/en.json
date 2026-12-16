@@ -618,38 +618,11 @@
     "prochains": "Upcoming appointments",
     "voirTout": "See all",
     "aucunProchain": "No upcoming appointments.",
-    "salle": {
-      "titre": "YIBOLO consultation room",
-      "texte": "Go to your online consultation space: video, messages and shared documents.",
-      "rejoindre": "Join the room"
-    },
-    "rappels": {
-      "titre": "Tips & Reminders",
-      "aucun": "Nothing to report for now.",
-      "prochain": "Next appointment {{quand}}",
-      "aPayer_one": "{{count}} appointment is waiting for the client’s payment",
-      "aPayer_other": "{{count}} appointments are waiting for the client’s payment",
-      "aPayerTexte": "It is confirmed as soon as the client pays.",
-      "demandes_one": "{{count}} new request to handle",
-      "demandes_other": "{{count}} new requests to handle",
-      "demandesTexte": "Reply quickly: clients often choose the first to reply.",
-      "dispo": "Set your availability",
-      "dispoTexte": "Your clients choose their slots from it."
-    },
     "libreJour": "No appointments that day.",
     "nbJour_one": "{{count}} appointment",
     "nbJour_other": "{{count}} appointments",
     "plus": "+{{n}}",
-    "moisPrecedent": "Previous month",
-    "moisSuivant": "Next month",
-    "legende": "Key",
     "disponible": "Available",
-    "genres": {
-      "consultation": "Consultation",
-      "formation": "Seminar / Conference",
-      "pack": "Package",
-      "point": "Assignment check-in"
-    },
     "session": "Training session",
     "sessionPlaces": "{{n}} places taken out of {{places}}"
   },

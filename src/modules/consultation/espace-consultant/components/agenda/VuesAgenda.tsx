@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { addDays, addMinutes, eachDayOfInterval, endOfMonth, endOfWeek, format, isSameDay, isSameMonth, parseISO, startOfMonth, startOfWeek } from 'date-fns'
-import { ChevronLeft, ChevronRight, MapPin, Video } from 'lucide-react'
+import { MapPin, Video } from 'lucide-react'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { LigneRdv } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
-import { GENRES_RDV, heureDe, jourOuvert, lienAgenda, rdvDuJour, TEINTES_RDV, type ElementAgenda, type GenreRdv } from '@/modules/consultation/espace-consultant/espaceAgenda'
+import { heureDe, lienAgenda, rdvDuJour, TEINTES_RDV, type ElementAgenda, type GenreRdv } from '@/modules/consultation/espace-consultant/espaceAgenda'
 import { BadgeRendezVous } from '@/shared/blocs/BadgesConsultation'
-import { Button } from '@/shared/shadcn/button'
 import type { DisponibiliteConsultant } from '@/shared/types'
 import { Badge } from '@/shared/shadcn/badge'
 import { Lien } from '@/shared/ui/Lien'
@@ -139,65 +138,6 @@ export function VueMois({ jour, aujourdhui, rendezVous, genreDe, onJour }: { jou
           </button>
         )
       })}
-    </div>
-  )
-}
-
-/** Le petit calendrier du mois (image du client) : ses jours ouverts, les jours qui ont des rendez-vous, le jour affiché ; la légende des couleurs. */
-export function MiniCalendrier({ mois, jour, aujourdhui, rendezVous, dispo, genreDe, onMois, onJour }: { mois: Date; jour: Date; aujourdhui: Date; rendezVous: ElementAgenda[]; dispo?: DisponibiliteConsultant; genreDe: (r: ElementAgenda) => GenreRdv; onMois: (d: Date) => void; onJour: (d: Date) => void }) {
-  const { t } = useTranslation('consultant', { keyPrefix: 'agenda' })
-  const { t: tc } = useTranslation()
-  const jours = eachDayOfInterval({ start: startOfWeek(startOfMonth(mois), { weekStartsOn: 1 }), end: endOfWeek(endOfMonth(mois), { weekStartsOn: 1 }) })
-  return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border p-3">
-      <div className="flex items-center justify-between">
-        <Button type="button" variant="ghost" size="icon-sm" aria-label={t('moisPrecedent')} onClick={() => onMois(addDays(startOfMonth(mois), -1))}>
-          <ChevronLeft />
-        </Button>
-        <b className="text-sm text-foreground first-letter:uppercase">{formaterDate(mois, 'moisAnnee')}</b>
-        <Button type="button" variant="ghost" size="icon-sm" aria-label={t('moisSuivant')} onClick={() => onMois(addDays(endOfMonth(mois), 1))}>
-          <ChevronRight />
-        </Button>
-      </div>
-      <div className="grid grid-cols-7 gap-0.5 text-center">
-        {JOURS.map((j) => (
-          <span key={j} aria-hidden className="py-0.5 text-legende font-semibold text-muted-foreground">
-            {tc(`consultation.jours.${j}`).slice(0, 2)}
-          </span>
-        ))}
-        {jours.map((d) => {
-          if (!isSameMonth(d, mois)) return <span key={d.toISOString()} aria-hidden />
-          const rdv = rdvDuJour(rendezVous, d)
-          const choisi = isSameDay(d, jour)
-          const ouvert = d >= aujourdhui && jourOuvert(dispo, d)
-          return (
-            <button
-              key={d.toISOString()}
-              type="button"
-              aria-pressed={choisi}
-              aria-label={`${formaterDate(d, 'longue')} · ${t('nbJour', { count: rdv.length })}`}
-              onClick={() => onJour(d)}
-              className={cn('relative flex h-8 items-center justify-center rounded-md text-xs', choisi ? 'bg-primary font-bold text-primary-foreground' : ouvert ? 'bg-success-wash font-semibold text-foreground' : 'text-foreground hover:bg-muted', isSameDay(d, aujourdhui) && !choisi && 'ring-1 ring-primary')}
-            >
-              {format(d, 'd')}
-              {rdv.length > 0 && <span aria-hidden className={cn('absolute bottom-0.5 size-1 rounded-full', choisi ? 'bg-primary-foreground' : TEINTES_RDV[genreDe(rdv[0]!)].point)} />}
-            </button>
-          )
-        })}
-      </div>
-      <b className="border-t border-border pt-2.5 text-xs text-foreground">{t('legende')}</b>
-      <ul className="-mt-2 flex flex-col gap-1 text-xs text-muted-foreground">
-        {GENRES_RDV.map((g) => (
-          <li key={g} className="flex items-center gap-2">
-            <span aria-hidden className={cn('size-2.5 rounded-full', TEINTES_RDV[g].point)} />
-            {t(`genres.${g}`)}
-          </li>
-        ))}
-        <li className="flex items-center gap-2">
-          <span aria-hidden className="size-2.5 rounded-sm bg-success-wash ring-1 ring-success-line" />
-          {t('disponible')}
-        </li>
-      </ul>
     </div>
   )
 }

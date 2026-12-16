@@ -1,5 +1,5 @@
-import { addDays, format, getISODay, isSameDay, parseISO } from 'date-fns'
-import type { DisponibiliteConsultant, InscriptionFormation, RendezVous, ServiceConsultant, SessionFormation } from '@/shared/types'
+import { addDays, isSameDay, parseISO } from 'date-fns'
+import type { InscriptionFormation, RendezVous, ServiceConsultant, SessionFormation } from '@/shared/types'
 import { finSession, joursSession, minutesParJour, placesPrises } from '@/shared/utils/formations'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -23,9 +23,6 @@ export const TEINTES_RDV: Record<GenreRdv, { bloc: string; point: string }> = {
 
 /** Les rendez-vous d'un jour (sans les annulés), dans l'ordre. */
 export const rdvDuJour = (rendezVous: RendezVous[], jour: Date) => rendezVous.filter((r) => r.statut !== 'annule' && isSameDay(parseISO(r.quand), jour)).sort((a, b) => a.quand.localeCompare(b.quand))
-
-/** Un jour où le consultant reçoit (ses jours de la semaine, hors jours fermés). */
-export const jourOuvert = (dispo: DisponibiliteConsultant | undefined, jour: Date) => !!dispo && dispo.jours.includes(getISODay(jour)) && !dispo.fermes.includes(format(jour, 'yyyy-MM-dd'))
 
 /** L'heure (nombre) d'un « 08:30 ». */
 export const heureDe = (hhmm: string | undefined, defaut: number) => (hhmm ? Number(hhmm.slice(0, 2)) : defaut)
