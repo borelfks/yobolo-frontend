@@ -497,10 +497,10 @@
     "filtreAria": "Filter requests",
     "filtres": {
       "toutes": "All ({{n}})",
-      "nouvelles": "New ({{n}})",
-      "traitement": "In progress ({{n}})",
-      "propositions": "Proposals ({{n}})",
-      "confirmees": "Confirmed ({{n}})"
+      "confirmees": "Confirmed ({{n}})",
+      "aTraiter": "To handle ({{n}})",
+      "attente": "Waiting for the client ({{n}})",
+      "closes": "Declined or closed ({{n}})"
     },
     "recue": "Received {{quand}}",
     "vide": "No requests",
@@ -565,18 +565,50 @@
     "chiffres": {
       "titre": "Your requests in figures",
       "nouvelles": "New requests",
-      "traitement": "Being handled",
-      "propositions": "Proposals sent",
       "confirmees": "Confirmed services",
-      "conversion": "Conversion rate"
+      "conversion": "Conversion rate",
+      "aTraiter": "To handle",
+      "attente": "Waiting for the client"
     },
     "nouvelle": "New request",
-    "videNouvelles": "No new requests",
     "envoyerProposition": "Send my proposal",
     "envoyerDevis": "Send my quote",
     "voirDevis": "See my quote",
     "unite_one": "request",
-    "unite_other": "requests"
+    "unite_other": "requests",
+    "types": {
+      "aria": "Type of request",
+      "tous": "All types",
+      "consultations": "Consultation requests",
+      "devis": "Comparative quotes"
+    },
+    "situations": {
+      "nouvelle": "New",
+      "aRepondre": "To answer",
+      "devisAEnvoyer": "Quote to send",
+      "modification": "Change requested",
+      "rdvPropose": "Appointment proposed",
+      "missionProposee": "Assignment proposed",
+      "devisEnvoye": "Quote sent",
+      "rdvConfirme": "Appointment confirmed",
+      "consultationTerminee": "Consultation completed",
+      "missionEnCours": "Assignment in progress",
+      "missionTerminee": "Assignment completed",
+      "devisRetenu": "Quote chosen",
+      "refusee": "Declined",
+      "propositionRefusee": "Proposal declined",
+      "devisNonRetenu": "Quote not chosen",
+      "annulee": "Cancelled"
+    },
+    "vides": {
+      "aTraiter": "Nothing to handle for now",
+      "attente": "No request is waiting for the client",
+      "confirmees": "No confirmed service",
+      "closes": "No declined or closed request",
+      "toutes": "No request"
+    },
+    "devisComparatifTexte_one": "The client is comparing your quote with another consultant’s.",
+    "devisComparatifTexte_other": "The client is comparing your quote with those of {{count}} consultants."
   },
   "agenda": {
     "titre": "Calendar & Appointments",

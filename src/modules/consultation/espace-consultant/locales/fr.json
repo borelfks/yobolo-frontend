@@ -497,10 +497,10 @@
     "filtreAria": "Filtrer les demandes",
     "filtres": {
       "toutes": "Toutes ({{n}})",
-      "nouvelles": "Nouvelles ({{n}})",
-      "traitement": "En traitement ({{n}})",
-      "propositions": "Propositions ({{n}})",
-      "confirmees": "Confirmées ({{n}})"
+      "confirmees": "Confirmées ({{n}})",
+      "aTraiter": "À traiter ({{n}})",
+      "attente": "En attente du client ({{n}})",
+      "closes": "Refusées ou closes ({{n}})"
     },
     "recue": "Reçue {{quand}}",
     "vide": "Aucune demande",
@@ -565,18 +565,50 @@
     "chiffres": {
       "titre": "Vos demandes en chiffres",
       "nouvelles": "Nouvelles demandes",
-      "traitement": "En cours de traitement",
-      "propositions": "Propositions envoyées",
       "confirmees": "Prestations confirmées",
-      "conversion": "Taux de conversion"
+      "conversion": "Taux de conversion",
+      "aTraiter": "À traiter",
+      "attente": "En attente du client"
     },
     "nouvelle": "Nouvelle demande",
-    "videNouvelles": "Aucune nouvelle demande",
     "envoyerProposition": "Envoyer ma proposition",
     "envoyerDevis": "Envoyer mon devis",
     "voirDevis": "Voir mon devis",
     "unite_one": "demande",
-    "unite_other": "demandes"
+    "unite_other": "demandes",
+    "types": {
+      "aria": "Type de demande",
+      "tous": "Tous les types",
+      "consultations": "Demandes de consultation",
+      "devis": "Devis comparatifs"
+    },
+    "situations": {
+      "nouvelle": "Nouvelle",
+      "aRepondre": "À répondre",
+      "devisAEnvoyer": "Devis à envoyer",
+      "modification": "Modification demandée",
+      "rdvPropose": "Rendez-vous proposé",
+      "missionProposee": "Mission proposée",
+      "devisEnvoye": "Devis envoyé",
+      "rdvConfirme": "Rendez-vous confirmé",
+      "consultationTerminee": "Consultation terminée",
+      "missionEnCours": "Mission en cours",
+      "missionTerminee": "Mission terminée",
+      "devisRetenu": "Devis retenu",
+      "refusee": "Refusée",
+      "propositionRefusee": "Proposition refusée",
+      "devisNonRetenu": "Devis non retenu",
+      "annulee": "Annulée"
+    },
+    "vides": {
+      "aTraiter": "Rien à traiter pour l’instant",
+      "attente": "Aucune demande n’attend le client",
+      "confirmees": "Aucune prestation confirmée",
+      "closes": "Aucune demande refusée ou close",
+      "toutes": "Aucune demande"
+    },
+    "devisComparatifTexte_one": "Le client compare votre devis avec celui d’un autre consultant.",
+    "devisComparatifTexte_other": "Le client compare votre devis avec ceux de {{count}} consultants."
   },
   "agenda": {
     "titre": "Agenda & Rendez-vous",

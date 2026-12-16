@@ -14,13 +14,12 @@ import { Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { LogoEcole } from '@/shared/blocs/Fiche'
+import { LigneBoite, ListeBoite } from '@/shared/blocs/ListeBoite'
 import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 import { ListeDetail } from '@/shared/blocs/ListeDetail'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import type { TypeClient } from '@/shared/types'
-import { Lien } from '@/shared/ui/Lien'
-import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import { pageDe } from '@/shared/utils/pages'
 import { occupe } from '@/shared/utils/reservations'
@@ -118,24 +117,19 @@ function Contenu() {
               retour={{ label: t('titre'), to: `${ROUTES.espaceConsultant.clients}${suffixe}` }}
               liste={
                 <>
-                  <ul className="flex flex-col gap-2">
+                  <ListeBoite label={t('titre')}>
                     {paginee.elements.map((c) => (
-                      <li key={c.compteId}>
-                        <Lien
-                          to={`${ROUTES.espaceConsultant.client(c.compteId)}${suffixe}`}
-                          aria-current={c.compteId === choisi?.compteId ? 'true' : undefined}
-                          className={cn('flex items-center gap-3 rounded-lg border bg-card p-3 no-underline transition-colors hover:border-primary', c.compteId === choisi?.compteId ? 'border-primary ring-1 ring-primary' : 'border-border')}
-                        >
-                          <LogoEcole src={c.photo} nom={c.nom} genre={c.type === 'ecole' ? 'ecole' : c.type === 'entreprise' ? 'entreprise' : 'personne'} civilite={c.civilite} className="size-11 flex-none rounded-full text-sm" />
-                          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                            <b className="text-sm break-words text-foreground">{c.nom}</b>
-                            <span className="text-meta text-muted-foreground">{[tc(`consultation.typesClient.${c.type}`), c.ville].filter(Boolean).join(' · ')}</span>
-                          </span>
-                          <BadgeClient statut={c.statut} />
-                        </Lien>
-                      </li>
+                      <LigneBoite
+                        key={c.compteId}
+                        vers={`${ROUTES.espaceConsultant.client(c.compteId)}${suffixe}`}
+                        active={c.compteId === choisi?.compteId}
+                        image={<LogoEcole src={c.photo} nom={c.nom} genre={c.type === 'ecole' ? 'ecole' : c.type === 'entreprise' ? 'entreprise' : 'personne'} civilite={c.civilite} className="size-10 rounded-full text-xs" />}
+                        nom={c.nom}
+                        details={[tc(`consultation.typesClient.${c.type}`), c.ville].filter(Boolean).join(' · ')}
+                        etat={<BadgeClient statut={c.statut} />}
+                      />
                     ))}
-                  </ul>
+                  </ListeBoite>
                   <PaginationListe page={paginee.page} pages={paginee.pages} total={liste.length} parPage={PAR_PAGE} unite={t('unite', { count: liste.length })} onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))} />
                 </>
               }

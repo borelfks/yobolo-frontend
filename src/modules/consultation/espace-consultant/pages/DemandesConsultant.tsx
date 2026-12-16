@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
-import { Building2, Inbox, MapPin, MonitorSmartphone } from 'lucide-react'
+import { ArrowLeft, Inbox } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { FaitsDemande } from '@/modules/consultation/consultants/components/FaitsDemande'
 import { FenetreAccepter, FenetreRefuser } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
@@ -9,54 +9,82 @@ import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
 import { PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
-import { BadgeDemande, BadgeMission } from '@/shared/blocs/BadgesConsultation'
+import { BadgeMission } from '@/shared/blocs/BadgesConsultation'
 import { BandeauChiffres, CartePro, SquelettePro, type Chiffre } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
-import { Fait } from '@/shared/blocs/Fiche'
+import { Fait, LogoEcole } from '@/shared/blocs/Fiche'
 import { Encadre } from '@/shared/blocs/Formulaire'
-import { ListeDetail } from '@/shared/blocs/ListeDetail'
+import { LigneBoite, ListeBoite } from '@/shared/blocs/ListeBoite'
+import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 import { RangeePiece } from '@/shared/blocs/RangeePiece'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { DemandeConsultation, DemandeDevis, DevisConsultant, Mission, RendezVous, StatutDemande } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { cn } from '@/shared/utils/cn'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { fcfa, num, pct } from '@/shared/utils/format'
 import { dateEtHeure } from '@/shared/utils/reservations'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** Les filtres de l'image du client : Toutes · Nouvelles · En traitement · Propositions · Confirmées. */
-const FILTRES = ['toutes', 'nouvelles', 'traitement', 'propositions', 'confirmees'] as const
+/**
+ * Où en est une demande, vu par le consultant (demande du 2026-12-16 : « les filtres sont trop
+ * mélangés ») : un seul mot clair par ligne, et quatre groupes : à traiter (c'est à lui de
+ * répondre), en attente du client, confirmées, closes.
+ */
+const SITUATIONS = {
+  nouvelle: { groupe: 'aTraiter', ton: 'blue' },
+  aRepondre: { groupe: 'aTraiter', ton: 'amber' },
+  devisAEnvoyer: { groupe: 'aTraiter', ton: 'amber' },
+  modification: { groupe: 'aTraiter', ton: 'amber' },
+  rdvPropose: { groupe: 'attente', ton: 'violet' },
+  missionProposee: { groupe: 'attente', ton: 'violet' },
+  devisEnvoye: { groupe: 'attente', ton: 'violet' },
+  rdvConfirme: { groupe: 'confirmees', ton: 'green' },
+  consultationTerminee: { groupe: 'confirmees', ton: 'gray' },
+  missionEnCours: { groupe: 'confirmees', ton: 'green' },
+  missionTerminee: { groupe: 'confirmees', ton: 'gray' },
+  devisRetenu: { groupe: 'confirmees', ton: 'green' },
+  refusee: { groupe: 'closes', ton: 'red' },
+  propositionRefusee: { groupe: 'closes', ton: 'red' },
+  devisNonRetenu: { groupe: 'closes', ton: 'gray' },
+  annulee: { groupe: 'closes', ton: 'gray' },
+} as const
+type Situation = keyof typeof SITUATIONS
+/** Les filtres : à traiter d'abord. */
+const FILTRES = ['aTraiter', 'attente', 'confirmees', 'closes', 'toutes'] as const
 type Filtre = (typeof FILTRES)[number]
-type Etat = Exclude<Filtre, 'toutes'> | 'autres'
-/** Demandes par page (l'image : « 1 – 4 sur 28 demandes »). */
-const PAR_PAGE = 8
+/** Le type de demande : une demande de consultation (rendez-vous ou mission), ou un devis comparatif. */
+const TYPES = ['tous', 'consultations', 'devis'] as const
+type TypeDemande = (typeof TYPES)[number]
+const PAR_PAGE = 10
 
 /** Une ligne de la liste : une demande de consultation, ou une demande de devis comparatif (le devis du consultant). */
-type Ligne = { id: string; etat: Etat; le: string; demande?: DemandeConsultation; devis?: { v: DevisConsultant; dd: DemandeDevis } }
+type Ligne = { id: string; situation: Situation; le: string; demande?: DemandeConsultation; devis?: { v: DevisConsultant; dd: DemandeDevis } }
 
-/**
- * Où en est une demande : jamais ouverte (« Nouvelle »), ouverte sans réponse (« En traitement »),
- * une proposition qui attend le client (rendez-vous à payer, mission proposée), ou confirmée
- * (rendez-vous payé, mission acceptée) ; une demande refusée ou annulée n'est que dans « Toutes ».
- */
-function etatDe(d: DemandeConsultation, r?: RendezVous, m?: Mission): Etat {
-  if (d.statut === 'envoyee') return d.vueLe ? 'traitement' : 'nouvelles'
-  if (d.statut === 'acceptee') return r?.statut === 'aPayer' ? 'propositions' : r?.statut === 'confirme' || r?.statut === 'termine' ? 'confirmees' : 'autres'
-  if (d.statut === 'mission') return m?.statut === 'proposee' || m?.statut === 'modification' ? 'propositions' : m && m.statut !== 'refusee' ? 'confirmees' : 'autres'
-  return 'autres'
+function situationDe(d: DemandeConsultation, r?: RendezVous, m?: Mission): Situation {
+  if (d.statut === 'envoyee') return d.vueLe ? 'aRepondre' : 'nouvelle'
+  if (d.statut === 'refusee') return 'refusee'
+  if (d.statut === 'acceptee') return r?.statut === 'aPayer' ? 'rdvPropose' : r?.statut === 'termine' ? 'consultationTerminee' : r?.statut === 'annule' ? 'annulee' : 'rdvConfirme'
+  if (!m) return 'missionProposee'
+  return { proposee: 'missionProposee', modification: 'modification', refusee: 'propositionRefusee', enCours: 'missionEnCours', aConfirmer: 'missionEnCours', terminee: 'missionTerminee' }[m.statut] as Situation
 }
-const etatDevis = (v: DevisConsultant): Etat => (v.statut === 'aEnvoyer' ? 'nouvelles' : v.statut === 'envoye' ? 'propositions' : v.statut === 'retenu' ? 'confirmees' : 'autres')
+const situationDevis = (v: DevisConsultant): Situation => ({ aEnvoyer: 'devisAEnvoyer', envoye: 'devisEnvoye', retenu: 'devisRetenu', refuse: 'refusee', nonRetenu: 'devisNonRetenu' }[v.statut] as Situation)
+
+/** L'état d'une demande, en un mot (le même dans la liste et dans la demande ouverte). */
+function BadgeSituation({ s }: { s: Situation }) {
+  const { t } = useTranslation('consultant', { keyPrefix: 'demandes.situations' })
+  return <Badge variant={SITUATIONS[s].ton}>{t(s)}</Badge>
+}
 
 /**
- * « Demandes de prestations » (images du client) : tout ce que les clients demandent, et ce
- * qui en sort. Les chiffres, les filtres, puis la liste à gauche et la demande ouverte à droite
- * (sur téléphone, l'une puis l'autre) : « Envoyer ma proposition » (une mission),
- * « Proposer un rendez-vous », « Refuser ». Les missions se suivent depuis leur demande.
+ * « Demandes de prestations » (images du client ; rangée le 2026-12-16 : « pas de deux colonnes,
+ * il clique, ça ouvre le détail et il fait ce qu'il veut ») : les chiffres, les filtres (à traiter,
+ * en attente du client, confirmées, closes ; le type), puis la liste en lignes ; un clic ouvre la
+ * demande en pleine page : « Envoyer ma proposition » (une mission), « Proposer un rendez-vous »,
+ * « Refuser », ou le devis à envoyer.
  */
 export function DemandesConsultant() {
   return (
@@ -78,104 +106,110 @@ function Demandes() {
   const [params, setParams] = useParametresRecherche()
   if (!moi) return <MessagePage type="404" />
   const lignes: Ligne[] = [
-    ...demandes.map((d) => ({ id: d.id, le: d.le, demande: d, etat: etatDe(d, rendezVous.find((r) => r.id === d.rendezVousId), missions.find((m) => m.id === d.missionId)) })),
+    ...demandes.map((d) => ({ id: d.id, le: d.le, demande: d, situation: situationDe(d, rendezVous.find((r) => r.id === d.rendezVousId), missions.find((m) => m.id === d.missionId)) })),
     ...devis.flatMap((v) => {
       const dd = demandesDevis.find((x) => x.id === v.demandeDevisId)
-      return dd ? [{ id: v.id, le: dd.le, devis: { v, dd }, etat: etatDevis(v) }] : []
+      return dd ? [{ id: v.id, le: dd.le, devis: { v, dd }, situation: situationDevis(v) }] : []
     }),
   ].sort((a, b) => b.le.localeCompare(a.le))
-  const filtre: Filtre = FILTRES.find((f) => f === params.get('statut')) ?? 'toutes'
-  const nombre = (f: Filtre) => (f === 'toutes' ? lignes.length : lignes.filter((l) => l.etat === f).length)
-  const liste = lignes.filter((l) => filtre === 'toutes' || l.etat === filtre)
+
+  // La demande ouverte : en pleine page, avec le retour à la liste (filtres gardés).
+  const recherche = params.toString()
+  const retour = `${ROUTES.espaceConsultant.demandes}${recherche ? `?${recherche}` : ''}`
+  if (id) {
+    const ouverte = lignes.find((l) => l.id === id)
+    if (!ouverte) return <MessagePage type="404" />
+    return (
+      <div className="flex flex-col gap-2">
+        <BandeauVerification moi={moi} />
+        <Button asChild variant="link-muted" className="self-start px-0">
+          <Lien to={retour}>
+            <ArrowLeft aria-hidden />
+            {t('titre')}
+          </Lien>
+        </Button>
+        {ouverte.demande ? <DetailDemande d={ouverte.demande} situation={ouverte.situation} /> : <DetailDevis {...ouverte.devis!} situation={ouverte.situation} />}
+      </div>
+    )
+  }
+
+  const type: TypeDemande = TYPES.find((x) => x === params.get('type')) ?? 'tous'
+  const duType = lignes.filter((l) => type === 'tous' || (type === 'devis' ? !!l.devis : !!l.demande))
+  const filtre: Filtre = FILTRES.find((f) => f === params.get('statut')) ?? 'aTraiter'
+  const nombre = (f: Filtre) => (f === 'toutes' ? duType.length : duType.filter((l) => SITUATIONS[l.situation].groupe === f).length)
+  const liste = duType.filter((l) => filtre === 'toutes' || SITUATIONS[l.situation].groupe === filtre)
   const paginee = pageDe(liste, Number(params.get('page') ?? 1), PAR_PAGE)
-  const ouverte = id ? lignes.find((l) => l.id === id) : undefined
-  if (id && !ouverte) return <MessagePage type="404" />
-  // Sur ordinateur, la première demande de la page est ouverte à droite, comme sur l'image.
-  const choisie = ouverte ?? paginee.elements[0]
-  const repondues = lignes.length - nombre('nouvelles') - nombre('traitement')
+  const groupe = (g: Filtre) => lignes.filter((l) => SITUATIONS[l.situation].groupe === g).length
+  const decidees = groupe('confirmees') + groupe('closes')
   const chiffres: Chiffre[] = [
-    { nom: t('chiffres.nouvelles'), valeur: num(nombre('nouvelles')) },
-    { nom: t('chiffres.traitement'), valeur: num(nombre('traitement')) },
-    { nom: t('chiffres.propositions'), valeur: num(nombre('propositions')) },
-    { nom: t('chiffres.confirmees'), valeur: num(nombre('confirmees')) },
-    { nom: t('chiffres.conversion'), valeur: repondues ? pct(nombre('confirmees') / repondues) : '—' },
+    { nom: t('chiffres.nouvelles'), valeur: num(lignes.filter((l) => l.situation === 'nouvelle').length) },
+    { nom: t('chiffres.aTraiter'), valeur: num(groupe('aTraiter')) },
+    { nom: t('chiffres.attente'), valeur: num(groupe('attente')) },
+    { nom: t('chiffres.confirmees'), valeur: num(groupe('confirmees')) },
+    { nom: t('chiffres.conversion'), valeur: decidees ? pct(groupe('confirmees') / decidees) : '—' },
   ]
-  // Le filtre et la page restent dans l'adresse quand on ouvre une demande.
-  const recherche = [filtre !== 'toutes' && `statut=${filtre}`, paginee.page > 1 && `page=${paginee.page}`].filter(Boolean).join('&')
   const suffixe = recherche ? `?${recherche}` : ''
   return (
     <div className="flex flex-col gap-2">
       <BandeauVerification moi={moi} />
       <EnteteEspace titre={t('titre')} sousTitre={t('sousTitre')} />
-      <CartePro titre={t('chiffres.titre')} titreMasque className={ouverte ? 'max-lg:hidden' : undefined}>
+      <CartePro titre={t('chiffres.titre')} titreMasque>
         <BandeauChiffres colonnes={5} colonnesMobile={2} chiffres={chiffres} bordure="bas" />
-        <RangeePuces ariaLabel={t('filtreAria')} valeur={filtre} onChange={(f) => setParams((p) => (f === 'toutes' ? p.delete('statut') : p.set('statut', f), p.delete('page'), p))} options={FILTRES.map((f) => ({ valeur: f, libelle: t(`filtres.${f}`, { n: nombre(f) }) }))} />
+        <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
+          <RangeePuces ariaLabel={t('filtreAria')} valeur={filtre} onChange={(f) => setParams((p) => (f === 'aTraiter' ? p.delete('statut') : p.set('statut', f), p.delete('page'), p))} options={FILTRES.map((f) => ({ valeur: f, libelle: t(`filtres.${f}`, { n: nombre(f) }) }))} />
+          <FiltreDeroulant label={t('types.aria')} valeur={type} options={TYPES.map((x) => ({ valeur: x, libelle: t(`types.${x}`) }))} surChoix={(x) => setParams((p) => (x === 'tous' ? p.delete('type') : p.set('type', x), p.delete('page'), p))} />
+        </div>
       </CartePro>
-      {liste.length === 0 && !ouverte ? (
+      {liste.length === 0 ? (
         <CartePro>
-          <EmptyState icone={Inbox} titre={filtre === 'nouvelles' ? t('videNouvelles') : t('vide')} texte={t('videTexte')} className="border-0 bg-transparent" />
+          <EmptyState icone={Inbox} titre={t(`vides.${filtre}`)} texte={t('videTexte')} className="border-0 bg-transparent" />
         </CartePro>
       ) : (
-        <ListeDetail
-          ouvert={!!ouverte}
-          retour={{ label: t('titre'), to: `${ROUTES.espaceConsultant.demandes}${suffixe}` }}
-          liste={
-            <>
-              <ul className="flex flex-col gap-2">
-                {paginee.elements.map((l) => (
-                  <li key={l.id}>
-                    <CarteLigne l={l} active={l.id === choisie?.id} vers={`${ROUTES.espaceConsultant.demande(l.id)}${suffixe}`} />
-                  </li>
-                ))}
-              </ul>
-              <PaginationListe page={paginee.page} pages={paginee.pages} total={liste.length} parPage={PAR_PAGE} unite={t('unite', { count: liste.length })} onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))} />
-            </>
-          }
-          detail={choisie?.demande ? <DetailDemande key={choisie.id} d={choisie.demande} marquer={!!ouverte} /> : choisie?.devis ? <DetailDevis key={choisie.id} {...choisie.devis} /> : null}
-        />
+        <>
+          <ListeBoite label={t('titre')} cartes>
+            {paginee.elements.map((l) => (
+              <LigneDemande key={l.id} l={l} vers={`${ROUTES.espaceConsultant.demande(l.id)}${suffixe}`} />
+            ))}
+          </ListeBoite>
+          <PaginationListe page={paginee.page} pages={paginee.pages} total={liste.length} parPage={PAR_PAGE} unite={t('unite', { count: liste.length })} onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))} />
+        </>
       )}
     </div>
   )
 }
 
-/** Une demande dans la liste (image du client) : titre, client, lieu ou mode, budget, reçue il y a…, pastille rouge si nouvelle. */
-function CarteLigne({ l, active, vers }: { l: Ligne; active: boolean; vers: string }) {
+/**
+ * Une demande dans la liste (rangée le 2026-12-16, « plus simple et propre ») : la photo ou le
+ * logo du client, son nom ; l'objet ; le mode et le budget ; l'état en un mot ; quand elle est
+ * arrivée. Nouvelle : en gras, avec un point bleu.
+ */
+function LigneDemande({ l, vers }: { l: Ligne; vers: string }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'demandes' })
   const { t: tc } = useTranslation()
-  const titre = l.demande?.objet ?? l.devis!.dd.titre
+  const compte = useCollection('comptes').find((c) => c.id === (l.demande?.clientCompteId ?? l.devis?.dd.clientCompteId))
+  const type = l.demande?.clientType ?? l.devis!.dd.clientType
   const client = l.demande?.clientNom ?? l.devis!.dd.clientNom
   const mode = l.demande?.mode ?? l.devis!.dd.mode
   const budget = l.demande?.budget ? tc(`consultation.budgets.${l.demande.budget as 'moins50'}`) : l.devis?.dd.budget ? tc(`consultation.budgetsDevis.${l.devis.dd.budget as 'moins200'}`) : undefined
   return (
-    <Lien
-      to={vers}
-      aria-current={active ? 'true' : undefined}
-      className={cn('relative flex flex-col gap-1.5 rounded-lg border bg-card p-3.5 no-underline transition-colors hover:border-primary', active ? 'border-primary ring-1 ring-primary' : 'border-border')}
-    >
-      {l.etat === 'nouvelles' && <span role="img" aria-label={t('nouvelle')} className="absolute top-3 right-3 size-2.5 rounded-full bg-destructive" />}
-      <span className="flex flex-wrap items-center gap-1.5 pr-5">
-        {l.demande ? <BadgeDemande statut={l.demande.statut} /> : <Badge variant="violet">{t('devisComparatif', { count: l.devis!.dd.expertIds.length })}</Badge>}
-        {l.devis && <Badge variant={l.devis.v.statut === 'aEnvoyer' ? 'amber' : l.devis.v.statut === 'retenu' ? 'green' : l.devis.v.statut === 'envoye' ? 'blue' : 'gray'}>{tc(`consultation.statutsDevis.${l.devis.v.statut}`)}</Badge>}
-      </span>
-      <b className="text-base break-words text-foreground">{titre}</b>
-      <span className="flex items-center gap-1.5 text-meta text-muted-foreground">
-        <Building2 className="size-3.5 shrink-0" aria-hidden />
-        {client}
-      </span>
-      <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-meta text-muted-foreground">
-        <span className="flex items-center gap-1.5">
-          {mode === 'enLigne' ? <MonitorSmartphone className="size-3.5 shrink-0" aria-hidden /> : <MapPin className="size-3.5 shrink-0" aria-hidden />}
-          {tc(`consultation.modesCourts.${mode}`)}
-          {budget && <> · <b className="font-bold text-foreground">{budget}</b></>}
-        </span>
-        <span>{t('recue', { quand: dateRelative(l.le) })}</span>
-      </span>
-    </Lien>
+    <LigneBoite
+      large
+      vers={vers}
+      active={false}
+      nonLue={l.situation === 'nouvelle'}
+      nonLueLabel={t('nouvelle')}
+      image={<LogoEcole src={compte?.avatar || undefined} nom={client} genre={type === 'ecole' ? 'ecole' : type === 'entreprise' ? 'entreprise' : 'personne'} civilite={compte?.civilite} className="size-10 rounded-full text-xs" />}
+      nom={client}
+      droite={dateRelative(l.le)}
+      sujet={l.demande?.objet ?? l.devis!.dd.titre}
+      details={[l.devis ? t('devisComparatif', { count: l.devis.dd.expertIds.length }) : tc(`consultation.typesClient.${type}`), tc(`consultation.modesCourts.${mode}`), budget].filter(Boolean).join(' · ')}
+      etat={<BadgeSituation s={l.situation} />}
+    />
   )
 }
 
 /** Le détail d'une demande, à droite : le besoin, ce que le client a choisi, puis la réponse. */
-function DetailDemande({ d, marquer }: { d: DemandeConsultation; marquer: boolean }) {
+function DetailDemande({ d, situation }: { d: DemandeConsultation; situation: Situation }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'demandes' })
   const { t: tc } = useTranslation()
   const moi = useMoiConsultant()
@@ -184,8 +218,8 @@ function DetailDemande({ d, marquer }: { d: DemandeConsultation; marquer: boolea
   const [fenetre, setFenetre] = useState<'accepter' | 'refuser' | null>(null)
   // Ouverte par le consultant : elle n'est plus « Nouvelle » (« En traitement »).
   useEffect(() => {
-    if (marquer && d.statut === 'envoyee' && !d.vueLe) void data.update('demandesConsultation', d.id, { vueLe: new Date().toISOString() })
-  }, [marquer, d.id, d.statut, d.vueLe])
+    if (d.statut === 'envoyee' && !d.vueLe) void data.update('demandesConsultation', d.id, { vueLe: new Date().toISOString() })
+  }, [d.id, d.statut, d.vueLe])
   if (!moi) return null
   // Une mission de plusieurs jours : une période, pas de créneau.
   const mission = d.creneaux.length === 0 && !!d.periode
@@ -197,7 +231,7 @@ function DetailDemande({ d, marquer }: { d: DemandeConsultation; marquer: boolea
   }
   return (
     <>
-      <CartePro titre={d.objet} description={t('detail.sousTitre', { client: d.clientNom, reference: d.reference })} action={<BadgeDemande statut={d.statut} />}>
+      <CartePro titre={d.objet} description={t('detail.sousTitre', { client: d.clientNom, reference: d.reference })} action={<BadgeSituation s={situation} />}>
         <Encadre ton={etat[d.statut].ton}>{etat[d.statut].texte}</Encadre>
         {d.statut === 'envoyee' && (
           <span className="flex flex-wrap gap-2">
@@ -264,11 +298,12 @@ function DetailDemande({ d, marquer }: { d: DemandeConsultation; marquer: boolea
 }
 
 /** Une demande de devis comparatif, à droite : ce que le client demande ; le devis s'envoie sur sa page. */
-function DetailDevis({ v, dd }: { v: DevisConsultant; dd: DemandeDevis }) {
+function DetailDevis({ v, dd, situation }: { v: DevisConsultant; dd: DemandeDevis; situation: Situation }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'demandes' })
   const { t: tc } = useTranslation()
   return (
-    <CartePro titre={dd.titre} description={t('detail.sousTitre', { client: dd.clientNom, reference: dd.reference })} action={<Badge variant="violet">{t('devisComparatif', { count: dd.expertIds.length })}</Badge>}>
+    <CartePro titre={dd.titre} description={t('detail.sousTitre', { client: dd.clientNom, reference: dd.reference })} action={<BadgeSituation s={situation} />}>
+      <p className="text-sm text-muted-foreground">{t('devisComparatifTexte', { count: dd.expertIds.length })}</p>
       <Button asChild className="self-start">
         <Lien to={ROUTES.espaceConsultant.devis(dd.id)}>{v.statut === 'aEnvoyer' ? t('envoyerDevis') : t('voirDevis')}</Lien>
       </Button>
