@@ -9,6 +9,7 @@ import { PhotoConsultant } from '@/modules/consultation/consultants/components/B
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
 import { FenetreInscription, LigneSession } from '@/modules/consultation/consultants/components/formations/BlocsFormation'
 import { usePlacesTexte } from '@/modules/consultation/consultants/hooks/useTextesSession'
+import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { Ariane, BoutonFavori } from '@/modules/ecole/etablissements/components/Bases'
 import { BoutonPartager, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { BarreActionMobile } from '@/shared/blocs/BarreActionMobile'
@@ -51,6 +52,7 @@ function Page() {
   const sessions = useCollection('sessionsFormation').filter((s) => s.serviceId === id)
   const inscriptions = useCollection('inscriptionsFormation')
   const placesTexte = usePlacesTexte()
+  const { prix } = useTextesService()
   const [maintenant] = useState(() => new Date())
   const [choisie, setChoisie] = useState<SessionFormation | null>(null)
   // La formation d'un consultant visible (ou la sienne, en aperçu), en ligne et pas masquée par YIBOLO.
@@ -127,7 +129,7 @@ function Page() {
                 <TitreCarte niveau={3}>
                   <UsersRound className="size-5 text-primary" aria-hidden /> {t('equipe.titre')}
                 </TitreCarte>
-                <p className="text-sm text-muted-foreground">{t('equipe.texte')}</p>
+                <p className="text-sm text-muted-foreground">{t('equipe.texte', { prix: prix(service) })}</p>
                 <Button asChild variant="secondary">
                   <Lien to={ROUTES.demander(c.id, service.id)}>{t('equipe.bouton')}</Lien>
                 </Button>

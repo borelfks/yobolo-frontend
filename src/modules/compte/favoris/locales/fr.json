@@ -58,7 +58,7 @@
     "prochaineSession": "Prochaine session le {{quand}} · {{prix}} la place",
     "prochaineSessionGratuite": "Prochaine session le {{quand}} · gratuite",
     "gratuite": "Formation gratuite",
-    "prixPlace": "À partir de {{prix}} la place"
+    "prixPlace": "{{prix}} la place"
   },
   "vide": {
     "titre": "Aucun favori pour le moment",

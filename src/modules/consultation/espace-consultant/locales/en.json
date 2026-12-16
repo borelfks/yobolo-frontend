@@ -382,15 +382,18 @@
       },
       "duree": {
         "consultation": "Length of a session",
+        "formation": "Length of the training",
         "pack": "Length of the package"
       },
       "tarification": "Pricing",
       "tarif": {
         "heure": "Hourly rate (FCFA)",
         "forfait": "Price of the service (FCFA)",
+        "formation": "Price per place (FCFA)",
         "pack": "Price of the package (FCFA)"
       },
       "devisInfo": "On quotation: the client describes their need and you propose a price.",
+      "participants": "Places per session",
       "attestation": "Certificate of attendance at the end",
       "livrables": "Deliverables",
       "livrablesExemple": "E.g. Diagnostic report",
@@ -410,6 +413,9 @@
       "actif": "Online",
       "actifAide": "The service appears on your public page; switched off, it is hidden.",
       "frais": "YIBOLO takes 10% of each payment: you receive {{net}}.",
+      "gratuite": "Free training: participants pay nothing",
+      "dureeAide": "Suggests the last day of each session (2 days: Monday to Tuesday).",
+      "participantsAide": "Also the largest group for a team request.",
       "tarifGroupeAide": "When a team asks you for the training separately. The price per place is set for each session.",
       "sessions": "Sessions",
       "sessionsFacultatif": "(optional)",
@@ -418,11 +424,12 @@
       "sessionNouvelle": "New",
       "retirerSession": "Remove",
       "gererSessions": "Manage sessions and participants →",
+      "tarifPlaceAide": "What each participant pays.",
       "sessionN": "Session {{n}}",
       "sessionsPubliees_one": "Session already published",
       "sessionsPubliees_other": "Sessions already published ({{count}})",
-      "ajouterAutreSession": "Add another session",
-      "surSiteEquipe": "I can also run it at the client’s premises (on site), for a team"
+      "aucuneSession": "No session: the training can only be requested for a team. Add a session so that clients can register.",
+      "ajouterAutreSession": "Add another session"
     },
     "annuler": "Cancel",
     "publier": {
@@ -438,12 +445,12 @@
       "description": "Describe the service in at least 20 characters.",
       "domaine": "Choose the field.",
       "tarif": "Enter a price in FCFA (at least 1,000).",
+      "participants": "Enter a number of places between 2 and 500.",
       "contenu": "Add at least two items to the package.",
       "modes": "Choose at least one way of working.",
       "adresse": "Enter your office address.",
       "seances": "Enter a number of sessions between 2 and 20.",
-      "prixForfait": "The bundle must cost less than separate sessions.",
-      "sessions": "Add at least one session."
+      "prixForfait": "The bundle must cost less than separate sessions."
     },
     "sections": {
       "service": {
@@ -453,11 +460,13 @@
       },
       "prix": {
         "consultation": "Price and length",
+        "formation": "Price and places",
         "pack": "Price and length"
       },
+      "prixAide": "Used by each session; a session can have its own places and price.",
       "modes": "How you work",
       "sessions": "Sessions",
-      "sessionsAide": "Each session has its dates, times, venue, places and price per place. Clients register for one of them.",
+      "sessionsAide": "A training course can have several sessions: each has its dates, times and venue. Clients register for one of them.",
       "publication": "Publication"
     }
   },
@@ -1129,7 +1138,7 @@
       "adresseExemple": "E.g.: Bastos, rue 1.750, Yaoundé",
       "places": "Number of places",
       "prix": "Price per place (FCFA)",
-      "prixAide": "What each participant pays; 0: free session. YIBOLO keeps 10% on payment.",
+      "prixAide": "What each participant pays (0: free session). YIBOLO’s 10% is deducted on payment.",
       "prixExemple": "E.g.: 35000",
       "annuler": "Cancel",
       "publier": "Publish the session",
@@ -1149,7 +1158,9 @@
       "auAide": "The same day for a single day.",
       "heureDebut": "From (start time)",
       "heureFin": "To (end time)",
-      "heuresAide": "Each day of the session."
+      "heuresAide": "Each day of the session.",
+      "placesAideFormation": "Empty: the training’s places.",
+      "prixAideFormation": "Empty: the training’s price per place."
     },
     "fermer": "Close registration",
     "rouvrir": "Reopen registration",

@@ -58,7 +58,7 @@
     "prochaineSession": "Next session on {{quand}} · {{prix}} per place",
     "prochaineSessionGratuite": "Next session on {{quand}} · free",
     "gratuite": "Free training",
-    "prixPlace": "From {{prix}} per place"
+    "prixPlace": "{{prix}} per place"
   },
   "vide": {
     "titre": "No favourites yet",

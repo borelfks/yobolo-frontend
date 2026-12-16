@@ -382,15 +382,18 @@
       },
       "duree": {
         "consultation": "Durée d’une séance",
+        "formation": "Durée de la formation",
         "pack": "Durée du pack"
       },
       "tarification": "Mode de tarification",
       "tarif": {
         "heure": "Tarif de l’heure (FCFA)",
         "forfait": "Prix de la prestation (FCFA)",
+        "formation": "Prix d’une place (FCFA)",
         "pack": "Prix du pack (FCFA)"
       },
       "devisInfo": "Sur devis : le client décrit son besoin et vous lui proposez un prix.",
+      "participants": "Places par session",
       "attestation": "Attestation de participation à la fin",
       "livrables": "Livrables",
       "livrablesExemple": "Ex. : Rapport de diagnostic",
@@ -410,6 +413,9 @@
       "actif": "En ligne",
       "actifAide": "Le service paraît sur votre page publique ; désactivé, il est caché.",
       "frais": "YIBOLO prélève 10 % sur chaque paiement : vous recevez {{net}}.",
+      "gratuite": "Formation gratuite : les participants ne paient rien",
+      "dureeAide": "Propose le dernier jour de chaque session (2 jours : du lundi au mardi).",
+      "participantsAide": "C’est aussi le plus grand groupe pour une demande d’équipe.",
       "tarifGroupeAide": "Quand une équipe vous demande la formation à part. Le prix d’une place se fixe pour chaque session.",
       "sessions": "Sessions",
       "sessionsFacultatif": "(facultatif)",
@@ -418,11 +424,12 @@
       "sessionNouvelle": "Nouvelle",
       "retirerSession": "Retirer",
       "gererSessions": "Gérer les sessions et les inscrits →",
+      "tarifPlaceAide": "Ce que paie chaque participant.",
       "sessionN": "Session {{n}}",
       "sessionsPubliees_one": "Session déjà publiée",
       "sessionsPubliees_other": "Sessions déjà publiées ({{count}})",
-      "ajouterAutreSession": "Ajouter une autre session",
-      "surSiteEquipe": "Je peux aussi l’organiser chez le client (sur site), pour une équipe"
+      "aucuneSession": "Aucune session : la formation pourra seulement être demandée pour une équipe. Ajoutez une session pour que les clients s’y inscrivent.",
+      "ajouterAutreSession": "Ajouter une autre session"
     },
     "annuler": "Annuler",
     "publier": {
@@ -438,12 +445,12 @@
       "description": "Décrivez le service en 20 caractères au moins.",
       "domaine": "Choisissez le domaine.",
       "tarif": "Indiquez un prix en FCFA (1 000 au moins).",
+      "participants": "Indiquez un nombre de places entre 2 et 500.",
       "contenu": "Ajoutez au moins deux éléments au pack.",
       "modes": "Choisissez au moins un mode d’intervention.",
       "adresse": "Indiquez l’adresse de vos locaux.",
       "seances": "Indiquez un nombre de séances entre 2 et 20.",
-      "prixForfait": "Le forfait doit coûter moins que les séances séparées.",
-      "sessions": "Ajoutez au moins une session."
+      "prixForfait": "Le forfait doit coûter moins que les séances séparées."
     },
     "sections": {
       "service": {
@@ -453,11 +460,13 @@
       },
       "prix": {
         "consultation": "Prix et durée",
+        "formation": "Prix et places",
         "pack": "Prix et durée"
       },
+      "prixAide": "Repris par chaque session ; une session peut avoir ses propres places et son propre prix.",
       "modes": "Mode d’intervention",
       "sessions": "Sessions",
-      "sessionsAide": "Chaque session a ses dates, ses horaires, son lieu, ses places et le prix d’une place. Les clients s’inscrivent à l’une d’elles.",
+      "sessionsAide": "Une formation peut avoir plusieurs sessions : chacune a ses dates, ses horaires et son lieu. Les clients s’inscrivent à l’une d’elles.",
       "publication": "Publication"
     }
   },
@@ -1129,7 +1138,7 @@
       "adresseExemple": "Ex. : Bastos, rue 1.750, Yaoundé",
       "places": "Nombre de places",
       "prix": "Prix d’une place (FCFA)",
-      "prixAide": "Ce que paie chaque participant ; 0 : session gratuite. YIBOLO retient 10 % à l’encaissement.",
+      "prixAide": "Ce que paie chaque participant (0 : session gratuite). Les 10 % de YIBOLO sont retenus à l’encaissement.",
       "prixExemple": "Ex. : 35000",
       "annuler": "Annuler",
       "publier": "Publier la session",
@@ -1149,7 +1158,9 @@
       "auAide": "Le même jour pour une seule journée.",
       "heureDebut": "De (heure de début)",
       "heureFin": "À (heure de fin)",
-      "heuresAide": "Chaque jour de la session."
+      "heuresAide": "Chaque jour de la session.",
+      "placesAideFormation": "Vide : les places de la formation.",
+      "prixAideFormation": "Vide : le prix d’une place de la formation."
     },
     "fermer": "Fermer les inscriptions",
     "rouvrir": "Rouvrir les inscriptions",
