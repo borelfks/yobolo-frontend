@@ -459,11 +459,7 @@
     "pieces": "Attachments",
     "messages": "Messages",
     "etat": {
-      "proposee": "{{consultant}} sent you a proposal on {{date}}. Once accepted, it serves as the agreement.",
-      "modification": "You asked for a change: {{consultant}} is preparing a new version.",
       "refusee": "You declined this proposal. Reason: {{motif}}",
-      "enCours": "The assignment is in progress: pay each stage in turn and review the submitted deliverables.",
-      "aConfirmer": "{{consultant}} has finished the assignment: every stage is paid and every deliverable approved. Confirm the end, then give your review.",
       "terminee": "Assignment finished on {{date}}. Give your review to help other clients.",
       "termineeAvis": "Assignment finished. Thank you for your review."
     },
@@ -557,6 +553,34 @@
       "bouton": "Confirm and review",
       "erreur": "Tick the box to confirm.",
       "fait": "Assignment finished: thank you!"
+    },
+    "afaire": {
+      "titre": "To do now",
+      "titreAttente": "Where the assignment stands",
+      "repondre": "Reply to {{consultant}}’s proposal",
+      "repondreTexte": "{{montant}} in several stages, sent on {{date}}. Read it under “The proposal”: if you accept, you pay the first stage.",
+      "attendreVersion": "{{consultant}} is preparing a new version",
+      "prevenu": "Nothing to do for now: you will be notified.",
+      "refusee": "You declined this proposal",
+      "payer": "Pay stage {{n}}: {{titre}}",
+      "payerTexte": "{{montant}} · due on {{date}}",
+      "examiner": "Review the deliverable “{{titre}}”",
+      "examinerTexte": "Submitted on {{date}}: approve it or ask for changes.",
+      "travaille": "{{consultant}} is working on the assignment",
+      "confirmer": "Confirm the end of the assignment",
+      "confirmerTexte": "{{consultant}} has finished: check the deliverables, then confirm.",
+      "evaluer": "Review {{consultant}}",
+      "terminee": "Assignment completed"
+    },
+    "onglets": {
+      "suivi": "Progress",
+      "messages": "Messages ({{count}})",
+      "proposition": "The proposal",
+      "paiements": "Payments"
+    },
+    "avancement": {
+      "etapes": "Stages paid: {{n}} of {{total}}",
+      "livrables": "Deliverables approved: {{n}} of {{total}}"
     }
   },
   "devis": {

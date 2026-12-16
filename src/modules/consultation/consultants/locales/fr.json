@@ -459,11 +459,7 @@
     "pieces": "Pièces jointes",
     "messages": "Messages",
     "etat": {
-      "proposee": "{{consultant}} vous a envoyé une proposition le {{date}}. Une fois acceptée, elle tient lieu de convention.",
-      "modification": "Vous avez demandé une modification : {{consultant}} prépare une nouvelle version.",
       "refusee": "Vous avez refusé cette proposition. Motif : {{motif}}",
-      "enCours": "La mission est en cours : payez chaque étape à son tour et examinez les livrables déposés.",
-      "aConfirmer": "{{consultant}} a terminé la mission : toutes les étapes sont payées et tous les livrables validés. Confirmez la fin, puis donnez votre avis.",
       "terminee": "Mission terminée le {{date}}. Donnez votre avis pour aider les autres clients.",
       "termineeAvis": "Mission terminée. Merci pour votre avis."
     },
@@ -557,6 +553,34 @@
       "bouton": "Confirmer et évaluer",
       "erreur": "Cochez la case pour confirmer.",
       "fait": "Mission terminée : merci !"
+    },
+    "afaire": {
+      "titre": "À faire maintenant",
+      "titreAttente": "Où en est la mission",
+      "repondre": "Répondez à la proposition de {{consultant}}",
+      "repondreTexte": "{{montant}} en plusieurs étapes, envoyée le {{date}}. Lisez-la dans « La proposition » : en l’acceptant, vous payez la première étape.",
+      "attendreVersion": "{{consultant}} prépare une nouvelle version",
+      "prevenu": "Rien à faire pour l’instant : vous serez prévenu(e).",
+      "refusee": "Vous avez refusé cette proposition",
+      "payer": "Payer l’étape {{n}} : {{titre}}",
+      "payerTexte": "{{montant}} · échéance le {{date}}",
+      "examiner": "Examiner le livrable « {{titre}} »",
+      "examinerTexte": "Déposé le {{date}} : validez-le ou demandez des ajustements.",
+      "travaille": "{{consultant}} avance sur la mission",
+      "confirmer": "Confirmer la fin de la mission",
+      "confirmerTexte": "{{consultant}} a terminé : vérifiez les livrables, puis confirmez.",
+      "evaluer": "Donner votre avis sur {{consultant}}",
+      "terminee": "Mission terminée"
+    },
+    "onglets": {
+      "suivi": "Suivi",
+      "messages": "Messages ({{count}})",
+      "proposition": "La proposition",
+      "paiements": "Paiements"
+    },
+    "avancement": {
+      "etapes": "Étapes payées : {{n}} sur {{total}}",
+      "livrables": "Livrables validés : {{n}} sur {{total}}"
     }
   },
   "devis": {

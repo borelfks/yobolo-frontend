@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Check, CircleCheck, FileText } from 'lucide-react'
+import { ArrowRight, Check, CircleCheck, FileText, Hourglass } from 'lucide-react'
 import { useCollection } from '@/data'
 import { Badge } from '@/shared/shadcn/badge'
+import { Progress } from '@/shared/shadcn/progress'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/shadcn/tabs'
 import { Button } from '@/shared/shadcn/button'
 import { BarreEtapes } from '@/shared/blocs/Formulaire'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
@@ -26,7 +28,7 @@ const TON_LIVRABLE = { aValider: 'amber', valide: 'green', ajustement: 'red' } a
 /** Une section d'une mission : un titre, puis son contenu (dans une carte de compte ou de l'espace). */
 export function SectionMission({ titre, action, children }: { titre: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-2 border-t border-border pt-4">
+    <section className="flex flex-col gap-2 border-t border-border pt-4 first:border-t-0 first:pt-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-base font-extrabold text-foreground">{titre}</h2>
         {action}
@@ -169,5 +171,84 @@ export function PaiementsMission({ m, consultant = false }: { m: Pick<Mission, '
         />
       ))}
     </div>
+  )
+}
+
+/** Une chose à faire (ou qu'on attend) sur une mission : son titre, un détail, son bouton ; `attente` : c'est à l'autre d'agir. */
+export type TacheMission = { id: string; titre: string; texte?: string; action?: ReactNode; attente?: boolean }
+
+/**
+ * « À faire maintenant » (demande du 2026-12-16 : la page « trop touffue, ça
+ * embrouille ») : en tête de la mission, ce qu'il faut faire tout de suite
+ * (payer une étape, examiner un livrable, déposer, terminer…) avec son bouton,
+ * ou ce qu'on attend de l'autre. Le reste est rangé dans les onglets.
+ */
+export function AFaireMission({ taches }: { taches: TacheMission[] }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'mission.afaire' })
+  if (taches.length === 0) return null
+  const attente = taches.every((x) => x.attente)
+  return (
+    <section aria-label={attente ? t('titreAttente') : t('titre')} className={cn('flex flex-col gap-1 rounded-lg border p-4', attente ? 'border-border bg-background' : 'border-primary/30 bg-primary-wash')}>
+      <b className="text-xs font-extrabold tracking-wide text-muted-foreground uppercase">{attente ? t('titreAttente') : t('titre')}</b>
+      <ul className="flex flex-col">
+        {taches.map((x) => (
+          <li key={x.id} className="flex flex-wrap items-center gap-3 border-t border-border/60 py-2.5 first:border-t-0">
+            <span aria-hidden className={cn('grid size-9 shrink-0 place-items-center rounded-full', x.attente ? 'bg-muted text-muted-foreground' : 'bg-primary text-primary-foreground')}>
+              {x.attente ? <Hourglass className="size-4" /> : <ArrowRight className="size-4" />}
+            </span>
+            <span className="flex min-w-0 flex-[1_1_220px] flex-col gap-0.5">
+              <b className="text-sm break-words text-foreground">{x.titre}</b>
+              {x.texte && <span className="text-meta break-words text-muted-foreground">{x.texte}</span>}
+            </span>
+            {x.action && <span className="flex flex-wrap gap-2">{x.action}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** Où en est la mission, en une ligne : étapes payées, livrables validés, et une barre. */
+export function AvancementMission({ m }: { m: Pick<Mission, 'etapes' | 'livres' | 'livrables'> }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'mission' })
+  const payees = m.etapes.filter((e) => e.paiementId).length
+  const valides = m.livres.filter((l) => l.statut === 'valide').length
+  const prevus = Math.max(m.livrables.length, m.livres.length)
+  const total = m.etapes.length + prevus
+  return (
+    <div className="flex flex-col gap-2">
+      <span className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-foreground">
+        <span>{t('avancement.etapes', { n: payees, total: m.etapes.length })}</span>
+        <span>{t('avancement.livrables', { n: valides, total: prevus })}</span>
+      </span>
+      <Progress value={total ? ((payees + valides) / total) * 100 : 0} aria-hidden className="h-2" />
+    </div>
+  )
+}
+
+/**
+ * Les onglets d'une mission (client et consultant, un seul code) : Suivi
+ * (étapes et livrables), Messages (avec leur nombre), La proposition,
+ * Paiements. `depart` : l'onglet ouvert d'abord.
+ */
+export function OngletsMission({ depart, suivi, messages, nbMessages, proposition, paiements }: { depart: 'suivi' | 'proposition'; suivi: ReactNode; messages: ReactNode; nbMessages: number; proposition: ReactNode; paiements?: ReactNode }) {
+  const { t } = useTranslation('consultation', { keyPrefix: 'mission.onglets' })
+  return (
+    <Tabs defaultValue={depart} className="gap-4">
+      <TabsList>
+        <TabsTrigger value="suivi">{t('suivi')}</TabsTrigger>
+        <TabsTrigger value="messages">{t('messages', { count: nbMessages })}</TabsTrigger>
+        <TabsTrigger value="proposition">{t('proposition')}</TabsTrigger>
+        {paiements && <TabsTrigger value="paiements">{t('paiements')}</TabsTrigger>}
+      </TabsList>
+      <TabsContent value="suivi" className="flex flex-col gap-4">
+        {suivi}
+      </TabsContent>
+      <TabsContent value="messages">{messages}</TabsContent>
+      <TabsContent value="proposition" className="flex flex-col gap-4">
+        {proposition}
+      </TabsContent>
+      {paiements && <TabsContent value="paiements">{paiements}</TabsContent>}
+    </Tabs>
   )
 }

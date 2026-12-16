@@ -679,11 +679,7 @@
     "proposition": "La proposition",
     "messages": "Messages",
     "etat": {
-      "proposee": "Proposition envoyée à {{client}} le {{date}} : en attente de sa réponse.",
-      "modification": "Le client demande une modification ({{points}}) : « {{detail}} ». Envoyez une nouvelle version.",
       "refusee": "Le client a refusé la proposition : {{motif}}",
-      "enCours": "La mission est en cours : le client paie chaque étape à son tour ; déposez vos livrables pour qu’il les valide.",
-      "aConfirmer": "Vous avez marqué la mission terminée : {{client}} doit confirmer la fin, puis donner son avis.",
       "terminee": "Mission terminée : le client a confirmé la fin.",
       "termineeAvis": "Mission terminée : le client a donné son avis ({{note}}/5)."
     },
@@ -732,7 +728,25 @@
       "envoyer": "Envoyer au client",
       "fait": "Mission marquée terminée : le client est prévenu."
     },
-    "demandes": "Demandes de prestations"
+    "demandes": "Demandes de prestations",
+    "afaire": {
+      "attenteReponse": "{{client}} étudie votre proposition",
+      "attenteReponseTexte": "Envoyée le {{date}}. Vous serez prévenu(e) de sa réponse.",
+      "modification": "{{client}} demande une modification",
+      "refusee": "{{client}} a refusé la proposition",
+      "ajuster": "Corriger le livrable « {{titre}} »",
+      "ajusterTexte": "Ajustements demandés : {{motif}}",
+      "attentePaiement": "{{client}} doit payer l’étape {{n}} : {{titre}}",
+      "attentePaiementTexte": "{{montant}} · échéance le {{date}}",
+      "attenteValidation": "{{client}} examine le livrable « {{titre}} »",
+      "attenteValidationTexte": "Déposé le {{date}}.",
+      "deposer": "Déposer le prochain livrable",
+      "deposerTexte": "Livrables déposés : {{deposes}} sur {{prevus}} prévus.",
+      "terminer": "Marquer la mission terminée",
+      "terminerTexte": "Tout est payé et validé : {{client}} confirmera la fin.",
+      "attenteConfirmation": "{{client}} doit confirmer la fin de la mission",
+      "terminee": "Mission terminée"
+    }
   },
   "proposition": {
     "titre": "Envoyer une proposition",

@@ -679,11 +679,7 @@
     "proposition": "The proposal",
     "messages": "Messages",
     "etat": {
-      "proposee": "Proposal sent to {{client}} on {{date}}: waiting for their answer.",
-      "modification": "The client asks for a change ({{points}}): “{{detail}}”. Send a new version.",
       "refusee": "The client declined the proposal: {{motif}}",
-      "enCours": "The assignment is in progress: the client pays each stage in turn; submit your deliverables for approval.",
-      "aConfirmer": "You marked the assignment finished: {{client}} must confirm the end, then give a review.",
       "terminee": "Assignment finished: the client confirmed the end.",
       "termineeAvis": "Assignment finished: the client gave a review ({{note}}/5)."
     },
@@ -732,7 +728,25 @@
       "envoyer": "Send to the client",
       "fait": "Assignment marked finished: the client has been told."
     },
-    "demandes": "Service requests"
+    "demandes": "Service requests",
+    "afaire": {
+      "attenteReponse": "{{client}} is reviewing your proposal",
+      "attenteReponseTexte": "Sent on {{date}}. You will be notified of their reply.",
+      "modification": "{{client}} is asking for a change",
+      "refusee": "{{client}} declined the proposal",
+      "ajuster": "Correct the deliverable “{{titre}}”",
+      "ajusterTexte": "Changes requested: {{motif}}",
+      "attentePaiement": "{{client}} must pay stage {{n}}: {{titre}}",
+      "attentePaiementTexte": "{{montant}} · due on {{date}}",
+      "attenteValidation": "{{client}} is reviewing the deliverable “{{titre}}”",
+      "attenteValidationTexte": "Submitted on {{date}}.",
+      "deposer": "Submit the next deliverable",
+      "deposerTexte": "Deliverables submitted: {{deposes}} of {{prevus}} planned.",
+      "terminer": "Mark the assignment as completed",
+      "terminerTexte": "Everything is paid and approved: {{client}} will confirm the end.",
+      "attenteConfirmation": "{{client}} must confirm the end of the assignment",
+      "terminee": "Assignment completed"
+    }
   },
   "proposition": {
     "titre": "Send a proposal",
