@@ -14,7 +14,7 @@ import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
 import { telecharger } from '@/shared/utils/fichiers'
 import { fcfa } from '@/shared/utils/format'
-import { etatEtape, totalMission } from '@/shared/utils/missions'
+import { etatEtape, historiqueDe, totalMission, versionDe } from '@/shared/utils/missions'
 
 /*
  * Les blocs d'une mission, communs au client (« Mes consultations ») et au
@@ -210,10 +210,10 @@ export function OngletsMission({ depart, suivi, messages, nbMessages, propositio
   const { t } = useTranslation('consultation', { keyPrefix: 'mission.onglets' })
   return (
     <Tabs defaultValue={depart} className="gap-4">
-      <TabsList data-imprimer="non">
+      <TabsList data-imprimer="non" className="flex-wrap overflow-x-visible">
         <TabsTrigger value="suivi">{t('suivi')}</TabsTrigger>
         <TabsTrigger value="messages">{t('messages', { count: nbMessages })}</TabsTrigger>
-        <TabsTrigger value="proposition">{convention ? t('convention') : t('proposition')}</TabsTrigger>
+        <TabsTrigger value="proposition">{convention ? t('convention') : t('conventionASigner')}</TabsTrigger>
         {paiements && <TabsTrigger value="paiements">{t('paiements')}</TabsTrigger>}
       </TabsList>
       <TabsContent value="suivi" className="flex flex-col gap-4">
@@ -235,7 +235,7 @@ export function OngletsMission({ depart, suivi, messages, nbMessages, propositio
  * consultant signe en envoyant sa proposition, le client en l'acceptant. « Télécharger (PDF) »
  * l'imprime.
  */
-export function ConventionMission({ m }: { m: Mission }) {
+export function ConventionMission({ m, actions }: { m: Mission; /** Ce que le lecteur peut faire tant qu'elle n'est pas signée (client : signer, modification, refuser ; consultant : la modifier). */ actions?: ReactNode }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'mission.convention' })
   const { t: tc } = useTranslation()
   const x = useCollection('experts').find((e) => e.id === m.expertId)
@@ -269,12 +269,21 @@ export function ConventionMission({ m }: { m: Mission }) {
         <MarqueYibolo />
         <span className="flex flex-col sm:items-end sm:text-right">
           <h2 className="text-titre-sm font-extrabold text-foreground">{t('titre')}</h2>
-          <span className="text-sm font-semibold text-muted-foreground">{t('ref', { ref: m.reference, date: formaterDate(m.le, 'abregee') })}</span>
+          <span className="text-sm font-semibold text-muted-foreground">{t('refVersion', { ref: m.reference, version: versionDe(m), date: formaterDate(m.le, 'abregee') })}</span>
         </span>
       </div>
-      <Button data-imprimer="non" variant="secondary" size="md" className="self-start" onClick={() => window.print()}>
-        <Download aria-hidden /> {t('telecharger')}
-      </Button>
+      <div data-imprimer="non" className="flex flex-wrap items-center gap-2">
+        {actions}
+        <Button variant="secondary" size="md" onClick={() => window.print()}>
+          <Download aria-hidden /> {t('telecharger')}
+        </Button>
+      </div>
+      {m.message && (
+        <blockquote data-imprimer="non" className="rounded-md bg-muted p-3 text-sm whitespace-pre-line text-foreground [overflow-wrap:anywhere]">
+          <span className="mb-1 block text-xs font-bold text-muted-foreground">{t('message', { nom: x?.nom ?? '' })}</span>
+          {m.message}
+        </blockquote>
+      )}
       {article(
         t('parties'),
         <div className="grid gap-2 sm:grid-cols-2">
@@ -310,7 +319,18 @@ export function ConventionMission({ m }: { m: Mission }) {
           </li>
         </ol>,
       )}
-      {article(t('conditions'), liste([t('condition1'), t('condition2'), t('condition3'), t('condition4')]))}
+      {article(
+        t('conditions'),
+        <>
+          {liste([t('condition1'), t('condition2'), t('condition3'), t('condition4')])}
+          {m.clauses && (
+            <div className="flex flex-col gap-0.5">
+              <b className="text-sm text-foreground">{t('clauses')}</b>
+              <p className="text-sm whitespace-pre-line text-foreground-soft [overflow-wrap:anywhere]">{m.clauses}</p>
+            </div>
+          )}
+        </>,
+      )}
       {article(
         t('signatures'),
         <div className="grid gap-2 sm:grid-cols-2">
@@ -318,6 +338,22 @@ export function ConventionMission({ m }: { m: Mission }) {
           {signature(t('signatureClient', { nom: m.clientNom }), m.accepteeLe)}
         </div>,
       )}
+      <section data-imprimer="non" className="flex flex-col gap-1.5 border-t border-border pt-4">
+        <h3 className="text-sm font-extrabold text-foreground">{t('historique')}</h3>
+        <ol className="flex flex-col gap-2">
+          {historiqueDe(m).map((e, i) => (
+            <li key={`${e.quoi}-${e.le}-${i}`} className="flex gap-2.5 text-sm">
+              <span aria-hidden className={cn('mt-1.5 size-2 shrink-0 rounded-full', e.quoi === 'signee' ? 'bg-success' : e.quoi === 'refusee' ? 'bg-destructive' : e.quoi === 'modificationDemandee' ? 'bg-warning' : 'bg-primary')} />
+              <span className="flex min-w-0 flex-col">
+                <span className="text-foreground">
+                  <b>{t(`evenements.${e.quoi}`, { version: e.version, client: m.clientNom, consultant: x?.nom ?? '' })}</b> <span className="text-muted-foreground">· {formaterDate(e.le, 'dateHeure')}</span>
+                </span>
+                {e.texte && <span className="text-meta break-words text-muted-foreground">{e.texte}</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
     </article>
   )
 }

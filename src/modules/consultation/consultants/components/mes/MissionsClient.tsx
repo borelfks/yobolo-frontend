@@ -84,22 +84,23 @@ export function DetailMission({ m, compte }: { m: Mission; compte: Compte }) {
 
   // Ce que le client doit faire tout de suite (ou ce qu'il attend).
   const taches: TacheMission[] = []
+  const repondre = (
+    <>
+      <Button onClick={() => setFenetre({ genre: 'accepter' })}>{t('actions.accepter')}</Button>
+      <Button variant="secondary" onClick={() => setFenetre({ genre: 'modifier' })}>
+        {t('actions.modifier')}
+      </Button>
+      <Button variant="destructive" onClick={() => setFenetre({ genre: 'refuser' })}>
+        {t('actions.refuser')}
+      </Button>
+    </>
+  )
   if (m.statut === 'proposee')
     taches.push({
       id: 'repondre',
       titre: t('afaire.repondre', { consultant: nom }),
       texte: t('afaire.repondreTexte', { montant: fcfa(totalMission(m)), date: formaterDate(m.le, 'abregee') }),
-      action: (
-        <>
-          <Button onClick={() => setFenetre({ genre: 'accepter' })}>{t('actions.accepter')}</Button>
-          <Button variant="secondary" onClick={() => setFenetre({ genre: 'modifier' })}>
-            {t('actions.modifier')}
-          </Button>
-          <Button variant="destructive" onClick={() => setFenetre({ genre: 'refuser' })}>
-            {t('actions.refuser')}
-          </Button>
-        </>
-      ),
+      action: repondre,
     })
   if (m.statut === 'modification') taches.push({ id: 'version', titre: t('afaire.attendreVersion', { consultant: nom }), texte: t('afaire.prevenu'), attente: true })
   if (m.statut === 'refusee') taches.push({ id: 'refusee', titre: t('afaire.refusee'), texte: t('etat.refusee', { motif: m.refus?.motif ?? '—' }), attente: true })
@@ -172,7 +173,7 @@ export function DetailMission({ m, compte }: { m: Mission; compte: Compte }) {
         messages={<Conversation fil={{ missionId: m.id }} ouvert={m.statut !== 'refusee' && m.statut !== 'terminee'} moi={compte} nomMoi={m.clientNom} />}
         proposition={
           <>
-            <ConventionMission m={m} />
+            <ConventionMission m={m} actions={m.statut === 'proposee' && repondre} />
             {m.pieces.length > 0 && (
               <SectionMission titre={t('pieces')}>
                 <div>

@@ -302,7 +302,10 @@
       "motif": "Motif",
       "motifConsultant": "Motif transmis au client",
       "erreurMotif": "Indiquez le motif (5 caractères au moins)."
-    }
+    },
+    "type": "Type",
+    "gratuit": "Gratuit",
+    "invitation": "Message du consultant"
   },
   "mes": {
     "titre": "Mes consultations",
@@ -450,7 +453,6 @@
     "ouvrir": "Ouvrir",
     "aucunPaiement": "Aucun paiement pour l’instant.",
     "dontYibolo": "dont {{montant}} pour YIBOLO",
-    "laProposition": "La proposition",
     "laMission": "La mission",
     "etapesTitre": "Étapes et paiements · {{montant}}",
     "livrablesTitre": "Livrables",
@@ -464,7 +466,7 @@
       "termineeAvis": "Mission terminée. Merci pour votre avis."
     },
     "actions": {
-      "accepter": "Accepter la proposition",
+      "accepter": "Accepter et signer",
       "modifier": "Demander une modification",
       "refuser": "Refuser",
       "confirmer": "Confirmer la fin de la mission",
@@ -558,7 +560,7 @@
       "titre": "À faire maintenant",
       "titreAttente": "Où en est la mission",
       "repondre": "Répondez à la proposition de {{consultant}}",
-      "repondreTexte": "{{montant}} en plusieurs étapes, envoyée le {{date}}. Lisez-la dans « La proposition » : en l’acceptant, vous payez la première étape.",
+      "repondreTexte": "{{montant}} en plusieurs étapes, envoyée le {{date}}. Lisez-la dans « La convention » : en l’acceptant, vous la signez et payez la première étape.",
       "attendreVersion": "{{consultant}} prépare une nouvelle version",
       "prevenu": "Rien à faire pour l’instant : vous serez prévenu(e).",
       "refusee": "Vous avez refusé cette proposition",
@@ -575,9 +577,9 @@
     "onglets": {
       "suivi": "Suivi",
       "messages": "Messages ({{count}})",
-      "proposition": "La proposition",
       "paiements": "Paiements",
-      "convention": "La convention"
+      "convention": "La convention",
+      "conventionASigner": "La convention (à signer)"
     },
     "avancement": {
       "etapes": "Étapes payées : {{n}} sur {{total}}",
@@ -605,7 +607,17 @@
       "signatureConsultant": "Le consultant : {{nom}}",
       "signatureClient": "Le client : {{nom}}",
       "signee": "Signée électroniquement le {{date}}",
-      "attente": "En attente : il signe en acceptant la proposition"
+      "attente": "En attente : il signe en acceptant la convention",
+      "refVersion": "Réf. {{ref}} · Version {{version}} · {{date}}",
+      "message": "Message de {{nom}}",
+      "clauses": "Clauses spécifiques",
+      "historique": "Historique de la convention",
+      "evenements": {
+        "envoyee": "Version {{version}} envoyée et signée par {{consultant}}",
+        "modificationDemandee": "Modification demandée par {{client}} (version {{version}})",
+        "refusee": "Refusée par {{client}} (version {{version}})",
+        "signee": "Signée par {{client}} (version {{version}})"
+      }
     }
   },
   "devis": {

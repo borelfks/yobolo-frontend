@@ -766,6 +766,8 @@ export type InscriptionFormation = {
   le: string
 }
 
+/** Le genre d'un rendez-vous proposé en réponse à une demande. */
+export type TypeRendezVous = 'consultation' | 'echange' | 'cadrage'
 export type RendezVous = {
   id: string
   reference: string
@@ -789,6 +791,10 @@ export type RendezVous = {
   statut: StatutRendezVous
   paiementId?: string
   message?: string
+  /** Le genre de rendez-vous proposé par le consultant : une consultation (payée), une réunion d'échange ou de cadrage de mission (gratuites). */
+  type?: TypeRendezVous
+  /** Le message du consultant joint à son invitation. */
+  invitation?: string
   /** Les notes privées du consultant (salle de consultation). */
   notes?: string
   avisId?: string
@@ -838,6 +844,8 @@ export type StatutMission = 'proposee' | 'modification' | 'refusee' | 'enCours' 
 export type EtapeMission = { id: string; titre: string; montant: number; echeance: string; paiementId?: string }
 /** Un livrable déposé par le consultant : à valider, validé, ou des ajustements demandés (motif). */
 export type LivrableMission = { id: string; titre: string; fichier: PieceConsultant; le: string; statut: 'aValider' | 'valide' | 'ajustement'; motif?: string }
+/** Un moment de la convention : une version envoyée (avec le résumé des modifications), une modification demandée, un refus, la signature du client. */
+export type EvenementConvention = { quoi: 'envoyee' | 'modificationDemandee' | 'refusee' | 'signee'; le: string; version: number; texte?: string }
 export type Mission = {
   id: string
   reference: string
@@ -864,6 +872,14 @@ export type Mission = {
   refus?: { motif: string; detail?: string }
   /** Le message du consultant quand il marque la mission terminée. */
   messageFin?: string
+  /** Clauses spécifiques de la convention (facultatives). */
+  clauses?: string
+  /** Le message du consultant au client, avec sa proposition. */
+  message?: string
+  /** Le numéro de la version envoyée (1 au départ ; « Modifier la convention » l'augmente). */
+  version?: number
+  /** L'historique de la convention : versions envoyées, modification demandée, refus, signature. */
+  historique?: EvenementConvention[]
   avisId?: string
   /** Envoi (ou nouvelle version) de la proposition. */
   le: string

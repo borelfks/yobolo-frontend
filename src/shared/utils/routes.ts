@@ -201,6 +201,8 @@ export const ROUTES = {
     /** Une mission, la proposition (en réponse à une demande, ou une nouvelle version) : sous « Demandes de prestations ». */
     mission: (id: string) => `/pro/consultant/demandes/missions/${encodeURIComponent(id)}`,
     proposition: (demande: string) => `/pro/consultant/demandes/${encodeURIComponent(demande)}/proposition`,
+    /** « Proposer un rendez-vous » en réponse à une demande (page entière, image du client). */
+    proposerRdv: (demande: string) => `/pro/consultant/demandes/${encodeURIComponent(demande)}/rendez-vous`,
     nouvelleVersion: (mission: string) => `/pro/consultant/demandes/missions/${encodeURIComponent(mission)}/proposition`,
     /** Une demande de devis comparatif reçue. */
     devis: (id: string) => `/pro/consultant/demandes/devis/${encodeURIComponent(id)}`,
@@ -310,6 +312,7 @@ export const ROUTE_PATTERNS = {
     salle: 'salle',
     mission: 'demandes/missions/$id',
     proposition: 'demandes/$id/proposition',
+    proposerRdv: 'demandes/$id/rendez-vous',
     nouvelleVersion: 'demandes/missions/$id/proposition',
     devis: 'demandes/devis/$id',
     clients: 'clients',

@@ -92,6 +92,7 @@ export const AgendaConsultant = page(() => import('@/modules/consultation/espace
 export const RendezVousConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/RendezVousConsultant'), 'RendezVousConsultant')
 export const SalleConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/SalleConsultant'), 'SalleConsultant')
 export const MissionsConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/MissionsConsultant'), 'MissionsConsultant')
+export const ProposerRendezVous = page(() => import('@/modules/consultation/espace-consultant/pages/ProposerRendezVous'), 'ProposerRendezVous')
 export const PropositionMission = page(() => import('@/modules/consultation/espace-consultant/pages/PropositionMission'), 'PropositionMission')
 export const DevisRecu = page(() => import('@/modules/consultation/espace-consultant/pages/DevisRecu'), 'DevisRecu')
 export const ClientsConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/ClientsConsultant'), 'ClientsConsultant')

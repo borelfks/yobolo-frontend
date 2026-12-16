@@ -888,6 +888,11 @@
       "aVenir": "Upcoming",
       "enCours": "In progress",
       "passee": "Finished"
+    },
+    "typesRdv": {
+      "consultation": "Consultation",
+      "echange": "Discussion meeting",
+      "cadrage": "Assignment scoping"
     }
   },
   "publication": {

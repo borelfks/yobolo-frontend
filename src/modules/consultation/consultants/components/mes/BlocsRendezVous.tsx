@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { CalendarDays, Clock, CreditCard, Hash, MapPin, Video, Wallet } from 'lucide-react'
+import { CalendarDays, Clock, CreditCard, Hash, MapPin, MessageSquare, Tag, Video, Wallet } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ChampsPaiement } from '@/modules/consultation/consultants/components/ChampsPaiement'
@@ -31,11 +31,12 @@ export function FaitsRendezVous({ r, paiement }: { r: RendezVous; paiement?: Pai
   const { duree } = useTextesService()
   return (
     <div className="grid gap-2.5 sm:grid-cols-2">
+      {r.type && <Fait icone={<Tag />} libelle={t('type')} valeur={tc(`consultation.typesRdv.${r.type}`)} />}
       <Fait icone={<CalendarDays />} libelle={t('quand')} valeur={dateEtHeure(r.quand)} />
       <Fait icone={<Clock />} libelle={t('duree')} valeur={duree(r.duree)} />
       <Fait icone={r.mode === 'enLigne' ? <Video /> : <MapPin />} libelle={t('mode')} valeur={tc(`consultation.modes.${r.mode}`)} />
       {r.adresse && <Fait icone={<MapPin />} libelle={t('lieu')} valeur={<span className="[overflow-wrap:anywhere]">{r.adresse}</span>} />}
-      <Fait icone={<Wallet />} libelle={t('montant')} valeur={fcfa(r.montant)} />
+      <Fait icone={<Wallet />} libelle={t('montant')} valeur={r.montant > 0 ? fcfa(r.montant) : t('gratuit')} />
       {paiement && (
         <Fait
           icone={<CreditCard />}
@@ -44,6 +45,7 @@ export function FaitsRendezVous({ r, paiement }: { r: RendezVous; paiement?: Pai
         />
       )}
       <Fait icone={<Hash />} libelle={t('reference')} valeur={r.reference} />
+      {r.invitation && <Fait icone={<MessageSquare />} libelle={t('invitation')} valeur={<span className="whitespace-pre-line [overflow-wrap:anywhere]">{r.invitation}</span>} className="sm:col-span-2" />}
     </div>
   )
 }

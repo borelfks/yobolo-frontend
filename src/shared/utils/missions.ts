@@ -1,6 +1,6 @@
 import { addDays, addWeeks } from 'date-fns'
 import { data } from '@/data'
-import type { Compte, DemandeConsultation, DemandeDevis, DevisConsultant, EtapeMission, Expert, LivrableMission, Mission, ModeIntervention, MoyenPaiement, PieceConsultant } from '@/shared/types'
+import type { Compte, DemandeConsultation, EvenementConvention, DemandeDevis, DevisConsultant, EtapeMission, Expert, LivrableMission, Mission, ModeIntervention, MoyenPaiement, PieceConsultant } from '@/shared/types'
 import { jourISO } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
 import { compteDuConsultant, fr, mesConsultationsDe, prevenir } from '@/shared/utils/rendezVous'
@@ -47,19 +47,34 @@ async function payerEtape(m: Mission, e: EtapeMission, moyen: MoyenPaiement, num
 
 /* --- La proposition --- */
 
-export type ChampsProposition = Pick<Mission, 'titre' | 'contexte' | 'objectifs' | 'livrables' | 'etapes' | 'pieces'>
+export type ChampsProposition = Pick<Mission, 'titre' | 'contexte' | 'objectifs' | 'livrables' | 'etapes' | 'pieces' | 'clauses' | 'message'>
 
-/** Le consultant envoie (ou renvoie, après une demande de modification) une proposition de mission ; le client est prévenu. */
-export async function proposerMission(moi: Expert, champs: ChampsProposition, origine: { demande?: DemandeConsultation; mission?: Mission }) {
+/** La version de la convention (1 pour une mission de départ). */
+export const versionDe = (m: Pick<Mission, 'version'>) => m.version ?? 1
+
+/** L'historique de la convention, du plus récent au plus ancien ; une mission de départ sans historique : sa version 1 et sa signature. */
+export function historiqueDe(m: Mission): EvenementConvention[] {
+  const h = m.historique ?? [{ quoi: 'envoyee' as const, le: m.le, version: 1 }, ...(m.accepteeLe ? [{ quoi: 'signee' as const, le: m.accepteeLe, version: versionDe(m) }] : [])]
+  return [...h].sort((a, b) => b.le.localeCompare(a.le))
+}
+const noter = (m: Mission, e: Omit<EvenementConvention, 'le' | 'version'> & { le?: string; version?: number }): EvenementConvention[] => [...(m.historique ?? historiqueDe(m).reverse()), { le: new Date().toISOString(), version: versionDe(m), ...e }]
+
+/**
+ * Le consultant envoie une proposition de mission (la convention, signée de son côté à l'envoi) ou la modifie
+ * tant que le client ne l'a pas signée (« Modifier la convention », avec le résumé des modifications) : une
+ * nouvelle version ; le client est prévenu.
+ */
+export async function proposerMission(moi: Expert, champs: ChampsProposition, origine: { demande?: DemandeConsultation; mission?: Mission }, resume?: string) {
   const maintenant = new Date().toISOString()
   let m: Mission
   if (origine.mission) {
-    const maj = { ...champs, statut: 'proposee' as const, modification: undefined, refus: undefined, le: maintenant }
+    const version = versionDe(origine.mission) + 1
+    const maj = { ...champs, statut: 'proposee' as const, modification: undefined, refus: undefined, le: maintenant, version, historique: noter(origine.mission, { quoi: 'envoyee', le: maintenant, version, texte: resume?.trim() || undefined }) }
     await data.update('missions', origine.mission.id, maj)
     m = { ...origine.mission, ...maj }
   } else {
     const d = origine.demande!
-    m = await data.create('missions', { reference: reference('MIS'), clientCompteId: d.clientCompteId, clientNom: d.clientNom, clientType: d.clientType, expertId: moi.id, demandeId: d.id, ...champs, livres: [], statut: 'proposee', le: maintenant }, 'mis')
+    m = await data.create('missions', { reference: reference('MIS'), clientCompteId: d.clientCompteId, clientNom: d.clientNom, clientType: d.clientType, expertId: moi.id, demandeId: d.id, ...champs, livres: [], statut: 'proposee', le: maintenant, version: 1, historique: [{ quoi: 'envoyee', le: maintenant, version: 1 }] }, 'mis')
     await data.update('demandesConsultation', d.id, { statut: 'mission', missionId: m.id, repondueLe: maintenant })
   }
   const cl = await versClient(m)
@@ -71,21 +86,22 @@ export async function proposerMission(moi: Expert, champs: ChampsProposition, or
 export async function accepterMission(m: Mission, moyen: MoyenPaiement, numero: string) {
   const e = m.etapes[0]!
   const p = await payerEtape(m, e, moyen, numero)
-  await data.update('missions', m.id, { statut: 'enCours', accepteeLe: new Date().toISOString(), etapes: m.etapes.map((x) => (x.id === e.id ? { ...x, paiementId: p.id } : x)) })
+  const le = new Date().toISOString()
+  await data.update('missions', m.id, { statut: 'enCours', accepteeLe: le, historique: noter(m, { quoi: 'signee', le }), etapes: m.etapes.map((x) => (x.id === e.id ? { ...x, paiementId: p.id } : x)) })
   const co = await versConsultant(m)
   if (co) await prevenir(co.c.id, fr()('missionAccepteeTitre'), fr()('missionAccepteeTexte', { client: m.clientNom, titre: m.titre, montant: fcfa(e.montant) }), co.vers)
 }
 
 /** Le client demande une modification (cases cochées, détail) ; le consultant renvoie une nouvelle version. */
 export async function demanderModification(m: Mission, points: string[], detail: string, souhaitee?: string) {
-  await data.update('missions', m.id, { statut: 'modification', modification: { points, detail: detail.trim(), souhaitee: souhaitee || undefined, le: new Date().toISOString() } })
+  await data.update('missions', m.id, { statut: 'modification', modification: { points, detail: detail.trim(), souhaitee: souhaitee || undefined, le: new Date().toISOString() }, historique: noter(m, { quoi: 'modificationDemandee', texte: [points.join(', '), detail.trim()].filter(Boolean).join(' : ') }) })
   const co = await versConsultant(m)
   if (co) await prevenir(co.c.id, fr()('modificationTitre'), fr()('modificationTexte', { client: m.clientNom, titre: m.titre }), co.vers)
 }
 
 /** Le client refuse la proposition (motif) ; la demande est close. */
 export async function refuserMission(m: Mission, motif: string, detail?: string) {
-  await data.update('missions', m.id, { statut: 'refusee', refus: { motif, detail: detail?.trim() || undefined } })
+  await data.update('missions', m.id, { statut: 'refusee', refus: { motif, detail: detail?.trim() || undefined }, historique: noter(m, { quoi: 'refusee', texte: [motif, detail?.trim()].filter(Boolean).join(' : ') }) })
   const co = await versConsultant(m)
   if (co) await prevenir(co.c.id, fr()('missionRefuseeTitre'), fr()('missionRefuseeTexte', { client: m.clientNom, titre: m.titre, motif }), co.vers)
 }
@@ -195,7 +211,7 @@ export async function choisirDevis(dd: DemandeDevis, d: DevisConsultant, tous: D
   ]
   const m = await data.create(
     'missions',
-    { reference: reference('MIS'), clientCompteId: dd.clientCompteId, clientNom: dd.clientNom, clientType: dd.clientType, expertId: d.expertId, devisId: dd.id, titre: dd.titre, contexte: dd.besoin, objectifs: [], livrables: d.livrables, etapes, pieces: dd.pieces, livres: [], statut: 'proposee', le: aujourdhui.toISOString() },
+    { reference: reference('MIS'), clientCompteId: dd.clientCompteId, clientNom: dd.clientNom, clientType: dd.clientType, expertId: d.expertId, devisId: dd.id, titre: dd.titre, contexte: dd.besoin, objectifs: [], livrables: d.livrables, etapes, pieces: dd.pieces, livres: [], statut: 'proposee', le: aujourdhui.toISOString(), version: 1, historique: [{ quoi: 'envoyee', le: aujourdhui.toISOString(), version: 1 }] },
     'mis',
   )
   await accepterMission(m, moyen, numero)

@@ -302,7 +302,10 @@
       "motif": "Reason",
       "motifConsultant": "Reason sent to the client",
       "erreurMotif": "Give the reason (at least 5 characters)."
-    }
+    },
+    "type": "Type",
+    "gratuit": "Free",
+    "invitation": "Consultant’s message"
   },
   "mes": {
     "titre": "My consultations",
@@ -450,7 +453,6 @@
     "ouvrir": "Open",
     "aucunPaiement": "No payments yet.",
     "dontYibolo": "of which {{montant}} for YIBOLO",
-    "laProposition": "The proposal",
     "laMission": "The assignment",
     "etapesTitre": "Stages and payments · {{montant}}",
     "livrablesTitre": "Deliverables",
@@ -464,7 +466,7 @@
       "termineeAvis": "Assignment finished. Thank you for your review."
     },
     "actions": {
-      "accepter": "Accept the proposal",
+      "accepter": "Accept and sign",
       "modifier": "Ask for a change",
       "refuser": "Decline",
       "confirmer": "Confirm the end of the assignment",
@@ -558,7 +560,7 @@
       "titre": "To do now",
       "titreAttente": "Where the assignment stands",
       "repondre": "Reply to {{consultant}}’s proposal",
-      "repondreTexte": "{{montant}} in several stages, sent on {{date}}. Read it under “The proposal”: if you accept, you pay the first stage.",
+      "repondreTexte": "{{montant}} in several stages, sent on {{date}}. Read it under “The agreement”: by accepting, you sign it and pay the first stage.",
       "attendreVersion": "{{consultant}} is preparing a new version",
       "prevenu": "Nothing to do for now: you will be notified.",
       "refusee": "You declined this proposal",
@@ -575,9 +577,9 @@
     "onglets": {
       "suivi": "Progress",
       "messages": "Messages ({{count}})",
-      "proposition": "The proposal",
       "paiements": "Payments",
-      "convention": "The agreement"
+      "convention": "The agreement",
+      "conventionASigner": "The agreement (to sign)"
     },
     "avancement": {
       "etapes": "Stages paid: {{n}} of {{total}}",
@@ -605,7 +607,17 @@
       "signatureConsultant": "The consultant: {{nom}}",
       "signatureClient": "The client: {{nom}}",
       "signee": "Signed electronically on {{date}}",
-      "attente": "Pending: they sign by accepting the proposal"
+      "attente": "Pending: they sign by accepting the agreement",
+      "refVersion": "Ref. {{ref}} · Version {{version}} · {{date}}",
+      "message": "Message from {{nom}}",
+      "clauses": "Specific clauses",
+      "historique": "Agreement history",
+      "evenements": {
+        "envoyee": "Version {{version}} sent and signed by {{consultant}}",
+        "modificationDemandee": "Change requested by {{client}} (version {{version}})",
+        "refusee": "Declined by {{client}} (version {{version}})",
+        "signee": "Signed by {{client}} (version {{version}})"
+      }
     }
   },
   "devis": {

@@ -888,6 +888,11 @@
       "aVenir": "À venir",
       "enCours": "En cours",
       "passee": "Terminée"
+    },
+    "typesRdv": {
+      "consultation": "Consultation",
+      "echange": "Réunion d’échange",
+      "cadrage": "Cadrage de mission"
     }
   },
   "publication": {

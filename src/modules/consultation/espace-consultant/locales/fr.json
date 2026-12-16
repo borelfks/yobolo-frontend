@@ -525,29 +525,11 @@
       "mode": "Mode d’intervention",
       "budget": "Budget",
       "delai": "Délai souhaité",
-      "statutDevis": "Votre devis"
+      "statutDevis": "Votre devis",
+      "accepteeGratuite": "Acceptée : {{type}} le {{quand}}, gratuit pour le client ({{statut}})."
     },
     "accepter": {
-      "bouton": "Proposer un rendez-vous",
-      "titre": "Proposer un rendez-vous",
-      "annuler": "Annuler",
-      "valider": "Proposer et prévenir le client",
-      "creneau": "Choisissez le jour et l’heure",
-      "pris_one": "{{count}} créneau souhaité n’est plus libre.",
-      "pris_other": "{{count}} créneaux souhaités ne sont plus libres.",
-      "duree": "Durée",
-      "montant": "Prix (FCFA)",
-      "montantAide": "Vous recevrez {{net}} (YIBOLO prélève 10 %).",
-      "adresseCabinet": "Adresse de vos locaux",
-      "adresseClient": "Adresse du client",
-      "info": "Mode : {{mode}}. Le client est prévenu et paie pour confirmer le rendez-vous.",
-      "fait": "Rendez-vous proposé : {{client}} est prévenu.",
-      "erreurs": {
-        "creneau": "Choisissez un créneau.",
-        "montant": "Indiquez un prix de 1 000 FCFA au moins.",
-        "adresse": "Indiquez l’adresse."
-      },
-      "souhaitesClient": "Souhaité par le client : {{quand}}."
+      "bouton": "Proposer un rendez-vous"
     },
     "refuser": {
       "bouton": "Refuser",
@@ -680,6 +662,50 @@
       "annuleYibolo": "Annulé par YIBOLO : {{motif}}. Le client est remboursé."
     }
   },
+  "proposerRdv": {
+    "retour": "Retour à la demande",
+    "titre": "Proposer un rendez-vous",
+    "sousTitre": "Planifiez un rendez-vous avec le client pour échanger sur sa demande.",
+    "budget": "Budget indicatif",
+    "details": "1. Détails du rendez-vous",
+    "objet": "Objet du rendez-vous",
+    "type": "Type de rendez-vous",
+    "typesAide": {
+      "consultation": "Une séance payée par le client",
+      "echange": "Préciser la demande, gratuit",
+      "cadrage": "Préparer une mission, gratuit"
+    },
+    "modalite": "Modalité",
+    "enLigne": "En ligne (visio YIBOLO)",
+    "presentiel": "En présentiel",
+    "enLigneCourt": "En ligne",
+    "presentielCourt": "En présentiel",
+    "lieu": "Lieu du rendez-vous",
+    "lieuExemple": "Ex. : Bastos, rue 1.750, Yaoundé",
+    "duree": "Durée",
+    "montant": "Prix (FCFA)",
+    "montantAide": "Vous recevrez {{net}} (après les 10 % de YIBOLO).",
+    "gratuit": "Gratuit pour le client : le rendez-vous est confirmé dès l’envoi.",
+    "gratuitCourt": "Gratuit",
+    "message": "Message au client",
+    "messageDefaut": "Bonjour {{client}},\nJe vous propose un rendez-vous pour échanger en détail sur votre demande, préciser vos attentes et la démarche.",
+    "creneauTitre": "2. Choisir une date et un créneau",
+    "souhaites": "Souhaité par le client : {{quand}}.",
+    "apercu": "Aperçu de l’invitation",
+    "aucunCreneau": "Choisissez un créneau",
+    "apercuPayant": "{{client}} est prévenu(e) et paie pour confirmer le rendez-vous.",
+    "apercuGratuit": "{{client}} est prévenu(e) ; le rendez-vous est confirmé.",
+    "annuler": "Annuler",
+    "envoyer": "Envoyer la proposition de rendez-vous",
+    "envoye": "Rendez-vous proposé : {{client}} est prévenu(e) et paie pour confirmer.",
+    "envoyeGratuit": "Rendez-vous envoyé : {{client}} est prévenu(e).",
+    "erreurs": {
+      "objet": "Indiquez l’objet du rendez-vous.",
+      "creneau": "Choisissez un jour et un créneau.",
+      "montant": "Indiquez un prix en FCFA (1 000 au moins).",
+      "adresse": "Indiquez le lieu du rendez-vous."
+    }
+  },
   "salle": {
     "titre": "Salle de consultation",
     "sousTitre": "Vos rendez-vous en ligne confirmés.",
@@ -697,17 +723,16 @@
   "mission": {
     "pour": "Mission pour {{client}} · {{type}}",
     "actions": {
-      "nouvelleVersion": "Envoyer une nouvelle version",
       "planifier": "Planifier un rendez-vous",
       "terminer": "Marquer la mission terminée",
-      "deposer": "Déposer un livrable"
+      "deposer": "Déposer un livrable",
+      "modifierConvention": "Modifier la convention"
     },
     "etapesTitre": "Étapes",
     "livrablesTitre": "Livrables",
     "aucunLivrable": "Aucun livrable déposé pour l’instant.",
     "points": "Points d’étape",
     "paiementsTitre": "Paiements",
-    "proposition": "La proposition",
     "messages": "Messages",
     "etat": {
       "refusee": "Le client a refusé la proposition : {{motif}}",
@@ -781,7 +806,7 @@
   },
   "proposition": {
     "titre": "Envoyer une proposition",
-    "titreVersion": "Envoyer une nouvelle version",
+    "titreVersion": "Modifier la convention",
     "sousTitre": "Pour {{client}} · en l’envoyant, vous signez la convention de consultation ; le client la signe en l’acceptant.",
     "fil": "Proposition",
     "modification": "Ce que le client demande ({{points}}) : « {{detail}} »",
@@ -826,9 +851,17 @@
       "contexte": "Décrivez le contexte (20 caractères au moins).",
       "objectifs": "Ajoutez au moins un objectif.",
       "livrables": "Ajoutez au moins un livrable.",
-      "etapes": "Chaque étape a un intitulé, un montant de 1 000 FCFA au moins et une échéance."
+      "etapes": "Chaque étape a un intitulé, un montant de 1 000 FCFA au moins et une échéance.",
+      "resume": "Dites en quelques mots ce que vous avez modifié."
     },
-    "fait": "Proposition envoyée : {{client}} est prévenu."
+    "fait": "Proposition envoyée : {{client}} est prévenu.",
+    "clauses": "Clauses spécifiques",
+    "clausesAide": "Elles s’ajoutent aux conditions de YIBOLO dans la convention.",
+    "clausesExemple": "Ex. : les données comptables transmises restent confidentielles et sont rendues à la fin de la mission.",
+    "message": "Message à {{client}}",
+    "resume": "Résumé des modifications",
+    "resumeAide": "Ce que change la version {{n}} ; le client le lit dans l’historique de la convention.",
+    "resumeExemple": "Ex. : délai de l’étape 2 allongé d’une semaine, montant de l’étape 1 revu."
   },
   "devis": {
     "fil": "Demandes de prestations",

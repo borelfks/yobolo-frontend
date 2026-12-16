@@ -46,7 +46,7 @@ function Editeur() {
   const mission = useCollection('missions').find((m) => m.id === id && m.expertId === moi?.id)
   const demande = useCollection('demandesConsultation').find((d) => d.id === id && d.expertId === moi?.id)
   if (!moi) return <MessagePage type="404" />
-  if (versionDeMission) return mission && mission.statut === 'modification' ? <Formulaire moi={moi} mission={mission} /> : <MessagePage type="404" />
+  if (versionDeMission) return mission && (mission.statut === 'modification' || mission.statut === 'proposee') ? <Formulaire moi={moi} mission={mission} /> : <MessagePage type="404" />
   return demande && demande.statut === 'envoyee' ? <Formulaire moi={moi} demande={demande} /> : <MessagePage type="404" />
 }
 
@@ -66,6 +66,9 @@ function Formulaire({ moi, demande, mission }: { moi: Expert; demande?: DemandeC
     mission ? mission.etapes.map((e) => ({ id: e.id, titre: e.titre, montant: String(e.montant), echeance: e.echeance })) : [{ id: 'e1', titre: '', montant: '', echeance: demande?.periode?.au ?? echeanceParDefaut(0) }],
   )
   const [pieces, setPieces] = useState<PieceConsultant[]>(mission?.pieces ?? [])
+  const [clauses, setClauses] = useState(mission?.clauses ?? '')
+  const [message, setMessage] = useState(mission?.message ?? '')
+  const [resume, setResume] = useState('')
   const [essai, setEssai] = useState(false)
   const [envoi, setEnvoi] = useState(false)
   const montant = (e: EtapeSaisie) => Number(e.montant.replace(/\s/g, ''))
@@ -79,7 +82,7 @@ function Formulaire({ moi, demande, mission }: { moi: Expert; demande?: DemandeC
     },
     { etapes: etapes.some((e) => e.titre.trim().length < 3 || !(montant(e) >= 1000) || !e.echeance) ? t('erreurs.etapes') : undefined },
     {},
-    {},
+    { resume: mission && resume.trim().length < 5 ? t('erreurs.resume') : undefined },
   ][etape]!
   const montrees: Record<string, string | undefined> = essai ? erreurs : {}
 
@@ -97,8 +100,10 @@ function Formulaire({ moi, demande, mission }: { moi: Expert; demande?: DemandeC
         livrables,
         etapes: etapes.map<EtapeMission>((e, i) => ({ id: `e${i + 1}`, titre: e.titre.trim(), montant: montant(e), echeance: e.echeance })),
         pieces,
+        clauses: clauses.trim() || undefined,
+        message: message.trim() || undefined,
       }
-      const m = await proposerMission(moi, champs, { demande, mission })
+      const m = await proposerMission(moi, champs, { demande, mission }, resume)
       toast.success(t('fait', { client: clientNom }))
       void navigate({ href: ROUTES.espaceConsultant.mission(m.id), ignoreBlocker: true })
     } catch (err) {
@@ -204,6 +209,17 @@ function Formulaire({ moi, demande, mission }: { moi: Expert; demande?: DemandeC
               <Fait libelle={t('total')} valeur={fcfa(total)} />
               <Fait libelle={t('piecesNb')} valeur={pieces.length ? pieces.map((p) => p.nom).join(', ') : '—'} />
             </div>
+            <Champ id="pr-clauses" label={t('clauses')} facultatif aide={t('clausesAide')}>
+              <Textarea id="pr-clauses" rows={3} maxLength={1000} placeholder={t('clausesExemple')} value={clauses} onChange={(e) => setClauses(e.target.value)} />
+            </Champ>
+            <Champ id="pr-message" label={t('message', { client: clientNom })} facultatif aide={`${message.length} / 500`}>
+              <Textarea id="pr-message" rows={3} maxLength={500} value={message} onChange={(e) => setMessage(e.target.value)} />
+            </Champ>
+            {mission && (
+              <Champ id="pr-resume" label={t('resume')} requis aide={t('resumeAide', { n: (mission.version ?? 1) + 1 })} erreur={montrees.resume}>
+                <Textarea id="pr-resume" rows={2} maxLength={300} placeholder={t('resumeExemple')} value={resume} onChange={(e) => setResume(e.target.value)} aria-invalid={!!montrees.resume || undefined} />
+              </Champ>
+            )}
             <Encadre ton="info">{t('info')}</Encadre>
           </div>
         )}

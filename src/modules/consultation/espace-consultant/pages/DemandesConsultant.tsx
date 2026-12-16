@@ -4,7 +4,7 @@ import { useParams } from '@tanstack/react-router'
 import { ArrowLeft, Inbox } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { FaitsDemande } from '@/modules/consultation/consultants/components/FaitsDemande'
-import { FenetreAccepter, FenetreRefuser } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
+import { FenetreRefuser } from '@/modules/consultation/espace-consultant/components/BlocsAgenda'
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
@@ -215,7 +215,7 @@ function DetailDemande({ d, situation }: { d: DemandeConsultation; situation: Si
   const moi = useMoiConsultant()
   const r = useCollection('rendezVous').find((x) => x.id === d.rendezVousId)
   const m = useCollection('missions').find((x) => x.id === d.missionId)
-  const [fenetre, setFenetre] = useState<'accepter' | 'refuser' | null>(null)
+  const [fenetre, setFenetre] = useState<'refuser' | null>(null)
   // Ouverte par le consultant : elle n'est plus « Nouvelle » (« En traitement »).
   useEffect(() => {
     if (d.statut === 'envoyee' && !d.vueLe) void data.update('demandesConsultation', d.id, { vueLe: new Date().toISOString() })
@@ -225,7 +225,7 @@ function DetailDemande({ d, situation }: { d: DemandeConsultation; situation: Si
   const mission = d.creneaux.length === 0 && !!d.periode
   const etat: Record<StatutDemande, { ton: 'info' | 'succes' | 'attention'; texte: string }> = {
     envoyee: { ton: 'info', texte: mission && d.periode ? t('detail.aTraiterMission', { client: d.clientNom, du: formaterDate(d.periode.du, 'abregee'), au: formaterDate(d.periode.au, 'abregee') }) : t('detail.aTraiter', { client: d.clientNom }) },
-    acceptee: { ton: 'succes', texte: r ? t('detail.acceptee', { quand: dateEtHeure(r.quand), montant: fcfa(r.montant), statut: tc(`consultation.statutsRdv.${r.statut}`) }) : t('detail.accepteeSeule') },
+    acceptee: { ton: 'succes', texte: r ? r.montant > 0 ? t('detail.acceptee', { quand: dateEtHeure(r.quand), montant: fcfa(r.montant), statut: tc(`consultation.statutsRdv.${r.statut}`) }) : t('detail.accepteeGratuite', { type: tc(`consultation.typesRdv.${r.type ?? 'echange'}`), quand: dateEtHeure(r.quand), statut: tc(`consultation.statutsRdv.${r.statut}`) }) : t('detail.accepteeSeule') },
     mission: { ton: 'succes', texte: t('detail.mission') },
     refusee: { ton: 'attention', texte: t('detail.refusee', { motif: d.motif ?? '—' }) },
   }
@@ -238,8 +238,8 @@ function DetailDemande({ d, situation }: { d: DemandeConsultation; situation: Si
             <Button asChild>
               <Lien to={ROUTES.espaceConsultant.proposition(d.id)}>{t('envoyerProposition')}</Lien>
             </Button>
-            <Button variant="secondary" onClick={() => setFenetre('accepter')}>
-              {t('accepter.bouton')}
+            <Button asChild variant="secondary">
+              <Lien to={ROUTES.espaceConsultant.proposerRdv(d.id)}>{t('accepter.bouton')}</Lien>
             </Button>
             <Button variant="destructive" onClick={() => setFenetre('refuser')}>
               {t('refuser.bouton')}
@@ -291,7 +291,6 @@ function DetailDemande({ d, situation }: { d: DemandeConsultation; situation: Si
           </Section>
         )}
       </CartePro>
-      {fenetre === 'accepter' && <FenetreAccepter d={d} moi={moi} ouverte onFermer={() => setFenetre(null)} />}
       {fenetre === 'refuser' && <FenetreRefuser d={d} moi={moi} ouverte onFermer={() => setFenetre(null)} />}
     </>
   )

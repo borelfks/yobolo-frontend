@@ -525,29 +525,11 @@
       "mode": "Mode of delivery",
       "budget": "Budget",
       "delai": "Preferred timing",
-      "statutDevis": "Your quote"
+      "statutDevis": "Your quote",
+      "accepteeGratuite": "Accepted: {{type}} on {{quand}}, free for the client ({{statut}})."
     },
     "accepter": {
-      "bouton": "Suggest an appointment",
-      "titre": "Suggest an appointment",
-      "annuler": "Cancel",
-      "valider": "Suggest and tell the client",
-      "creneau": "Choose the day and time",
-      "pris_one": "{{count}} preferred slot is no longer free.",
-      "pris_other": "{{count}} preferred slots are no longer free.",
-      "duree": "Duration",
-      "montant": "Price (FCFA)",
-      "montantAide": "You will receive {{net}} (YIBOLO takes 10%).",
-      "adresseCabinet": "Your office address",
-      "adresseClient": "Client’s address",
-      "info": "Mode: {{mode}}. The client is told and pays to confirm the appointment.",
-      "fait": "Appointment suggested: {{client}} has been told.",
-      "erreurs": {
-        "creneau": "Choose a slot.",
-        "montant": "Enter a price of at least 1,000 FCFA.",
-        "adresse": "Enter the address."
-      },
-      "souhaitesClient": "Requested by the client: {{quand}}."
+      "bouton": "Propose an appointment"
     },
     "refuser": {
       "bouton": "Decline",
@@ -680,6 +662,50 @@
       "annuleYibolo": "Cancelled by YIBOLO: {{motif}}. The client is refunded."
     }
   },
+  "proposerRdv": {
+    "retour": "Back to the request",
+    "titre": "Propose an appointment",
+    "sousTitre": "Schedule an appointment with the client to discuss their request.",
+    "budget": "Indicative budget",
+    "details": "1. Appointment details",
+    "objet": "Subject of the appointment",
+    "type": "Type of appointment",
+    "typesAide": {
+      "consultation": "A session paid by the client",
+      "echange": "Clarify the request, free",
+      "cadrage": "Prepare an assignment, free"
+    },
+    "modalite": "Format",
+    "enLigne": "Online (YIBOLO video call)",
+    "presentiel": "In person",
+    "enLigneCourt": "Online",
+    "presentielCourt": "In person",
+    "lieu": "Venue",
+    "lieuExemple": "E.g.: Bastos, rue 1.750, Yaoundé",
+    "duree": "Duration",
+    "montant": "Price (FCFA)",
+    "montantAide": "You will receive {{net}} (after YIBOLO’s 10%).",
+    "gratuit": "Free for the client: the appointment is confirmed as soon as you send it.",
+    "gratuitCourt": "Free",
+    "message": "Message to the client",
+    "messageDefaut": "Hello {{client}},\nI suggest an appointment to discuss your request in detail, clarify your expectations and the approach.",
+    "creneauTitre": "2. Choose a date and a time slot",
+    "souhaites": "Requested by the client: {{quand}}.",
+    "apercu": "Invitation preview",
+    "aucunCreneau": "Choose a time slot",
+    "apercuPayant": "{{client}} is notified and pays to confirm the appointment.",
+    "apercuGratuit": "{{client}} is notified; the appointment is confirmed.",
+    "annuler": "Cancel",
+    "envoyer": "Send the appointment proposal",
+    "envoye": "Appointment proposed: {{client}} is notified and pays to confirm.",
+    "envoyeGratuit": "Appointment sent: {{client}} is notified.",
+    "erreurs": {
+      "objet": "Enter the subject of the appointment.",
+      "creneau": "Choose a day and a time slot.",
+      "montant": "Enter a price in FCFA (at least 1,000).",
+      "adresse": "Enter the venue of the appointment."
+    }
+  },
   "salle": {
     "titre": "Consultation room",
     "sousTitre": "Your confirmed online appointments.",
@@ -697,17 +723,16 @@
   "mission": {
     "pour": "Assignment for {{client}} · {{type}}",
     "actions": {
-      "nouvelleVersion": "Send a new version",
       "planifier": "Schedule a meeting",
       "terminer": "Mark the assignment finished",
-      "deposer": "Submit a deliverable"
+      "deposer": "Submit a deliverable",
+      "modifierConvention": "Edit the agreement"
     },
     "etapesTitre": "Stages",
     "livrablesTitre": "Deliverables",
     "aucunLivrable": "No deliverables submitted yet.",
     "points": "Progress meetings",
     "paiementsTitre": "Payments",
-    "proposition": "The proposal",
     "messages": "Messages",
     "etat": {
       "refusee": "The client declined the proposal: {{motif}}",
@@ -781,7 +806,7 @@
   },
   "proposition": {
     "titre": "Send a proposal",
-    "titreVersion": "Send a new version",
+    "titreVersion": "Edit the agreement",
     "sousTitre": "For {{client}} · by sending it, you sign the consulting agreement; the client signs it by accepting.",
     "fil": "Proposal",
     "modification": "What the client asks ({{points}}): “{{detail}}”",
@@ -826,9 +851,17 @@
       "contexte": "Describe the context (at least 20 characters).",
       "objectifs": "Add at least one objective.",
       "livrables": "Add at least one deliverable.",
-      "etapes": "Each stage needs a title, an amount of at least 1,000 FCFA and a due date."
+      "etapes": "Each stage needs a title, an amount of at least 1,000 FCFA and a due date.",
+      "resume": "Say briefly what you changed."
     },
-    "fait": "Proposal sent: {{client}} has been told."
+    "fait": "Proposal sent: {{client}} has been told.",
+    "clauses": "Specific clauses",
+    "clausesAide": "They are added to YIBOLO’s conditions in the agreement.",
+    "clausesExemple": "E.g.: the accounting data shared remains confidential and is returned at the end of the assignment.",
+    "message": "Message to {{client}}",
+    "resume": "Summary of changes",
+    "resumeAide": "What version {{n}} changes; the client reads it in the agreement history.",
+    "resumeExemple": "E.g.: stage 2 deadline extended by a week, stage 1 amount revised."
   },
   "devis": {
     "fil": "Service requests",

@@ -1,7 +1,7 @@
 import i18next from 'i18next'
 import { addMinutes, parseISO } from 'date-fns'
 import { data } from '@/data'
-import type { Compte, DemandeConsultation, Expert, MoyenPaiement, PaiementConsultation, RendezVous } from '@/shared/types'
+import type { Compte, DemandeConsultation, Expert, ModeIntervention, MoyenPaiement, PaiementConsultation, RendezVous, TypeRendezVous } from '@/shared/types'
 import { fcfa } from '@/shared/utils/format'
 import { notifier } from '@/shared/utils/notifications'
 import { commissionDe, compteMasque, dateEtHeure, occupe, reference } from '@/shared/utils/reservations'
@@ -56,11 +56,16 @@ export async function demander(champs: Omit<DemandeConsultation, 'id' | 'referen
 }
 
 /** Le consultant accepte la demande sur un créneau, à un prix : un rendez-vous « à payer » ; le client est prévenu. */
-export async function accepterDemande(d: DemandeConsultation, moi: Expert, creneau: string, duree: number, montant: number, adresse?: string) {
+/**
+ * Le consultant propose un rendez-vous en réponse à une demande : un créneau, une durée, un prix
+ * (une réunion d'échange ou de cadrage est gratuite : confirmée tout de suite), et ce que dit son
+ * invitation (objet, type, mode, message). Le client est prévenu.
+ */
+export async function accepterDemande(d: DemandeConsultation, moi: Expert, creneau: string, duree: number, montant: number, adresse?: string, invitation?: { titre?: string; type?: TypeRendezVous; mode?: ModeIntervention; message?: string }) {
   const r = await data.create(
     'rendezVous',
     // Gratuit (une formation gratuite pour une équipe) : rien à payer, le rendez-vous est confirmé.
-    { reference: reference('RDV'), clientCompteId: d.clientCompteId, clientNom: d.clientNom, clientType: d.clientType, expertId: moi.id, serviceId: d.serviceId, demandeId: d.id, titre: d.objet, quand: creneau, duree, mode: d.mode, adresse, montant, statut: montant === 0 ? 'confirme' : 'aPayer', message: d.besoin, le: new Date().toISOString() },
+    { reference: reference('RDV'), clientCompteId: d.clientCompteId, clientNom: d.clientNom, clientType: d.clientType, expertId: moi.id, serviceId: d.serviceId, demandeId: d.id, titre: invitation?.titre?.trim() || d.objet, quand: creneau, duree, mode: invitation?.mode ?? d.mode, adresse, montant, statut: montant === 0 ? 'confirme' : 'aPayer', message: d.besoin, type: invitation?.type, invitation: invitation?.message?.trim() || undefined, le: new Date().toISOString() },
     'rdv',
   )
   await data.update('demandesConsultation', d.id, { statut: 'acceptee', rendezVousId: r.id, repondueLe: new Date().toISOString() })

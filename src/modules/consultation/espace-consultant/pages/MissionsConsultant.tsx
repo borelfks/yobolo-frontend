@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
-import { CalendarPlus, CircleCheck, Upload } from 'lucide-react'
+import { CalendarPlus, CircleCheck, FilePen, Upload } from 'lucide-react'
 import { useCollection } from '@/data'
 import { AFaireMission, AvancementMission, EtapesMission, LivrablesMission, OngletsMission, ConventionMission, PaiementsMission, SectionMission, type TacheMission } from '@/modules/consultation/consultants/components/mission/BlocsMission'
 import { BadgeMission } from '@/shared/blocs/BadgesConsultation'
@@ -63,17 +63,20 @@ function Detail({ m, moi }: { m: Mission; moi: Expert }) {
 
   // Ce que le consultant doit faire tout de suite (ou ce qu'il attend du client).
   const taches: TacheMission[] = []
-  if (m.statut === 'proposee') taches.push({ id: 'reponse', titre: t('afaire.attenteReponse', { client }), texte: t('afaire.attenteReponseTexte', { date: formaterDate(m.le, 'abregee') }), attente: true })
+  const modifier = (m.statut === 'proposee' || m.statut === 'modification') && (
+    <Button asChild variant={m.statut === 'proposee' ? 'secondary' : 'default'}>
+      <Lien to={ROUTES.espaceConsultant.nouvelleVersion(m.id)}>
+        <FilePen aria-hidden /> {t('actions.modifierConvention')}
+      </Lien>
+    </Button>
+  )
+  if (m.statut === 'proposee') taches.push({ id: 'reponse', titre: t('afaire.attenteReponse', { client }), texte: t('afaire.attenteReponseTexte', { date: formaterDate(m.le, 'abregee') }), action: modifier, attente: true })
   if (m.statut === 'modification')
     taches.push({
       id: 'modification',
       titre: t('afaire.modification', { client }),
       texte: [m.modification?.points.join(', '), m.modification?.detail].filter(Boolean).join(' : '),
-      action: (
-        <Button asChild>
-          <Lien to={ROUTES.espaceConsultant.nouvelleVersion(m.id)}>{t('actions.nouvelleVersion')}</Lien>
-        </Button>
-      ),
+      action: modifier,
     })
   if (m.statut === 'refusee') taches.push({ id: 'refusee', titre: t('afaire.refusee', { client }), texte: [m.refus?.motif, m.refus?.detail].filter(Boolean).join(' : '), attente: true })
   if (m.statut === 'enCours') {
@@ -145,7 +148,7 @@ function Detail({ m, moi }: { m: Mission; moi: Expert }) {
           messages={account && <Conversation fil={{ missionId: m.id }} ouvert={m.statut !== 'refusee' && m.statut !== 'terminee'} moi={account} nomMoi={moi.nom} />}
           proposition={
             <>
-              <ConventionMission m={m} />
+              <ConventionMission m={m} actions={modifier} />
               {m.pieces.length > 0 && (
                 <div>
                   {m.pieces.map((p) => (
