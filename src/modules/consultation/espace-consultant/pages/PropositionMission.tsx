@@ -53,6 +53,7 @@ function Editeur() {
 function Formulaire({ moi, demande, mission }: { moi: Expert; demande?: DemandeConsultation; mission?: Mission }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'proposition' })
   const { t: tc } = useTranslation()
+  const { t: tm } = useTranslation('consultant', { keyPrefix: 'mission' })
   const navigate = useNavigate()
   const clientNom = mission?.clientNom ?? demande?.clientNom ?? ''
   const [etape, setEtape] = useState(0)
@@ -119,7 +120,7 @@ function Formulaire({ moi, demande, mission }: { moi: Expert; demande?: DemandeC
       <EnteteEspace
         titre={mission ? t('titreVersion') : t('titre')}
         sousTitre={t('sousTitre', { client: clientNom })}
-        miettes={[{ label: tc('consultation.statutsDemande.mission'), to: mission ? ROUTES.espaceConsultant.mission(mission.id) : ROUTES.espaceConsultant.demandes }, { label: t('fil') }]}
+        miettes={[mission ? { label: mission.titre, to: ROUTES.espaceConsultant.mission(mission.id) } : { label: tm('demandes'), to: ROUTES.espaceConsultant.demandes }, { label: t('fil') }]}
       />
       {mission?.modification && (
         <Encadre ton="attention">
