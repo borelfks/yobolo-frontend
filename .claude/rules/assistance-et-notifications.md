@@ -55,6 +55,8 @@ Chaque espace (école, entreprise, consultant) est un compte : ses notifications
 | Entretien confirmé ou décliné par le candidat | l'entreprise | l'entretien |
 | Entreprise validée / refusée ; consultant validé / refusé ; profil professionnel validé / refusé | l'espace ou la personne | son espace, son profil |
 | Événements de la Consultation (demande, réservation, mission, devis, avis, remboursement…) | le consultant ou le client (école et entreprise dans leur espace) | la demande, le rendez-vous, la mission |
+| Rendez-vous proposé par le consultant (à payer ; gratuit et confirmé pour une réunion d’échange ou un cadrage de mission) ; convention proposée, **modifiée** (sa version et le résumé des modifications) | le client | le rendez-vous, la mission |
+| Convention signée par le client (étape 1 payée), modification demandée, convention refusée | le consultant | la mission |
 | Inscription à une session de formation, désinscription | le consultant | les sessions de la formation |
 | Session de formation annulée par le consultant (avec le motif ; place remboursée) | chaque inscrit | « Mes formations » |
 | Nouvelle session d'une formation gardée en favori | les personnes qui l'ont en favori | la page de la formation |

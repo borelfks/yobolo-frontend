@@ -78,7 +78,15 @@ export async function proposerMission(moi: Expert, champs: ChampsProposition, or
     await data.update('demandesConsultation', d.id, { statut: 'mission', missionId: m.id, repondueLe: maintenant })
   }
   const cl = await versClient(m)
-  if (cl) await prevenir(cl.c.id, fr()('propositionTitre'), fr()('propositionTexte', { consultant: moi.nom, titre: m.titre, montant: fcfa(totalMission(m)) }), cl.vers)
+  if (cl)
+    await prevenir(
+      cl.c.id,
+      origine.mission ? fr()('conventionModifieeTitre') : fr()('propositionTitre'),
+      origine.mission
+        ? fr()(resume?.trim() ? 'conventionModifieeTexte' : 'conventionModifieeSeule', { consultant: moi.nom, titre: m.titre, version: versionDe(m), resume: resume?.trim(), montant: fcfa(totalMission(m)) })
+        : fr()('propositionTexte', { consultant: moi.nom, titre: m.titre, montant: fcfa(totalMission(m)) }),
+      cl.vers,
+    )
   return m
 }
 

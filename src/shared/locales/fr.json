@@ -765,8 +765,8 @@
       "confirmeTexte": "« {{titre}} » le {{quand}} : votre paiement est reçu.",
       "demandeTitre": "Nouvelle demande",
       "demandeTexte": "{{client}} vous demande une consultation : « {{objet}} ».",
-      "accepteeTitre": "Demande acceptée",
-      "accepteeTexte": "{{consultant}} accepte « {{objet}} » le {{quand}} : payez pour confirmer le rendez-vous.",
+      "accepteeTitre": "Rendez-vous proposé",
+      "accepteeTexte": "{{consultant}} vous propose un rendez-vous « {{objet}} » le {{quand}} ({{mode}}) : payez pour le confirmer.",
       "refuseeTitre": "Demande refusée",
       "refuseeTexte": "{{consultant}} ne peut pas donner suite à « {{objet}} ». Motif : {{motif}}",
       "annuleTitre": "Rendez-vous annulé",
@@ -782,9 +782,9 @@
       "rembourseTexte": "{{montant}} vous sont remboursés pour « {{titre}} ». {{motif}}",
       "rembourseConsultant": "Le paiement de {{client}} pour « {{titre}} » est remboursé par YIBOLO. {{motif}}",
       "propositionTitre": "Nouvelle proposition",
-      "propositionTexte": "{{consultant}} vous propose la mission « {{titre}} » ({{montant}}) : acceptez-la, demandez une modification ou refusez.",
-      "missionAccepteeTitre": "Proposition acceptée",
-      "missionAccepteeTexte": "{{client}} a accepté « {{titre}} » et payé l’étape 1 ({{montant}}) : la mission commence.",
+      "propositionTexte": "{{consultant}} vous propose la mission « {{titre}} » ({{montant}}) : lisez la convention, puis signez-la, demandez une modification ou refusez.",
+      "missionAccepteeTitre": "Convention signée",
+      "missionAccepteeTexte": "{{client}} a signé la convention « {{titre}} » et payé l’étape 1 ({{montant}}) : la mission commence.",
       "modificationTitre": "Modification demandée",
       "modificationTexte": "{{client}} demande une modification de « {{titre}} » : envoyez une nouvelle version.",
       "missionRefuseeTitre": "Proposition refusée",
@@ -823,6 +823,16 @@
         "inscriptionTexte_other": "{{nom}} a réservé {{count}} places à « {{titre}} », session du {{quand}}.",
         "participantTitre": "Vous êtes inscrit(e) à une formation",
         "participantTexte": "{{nom}} vous a inscrit(e) à « {{titre}} », session du {{quand}}. Retrouvez-la dans « Mes formations »."
+      },
+      "accepteeGratuiteTitre": "Invitation à un rendez-vous",
+      "accepteeGratuiteTexte": "{{consultant}} vous invite à {{type}} « {{objet}} » le {{quand}} ({{mode}}), gratuit : le rendez-vous est confirmé.",
+      "conventionModifieeTitre": "Convention modifiée",
+      "conventionModifieeTexte": "{{consultant}} a modifié la convention « {{titre}} » (version {{version}}, {{montant}}) : {{resume}} Relisez-la, puis signez-la, demandez une modification ou refusez.",
+      "conventionModifieeSeule": "{{consultant}} a modifié la convention « {{titre}} » (version {{version}}, {{montant}}) : relisez-la, puis signez-la, demandez une modification ou refusez.",
+      "typeAvecArticle": {
+        "consultation": "une consultation",
+        "echange": "une réunion d’échange",
+        "cadrage": "un cadrage de mission"
       }
     },
     "statutsMission": {

@@ -765,8 +765,8 @@
       "confirmeTexte": "“{{titre}}” on {{quand}}: your payment has been received.",
       "demandeTitre": "New request",
       "demandeTexte": "{{client}} is asking you for a consultation: “{{objet}}”.",
-      "accepteeTitre": "Request accepted",
-      "accepteeTexte": "{{consultant}} accepts “{{objet}}” on {{quand}}: pay to confirm the appointment.",
+      "accepteeTitre": "Appointment proposed",
+      "accepteeTexte": "{{consultant}} proposes an appointment “{{objet}}” on {{quand}} ({{mode}}): pay to confirm it.",
       "refuseeTitre": "Request declined",
       "refuseeTexte": "{{consultant}} cannot take on “{{objet}}”. Reason: {{motif}}",
       "annuleTitre": "Appointment cancelled",
@@ -782,9 +782,9 @@
       "rembourseTexte": "{{montant}} is refunded to you for “{{titre}}”. {{motif}}",
       "rembourseConsultant": "{{client}}’s payment for “{{titre}}” is refunded by YIBOLO. {{motif}}",
       "propositionTitre": "New proposal",
-      "propositionTexte": "{{consultant}} proposes the assignment “{{titre}}” ({{montant}}): accept it, ask for a change or decline.",
-      "missionAccepteeTitre": "Proposal accepted",
-      "missionAccepteeTexte": "{{client}} accepted “{{titre}}” and paid stage 1 ({{montant}}): the assignment starts.",
+      "propositionTexte": "{{consultant}} proposes the assignment “{{titre}}” ({{montant}}): read the agreement, then sign it, ask for a change or decline.",
+      "missionAccepteeTitre": "Agreement signed",
+      "missionAccepteeTexte": "{{client}} signed the agreement “{{titre}}” and paid stage 1 ({{montant}}): the assignment starts.",
       "modificationTitre": "Change requested",
       "modificationTexte": "{{client}} asks for a change to “{{titre}}”: send a new version.",
       "missionRefuseeTitre": "Proposal declined",
@@ -823,6 +823,16 @@
         "inscriptionTexte_other": "{{nom}} booked {{count}} places for “{{titre}}”, session of {{quand}}.",
         "participantTitre": "You are registered for a training",
         "participantTexte": "{{nom}} registered you for “{{titre}}”, session of {{quand}}. Find it in “My training”."
+      },
+      "accepteeGratuiteTitre": "Appointment invitation",
+      "accepteeGratuiteTexte": "{{consultant}} invites you to {{type}} “{{objet}}” on {{quand}} ({{mode}}), free of charge: the appointment is confirmed.",
+      "conventionModifieeTitre": "Agreement changed",
+      "conventionModifieeTexte": "{{consultant}} changed the agreement “{{titre}}” (version {{version}}, {{montant}}): {{resume}} Read it again, then sign it, ask for a change or decline.",
+      "conventionModifieeSeule": "{{consultant}} changed the agreement “{{titre}}” (version {{version}}, {{montant}}): read it again, then sign it, ask for a change or decline.",
+      "typeAvecArticle": {
+        "consultation": "a consultation",
+        "echange": "a discussion meeting",
+        "cadrage": "a scoping meeting"
       }
     },
     "statutsMission": {

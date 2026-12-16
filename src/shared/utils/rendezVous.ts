@@ -70,7 +70,9 @@ export async function accepterDemande(d: DemandeConsultation, moi: Expert, crene
   )
   await data.update('demandesConsultation', d.id, { statut: 'acceptee', rendezVousId: r.id, repondueLe: new Date().toISOString() })
   const client = (await data.list('comptes')).find((c) => c.id === d.clientCompteId)
-  if (client) await prevenir(client.id, fr()('accepteeTitre'), fr()('accepteeTexte', { consultant: moi.nom, objet: d.objet, quand: dateEtHeure(creneau) }), mesConsultationsDe(client, 'rendez-vous', r.id))
+  // Le texte suit le rendez-vous : à payer (une consultation), ou confirmé (une réunion d'échange, un cadrage de mission, une formation gratuite).
+  const champs = { consultant: moi.nom, objet: r.titre, quand: dateEtHeure(creneau), mode: i18next.getFixedT('fr', 'common')(`consultation.modesCourts.${r.mode}`).toLowerCase(), type: fr()(`typeAvecArticle.${r.type ?? 'consultation'}`) }
+  if (client) await prevenir(client.id, montant === 0 ? fr()('accepteeGratuiteTitre') : fr()('accepteeTitre'), montant === 0 ? fr()('accepteeGratuiteTexte', champs) : fr()('accepteeTexte', champs), mesConsultationsDe(client, 'rendez-vous', r.id))
   return r
 }
 
