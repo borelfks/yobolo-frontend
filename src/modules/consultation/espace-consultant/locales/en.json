@@ -532,9 +532,7 @@
       "titre": "Suggest an appointment",
       "annuler": "Cancel",
       "valider": "Suggest and tell the client",
-      "creneau": "Slot",
-      "souhaite": "{{quand}} (preferred by the client)",
-      "autre": "Suggest another slot",
+      "creneau": "Choose the day and time",
       "pris_one": "{{count}} preferred slot is no longer free.",
       "pris_other": "{{count}} preferred slots are no longer free.",
       "duree": "Duration",
@@ -548,7 +546,8 @@
         "creneau": "Choose a slot.",
         "montant": "Enter a price of at least 1,000 FCFA.",
         "adresse": "Enter the address."
-      }
+      },
+      "souhaitesClient": "Requested by the client: {{quand}}."
     },
     "refuser": {
       "bouton": "Decline",

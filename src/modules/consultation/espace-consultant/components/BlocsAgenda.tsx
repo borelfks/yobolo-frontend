@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { addMinutes, areIntervalsOverlapping, parseISO } from 'date-fns'
+import { addMinutes, areIntervalsOverlapping, isSameDay, parseISO, startOfDay } from 'date-fns'
 import { useCollection } from '@/data'
 import { ChoixCreneau } from '@/shared/blocs/ChoixCreneau'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
@@ -10,7 +10,6 @@ import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Champ, ChampTexte, Encadre, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { DemandeConsultation, Expert } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
@@ -20,8 +19,6 @@ import { formaterDate } from '@/shared/utils/dates'
 import { fcfa } from '@/shared/utils/format'
 import { accepterDemande, refuserDemande } from '@/shared/utils/rendezVous'
 import { commissionDe, creneauxLibres, dateEtHeure, occupe } from '@/shared/utils/reservations'
-
-const AUTRE = 'autre'
 
 /** Une ligne de l'agenda : l'heure, le client, le titre, le mode, le statut ; elle ouvre le rendez-vous (ou les sessions d'une formation). */
 export function LigneRdv({ r, avecJour = false }: { r: ElementAgenda; avecJour?: boolean }) {
@@ -68,15 +65,23 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
   const minutes = Number(duree)
   const libre = (iso: string) => parseISO(iso) > maintenant && !rendezVous.some((r) => areIntervalsOverlapping({ start: parseISO(iso), end: addMinutes(parseISO(iso), minutes) }, { start: parseISO(r.quand), end: addMinutes(parseISO(r.quand), r.duree) }))
   const souhaites = d.creneaux.filter(libre)
-  const [choix, setChoix] = useState(() => souhaites[0] ?? AUTRE)
-  const [autre, setAutre] = useState<string[]>([])
+  // Le calendrier de ses disponibilités, avec les créneaux souhaités par le client (le premier encore libre est choisi d'avance).
+  const libres = creneauxLibres(dispo, rendezVous, minutes, maintenant)
+  const creneaux = [...libres]
+  for (const c of souhaites) {
+    const jour = creneaux.find((x) => isSameDay(x.jour, parseISO(c)))
+    if (!jour) creneaux.push({ jour: startOfDay(parseISO(c)), heures: [parseISO(c)] })
+    else if (!jour.heures.some((h) => h.getTime() === parseISO(c).getTime())) jour.heures = [...jour.heures, parseISO(c)].sort((a, b) => a.getTime() - b.getTime())
+  }
+  creneaux.sort((a, b) => a.jour.getTime() - b.jour.getTime())
+  const [choisi, setChoisi] = useState<string[]>(() => (souhaites[0] ? [souhaites[0]] : []))
   // Une formation demandée pour une équipe : le prix d'une place pour chaque participant.
   const [montant, setMontant] = useState(() => (service?.tarif !== undefined && service.tarification !== 'devis' ? String(service.type === 'formation' && d.participants ? service.tarif * d.participants : service.tarif) : ''))
 
   const [adresse, setAdresse] = useState(() => (d.mode === 'presentiel' ? (service?.adresse ?? moi.adresse ?? '') : ''))
   const [essai, setEssai] = useState(false)
   const [envoi, setEnvoi] = useState(false)
-  const creneau = choix === AUTRE ? autre[0] : choix
+  const creneau = choisi[0]
   const prix = Number(montant.replace(/\s/g, ''))
   const erreurs = {
     creneau: !creneau ? t('erreurs.creneau') : undefined,
@@ -123,16 +128,13 @@ export function FenetreAccepter({ d, moi, ouverte, onFermer }: { d: DemandeConsu
         <legend className="mb-1.5 text-sm font-bold text-foreground">
           {t('creneau')} <span className="text-destructive">*</span>
         </legend>
-        <RadioGroup value={choix} onValueChange={setChoix} aria-label={t('creneau')} className="flex flex-col gap-2">
-          {souhaites.map((c) => (
-            <RadioGroupOption key={c} value={c}>
-              {t('souhaite', { quand: dateEtHeure(c) })}
-            </RadioGroupOption>
-          ))}
-          <RadioGroupOption value={AUTRE}>{t('autre')}</RadioGroupOption>
-        </RadioGroup>
-        {d.creneaux.length > souhaites.length && <p className="text-xs text-muted-foreground">{t('pris', { count: d.creneaux.length - souhaites.length })}</p>}
-        {choix === AUTRE && <ChoixCreneau creneaux={creneauxLibres(dispo, rendezVous, minutes, maintenant)} valeur={autre} onChange={setAutre} invalide={!!montrees.creneau} />}
+        {d.creneaux.length > 0 && (
+          <p className="text-meta text-muted-foreground">
+            {t('souhaitesClient', { quand: d.creneaux.map((c) => dateEtHeure(c)).join(', ') })}
+            {d.creneaux.length > souhaites.length && ` ${t('pris', { count: d.creneaux.length - souhaites.length })}`}
+          </p>
+        )}
+        <ChoixCreneau creneaux={creneaux} valeur={choisi} onChange={setChoisi} invalide={!!montrees.creneau} />
         {montrees.creneau && <p className="text-xs font-semibold text-destructive">{montrees.creneau}</p>}
       </fieldset>
       <div className="grid gap-4 sm:grid-cols-2">

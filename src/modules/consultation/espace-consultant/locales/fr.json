@@ -532,9 +532,7 @@
       "titre": "Proposer un rendez-vous",
       "annuler": "Annuler",
       "valider": "Proposer et prévenir le client",
-      "creneau": "Créneau",
-      "souhaite": "{{quand}} (souhaité par le client)",
-      "autre": "Proposer un autre créneau",
+      "creneau": "Choisissez le jour et l’heure",
       "pris_one": "{{count}} créneau souhaité n’est plus libre.",
       "pris_other": "{{count}} créneaux souhaités ne sont plus libres.",
       "duree": "Durée",
@@ -548,7 +546,8 @@
         "creneau": "Choisissez un créneau.",
         "montant": "Indiquez un prix de 1 000 FCFA au moins.",
         "adresse": "Indiquez l’adresse."
-      }
+      },
+      "souhaitesClient": "Souhaité par le client : {{quand}}."
     },
     "refuser": {
       "bouton": "Refuser",
