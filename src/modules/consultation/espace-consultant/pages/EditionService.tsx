@@ -12,7 +12,7 @@ import { LigneSession } from '@/modules/consultation/consultants/components/form
 import { useInscritsTexte } from '@/modules/consultation/consultants/hooks/useTextesSession'
 import { EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
 import { ChampsSession } from '@/modules/consultation/espace-consultant/components/ChampsSession'
-import { erreursSession, modesDeSession, saisieSession, versSession, type ErreursSession, type SaisieSession } from '@/modules/consultation/espace-consultant/espaceSessions'
+import { erreursSession, MODES_SESSION, saisieSession, versSession, type ErreursSession, type SaisieSession } from '@/modules/consultation/espace-consultant/espaceSessions'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { CartePro, LigneReglage, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -106,11 +106,8 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
           actif: z.boolean(),
         })
         .superRefine((v, ctx) => {
-          // Une formation : le prix, les places et le lieu sont ceux de ses sessions ; elle dit seulement ses modes.
-          if (v.type === 'formation') {
-            if (!v.modes.some((m) => m !== 'surSite')) ctx.addIssue({ code: 'custom', path: ['modes'], message: t('erreurs.modesSession') })
-            return
-          }
+          // Une formation : le prix, les places, les modes et le lieu sont ceux de ses sessions.
+          if (v.type === 'formation') return
           const devis = v.type === 'consultation' && v.tarification === 'devis'
           if (!devis && !(montant(v.tarif) >= 1000)) ctx.addIssue({ code: 'custom', path: ['tarif'], message: t('erreurs.tarif') })
           if (v.modes.length === 0) ctx.addIssue({ code: 'custom', path: ['modes'], message: t('erreurs.modes') })
@@ -148,17 +145,14 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
   const v = watch()
   const valider = formState.isSubmitted
   // Les sessions saisies ici (une nouvelle formation commence avec une) ; une autre reprend la précédente, sauf ses dates.
-  // Une session est en ligne ou en présentiel, parmi les modes de la formation.
-  const modesSession = modesDeSession(v.modes)
-  const avecMode = (s: SaisieSession): SaisieSession => (modesSession.length === 0 || modesSession.includes(s.mode) ? s : { ...s, mode: modesSession[0] ?? 'enLigne' })
-  const sessionVide = (): SaisieSession => saisieSession({ mode: modesSession[0] ?? 'enLigne', adresse: adresseConnue, places: 20 })
+  const sessionVide = (): SaisieSession => saisieSession({ mode: 'enLigne', adresse: adresseConnue, places: 20 })
   const [sessions, setSessions] = useState<SaisieSession[]>(() => (creation && typeDepart === 'formation' ? [sessionVide()] : []))
   const ajouterSession = () => {
     const derniere = sessions.at(-1)
     setSessions([...sessions, derniere ? { ...derniere, du: '', au: '' } : sessionVide()])
   }
   const [essaiSessions, setEssaiSessions] = useState(false)
-  const erreursDes = (liste: SaisieSession[]): ErreursSession[] => liste.map((s) => erreursSession(avecMode(s), new Date()))
+  const erreursDes = (liste: SaisieSession[]): ErreursSession[] => liste.map((s) => erreursSession(s, new Date()))
   const erreursSessions = essaiSessions && v.type === 'formation' ? erreursDes(sessions) : []
   // Une formation a au moins une session à venir : publiée, ou saisie ici.
   const sansSession = v.type === 'formation' && publiees.length + sessions.length === 0
@@ -205,7 +199,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
       const enregistre = service ? { ...champs, id: service.id } : await data.create('servicesConsultant', champs, 'srv')
       if (service) await data.put('servicesConsultant', enregistre)
       if (x.type === 'formation') {
-        for (const s of sessions) await creerSession(enregistre, versSession(avecMode(s)))
+        for (const s of sessions) await creerSession(enregistre, versSession(s))
         await resumerSessions(enregistre.id)
       }
       toast.success(service ? t('enregistre') : t('publie'))
@@ -276,6 +270,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
           {formation && (
             <div className="flex flex-col gap-2.5">
               <CaseACocher label={t('champs.attestation')} checked={v.attestation} onCheckedChange={(c) => setValue('attestation', c === true, { shouldDirty: true })} />
+              <CaseACocher label={t('champs.surSiteEquipe')} checked={v.modes.includes('surSite')} onCheckedChange={(c) => setValue('modes', [...v.modes.filter((m) => m !== 'surSite'), ...(c === true ? (['surSite'] as const) : [])], { shouldDirty: true })} />
             </div>
           )}
         </CartePro>
@@ -326,6 +321,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
         </CartePro>
         )}
 
+        {!formation && (
         <CartePro titre={t('sections.modes')}>
           <fieldset className="flex flex-col gap-1.5">
             <legend className="sr-only">{t('champs.modes')}</legend>
@@ -334,16 +330,17 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
                 <CaseACocher key={m} label={tc(`consultation.modes.${m}`)} checked={v.modes.includes(m)} onCheckedChange={(c) => setValue('modes', MODES_INTERVENTION.filter((x) => (x === m ? c === true : v.modes.includes(x))), { shouldValidate: valider, shouldDirty: true })} />
               ))}
             </div>
-            <p className="text-xs text-muted-foreground">{formation ? t('champs.modesAideFormation') : t('champs.modesAide')}</p>
+            <p className="text-xs text-muted-foreground">{t('champs.modesAide')}</p>
             {e.modes && <p className="text-xs font-semibold text-destructive">{e.modes.message}</p>}
           </fieldset>
-          {!formation && v.modes.includes('presentiel') && (
+          {v.modes.includes('presentiel') && (
             <Champ id="s-adresse" label={t('champs.adresse')} requis aide={t('champs.adresseAide')} erreur={e.adresse?.message}>
               <ChampTexte id="s-adresse" maxLength={160} aria-invalid={!!e.adresse || undefined} {...register('adresse')} />
             </Champ>
           )}
           {v.modes.includes('surSite') && <Encadre ton="info">{t('champs.surSiteInfo')}</Encadre>}
         </CartePro>
+        )}
 
         {formation && (
           <CartePro
@@ -383,10 +380,10 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
                 </div>
                 <ChampsSession
                   id={`s-session-${i}`}
-                  v={avecMode(s)}
+                  v={s}
                   onChange={(x) => setSessions(sessions.map((y, j) => (j === i ? x : y)))}
                   erreurs={erreursSessions[i] ?? {}}
-                  modes={modesSession}
+                  modes={MODES_SESSION}
                 />
               </fieldset>
             ))}

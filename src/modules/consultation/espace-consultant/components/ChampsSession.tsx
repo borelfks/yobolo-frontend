@@ -10,8 +10,8 @@ import { jourISO } from '@/shared/utils/dates'
 /**
  * Les champs d'une session (formulaire d'une formation et « Publier une
  * session », un seul code) : **une journée** (sa date) ou **plusieurs jours**
- * (du … au …), les heures (de … à …, chaque jour), le mode s'il y en a
- * deux (sinon celui de la formation), le mode et le lieu, les places et le prix d'une place (0 :
+ * (du … au …), les heures (de … à …, chaque jour), le mode (en ligne, en
+ * présentiel), le mode et le lieu, les places et le prix d'une place (0 :
  * session gratuite) ; sous les dates, le résumé (« Du 20 déc. au 21 déc.
  * 2026 (2 jours) · 09:00 – 16:00, chaque jour »).
  */
@@ -20,7 +20,7 @@ export function ChampsSession({ id, v, onChange, erreurs, modes, dureeFormation 
   v: SaisieSession
   onChange: (v: SaisieSession) => void
   erreurs: ErreursSession
-  /** Les modes que la formation propose (en ligne, en présentiel) : un seul, il n'y a rien à choisir. */
+  /** Les modes proposés (en ligne, en présentiel) : un seul, il n'y a rien à choisir. */
   modes: ModeSession[]
   /** La durée de la formation : le dernier jour se propose d'après elle. */
   dureeFormation?: number

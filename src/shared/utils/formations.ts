@@ -75,8 +75,8 @@ export type ChampsSession = Pick<SessionFormation, 'quand' | 'fin' | 'mode' | 'a
  * Ce que la formation dit de ses sessions, recalculé à chaque session publiée
  * (le consultant ne le saisit qu'une fois, dans la session) : le prix d'une
  * place (le plus bas des sessions payantes, 0 si toutes sont gratuites), les
- * places (pour une demande d'équipe), la durée et le lieu (ses modes, le
- * consultant les choisit dans le formulaire). Les
+ * places (pour une demande d'équipe), la durée, les modes (ceux des sessions,
+ * et « sur site » si le consultant l'a coché) et le lieu. Les
  * sessions à venir comptent, sinon toutes.
  */
 export async function resumerSessions(serviceId: string) {
@@ -89,10 +89,12 @@ export async function resumerSessions(serviceId: string) {
   if (!service || !premiere) return
   const payantes = sessions.map((x) => x.prix).filter((p) => p > 0)
   const jours = joursSession(premiere)
+  const modes = (['enLigne', 'presentiel', 'surSite'] as const).filter((m) => (m === 'surSite' ? service.modes.includes(m) : sessions.some((x) => x.mode === m)))
   await data.update('servicesConsultant', service.id, {
     tarif: payantes.length > 0 ? Math.min(...payantes) : 0,
     participants: Math.max(...sessions.map((x) => x.places)),
     duree: jours > 1 ? jours * 420 : minutesParJour(premiere),
+    modes,
     adresse: sessions.find((x) => x.mode === 'presentiel')?.adresse ?? service.adresse,
   })
 }

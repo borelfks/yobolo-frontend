@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ChampsSession } from '@/modules/consultation/espace-consultant/components/ChampsSession'
-import { erreursSession, modesDeSession, saisieSession, versSession } from '@/modules/consultation/espace-consultant/espaceSessions'
+import { erreursSession, MODES_SESSION, saisieSession, versSession } from '@/modules/consultation/espace-consultant/espaceSessions'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Button } from '@/shared/shadcn/button'
 import type { ServiceConsultant } from '@/shared/types'
@@ -17,9 +17,7 @@ import { creerSession } from '@/shared/utils/formations'
 export function FenetreSession({ service, adresseParDefaut, onFermer }: { service: ServiceConsultant; adresseParDefaut?: string; onFermer: () => void }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'sessions.fenetre' })
   const { t: tc } = useTranslation()
-  const proposes = modesDeSession(service.modes)
-  const modes = proposes.length > 0 ? proposes : modesDeSession(['enLigne', 'presentiel'])
-  const [v, setV] = useState(() => saisieSession({ duree: service.duree, mode: modes[0] ?? 'enLigne', adresse: service.adresse ?? adresseParDefaut, places: service.participants, prix: service.tarif }))
+  const [v, setV] = useState(() => saisieSession({ duree: service.duree, mode: service.modes.includes('presentiel') && !service.modes.includes('enLigne') ? 'presentiel' : 'enLigne', adresse: service.adresse ?? adresseParDefaut, places: service.participants, prix: service.tarif }))
   const [essai, setEssai] = useState(false)
   const [envoi, setEnvoi] = useState(false)
   const [maintenant] = useState(() => new Date())
@@ -63,7 +61,7 @@ export function FenetreSession({ service, adresseParDefaut, onFermer }: { servic
           void publier()
         }}
       >
-        <ChampsSession id="ses" v={v} onChange={setV} erreurs={erreurs} modes={modes} dureeFormation={service.duree} />
+        <ChampsSession id="ses" v={v} onChange={setV} erreurs={erreurs} modes={MODES_SESSION} dureeFormation={service.duree} />
       </form>
     </Fenetre>
   )

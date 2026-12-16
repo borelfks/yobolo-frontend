@@ -12,8 +12,8 @@ import type { ChampsSession } from '@/shared/utils/formations'
 export type ModeSession = SessionFormation['mode']
 /** Les champs d'une session, tels qu'on les tape. */
 export type SaisieSession = { /** Plusieurs jours (du … au …) ; sinon une journée : une seule date. */ plusieursJours: boolean; du: string; au: string; debut: string; fin: string; mode: ModeSession; adresse: string; places: string; prix: string }
-/** Les modes d'une formation qui conviennent à une session ouverte à tous (« Sur site » se demande pour une équipe). */
-export const modesDeSession = (modes: readonly string[]): ModeSession[] => (['enLigne', 'presentiel'] as const).filter((m) => modes.includes(m))
+/** Une session ouverte à tous est en ligne ou en présentiel (« Sur site » se demande pour une équipe). */
+export const MODES_SESSION: ModeSession[] = ['enLigne', 'presentiel']
 
 /** Ce qui ne va pas dans un champ (clé du message, `sessions.fenetre.erreurs`). */
 export type ErreurSession = 'jour' | 'au' | 'heures' | 'passee' | 'adresse' | 'places' | 'prix'

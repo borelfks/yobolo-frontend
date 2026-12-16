@@ -422,7 +422,7 @@
       "sessionsPubliees_one": "Session déjà publiée",
       "sessionsPubliees_other": "Sessions déjà publiées ({{count}})",
       "ajouterAutreSession": "Ajouter une autre session",
-      "modesAideFormation": "Chaque session est en ligne ou en présentiel, parmi ces modes. Sur site : pour une équipe qui vous demande la formation."
+      "surSiteEquipe": "Je peux aussi l’organiser chez le client (sur site), pour une équipe"
     },
     "annuler": "Annuler",
     "publier": {
@@ -443,8 +443,7 @@
       "adresse": "Indiquez l’adresse de vos locaux.",
       "seances": "Indiquez un nombre de séances entre 2 et 20.",
       "prixForfait": "Le forfait doit coûter moins que les séances séparées.",
-      "sessions": "Ajoutez au moins une session.",
-      "modesSession": "Cochez « En ligne » ou « En présentiel » : c’est le mode de vos sessions."
+      "sessions": "Ajoutez au moins une session."
     },
     "sections": {
       "service": {

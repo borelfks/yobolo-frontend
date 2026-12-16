@@ -422,7 +422,7 @@
       "sessionsPubliees_one": "Session already published",
       "sessionsPubliees_other": "Sessions already published ({{count}})",
       "ajouterAutreSession": "Add another session",
-      "modesAideFormation": "Each session is online or in person, among these modes. On site: for a team that asks you for the training."
+      "surSiteEquipe": "I can also run it at the client’s premises (on site), for a team"
     },
     "annuler": "Cancel",
     "publier": {
@@ -443,8 +443,7 @@
       "adresse": "Enter your office address.",
       "seances": "Enter a number of sessions between 2 and 20.",
       "prixForfait": "The bundle must cost less than separate sessions.",
-      "sessions": "Add at least one session.",
-      "modesSession": "Tick “Online” or “In person”: this is how your sessions run."
+      "sessions": "Add at least one session."
     },
     "sections": {
       "service": {
