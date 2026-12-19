@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, ChevronLeft, ChevronRight, GraduationCap, MapPin, Search } from 'lucide-react'
+import { ChevronDown, GraduationCap, MapPin, Search } from 'lucide-react'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { Button } from '@/shared/shadcn/button'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/shared/shadcn/command'
@@ -157,23 +157,27 @@ export function RechercheEcole({ choix, lieux, frequentes, onChange }: { choix: 
   )
 }
 
-/** Les écoles suivantes (`sens` 1) ou précédentes (-1) ; au bout, on repart de l'autre côté. */
-function defiler(piste: HTMLElement, sens: 1 | -1) {
+/**
+ * Fait partir toutes les écoles visibles d'un coup (4 sur ordinateur, 2 sur
+ * tablette, une sur téléphone) pour laisser venir les suivantes ; au bout, on
+ * repart du début.
+ */
+function pageSuivante(piste: HTMLElement) {
   const [a, b] = Array.from(piste.children) as HTMLElement[]
   const pas = a && b ? b.offsetLeft - a.offsetLeft : piste.clientWidth
-  const doux = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
-  const auBout = sens === 1 ? piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 4 : piste.scrollLeft <= 4
-  if (auBout) piste.scrollTo({ left: sens === 1 ? 0 : piste.scrollWidth, behavior: doux })
-  else piste.scrollBy({ left: sens * pas, behavior: doux })
+  const visibles = Math.max(1, Math.round(piste.clientWidth / pas))
+  const auBout = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 4
+  piste.scrollTo({ left: auBout ? 0 : piste.scrollLeft + visibles * pas, behavior: 'smooth' })
 }
 
-/** Toutes les 4 secondes, le carrousel avance d'une école. */
-const INTERVALLE = 4000
+/** Toutes les 3 secondes, les écoles visibles laissent la place aux suivantes. */
+const INTERVALLE = 3000
 
 /**
  * La première rangée de la page École (demande du client, 2026-12-19) : une
- * école de chaque type, qui défile seule de côté pour laisser venir les
- * suivantes. 4 cartes sur ordinateur, 2 sur tablette, une sur téléphone.
+ * école de chaque type, qui défile seule : toutes les 3 secondes, les 4 cartes
+ * visibles partent ensemble (2 sur tablette, une sur téléphone) et les
+ * suivantes arrivent ; pas de flèches (demande du 2026-12-19).
  * S'arrête au survol, au focus et au toucher ; ne défile pas seule si
  * « réduire les animations » est demandé.
  */
@@ -188,18 +192,17 @@ export function CarrouselEcoles({ ecoles }: { ecoles: EcoleResumee[] }) {
   useEffect(() => {
     if (enPause || ecoles.length < 2) return
     const id = window.setInterval(() => {
-      if (!document.hidden && piste.current) defiler(piste.current, 1)
+      if (!document.hidden && piste.current) pageSuivante(piste.current)
     }, INTERVALLE)
     return () => window.clearInterval(id)
   }, [enPause, ecoles.length])
   useEffect(() => () => window.clearTimeout(reprise.current), [])
 
-  const aller = (sens: 1 | -1) => piste.current && defiler(piste.current, sens)
   return (
     <section
       aria-roledescription={t('ecole.carrouselRole')}
       aria-label={t('ecole.carrousel')}
-      className="group/carrousel relative"
+      className="relative"
       onMouseEnter={() => setSurvol(true)}
       onMouseLeave={() => setSurvol(false)}
       onFocus={() => setSurvol(true)}
@@ -219,12 +222,6 @@ export function CarrouselEcoles({ ecoles }: { ecoles: EcoleResumee[] }) {
           </div>
         ))}
       </div>
-      <Button type="button" variant="outline" size="icon" aria-label={t('ecole.precedent')} onClick={() => aller(-1)} className="absolute top-[86px] -left-3 z-20 border-border bg-card text-foreground shadow-thumb max-sm:hidden">
-        <ChevronLeft className="size-5" aria-hidden />
-      </Button>
-      <Button type="button" variant="outline" size="icon" aria-label={t('ecole.suivant')} onClick={() => aller(1)} className="absolute top-[86px] -right-3 z-20 border-border bg-card text-foreground shadow-thumb max-sm:hidden">
-        <ChevronRight className="size-5" aria-hidden />
-      </Button>
     </section>
   )
 }

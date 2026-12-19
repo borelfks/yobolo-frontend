@@ -59,7 +59,7 @@ export function parPertinence(a: EcoleResumee, b: EcoleResumee) {
 export const GENRES_ECOLE: GenreEcole[] = ['ipes', 'cfp', 'centres-linguistiques', 'auto', 'autres']
 
 /** Le nombre d'écoles de chaque type mises en tête, dans le carrousel. */
-export const A_LA_UNE_PAR_TYPE = 2
+export const A_LA_UNE_PAR_TYPE = 3
 
 /** Écoles par page sous le carrousel (une grille de 4 colonnes). */
 export const PAR_PAGE_ECOLE = 12
@@ -67,11 +67,13 @@ export const PAR_PAGE_ECOLE = 12
 /**
  * Le carrousel de la page École : les meilleures écoles de chaque type
  * (pertinence), en alternant les types (IPES, CFP, centre linguistique,
- * auto-école, autre, puis la deuxième de chacun…).
+ * auto-école, autre, puis la deuxième de chacun…), en nombre multiple de 4 :
+ * le carrousel avance par 4 cartes, la dernière page est pleine.
  */
 export function aLaUne(ecoles: EcoleResumee[]) {
   const parType = GENRES_ECOLE.map((g) => ecoles.filter((e) => e.genre === g).sort(parPertinence).slice(0, A_LA_UNE_PAR_TYPE))
-  return Array.from({ length: A_LA_UNE_PAR_TYPE }, (_, i) => parType.flatMap((l) => (l[i] ? [l[i]] : []))).flat()
+  const toutes = Array.from({ length: A_LA_UNE_PAR_TYPE }, (_, i) => parType.flatMap((l) => (l[i] ? [l[i]] : []))).flat()
+  return toutes.length >= 4 ? toutes.slice(0, toutes.length - (toutes.length % 4)) : toutes
 }
 
 export const TRIS_ECOLES = ['pertinence', 'notes', 'nom'] as const

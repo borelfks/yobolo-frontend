@@ -14,7 +14,7 @@ La personne inscrite ouvre « Créer un espace » › **Créer une école** → 
 
 ## Page École (`/ecoles`, remarques du client du 2026-12-19)
 - La recherche garde **sa forme** (« Que cherchez-vous ? », recherches fréquentes) ; ses filtres sont ceux de la maquette : texte, **Localisation** (région, ville ou quartier), **Type d’école**. Pas de bandeau, de tuiles des types ni de barre bleue : refusés (« remets mon design »).
-- Sans filtre : une **rangée qui défile seule** (`CarrouselEcoles` : les 2 meilleures écoles de chaque type en alternance, `aLaUne`), puis **toutes les autres mélangées**, sans rangée par type, triées et paginées. Avec un filtre : tous les résultats.
+- Sans filtre : une **rangée qui défile seule** (`CarrouselEcoles`, sans flèches : toutes les 3 s, les 4 cartes visibles partent ensemble ; les meilleures écoles de chaque type en alternance, un multiple de 4, `aLaUne`), puis, sous un trait, **toutes les autres mélangées**, sans rangée par type, triées et paginées. Avec un filtre : tous les résultats.
 - Chaque vignette porte **son type** sur la photo (IPES, CFP, Centre linguistique, Auto-école, Autre), dans toutes les listes.
 
 ## Fiche publique d'un établissement

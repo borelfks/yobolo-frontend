@@ -590,8 +590,6 @@
     "carrouselRole": "carrousel",
     "diapositive": "école",
     "position": "{{n}} sur {{total}}",
-    "precedent": "Écoles précédentes",
-    "suivant": "Écoles suivantes",
     "vide": "Aucun établissement ne correspond à votre recherche.",
     "effacer": "Effacer la recherche",
     "coursDuSoir": "cours du soir",

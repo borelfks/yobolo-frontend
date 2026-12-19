@@ -590,8 +590,6 @@
     "carrouselRole": "carousel",
     "diapositive": "school",
     "position": "{{n}} of {{total}}",
-    "precedent": "Previous schools",
-    "suivant": "Next schools",
     "vide": "No institution matches your search.",
     "effacer": "Clear the search",
     "coursDuSoir": "evening classes",

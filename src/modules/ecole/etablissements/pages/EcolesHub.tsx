@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { SkeletonZone } from '@/shared/blocs/Squelettes'
+import { Separator } from '@/shared/shadcn/separator'
 import { Skeleton } from '@/shared/shadcn/skeleton'
 import { CarrouselEcoles, RechercheEcole, VideEcole, type ChoixEcole } from '@/modules/ecole/etablissements/components/Ecole'
 import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
@@ -100,7 +101,13 @@ function ContenuEcole() {
             texte={t('ecole.trouves', { count: resultats.length })}
             tri={{ valeur: tri, options: TRIS_ECOLES.map((v) => ({ valeur: v, libelle: t(`liste.tris.${v}`) })), onChange: (v) => changer('tri', v === TRIS_ECOLES[0] ? '' : v) }}
           />
-          {page === 1 && une.length > 0 && <CarrouselEcoles ecoles={une} />}
+          {page === 1 && une.length > 0 && (
+            <>
+              <CarrouselEcoles ecoles={une} />
+              {/* Un trait sépare la rangée qui défile des autres écoles. */}
+              {elements.length > 0 && <Separator className="mx-4 my-2 w-auto sm:mx-0" />}
+            </>
+          )}
           {elements.length > 0 && (
             <GrilleVignettes>
               {elements.map((e) => (
