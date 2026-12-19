@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, GraduationCap, MapPin, Search } from 'lucide-react'
+import { ChevronDown, GraduationCap, MapPin, Search, type LucideIcon } from 'lucide-react'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { Button } from '@/shared/shadcn/button'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/shared/shadcn/command'
 import { Input } from '@/shared/shadcn/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/shadcn/select'
-import { toggleVariants } from '@/shared/shadcn/variants'
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@/shared/shadcn/select'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import { VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
@@ -21,7 +20,20 @@ function nomDuLieu(l: Lieu) {
   return l.nature === 'r' ? l.region : l.nature === 'v' ? l.ville : `${l.quartier}, ${l.ville}`
 }
 
-/** « Localisation » : une région, une ville ou un quartier, dans une liste avec recherche (même forme que les autres listes). */
+/** Le contenu d'un champ de la recherche (maquette) : l'icône, le libellé en gras, la valeur choisie (ou l'aide) dessous. */
+function ContenuChamp({ icone: Icone, libelle, aide, children }: { icone: LucideIcon; libelle: string; aide: boolean; children: ReactNode }) {
+  return (
+    <span className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
+      <Icone className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+      <span className="flex min-w-0 flex-col leading-tight">
+        <b className="text-sm font-bold text-foreground">{libelle}</b>
+        <span className={cn('truncate text-meta', aide ? 'font-normal text-muted-foreground' : 'font-semibold text-foreground')}>{children}</span>
+      </span>
+    </span>
+  )
+}
+
+/** « Localisation » : une région, une ville ou un quartier, dans une liste avec recherche. */
 function ChampLieu({ valeur, lieux, onChange }: { valeur: string; lieux: LieuxEcoles; onChange: (v: string) => void }) {
   const { t } = useTranslation('schools')
   const [ouvert, setOuvert] = useState(false)
@@ -42,12 +54,11 @@ function ChampLieu({ valeur, lieux, onChange }: { valeur: string; lieux: LieuxEc
           type="button"
           variant="outline"
           aria-label={`${t('ecole.listes.lieu')} : ${lieu ? nomDuLieu(lieu) : t('ecole.partout')}`}
-          className="h-11 min-w-0 flex-[1_1_100%] justify-between rounded-sm border-input bg-card px-3 text-ui font-medium text-foreground hover:border-input hover:bg-card hover:text-foreground sm:flex-[1_1_0]"
+          className="h-12 min-w-0 flex-[1_1_100%] justify-between rounded-sm border-input bg-card px-3 hover:border-foreground hover:bg-card sm:flex-[1_1_0]"
         >
-          <span className="flex min-w-0 items-center gap-2">
-            <MapPin className="size-[18px] text-muted-foreground" aria-hidden />
-            <span className={cn('truncate', !lieu && 'font-normal text-subtle-foreground')}>{lieu ? nomDuLieu(lieu) : t('ecole.localisationAide')}</span>
-          </span>
+          <ContenuChamp icone={MapPin} libelle={t('ecole.listes.lieu')} aide={!lieu}>
+            {lieu ? nomDuLieu(lieu) : t('ecole.localisationAide')}
+          </ContenuChamp>
           <ChevronDown className="size-[18px] text-muted-foreground" aria-hidden />
         </Button>
       </PopoverTrigger>
@@ -83,17 +94,17 @@ function ChampLieu({ valeur, lieux, onChange }: { valeur: string; lieux: LieuxEc
 export type ChoixEcole = { q: string; lieu: string; type: GenreEcole | '' }
 
 /**
- * La recherche de la page École : « Que cherchez-vous ? », le texte
- * (formation, métier, établissement), la localisation (région, ville,
- * quartier) et le type d'école (demande du client du 2026-12-19, d'après la
- * maquette), « Rechercher », puis les recherches fréquentes. Le texte filtre
- * en direct ; les listes aussi.
+ * La recherche de la page École, comme sur la maquette mais dans le style de
+ * l'application (demande du client du 2026-12-19) : « Que cherchez-vous ? »,
+ * puis sur une ligne « Rechercher une école » (nom, formation, quartier,
+ * permis), Localisation (région, ville, quartier), Type d'école et
+ * « Rechercher ». Le texte filtre en direct ; les listes aussi.
  */
-export function RechercheEcole({ choix, lieux, frequentes, onChange }: { choix: ChoixEcole; lieux: LieuxEcoles; frequentes: { libelle: string; valeur: string }[]; onChange: (cle: keyof ChoixEcole, valeur: string) => void }) {
+export function RechercheEcole({ choix, lieux, onChange }: { choix: ChoixEcole; lieux: LieuxEcoles; onChange: (cle: keyof ChoixEcole, valeur: string) => void }) {
   const { t } = useTranslation('schools')
   const [texte, setTexte] = useState(choix.q)
   const [qPrecedent, setQPrecedent] = useState(choix.q)
-  // La recherche a changé ailleurs (« Effacer la recherche », recherche fréquente, retour arrière) : le champ suit.
+  // La recherche a changé ailleurs (« Effacer la recherche », retour arrière) : le champ suit.
   if (choix.q !== qPrecedent) {
     setQPrecedent(choix.q)
     if (choix.q !== texte) setTexte(choix.q)
@@ -107,12 +118,9 @@ export function RechercheEcole({ choix, lieux, frequentes, onChange }: { choix: 
       }}
       className="flex flex-wrap gap-2.5 border-b border-border bg-card px-4 py-3.5 sm:rounded-lg sm:border sm:p-4"
     >
-      <div className="flex flex-[1_1_100%] flex-col gap-0.5">
-        <b className="text-xl font-bold text-foreground">{t('ecole.titreRecherche')}</b>
-        <span className="text-sm text-muted-foreground">{t('ecole.sousRecherche')}</span>
-      </div>
-      <label className="flex h-11 min-w-0 flex-[1_1_100%] items-center gap-2 rounded-sm border border-input bg-card px-3.5 text-muted-foreground focus-within:border-ring focus-within:outline-2 focus-within:outline-ring">
-        <Search className="size-[18px] shrink-0" strokeWidth={2.2} aria-hidden />
+      <b className="flex-[1_1_100%] text-xl font-bold text-foreground">{t('ecole.titreRecherche')}</b>
+      <label className="flex h-12 min-w-0 flex-[1_1_100%] items-center gap-2.5 rounded-sm border border-input bg-card px-3.5 text-muted-foreground focus-within:border-ring focus-within:outline-2 focus-within:outline-ring lg:flex-[1.3_1_0]">
+        <Search className="size-5 shrink-0" strokeWidth={2.2} aria-hidden />
         <Input
           type="search"
           value={texte}
@@ -121,17 +129,16 @@ export function RechercheEcole({ choix, lieux, frequentes, onChange }: { choix: 
             onChange('q', e.target.value)
           }}
           aria-label={t('ecole.recherche')}
-          placeholder={t('ecole.rechercheExemple')}
+          placeholder={t('ecole.recherche')}
           className="h-auto border-0 bg-transparent px-0 focus-visible:outline-none"
         />
       </label>
       <ChampLieu valeur={choix.lieu} lieux={lieux} onChange={(v) => onChange('lieu', v)} />
       <Select value={choix.type || TOUS} onValueChange={(v) => onChange('type', v === TOUS ? '' : v)}>
-        <SelectTrigger aria-label={t('ecole.listes.type')} className="min-w-0 flex-[1_1_100%] sm:flex-[1_1_0]">
-          <span className="flex min-w-0 items-center gap-2">
-            <GraduationCap className="size-[18px] text-muted-foreground" aria-hidden />
-            <SelectValue />
-          </span>
+        <SelectTrigger size="lg" aria-label={t('ecole.listes.type')} className="min-w-0 flex-[1_1_100%] px-3 hover:border-foreground sm:flex-[1_1_0]">
+          <ContenuChamp icone={GraduationCap} libelle={t('ecole.listes.type')} aide={!choix.type}>
+            {choix.type ? t(`ecole.titres.${choix.type}`) : t('ecole.typeAide')}
+          </ContenuChamp>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value={TOUS}>{t('ecole.tous.type')}</SelectItem>
@@ -142,17 +149,10 @@ export function RechercheEcole({ choix, lieux, frequentes, onChange }: { choix: 
           ))}
         </SelectContent>
       </Select>
-      <Button type="submit" size="lg" className="max-sm:w-full">
+      <Button type="submit" size="lg" className="h-12 max-sm:w-full">
+        <Search className="size-[18px]" strokeWidth={2.4} aria-hidden />
         {t('ecole.rechercher')}
       </Button>
-      <div className="flex flex-[1_1_100%] flex-wrap items-center gap-2">
-        <span className="mr-1 text-sm text-muted-foreground">{t('ecole.frequentes')}</span>
-        {frequentes.map((f) => (
-          <Button key={f.valeur} type="button" variant="outline" size="sm" aria-pressed={choix.q === f.valeur} className={cn(toggleVariants({ variant: 'outline' }), 'h-8 px-3 text-sm')} data-state={choix.q === f.valeur ? 'on' : 'off'} onClick={() => onChange('q', choix.q === f.valeur ? '' : f.valeur)}>
-            {f.libelle}
-          </Button>
-        ))}
-      </div>
     </form>
   )
 }

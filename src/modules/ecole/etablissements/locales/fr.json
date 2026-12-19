@@ -547,7 +547,7 @@
     }
   },
   "ecole": {
-    "recherche": "Établissement ou formation",
+    "recherche": "Rechercher une école",
     "rechercher": "Rechercher",
     "titres": {
       "ipes": "IPES",
@@ -557,16 +557,15 @@
       "auto": "Auto-écoles"
     },
     "titreRecherche": "Que cherchez-vous ?",
-    "sousRecherche": "Une formation, un établissement ou une auto-école, partout au Cameroun.",
-    "rechercheExemple": "Formation, métier, établissement… (ex. : BTS comptabilité, Permis B)",
     "listes": {
       "lieu": "Localisation",
-      "type": "Type"
+      "type": "Type d’école"
     },
     "tous": {
       "type": "Tous les types"
     },
     "localisationAide": "Région, ville, quartier",
+    "typeAide": "IPES, CFP, Auto-école, Autre",
     "partout": "Partout",
     "chercherLieu": "Chercher une région, une ville, un quartier",
     "aucunLieu": "Aucun lieu ne correspond.",
@@ -574,15 +573,6 @@
       "regions": "Régions",
       "villes": "Villes",
       "quartiers": "Quartiers"
-    },
-    "frequentes": "Recherches fréquentes :",
-    "frequentesListe": {
-      "bts": "BTS",
-      "licence": "Licence",
-      "soir": "Cours du soir",
-      "informatique": "Informatique",
-      "comptabilite": "Comptabilité",
-      "permisB": "Permis B"
     },
     "trouves_one": "{{count}} établissement trouvé",
     "trouves_other": "{{count}} établissements trouvés",

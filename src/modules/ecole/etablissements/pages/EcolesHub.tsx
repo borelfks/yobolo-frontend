@@ -12,8 +12,7 @@ import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { pageDe } from '@/shared/utils/pages'
 
 /**
- * École : la recherche (texte, localisation, type d'école, recherches
- * fréquentes), le nombre d'établissements trouvés et le tri ; puis, sans
+ * École : la recherche (texte, localisation, type d'école, sur une ligne), le nombre d'établissements trouvés et le tri ; puis, sans
  * filtre, une rangée qui défile avec les meilleures écoles de chaque type, et
  * en dessous toutes les autres, mélangées, sans séparation par type (demande
  * du client du 2026-12-19). Tout est dans l'adresse (`?q=&lieu=&type=&tri=&page=`).
@@ -63,15 +62,6 @@ function ContenuEcole() {
   const passe = (e: EcoleResumee) => (!type || e.genre === type) && (!lieu || dansLeLieu(e, lieu)) && (!rq || texte(e).includes(rq))
   const resultats = ecoles.filter(passe)
   const filtre = !!(type || lieu || rq)
-  // Les recherches fréquentes : leur libellé dans la langue choisie, et le mot cherché tel qu'il est dans les données (en français).
-  const frequentes = [
-    { libelle: t('ecole.frequentesListe.bts'), valeur: 'BTS' },
-    { libelle: t('ecole.frequentesListe.licence'), valeur: 'Licence' },
-    { libelle: t('ecole.frequentesListe.soir'), valeur: t('ecole.coursDuSoir') },
-    { libelle: t('ecole.frequentesListe.informatique'), valeur: 'Informatique' },
-    { libelle: t('ecole.frequentesListe.comptabilite'), valeur: 'Comptabilité' },
-    { libelle: t('ecole.frequentesListe.permisB'), valeur: t('ecole.permisCode', { code: 'B' }) },
-  ]
 
   // Sans filtre : les meilleures écoles de chaque type défilent en tête ; le reste suit, mélangé.
   const une = filtre ? [] : aLaUne(ecoles)
@@ -84,7 +74,7 @@ function ContenuEcole() {
 
   return (
     <>
-      <RechercheEcole choix={{ q, lieu: valeurLieu, type }} lieux={lieuxDesEcoles(ecoles)} frequentes={frequentes} onChange={changer} />
+      <RechercheEcole choix={{ q, lieu: valeurLieu, type }} lieux={lieuxDesEcoles(ecoles)} onChange={changer} />
       {resultats.length === 0 ? (
         <VideEcole
           titre={t('ecole.vide')}

@@ -547,7 +547,7 @@
     }
   },
   "ecole": {
-    "recherche": "Institution or programme",
+    "recherche": "Search for a school",
     "rechercher": "Search",
     "titres": {
       "ipes": "IPES",
@@ -557,16 +557,15 @@
       "auto": "Driving schools"
     },
     "titreRecherche": "What are you looking for?",
-    "sousRecherche": "A programme, an institution or a driving school, anywhere in Cameroon.",
-    "rechercheExemple": "Programme, job, institution… (e.g. BTS accounting, Licence B)",
     "listes": {
       "lieu": "Location",
-      "type": "Type"
+      "type": "Type of school"
     },
     "tous": {
       "type": "All types"
     },
     "localisationAide": "Region, city, neighbourhood",
+    "typeAide": "IPES, CFP, Driving school, Other",
     "partout": "Anywhere",
     "chercherLieu": "Search for a region, a city, a neighbourhood",
     "aucunLieu": "No place matches.",
@@ -574,15 +573,6 @@
       "regions": "Regions",
       "villes": "Cities",
       "quartiers": "Neighbourhoods"
-    },
-    "frequentes": "Popular searches:",
-    "frequentesListe": {
-      "bts": "BTS",
-      "licence": "Bachelor",
-      "soir": "Evening classes",
-      "informatique": "Computing",
-      "comptabilite": "Accounting",
-      "permisB": "Licence B"
     },
     "trouves_one": "{{count}} institution found",
     "trouves_other": "{{count}} institutions found",
