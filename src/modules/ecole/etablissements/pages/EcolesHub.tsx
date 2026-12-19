@@ -3,7 +3,7 @@ import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Separator } from '@/shared/shadcn/separator'
 import { Skeleton } from '@/shared/shadcn/skeleton'
-import { CarrouselEcoles, RechercheEcole, VideEcole, type ChoixEcole } from '@/modules/ecole/etablissements/components/Ecole'
+import { CarrouselEcoles, RechercheEcole, TypesEcole, VideEcole, type ChoixEcole } from '@/modules/ecole/etablissements/components/Ecole'
 import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { GrilleVignettes, SqueletteVignettes, VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
@@ -12,7 +12,7 @@ import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { pageDe } from '@/shared/utils/pages'
 
 /**
- * École : la recherche (texte, localisation, type d'école, sur une ligne), le nombre d'établissements trouvés et le tri ; puis, sans
+ * École : les cartes des types (vers leurs listes), la recherche (texte, localisation, type d'école, sur une ligne), le nombre d'établissements trouvés et le tri ; puis, sans
  * filtre, une rangée qui défile avec les meilleures écoles de chaque type, et
  * en dessous toutes les autres, mélangées, sans séparation par type (demande
  * du client du 2026-12-19). Tout est dans l'adresse (`?q=&lieu=&type=&tri=&page=`).
@@ -62,6 +62,7 @@ function ContenuEcole() {
   const passe = (e: EcoleResumee) => (!type || e.genre === type) && (!lieu || dansLeLieu(e, lieu)) && (!rq || texte(e).includes(rq))
   const resultats = ecoles.filter(passe)
   const filtre = !!(type || lieu || rq)
+  const nombres = Object.fromEntries(GENRES_ECOLE.map((g) => [g, ecoles.filter((e) => e.genre === g).length])) as Record<GenreEcole, number>
 
   // Sans filtre : les meilleures écoles de chaque type défilent en tête ; le reste suit, mélangé.
   const une = filtre ? [] : aLaUne(ecoles)
@@ -74,6 +75,7 @@ function ContenuEcole() {
 
   return (
     <>
+      <TypesEcole nombres={nombres} total={ecoles.length} />
       <RechercheEcole choix={{ q, lieu: valeurLieu, type }} lieux={lieuxDesEcoles(ecoles)} onChange={changer} />
       {resultats.length === 0 ? (
         <VideEcole
@@ -95,7 +97,11 @@ function ContenuEcole() {
             <>
               <CarrouselEcoles ecoles={une} />
               {/* Un trait sépare la rangée qui défile des autres écoles. */}
-              {elements.length > 0 && <Separator className="mx-4 my-2 w-auto sm:mx-0" />}
+              {elements.length > 0 && (
+                <div className="px-4 py-2 sm:px-0">
+                  <Separator />
+                </div>
+              )}
             </>
           )}
           {elements.length > 0 && (
@@ -131,6 +137,11 @@ function ContenuEcole() {
 function SquelettePageEcole() {
   return (
     <SkeletonZone className="gap-2 sm:gap-4">
+      <div className="flex gap-2.5 overflow-hidden px-4 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
+        {Array.from({ length: 6 }, (_, i) => (
+          <Skeleton key={i} className="h-[70px] min-w-[170px] rounded-lg sm:min-w-0" />
+        ))}
+      </div>
       <div className="flex flex-wrap gap-2.5 border-b border-border bg-card px-4 py-3.5 sm:rounded-lg sm:border sm:p-4">
         <Skeleton className="h-6 w-52 flex-[1_1_100%]" />
         <Skeleton className="h-11 flex-[1_1_100%]" />

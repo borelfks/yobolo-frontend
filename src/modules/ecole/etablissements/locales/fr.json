@@ -547,6 +547,15 @@
     }
   },
   "ecole": {
+    "typesAria": "Types d’école",
+    "toutes": "Toutes les écoles",
+    "types": {
+      "ipes": "IPES",
+      "cfp": "CFP",
+      "centres-linguistiques": "Centres linguistiques",
+      "auto": "Auto-écoles",
+      "autres": "Autres"
+    },
     "recherche": "Rechercher une école",
     "rechercher": "Rechercher",
     "titres": {

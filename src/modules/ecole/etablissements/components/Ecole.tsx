@@ -1,19 +1,70 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, GraduationCap, MapPin, Search, type LucideIcon } from 'lucide-react'
+import { Building2, Car, ChevronDown, GraduationCap, Languages, LayoutGrid, MapPin, Search, Users, type LucideIcon } from 'lucide-react'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { Button } from '@/shared/shadcn/button'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/shared/shadcn/command'
 import { Input } from '@/shared/shadcn/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover'
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/shared/shadcn/select'
+import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
+import { ROUTES } from '@/shared/utils/routes'
 import { VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { GENRES_ECOLE, lireLieu, type EcoleResumee, type GenreEcole, type Lieu, type LieuxEcoles } from '@/modules/ecole/etablissements/schoolListing'
 
 /** Valeur de « Tous les types » dans la liste (une valeur vide n'est pas permise). */
 const TOUS = '*'
+
+/** Chaque carte de type : son icône, sa teinte et la page de sa liste. */
+const TYPES: Record<GenreEcole, { icone: LucideIcon; pastille: string; vers: string }> = {
+  ipes: { icone: GraduationCap, pastille: 'bg-primary-tint text-primary', vers: ROUTES.schoolType('ipes') },
+  cfp: { icone: Users, pastille: 'bg-tone-violet-soft text-tone-violet', vers: ROUTES.schoolType('cfp') },
+  'centres-linguistiques': { icone: Languages, pastille: 'bg-tone-pink-soft text-tone-pink', vers: ROUTES.schoolType('centres-linguistiques') },
+  auto: { icone: Car, pastille: 'bg-tone-orange-soft text-tone-orange', vers: ROUTES.drivingSchools },
+  autres: { icone: LayoutGrid, pastille: 'bg-tone-teal-soft text-tone-teal', vers: ROUTES.schoolType('autres') },
+}
+
+/**
+ * Les cartes des types en haut de la page École (maquette, page 4 ; demande
+ * du 2026-12-19) : « Toutes les écoles » (la page même, en bleu), puis IPES,
+ * CFP, Centres linguistiques, Auto-écoles, Autres, avec leur nombre (calculé) ;
+ * chacune mène à la liste de son type. Défilent de côté sur téléphone.
+ */
+export function TypesEcole({ nombres, total }: { nombres: Record<GenreEcole, number>; total: number }) {
+  const { t } = useTranslation('schools')
+  const cartes = [
+    { cle: 'toutes', libelle: t('ecole.toutes'), nombre: total, icone: Building2, pastille: '', vers: ROUTES.schools, actif: true },
+    ...GENRES_ECOLE.map((g) => ({ cle: g, libelle: t(`ecole.types.${g}`), nombre: nombres[g], ...TYPES[g], actif: false })),
+  ]
+  return (
+    <nav aria-label={t('ecole.typesAria')}>
+      <ul className="flex gap-2.5 px-4 max-sm:overflow-x-auto max-sm:pb-1 max-sm:[scrollbar-width:none] sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
+        {cartes.map(({ cle, libelle, nombre, icone: Icone, pastille, vers, actif }) => (
+          <li key={cle} className="flex flex-none max-sm:min-w-[170px]">
+            <Lien
+              to={vers}
+              aria-current={actif ? 'page' : undefined}
+              className={cn(
+                'flex flex-1 items-center gap-3 rounded-lg border px-3.5 py-3 no-underline transition-colors motion-reduce:transition-none',
+                actif ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:border-primary hover:shadow-card-hover',
+              )}
+            >
+              <span className={cn('grid size-11 shrink-0 place-items-center rounded-full', actif ? 'bg-primary-foreground/15' : pastille)}>
+                <Icone className="size-[22px]" aria-hidden />
+              </span>
+              <span className="flex min-w-0 flex-col">
+                <span className="text-ui leading-tight font-extrabold">{libelle}</span>
+                <span className={cn('text-meta font-semibold', actif ? 'text-primary-foreground' : 'text-muted-foreground')}>({num(nombre)})</span>
+              </span>
+            </Lien>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
 
 /** Le libellé d'un lieu dans la langue des données (« Bastos, Yaoundé »). */
 function nomDuLieu(l: Lieu) {
@@ -140,7 +191,8 @@ export function RechercheEcole({ choix, lieux, onChange }: { choix: ChoixEcole; 
             {choix.type ? t(`ecole.titres.${choix.type}`) : t('ecole.typeAide')}
           </ContenuChamp>
         </SelectTrigger>
-        <SelectContent>
+        {/* Sous le champ : sans valeur affichée dans le champ, la liste « alignée sur le choix » ne se placerait pas. */}
+        <SelectContent position="popper" align="start" className="w-(--radix-select-trigger-width)">
           <SelectItem value={TOUS}>{t('ecole.tous.type')}</SelectItem>
           {GENRES_ECOLE.map((g) => (
             <SelectItem key={g} value={g}>

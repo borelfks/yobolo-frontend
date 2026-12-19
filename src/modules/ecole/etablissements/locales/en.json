@@ -547,6 +547,15 @@
     }
   },
   "ecole": {
+    "typesAria": "Types of school",
+    "toutes": "All schools",
+    "types": {
+      "ipes": "IPES",
+      "cfp": "CFP",
+      "centres-linguistiques": "Language centres",
+      "auto": "Driving schools",
+      "autres": "Others"
+    },
     "recherche": "Search for a school",
     "rechercher": "Search",
     "titres": {
