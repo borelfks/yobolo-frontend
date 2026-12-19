@@ -146,17 +146,19 @@ export function trierEtablissements(liste: EcoleResumee[], tri: TriEtablissement
   return copie.sort(parPertinence)
 }
 
-/** Les filtres en liste des établissements, dans l'ordre du canevas. */
-export const FILTRES_ETABLISSEMENTS = ['ville', 'diplome', 'domaine', 'cours'] as const
+/** Les filtres des établissements, dans l'ordre de la maquette (pages 18 à 20) ; pas de frais (refusés). */
+export const FILTRES_ETABLISSEMENTS = ['region', 'ville', 'filiere', 'diplome', 'cours'] as const
 export type FiltreEtablissement = (typeof FILTRES_ETABLISSEMENTS)[number]
 /** Les valeurs du filtre « Cours » (libellés traduits à l'affichage). */
 export type ValeurCours = 'jour' | 'soir'
 
 /** Les valeurs d'un établissement pour un filtre. */
 export function valeursEtablissement(e: EcoleResumee, filtre: FiltreEtablissement): string[] {
+  if (filtre === 'region') return e.region ? [e.region] : []
   if (filtre === 'ville') return [e.ville]
   if (filtre === 'diplome') return e.formations.map((f) => f.diplome)
-  if (filtre === 'domaine') return e.formations.flatMap((f) => (f.domaine ? [f.domaine] : []))
+  // Les filières de ses formations publiées (la langue d'un cours, pour un centre linguistique).
+  if (filtre === 'filiere') return e.formations.flatMap((f) => (f.filiere ? [f.filiere] : []))
   const cours: ValeurCours[] = []
   if (e.formations.some((f) => f.mode.includes('Jour'))) cours.push('jour')
   if (e.formations.some((f) => f.mode.includes('Soir'))) cours.push('soir')
@@ -175,11 +177,11 @@ export function trierAutoEcoles(liste: EcoleResumee[], tri: TriAutoEcoles) {
   return copie.sort((a, b) => b.note - a.note || b.nbAvis - a.nbAvis || b.permis.length - a.permis.length)
 }
 
-export const FILTRES_AUTO_ECOLES = ['permis', 'ville'] as const
+export const FILTRES_AUTO_ECOLES = ['region', 'ville', 'permis'] as const
 export type FiltreAutoEcole = (typeof FILTRES_AUTO_ECOLES)[number]
 
 export function valeursAutoEcole(a: EcoleResumee, filtre: FiltreAutoEcole): string[] {
-  return filtre === 'permis' ? a.permis : [a.ville]
+  return filtre === 'permis' ? a.permis : filtre === 'region' ? (a.region ? [a.region] : []) : [a.ville]
 }
 
 /* --- Filtres communs ------------------------------------------------------- */

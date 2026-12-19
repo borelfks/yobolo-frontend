@@ -1,21 +1,16 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Building2, Car, ChevronDown, GraduationCap, Languages, LayoutGrid, MapPin, Search, Users, type LucideIcon } from 'lucide-react'
+import { Building2, Car, GraduationCap, Languages, LayoutGrid, MapPin, Search, Users, type LucideIcon } from 'lucide-react'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { Button } from '@/shared/shadcn/button'
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/shared/shadcn/command'
 import { Input } from '@/shared/shadcn/input'
-import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover'
-import { Select, SelectContent, SelectItem, SelectTrigger } from '@/shared/shadcn/select'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
+import { ChampFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
 import { VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
-import { GENRES_ECOLE, lireLieu, type EcoleResumee, type GenreEcole, type Lieu, type LieuxEcoles } from '@/modules/ecole/etablissements/schoolListing'
-
-/** Valeur de « Tous les types » dans la liste (une valeur vide n'est pas permise). */
-const TOUS = '*'
+import { GENRES_ECOLE, type EcoleResumee, type GenreEcole, type Lieu, type LieuxEcoles } from '@/modules/ecole/etablissements/schoolListing'
 
 /** Chaque carte de type : son icône, sa teinte et la page de sa liste. */
 const TYPES: Record<GenreEcole, { icone: LucideIcon; pastille: string; vers: string }> = {
@@ -72,76 +67,6 @@ function nomDuLieu(l: Lieu) {
   return l.nature === 'r' ? l.region : l.nature === 'v' ? l.ville : `${l.quartier}, ${l.ville}`
 }
 
-/** Le contenu d'un champ de la recherche (maquette) : l'icône, le libellé en gras, la valeur choisie (ou l'aide) dessous. */
-function ContenuChamp({ icone: Icone, libelle, aide, children }: { icone: LucideIcon; libelle: string; aide: boolean; children: ReactNode }) {
-  return (
-    <span className="flex min-w-0 flex-1 items-center gap-2.5 text-left">
-      <Icone className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-      <span className="flex min-w-0 flex-col leading-tight">
-        <b className="text-sm font-bold text-foreground">{libelle}</b>
-        <span className={cn('truncate text-meta', aide ? 'font-normal text-muted-foreground' : 'font-semibold text-foreground')}>{children}</span>
-      </span>
-    </span>
-  )
-}
-
-/** « Localisation » : une région, une ville ou un quartier, dans une liste avec recherche. */
-function ChampLieu({ valeur, lieux, onChange }: { valeur: string; lieux: LieuxEcoles; onChange: (v: string) => void }) {
-  const { t } = useTranslation('schools')
-  const [ouvert, setOuvert] = useState(false)
-  const lieu = lireLieu(valeur)
-  const choisir = (v: string) => {
-    onChange(v)
-    setOuvert(false)
-  }
-  const groupes: { cle: 'regions' | 'villes' | 'quartiers'; liste: LieuxEcoles['regions'] }[] = [
-    { cle: 'regions', liste: lieux.regions },
-    { cle: 'villes', liste: lieux.villes },
-    { cle: 'quartiers', liste: lieux.quartiers },
-  ]
-  return (
-    <Popover open={ouvert} onOpenChange={setOuvert}>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          aria-label={`${t('ecole.listes.lieu')} : ${lieu ? nomDuLieu(lieu) : t('ecole.partout')}`}
-          className="h-12 min-w-0 flex-[1_1_100%] justify-between rounded-sm border-input bg-card px-3 hover:border-foreground hover:bg-card sm:flex-[1_1_0]"
-        >
-          <ContenuChamp icone={MapPin} libelle={t('ecole.listes.lieu')} aide={!lieu}>
-            {lieu ? nomDuLieu(lieu) : t('ecole.localisationAide')}
-          </ContenuChamp>
-          <ChevronDown className="size-[18px] text-muted-foreground" aria-hidden />
-        </Button>
-      </PopoverTrigger>
-      <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-72 p-0">
-        <Command>
-          <CommandInput placeholder={t('ecole.chercherLieu')} />
-          <CommandList>
-            <CommandEmpty>{t('ecole.aucunLieu')}</CommandEmpty>
-            <CommandItem value={t('ecole.partout')} onSelect={() => choisir('')}>
-              {t('ecole.partout')}
-            </CommandItem>
-            {groupes.map(
-              (g) =>
-                g.liste.length > 0 && (
-                  <CommandGroup key={g.cle} heading={t(`ecole.groupesLieux.${g.cle}`)}>
-                    {g.liste.map((l) => (
-                      <CommandItem key={l.valeur} value={`${nomDuLieu(l.lieu)} ${l.valeur}`} data-checked={l.valeur === valeur} onSelect={() => choisir(l.valeur)} className="justify-between data-[checked=true]:font-bold">
-                        <span className="truncate">{nomDuLieu(l.lieu)}</span>
-                        <span className="text-meta text-muted-foreground">{num(l.nombre)}</span>
-                      </CommandItem>
-                    ))}
-                  </CommandGroup>
-                ),
-            )}
-          </CommandList>
-        </Command>
-      </PopoverContent>
-    </Popover>
-  )
-}
-
 /** Les choix de la recherche de la page École (tous dans l'adresse). */
 export type ChoixEcole = { q: string; lieu: string; type: GenreEcole | '' }
 
@@ -152,7 +77,7 @@ export type ChoixEcole = { q: string; lieu: string; type: GenreEcole | '' }
  * permis), Localisation (région, ville, quartier), Type d'école et
  * « Rechercher ». Le texte filtre en direct ; les listes aussi.
  */
-export function RechercheEcole({ choix, lieux, onChange }: { choix: ChoixEcole; lieux: LieuxEcoles; onChange: (cle: keyof ChoixEcole, valeur: string) => void }) {
+export function RechercheEcole({ choix, lieux, nombres, onChange }: { choix: ChoixEcole; lieux: LieuxEcoles; nombres: Record<GenreEcole, number>; onChange: (cle: keyof ChoixEcole, valeur: string) => void }) {
   const { t } = useTranslation('schools')
   const [texte, setTexte] = useState(choix.q)
   const [qPrecedent, setQPrecedent] = useState(choix.q)
@@ -185,23 +110,27 @@ export function RechercheEcole({ choix, lieux, onChange }: { choix: ChoixEcole; 
           className="h-auto border-0 bg-transparent px-0 focus-visible:outline-none"
         />
       </label>
-      <ChampLieu valeur={choix.lieu} lieux={lieux} onChange={(v) => onChange('lieu', v)} />
-      <Select value={choix.type || TOUS} onValueChange={(v) => onChange('type', v === TOUS ? '' : v)}>
-        <SelectTrigger size="lg" aria-label={t('ecole.listes.type')} className="min-w-0 flex-[1_1_100%] px-3 hover:border-foreground sm:flex-[1_1_0]">
-          <ContenuChamp icone={GraduationCap} libelle={t('ecole.listes.type')} aide={!choix.type}>
-            {choix.type ? t(`ecole.titres.${choix.type}`) : t('ecole.typeAide')}
-          </ContenuChamp>
-        </SelectTrigger>
-        {/* Sous le champ : sans valeur affichée dans le champ, la liste « alignée sur le choix » ne se placerait pas. */}
-        <SelectContent position="popper" align="start" className="w-(--radix-select-trigger-width)">
-          <SelectItem value={TOUS}>{t('ecole.tous.type')}</SelectItem>
-          {GENRES_ECOLE.map((g) => (
-            <SelectItem key={g} value={g}>
-              {t(`ecole.titres.${g}`)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <ChampFiltre
+        icone={MapPin}
+        libelle={t('ecole.listes.lieu')}
+        tous={t('ecole.partout')}
+        aide={t('ecole.localisationAide')}
+        valeur={choix.lieu}
+        recherche={t('ecole.chercherLieu')}
+        groupes={(['regions', 'villes', 'quartiers'] as const).map((g) => ({ titre: t(`ecole.groupesLieux.${g}`), options: lieux[g].map((l) => ({ valeur: l.valeur, libelle: nomDuLieu(l.lieu), nombre: l.nombre })) }))}
+        onChange={(v) => onChange('lieu', v)}
+        className="flex-[1_1_100%] sm:flex-[1_1_0]"
+      />
+      <ChampFiltre
+        icone={GraduationCap}
+        libelle={t('ecole.listes.type')}
+        tous={t('ecole.tous.type')}
+        aide={t('ecole.typeAide')}
+        valeur={choix.type}
+        groupes={[{ options: GENRES_ECOLE.map((g) => ({ valeur: g, libelle: t(`ecole.titres.${g}`), nombre: nombres[g] })) }]}
+        onChange={(v) => onChange('type', v)}
+        className="flex-[1_1_100%] sm:flex-[1_1_0]"
+      />
       <Button type="submit" size="lg" className="h-12 max-sm:w-full">
         <Search className="size-[18px]" strokeWidth={2.4} aria-hidden />
         {t('ecole.rechercher')}

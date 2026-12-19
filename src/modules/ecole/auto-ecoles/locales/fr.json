@@ -74,12 +74,17 @@
     "titre": "Auto-écoles",
     "intro": "Trouvez une auto-école et le permis qu’il vous faut près de chez vous.",
     "filtres": {
-      "permis": "Permis",
-      "ville": "Ville"
+      "region": "Région",
+      "ville": "Ville",
+      "permis": "Permis"
+    },
+    "tous": {
+      "region": "Toutes",
+      "ville": "Toutes",
+      "permis": "Tous"
     },
     "chercherVille": "Chercher une ville",
     "optionPermis": "Permis {{code}} · {{nom}}",
-    "toutEffacer": "Tout effacer",
     "permis": "Les permis",
     "dureeAge": "{{duree}} · dès {{age}} ans",
     "resultats_one": "{{count}} auto-école",
@@ -94,7 +99,7 @@
     },
     "vide": "Aucune auto-école ne correspond à ces critères.",
     "reinitialiser": "Réinitialiser les filtres",
-    "recherche": "Rechercher une auto-école : nom, quartier, permis…",
+    "recherche": "Rechercher une auto-école, un permis…",
     "rechercher": "Rechercher"
   },
   "profile": {

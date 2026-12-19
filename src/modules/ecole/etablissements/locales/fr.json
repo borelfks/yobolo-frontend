@@ -518,7 +518,8 @@
       "effacer": "Effacer",
       "afficher": "Afficher {{resultats}}",
       "aucuneOption": "Aucun résultat pour « {{q}} ».",
-      "fermer": "Fermer"
+      "fermer": "Fermer",
+      "aucun": "Aucun résultat."
     },
     "genresCourts": {
       "ipes": "IPES",
@@ -577,7 +578,6 @@
     "typeAide": "IPES, CFP, Auto-école, Autre",
     "partout": "Partout",
     "chercherLieu": "Chercher une région, une ville, un quartier",
-    "aucunLieu": "Aucun lieu ne correspond.",
     "groupesLieux": {
       "regions": "Régions",
       "villes": "Villes",
@@ -616,17 +616,29 @@
       "autres": "Informatique, couture, coiffure : des formations pour tous."
     },
     "filtres": {
+      "region": "Région",
       "ville": "Ville",
-      "diplome": "Diplôme",
-      "domaine": "Domaine",
-      "cours": "Cours",
+      "filiere": "Filière",
+      "diplome": "Niveau / Diplôme",
+      "cours": "Cours (Jour/Soir)",
       "langue": "Langue",
       "attestation": "Attestation"
     },
+    "tous": {
+      "region": "Toutes",
+      "ville": "Toutes",
+      "filiere": "Toutes",
+      "diplome": "Tous",
+      "cours": "Tous",
+      "langue": "Toutes",
+      "attestation": "Toutes"
+    },
     "chercher": {
       "ville": "Chercher une ville",
+      "filiere": "Chercher une filière",
       "diplome": "Chercher un diplôme",
-      "domaine": "Chercher un domaine"
+      "langue": "Chercher une langue",
+      "attestation": "Chercher une attestation"
     },
     "cours": {
       "jour": "Cours du jour",
@@ -643,7 +655,12 @@
     "unite_one": "établissement",
     "unite_other": "établissements",
     "vide": "Aucun établissement ne correspond à ces critères.",
-    "recherche": "Rechercher un établissement : nom, formation, quartier…",
+    "rechercheType": {
+      "ipes": "Rechercher un IPES, une formation…",
+      "cfp": "Rechercher un CFP, une formation…",
+      "centres-linguistiques": "Rechercher un centre, un cours…",
+      "autres": "Rechercher un établissement, une formation…"
+    },
     "rechercher": "Rechercher"
   },
   "fiche": {

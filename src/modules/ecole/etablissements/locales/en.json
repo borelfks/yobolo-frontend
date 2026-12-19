@@ -518,7 +518,8 @@
       "effacer": "Clear",
       "afficher": "Show {{resultats}}",
       "aucuneOption": "No results for “{{q}}”.",
-      "fermer": "Close"
+      "fermer": "Close",
+      "aucun": "No results."
     },
     "genresCourts": {
       "ipes": "IPES",
@@ -577,7 +578,6 @@
     "typeAide": "IPES, CFP, Driving school, Other",
     "partout": "Anywhere",
     "chercherLieu": "Search for a region, a city, a neighbourhood",
-    "aucunLieu": "No place matches.",
     "groupesLieux": {
       "regions": "Regions",
       "villes": "Cities",
@@ -616,17 +616,29 @@
       "autres": "IT, sewing, hairdressing: training for everyone."
     },
     "filtres": {
+      "region": "Region",
       "ville": "City",
-      "diplome": "Diploma",
-      "domaine": "Field",
-      "cours": "Classes",
+      "filiere": "Field of study",
+      "diplome": "Level / Diploma",
+      "cours": "Classes (Day/Evening)",
       "langue": "Language",
       "attestation": "Certificate"
     },
+    "tous": {
+      "region": "All",
+      "ville": "All",
+      "filiere": "All",
+      "diplome": "All",
+      "cours": "All",
+      "langue": "All",
+      "attestation": "All"
+    },
     "chercher": {
       "ville": "Search for a city",
+      "filiere": "Search for a field of study",
       "diplome": "Search for a diploma",
-      "domaine": "Search for a field"
+      "langue": "Search for a language",
+      "attestation": "Search for a certificate"
     },
     "cours": {
       "jour": "Day classes",
@@ -643,7 +655,12 @@
     "unite_one": "institution",
     "unite_other": "institutions",
     "vide": "No institution matches these criteria.",
-    "recherche": "Search for an institution: name, programme, neighbourhood…",
+    "rechercheType": {
+      "ipes": "Search for an IPES, a programme…",
+      "cfp": "Search for a CFP, a programme…",
+      "centres-linguistiques": "Search for a centre, a course…",
+      "autres": "Search for an institution, a programme…"
+    },
     "rechercher": "Search"
   },
   "fiche": {

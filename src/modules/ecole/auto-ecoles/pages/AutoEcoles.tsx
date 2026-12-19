@@ -8,14 +8,13 @@ import type { PermisCode } from '@/shared/types'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
-import { EnteteListe, RangeePilules } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
-import { RechercheListe } from '@/modules/ecole/etablissements/components/liste/RechercheListe'
-import { FiltreListe } from '@/modules/ecole/etablissements/components/liste/FiltreListe'
+import { Building2, CarFront, MapPin } from 'lucide-react'
+import { EnteteListe } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
+import { BarreFiltres, type FiltreBarre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
 import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { GrilleVignettes, SquelettePageListe, VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
 import {
-  basculer,
   FILTRES_AUTO_ECOLES,
   lireSelection,
   optionsDuFiltre,
@@ -32,9 +31,9 @@ import { TuilesPermis } from '@/modules/ecole/auto-ecoles/components/liste/Tuile
 
 /**
  * La liste des auto-écoles (planche « Auto-écoles ») : le même gabarit que
- * les listes d'établissements (en-tête, types, filtres Permis et Ville),
- * plus « Les permis » qui se cochent comme le filtre. Filtres, tri et page
- * sont dans l'adresse.
+ * les listes d'établissements (en-tête, types, la barre de filtres : texte,
+ * Région, Ville, Permis), plus « Les permis », qui choisissent le même filtre.
+ * Filtres, tri et page sont dans l'adresse (un choix par filtre).
  */
 export function AutoEcoles() {
   return (
@@ -69,10 +68,10 @@ function ListeAutoEcoles() {
       p.delete('page')
       return p
     })
-  const cocher = (f: FiltreAutoEcole, valeurs: string[]) =>
+  const choisir = (f: string, valeur: string) =>
     modifier((p) => {
-      p.delete(f)
-      valeurs.forEach((v) => p.append(f, v))
+      if (valeur) p.set(f, valeur)
+      else p.delete(f)
     })
   const toutEffacer = () => modifier((p) => [...FILTRES_AUTO_ECOLES, 'q'].forEach((k) => p.delete(k)))
   const aFiltres = FILTRES_AUTO_ECOLES.some((f) => selection[f].length > 0) || !!q
@@ -80,8 +79,19 @@ function ListeAutoEcoles() {
   const libelleOption = (f: FiltreAutoEcole, v: string) => (f === 'permis' ? t('liste.optionPermis', { code: v, nom: t(`permis.${v as PermisCode}.name`) }) : v)
   const options = (f: FiltreAutoEcole) =>
     optionsDuFiltre(tous, f, valeursAutoEcole, (e) => passe(e, f))
+      .filter((o) => o.nombre > 0 || selection[f].includes(o.valeur))
       .map((o) => ({ ...o, libelle: libelleOption(f, o.valeur) }))
-      .sort((a, b) => (f === 'permis' ? a.valeur.localeCompare(b.valeur) : b.nombre - a.nombre || a.libelle.localeCompare(b.libelle)))
+      .sort((a, b) => (f === 'ville' ? b.nombre - a.nombre || a.libelle.localeCompare(b.libelle) : a.libelle.localeCompare(b.libelle)))
+  const icones = { region: MapPin, ville: Building2, permis: CarFront }
+  const filtres: FiltreBarre[] = FILTRES_AUTO_ECOLES.map((f) => ({
+    cle: f,
+    icone: icones[f],
+    libelle: t(`liste.filtres.${f}`),
+    tous: t(`liste.tous.${f}`),
+    valeur: selection[f][0] ?? '',
+    groupes: [{ options: options(f) }],
+    recherche: f === 'ville' ? t('liste.chercherVille') : undefined,
+  }))
   // Les permis proposés par au moins une auto-école, dans l'ordre A → E.
   const proposes = new Set(tous.flatMap((e) => e.permis))
   const tuiles = catalogue.filter((p) => proposes.has(p.code)).map((p) => ({ code: p.code, nom: t(`permis.${p.code}.name`), duree: t(`permis.${p.code}.duration`), ageMin: p.ageMin }))
@@ -94,21 +104,9 @@ function ListeAutoEcoles() {
         intro={t('liste.intro')}
         genre="auto"
         nombres={nombres}
-        recherche={<RechercheListe key={qBrut} valeur={qBrut} placeholder={t('liste.recherche')} bouton={t('liste.rechercher')} onRecherche={(v) => modifier((p) => (v ? p.set('q', v) : p.delete('q')))} />}
-        filtres={
-          <RangeePilules>
-            {FILTRES_AUTO_ECOLES.map((f) => (
-              <FiltreListe key={f} titre={t(`liste.filtres.${f}`)} options={options(f)} coches={selection[f]} onChange={(v) => cocher(f, v)} recherche={f === 'ville' ? t('liste.chercherVille') : undefined} resultats={resultats} />
-            ))}
-            {aFiltres && (
-              <Button variant="link" className="flex-none px-1.5" onClick={toutEffacer}>
-                {t('liste.toutEffacer')}
-              </Button>
-            )}
-          </RangeePilules>
-        }
+        recherche={<BarreFiltres texte={qBrut} placeholder={t('liste.recherche')} filtres={filtres} onTexte={(v) => choisir('q', v)} onFiltre={choisir} onEffacer={toutEffacer} actifs={aFiltres} />}
       />
-      <TuilesPermis permis={tuiles} coches={selection.permis} onBasculer={(code: PermisCode) => cocher('permis', basculer(selection.permis, code))} />
+      <TuilesPermis permis={tuiles} coches={selection.permis} onBasculer={(code: PermisCode) => choisir('permis', selection.permis.includes(code) ? '' : code)} />
       <BarreResultats
         texte={resultats}
         tri={{

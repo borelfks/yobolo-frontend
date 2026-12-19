@@ -49,7 +49,7 @@ export function EnteteListe({
   pilules?: PiluleListe[]
   pilulesAria?: string
   recherche?: ReactNode
-  filtres: ReactNode
+  filtres?: ReactNode
 }) {
   const { t } = useTranslation('schools')
   const liste: PiluleListe[] = pilules ?? GENRES.map((g) => ({ cle: g.genre, vers: g.to, libelle: t(`liste.genres.${g.genre}`, { n: nombres?.[g.genre] ?? 0 }), actif: g.genre === genre }))

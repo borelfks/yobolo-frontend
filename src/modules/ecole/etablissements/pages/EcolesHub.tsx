@@ -76,7 +76,7 @@ function ContenuEcole() {
   return (
     <>
       <TypesEcole nombres={nombres} total={ecoles.length} />
-      <RechercheEcole choix={{ q, lieu: valeurLieu, type }} lieux={lieuxDesEcoles(ecoles)} onChange={changer} />
+      <RechercheEcole choix={{ q, lieu: valeurLieu, type }} lieux={lieuxDesEcoles(ecoles)} nombres={nombres} onChange={changer} />
       {resultats.length === 0 ? (
         <VideEcole
           titre={t('ecole.vide')}
