@@ -537,7 +537,14 @@
     "cours_one": "{{count}} course",
     "cours_other": "{{count}} courses",
     "debutLe": "Starts on {{date}}",
-    "debutChaqueMois": "Starts every month"
+    "debutChaqueMois": "Starts every month",
+    "genres": {
+      "ipes": "IPES",
+      "cfp": "CFP",
+      "centres-linguistiques": "Language centre",
+      "auto": "Driving school",
+      "autres": "Other"
+    }
   },
   "ecole": {
     "recherche": "Institution or programme",
@@ -549,40 +556,24 @@
       "autres": "Other institutions",
       "auto": "Driving schools"
     },
-    "sousEtablissements_one": "{{count}} institution · {{formations}}",
-    "sousEtablissements_other": "{{count}} institutions · {{formations}}",
-    "sousAuto_one": "{{count}} driving school · licences {{de}} to {{a}}",
-    "sousAuto_other": "{{count}} driving schools · licences {{de}} to {{a}}",
-    "resultats_one": "{{count}} result out of {{total}}",
-    "resultats_other": "{{count}} results out of {{total}}",
-    "voir": {
-      "ipes_one": "See the IPES",
-      "ipes_other": "See the {{count}} IPES",
-      "cfp_one": "See the CFP",
-      "cfp_other": "See the {{count}} CFP",
-      "centres-linguistiques_one": "See the language centre",
-      "centres-linguistiques_other": "See the {{count}} language centres",
-      "autres_one": "See the other institution",
-      "autres_other": "See the {{count}} other institutions",
-      "auto_one": "See the driving school",
-      "auto_other": "See the {{count}} driving schools"
-    },
-    "vide": "No institution matches “{{q}}”.",
-    "effacer": "Clear the search",
     "titreRecherche": "What are you looking for?",
     "sousRecherche": "A programme, an institution or a driving school, anywhere in Cameroon.",
     "rechercheExemple": "Programme, job, institution… (e.g. BTS accounting, Licence B)",
     "listes": {
-      "type": "Type",
-      "domaine": "Field",
-      "diplome": "Diploma",
-      "ville": "City"
+      "lieu": "Location",
+      "type": "Type"
     },
     "tous": {
-      "type": "All types",
-      "domaine": "All fields",
-      "diplome": "All diplomas",
-      "ville": "All cities"
+      "type": "All types"
+    },
+    "localisationAide": "Region, city, neighbourhood",
+    "partout": "Anywhere",
+    "chercherLieu": "Search for a region, a city, a neighbourhood",
+    "aucunLieu": "No place matches.",
+    "groupesLieux": {
+      "regions": "Regions",
+      "villes": "Cities",
+      "quartiers": "Neighbourhoods"
     },
     "frequentes": "Popular searches:",
     "frequentesListe": {
@@ -593,6 +584,16 @@
       "comptabilite": "Accounting",
       "permisB": "Licence B"
     },
+    "trouves_one": "{{count}} institution found",
+    "trouves_other": "{{count}} institutions found",
+    "carrousel": "Featured schools",
+    "carrouselRole": "carousel",
+    "diapositive": "school",
+    "position": "{{n}} of {{total}}",
+    "precedent": "Previous schools",
+    "suivant": "Next schools",
+    "vide": "No institution matches your search.",
+    "effacer": "Clear the search",
     "coursDuSoir": "evening classes",
     "permisCode": "driving licence {{code}}"
   },

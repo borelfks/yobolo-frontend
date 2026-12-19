@@ -1,19 +1,29 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Badge } from '@/shared/shadcn/badge'
 import { Skeleton } from '@/shared/shadcn/skeleton'
 import { SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { CoeurFavori, MentionVerifie, NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
-import { resumeFilieres, type EcoleResumee } from '@/modules/ecole/etablissements/schoolListing'
+import { resumeFilieres, type EcoleResumee, type GenreEcole } from '@/modules/ecole/etablissements/schoolListing'
 import { demoDate } from '@/shared/utils/dates'
 import { LogoEcole } from '@/shared/blocs/Fiche'
 
 export { LogoEcole }
 
+/** La couleur du type posé sur la photo (maquette, page 4 : IPES bleu, CFP violet, Auto-école orange, Autre vert-bleu). */
+const BADGE_TYPE: Record<GenreEcole, 'solid' | 'solid-violet' | 'solid-pink' | 'solid-orange' | 'solid-teal'> = {
+  ipes: 'solid',
+  cfp: 'solid-violet',
+  'centres-linguistiques': 'solid-pink',
+  auto: 'solid-orange',
+  autres: 'solid-teal',
+}
+
 /**
- * La vignette d'une école (page École, listes, auto-écoles) : photo, cœur des
- * favoris, logo, nom, lieu, « Établissement vérifié », note, filières, puis
+ * La vignette d'une école (page École, listes, auto-écoles) : photo avec son
+ * type (IPES, CFP…, demande du client du 2026-12-19), cœur des favoris, logo, nom, lieu, « Établissement vérifié », note, filières, puis
  * le nombre de formations et la rentrée (ou les permis et l'année de création).
  * Toute la carte mène à la fiche.
  */
@@ -26,6 +36,9 @@ export function VignetteEcole({ ecole: e }: { ecole: EcoleResumee }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-card-hover max-sm:h-[330px] motion-reduce:transition-none">
       <img src={e.image} alt="" className="h-[110px] w-full bg-border object-cover" />
+      <Badge variant={BADGE_TYPE[e.genre]} className="absolute top-2 left-2 z-10 shadow-thumb">
+        {t(`vignette.genres.${e.genre}`)}
+      </Badge>
       <CoeurFavori id={e.id} kind={e.favori} className="absolute top-2 right-2 z-10" />
       <LogoEcole src={e.logo} nom={e.nom} className="-mt-7 ml-3.5 size-14 rounded-md border-2 border-card text-base shadow-raised" />
       <div className="flex flex-1 flex-col gap-1 px-3.5 pt-2 pb-3.5">

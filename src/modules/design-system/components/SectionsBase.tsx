@@ -118,6 +118,13 @@ export function SectionBadges() {
         <Badge variant="solid-green">Vérifié</Badge>
         <Badge variant="outline">Neutre</Badge>
       </Rangee>
+      <Rangee nom="Type d'une école, sur sa photo (VignetteEcole)">
+        <Badge variant="solid">IPES</Badge>
+        <Badge variant="solid-violet">CFP</Badge>
+        <Badge variant="solid-pink">Centre linguistique</Badge>
+        <Badge variant="solid-orange">Auto-école</Badge>
+        <Badge variant="solid-teal">Autre</Badge>
+      </Rangee>
       <Rangee nom="Vérification d'un consultant (BadgeConsultant)">
         <BadgeConsultant statut="En attente" />
         <BadgeConsultant statut="Validé" />

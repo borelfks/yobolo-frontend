@@ -53,6 +53,84 @@ export function parPertinence(a: EcoleResumee, b: EcoleResumee) {
   return Number(b.verifie) - Number(a.verifie) || b.nbAvis - a.nbAvis || b.formations.length - a.formations.length
 }
 
+/* --- Page École : toutes les écoles ----------------------------------------- */
+
+/** Les types de la page École, dans l'ordre des tuiles et du carrousel (maquette, page 4). */
+export const GENRES_ECOLE: GenreEcole[] = ['ipes', 'cfp', 'centres-linguistiques', 'auto', 'autres']
+
+/** Le nombre d'écoles de chaque type mises en tête, dans le carrousel. */
+export const A_LA_UNE_PAR_TYPE = 2
+
+/** Écoles par page sous le carrousel (une grille de 4 colonnes). */
+export const PAR_PAGE_ECOLE = 12
+
+/**
+ * Le carrousel de la page École : les meilleures écoles de chaque type
+ * (pertinence), en alternant les types (IPES, CFP, centre linguistique,
+ * auto-école, autre, puis la deuxième de chacun…).
+ */
+export function aLaUne(ecoles: EcoleResumee[]) {
+  const parType = GENRES_ECOLE.map((g) => ecoles.filter((e) => e.genre === g).sort(parPertinence).slice(0, A_LA_UNE_PAR_TYPE))
+  return Array.from({ length: A_LA_UNE_PAR_TYPE }, (_, i) => parType.flatMap((l) => (l[i] ? [l[i]] : []))).flat()
+}
+
+export const TRIS_ECOLES = ['pertinence', 'notes', 'nom'] as const
+export type TriEcoles = (typeof TRIS_ECOLES)[number]
+
+export function trierEcoles(liste: EcoleResumee[], tri: TriEcoles) {
+  const copie = [...liste]
+  if (tri === 'notes') return copie.sort((a, b) => b.note - a.note || b.nbAvis - a.nbAvis)
+  if (tri === 'nom') return copie.sort((a, b) => a.nom.localeCompare(b.nom))
+  return copie.sort(parPertinence)
+}
+
+/**
+ * « Localisation » de la page École : une région, une ville ou un quartier,
+ * gardé dans l'adresse avec sa nature (`r:Centre`, `v:Yaoundé`, `q:Yaoundé/Bastos`).
+ */
+export type Lieu = { nature: 'r' | 'v' | 'q'; region: string; ville: string; quartier: string }
+
+export function lireLieu(valeur: string): Lieu | null {
+  const i = valeur.indexOf(':')
+  const nature = valeur.slice(0, i)
+  const reste = i < 0 ? '' : valeur.slice(i + 1)
+  if (!reste) return null
+  if (nature === 'r') return { nature, region: reste, ville: '', quartier: '' }
+  if (nature === 'v') return { nature, region: '', ville: reste, quartier: '' }
+  if (nature === 'q') {
+    const j = reste.indexOf('/')
+    const ville = reste.slice(0, j)
+    const quartier = j < 0 ? '' : reste.slice(j + 1)
+    return ville && quartier ? { nature, region: '', ville, quartier } : null
+  }
+  return null
+}
+
+export function ecrireLieu(l: Lieu) {
+  return l.nature === 'r' ? `r:${l.region}` : l.nature === 'v' ? `v:${l.ville}` : `q:${l.ville}/${l.quartier}`
+}
+
+export function dansLeLieu(e: EcoleResumee, l: Lieu) {
+  return l.nature === 'r' ? e.region === l.region : l.nature === 'v' ? e.ville === l.ville : e.ville === l.ville && e.quartier === l.quartier
+}
+
+/** Les lieux proposés par « Localisation », par nature. */
+export type LieuxEcoles = ReturnType<typeof lieuxDesEcoles>
+
+/** Les lieux proposés : régions, villes et quartiers des écoles, avec leur nombre d'écoles, dans l'ordre alphabétique. */
+export function lieuxDesEcoles(ecoles: EcoleResumee[]) {
+  const compter = (cles: string[]) => {
+    const n = new Map<string, number>()
+    cles.filter((c) => !c.endsWith(':') && !c.endsWith('/')).forEach((c) => n.set(c, (n.get(c) ?? 0) + 1))
+    return [...n.entries()].map(([valeur, nombre]) => ({ lieu: lireLieu(valeur)!, valeur, nombre })).filter((x) => x.lieu).sort((a, b) => a.valeur.localeCompare(b.valeur))
+  }
+  return {
+    regions: compter(ecoles.map((e) => `r:${e.region ?? ''}`)),
+    villes: compter(ecoles.map((e) => `v:${e.ville ?? ''}`)),
+    quartiers: compter(ecoles.map((e) => (e.quartier ? `q:${e.ville}/${e.quartier}` : 'q:'))),
+  }
+}
+
 /* --- Listes IPES, CFP, Autres ---------------------------------------------- */
 
 export const TRIS_ETABLISSEMENTS = ['pertinence', 'notes', 'formations', 'nom'] as const

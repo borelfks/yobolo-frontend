@@ -58,6 +58,11 @@ export const badgeVariants = cva(
         violet: 'bg-tone-violet-soft text-tone-violet',
         solid: 'bg-primary text-primary-foreground',
         'solid-green': 'bg-success text-white',
+        /** Le type d'une école posé sur sa photo : IPES (solid), CFP, centre linguistique, auto-école, autre. */
+        'solid-violet': 'bg-tone-violet text-white',
+        'solid-pink': 'bg-tone-pink text-white',
+        'solid-orange': 'bg-tone-orange text-white',
+        'solid-teal': 'bg-tone-teal text-white',
         outline: 'border border-border bg-card text-foreground-soft',
       },
     },

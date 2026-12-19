@@ -37,10 +37,12 @@ export function MenuTri<V extends string>({ valeur, options, onChange, libelle }
 }
 
 /** La ligne au-dessus des résultats : leur nombre en gras, le tri à droite. */
-export function BarreResultats<V extends string>({ texte, tri }: { texte: string; tri: Parameters<typeof MenuTri<V>>[0] }) {
+export function BarreResultats<V extends string>({ texte, tri, id }: { texte: string; tri: Parameters<typeof MenuTri<V>>[0]; id?: string }) {
   return (
     <div className="flex items-center justify-between gap-2 px-4 py-1 sm:px-0.5">
-      <h2 className="text-sm font-bold text-foreground">{texte}</h2>
+      <h2 id={id} className="text-sm font-bold text-foreground">
+        {texte}
+      </h2>
       <MenuTri {...tri} />
     </div>
   )

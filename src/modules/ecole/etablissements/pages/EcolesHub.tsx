@@ -2,26 +2,20 @@ import { useTranslation } from 'react-i18next'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Skeleton } from '@/shared/shadcn/skeleton'
-import { RechercheEcole, RangeeEcole, VideEcole, type ChoixEcole } from '@/modules/ecole/etablissements/components/Ecole'
-import { SqueletteVignettes } from '@/modules/ecole/etablissements/components/Vignette'
+import { CarrouselEcoles, RechercheEcole, VideEcole, type ChoixEcole } from '@/modules/ecole/etablissements/components/Ecole'
+import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
+import { GrilleVignettes, SqueletteVignettes, VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
-import { parPertinence, type GenreEcole } from '@/modules/ecole/etablissements/schoolListing'
+import { aLaUne, dansLeLieu, GENRES_ECOLE, lieuxDesEcoles, lireLieu, PAR_PAGE_ECOLE, parmi, TRIS_ECOLES, trierEcoles, type EcoleResumee, type GenreEcole } from '@/modules/ecole/etablissements/schoolListing'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
-import { ROUTES } from '@/shared/utils/routes'
-
-const RANGEES: { genre: GenreEcole; lien: string }[] = [
-  { genre: 'ipes', lien: ROUTES.schoolType('ipes') },
-  { genre: 'cfp', lien: ROUTES.schoolType('cfp') },
-  { genre: 'centres-linguistiques', lien: ROUTES.schoolType('centres-linguistiques') },
-  { genre: 'autres', lien: ROUTES.schoolType('autres') },
-  { genre: 'auto', lien: ROUTES.drivingSchools },
-]
+import { pageDe } from '@/shared/utils/pages'
 
 /**
- * École (planches « École ») : la recherche (texte, type, domaine, diplôme, ville, recherches fréquentes)
- * puis une rangée par type : IPES, CFP, Autres établissements, Auto-écoles,
- * avec leurs 4 premières vignettes ; une recherche montre tous les résultats.
- * La recherche est dans l'adresse (`?q=…&type=…&domaine=…&diplome=…&ville=…`).
+ * École : la recherche (texte, localisation, type d'école, recherches
+ * fréquentes), le nombre d'établissements trouvés et le tri ; puis, sans
+ * filtre, une rangée qui défile avec les meilleures écoles de chaque type, et
+ * en dessous toutes les autres, mélangées, sans séparation par type (demande
+ * du client du 2026-12-19). Tout est dans l'adresse (`?q=&lieu=&type=&tri=&page=`).
  */
 export function EcolesHub() {
   const { t } = useTranslation('schools')
@@ -36,42 +30,38 @@ export function EcolesHub() {
   )
 }
 
-/** Les clés de la recherche gardées dans l'adresse. */
-const CLES = ['q', 'type', 'domaine', 'diplome', 'ville'] as const
-
 function ContenuEcole() {
   const { t } = useTranslation('schools')
   const ecoles = useEcolesResumees()
   const [params, setParams] = useParametresRecherche()
-  const choix: ChoixEcole = { q: params.get('q') ?? '', type: params.get('type') ?? '', domaine: params.get('domaine') ?? '', diplome: params.get('diplome') ?? '', ville: params.get('ville') ?? '' }
-  const changer = (cle: keyof ChoixEcole, valeur: string) =>
+  const q = params.get('q') ?? ''
+  const valeurLieu = params.get('lieu') ?? ''
+  const lieu = lireLieu(valeurLieu)
+  const typeLu = params.get('type') ?? ''
+  const type: GenreEcole | '' = (GENRES_ECOLE as string[]).includes(typeLu) ? (typeLu as GenreEcole) : ''
+  const tri = parmi(params.get('tri'), TRIS_ECOLES)
+  const modifier = (maj: (p: URLSearchParams) => void) =>
     setParams(
       (p) => {
-        if (valeur) p.set(cle, valeur)
-        else p.delete(cle)
+        maj(p)
+        p.delete('page')
         return p
       },
       { replace: true },
     )
-  const rq = choix.q.trim().toLowerCase()
-  const cherche = CLES.some((c) => !!choix[c].trim())
+  const changer = (cle: keyof ChoixEcole | 'tri', valeur: string) =>
+    modifier((p) => {
+      if (valeur) p.set(cle, valeur)
+      else p.delete(cle)
+    })
+
+  const rq = q.trim().toLowerCase()
   // Le texte cherché : le nom, le quartier et la ville, les formations (nom, domaine, diplôme, « cours du soir »), les permis.
-  const texte = (e: (typeof ecoles)[number]) =>
-    [e.nom, e.sigle, e.quartier, e.ville, ...e.formations.flatMap((f) => [f.nom, f.domaine ?? '', f.diplome, f.mode === 'Jour' ? '' : t('ecole.coursDuSoir')]), ...e.permis.map((c) => t('ecole.permisCode', { code: c }))].join(' ').toLowerCase()
-  const passe = (e: (typeof ecoles)[number]) =>
-    (!choix.type || e.genre === choix.type) &&
-    (!choix.ville || e.ville === choix.ville) &&
-    (!choix.domaine || e.formations.some((f) => f.domaine === choix.domaine)) &&
-    (!choix.diplome || e.formations.some((f) => f.diplome === choix.diplome)) &&
-    (!rq || texte(e).includes(rq))
-  const trie = (l: string[]) => [...new Set(l.filter(Boolean))].sort((a, b) => a.localeCompare(b)).map((v) => ({ valeur: v, libelle: v }))
-  const formations = ecoles.flatMap((e) => e.formations)
-  const options = {
-    type: RANGEES.map((r) => ({ valeur: r.genre, libelle: t(`ecole.titres.${r.genre}`) })),
-    domaine: trie(formations.map((f) => f.domaine ?? '')),
-    diplome: trie(formations.map((f) => f.diplome)),
-    ville: trie(ecoles.map((e) => e.ville)),
-  }
+  const texte = (e: EcoleResumee) =>
+    [e.nom, e.sigle, e.quartier, e.ville, e.region, ...e.formations.flatMap((f) => [f.nom, f.domaine ?? '', f.diplome, f.mode === 'Jour' ? '' : t('ecole.coursDuSoir')]), ...e.permis.map((c) => t('ecole.permisCode', { code: c }))].join(' ').toLowerCase()
+  const passe = (e: EcoleResumee) => (!type || e.genre === type) && (!lieu || dansLeLieu(e, lieu)) && (!rq || texte(e).includes(rq))
+  const resultats = ecoles.filter(passe)
+  const filtre = !!(type || lieu || rq)
   // Les recherches fréquentes : leur libellé dans la langue choisie, et le mot cherché tel qu'il est dans les données (en français).
   const frequentes = [
     { libelle: t('ecole.frequentesListe.bts'), valeur: 'BTS' },
@@ -81,56 +71,79 @@ function ContenuEcole() {
     { libelle: t('ecole.frequentesListe.comptabilite'), valeur: 'Comptabilité' },
     { libelle: t('ecole.frequentesListe.permisB'), valeur: t('ecole.permisCode', { code: 'B' }) },
   ]
-  const rangees = RANGEES.map((r) => {
-    const tous = ecoles.filter((e) => e.genre === r.genre)
-    const trouves = tous.filter(passe).sort(parPertinence)
-    return { ...r, tous, trouves }
-  })
+
+  // Sans filtre : les meilleures écoles de chaque type défilent en tête ; le reste suit, mélangé.
+  const une = filtre ? [] : aLaUne(ecoles)
+  const enTete = new Set(une.map((e) => `${e.genre}-${e.id}`))
+  const reste = trierEcoles(
+    resultats.filter((e) => !enTete.has(`${e.genre}-${e.id}`)),
+    tri,
+  )
+  const { page, pages, elements } = pageDe(reste, Number(params.get('page') ?? 1), PAR_PAGE_ECOLE)
+
   return (
     <>
-      <RechercheEcole choix={choix} options={options} frequentes={frequentes} onChange={changer} />
-      {rangees.map((r) => r.trouves.length > 0 && <RangeeEcole key={r.genre} genre={r.genre} lien={r.lien} tous={r.tous} montres={cherche ? r.trouves : r.trouves.slice(0, 4)} cherche={cherche} />)}
-      {rangees.every((r) => r.trouves.length === 0) && (
+      <RechercheEcole choix={{ q, lieu: valeurLieu, type }} lieux={lieuxDesEcoles(ecoles)} frequentes={frequentes} onChange={changer} />
+      {resultats.length === 0 ? (
         <VideEcole
-          titre={t('ecole.vide', { q: choix.q.trim() || [choix.domaine, choix.diplome, choix.ville].filter(Boolean).join(', ') })}
+          titre={t('ecole.vide')}
           onEffacer={() =>
-            setParams(
-              (p) => {
-                CLES.forEach((c) => p.delete(c))
-                return p
-              },
-              { replace: true },
-            )
+            modifier((p) => {
+              for (const c of ['q', 'lieu', 'type']) p.delete(c)
+            })
           }
         />
+      ) : (
+        <section aria-labelledby="ecole-resultats" className="flex flex-col gap-3">
+          <BarreResultats
+            id="ecole-resultats"
+            texte={t('ecole.trouves', { count: resultats.length })}
+            tri={{ valeur: tri, options: TRIS_ECOLES.map((v) => ({ valeur: v, libelle: t(`liste.tris.${v}`) })), onChange: (v) => changer('tri', v === TRIS_ECOLES[0] ? '' : v) }}
+          />
+          {page === 1 && une.length > 0 && <CarrouselEcoles ecoles={une} />}
+          {elements.length > 0 && (
+            <GrilleVignettes>
+              {elements.map((e) => (
+                <VignetteEcole key={`${e.genre}-${e.id}`} ecole={e} />
+              ))}
+            </GrilleVignettes>
+          )}
+          {(filtre || pages > 1) && (
+            <PaginationListe
+              page={page}
+              pages={pages}
+              total={reste.length}
+              parPage={PAR_PAGE_ECOLE}
+              unite={t('liste.unite', { count: reste.length })}
+              onPage={(n) =>
+                setParams((p) => {
+                  if (n > 1) p.set('page', String(n))
+                  else p.delete('page')
+                  return p
+                })
+              }
+            />
+          )}
+        </section>
       )}
     </>
   )
 }
 
-/** Squelette de la page École : la recherche puis deux rangées de vignettes. */
+/** Squelette de la page École : la recherche, la ligne des résultats, puis les vignettes. */
 function SquelettePageEcole() {
   return (
     <SkeletonZone className="gap-2 sm:gap-4">
       <div className="flex flex-wrap gap-2.5 border-b border-border bg-card px-4 py-3.5 sm:rounded-lg sm:border sm:p-4">
         <Skeleton className="h-6 w-52 flex-[1_1_100%]" />
         <Skeleton className="h-11 flex-[1_1_100%]" />
-        {[0, 1, 2, 3].map((i) => (
+        {[0, 1].map((i) => (
           <Skeleton key={i} className="h-11 flex-[1_1_100%] sm:flex-[1_1_0]" />
         ))}
         <Skeleton className="h-11 w-full rounded-full sm:w-32" />
       </div>
-      {[0, 1].map((i) => (
-        <div key={i} className="flex flex-col gap-3.5 border-y border-border bg-card py-4 sm:rounded-lg sm:border">
-          <div className="flex flex-col gap-2 px-4">
-            <Skeleton className="h-5 w-24" />
-            <Skeleton className="h-3.5 w-56" />
-          </div>
-          <div className="sm:px-4">
-            <SqueletteVignettes />
-          </div>
-        </div>
-      ))}
+      <Skeleton className="mx-4 h-5 w-56 sm:mx-0.5" />
+      <SqueletteVignettes nombre={8} />
     </SkeletonZone>
   )
 }

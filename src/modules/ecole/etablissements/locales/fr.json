@@ -537,7 +537,14 @@
     "cours_one": "{{count}} cours",
     "cours_other": "{{count}} cours",
     "debutLe": "Début le {{date}}",
-    "debutChaqueMois": "Début chaque mois"
+    "debutChaqueMois": "Début chaque mois",
+    "genres": {
+      "ipes": "IPES",
+      "cfp": "CFP",
+      "centres-linguistiques": "Centre linguistique",
+      "auto": "Auto-école",
+      "autres": "Autre"
+    }
   },
   "ecole": {
     "recherche": "Établissement ou formation",
@@ -549,40 +556,24 @@
       "autres": "Autres établissements",
       "auto": "Auto-écoles"
     },
-    "sousEtablissements_one": "{{count}} établissement · {{formations}}",
-    "sousEtablissements_other": "{{count}} établissements · {{formations}}",
-    "sousAuto_one": "{{count}} auto-école · permis {{de}} à {{a}}",
-    "sousAuto_other": "{{count}} auto-écoles · permis {{de}} à {{a}}",
-    "resultats_one": "{{count}} résultat sur {{total}}",
-    "resultats_other": "{{count}} résultats sur {{total}}",
-    "voir": {
-      "ipes_one": "Voir l’IPES",
-      "ipes_other": "Voir les {{count}} IPES",
-      "cfp_one": "Voir le CFP",
-      "cfp_other": "Voir les {{count}} CFP",
-      "centres-linguistiques_one": "Voir le centre linguistique",
-      "centres-linguistiques_other": "Voir les {{count}} centres linguistiques",
-      "autres_one": "Voir l’autre établissement",
-      "autres_other": "Voir les {{count}} autres établissements",
-      "auto_one": "Voir l’auto-école",
-      "auto_other": "Voir les {{count}} auto-écoles"
-    },
-    "vide": "Aucun établissement ne correspond à « {{q}} ».",
-    "effacer": "Effacer la recherche",
     "titreRecherche": "Que cherchez-vous ?",
     "sousRecherche": "Une formation, un établissement ou une auto-école, partout au Cameroun.",
     "rechercheExemple": "Formation, métier, établissement… (ex. : BTS comptabilité, Permis B)",
     "listes": {
-      "type": "Type",
-      "domaine": "Domaine",
-      "diplome": "Diplôme",
-      "ville": "Ville"
+      "lieu": "Localisation",
+      "type": "Type"
     },
     "tous": {
-      "type": "Tous les types",
-      "domaine": "Tous les domaines",
-      "diplome": "Tous les diplômes",
-      "ville": "Toutes les villes"
+      "type": "Tous les types"
+    },
+    "localisationAide": "Région, ville, quartier",
+    "partout": "Partout",
+    "chercherLieu": "Chercher une région, une ville, un quartier",
+    "aucunLieu": "Aucun lieu ne correspond.",
+    "groupesLieux": {
+      "regions": "Régions",
+      "villes": "Villes",
+      "quartiers": "Quartiers"
     },
     "frequentes": "Recherches fréquentes :",
     "frequentesListe": {
@@ -593,6 +584,16 @@
       "comptabilite": "Comptabilité",
       "permisB": "Permis B"
     },
+    "trouves_one": "{{count}} établissement trouvé",
+    "trouves_other": "{{count}} établissements trouvés",
+    "carrousel": "Écoles à la une",
+    "carrouselRole": "carrousel",
+    "diapositive": "école",
+    "position": "{{n}} sur {{total}}",
+    "precedent": "Écoles précédentes",
+    "suivant": "Écoles suivantes",
+    "vide": "Aucun établissement ne correspond à votre recherche.",
+    "effacer": "Effacer la recherche",
     "coursDuSoir": "cours du soir",
     "permisCode": "permis {{code}}"
   },

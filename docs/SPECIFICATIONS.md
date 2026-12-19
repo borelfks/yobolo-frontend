@@ -114,7 +114,7 @@ Mots anglais : glossaire de [.claude/rules/traduction.md](../.claude/rules/tradu
 ## 7. Univers École
 
 ### 7.1 Page École — `/ecoles`
-« Que cherchez-vous ? » : texte (formation, métier, établissement, permis), type, domaine, diplôme, ville, dans l'adresse ; recherches fréquentes (BTS, Licence, Cours du soir, Informatique, Comptabilité, Permis B) ; puis une rangée par type (IPES, CFP, Autres établissements, Auto-écoles) avec ses premières vignettes et « Voir tout ».
+« Que cherchez-vous ? » : texte (formation, métier, établissement, permis), **Localisation** (région, ville ou quartier, avec le nombre d'écoles), **Type d’école**, dans l'adresse (`?q=&lieu=&type=&tri=&page=`) ; recherches fréquentes (BTS, Licence, Cours du soir, Informatique, Comptabilité, Permis B) ; « N établissements trouvés » et « Trier par » (Pertinence, Les mieux notés, Nom). Sans filtre, une **rangée qui défile seule** (carrousel : les 2 meilleures écoles de chaque type, en alternance ; flèches sur ordinateur, glisser sur téléphone ; arrêt au survol, au focus, au toucher), puis **toutes les autres écoles mélangées**, sans séparation par type, 12 par page. Avec un filtre : tous les résultats, sans carrousel. Chaque carte porte son type sur la photo (demande du client, 2026-12-19).
 
 ### 7.2 Listes IPES, CFP, Autres — `/ecoles/:type`
 En-tête (titre, introduction, pilules des types avec leur nombre), recherche (« nom, formation, quartier… »), filtres **Ville, Diplôme, Domaine, Cours** (choix multiples avec le nombre de résultats ; panneau plein écran sur téléphone) et « Établissement vérifié », tri (Pertinence, Les mieux notés, Le plus de formations, Nom), vignettes de même taille (sans prix), pagination (« 1 – 10 sur N »). Tout est dans l'adresse.

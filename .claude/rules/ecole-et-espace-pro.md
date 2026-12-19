@@ -12,6 +12,11 @@ Ce qui a été décidé, écran par écran, pour les établissements (IPES, CFP,
 ## Créer une école (depuis son compte, décision du 2026-12-14)
 La personne inscrite ouvre « Créer un espace » › **Créer une école** → Infos (**type d'établissement**, dans une **liste déroulante** avec la description du type dessous : IPES, CFP, Centre linguistique, Auto-école, Autre établissement ; nom de l'établissement, sigle, responsable (prérempli avec son nom) et sa **fonction** en liste, téléphone, e-mail, lieu, adresse ; ni mot de passe ni code) → Documents (au moins un **accord de création** et un **accord d'ouverture**, chacun avec autorité, numéro, dates et document ; NIU et son certificat) → « Créer mon espace » : elle entre dans l'espace pro de l'école. Une école par personne (un espace de chaque type, comme yibolo-client) ; elle passe de son espace personnel à l'école par « Mes espaces ».
 
+## Page École (`/ecoles`, remarques du client du 2026-12-19)
+- La recherche garde **sa forme** (« Que cherchez-vous ? », recherches fréquentes) ; ses filtres sont ceux de la maquette : texte, **Localisation** (région, ville ou quartier), **Type d’école**. Pas de bandeau, de tuiles des types ni de barre bleue : refusés (« remets mon design »).
+- Sans filtre : une **rangée qui défile seule** (`CarrouselEcoles` : les 2 meilleures écoles de chaque type en alternance, `aLaUne`), puis **toutes les autres mélangées**, sans rangée par type, triées et paginées. Avec un filtre : tous les résultats.
+- Chaque vignette porte **son type** sur la photo (IPES, CFP, Centre linguistique, Auto-école, Autre), dans toutes les listes.
+
 ## Fiche publique d'un établissement
 - Onglets : **Aperçu** · **Formations** · **Informations** · **Avis** · **Galerie**.
 - **Aperçu** : photo **ou vidéo** de présentation (déposée dans Profil › Médias, sans légende), présentation courte, **points forts sans limite** (passent à la ligne), informations clés, **principales filières calculées** à partir des formations publiées avec « Voir plus » vers les formations, dernière actualité (s'ouvre en détail). Les cartes Présentation, Informations clés et image ne débordent jamais.

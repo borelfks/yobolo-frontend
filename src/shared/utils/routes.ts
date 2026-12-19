@@ -86,8 +86,8 @@ export const ROUTES = {
   schools: '/ecoles',
   /** Annuaire d'un type d'école (« ipes », « cfp », « autres »), avec son onglet. */
   schoolType: (type: string, tab?: string) => withTab(`/ecoles/${type}`, tab),
-  /** La recherche de la barre du haut pour un visiteur : l'annuaire des IPES filtré sur « q ». */
-  schoolSearch: (q: string) => `/ecoles/ipes?q=${encodeURIComponent(q)}`,
+  /** La recherche de la barre du haut pour un visiteur : la page École filtrée sur « q » (toutes les écoles). */
+  schoolSearch: (q: string) => `/ecoles?q=${encodeURIComponent(q)}`,
   /** Fiche publique d'un établissement, avec son onglet. */
   school: (type: string, id: string, tab?: string) => withTab(`/ecoles/${type}/etablissement/${id}`, tab),
   schoolReview: (type: string, id: string) => `/ecoles/${type}/etablissement/${id}/avis/nouveau`,

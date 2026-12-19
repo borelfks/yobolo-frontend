@@ -11,7 +11,7 @@
 | Besoin | Composant |
 |---|---|
 | Bouton, lien en forme de bouton | `Button` (`default`, `secondary`, `outline`, `destructive`, `destructive-solid`, `ghost`, `link`, `link-muted` ; tailles `sm` 32, `md` 36, `default` 40, `lg` 44, `icon`, `icon-sm` ; `loading` ; `asChild` pour un lien ; `default` désactivé : gris, pas bleu pâli) |
-| Statut | `Badge` (`blue`, `green`, `gray`, `amber`, `red`, `violet`, `solid`, `solid-green`, `outline`) |
+| Statut | `Badge` (`blue`, `green`, `gray`, `amber`, `red`, `violet`, `solid`, `solid-green`, `outline` ; type d'une école sur sa photo : `solid`, `solid-violet`, `solid-pink`, `solid-orange`, `solid-teal`) |
 | Puces de filtre ou de choix | `ToggleGroup` + `ToggleGroupItem` (`variant="outline"`) |
 | Champs | `Label`, `Input`, `Textarea`, `Select…` (`SelectTrigger size="lg"` : 48 px), `Checkbox`, `RadioGroup…`, `Switch` ; liste avec recherche : `Command` (+ `Popover`) |
 | Choix en carte · choix court en case | `RadioGroupCard` (profil, type d'établissement) · `RadioGroupOption` (civilité) dans un `RadioGroup` |
@@ -76,7 +76,7 @@
 | Favoris · note courte · « Établissement vérifié » · puces à choix unique | `CoeurFavori`, `BoutonFavori` · `NoteCourte` · `MentionVerifie` · `RangeePuces` (`Bases.tsx`) |
 | En-tête de fiche (couverture, logo, onglets) · grille fiche + colonne · partager | `EnteteFiche` · `GrilleFiche` · `BoutonPartager` (`fiche/Fiche.tsx`) |
 | Galerie | `TuileAlbum` (un album : couverture, nom, nombre), `TuilePhoto`, `TuileVideo` (`fiche/Fiche.tsx`) |
-| Listes (IPES, CFP, Autres, auto-écoles, offres d'emploi) | `EnteteListe` (`pilules` : celles d'une autre liste), `RangeePilules`, `RechercheListe`, `FiltreListe`, `FiltreBascule`, `BarreResultats`, `MenuTri`, `PaginationListe` (`liste/`), `VignetteEcole`, `GrilleVignettes` (`Vignette.tsx`) |
+| Listes (IPES, CFP, Autres, auto-écoles, offres d'emploi) | `EnteteListe` (`pilules` : celles d'une autre liste), `RangeePilules`, `RechercheListe`, `FiltreListe`, `FiltreBascule`, `BarreResultats`, `MenuTri`, `PaginationListe` (`liste/`), `VignetteEcole` (son type sur la photo), `GrilleVignettes` (`Vignette.tsx`) ; page École : `RechercheEcole`, `CarrouselEcoles` (la rangée qui défile seule), `VideEcole` (`Ecole.tsx`) |
 | Avis (`modules/ecole/avis/components/`) | `ResumeAvis`, `ArticleAvis`, `ActionAvis`, `ReponseAvis`, `AucunAvis`, `Etoiles`, fenêtre `ModaleAvis` (aussi l'avis d'un client sur un consultant, `genre="consultant"`) ; Utile · Partager · Signaler : `ActionsAvis` et la fenêtre `FenetreSignalement` (`ActionsAvis.tsx`) |
 
 ## Métier de la Consultation (`modules/consultation/consultants/components/`)
