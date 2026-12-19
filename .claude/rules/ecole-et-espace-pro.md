@@ -15,7 +15,7 @@ La personne inscrite ouvre « Créer un espace » › **Créer une école** → 
 ## Page École (`/ecoles`, remarques du client du 2026-12-19)
 - En haut, les **cartes des types** (`TypesEcole` : Toutes les écoles, en bleu, puis IPES, CFP, Centres linguistiques, Auto-écoles, Autres, avec leur nombre) : chacune **mène à la liste de son type** ; sur téléphone, 3 par ligne, compactes (les six visibles d'un coup).
 - La recherche garde **sa forme** (carte blanche, « Que cherchez-vous ? ») ; ses filtres sont ceux de la maquette, **sur une ligne** : « Rechercher une école », **Localisation** (région, ville ou quartier), **Type d’école** (libellé en gras, choix ou aide dessous), « Rechercher » ; plus de recherches fréquentes. Pas de bandeau ni de barre bleue : refusés (« remets mon design »).
-- Sans filtre : une **rangée qui défile seule** (`CarrouselEcoles`, sans flèches : toutes les 3 s, les 4 cartes visibles partent ensemble ; les meilleures écoles de chaque type en alternance, un multiple de 4, `aLaUne`), puis, sous un trait, **toutes les autres mélangées**, sans rangée par type, triées et paginées. Avec un filtre : tous les résultats.
+- Sans filtre : une **rangée qui défile seule** (`CarrouselEcoles`, sans flèches : toutes les 2 s, les 4 cartes visibles partent ensemble ; les meilleures écoles de chaque type en alternance, un multiple de 4, `aLaUne`), puis, sous un trait, **toutes les autres mélangées**, sans rangée par type, triées et paginées. Avec un filtre : tous les résultats.
 - Chaque vignette porte **son type** sur la photo (IPES, CFP, Centre linguistique, Auto-école, Autre), dans toutes les listes.
 
 ## Listes IPES, CFP, Centres linguistiques, Autres, Auto-écoles (maquette, pages 18 à 20 ; 2026-12-19)
