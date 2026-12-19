@@ -30,7 +30,8 @@ const TYPES: Record<GenreEcole, { icone: LucideIcon; pastille: string; vers: str
  * Les cartes des types en haut de la page École (maquette, page 4 ; demande
  * du 2026-12-19) : « Toutes les écoles » (la page même, en bleu), puis IPES,
  * CFP, Centres linguistiques, Auto-écoles, Autres, avec leur nombre (calculé) ;
- * chacune mène à la liste de son type. Défilent de côté sur téléphone.
+ * chacune mène à la liste de son type. Sur téléphone, 3 par ligne, compactes
+ * (icône au-dessus du nom) : les six se voient d'un coup.
  */
 export function TypesEcole({ nombres, total }: { nombres: Record<GenreEcole, number>; total: number }) {
   const { t } = useTranslation('schools')
@@ -40,23 +41,23 @@ export function TypesEcole({ nombres, total }: { nombres: Record<GenreEcole, num
   ]
   return (
     <nav aria-label={t('ecole.typesAria')}>
-      <ul className="flex gap-2.5 px-4 max-sm:overflow-x-auto max-sm:pb-1 max-sm:[scrollbar-width:none] sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
+      <ul className="grid grid-cols-3 gap-2 px-4 pt-3 sm:gap-2.5 sm:px-0 sm:pt-0 lg:grid-cols-6">
         {cartes.map(({ cle, libelle, nombre, icone: Icone, pastille, vers, actif }) => (
-          <li key={cle} className="flex flex-none max-sm:min-w-[170px]">
+          <li key={cle} className="flex min-w-0">
             <Lien
               to={vers}
               aria-current={actif ? 'page' : undefined}
               className={cn(
-                'flex flex-1 items-center gap-3 rounded-lg border px-3.5 py-3 no-underline transition-colors motion-reduce:transition-none',
+                'flex min-w-0 flex-1 flex-col items-center gap-1.5 rounded-lg border px-1.5 py-2.5 text-center no-underline transition-colors motion-reduce:transition-none sm:flex-row sm:gap-3 sm:px-3.5 sm:py-3 sm:text-left',
                 actif ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:border-primary hover:shadow-card-hover',
               )}
             >
-              <span className={cn('grid size-11 shrink-0 place-items-center rounded-full', actif ? 'bg-primary-foreground/15' : pastille)}>
-                <Icone className="size-[22px]" aria-hidden />
+              <span className={cn('grid size-9 shrink-0 place-items-center rounded-full sm:size-11', actif ? 'bg-primary-foreground/15' : pastille)}>
+                <Icone className="size-[18px] sm:size-[22px]" aria-hidden />
               </span>
               <span className="flex min-w-0 flex-col">
-                <span className="text-ui leading-tight font-extrabold">{libelle}</span>
-                <span className={cn('text-meta font-semibold', actif ? 'text-primary-foreground' : 'text-muted-foreground')}>({num(nombre)})</span>
+                <span className="text-meta leading-tight font-extrabold sm:text-ui">{libelle}</span>
+                <span className={cn('text-legende font-semibold sm:text-meta', actif ? 'text-primary-foreground' : 'text-muted-foreground')}>({num(nombre)})</span>
               </span>
             </Lien>
           </li>

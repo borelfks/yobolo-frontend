@@ -137,9 +137,9 @@ function ContenuEcole() {
 function SquelettePageEcole() {
   return (
     <SkeletonZone className="gap-2 sm:gap-4">
-      <div className="flex gap-2.5 overflow-hidden px-4 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
+      <div className="grid grid-cols-3 gap-2 px-4 pt-3 sm:gap-2.5 sm:px-0 sm:pt-0 lg:grid-cols-6">
         {Array.from({ length: 6 }, (_, i) => (
-          <Skeleton key={i} className="h-[70px] min-w-[170px] rounded-lg sm:min-w-0" />
+          <Skeleton key={i} className="h-[84px] rounded-lg sm:h-[70px]" />
         ))}
       </div>
       <div className="flex flex-wrap gap-2.5 border-b border-border bg-card px-4 py-3.5 sm:rounded-lg sm:border sm:p-4">
