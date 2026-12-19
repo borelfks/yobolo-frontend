@@ -4,10 +4,8 @@ import { Building2, Car, GraduationCap, Languages, LayoutGrid, MapPin, Search, U
 import { EmptyState } from '@/shared/blocs/Etats'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
-import { Lien } from '@/shared/ui/Lien'
-import { cn } from '@/shared/utils/cn'
-import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
+import { CartesLiens, type CarteLien } from '@/modules/ecole/etablissements/components/liste/CartesLiens'
 import { ChampFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
 import { VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { GENRES_ECOLE, type EcoleResumee, type GenreEcole, type Lieu, type LieuxEcoles } from '@/modules/ecole/etablissements/schoolListing'
@@ -25,41 +23,15 @@ const TYPES: Record<GenreEcole, { icone: LucideIcon; pastille: string; vers: str
  * Les cartes des types en haut de la page École (maquette, page 4 ; demande
  * du 2026-12-19) : « Toutes les écoles » (la page même, en bleu), puis IPES,
  * CFP, Centres linguistiques, Auto-écoles, Autres, avec leur nombre (calculé) ;
- * chacune mène à la liste de son type. Sur téléphone, 3 par ligne, compactes
- * (icône au-dessus du nom) : les six se voient d'un coup.
+ * chacune mène à la liste de son type (`CartesLiens`).
  */
 export function TypesEcole({ nombres, total }: { nombres: Record<GenreEcole, number>; total: number }) {
   const { t } = useTranslation('schools')
-  const cartes = [
+  const cartes: CarteLien[] = [
     { cle: 'toutes', libelle: t('ecole.toutes'), nombre: total, icone: Building2, pastille: '', vers: ROUTES.schools, actif: true },
     ...GENRES_ECOLE.map((g) => ({ cle: g, libelle: t(`ecole.types.${g}`), nombre: nombres[g], ...TYPES[g], actif: false })),
   ]
-  return (
-    <nav aria-label={t('ecole.typesAria')}>
-      <ul className="grid grid-cols-3 gap-2 px-4 pt-3 sm:gap-2.5 sm:px-0 sm:pt-0 lg:grid-cols-6">
-        {cartes.map(({ cle, libelle, nombre, icone: Icone, pastille, vers, actif }) => (
-          <li key={cle} className="flex min-w-0">
-            <Lien
-              to={vers}
-              aria-current={actif ? 'page' : undefined}
-              className={cn(
-                'flex min-w-0 flex-1 flex-col items-center gap-1.5 rounded-lg border px-1.5 py-2.5 text-center no-underline transition-colors motion-reduce:transition-none sm:flex-row sm:gap-3 sm:px-3.5 sm:py-3 sm:text-left',
-                actif ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card text-foreground hover:border-primary hover:shadow-card-hover',
-              )}
-            >
-              <span className={cn('grid size-9 shrink-0 place-items-center rounded-full sm:size-11', actif ? 'bg-primary-foreground/15' : pastille)}>
-                <Icone className="size-[18px] sm:size-[22px]" aria-hidden />
-              </span>
-              <span className="flex min-w-0 flex-col">
-                <span className="text-meta leading-tight font-extrabold sm:text-ui">{libelle}</span>
-                <span className={cn('text-legende font-semibold sm:text-meta', actif ? 'text-primary-foreground' : 'text-muted-foreground')}>({num(nombre)})</span>
-              </span>
-            </Lien>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
+  return <CartesLiens cartes={cartes} aria={t('ecole.typesAria')} className="pt-3 sm:pt-0" />
 }
 
 /** Le libellé d'un lieu dans la langue des données (« Bastos, Yaoundé »). */

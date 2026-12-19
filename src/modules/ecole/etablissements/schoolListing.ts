@@ -135,6 +135,10 @@ export function lieuxDesEcoles(ecoles: EcoleResumee[]) {
 
 /* --- Listes IPES, CFP, Autres ---------------------------------------------- */
 
+/** Les pages d'un type d'école, à côté de sa liste (maquette, pages 18 à 20 ; pas de « Frais », refusés). */
+export const VUES_TYPE = ['filieres', 'diplomes', 'regions', 'villes', 'cours'] as const
+export type VueType = (typeof VUES_TYPE)[number]
+
 export const TRIS_ETABLISSEMENTS = ['pertinence', 'notes', 'formations', 'nom'] as const
 export type TriEtablissements = (typeof TRIS_ETABLISSEMENTS)[number]
 

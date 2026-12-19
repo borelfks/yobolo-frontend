@@ -20,7 +20,13 @@ La personne inscrite ouvre « Créer un espace » › **Créer une école** → 
 
 ## Listes IPES, CFP, Centres linguistiques, Autres, Auto-écoles (maquette, pages 18 à 20 ; 2026-12-19)
 - Sous les pilules des types, **la barre de filtres** (`BarreFiltres`, `ChampFiltre`), dans le style de l'application : « Rechercher un IPES, une formation… » et « Rechercher », puis **Région · Ville · Filière · Niveau / Diplôme · Cours (Jour/Soir)** ; auto-écoles : **Région · Ville · Permis** (les tuiles « Les permis » choisissent le même filtre). Un choix par filtre, le nombre d'écoles à côté de chaque option, tout dans l'adresse ; deux par ligne sur téléphone.
-- **Pas de frais** (refusés, rappelé le 2026-12-19) ; pas de pages « Filières », « Diplômes », « Régions », « Villes » : la barre suffit (choix du porteur du projet). « Établissement vérifié » n'est plus un filtre.
+- **Les autres types n'y apparaissent plus** (plus de pilules) : à leur place, la **rangée de cartes** de la maquette (`CartesLiens`) : **IPES (n) · Filières · Diplômes · Régions · Villes · Cours (Jour/Soir)** (centre linguistique : Langues, Attestations), chacune une page du type (`/ecoles/ipes/filieres`, `…/diplomes`, `…/regions`, `…/villes`, `…/cours`), avec la même barre de filtres ; la colonne de gauche (`ColonneChoix`) reprend le même filtre (`region`, `ville`, `diplome`) ou le sien (`domaine`, `mode`) ; sur téléphone, elle devient une liste déroulante :
+  - **Filières** : domaines de formation à gauche ; cartes des filières (« 2 IPES · 6 formations ») vers la liste filtrée ;
+  - **Diplômes** : niveaux à gauche ; cartes des diplômes (« 9 formations »), puis les formations, une par ligne (`LigneFormation`) ;
+  - **Régions**, **Villes** (rangées par région) : leurs photos et leur nombre d'écoles ; un choix montre ses écoles ;
+  - **Cours (Jour/Soir)** : Cours de jour, Cours du soir, Jour & soir à gauche ; les formations, une par ligne.
+  Auto-écoles : plus de pilules, pas de rangée (la maquette ne la montre que pour les IPES).
+- **Pas de frais** (refusés, rappelé le 2026-12-19), ni carte, ni filtre, ni prix sur une ligne. « Établissement vérifié » n'est plus un filtre.
 
 ## Fiche publique d'un établissement
 - Onglets : **Aperçu** · **Formations** · **Informations** · **Avis** · **Galerie**.

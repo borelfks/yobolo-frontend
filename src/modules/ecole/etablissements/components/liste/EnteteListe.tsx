@@ -41,6 +41,8 @@ export function EnteteListe({
   pilulesAria,
   recherche,
   filtres,
+  haut,
+  sansTypes,
 }: {
   titre: string
   intro: string
@@ -50,6 +52,10 @@ export function EnteteListe({
   pilulesAria?: string
   recherche?: ReactNode
   filtres?: ReactNode
+  /** À la place des pilules : la rangée de cartes d'un type (liste, filières, diplômes…). */
+  haut?: ReactNode
+  /** Sans les pilules des types (une page de type : les autres types n'y apparaissent plus, maquette pages 18 à 20). */
+  sansTypes?: boolean
 }) {
   const { t } = useTranslation('schools')
   const liste: PiluleListe[] = pilules ?? GENRES.map((g) => ({ cle: g.genre, vers: g.to, libelle: t(`liste.genres.${g.genre}`, { n: nombres?.[g.genre] ?? 0 }), actif: g.genre === genre }))
@@ -59,21 +65,24 @@ export function EnteteListe({
         <h1 className="text-2xl font-extrabold tracking-[-0.01em] text-foreground sm:text-titre">{titre}</h1>
         <p className="text-sm text-muted-foreground">{intro}</p>
       </div>
-      <nav aria-label={pilulesAria ?? t('liste.typesAria')}>
-        <RangeePilules>
-          {liste.map((p) => (
-            <Lien
-              key={p.cle}
-              to={p.vers}
-              aria-current={p.actif ? 'page' : undefined}
-              data-state={p.actif ? 'on' : 'off'}
-              className={cn(toggleVariants({ variant: 'outline' }), 'flex-none border-input px-3 text-sm no-underline hover:border-foreground-soft data-[state=on]:hover:bg-success')}
-            >
-              {p.libelle}
-            </Lien>
-          ))}
-        </RangeePilules>
-      </nav>
+      {haut ??
+        (!sansTypes && (
+          <nav aria-label={pilulesAria ?? t('liste.typesAria')}>
+            <RangeePilules>
+              {liste.map((p) => (
+                <Lien
+                  key={p.cle}
+                  to={p.vers}
+                  aria-current={p.actif ? 'page' : undefined}
+                  data-state={p.actif ? 'on' : 'off'}
+                  className={cn(toggleVariants({ variant: 'outline' }), 'flex-none border-input px-3 text-sm no-underline hover:border-foreground-soft data-[state=on]:hover:bg-success')}
+                >
+                  {p.libelle}
+                </Lien>
+              ))}
+            </RangeePilules>
+          </nav>
+        ))}
       <div className="h-px bg-border" />
       {recherche}
       {filtres}

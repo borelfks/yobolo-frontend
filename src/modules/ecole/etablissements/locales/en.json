@@ -526,7 +526,8 @@
       "cfp": "CFP",
       "centres-linguistiques": "Language centres",
       "autres": "Others"
-    }
+    },
+    "nombreCarte": "({{n}})"
   },
   "vignette": {
     "formations_one": "{{count}} programme",
@@ -777,5 +778,71 @@
     "aPropos": "About the institution",
     "voirFiche": "See the profile",
     "autres": "Other programmes of the institution"
+  },
+  "vues": {
+    "aria": "Browse schools of this type",
+    "cartes": {
+      "filieres": "Fields of study",
+      "langues": "Languages",
+      "diplomes": "Diplomas",
+      "attestations": "Certificates",
+      "regions": "Regions",
+      "villes": "Cities",
+      "cours": "Classes (Day/Evening)"
+    },
+    "colonnes": {
+      "domaines": "Training areas",
+      "langues": "Languages taught",
+      "niveaux": "Diploma level",
+      "attestations": "Certificates",
+      "regions": "Regions of Cameroon ({{n}})",
+      "villes": "Cities by region",
+      "modes": "Class schedule"
+    },
+    "tous": {
+      "filieres": "All fields of study",
+      "langues": "All languages",
+      "diplomes": "All diplomas",
+      "attestations": "All certificates",
+      "regions": "All regions",
+      "villes": "All cities",
+      "modes": "All classes"
+    },
+    "titres": {
+      "filieres_one": "{{count}} field of study available",
+      "filieres_other": "{{count}} fields of study available",
+      "langues_one": "{{count}} language taught",
+      "langues_other": "{{count}} languages taught",
+      "diplomes": "Available diplomas ({{n}})",
+      "attestations": "Certificates awarded ({{n}})",
+      "formations_one": "{{count}} programme available",
+      "formations_other": "{{count}} programmes available",
+      "cours_one": "{{count}} course available",
+      "cours_other": "{{count}} courses available",
+      "villes_one": "{{count}} city",
+      "villes_other": "{{count}} cities"
+    },
+    "unites": {
+      "ipes_one": "{{count}} IPES",
+      "ipes_other": "{{count}} IPES",
+      "cfp_one": "{{count}} CFP",
+      "cfp_other": "{{count}} CFP",
+      "centres-linguistiques_one": "{{count}} centre",
+      "centres-linguistiques_other": "{{count}} centres",
+      "autres_one": "{{count}} institution",
+      "autres_other": "{{count}} institutions"
+    },
+    "uniteFormations_one": "programme",
+    "uniteFormations_other": "programmes",
+    "uniteCours_one": "course",
+    "uniteCours_other": "courses",
+    "modes": {
+      "jour": "Day classes",
+      "soir": "Evening classes",
+      "jourSoir": "Day & evening"
+    },
+    "mois_one": "{{count}} month",
+    "mois_other": "{{count}} months",
+    "voirDetails": "See details"
   }
 }

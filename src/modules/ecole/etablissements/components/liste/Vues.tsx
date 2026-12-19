@@ -1,0 +1,211 @@
+import { useState, type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import { ArrowRight, Building2, CalendarDays, ChevronDown, ChevronRight, GraduationCap, MapPin, type LucideIcon } from 'lucide-react'
+import { Badge } from '@/shared/shadcn/badge'
+import { Button } from '@/shared/shadcn/button'
+import { Lien } from '@/shared/ui/Lien'
+import { cn } from '@/shared/utils/cn'
+import { num } from '@/shared/utils/format'
+import { ROUTES } from '@/shared/utils/routes'
+import type { Formation } from '@/shared/types'
+import { CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
+import { ChampFiltre, type GroupeFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
+import type { EcoleResumee } from '@/modules/ecole/etablissements/schoolListing'
+
+/**
+ * Une page d'un type d'école (filières, diplômes, régions, villes, cours ;
+ * maquette, pages 18 à 20) : la colonne de choix à gauche, le contenu à
+ * droite ; sur téléphone, le choix au-dessus (en liste déroulante).
+ */
+export function MiseEnPageVue({ colonne, children }: { colonne: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:items-start lg:gap-4">
+      {colonne}
+      <div className="flex min-w-0 flex-col gap-3">{children}</div>
+    </div>
+  )
+}
+
+/** Un groupe de la colonne : son titre et son nombre (une région et ses villes), ou rien pour une liste simple. */
+export type GroupeColonne = GroupeFiltre & { nombre?: number }
+
+/**
+ * La colonne de choix d'une page (« Domaines de formation », « Niveau de
+ * diplôme », « Régions du Cameroun », « Villes par région », « Mode de
+ * cours ») : « Tous » puis les choix, avec leur nombre ; le choix courant en
+ * bleu. Les groupes titrés s'ouvrent et se ferment (les villes d'une région).
+ * Sur téléphone : la même liste dans un champ de filtre.
+ */
+export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total, onChange }: { titre: string; icone: LucideIcon; tous: string; valeur: string; groupes: GroupeColonne[]; total: number; onChange: (v: string) => void }) {
+  const ouvertDepart = groupes.find((g) => g.options.some((o) => o.valeur === valeur))?.titre ?? groupes[0]?.titre
+  const [ouvert, setOuvert] = useState<string | undefined>(ouvertDepart)
+  const ligne = (actif: boolean) => cn('h-auto w-full justify-between gap-2 rounded-md px-2.5 py-2 text-left text-sm whitespace-normal', actif ? 'bg-primary-soft font-bold text-primary hover:bg-primary-soft hover:text-primary' : 'font-normal text-foreground hover:bg-accent')
+  return (
+    <>
+      <div className="px-4 lg:hidden">
+        <ChampFiltre icone={Icone} libelle={titre} tous={tous} valeur={valeur} groupes={groupes} recherche={groupes.reduce((n, g) => n + g.options.length, 0) > 8 ? titre : undefined} onChange={onChange} />
+      </div>
+      <aside aria-label={titre} className="hidden rounded-lg border border-border bg-card p-3 lg:sticky lg:top-24 lg:block">
+        <h2 className="flex items-center gap-2 px-1.5 pb-2.5 text-ui font-extrabold text-foreground">
+          <Icone className="size-5 text-primary" aria-hidden />
+          {titre}
+        </h2>
+        <ul className="flex flex-col gap-0.5">
+          <li>
+            <Button type="button" variant="ghost" aria-pressed={!valeur} onClick={() => onChange('')} className={ligne(!valeur)}>
+              <span>{tous}</span>
+              <span className="text-meta text-muted-foreground">{num(total)}</span>
+            </Button>
+          </li>
+          {groupes.map((g, i) =>
+            g.titre ? (
+              <li key={g.titre} className="border-t border-border pt-0.5">
+                <Button type="button" variant="ghost" aria-expanded={ouvert === g.titre} onClick={() => setOuvert(ouvert === g.titre ? undefined : g.titre)} className={ligne(false)}>
+                  <span className="flex items-center gap-1.5 font-bold">
+                    <ChevronDown className={cn('size-4 text-muted-foreground transition-transform motion-reduce:transition-none', ouvert !== g.titre && '-rotate-90')} aria-hidden />
+                    {g.titre}
+                  </span>
+                  {g.nombre !== undefined && <span className="text-meta text-muted-foreground">{num(g.nombre)}</span>}
+                </Button>
+                {ouvert === g.titre && (
+                  <ul className="flex flex-col gap-0.5 pl-5">
+                    {g.options.map((o) => (
+                      <li key={o.valeur}>
+                        <Button type="button" variant="ghost" aria-pressed={o.valeur === valeur} onClick={() => onChange(o.valeur)} className={ligne(o.valeur === valeur)}>
+                          <span className="truncate">{o.libelle}</span>
+                          <span className="text-meta text-muted-foreground">{num(o.nombre ?? 0)}</span>
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ) : (
+              g.options.map((o) => (
+                <li key={`${i}-${o.valeur}`}>
+                  <Button type="button" variant="ghost" aria-pressed={o.valeur === valeur} onClick={() => onChange(o.valeur)} className={ligne(o.valeur === valeur)}>
+                    <span className="truncate">{o.libelle}</span>
+                    <span className="text-meta text-muted-foreground">{num(o.nombre ?? 0)}</span>
+                  </Button>
+                </li>
+              ))
+            ),
+          )}
+        </ul>
+      </aside>
+    </>
+  )
+}
+
+/** Le titre d'une page et ce qui l'accompagne à droite (le tri, un lien). */
+export function TitreVue({ titre, children }: { titre: string; children?: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-2 px-4 py-1 sm:px-0.5">
+      <h2 className="text-sm font-bold text-foreground">{titre}</h2>
+      {children}
+    </div>
+  )
+}
+
+/** La grille des cartes d'une page : trois colonnes sur ordinateur (quatre pour les photos), deux sur tablette, une sur téléphone. */
+export function GrilleVue({ children, photos }: { children: ReactNode; photos?: boolean }) {
+  return <ul className={cn('grid grid-cols-1 gap-2.5 px-4 sm:grid-cols-2 sm:gap-3 sm:px-0', photos ? 'xl:grid-cols-4 lg:grid-cols-3' : 'xl:grid-cols-3')}>{children}</ul>
+}
+
+/**
+ * Une carte qui mène plus loin (une filière, un diplôme, une région, une
+ * ville) : une icône dans sa pastille ou une photo (avec un badge), le nom,
+ * ce qu'elle contient (« 3 IPES · 5 formations ») et la flèche.
+ */
+export function CarteVue({ vers, titre, sousTitre, icone: Icone, pastille, image, badge }: { vers: string; titre: string; sousTitre: string; icone?: LucideIcon; pastille?: string; image?: string; badge?: string }) {
+  const contenu = (
+    <>
+      {image && (
+        <span className="relative block">
+          <img src={image} alt="" className="h-[110px] w-full bg-border object-cover" />
+          {badge && (
+            <Badge variant="solid" className="absolute top-2 left-2 shadow-thumb">
+              <MapPin aria-hidden />
+              {badge}
+            </Badge>
+          )}
+        </span>
+      )}
+      <span className={cn('flex flex-1 items-center gap-3', image ? 'px-3.5 py-3' : 'p-3.5')}>
+        {Icone && (
+          <span className={cn('grid size-12 shrink-0 place-items-center rounded-lg', pastille)}>
+            <Icone className="size-6" aria-hidden />
+          </span>
+        )}
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="text-ui leading-tight font-extrabold text-foreground group-hover:text-primary">{titre}</span>
+          <span className="flex items-center gap-1.5 text-meta text-muted-foreground">
+            {image && <GraduationCap className="size-4 shrink-0" aria-hidden />}
+            {sousTitre}
+          </span>
+        </span>
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-primary group-hover:bg-primary group-hover:text-primary-foreground">
+          <ChevronRight className="size-4" aria-hidden />
+        </span>
+      </span>
+    </>
+  )
+  const classes = 'group flex h-full w-full flex-col overflow-hidden rounded-lg border border-border bg-card text-left no-underline transition-shadow hover:shadow-card-hover motion-reduce:transition-none'
+  return (
+    <li className="flex">
+      <Lien to={vers} className={classes}>
+        {contenu}
+      </Lien>
+    </li>
+  )
+}
+
+/**
+ * Une formation sur une ligne (pages « Cours (Jour/Soir) » et « Diplômes ») :
+ * sa photo, son nom, l'établissement et son lieu, le mode de cours, le
+ * diplôme, la durée, « Voir les détails » et le cœur. Pas de frais (refusés).
+ */
+export function LigneFormation({ formation: f, ecole: e, libelleMode }: { formation: Formation; ecole: EcoleResumee; libelleMode: string }) {
+  const { t } = useTranslation('schools')
+  return (
+    <li className="flex gap-3 rounded-lg border border-border bg-card p-3 max-sm:flex-col sm:items-center sm:gap-4">
+      <img src={f.image || e.image} alt="" className="h-[120px] w-full shrink-0 rounded-md bg-border object-cover sm:h-[92px] sm:w-[150px]" />
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <h3 className="text-ui leading-tight font-extrabold">
+          <Lien to={ROUTES.training(f.id)} className="text-primary no-underline hover:underline">
+            {f.nom}
+          </Lien>
+        </h3>
+        <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-muted-foreground">
+          <span className="flex items-center gap-1.5">
+            <Building2 className="size-4 shrink-0" aria-hidden />
+            {e.nom}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <MapPin className="size-4 shrink-0" aria-hidden />
+            {e.ville} – {e.quartier}
+          </span>
+        </span>
+        <span className="flex flex-wrap items-center gap-2 pt-1">
+          <Badge variant="blue">{f.diplome}</Badge>
+          <Badge variant="violet">{libelleMode}</Badge>
+          {f.dureeMois > 0 && (
+            <span className="flex items-center gap-1.5 text-meta text-muted-foreground">
+              <CalendarDays className="size-4" aria-hidden />
+              {t('vues.mois', { count: f.dureeMois })}
+            </span>
+          )}
+        </span>
+      </div>
+      <div className="flex shrink-0 items-center gap-2">
+        <Button asChild size="md" className="max-sm:flex-1">
+          <Lien to={ROUTES.training(f.id)}>
+            {t('vues.voirDetails')}
+            <ArrowRight aria-hidden />
+          </Lien>
+        </Button>
+        <CoeurFavori id={f.id} kind="formation" className="border border-border shadow-none" />
+      </div>
+    </li>
+  )
+}

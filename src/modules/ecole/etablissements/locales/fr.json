@@ -526,7 +526,8 @@
       "cfp": "CFP",
       "centres-linguistiques": "Centres linguistiques",
       "autres": "Autres"
-    }
+    },
+    "nombreCarte": "({{n}})"
   },
   "vignette": {
     "formations_one": "{{count}} formation",
@@ -777,5 +778,71 @@
     "aPropos": "À propos de l’établissement",
     "voirFiche": "Voir la fiche",
     "autres": "Autres formations de l’établissement"
+  },
+  "vues": {
+    "aria": "Parcourir les écoles de ce type",
+    "cartes": {
+      "filieres": "Filières",
+      "langues": "Langues",
+      "diplomes": "Diplômes",
+      "attestations": "Attestations",
+      "regions": "Régions",
+      "villes": "Villes",
+      "cours": "Cours (Jour/Soir)"
+    },
+    "colonnes": {
+      "domaines": "Domaines de formation",
+      "langues": "Langues enseignées",
+      "niveaux": "Niveau de diplôme",
+      "attestations": "Attestations",
+      "regions": "Régions du Cameroun ({{n}})",
+      "villes": "Villes par région",
+      "modes": "Mode de cours"
+    },
+    "tous": {
+      "filieres": "Toutes les filières",
+      "langues": "Toutes les langues",
+      "diplomes": "Tous les diplômes",
+      "attestations": "Toutes les attestations",
+      "regions": "Toutes les régions",
+      "villes": "Toutes les villes",
+      "modes": "Tous les cours"
+    },
+    "titres": {
+      "filieres_one": "{{count}} filière disponible",
+      "filieres_other": "{{count}} filières disponibles",
+      "langues_one": "{{count}} langue enseignée",
+      "langues_other": "{{count}} langues enseignées",
+      "diplomes": "Diplômes disponibles ({{n}})",
+      "attestations": "Attestations délivrées ({{n}})",
+      "formations_one": "{{count}} formation disponible",
+      "formations_other": "{{count}} formations disponibles",
+      "cours_one": "{{count}} cours disponible",
+      "cours_other": "{{count}} cours disponibles",
+      "villes_one": "{{count}} ville",
+      "villes_other": "{{count}} villes"
+    },
+    "unites": {
+      "ipes_one": "{{count}} IPES",
+      "ipes_other": "{{count}} IPES",
+      "cfp_one": "{{count}} CFP",
+      "cfp_other": "{{count}} CFP",
+      "centres-linguistiques_one": "{{count}} centre",
+      "centres-linguistiques_other": "{{count}} centres",
+      "autres_one": "{{count}} établissement",
+      "autres_other": "{{count}} établissements"
+    },
+    "uniteFormations_one": "formation",
+    "uniteFormations_other": "formations",
+    "uniteCours_one": "cours",
+    "uniteCours_other": "cours",
+    "modes": {
+      "jour": "Cours de jour",
+      "soir": "Cours du soir",
+      "jourSoir": "Jour & soir"
+    },
+    "mois_one": "{{count}} mois",
+    "mois_other": "{{count}} mois",
+    "voirDetails": "Voir les détails"
   }
 }
