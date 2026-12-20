@@ -28,6 +28,9 @@ La personne inscrite ouvre « Créer un espace » › **Créer une école** → 
   Auto-écoles : plus de pilules, pas de rangée (la maquette ne la montre que pour les IPES).
 - **Pas de frais** (refusés, rappelé le 2026-12-19), ni carte, ni filtre, ni prix sur une ligne. « Établissement vérifié » n'est plus un filtre.
 
+## Données de départ (2026-12-20 : « mets énormément de données… dans toutes les villes »)
+- **242 écoles** : 68 IPES, 56 CFP, 31 centres linguistiques, 38 Autres, 49 auto-écoles, dans **les 10 régions et 30 villes** ; **806 formations** rattachées à la nomenclature (spécialité, filière, domaine, diplôme ; tous les champs obligatoires remplis), des cours de langue, **691 avis**, des agréments (« Établissement vérifié », « Agréée ») et les sessions des auto-écoles. Noms **inventés** (aucune vraie école), logos **originaux** (sigle et icône, `public/images/logos/<id>.svg`), photos reprises de la maquette (pour une auto-école, jamais une photo qui porte le nom d'une autre).
+
 ## Fiche publique d'un établissement
 - Onglets : **Aperçu** · **Formations** · **Informations** · **Avis** · **Galerie**.
 - **Aperçu** : photo **ou vidéo** de présentation (déposée dans Profil › Médias, sans légende), présentation courte, **points forts sans limite** (passent à la ligne), informations clés, **principales filières calculées** à partir des formations publiées avec « Voir plus » vers les formations, dernière actualité (s'ouvre en détail). Les cartes Présentation, Informations clés et image ne débordent jamais.
