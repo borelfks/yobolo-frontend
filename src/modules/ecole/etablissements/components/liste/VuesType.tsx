@@ -128,7 +128,7 @@ export function VueDiplomes({ type, sauf, q, params, cocher, lien, allerPage }: 
   const formations = toutes.filter((x) => (coches.length === 0 || coches.includes(x.f.diplome)) && (!q || `${x.f.nom} ${x.f.diplome} ${x.e.nom}`.toLowerCase().includes(q)))
   const { page, pages, elements } = pageDe(formations, Number(params.get('page') ?? 1), PAR_PAGE)
   const montres = diplomes.filter((d) => coches.length === 0 || coches.includes(d.valeur))
-  const colonne = <ColonneCases titre={t(centre ? 'vues.colonnes.attestations' : 'vues.colonnes.niveaux')} icone={Award} tous={t(centre ? 'vues.tous.attestations' : 'vues.tous.diplomes')} valeurs={coches} total={toutes.length} options={diplomes} onChange={(v) => cocher('diplome', v)} />
+  const colonne = <ColonneCases titre={t(centre ? 'vues.colonnes.attestations' : 'vues.colonnes.niveaux')} icone={Award} tous={t(centre ? 'vues.tous.attestations' : 'vues.tous.diplomes')} valeurs={coches} total={toutes.length} groupes={[{ options: diplomes }]} onChange={(v) => cocher('diplome', v)} />
   return (
     <MiseEnPageVue colonne={colonne}>
       <TitreVue titre={t(centre ? 'vues.titres.attestations' : 'vues.titres.diplomes', { n: montres.length })} />
@@ -195,12 +195,12 @@ export function VueRegions({ type, ecoles, sauf, q, params, choisir, lien, texte
  * région, à droite leurs photos avec leur région ; une ville choisie montre
  * ses écoles.
  */
-export function VueVilles({ type, ecoles, sauf, q, params, choisir, lien, texteEcole, allerPage }: ProprietesVue) {
+export function VueVilles({ type, ecoles, sauf, q, params, cocher, lien, texteEcole, allerPage }: ProprietesVue) {
   const { t } = useTranslation('schools')
   const u = useUnites(type)
   const villes = useVilles()
   const regions = useRegions()
-  const ville = params.get('ville') ?? ''
+  const villesCochees = params.getAll('ville')
   const lues = ecoles.filter((e) => !q || texteEcole(e).includes(q))
   const toutes = sauf('ville').filter((e) => !q || texteEcole(e).includes(q))
   const options = [...new Set(toutes.map((e) => e.ville))]
@@ -210,12 +210,12 @@ export function VueVilles({ type, ecoles, sauf, q, params, choisir, lien, texteE
     .map((r) => ({ titre: r, nombre: options.filter((o) => o.region === r).reduce((n, o) => n + o.nombre, 0), options: options.filter((o) => o.region === r) }))
     .sort((a, b) => b.nombre - a.nombre || a.titre.localeCompare(b.titre))
   const photo = (v: string, r: string) => villes.find((x) => x.nom === v)?.image ?? regions.find((x) => x.nom === r)?.image
-  const colonne = <ColonneChoix titre={t('vues.colonnes.villes')} icone={Building2} tous={t('vues.tous.villes')} valeur={ville} total={toutes.length} groupes={groupes} onChange={(v) => choisir('ville', v)} />
+  const colonne = <ColonneCases titre={t('vues.colonnes.villes')} icone={Building2} tous={t('vues.tous.villes')} valeurs={villesCochees} total={toutes.length} groupes={groupes} onChange={(v) => cocher('ville', v)} />
   return (
     <MiseEnPageVue colonne={colonne}>
       {lues.length === 0 ? (
         <Vide />
-      ) : ville ? (
+      ) : villesCochees.length ? (
         <EcolesChoisies ecoles={lues} params={params} allerPage={allerPage} titre={t('liste.etablissements', { count: lues.length })} />
       ) : (
         <>
@@ -246,7 +246,7 @@ export function VueCours({ type, ecoles, q, params, cocher, allerPage }: Proprie
     .filter((o) => o.nombre > 0)
   const formations: { f: Formation; e: EcoleResumee }[] = toutes.filter((x) => modes.length === 0 || modes.includes(x.f.mode))
   const { page, pages, elements } = pageDe(formations, Number(params.get('page') ?? 1), PAR_PAGE)
-  const colonne = <ColonneCases titre={t('vues.colonnes.modes')} icone={Clock} tous={t('vues.tous.modes')} valeurs={modes} total={toutes.length} options={options} onChange={(v) => cocher('mode', v)} />
+  const colonne = <ColonneCases titre={t('vues.colonnes.modes')} icone={Clock} tous={t('vues.tous.modes')} valeurs={modes} total={toutes.length} groupes={[{ options }]} onChange={(v) => cocher('mode', v)} />
   return (
     <MiseEnPageVue colonne={colonne}>
       <TitreVue titre={type === 'centres-linguistiques' ? t('vues.titres.cours', { count: formations.length }) : t('vues.titres.formations', { count: formations.length })} />

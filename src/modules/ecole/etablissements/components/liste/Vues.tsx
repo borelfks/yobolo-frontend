@@ -114,16 +114,35 @@ export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total
 
 /**
  * La colonne de choix à cocher (« Niveau de diplôme », maquette, image
- * « Diplômes des IPES », « Mode de cours ») : « Tous » puis une case par choix
- * (et son icône s'il en a une), avec son nombre ;
+ * « Diplômes des IPES », « Mode de cours », « Villes par région ») : « Tous »
+ * puis une case par choix (et son icône s'il en a une), avec son nombre ; les
+ * groupes titrés (une région et ses villes) s'ouvrent et se ferment ;
  * plusieurs choix possibles. Sur téléphone : un champ de filtre (un choix).
  */
-export function ColonneCases({ titre, icone: Icone, tous, valeurs, options, total, onChange }: { titre: string; icone: LucideIcon; tous: string; valeurs: string[]; options: OptionFiltre[]; total: number; onChange: (v: string[]) => void }) {
+export function ColonneCases({ titre, icone: Icone, tous, valeurs, groupes, total, onChange }: { titre: string; icone: LucideIcon; tous: string; valeurs: string[]; groupes: GroupeColonne[]; total: number; onChange: (v: string[]) => void }) {
+  const [ouverts, setOuverts] = useState<string[]>(() => {
+    const avecCoches = groupes.filter((g) => g.titre && g.options.some((o) => valeurs.includes(o.valeur))).map((g) => g.titre!)
+    return avecCoches.length ? avecCoches : groupes[0]?.titre ? [groupes[0].titre] : []
+  })
   const ligne = (actif: boolean) => cn('flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors motion-reduce:transition-none', actif ? 'bg-primary-soft font-bold text-primary' : 'text-foreground hover:bg-accent')
+  const cases = (options: OptionFiltre[]) =>
+    options.map((o) => {
+      const coche = valeurs.includes(o.valeur)
+      return (
+        <li key={o.valeur}>
+          <label className={ligne(coche)}>
+            <Checkbox checked={coche} onCheckedChange={(c) => onChange(c ? [...valeurs, o.valeur] : valeurs.filter((v) => v !== o.valeur))} />
+            {o.icone && <o.icone className={cn('size-[18px] shrink-0', o.pastille)} aria-hidden />}
+            <span className="min-w-0 flex-1 truncate">{o.libelle}</span>
+            <span className="text-meta font-normal text-muted-foreground">{num(o.nombre ?? 0)}</span>
+          </label>
+        </li>
+      )
+    })
   return (
     <>
       <div className="px-4 lg:hidden">
-        <ChampFiltre icone={Icone} libelle={titre} tous={tous} valeur={valeurs[0] ?? ''} resume={valeurs.length > 1 ? valeurs.join(', ') : undefined} groupes={[{ options }]} onChange={(v) => onChange(v ? [v] : [])} />
+        <ChampFiltre icone={Icone} libelle={titre} tous={tous} valeur={valeurs[0] ?? ''} resume={valeurs.length > 1 ? valeurs.join(', ') : undefined} groupes={groupes} recherche={groupes.reduce((n, g) => n + g.options.length, 0) > 8 ? titre : undefined} onChange={(v) => onChange(v ? [v] : [])} />
       </div>
       <aside aria-label={titre} className="hidden rounded-lg border border-border bg-card p-3 lg:sticky lg:top-24 lg:block">
         <h2 className="flex items-center gap-2 px-1.5 pb-2.5 text-ui font-extrabold text-foreground">
@@ -138,19 +157,30 @@ export function ColonneCases({ titre, icone: Icone, tous, valeurs, options, tota
               <span className="text-meta font-normal text-muted-foreground">{num(total)}</span>
             </label>
           </li>
-          {options.map((o) => {
-            const coche = valeurs.includes(o.valeur)
-            return (
-              <li key={o.valeur}>
-                <label className={ligne(coche)}>
-                  <Checkbox checked={coche} onCheckedChange={(c) => onChange(c ? [...valeurs, o.valeur] : valeurs.filter((v) => v !== o.valeur))} />
-                  {o.icone && <o.icone className={cn('size-[18px] shrink-0', o.pastille)} aria-hidden />}
-                  <span className="min-w-0 flex-1 truncate">{o.libelle}</span>
-                  <span className="text-meta font-normal text-muted-foreground">{num(o.nombre ?? 0)}</span>
-                </label>
+          {groupes.map((g, i) =>
+            g.titre ? (
+              <li key={g.titre} className="border-t border-border pt-0.5">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  aria-expanded={ouverts.includes(g.titre)}
+                  onClick={() => setOuverts((o) => (o.includes(g.titre!) ? o.filter((x) => x !== g.titre) : [...o, g.titre!]))}
+                  className="h-auto w-full justify-between gap-2 rounded-md px-2.5 py-2 text-left text-sm font-bold whitespace-normal text-foreground hover:bg-accent"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <ChevronDown className={cn('size-4 text-muted-foreground transition-transform motion-reduce:transition-none', !ouverts.includes(g.titre) && '-rotate-90')} aria-hidden />
+                    {g.titre}
+                  </span>
+                  {g.nombre !== undefined && <span className="text-meta font-normal text-muted-foreground">{num(g.nombre)}</span>}
+                </Button>
+                {ouverts.includes(g.titre) && <ul className="flex flex-col gap-0.5 pl-4">{cases(g.options)}</ul>}
               </li>
-            )
-          })}
+            ) : (
+              <li key={i}>
+                <ul className="flex flex-col gap-0.5">{cases(g.options)}</ul>
+              </li>
+            ),
+          )}
         </ul>
       </aside>
     </>
