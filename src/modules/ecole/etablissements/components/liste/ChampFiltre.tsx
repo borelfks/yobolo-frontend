@@ -30,6 +30,7 @@ export function ChampFiltre({
   onChange,
   className,
   compact,
+  resume,
 }: {
   icone: LucideIcon
   libelle: string
@@ -45,10 +46,13 @@ export function ChampFiltre({
   className?: string
   /** Deux par ligne sur téléphone : l'icône s'efface pour laisser la place au libellé. */
   compact?: boolean
+  /** Ce qui s'écrit sous le libellé quand plusieurs choix sont faits ailleurs (« BTS, Licence »). */
+  resume?: string
 }) {
   const { t } = useTranslation('schools')
   const [ouvert, setOuvert] = useState(false)
-  const choisie = groupes.flatMap((g) => g.options).find((o) => o.valeur === valeur)
+  const trouvee = groupes.flatMap((g) => g.options).find((o) => o.valeur === valeur)
+  const choisie = resume ? { valeur, libelle: resume } : trouvee
   const choisir = (v: string) => {
     onChange(v)
     setOuvert(false)
@@ -107,7 +111,7 @@ export function ChampFiltre({
 }
 
 /** Un filtre de la barre : son libellé, son icône, ses options et le choix courant. */
-export type FiltreBarre = { cle: string; icone: LucideIcon; libelle: string; tous: string; aide?: string; valeur: string; groupes: GroupeFiltre[]; recherche?: string }
+export type FiltreBarre = { cle: string; icone: LucideIcon; libelle: string; tous: string; aide?: string; valeur: string; groupes: GroupeFiltre[]; recherche?: string; resume?: string }
 
 /**
  * La barre de filtres des listes IPES, CFP, Centres linguistiques, Autres et
@@ -162,7 +166,7 @@ export function BarreFiltres({
       </div>
       <div className={cn('grid grid-cols-2 gap-2.5', filtres.length > 3 ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-3')}>
         {filtres.map((f, i) => (
-          <ChampFiltre key={f.cle} compact icone={f.icone} libelle={f.libelle} tous={f.tous} aide={f.aide} valeur={f.valeur} groupes={f.groupes} recherche={f.recherche} onChange={(v) => onFiltre(f.cle, v)} className={cn(filtres.length % 2 === 1 && i === filtres.length - 1 && 'max-sm:col-span-2')} />
+          <ChampFiltre key={f.cle} compact icone={f.icone} libelle={f.libelle} tous={f.tous} aide={f.aide} valeur={f.valeur} groupes={f.groupes} recherche={f.recherche} resume={f.resume} onChange={(v) => onFiltre(f.cle, v)} className={cn(filtres.length % 2 === 1 && i === filtres.length - 1 && 'max-sm:col-span-2')} />
         ))}
       </div>
       <div className={cn('flex items-center gap-2.5 sm:justify-end', !actifs && 'sm:hidden')}>

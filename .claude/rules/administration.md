@@ -50,7 +50,8 @@ Le porteur du projet veut que l'admin voie **toutes** les informations, document
 
 ## Référentiels
 - **Domaines d'activité** : **une seule liste**, pour les experts, les entreprises, les offres et les profils professionnels (`domainesExpertise`) ; « Utilisé par » compte chacun. Les **domaines de formation** des écoles viennent de la nomenclature (onglet Formations).
-- **Formations** : secteur › domaine › filière › spécialité › option, en arbre ; la fiche de l'élément ouvert (chiffres, enfants, formations publiées) ; ajouter, renommer, désactiver.
+- **Formations** : secteur › domaine › filière › spécialité › option, en arbre ; la fiche de l'élément ouvert (chiffres, enfants, formations publiées) ; ajouter, renommer, désactiver. Un **domaine** et une **filière** ont une **icône et une couleur**, choisies à l'ajout ou en renommant (proposées d'après le nom, aperçu tel que le site le montre, `ChoixApparence`) : le site les montre à côté de la filière (filtres, page « Filières »).
+- **Diplômes** : chaque diplôme a aussi son **icône et sa couleur** (même choix) : la carte du diplôme sur la page « Diplômes » des écoles.
 - **Emploi** : langues tenues par l'admin (`languesEmploi`) ; contrats, niveaux, expériences, fonctions : listes fixes avec leur usage.
 - **Galerie** : titres des albums des établissements et des auto-écoles (`rubriquesGalerie`).
 - **Découpage géographique** : région › département › arrondissement en cascade (le lieu ouvert dans l'adresse, `?lieu=`), avec le nombre d'établissements de chaque lieu ; jamais « établissements placés ici » écrit à côté.

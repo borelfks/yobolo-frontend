@@ -30,7 +30,7 @@ import {
   type FiltreEtablissement,
   type VueType,
 } from '@/modules/ecole/etablissements/schoolListing'
-import { iconeFiliere } from '@/modules/ecole/etablissements/schoolIcones'
+import { useIconeFormation } from '@/shared/hooks/useIconeFormation'
 import { isTypeSlug } from '@/modules/ecole/etablissements/schoolTypes'
 import type { TypeSlug } from '@/shared/types'
 
@@ -69,6 +69,7 @@ const ICONE_TYPE: Record<TypeSlug, LucideIcon> = {
 function ListeType({ type, vue }: { type: TypeSlug; vue: VueType | '' }) {
   const { t } = useTranslation('schools')
   const ecoles = useEcolesResumees()
+  const iconeFiliere = useIconeFormation()
   const [params, setParams] = useParametresRecherche()
   const selection = lireSelection(params, FILTRES_ETABLISSEMENTS)
   const qBrut = params.get('q') ?? ''
@@ -140,6 +141,8 @@ function ListeType({ type, vue }: { type: TypeSlug; vue: VueType | '' }) {
       valeur: selection[f][0] ?? '',
       groupes: [{ options: options(f) }],
       recherche: cle === 'cours' || cle === 'region' ? undefined : t(`liste.chercher.${cle}`),
+      // Plusieurs diplômes cochés dans la page « Diplômes » : le champ les résume.
+      resume: selection[f].length > 1 ? selection[f].map((v) => libelleOption(f, v)).join(', ') : undefined,
     }
   })
 
@@ -202,6 +205,11 @@ function ListeType({ type, vue }: { type: TypeSlug; vue: VueType | '' }) {
     q,
     params,
     choisir,
+    cocher: (cle, valeurs) =>
+      modifier((p) => {
+        p.delete(cle)
+        valeurs.forEach((v) => p.append(cle, v))
+      }),
     lien: (v, cle, valeur) => adresse(v, (p) => p.set(cle, valeur)),
     texteEcole,
   }

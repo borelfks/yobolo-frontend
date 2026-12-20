@@ -17,8 +17,8 @@
 | Liste | Table | Tenue par | Sert à |
 |---|---|---|---|
 | Domaines d'activité | `domainesExpertise` | admin (Référentiels) | experts, entreprises, offres, profils professionnels ; **une seule liste** (plus de « secteurs d'activité ») |
-| Nomenclature des formations | `nomenclatureFormations` | admin (Référentiels › Formations) | nom des formations (secteur › domaine › filière › spécialité › option), filières de la fiche |
-| Diplômes | `diplomes` | admin | formations des écoles |
+| Nomenclature des formations | `nomenclatureFormations` | admin (Référentiels › Formations) | nom des formations (secteur › domaine › filière › spécialité › option), filières de la fiche ; **icône et couleur** d'un domaine ou d'une filière (`icone`, `couleur`), montrées sur le site |
+| Diplômes | `diplomes` | admin | formations des écoles ; **icône et couleur** (`icone`, `couleur`), sur la page « Diplômes » des écoles |
 | Permis | `permis` | admin | auto-écoles |
 | Langues de l'Emploi | `languesEmploi` | admin (Référentiels › Emploi) | offres, profils professionnels, langues de travail d'un consultant |
 | Types d'offre (Emploi, Stage, Contrat d’apprentissage), niveaux, expériences, fonctions, tailles | fixes (`common`, clé `emploi`) | code (avec leur usage affiché dans l'admin) | offres, profils, inscription |

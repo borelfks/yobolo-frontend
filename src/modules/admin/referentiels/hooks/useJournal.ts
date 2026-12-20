@@ -10,6 +10,7 @@ export type ActionJournal =
   | 'elementActive'
   | 'elementSupprime'
   | 'elementDeplace'
+  | 'iconeChangee'
   | 'lieuAjoute'
   | 'lieuRenomme'
   | 'lieuDesactive'

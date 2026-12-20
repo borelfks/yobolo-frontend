@@ -312,7 +312,8 @@
       "lieuAjoute": "Place added",
       "lieuRenomme": "Place renamed",
       "lieuDesactive": "Place deactivated",
-      "lieuReactive": "Place reactivated"
+      "lieuReactive": "Place reactivated",
+      "iconeChangee": "Icon changed"
     },
     "objet": "“{{nom}}” · {{liste}}",
     "objetRenomme": "“{{ancien}}” → “{{nom}}” · {{liste}}"
@@ -411,5 +412,59 @@
       "titre": "Job contract types",
       "sous": "The contract of a “Job” offer (permanent by default)."
     }
+  },
+  "apparence": {
+    "icone": "Icon",
+    "couleur": "Colour",
+    "apercu": "Preview on the site",
+    "sansNom": "Item name",
+    "icones": {
+      "gestion": "Management",
+      "comptabilite": "Accounting, finance",
+      "commerce": "Sales, trade",
+      "economie": "Economics",
+      "rh": "Human resources",
+      "droit": "Law",
+      "communication": "Communication",
+      "informatique": "Computing",
+      "reseaux": "Networks, telecoms",
+      "bureautique": "Office skills",
+      "sante": "Health",
+      "biologie": "Biology",
+      "chimie": "Chemistry",
+      "hotellerie": "Hospitality, tourism",
+      "btp": "Construction",
+      "electricite": "Electricity, energy",
+      "mecanique": "Mechanics",
+      "thermique": "Thermal engineering",
+      "petrole": "Oil, geology",
+      "genie": "Engineering, industry",
+      "agriculture": "Agriculture",
+      "environnement": "Environment",
+      "eau": "Water",
+      "arts": "Arts, culture",
+      "beaute": "Beauty",
+      "sport": "Sport",
+      "education": "Education",
+      "soutien": "Tutoring",
+      "langues": "Languages",
+      "general": "General",
+      "diplome": "Diploma",
+      "distinction": "Distinction",
+      "certificat": "Certificate"
+    },
+    "couleurs": {
+      "bleu": "Blue",
+      "violet": "Purple",
+      "turquoise": "Turquoise",
+      "orange": "Orange",
+      "vert": "Green",
+      "rose": "Pink",
+      "ambre": "Amber",
+      "gris": "Grey"
+    },
+    "aideFiliere": "It appears next to the field of study on the site (filters, “Fields of study” page). Suggested from the name; choose another one if needed.",
+    "aideDiplome": "It appears on the diploma card (schools’ “Diplomas” page). Suggested from the name; choose another one if needed.",
+    "change": "The icon of “{{nom}}” has been changed."
   }
 }

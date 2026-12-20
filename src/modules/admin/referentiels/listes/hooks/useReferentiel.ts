@@ -1,5 +1,5 @@
 import { data, newId, useCollection } from '@/data'
-import type { DiplomeType, LangueEmploi, PermisCode, PermisInfo, RubriqueGalerie, TypeSlug } from '@/shared/types'
+import type { CleCouleurIcone, CleIconeFormation, DiplomeType, LangueEmploi, PermisCode, PermisInfo, RubriqueGalerie, TypeSlug } from '@/shared/types'
 import { useJournal } from '@/modules/admin/referentiels/hooks/useJournal'
 import { COLLECTION_LISTE, enSlug, journalFr, mettreAJour, sansAccent, type OngletListe, type Supplement } from '@/modules/admin/referentiels/referentiels'
 import { estActif, rangDe } from '@/shared/utils/referentiels'
@@ -22,13 +22,16 @@ export type ElementReferentiel = {
   usage: Usage
   total: number
   rang: number
+  /** L'icône et la couleur d'un diplôme, choisies par l'admin. */
+  icone?: CleIconeFormation
+  couleur?: CleCouleurIcone
 }
 
 const VIDE: Usage = { experts: 0, entreprises: 0, publications: 0, formations: 0, autoEcoles: 0, etablissements: 0, offres: 0, profils: 0 }
 export const CODES_PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 
 /** Regroupe les lignes (par nom pour les domaines de formation et les diplômes), dans l'ordre choisi. */
-function construire<T extends { id: string; nom: string }>(lignes: T[], parNom: boolean, usage: (x: T) => Usage, code?: (x: T) => PermisCode) {
+function construire<T extends { id: string; nom: string; icone?: CleIconeFormation; couleur?: CleCouleurIcone }>(lignes: T[], parNom: boolean, usage: (x: T) => Usage, code?: (x: T) => PermisCode) {
   const groupes = new Map<string, ElementReferentiel>()
   lignes.forEach((x, i) => {
     const cle = parNom ? sansAccent(x.nom) : x.id
@@ -38,10 +41,12 @@ function construire<T extends { id: string; nom: string }>(lignes: T[], parNom: 
       g.ids.push(x.id)
       g.actif ||= estActif(x)
       g.rang = Math.min(g.rang, rang)
+      g.icone ??= x.icone
+      g.couleur ??= x.couleur
       return
     }
     const u = usage(x)
-    groupes.set(cle, { cle, nom: x.nom, code: code?.(x), ids: [x.id], actif: estActif(x), usage: u, total: u.experts + u.entreprises + u.publications + u.formations + u.autoEcoles + u.etablissements + u.offres + u.profils, rang })
+    groupes.set(cle, { cle, nom: x.nom, code: code?.(x), ids: [x.id], actif: estActif(x), usage: u, total: u.experts + u.entreprises + u.publications + u.formations + u.autoEcoles + u.etablissements + u.offres + u.profils, rang, icone: x.icone, couleur: x.couleur })
   })
   return [...groupes.values()].sort((a, b) => a.rang - b.rang)
 }
@@ -114,7 +119,7 @@ export function useActionsReferentiel(onglet: OngletListe) {
   const objet = (nom: string) => fr('journal.objet', { nom, liste })
 
   return {
-    async ajouter({ nom, types, code, rang }: { nom: string; types: TypeSlug[]; code?: PermisCode; rang: number }) {
+    async ajouter({ nom, types, code, rang, apparence }: { nom: string; types: TypeSlug[]; code?: PermisCode; rang: number; apparence?: { icone: CleIconeFormation; couleur: CleCouleurIcone } }) {
       const ordre = rang
       switch (onglet) {
         case 'expertise': {
@@ -144,7 +149,7 @@ export function useActionsReferentiel(onglet: OngletListe) {
         }
         case 'diplomes': {
           const pris = new Set((await data.list('diplomes')).map((x) => x.id))
-          for (const typeSlug of types) await data.create('diplomes', { id: idLibre(`${typeSlug}-${enSlug(nom)}`, pris, typeSlug), typeSlug, nom, ordre } as DiplomeType & Supplement)
+          for (const typeSlug of types) await data.create('diplomes', { id: idLibre(`${typeSlug}-${enSlug(nom)}`, pris, typeSlug), typeSlug, nom, ordre, ...apparence } as DiplomeType & Supplement)
           break
         }
         case 'permis':
@@ -165,6 +170,12 @@ export function useActionsReferentiel(onglet: OngletListe) {
         for (const p of await data.list('profilsPro')) if (p.langues.some((x) => x.langue === el.nom)) await data.update('profilsPro', p.id, { langues: p.langues.map((x) => (x.langue === el.nom ? { ...x, langue: nom } : x)) })
       }
       await noter('elementRenomme', fr('journal.objetRenomme', { ancien: el.nom, nom, liste }), 'blue')
+    },
+
+    /** L'icône et la couleur d'un diplôme (toutes ses lignes, une par type d'école). */
+    async changerApparence(el: ElementReferentiel, apparence: { icone: CleIconeFormation; couleur: CleCouleurIcone }) {
+      for (const id of el.ids) await mettreAJour(collection, id, apparence)
+      await noter('iconeChangee', objet(el.nom), 'blue')
     },
 
     async basculer(el: ElementReferentiel) {

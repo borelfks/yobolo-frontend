@@ -1,3 +1,4 @@
+import { Moon, Repeat, Sun, type LucideIcon } from 'lucide-react'
 import { lireDateFrancaise } from '@/shared/utils/dates'
 import type { FavoriteKind, Formation, PermisCode, TypeSlug } from '@/shared/types'
 
@@ -134,6 +135,16 @@ export function lieuxDesEcoles(ecoles: EcoleResumee[]) {
 }
 
 /* --- Listes IPES, CFP, Autres ---------------------------------------------- */
+
+/** Les modes de cours d'une formation, tels qu'ils sont dans les données, et leur apparence (maquette, image « IPES – Cours (Jour/Soir) ») : soleil, lune, flèches. */
+export const MODES_COURS = {
+  Jour: { cle: 'jour', icone: Sun, couleur: 'text-warning-strong', badge: 'amber' },
+  Soir: { cle: 'soir', icone: Moon, couleur: 'text-tone-violet', badge: 'violet' },
+  'Jour & Soir': { cle: 'jourSoir', icone: Repeat, couleur: 'text-success', badge: 'green' },
+} as const satisfies Record<string, { cle: string; icone: LucideIcon; couleur: string; badge: 'amber' | 'violet' | 'green' }>
+export type ModeCours = keyof typeof MODES_COURS
+/** L'apparence du mode d'une formation (un mode inconnu : celui du jour). */
+export const modeCours = (mode: string) => MODES_COURS[(mode in MODES_COURS ? mode : 'Jour') as ModeCours]
 
 /** Les pages d'un type d'école, à côté de sa liste (maquette, pages 18 à 20 ; pas de « Frais », refusés). */
 export const VUES_TYPE = ['filieres', 'diplomes', 'regions', 'villes', 'cours'] as const

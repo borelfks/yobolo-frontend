@@ -10,6 +10,8 @@ import { FenetreConfirmation } from '@/modules/admin/referentiels/components/Fen
 import type { OngletListe } from '@/modules/admin/referentiels/referentiels'
 import { useActionsReferentiel, useReferentiel, type ElementReferentiel, type Usage } from '@/modules/admin/referentiels/listes/hooks/useReferentiel'
 import { FenetreElement, type ValeursElement } from './FenetreElement'
+import { apparenceIcone, suggestionDiplome } from '@/shared/utils/iconesFormations'
+import { cn } from '@/shared/utils/cn'
 
 type Fenetre = { type: 'ajouter' } | { type: 'renommer'; element: ElementReferentiel } | { type: 'supprimer'; element: ElementReferentiel } | null
 
@@ -51,6 +53,10 @@ export function TableauReferentiel({ onglet, titreVisible = false }: { onglet: O
       await actions.renommer(element, v.nom)
       toast.success(t('listes.toasts.renomme', { ancien: element.nom, nom: v.nom }))
     }
+    if (v.apparence && (v.apparence.icone !== element.icone || v.apparence.couleur !== element.couleur)) {
+      await actions.changerApparence(element, v.apparence)
+      if (v.nom === element.nom) toast.success(t('apparence.change', { nom: v.nom }))
+    }
     fermer()
   }
   const basculer = async (e: ElementReferentiel) => {
@@ -67,7 +73,17 @@ export function TableauReferentiel({ onglet, titreVisible = false }: { onglet: O
   }
 
   const colonnes: Colonne<ElementReferentiel>[] = [
-    { id: 'nom', entete: t('listes.colonnes.nom'), largeur: 'minmax(0, 1.6fr)', cellule: (e) => <b className="min-w-0 text-ui">{nomAffiche(e)}</b> },
+    {
+      id: 'nom',
+      entete: t('listes.colonnes.nom'),
+      largeur: 'minmax(0, 1.6fr)',
+      cellule: (e) => (
+        <span className="flex min-w-0 items-center gap-3">
+          {onglet === 'diplomes' && <IconeDiplome element={e} />}
+          <b className="min-w-0 text-ui">{nomAffiche(e)}</b>
+        </span>
+      ),
+    },
     { id: 'usage', entete: t('listes.colonnes.utilisePar'), largeur: 'minmax(0, 1.4fr)', cellule: (e) => <span className="text-foreground-soft">{usage(e.usage)}</span> },
     {
       id: 'statut',
@@ -146,5 +162,16 @@ export function TableauReferentiel({ onglet, titreVisible = false }: { onglet: O
         }}
       />
     </>
+  )
+}
+
+/** L'icône d'un diplôme dans la liste, dans sa couleur, telle que le site la montre. */
+function IconeDiplome({ element: e }: { element: ElementReferentiel }) {
+  const s = suggestionDiplome(e.nom)
+  const { icone: Icone, pastille } = apparenceIcone(e.icone ?? s.icone, e.couleur ?? s.couleur)
+  return (
+    <span className={cn('grid size-9 shrink-0 place-items-center rounded-md', pastille)}>
+      <Icone className="size-[18px]" aria-hidden />
+    </span>
   )
 }

@@ -4,19 +4,11 @@ import { useRegions, useVilles } from '@/data/hooks'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { pageDe } from '@/shared/utils/pages'
 import type { Formation, TypeSlug } from '@/shared/types'
-import { iconeFiliere } from '@/modules/ecole/etablissements/schoolIcones'
+import { useIconeDiplome, useIconeFormation } from '@/shared/hooks/useIconeFormation'
 import { PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
-import { CarteVue, ColonneChoix, GrilleVue, LigneFormation, MiseEnPageVue, TitreVue } from '@/modules/ecole/etablissements/components/liste/Vues'
+import { CarteVue, ColonneCases, ColonneChoix, GrilleVue, LigneFormation, MiseEnPageVue, TitreVue } from '@/modules/ecole/etablissements/components/liste/Vues'
 import { GrilleVignettes, VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
-import { PAR_PAGE, type EcoleResumee, type VueType } from '@/modules/ecole/etablissements/schoolListing'
-
-/** Les modes de cours d'une formation, tels qu'ils sont dans les données. */
-const MODES = ['Jour', 'Soir', 'Jour & Soir'] as const
-type Mode = (typeof MODES)[number]
-const CLE_MODE: Record<Mode, 'jour' | 'soir' | 'jourSoir'> = { Jour: 'jour', Soir: 'soir', 'Jour & Soir': 'jourSoir' }
-
-/** Les teintes des pastilles, tour à tour, pour distinguer les cartes d'une même page. */
-const PASTILLES = ['bg-primary-tint text-primary', 'bg-tone-violet-soft text-tone-violet', 'bg-tone-teal-soft text-tone-teal', 'bg-tone-orange-soft text-tone-orange', 'bg-success-soft text-success', 'bg-tone-pink-soft text-tone-pink']
+import { MODES_COURS, PAR_PAGE, type EcoleResumee, type ModeCours, type VueType } from '@/modules/ecole/etablissements/schoolListing'
 
 /** Ce qu'une page reçoit de la liste : le type, les écoles qui passent les filtres, l'adresse et ses choix. */
 export type ProprietesVue = {
@@ -32,6 +24,8 @@ export type ProprietesVue = {
   params: URLSearchParams
   /** Un choix de la colonne (dans l'adresse). */
   choisir: (cle: string, valeur: string) => void
+  /** Plusieurs choix cochés (les diplômes). */
+  cocher: (cle: string, valeurs: string[]) => void
   /** L'adresse d'une page du type avec un choix de plus (les autres filtres gardés). */
   lien: (vue: VueType | '', cle: string, valeur: string) => string
   /** Le texte cherché dans une école (nom, quartier, formations). */
@@ -83,6 +77,7 @@ export function VueFilieres({ type, sauf, q, params, choisir, lien }: Proprietes
   const { t } = useTranslation('schools')
   const u = useUnites(type)
   const centre = type === 'centres-linguistiques'
+  const iconeFiliere = useIconeFormation()
   const domaine = params.get('domaine') ?? ''
   const toutes = sauf('filiere').flatMap((e) => e.formations.map((f) => ({ f, e })))
   // Les domaines : le nombre de filières de chacun.
@@ -120,30 +115,28 @@ export function VueFilieres({ type, sauf, q, params, choisir, lien }: Proprietes
  * formations (celles du diplôme choisi). Un centre linguistique : ses
  * attestations.
  */
-export function VueDiplomes({ type, sauf, q, params, choisir, lien, allerPage }: ProprietesVue) {
+export function VueDiplomes({ type, sauf, q, params, cocher, lien, allerPage }: ProprietesVue) {
   const { t } = useTranslation('schools')
   const u = useUnites(type)
   const centre = type === 'centres-linguistiques'
-  const diplome = params.get('diplome') ?? ''
+  const iconeDiplome = useIconeDiplome(type)
+  const coches = params.getAll('diplome')
   const toutes = sauf('diplome').flatMap((e) => e.formations.map((f) => ({ f, e })))
   const diplomes = [...new Set(toutes.map((x) => x.f.diplome))]
     .map((d) => ({ valeur: d, libelle: d, nombre: toutes.filter((x) => x.f.diplome === d).length }))
     .sort((a, b) => b.nombre - a.nombre || a.libelle.localeCompare(b.libelle))
-  const formations = toutes.filter((x) => (!diplome || x.f.diplome === diplome) && (!q || `${x.f.nom} ${x.f.diplome} ${x.e.nom}`.toLowerCase().includes(q)))
+  const formations = toutes.filter((x) => (coches.length === 0 || coches.includes(x.f.diplome)) && (!q || `${x.f.nom} ${x.f.diplome} ${x.e.nom}`.toLowerCase().includes(q)))
   const { page, pages, elements } = pageDe(formations, Number(params.get('page') ?? 1), PAR_PAGE)
-  const colonne = <ColonneChoix titre={t(centre ? 'vues.colonnes.attestations' : 'vues.colonnes.niveaux')} icone={Award} tous={t(centre ? 'vues.tous.attestations' : 'vues.tous.diplomes')} valeur={diplome} total={toutes.length} groupes={[{ options: diplomes }]} onChange={(v) => choisir('diplome', v)} />
+  const montres = diplomes.filter((d) => coches.length === 0 || coches.includes(d.valeur))
+  const colonne = <ColonneCases titre={t(centre ? 'vues.colonnes.attestations' : 'vues.colonnes.niveaux')} icone={Award} tous={t(centre ? 'vues.tous.attestations' : 'vues.tous.diplomes')} valeurs={coches} total={toutes.length} options={diplomes} onChange={(v) => cocher('diplome', v)} />
   return (
     <MiseEnPageVue colonne={colonne}>
-      {!diplome && (
-        <>
-          <TitreVue titre={t(centre ? 'vues.titres.attestations' : 'vues.titres.diplomes', { n: diplomes.length })} />
-          <GrilleVue>
-            {diplomes.map((d, i) => (
-              <CarteVue key={d.valeur} vers={lien('diplomes', 'diplome', d.valeur)} titre={d.libelle} sousTitre={u.formations(d.nombre)} icone={Award} pastille={PASTILLES[i % PASTILLES.length]} />
-            ))}
-          </GrilleVue>
-        </>
-      )}
+      <TitreVue titre={t(centre ? 'vues.titres.attestations' : 'vues.titres.diplomes', { n: montres.length })} />
+      <GrilleVue>
+        {montres.map((d) => (
+          <CarteVue key={d.valeur} vers={lien('diplomes', 'diplome', d.valeur)} titre={d.libelle} sousTitre={u.formations(d.nombre)} {...iconeDiplome(d.valeur)} />
+        ))}
+      </GrilleVue>
       <TitreVue titre={centre ? t('vues.titres.cours', { count: formations.length }) : t('vues.titres.formations', { count: formations.length })} />
       {formations.length === 0 ? (
         <Vide />
@@ -151,7 +144,7 @@ export function VueDiplomes({ type, sauf, q, params, choisir, lien, allerPage }:
         <>
           <ul className="flex flex-col gap-2.5 px-4 sm:px-0">
             {elements.map(({ f, e }) => (
-              <LigneFormation key={f.id} formation={f} ecole={e} libelleMode={t(`vues.modes.${CLE_MODE[f.mode as Mode] ?? 'jour'}`)} />
+              <LigneFormation key={f.id} formation={f} ecole={e} />
             ))}
           </ul>
           <PaginationListe page={page} pages={pages} total={formations.length} parPage={PAR_PAGE} unite={u.unite(formations.length)} onPage={allerPage} />
@@ -243,15 +236,17 @@ export function VueVilles({ type, ecoles, sauf, q, params, choisir, lien, texteE
  * mode de cours (de jour, du soir, jour et soir), à droite les formations,
  * une par ligne. Pas de frais (refusés).
  */
-export function VueCours({ type, ecoles, q, params, choisir, allerPage }: ProprietesVue) {
+export function VueCours({ type, ecoles, q, params, cocher, allerPage }: ProprietesVue) {
   const { t } = useTranslation('schools')
   const u = useUnites(type)
-  const mode = params.get('mode') ?? ''
+  const modes = params.getAll('mode')
   const toutes = ecoles.flatMap((e) => e.formations.map((f) => ({ f, e }))).filter((x) => !q || `${x.f.nom} ${x.f.filiere} ${x.e.nom}`.toLowerCase().includes(q))
-  const options = MODES.map((m) => ({ valeur: m, libelle: t(`vues.modes.${CLE_MODE[m]}`), nombre: toutes.filter((x) => x.f.mode === m).length })).filter((o) => o.nombre > 0)
-  const formations: { f: Formation; e: EcoleResumee }[] = toutes.filter((x) => !mode || x.f.mode === mode)
+  const options = (Object.keys(MODES_COURS) as ModeCours[])
+    .map((m) => ({ valeur: m, libelle: t(`vues.modes.${MODES_COURS[m].cle}`), nombre: toutes.filter((x) => x.f.mode === m).length, icone: MODES_COURS[m].icone, pastille: MODES_COURS[m].couleur }))
+    .filter((o) => o.nombre > 0)
+  const formations: { f: Formation; e: EcoleResumee }[] = toutes.filter((x) => modes.length === 0 || modes.includes(x.f.mode))
   const { page, pages, elements } = pageDe(formations, Number(params.get('page') ?? 1), PAR_PAGE)
-  const colonne = <ColonneChoix titre={t('vues.colonnes.modes')} icone={Clock} tous={t('vues.tous.modes')} valeur={mode} total={toutes.length} groupes={[{ options }]} onChange={(v) => choisir('mode', v)} />
+  const colonne = <ColonneCases titre={t('vues.colonnes.modes')} icone={Clock} tous={t('vues.tous.modes')} valeurs={modes} total={toutes.length} options={options} onChange={(v) => cocher('mode', v)} />
   return (
     <MiseEnPageVue colonne={colonne}>
       <TitreVue titre={type === 'centres-linguistiques' ? t('vues.titres.cours', { count: formations.length }) : t('vues.titres.formations', { count: formations.length })} />
@@ -261,7 +256,7 @@ export function VueCours({ type, ecoles, q, params, choisir, allerPage }: Propri
         <>
           <ul className="flex flex-col gap-2.5 px-4 sm:px-0">
             {elements.map(({ f, e }) => (
-              <LigneFormation key={f.id} formation={f} ecole={e} libelleMode={t(`vues.modes.${CLE_MODE[f.mode as Mode] ?? 'jour'}`)} />
+              <LigneFormation key={f.id} formation={f} ecole={e} />
             ))}
           </ul>
           <PaginationListe page={page} pages={pages} total={formations.length} parPage={PAR_PAGE} unite={u.unite(formations.length)} onPage={allerPage} />

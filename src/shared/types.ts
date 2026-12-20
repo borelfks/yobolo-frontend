@@ -457,7 +457,8 @@ export type TypeEcoleInfo = { id: TypeSlug; type: TypeEcole; count: number; fili
 /** Nombre affiché sur une tuile de l'annuaire École (`toutes`, `IPES`, `CFP`, `Auto-école`, `Autre`). */
 export type TuileAnnuaire = { id: string; count: number }
 export type Domaine = { id: string; typeSlug: TypeSlug; nom: string; count: number; ecoles: number; formations: number }
-export type DiplomeType = { id: string; typeSlug: TypeSlug; nom: string; count: number }
+/** Un diplôme d'un type d'école ; `icone` et `couleur` choisies par l'admin (sinon déduites du nom, `suggestionDiplome`). */
+export type DiplomeType = { id: string; typeSlug: TypeSlug; nom: string; count: number; icone?: CleIconeFormation; couleur?: CleCouleurIcone }
 export type Region = { id: string; nom: string; chef: string; image: string }
 export type Ville = { id: string; nom: string; region: string; image: string }
 export type Quartier = { id: string; nom: string }
@@ -995,7 +996,15 @@ export type PieceEtablissement = { id: string; etablissementId: string; cle?: 'n
 export type NatureAccord = 'creation' | 'ouverture'
 /** Un élément de la nomenclature des formations : secteur › domaine › filière › spécialité › option. */
 export type NiveauNomenclature = 'secteur' | 'domaine' | 'filiere' | 'specialite' | 'option'
-export type ElementNomenclature = { id: string; niveau: NiveauNomenclature; nom: string; parentId?: string }
+/** L'icône d'un élément de la nomenclature, choisie par l'admin (liste : `ICONES_FORMATIONS`, `shared/utils/iconesFormations.ts`). */
+export type CleIconeFormation =
+  | 'gestion' | 'comptabilite' | 'commerce' | 'economie' | 'rh' | 'droit' | 'communication' | 'informatique' | 'reseaux' | 'bureautique'
+  | 'sante' | 'biologie' | 'chimie' | 'hotellerie' | 'btp' | 'electricite' | 'mecanique' | 'thermique' | 'petrole' | 'genie'
+  | 'agriculture' | 'environnement' | 'eau' | 'arts' | 'beaute' | 'sport' | 'education' | 'soutien' | 'langues' | 'diplome' | 'distinction' | 'certificat' | 'general'
+/** La couleur de la pastille d'une icône, choisie par l'admin (`COULEURS_ICONES`). */
+export type CleCouleurIcone = 'bleu' | 'violet' | 'turquoise' | 'orange' | 'vert' | 'rose' | 'ambre' | 'gris'
+/** `icone`, `couleur` : celles que l'équipe YIBOLO a choisies ; sinon le site les déduit du nom (`suggestionFormation`). */
+export type ElementNomenclature = { id: string; niveau: NiveauNomenclature; nom: string; parentId?: string; icone?: CleIconeFormation; couleur?: CleCouleurIcone }
 
 export type AccordEtablissement = {
   id: string

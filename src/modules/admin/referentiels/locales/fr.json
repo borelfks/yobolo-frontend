@@ -312,7 +312,8 @@
       "lieuAjoute": "Lieu ajouté",
       "lieuRenomme": "Lieu renommé",
       "lieuDesactive": "Lieu désactivé",
-      "lieuReactive": "Lieu réactivé"
+      "lieuReactive": "Lieu réactivé",
+      "iconeChangee": "Icône changée"
     },
     "objet": "« {{nom}} » · {{liste}}",
     "objetRenomme": "« {{ancien}} » → « {{nom}} » · {{liste}}"
@@ -411,5 +412,59 @@
       "titre": "Types de contrat d’un emploi",
       "sous": "Le contrat d’une offre « Emploi » (CDI par défaut)."
     }
+  },
+  "apparence": {
+    "icone": "Icône",
+    "couleur": "Couleur",
+    "apercu": "Aperçu sur le site",
+    "sansNom": "Nom de l’élément",
+    "icones": {
+      "gestion": "Gestion",
+      "comptabilite": "Comptabilité, finance",
+      "commerce": "Commerce, vente",
+      "economie": "Économie",
+      "rh": "Ressources humaines",
+      "droit": "Droit",
+      "communication": "Communication",
+      "informatique": "Informatique",
+      "reseaux": "Réseaux, télécoms",
+      "bureautique": "Bureautique",
+      "sante": "Santé",
+      "biologie": "Biologie",
+      "chimie": "Chimie",
+      "hotellerie": "Hôtellerie, tourisme",
+      "btp": "Bâtiment, travaux publics",
+      "electricite": "Électricité, énergie",
+      "mecanique": "Mécanique",
+      "thermique": "Thermique",
+      "petrole": "Pétrole, géologie",
+      "genie": "Génie, industrie",
+      "agriculture": "Agriculture",
+      "environnement": "Environnement",
+      "eau": "Eau",
+      "arts": "Arts, culture",
+      "beaute": "Beauté",
+      "sport": "Sport",
+      "education": "Éducation",
+      "soutien": "Soutien scolaire",
+      "langues": "Langues",
+      "general": "Général",
+      "diplome": "Diplôme",
+      "distinction": "Distinction",
+      "certificat": "Certificat"
+    },
+    "couleurs": {
+      "bleu": "Bleu",
+      "violet": "Violet",
+      "turquoise": "Turquoise",
+      "orange": "Orange",
+      "vert": "Vert",
+      "rose": "Rose",
+      "ambre": "Ambre",
+      "gris": "Gris"
+    },
+    "aideFiliere": "Elle s’affiche à côté de la filière sur le site (filtres, page « Filières »). Proposée d’après le nom ; choisissez-en une autre si besoin.",
+    "aideDiplome": "Elle s’affiche sur la carte du diplôme (page « Diplômes » des écoles). Proposée d’après le nom ; choisissez-en une autre si besoin.",
+    "change": "L’icône de « {{nom}} » est changée."
   }
 }

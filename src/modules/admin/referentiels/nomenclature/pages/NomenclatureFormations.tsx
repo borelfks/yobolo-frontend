@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { EnteteReferentiels } from '@/modules/admin/referentiels/components/EnteteReferentiels'
-import { niveauEnfant, useActionsNomenclature, useNomenclatureAdmin, type Noeud } from '@/modules/admin/referentiels/nomenclature/hooks/useNomenclatureAdmin'
+import { niveauEnfant, NIVEAUX_AVEC_ICONE, useActionsNomenclature, useNomenclatureAdmin, type Noeud } from '@/modules/admin/referentiels/nomenclature/hooks/useNomenclatureAdmin'
 import { CarteSection, Grille, TuileChiffre } from '@/shared/blocs/Cartes'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Fenetre } from '@/shared/blocs/Fenetre'
@@ -16,6 +16,8 @@ import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { NiveauNomenclature } from '@/shared/types'
+import { apparenceIcone, suggestionFormation, type IconeFormation } from '@/shared/utils/iconesFormations'
+import { ChoixApparence, type Apparence } from '@/modules/admin/referentiels/components/ChoixApparence'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 
@@ -51,6 +53,7 @@ export function NomenclatureFormations() {
 function Nomenclature() {
   const { t } = useTranslation('admin-referentiels', { keyPrefix: 'nomenclature' })
   const { t: tl } = useTranslation('admin-referentiels', { keyPrefix: 'listes' })
+  const { t: ta } = useTranslation('admin-referentiels', { keyPrefix: 'apparence' })
   const { noeud: cleNoeud } = useSearch({ strict: false }) as { noeud?: string }
   const n = useNomenclatureAdmin()
   const actions = useActionsNomenclature()
@@ -59,27 +62,37 @@ function Nomenclature() {
   const [fenetre, setFenetre] = useState<FenetreOuverte>(null)
   const [nom, setNom] = useState('')
   const [erreur, setErreur] = useState('')
+  // L'icône choisie dans la fenêtre ; tant que l'admin n'en a pas choisi, celle que le nom suggère.
+  const [apparence, setApparence] = useState<Apparence | null>(null)
 
   const enfants = (courant ? courant.enfants : n.secteurs).map((id) => n.noeud(id)!).filter(Boolean)
   const niveauDesEnfants = niveauEnfant(courant?.niveau)
   const affiches = enfants.filter((e) => puce === 'tous' || (puce === 'avec' ? e.formations > 0 : !e.actif))
   const chemin = courant ? [...courant.chemin, courant.id] : []
 
+  const niveauFenetre = fenetre?.type === 'ajouter' ? fenetre.niveau : fenetre?.noeud.niveau
+  const avecIcone = !!niveauFenetre && NIVEAUX_AVEC_ICONE.includes(niveauFenetre)
+  const apparenceAffichee = apparence ?? suggestionFormation(nom)
+  /** L'icône d'un élément dans la liste : la sienne, sinon celle que son nom suggère (comme sur le site). */
+  const iconeDe = (x: Noeud): IconeFormation => (x.icone ? apparenceIcone(x.icone, x.couleur) : apparenceIcone(suggestionFormation(x.nom).icone))
+
   const ouvrir = (f: FenetreOuverte) => {
     setFenetre(f)
     setNom(f?.type === 'renommer' ? f.noeud.nom : '')
+    setApparence(f?.type === 'renommer' && f.noeud.icone ? { icone: f.noeud.icone, couleur: f.noeud.couleur ?? suggestionFormation(f.noeud.nom).couleur } : null)
     setErreur('')
   }
   const valider = async () => {
     if (!fenetre) return
     const texte = nom.trim()
     if (!texte) return setErreur(fenetre.type === 'ajouter' ? tl('erreurs.nom') : tl('erreurs.nouveauNom'))
+    const choisie = avecIcone ? (apparence ?? suggestionFormation(texte)) : undefined
     try {
       if (fenetre.type === 'ajouter') {
-        await actions.ajouter(fenetre.niveau, texte, fenetre.parentId)
+        await actions.ajouter(fenetre.niveau, texte, fenetre.parentId, choisie)
         toast.success(tl('toasts.ajoute', { nom: texte }))
       } else {
-        await actions.renommer(fenetre.noeud, texte)
+        await actions.renommer(fenetre.noeud, texte, choisie)
         toast.success(tl('toasts.renomme', { ancien: fenetre.noeud.nom, nom: texte }))
       }
       setFenetre(null)
@@ -130,7 +143,11 @@ function Nomenclature() {
               search={lien(x.id)}
               aria-current={choisi ? 'page' : undefined}
               aria-expanded={x.enfants.length ? ouvert : undefined}
-              className={cn('flex min-h-[38px] items-center gap-1.5 rounded-md py-1.5 pr-3 text-foreground no-underline hover:bg-accent', RETRAITS[Math.min(profondeur, 5)], choisi && 'bg-primary-soft shadow-[inset_3px_0_0_var(--color-primary)] hover:bg-primary-soft')}
+              className={cn(
+                'flex min-h-[38px] items-center gap-1.5 rounded-md py-1.5 pr-3 text-foreground no-underline hover:bg-accent',
+                RETRAITS[Math.min(profondeur, 5)],
+                choisi && 'bg-primary-soft shadow-[inset_3px_0_0_var(--color-primary)] hover:bg-primary-soft',
+              )}
             >
               {x.enfants.length ? <Chevron className="size-4 flex-none text-muted-foreground" aria-hidden /> : <span className="size-4 flex-none" aria-hidden />}
               <span className={cn('min-w-0 flex-1 truncate text-sm', choisi || profondeur < 2 ? 'font-bold' : 'font-medium', !x.actif && 'text-subtle-foreground line-through')}>{x.nom}</span>
@@ -172,7 +189,9 @@ function Nomenclature() {
               </>
             )}
             <span className="text-meta text-muted-foreground">
-              {courant ? [...courant.chemin.map((id) => n.noeud(id)?.nom), t(`compte.${niveauDesEnfants ?? 'aucun'}`, { count: enfants.length })].filter(Boolean).join(' › ') : t('resume', { secteurs: n.nombre('secteur'), domaines: n.nombre('domaine'), filieres: n.nombre('filiere'), specialites: n.nombre('specialite'), options: n.nombre('option') })}
+              {courant
+                ? [...courant.chemin.map((id) => n.noeud(id)?.nom), t(`compte.${niveauDesEnfants ?? 'aucun'}`, { count: enfants.length })].filter(Boolean).join(' › ')
+                : t('resume', { secteurs: n.nombre('secteur'), domaines: n.nombre('domaine'), filieres: n.nombre('filiere'), specialites: n.nombre('specialite'), options: n.nombre('option') })}
             </span>
           </div>
           {courant && (
@@ -217,15 +236,20 @@ function Nomenclature() {
                 entete: tl('colonnes.nom'),
                 largeur: 'minmax(0, 2fr)',
                 cellule: (x) => (
-                  <span className="flex min-w-0 flex-col gap-0.5">
-                    <Link to="/admin/referentiels/{-$onglet}" params={{ onglet: 'formations' }} search={lien(x.id)} className={cn('text-ui font-bold', !x.actif && 'text-subtle-foreground line-through')}>
-                      {x.nom}
-                    </Link>
-                    <span className="text-meta text-muted-foreground">{x.formations ? t('formations', { count: x.formations }) : t('aucuneFormation')}</span>
+                  <span className="flex min-w-0 items-center gap-3">
+                    {NIVEAUX_AVEC_ICONE.includes(x.niveau) && <IconeElement x={x} iconeDe={iconeDe} />}
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <Link to="/admin/referentiels/{-$onglet}" params={{ onglet: 'formations' }} search={lien(x.id)} className={cn('text-ui font-bold', !x.actif && 'text-subtle-foreground line-through')}>
+                        {x.nom}
+                      </Link>
+                      <span className="text-meta text-muted-foreground">{x.formations ? t('formations', { count: x.formations }) : t('aucuneFormation')}</span>
+                    </span>
                   </span>
                 ),
               },
-              ...(niveauEnfant(niveauDesEnfants) ? [{ id: 'enfants', entete: t(`pluriels.${niveauEnfant(niveauDesEnfants)!}`), largeur: '0.9fr', cellule: (x: Noeud) => (x.enfants.length ? t(`compte.${niveauEnfant(niveauDesEnfants)!}`, { count: x.enfants.length }) : '—') }] : []),
+              ...(niveauEnfant(niveauDesEnfants)
+                ? [{ id: 'enfants', entete: t(`pluriels.${niveauEnfant(niveauDesEnfants)!}`), largeur: '0.9fr', cellule: (x: Noeud) => (x.enfants.length ? t(`compte.${niveauEnfant(niveauDesEnfants)!}`, { count: x.enfants.length }) : '—') }]
+                : []),
               { id: 'formations', entete: t('colonneFormations'), largeur: '0.7fr', cellule: (x) => num(x.formations) },
               { id: 'statut', entete: tl('colonnes.statut'), largeur: '0.7fr', cellule: (x) => <Badge variant={x.actif ? 'green' : 'gray'}>{x.actif ? tl('statut.actif') : tl('statut.desactive')}</Badge> },
             ]}
@@ -263,7 +287,18 @@ function Nomenclature() {
         <Champ id="nomenclature-nom" label={fenetre?.type === 'ajouter' ? tl('fenetreAjout.nom') : tl('fenetreRenommer.nom')} requis erreur={erreur} aide={fenetre?.type === 'ajouter' ? t('aideAjout') : tl('fenetreRenommer.texte')}>
           <Input id="nomenclature-nom" value={nom} onChange={(e) => setNom(e.target.value)} aria-invalid={!!erreur || undefined} />
         </Champ>
+        {avecIcone && <ChoixApparence valeur={apparenceAffichee} nom={nom.trim()} aide={ta('aideFiliere')} onChange={setApparence} />}
       </Fenetre>
     </div>
+  )
+}
+
+/** L'icône d'un élément dans la liste (domaine, filière) : dans sa pastille, telle que le site la montre. */
+function IconeElement({ x, iconeDe }: { x: Noeud; iconeDe: (x: Noeud) => IconeFormation }) {
+  const { icone: Icone, pastille } = iconeDe(x)
+  return (
+    <span className={cn('grid size-9 shrink-0 place-items-center rounded-md', pastille)}>
+      <Icone className="size-[18px]" aria-hidden />
+    </span>
   )
 }

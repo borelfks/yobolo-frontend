@@ -1,7 +1,7 @@
 import { data, newId, useCollection } from '@/data'
 import { useJournal } from '@/modules/admin/referentiels/hooks/useJournal'
 import { enSlug, journalFr, mettreAJour } from '@/modules/admin/referentiels/referentiels'
-import type { ElementNomenclature, NiveauNomenclature } from '@/shared/types'
+import type { CleCouleurIcone, CleIconeFormation, ElementNomenclature, NiveauNomenclature } from '@/shared/types'
 import { estActif, rangDe } from '@/shared/utils/referentiels'
 
 /** Les niveaux de la nomenclature, de haut en bas. */
@@ -56,19 +56,23 @@ export function useNomenclatureAdmin() {
   }
 }
 
-/** Ajouter, renommer, activer ou désactiver un élément de la nomenclature ; chaque action va au journal de l'équipe. */
+/** Les niveaux qui ont une icône : elle s'affiche sur le site à côté de la filière (filtres, page « Filières ») et de son domaine. */
+export const NIVEAUX_AVEC_ICONE: NiveauNomenclature[] = ['domaine', 'filiere']
+
+/** Ajouter, renommer (et changer l'icône), activer ou désactiver un élément de la nomenclature ; chaque action va au journal de l'équipe. */
 export function useActionsNomenclature() {
   const noter = useJournal()
   const fr = journalFr()
   const objet = (nom: string) => fr('journal.objet', { nom, liste: fr('onglets.formations') })
   return {
-    async ajouter(niveau: NiveauNomenclature, nom: string, parentId?: string) {
-      await data.create('nomenclatureFormations', { id: newId(enSlug(nom) || niveau), niveau, nom, parentId })
+    async ajouter(niveau: NiveauNomenclature, nom: string, parentId?: string, apparence?: { icone: CleIconeFormation; couleur: CleCouleurIcone }) {
+      await data.create('nomenclatureFormations', { id: newId(enSlug(nom) || niveau), niveau, nom, parentId, ...apparence })
       await noter('elementAjoute', objet(nom), 'green')
     },
-    async renommer(n: Noeud, nom: string) {
-      await mettreAJour('nomenclatureFormations', n.id, { nom })
-      await noter('elementRenomme', fr('journal.objetRenomme', { ancien: n.nom, nom, liste: fr('onglets.formations') }), 'blue')
+    async renommer(n: Noeud, nom: string, apparence?: { icone: CleIconeFormation; couleur: CleCouleurIcone }) {
+      await mettreAJour('nomenclatureFormations', n.id, { nom, ...apparence })
+      if (nom !== n.nom) await noter('elementRenomme', fr('journal.objetRenomme', { ancien: n.nom, nom, liste: fr('onglets.formations') }), 'blue')
+      if (apparence && (apparence.icone !== n.icone || apparence.couleur !== n.couleur)) await noter('iconeChangee', objet(nom), 'blue')
     },
     async basculer(n: Noeud) {
       await mettreAJour('nomenclatureFormations', n.id, { actif: !n.actif })

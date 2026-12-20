@@ -3,14 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { ArrowRight, Building2, CalendarDays, ChevronDown, ChevronRight, GraduationCap, MapPin, type LucideIcon } from 'lucide-react'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
+import { Checkbox } from '@/shared/shadcn/checkbox'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import type { Formation } from '@/shared/types'
 import { CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
-import { ChampFiltre, type GroupeFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
-import type { EcoleResumee } from '@/modules/ecole/etablissements/schoolListing'
+import { ChampFiltre, type GroupeFiltre, type OptionFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
+import { modeCours, type EcoleResumee } from '@/modules/ecole/etablissements/schoolListing'
 
 /**
  * Une page d'un type d'école (filières, diplômes, régions, villes, cours ;
@@ -111,6 +112,51 @@ export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total
   )
 }
 
+/**
+ * La colonne de choix à cocher (« Niveau de diplôme », maquette, image
+ * « Diplômes des IPES », « Mode de cours ») : « Tous » puis une case par choix
+ * (et son icône s'il en a une), avec son nombre ;
+ * plusieurs choix possibles. Sur téléphone : un champ de filtre (un choix).
+ */
+export function ColonneCases({ titre, icone: Icone, tous, valeurs, options, total, onChange }: { titre: string; icone: LucideIcon; tous: string; valeurs: string[]; options: OptionFiltre[]; total: number; onChange: (v: string[]) => void }) {
+  const ligne = (actif: boolean) => cn('flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors motion-reduce:transition-none', actif ? 'bg-primary-soft font-bold text-primary' : 'text-foreground hover:bg-accent')
+  return (
+    <>
+      <div className="px-4 lg:hidden">
+        <ChampFiltre icone={Icone} libelle={titre} tous={tous} valeur={valeurs[0] ?? ''} resume={valeurs.length > 1 ? valeurs.join(', ') : undefined} groupes={[{ options }]} onChange={(v) => onChange(v ? [v] : [])} />
+      </div>
+      <aside aria-label={titre} className="hidden rounded-lg border border-border bg-card p-3 lg:sticky lg:top-24 lg:block">
+        <h2 className="flex items-center gap-2 px-1.5 pb-2.5 text-ui font-extrabold text-foreground">
+          <Icone className="size-5 text-primary" aria-hidden />
+          {titre}
+        </h2>
+        <ul className="flex flex-col gap-0.5">
+          <li>
+            <label className={ligne(valeurs.length === 0)}>
+              <Checkbox checked={valeurs.length === 0} onCheckedChange={() => onChange([])} />
+              <span className="flex-1">{tous}</span>
+              <span className="text-meta font-normal text-muted-foreground">{num(total)}</span>
+            </label>
+          </li>
+          {options.map((o) => {
+            const coche = valeurs.includes(o.valeur)
+            return (
+              <li key={o.valeur}>
+                <label className={ligne(coche)}>
+                  <Checkbox checked={coche} onCheckedChange={(c) => onChange(c ? [...valeurs, o.valeur] : valeurs.filter((v) => v !== o.valeur))} />
+                  {o.icone && <o.icone className={cn('size-[18px] shrink-0', o.pastille)} aria-hidden />}
+                  <span className="min-w-0 flex-1 truncate">{o.libelle}</span>
+                  <span className="text-meta font-normal text-muted-foreground">{num(o.nombre ?? 0)}</span>
+                </label>
+              </li>
+            )
+          })}
+        </ul>
+      </aside>
+    </>
+  )
+}
+
 /** Le titre d'une page et ce qui l'accompagne à droite (le tri, un lien). */
 export function TitreVue({ titre, children }: { titre: string; children?: ReactNode }) {
   return (
@@ -179,8 +225,9 @@ export function CarteVue({ vers, titre, sousTitre, icone: Icone, pastille, image
  * sa photo, son nom, l'établissement et son lieu, le mode de cours, le
  * diplôme, la durée, « Voir les détails » et le cœur. Pas de frais (refusés).
  */
-export function LigneFormation({ formation: f, ecole: e, libelleMode }: { formation: Formation; ecole: EcoleResumee; libelleMode: string }) {
+export function LigneFormation({ formation: f, ecole: e }: { formation: Formation; ecole: EcoleResumee }) {
   const { t } = useTranslation('schools')
+  const mode = modeCours(f.mode)
   return (
     <li className="flex gap-3 rounded-lg border border-border bg-card p-3 max-sm:flex-col sm:items-center sm:gap-4">
       <img src={f.image || e.image} alt="" className="h-[120px] w-full shrink-0 rounded-md bg-border object-cover sm:h-[92px] sm:w-[150px]" />
@@ -202,7 +249,10 @@ export function LigneFormation({ formation: f, ecole: e, libelleMode }: { format
         </span>
         <span className="flex flex-wrap items-center gap-2 pt-1">
           <Badge variant="blue">{f.diplome}</Badge>
-          <Badge variant="violet">{libelleMode}</Badge>
+          <Badge variant={mode.badge}>
+            <mode.icone aria-hidden />
+            {t(`vues.modes.${mode.cle}`)}
+          </Badge>
           {f.dureeMois > 0 && (
             <span className="flex items-center gap-1.5 text-meta text-muted-foreground">
               <CalendarDays className="size-4" aria-hidden />

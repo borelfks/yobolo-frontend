@@ -7,16 +7,19 @@ import { ChampFenetre, FenetreSaisie } from '@/modules/admin/referentiels/compon
 import { sansAccent, type OngletListe } from '@/modules/admin/referentiels/referentiels'
 import { CODES_PERMIS, type ElementReferentiel } from '@/modules/admin/referentiels/listes/hooks/useReferentiel'
 import { Conseil } from '@/shared/blocs/Formulaire'
+import { ChoixApparence, type Apparence } from '@/modules/admin/referentiels/components/ChoixApparence'
+import { suggestionDiplome } from '@/shared/utils/iconesFormations'
 
 const TYPES: TypeSlug[] = ['ipes', 'cfp', 'centres-linguistiques', 'autres']
 
-export type ValeursElement = { nom: string; types: TypeSlug[]; code?: PermisCode }
+export type ValeursElement = { nom: string; types: TypeSlug[]; code?: PermisCode; apparence?: Apparence }
 
 /**
  * La fenêtre « Ajouter » ou « Renommer » d'un élément de liste (le canevas ne
  * la dessine pas : même forme que « Renommer un lieu »). Domaines de formation
  * et diplômes : à quels types d'établissement les proposer. Permis : la
- * catégorie (A à E) encore libre.
+ * catégorie (A à E) encore libre. Diplômes : leur icône et sa couleur (montrées sur
+ * la page « Diplômes » des écoles).
  */
 export function FenetreElement({
   onglet,
@@ -39,6 +42,9 @@ export function FenetreElement({
   const [code, setCode] = useState<PermisCode | undefined>(libres[0])
   const [erreur, setErreur] = useState('')
   const [enCours, setEnCours] = useState(false)
+  // L'icône et la couleur d'un diplôme ; tant que l'admin n'en a pas choisi, celles que le nom suggère.
+  const [apparence, setApparence] = useState<Apparence | null>(element?.icone ? { icone: element.icone, couleur: element.couleur ?? suggestionDiplome(element.nom).couleur } : null)
+  const avecApparence = onglet === 'diplomes'
   const ajout = !element
   const avecTypes = ajout && onglet === 'diplomes'
   const avecCode = ajout && onglet === 'permis'
@@ -51,7 +57,7 @@ export function FenetreElement({
     if (avecCode && !code) return setErreur(t('listes.erreurs.categorie'))
     setEnCours(true)
     try {
-      await onValider({ nom: propre, types, code })
+      await onValider({ nom: propre, types, code, apparence: avecApparence ? (apparence ?? suggestionDiplome(propre)) : undefined })
     } finally {
       setEnCours(false)
     }
@@ -117,6 +123,7 @@ export function FenetreElement({
           </ToggleGroup>
         </div>
       )}
+      {avecApparence && <ChoixApparence valeur={apparence ?? suggestionDiplome(nom)} nom={nom.trim()} aide={t('apparence.aideDiplome')} onChange={setApparence} />}
       <p className="text-sm text-foreground-soft">{t(ajout ? 'listes.fenetreAjout.aide' : 'listes.fenetreRenommer.texte')}</p>
     </FenetreSaisie>
   )
