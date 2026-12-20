@@ -30,6 +30,7 @@ import {
   type FiltreEtablissement,
   type VueType,
 } from '@/modules/ecole/etablissements/schoolListing'
+import { iconeFiliere } from '@/modules/ecole/etablissements/schoolIcones'
 import { isTypeSlug } from '@/modules/ecole/etablissements/schoolTypes'
 import type { TypeSlug } from '@/shared/types'
 
@@ -114,10 +115,12 @@ function ListeType({ type, vue }: { type: TypeSlug; vue: VueType | '' }) {
 
   const centre = type === 'centres-linguistiques'
   const libelleOption = (f: FiltreEtablissement, v: string) => (f === 'cours' ? t(`liste.cours.${v as 'jour' | 'soir'}`) : v)
+  // Le domaine de chaque filière (pour son icône quand son nom ne suffit pas).
+  const domaineDe = new Map(tous.flatMap((e) => e.formations.map((f) => [f.filiere, f.domaine ?? ''] as const)))
   const options = (f: FiltreEtablissement) =>
     optionsDuFiltre(tous, f, valeursEtablissement, (e) => passe(e, f))
       .filter((o) => o.nombre > 0 || selection[f].includes(o.valeur))
-      .map((o) => ({ ...o, libelle: libelleOption(f, o.valeur) }))
+      .map((o) => ({ ...o, libelle: libelleOption(f, o.valeur), ...(f === 'filiere' ? iconeFiliere(o.valeur, domaineDe.get(o.valeur)) : {}) }))
       .sort((a, b) => (f === 'cours' ? a.valeur.localeCompare(b.valeur) : f === 'region' ? a.libelle.localeCompare(b.libelle) : b.nombre - a.nombre || a.libelle.localeCompare(b.libelle)))
   // Un centre linguistique : « Langue » et « Attestation » à la place de « Filière » et « Niveau / Diplôme ».
   const icones = {

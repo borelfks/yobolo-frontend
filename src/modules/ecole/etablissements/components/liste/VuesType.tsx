@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { Award, BookOpen, Building2, Clock, Layers, MapPin } from 'lucide-react'
+import { Award, Building2, Clock, Layers, MapPin } from 'lucide-react'
 import { useRegions, useVilles } from '@/data/hooks'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { pageDe } from '@/shared/utils/pages'
 import type { Formation, TypeSlug } from '@/shared/types'
+import { iconeFiliere } from '@/modules/ecole/etablissements/schoolIcones'
 import { PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { CarteVue, ColonneChoix, GrilleVue, LigneFormation, MiseEnPageVue, TitreVue } from '@/modules/ecole/etablissements/components/liste/Vues'
 import { GrilleVignettes, VignetteEcole } from '@/modules/ecole/etablissements/components/Vignette'
@@ -86,13 +87,13 @@ export function VueFilieres({ type, sauf, q, params, choisir, lien }: Proprietes
   const toutes = sauf('filiere').flatMap((e) => e.formations.map((f) => ({ f, e })))
   // Les domaines : le nombre de filières de chacun.
   const domaines = [...new Set(toutes.map((x) => x.f.domaine ?? '').filter(Boolean))]
-    .map((d) => ({ valeur: d, libelle: d, nombre: new Set(toutes.filter((x) => x.f.domaine === d).map((x) => x.f.filiere)).size }))
+    .map((d) => ({ valeur: d, libelle: d, nombre: new Set(toutes.filter((x) => x.f.domaine === d).map((x) => x.f.filiere)).size, ...iconeFiliere(d) }))
     .sort((a, b) => b.nombre - a.nombre || a.libelle.localeCompare(b.libelle))
   const retenues = toutes.filter((x) => x.f.filiere && (!domaine || x.f.domaine === domaine) && (!q || `${x.f.filiere} ${x.f.domaine ?? ''}`.toLowerCase().includes(q)))
   const filieres = [...new Set(retenues.map((x) => x.f.filiere))]
     .map((nom) => {
       const siennes = retenues.filter((x) => x.f.filiere === nom)
-      return { nom, ecoles: new Set(siennes.map((x) => x.e.id)).size, formations: siennes.length }
+      return { nom, ecoles: new Set(siennes.map((x) => x.e.id)).size, formations: siennes.length, ...iconeFiliere(nom, siennes[0]?.f.domaine) }
     })
     .sort((a, b) => b.formations - a.formations || a.nom.localeCompare(b.nom))
   const total = new Set(toutes.map((x) => x.f.filiere).filter(Boolean)).size
@@ -104,8 +105,8 @@ export function VueFilieres({ type, sauf, q, params, choisir, lien }: Proprietes
         <Vide />
       ) : (
         <GrilleVue>
-          {filieres.map((x, i) => (
-            <CarteVue key={x.nom} vers={lien('', 'filiere', x.nom)} titre={x.nom} sousTitre={`${u.ecoles(x.ecoles)} · ${u.formations(x.formations)}`} icone={centre ? BookOpen : Layers} pastille={PASTILLES[i % PASTILLES.length]} />
+          {filieres.map((x) => (
+            <CarteVue key={x.nom} vers={lien('', 'filiere', x.nom)} titre={x.nom} sousTitre={`${u.ecoles(x.ecoles)} · ${u.formations(x.formations)}`} icone={x.icone} pastille={x.pastille} />
           ))}
         </GrilleVue>
       )}

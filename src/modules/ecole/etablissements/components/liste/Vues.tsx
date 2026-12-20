@@ -72,7 +72,14 @@ export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total
                     {g.options.map((o) => (
                       <li key={o.valeur}>
                         <Button type="button" variant="ghost" aria-pressed={o.valeur === valeur} onClick={() => onChange(o.valeur)} className={ligne(o.valeur === valeur)}>
-                          <span className="truncate">{o.libelle}</span>
+                          <span className="flex min-w-0 items-center gap-2.5">
+                            {o.icone && (
+                              <span className={cn('grid size-7 shrink-0 place-items-center rounded-md', o.pastille)}>
+                                <o.icone className="size-4" aria-hidden />
+                              </span>
+                            )}
+                            <span className="truncate">{o.libelle}</span>
+                          </span>
                           <span className="text-meta text-muted-foreground">{num(o.nombre ?? 0)}</span>
                         </Button>
                       </li>
@@ -84,7 +91,14 @@ export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total
               g.options.map((o) => (
                 <li key={`${i}-${o.valeur}`}>
                   <Button type="button" variant="ghost" aria-pressed={o.valeur === valeur} onClick={() => onChange(o.valeur)} className={ligne(o.valeur === valeur)}>
-                    <span className="truncate">{o.libelle}</span>
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      {o.icone && (
+                        <span className={cn('grid size-7 shrink-0 place-items-center rounded-md', o.pastille)}>
+                          <o.icone className="size-4" aria-hidden />
+                        </span>
+                      )}
+                      <span className="truncate">{o.libelle}</span>
+                    </span>
                     <span className="text-meta text-muted-foreground">{num(o.nombre ?? 0)}</span>
                   </Button>
                 </li>

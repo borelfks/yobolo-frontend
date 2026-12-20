@@ -8,8 +8,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 
-/** Une option d'un filtre : sa valeur (dans l'adresse), son libellé et, s'il est connu, le nombre d'écoles. */
-export type OptionFiltre = { valeur: string; libelle: string; nombre?: number }
+/** Une option d'un filtre : sa valeur (dans l'adresse), son libellé, s'il est connu le nombre d'écoles, et son icône (une filière). */
+export type OptionFiltre = { valeur: string; libelle: string; nombre?: number; icone?: LucideIcon; pastille?: string }
 /** Un groupe d'options (« Régions », « Villes »…) ; sans titre pour une liste simple. */
 export type GroupeFiltre = { titre?: string; options: OptionFiltre[] }
 
@@ -82,7 +82,14 @@ export function ChampFiltre({
                   <CommandGroup key={g.titre ?? i} heading={g.titre}>
                     {g.options.map((o) => (
                       <CommandItem key={o.valeur} value={`${o.libelle} ${o.valeur}`} onSelect={() => choisir(o.valeur)} className={cn('justify-between gap-2', o.valeur === valeur && 'font-bold')}>
-                        <span className="truncate">{o.libelle}</span>
+                        <span className="flex min-w-0 items-center gap-2">
+                          {o.icone && (
+                            <span className={cn('grid size-7 shrink-0 place-items-center rounded-md', o.pastille)}>
+                              <o.icone className="size-4" aria-hidden />
+                            </span>
+                          )}
+                          <span className="truncate">{o.libelle}</span>
+                        </span>
                         <span className="flex items-center gap-2">
                           {o.nombre !== undefined && <span className="text-meta font-normal text-muted-foreground">{num(o.nombre)}</span>}
                           {o.valeur === valeur && <Check className="size-4 text-primary" aria-hidden />}
