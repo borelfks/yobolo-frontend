@@ -6,16 +6,15 @@ import { MessagePage } from '@/shared/blocs/Etats'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Badge } from '@/shared/shadcn/badge'
-import { Button } from '@/shared/shadcn/button'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
-import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import { FileText, GraduationCap, Image as ImageIcon, LayoutList, ShieldCheck, Star } from 'lucide-react'
-import { Ariane, BoutonFavori, NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
+import { num } from '@/shared/utils/format'
+import { Building2, FileText, GraduationCap, Image as ImageIcon, LayoutList, MapPin, ShieldCheck, Star } from 'lucide-react'
+import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { ContactEtablissement } from '@/modules/ecole/etablissements/components/fiche/AsideEtablissement'
 import { AvisEtablissement } from '@/modules/ecole/etablissements/components/fiche/AvisEtablissement'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
-import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { BandeauApercu, EnteteBandeau, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { ApercuEtablissement, FormationsEtablissement, GalerieEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
@@ -25,8 +24,10 @@ type Onglet = (typeof ONGLETS)[number]
 
 /**
  * Fiche d'un établissement (planches « Fiche IPC / CFP de Nkoabang / Centre
- * de Langues Global ») : un seul gabarit. En-tête (couverture, logo, nom,
- * badges, Contacter, favori, partager), 5 onglets avec leur icône dans
+ * de Langues Global ») : un seul gabarit. En-tête en bande bleu nuit comme la
+ * maquette (photo et logo, nom, badge, note, lieu, type, formations ; sans
+ * boutons : contact, favori et partage sont dans la carte de contact, sur tous
+ * les onglets), 5 onglets avec leur icône dans
  * l'adresse (Aperçu, Formations, Informations, Avis, Galerie). L'Aperçu prend
  * toute la largeur (maquette « Fiche IPC ») ; les autres onglets, la colonne
  * de contact à droite. Plus d'« Autres IPES » (demande du 2026-12-21).
@@ -75,36 +76,41 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
       {apercu && <BandeauApercu />}
       {/* Aperçu : le fil d'Ariane reste, sans liens vers les annuaires (l'école ne voit que ce qui est à elle). */}
       <Ariane items={[{ label: t('ui.ariane.ecole'), to: apercu ? undefined : ROUTES.schools }, { label: typeNom, to: apercu ? undefined : ROUTES.schoolType(slug) }, { label: e.sigle || e.nom }]} />
-      <EnteteFiche
-        couverture={e.couverture ?? e.photoFiche ?? e.image}
+      <EnteteBandeau
+        photo={e.photoFiche ?? e.image}
+        couverture={e.couverture ?? e.image}
         logo={e.logo ?? e.vignette}
         logoAlt={t('fiche.logoAlt', { nom: e.sigle || e.nom })}
         nom={e.nom}
-        sousTitre={`${typeNom} · ${e.ville}, ${e.quartier}`}
-        meta={
-          <>
-            {resume?.verifie && (
-              <Badge variant="green">
-                <ShieldCheck aria-hidden />
-                {t('ui.verifie')}
-              </Badge>
-            )}
-            {visible.avis && <NoteCourte note={e.note} nbAvis={e.avis} />}
-            <span className="text-muted-foreground">{estCentreLinguistique(e.type) ? t('vignette.cours', { count: formations.length }) : t('vignette.formations', { count: formations.length })}</span>
-          </>
-        }
-        actions={
-          apercu ? undefined : (
-            <>
-              {visible.contacts && (
-                <Button asChild>
-                  <Lien to={`${lien('informations')}#info-contact`}>{t('fiche.contacter')}</Lien>
-                </Button>
-              )}
-              <BoutonFavori id={e.id} kind="etablissement" />
-              <BoutonPartager titre={e.nom} />
-            </>
+        badges={
+          resume?.verifie && (
+            <Badge variant="green">
+              <ShieldCheck aria-hidden />
+              {t('ui.verifie')}
+            </Badge>
           )
+        }
+        infos={
+          <>
+            {visible.avis && (
+              <span className="flex items-center gap-1.5">
+                <Star className="size-4 shrink-0 fill-warning-bright text-warning-bright" aria-hidden />
+                {e.avis ? <b className="text-white">{t('fiche.entete.note', { note: num(e.note), count: e.avis })}</b> : t('fiche.entete.sansAvis')}
+              </span>
+            )}
+            <span className="flex items-center gap-1.5">
+              <MapPin className="size-4 shrink-0" aria-hidden />
+              {e.ville} – {e.quartier}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Building2 className="size-4 shrink-0" aria-hidden />
+              {typeNom}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <GraduationCap className="size-4 shrink-0" aria-hidden />
+              {estCentreLinguistique(e.type) ? t('vignette.cours', { count: formations.length }) : t('vignette.formations', { count: formations.length })}
+            </span>
+          </>
         }
         onglets={[
           { to: base, label: t('fiche.onglets.apercu'), fin: true, icone: LayoutList },
@@ -116,14 +122,9 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
         ]}
       />
       {onglet === '' ? (
-        <ApercuEtablissement
-          e={e}
-          formations={formations}
-          ongletFormations={lien('formations')}
-          contact={visible.contacts || !apercu ? <ContactEtablissement e={e} apercu={apercu} favori contacts={visible.contacts} /> : null}
-        />
+        <ApercuEtablissement e={e} formations={formations} ongletFormations={lien('formations')} contact={visible.contacts || !apercu ? <ContactEtablissement e={e} apercu={apercu} favori contacts={visible.contacts} /> : null} />
       ) : (
-        <GrilleFiche aside={visible.contacts ? <ContactEtablissement e={e} apercu={apercu} /> : null}>
+        <GrilleFiche aside={visible.contacts || !apercu ? <ContactEtablissement e={e} apercu={apercu} favori contacts={visible.contacts} /> : null}>
           {onglet === 'formations' && <FormationsEtablissement formations={formations} centre={estCentreLinguistique(e.type)} />}
           {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} />}
           {onglet === 'avis' && <AvisEtablissement e={e} />}

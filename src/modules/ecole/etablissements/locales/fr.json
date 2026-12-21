@@ -675,7 +675,6 @@
       "cours": "Cours ({{n}})"
     },
     "logoAlt": "Logo de {{nom}}",
-    "contacter": "Contacter",
     "cours": {
       "jourEtSoir": "Jour et soir",
       "jour": "Jour",
@@ -753,6 +752,11 @@
       "voir": "Voir le détail",
       "dateLimite": "Date limite : {{date}}",
       "fermer": "Fermer"
+    },
+    "entete": {
+      "note_one": "{{note}}/5 ({{count}} avis)",
+      "note_other": "{{note}}/5 ({{count}} avis)",
+      "sansAvis": "Pas encore d’avis"
     }
   },
   "formation": {

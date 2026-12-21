@@ -675,7 +675,6 @@
       "cours": "Courses ({{n}})"
     },
     "logoAlt": "{{nom}} logo",
-    "contacter": "Contact",
     "cours": {
       "jourEtSoir": "Day and evening",
       "jour": "Day",
@@ -753,6 +752,11 @@
       "voir": "See details",
       "dateLimite": "Deadline: {{date}}",
       "fermer": "Close"
+    },
+    "entete": {
+      "note_one": "{{note}}/5 ({{count}} review)",
+      "note_other": "{{note}}/5 ({{count}} reviews)",
+      "sansAvis": "No reviews yet"
     }
   },
   "formation": {

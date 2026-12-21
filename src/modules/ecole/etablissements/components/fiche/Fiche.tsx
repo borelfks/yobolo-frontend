@@ -25,7 +25,6 @@ export type OngletFiche = { to: string; label: string; fin?: boolean; icone?: Lu
  * les onglets (dans l'adresse), soulignés en bleu.
  */
 export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, actions, onglets = [], rond = false, civilite, entreprise = false }: { couverture?: string; logo?: string; logoAlt: string; nom: string; sousTitre: string; meta: ReactNode; actions?: ReactNode; /** Sans onglets (la page d'une entreprise) : pas de barre d'onglets. */ onglets?: OngletFiche[]; /** Une personne (consultant) : la photo ronde ; sans photo, sa silhouette selon sa civilité. */ rond?: boolean; civilite?: string; /** Une entreprise : sans logo, le pictogramme d'une entreprise. */ entreprise?: boolean }) {
-  const { t } = useTranslation('schools')
   return (
     <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
       {/* Sans photo de couverture (un consultant) : une bande de couleur unie. */}
@@ -39,18 +38,60 @@ export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, a
         </div>
         {actions && <div className="flex flex-wrap gap-2 self-end">{actions}</div>}
       </div>
-      {onglets.length > 0 ? (
-        <nav aria-label={t('fiche.ongletsAria')} className="mt-3 flex gap-6 overflow-x-auto border-t border-border px-5 [scrollbar-width:none] sm:overflow-visible">
-          {onglets.map((o) => (
-            <LienActif key={o.to} to={o.to} end={o.fin} className={cn(tabTriggerClasses, o.icone && 'inline-flex items-center gap-2')}>
-              {o.icone && <o.icone className="size-[18px] shrink-0" aria-hidden />}
-              {o.label}
-            </LienActif>
-          ))}
-        </nav>
-      ) : (
-        <div aria-hidden className="h-5" />
-      )}
+      {onglets.length > 0 ? <OngletsFiche onglets={onglets} className="mt-3 border-t border-border" /> : <div aria-hidden className="h-5" />}
+    </section>
+  )
+}
+
+/** Les onglets d'une fiche (dans l'adresse), soulignés en bleu, avec leur icône s'ils en ont une. */
+function OngletsFiche({ onglets, className }: { onglets: OngletFiche[]; className?: string }) {
+  const { t } = useTranslation('schools')
+  return (
+    <nav aria-label={t('fiche.ongletsAria')} className={cn('flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] sm:overflow-visible', className)}>
+      {onglets.map((o) => (
+        <LienActif key={o.to} to={o.to} end={o.fin} className={cn(tabTriggerClasses, o.icone && 'inline-flex items-center gap-2')}>
+          {o.icone && <o.icone className="size-[18px] shrink-0" aria-hidden />}
+          {o.label}
+        </LienActif>
+      ))}
+    </nav>
+  )
+}
+
+/**
+ * L'en-tête d'un établissement comme sur la maquette (« Fiche IPC »,
+ * 2026-12-21) : une bande bleu nuit avec, à gauche, la photo de l'école et son
+ * logo dans le coin, le nom et ses badges, une ligne d'informations (note,
+ * lieu, type, formations), à droite sa photo de couverture en fondu derrière
+ * l'arc jaune ; puis les onglets. Pas de boutons : ils sont dans la carte de
+ * contact.
+ */
+export function EnteteBandeau({ photo, couverture, logo, logoAlt, nom, badges, infos, onglets }: { photo: string; couverture?: string; logo?: string; logoAlt: string; nom: string; badges?: ReactNode; infos: ReactNode; onglets: OngletFiche[] }) {
+  return (
+    <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
+      <div className="relative overflow-hidden bg-linear-[120deg] from-foreground to-primary-hover text-white">
+        {couverture && (
+          <>
+            {/* L'arc jaune de la maquette : la même forme que la photo, un peu plus large, derrière elle. */}
+            <span aria-hidden className="absolute inset-y-0 right-0 hidden w-[33%] bg-warning-bright [clip-path:ellipse(100%_150%_at_100%_50%)] lg:block" />
+            <img src={couverture} alt="" className="absolute inset-y-0 right-0 hidden h-full w-[31%] object-cover [clip-path:ellipse(100%_150%_at_100%_50%)] lg:block" />
+          </>
+        )}
+        <div className="relative flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5 lg:w-[64%]">
+          <div className="relative shrink-0">
+            <img src={photo} alt="" className="h-[140px] w-full rounded-lg bg-border object-cover sm:h-[118px] sm:w-[220px]" />
+            <LogoEcole src={logo} nom={nom} alt={logoAlt} genre="ecole" className="absolute bottom-2 left-2 size-12 rounded-md border-2 border-white text-sm shadow-thumb" />
+          </div>
+          <div className="flex min-w-0 flex-col gap-2.5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h1 className="text-titre-sm leading-tight font-extrabold tracking-[-0.01em] [overflow-wrap:anywhere] sm:text-titre-md">{nom}</h1>
+              {badges}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-footer-foreground">{infos}</div>
+          </div>
+        </div>
+      </div>
+      <OngletsFiche onglets={onglets} />
     </section>
   )
 }
