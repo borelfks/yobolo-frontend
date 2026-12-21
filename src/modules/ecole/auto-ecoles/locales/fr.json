@@ -204,9 +204,9 @@
       "invitation": "Soyez le premier à donner votre avis sur cette auto-école."
     },
     "fiche": {
-      "sousTitre": "Auto-école · {{lieu}}",
-      "depuis": "Depuis {{annee}}",
-      "contacter": "Contacter",
+      "note_one": "{{note}}/5 ({{count}} avis)",
+      "note_other": "{{note}}/5 ({{count}} avis)",
+      "sansAvis": "Pas encore d’avis",
       "logoAlt": "Logo de {{nom}}",
       "toutes": "Toutes",
       "tous": "Tous",

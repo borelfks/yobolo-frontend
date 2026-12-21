@@ -100,8 +100,8 @@ function OngletsFiche({ onglets, className }: { onglets: OngletFiche[]; classNam
 
 /**
  * L'en-tête d'un établissement comme sur la maquette (« Fiche IPC »,
- * 2026-12-21) : une bande bleu nuit avec, à gauche, la photo de l'école et son
- * logo qui en déborde (sans bord blanc), le nom (sans badge ni coche, 2026-12-21), une ligne
+ * 2026-12-21) : une bande bleu nuit avec, à gauche, la photo (la couverture de
+ * l'école, décision du 2026-12-21) et son logo qui en déborde (sans bord blanc), le nom (sans badge ni coche, 2026-12-21), une ligne
  * d'informations (note,
  * lieu, type, formations), à droite sa photo de couverture en fondu derrière
  * l'arc jaune ; puis les onglets. Pas de boutons : ils sont dans la carte de

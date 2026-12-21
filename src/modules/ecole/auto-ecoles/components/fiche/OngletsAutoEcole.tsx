@@ -11,8 +11,6 @@ import { fcfa } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import { TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
-import { CarteLieu } from '@/shared/blocs/CarteLieu'
 import { cn } from '@/shared/utils/cn'
 import { ListeCoches } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { parDate, permisDe, prixDe, sessionDays, sessionDuration, sessionHours, TYPES_FORMATION, type TypeFormation } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
@@ -46,8 +44,8 @@ function PucesPermis({ codes, valeur, onChange }: { codes: PermisCode[]; valeur:
 
 /* --- 1. Aperçu -------------------------------------------------------------- */
 
-/** Onglet « Aperçu » : sa présentation (avec sa photo ou vidéo de présentation), ses repères, ses permis, ses albums, puis son plan d'accès. */
-export function ApercuAutoEcole({ a, visible, apercu }: { a: AutoEcole; visible: VisibiliteFiche; apercu: boolean }) {
+/** Onglet « Aperçu » : sa présentation (avec sa photo ou vidéo de présentation), ses repères, ses permis, ses albums ; la carte du lieu est dans « Contact & accès ». */
+export function ApercuAutoEcole({ a }: { a: AutoEcole }) {
   const { t } = useTranslation('driving-schools')
   const codes = permisDe(a)
   const nbMedias = useMedias(a.id).length
@@ -59,7 +57,6 @@ export function ApercuAutoEcole({ a, visible, apercu }: { a: AutoEcole; visible:
     { k: t('profile.overview.facts.location'), v: `${a.ville} – ${a.quartier}` },
     ...(a.agreee ? [{ k: t('profile.overview.facts.status'), v: t('common.approved') }] : []),
   ]
-  const adresse = [a.adresse, a.lieuDit && !a.adresse?.includes(a.lieuDit) ? a.lieuDit : undefined, `${a.quartier}, ${a.ville}`].filter(Boolean).join(' — ')
   return (
     <>
       {/* Comme la fiche d'un établissement : la photo ou la vidéo (4:3) à gauche du texte, au-dessus sur téléphone. */}
@@ -117,14 +114,6 @@ export function ApercuAutoEcole({ a, visible, apercu }: { a: AutoEcole; visible:
             </Lien>
           }
         />
-      )}
-      {/* Le plan d'accès (point exact choisi dans son profil, sinon le quartier), si l'auto-école montre son adresse. */}
-      {visible.adresse && (
-        <Carte>
-          <TitreCarte>{t('profile.overview.mapTitle')}</TitreCarte>
-          <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{adresse}</p>
-          <CarteLieu quartier={a.quartier} ville={a.ville} position={a.position} lieu={`${a.sigle || a.nom}, ${a.quartier}, ${a.ville}`} lien={!apercu} />
-        </Carte>
       )}
     </>
   )

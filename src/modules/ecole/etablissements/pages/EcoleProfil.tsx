@@ -71,18 +71,17 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
   const formations = resume?.formations ?? []
   const typeNom = t(`ui.genresCourts.${slug}`)
   const lien = (o: Onglet) => ROUTES.school(slug, e.id, o || undefined)
-  // La couverture à droite, la photo de l'école à gauche : jamais deux fois la même image.
+  // La couverture (bannière de Profil › Médias), à gauche et à droite de l'en-tête (décision du 2026-12-21).
   const couverture = e.couverture ?? e.photoFiche ?? e.image
   // Une seule carte de contact (coordonnées, Appeler, WhatsApp, favori, Partager), sur tous les onglets.
   const contact = visible.contacts || !apercu ? <ContactEtablissement e={e} apercu={apercu} favori contacts={visible.contacts} /> : null
-  const photoGauche = [e.image, e.photoFiche, e.vignette].find((x) => x && x !== couverture) ?? e.image
   return (
     <>
       {apercu && <BandeauApercu />}
       {/* Aperçu : le fil d'Ariane reste, sans liens vers les annuaires (l'école ne voit que ce qui est à elle). */}
       <Ariane items={[{ label: t('ui.ariane.ecole'), to: apercu ? undefined : ROUTES.schools }, { label: typeNom, to: apercu ? undefined : ROUTES.schoolType(slug) }, { label: e.sigle || e.nom }]} />
       <EnteteBandeau
-        photo={photoGauche}
+        photo={couverture}
         couverture={couverture}
         logo={e.logo ?? e.vignette}
         logoAlt={t('fiche.logoAlt', { nom: e.sigle || e.nom })}

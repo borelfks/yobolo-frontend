@@ -10,7 +10,7 @@ import { BoutonFavori, Carte, TitreCarte } from '@/modules/ecole/etablissements/
 import { BoutonPartager } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 
 /** Une coordonnée de la carte de contact : son icône, puis le texte (qui passe à la ligne s'il est long). */
-function Coordonnee({ icone: Icone, children }: { icone: LucideIcon; children: ReactNode }) {
+export function Coordonnee({ icone: Icone, children }: { icone: LucideIcon; children: ReactNode }) {
   return (
     <p className="flex min-w-0 items-start gap-2.5 text-sm [overflow-wrap:anywhere] text-foreground-soft">
       <Icone className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />

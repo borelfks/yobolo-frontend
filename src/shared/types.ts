@@ -181,6 +181,7 @@ export type AutoEcole = {
   note: number
   avis: number
   formes: number
+  /** Sa couverture (sinon sa photo). */
   image: string
   permis: PermisCode[]
   creation: number

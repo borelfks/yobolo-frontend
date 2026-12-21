@@ -1,15 +1,13 @@
 import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Check } from 'lucide-react'
+import { CalendarDays, CarFront, Coins, Image as ImageIcon, LayoutList, MapPin, Star } from 'lucide-react'
 import { useAutoEcoles } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
-import { Badge } from '@/shared/shadcn/badge'
-import { Button } from '@/shared/shadcn/button'
-import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import { Ariane, BoutonFavori, NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
-import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { num } from '@/shared/utils/format'
+import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
+import { BandeauApercu, EnteteBandeau, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
@@ -20,10 +18,12 @@ import { ApercuAutoEcole, FormationsAutoEcole, PlanningAutoEcole, TarifsAutoEcol
 import { ONGLETS_AUTO_ECOLE, type OngletAutoEcole } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 
 /**
- * Fiche d'une auto-école (planches « Fiche auto-école ») : le gabarit des
- * fiches (couverture, logo, nom, Agréée, note, Contacter, favori, partager),
- * 6 onglets dans l'adresse (Aperçu, Formations & Permis, Tarifs, Planning,
- * Galerie, Avis), « Contact & accès » et « Pourquoi nous choisir ? » à droite.
+ * Fiche d'une auto-école (maquette, pages 35 et suivantes) : l'en-tête des
+ * fiches d'école en bande bleu nuit (sa couverture et son logo, le nom, la
+ * note et le lieu, la même couverture à droite ; sans boutons :
+ * favori et partage sont dans « Contact & accès »), 6 onglets avec leur icône
+ * dans l'adresse (Aperçu, Formations & Permis, Tarifs, Planning, Galerie,
+ * Avis), « Contact & accès » et « Pourquoi nous choisir ? » à droite.
  */
 export function AutoEcoleProfil() {
   const { id = '', tab = '' } = useParams({ strict: false })
@@ -63,44 +63,24 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
     <>
       {apercu && <BandeauApercu />}
       <Ariane items={[{ label: t('common.crumbs.school'), to: apercu ? undefined : ROUTES.schools }, { label: t('common.crumbs.drivingSchools'), to: apercu ? undefined : ROUTES.drivingSchools }, { label: a.nom }]} />
-      <EnteteFiche
+      <EnteteBandeau
+        // La couverture (bannière de Profil › Médias), à gauche et à droite, comme les autres écoles (décision du 2026-12-21).
+        photo={a.image}
         couverture={a.image}
         logo={a.logo}
         logoAlt={t('profile.fiche.logoAlt', { nom: a.sigle || a.nom })}
         nom={a.nom}
-        sousTitre={t('profile.fiche.sousTitre', { lieu: `${a.ville}, ${a.quartier} (${a.region})` })}
-        meta={
-          <>
-            {a.agreee && (
-              <Badge variant="green">
-                <Check aria-hidden />
-                {t('common.approved')}
-              </Badge>
-            )}
-            {visible.avis && <NoteCourte note={a.note} nbAvis={a.avis} />}
-            {a.creation > 0 && <span className="text-muted-foreground">{t('profile.fiche.depuis', { annee: a.creation })}</span>}
-          </>
-        }
-        actions={
-          apercu ? undefined : (
-            <>
-              {(visible.contacts || visible.adresse) && (
-                <Button asChild>
-                  <Lien to={`${lien(onglet)}#contact`}>{t('profile.fiche.contacter')}</Lien>
-                </Button>
-              )}
-              <BoutonFavori id={a.id} kind="auto-ecole" />
-              <BoutonPartager titre={a.nom} />
-            </>
-          )
-        }
+        infos={[
+          ...(visible.avis ? [{ cle: 'note', icone: Star, iconeClasse: 'fill-warning-bright text-warning-bright', fort: a.avis > 0, texte: a.avis ? t('profile.fiche.note', { note: num(a.note), count: a.avis }) : t('profile.fiche.sansAvis') }] : []),
+          { cle: 'lieu', icone: MapPin, texte: `${a.ville} – ${a.quartier}` },
+        ]}
         onglets={[
-          { to: base, label: t('profile.tabs.overview'), fin: true },
-          { to: lien('formations'), label: t('profile.tabs.trainings') },
-          { to: lien('tarifs'), label: t('profile.tabs.prices') },
-          { to: lien('planning'), label: t('profile.tabs.schedule') },
-          { to: lien('galerie'), label: t('profile.tabs.gallery') },
-          ...(visible.avis ? [{ to: lien('avis'), label: t('profile.tabs.reviews', { count: a.avis }) }] : []),
+          { to: base, label: t('profile.tabs.overview'), fin: true, icone: LayoutList },
+          { to: lien('formations'), label: t('profile.tabs.trainings'), icone: CarFront },
+          { to: lien('tarifs'), label: t('profile.tabs.prices'), icone: Coins },
+          { to: lien('planning'), label: t('profile.tabs.schedule'), icone: CalendarDays },
+          { to: lien('galerie'), label: t('profile.tabs.gallery'), icone: ImageIcon },
+          ...(visible.avis ? [{ to: lien('avis'), label: t('profile.tabs.reviews', { count: a.avis }), icone: Star }] : []),
         ]}
       />
       {onglet === 'galerie' ? (
@@ -116,7 +96,7 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
         />
       ) : (
         <GrilleFiche aside={cotes}>
-          {onglet === '' && <ApercuAutoEcole a={a} visible={visible} apercu={apercu} />}
+          {onglet === '' && <ApercuAutoEcole a={a} />}
           {onglet === 'formations' && <FormationsAutoEcole a={a} />}
           {onglet === 'tarifs' && <TarifsAutoEcole a={a} />}
           {onglet === 'planning' && <PlanningAutoEcole a={a} />}

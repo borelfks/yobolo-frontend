@@ -204,9 +204,9 @@
       "invitation": "Be the first to review this driving school."
     },
     "fiche": {
-      "sousTitre": "Driving school · {{lieu}}",
-      "depuis": "Since {{annee}}",
-      "contacter": "Contact",
+      "note_one": "{{note}}/5 ({{count}} review)",
+      "note_other": "{{note}}/5 ({{count}} reviews)",
+      "sansAvis": "No reviews yet",
       "logoAlt": "{{nom}} logo",
       "toutes": "All",
       "tous": "All",
