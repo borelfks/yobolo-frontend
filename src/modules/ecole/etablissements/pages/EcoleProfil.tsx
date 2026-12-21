@@ -70,38 +70,26 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
   const formations = resume?.formations ?? []
   const typeNom = t(`ui.genresCourts.${slug}`)
   const lien = (o: Onglet) => ROUTES.school(slug, e.id, o || undefined)
+  // La couverture à droite, la photo de l'école à gauche : jamais deux fois la même image.
+  const couverture = e.couverture ?? e.photoFiche ?? e.image
+  const photoGauche = [e.image, e.photoFiche, e.vignette].find((x) => x && x !== couverture) ?? e.image
   return (
     <>
       {apercu && <BandeauApercu />}
       {/* Aperçu : le fil d'Ariane reste, sans liens vers les annuaires (l'école ne voit que ce qui est à elle). */}
       <Ariane items={[{ label: t('ui.ariane.ecole'), to: apercu ? undefined : ROUTES.schools }, { label: typeNom, to: apercu ? undefined : ROUTES.schoolType(slug) }, { label: e.sigle || e.nom }]} />
       <EnteteBandeau
-        couverture={e.couverture ?? e.photoFiche ?? e.image}
+        photo={photoGauche}
+        couverture={couverture}
         logo={e.logo ?? e.vignette}
         logoAlt={t('fiche.logoAlt', { nom: e.sigle || e.nom })}
         nom={e.nom}
-        infos={
-          <>
-            {visible.avis && (
-              <span className="flex items-center gap-1.5">
-                <Star className="size-4 shrink-0 fill-warning-bright text-warning-bright" aria-hidden />
-                {e.avis ? <b className="text-white">{t('fiche.entete.note', { note: num(e.note), count: e.avis })}</b> : t('fiche.entete.sansAvis')}
-              </span>
-            )}
-            <span className="flex items-center gap-1.5">
-              <MapPin className="size-4 shrink-0" aria-hidden />
-              {e.ville} – {e.quartier}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Building2 className="size-4 shrink-0" aria-hidden />
-              {typeNom}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <GraduationCap className="size-4 shrink-0" aria-hidden />
-              {estCentreLinguistique(e.type) ? t('vignette.cours', { count: formations.length }) : t('vignette.formations', { count: formations.length })}
-            </span>
-          </>
-        }
+        infos={[
+          ...(visible.avis ? [{ cle: 'note', icone: Star, iconeClasse: 'fill-warning-bright text-warning-bright', fort: e.avis > 0, texte: e.avis ? t('fiche.entete.note', { note: num(e.note), count: e.avis }) : t('fiche.entete.sansAvis') }] : []),
+          { cle: 'lieu', icone: MapPin, texte: `${e.ville} – ${e.quartier}` },
+          { cle: 'type', icone: Building2, texte: typeNom },
+          { cle: 'formations', icone: GraduationCap, texte: estCentreLinguistique(e.type) ? t('vignette.cours', { count: formations.length }) : t('vignette.formations', { count: formations.length }) },
+        ]}
         onglets={[
           { to: base, label: t('fiche.onglets.apercu'), fin: true, icone: LayoutList },
           // Un centre linguistique : ses formations sont des « Cours ».

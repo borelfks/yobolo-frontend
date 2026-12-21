@@ -24,14 +24,45 @@ export type OngletFiche = { to: string; label: string; fin?: boolean; icone?: Lu
  * logo qui la chevauche, nom, sous-titre, badges et chiffres, boutons, puis
  * les onglets (dans l'adresse), soulignés en bleu.
  */
-export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, actions, onglets = [], rond = false, civilite, entreprise = false }: { couverture?: string; logo?: string; logoAlt: string; nom: string; sousTitre: string; meta: ReactNode; actions?: ReactNode; /** Sans onglets (la page d'une entreprise) : pas de barre d'onglets. */ onglets?: OngletFiche[]; /** Une personne (consultant) : la photo ronde ; sans photo, sa silhouette selon sa civilité. */ rond?: boolean; civilite?: string; /** Une entreprise : sans logo, le pictogramme d'une entreprise. */ entreprise?: boolean }) {
+export function EnteteFiche({
+  couverture,
+  logo,
+  logoAlt,
+  nom,
+  sousTitre,
+  meta,
+  actions,
+  onglets = [],
+  rond = false,
+  civilite,
+  entreprise = false,
+}: {
+  couverture?: string
+  logo?: string
+  logoAlt: string
+  nom: string
+  sousTitre: string
+  meta: ReactNode
+  actions?: ReactNode
+  /** Sans onglets (la page d'une entreprise) : pas de barre d'onglets. */ onglets?: OngletFiche[]
+  /** Une personne (consultant) : la photo ronde ; sans photo, sa silhouette selon sa civilité. */ rond?: boolean
+  civilite?: string
+  /** Une entreprise : sans logo, le pictogramme d'une entreprise. */ entreprise?: boolean
+}) {
   return (
     <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
       {/* Sans photo de couverture (un consultant) : une bande de couleur unie. */}
       {couverture ? <img src={couverture} alt="" className="h-[130px] w-full bg-border object-cover sm:h-[200px]" /> : <div aria-hidden className="h-[96px] w-full bg-primary-tint sm:h-[140px]" />}
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3 px-5">
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-2">
-          <LogoEcole src={logo} nom={nom} alt={logoAlt} genre={rond ? 'personne' : entreprise ? 'entreprise' : 'ecole'} civilite={civilite} className={cn('-mt-10 size-20 rounded-lg border-[3px] border-card text-2xl shadow-raised sm:-mt-14 sm:size-[104px]', rond && 'rounded-full')} />
+          <LogoEcole
+            src={logo}
+            nom={nom}
+            alt={logoAlt}
+            genre={rond ? 'personne' : entreprise ? 'entreprise' : 'ecole'}
+            civilite={civilite}
+            className={cn('-mt-10 size-20 rounded-lg border-[3px] border-card text-2xl shadow-raised sm:-mt-14 sm:size-[104px]', rond && 'rounded-full')}
+          />
           <h1 className="text-titre-sm leading-[1.2] font-extrabold tracking-[-0.01em] text-foreground sm:text-titre-md">{nom}</h1>
           <p className="text-sm text-muted-foreground">{sousTitre}</p>
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-sm">{meta}</div>
@@ -60,19 +91,36 @@ function OngletsFiche({ onglets, className }: { onglets: OngletFiche[]; classNam
 
 /**
  * L'en-tête d'un établissement comme sur la maquette (« Fiche IPC »,
- * 2026-12-21) : une bande bleu nuit avec, à gauche, le logo de l'école en grand, le nom (sans badge ni coche, 2026-12-21), une ligne
+ * 2026-12-21) : une bande bleu nuit avec, à gauche, la photo de l'école et son
+ * logo qui en déborde (sans bord blanc), le nom (sans badge ni coche, 2026-12-21), une ligne
  * d'informations (note,
  * lieu, type, formations), à droite sa photo de couverture en fondu derrière
  * l'arc jaune ; puis les onglets. Pas de boutons : ils sont dans la carte de
  * contact.
  */
-export function EnteteBandeau({ couverture, logo, logoAlt, nom, infos, onglets }: { couverture?: string; logo?: string; logoAlt: string; nom: string; infos: ReactNode; onglets: OngletFiche[] }) {
+export function EnteteBandeau({
+  photo,
+  couverture,
+  logo,
+  logoAlt,
+  nom,
+  infos,
+  onglets,
+}: {
+  photo: string
+  couverture?: string
+  logo?: string
+  logoAlt: string
+  nom: string
+  /** La ligne d'informations (note, lieu, type, formations), chacune avec son icône. */ infos: { cle: string; icone: LucideIcon; texte: ReactNode; iconeClasse?: string; /** En gras et en blanc (la note, comme sur la maquette). */ fort?: boolean }[]
+  onglets: OngletFiche[]
+}) {
   return (
     <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
       <div className="relative overflow-hidden bg-linear-[120deg] from-foreground to-primary-hover text-white">
         {couverture && (
           // La couverture occupe le côté droit : sa photo entière, découpée en arc, un fin arc jaune devant elle et un voile bleu qui la fond dans la bande.
-          <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[40%] lg:block">
+          <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[34%] lg:block">
             <span className="absolute inset-0 bg-warning-bright [clip-path:ellipse(100%_135%_at_100%_50%)]" />
             <div className="absolute inset-y-0 right-0 left-2.5 overflow-hidden [clip-path:ellipse(100%_135%_at_100%_50%)]">
               <img src={couverture} alt="" className="size-full object-cover object-center" />
@@ -80,16 +128,26 @@ export function EnteteBandeau({ couverture, logo, logoAlt, nom, infos, onglets }
             </div>
           </div>
         )}
-        <div className="relative flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5 lg:w-[60%] lg:min-h-[170px]">
-          {/* Le logo en grand, sur une carte blanche (comme une photo de profil) : la photo de l'école est la couverture, à droite. */}
-          <div className="grid size-[96px] shrink-0 place-items-center rounded-2xl bg-white p-1.5 shadow-raised ring-4 ring-white/15 sm:size-[124px]">
-            <LogoEcole src={logo} nom={nom} alt={logoAlt} genre="ecole" className="size-full rounded-xl text-2xl" />
+        <div className="relative flex flex-col gap-5 p-4 pb-5 sm:flex-row sm:items-center sm:gap-7 sm:p-6 lg:min-h-[190px] lg:w-[68%]">
+          {/* La photo de l'école, et son logo qui déborde du coin (comme une photo de profil sur une couverture), sans bord blanc. */}
+          <div className="relative mb-4 ml-4 shrink-0">
+            <img src={photo} alt="" className="h-[150px] w-full rounded-2xl bg-border object-cover shadow-dialog sm:h-[130px] sm:w-[220px]" />
+            <LogoEcole src={logo} nom={nom} alt={logoAlt} genre="ecole" className="absolute -bottom-4 -left-4 size-[72px] rounded-2xl text-base shadow-dialog sm:size-[80px]" />
           </div>
-          <div className="flex min-w-0 flex-col gap-2.5">
-            <h1 className="text-titre-sm leading-tight font-extrabold tracking-[-0.01em] [overflow-wrap:anywhere] sm:text-titre-md">
-              {nom}
-            </h1>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-footer-foreground">{infos}</div>
+          <div className="flex min-w-0 flex-col gap-3">
+            <h1 className="text-titre-sm leading-tight font-extrabold tracking-[-0.01em] [overflow-wrap:anywhere] sm:text-titre-md">{nom}</h1>
+            {/* Du texte simple, séparé par de petits traits verticaux (maquette « Fiche IPC ») : pas de pastilles. */}
+            {/* Chaque information porte son trait à gauche ; la liste est décalée d'autant et coupée : le trait du début de chaque ligne ne se voit pas. */}
+            <div className="overflow-hidden">
+              <ul className="-ml-[15px] flex flex-wrap items-center gap-y-1.5">
+                {infos.map(({ cle, icone: Icone, texte, iconeClasse, fort }) => (
+                  <li key={cle} className="flex items-center gap-1.5 border-l border-white/30 px-3.5 text-sm text-footer-foreground">
+                    <Icone className={cn('size-4 shrink-0', iconeClasse)} aria-hidden />
+                    {fort ? <b className="text-white">{texte}</b> : texte}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -230,8 +288,7 @@ export function BandeauApercu({ retour = ROUTES.pro.root }: { /** Où mène « R
   const admin = account?.role === 'administrateur'
   return (
     <Encadre ton="info" icone={Eye} className="rounded-md max-sm:mx-4">
-      {t(admin ? 'fiche.apercuPublic.texteAdmin' : 'fiche.apercuPublic.texte')}{' '}
-      {/* L'équipe revient à la fiche de l'administration d'où elle a ouvert l'aperçu. */}
+      {t(admin ? 'fiche.apercuPublic.texteAdmin' : 'fiche.apercuPublic.texte')} {/* L'équipe revient à la fiche de l'administration d'où elle a ouvert l'aperçu. */}
       <Lien to={admin ? loadSession('retour-admin', ROUTES.admin) : retour} className="font-bold whitespace-nowrap text-primary">
         {t(admin ? 'fiche.apercuPublic.retourAdmin' : 'fiche.apercuPublic.retour')}
       </Lien>
