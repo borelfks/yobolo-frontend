@@ -291,7 +291,19 @@ const distinctes = (xs: (string | undefined)[]) => [...new Set(xs.map((x) => x?.
  * sans contenu ne s'affiche pas. `apercu` (sa propre page) : sans « Voir sur la
  * carte » ni « Télécharger ».
  */
-export function InformationsEtablissement({ e, formations, apercu = false, visible = { contacts: true, adresse: true, avis: true } }: { e: Etablissement; formations: Formation[]; apercu?: boolean; visible?: VisibiliteFiche }) {
+export function InformationsEtablissement({
+  e,
+  formations,
+  apercu = false,
+  visible = { contacts: true, adresse: true, avis: true },
+  contact,
+}: {
+  e: Etablissement
+  formations: Formation[]
+  apercu?: boolean
+  visible?: VisibiliteFiche
+  /** La carte de contact, sous le sommaire (maquette). */ contact?: ReactNode
+}) {
   const { t } = useTranslation('schools')
   const cours = useCoursDe()
   const agree = useAccords(e.id).length > 0
@@ -333,40 +345,32 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
       </div>
     )
   return (
-    <Carte className="gap-0 p-0 sm:flex-row sm:items-stretch">
-      <nav aria-label={t('fiche.infos.sommaire')} className="flex gap-2 overflow-x-auto px-4 pt-3.5 pb-1 [scrollbar-width:none] sm:sticky sm:top-0 sm:flex-[0_0_230px] sm:flex-col sm:gap-0 sm:self-start sm:overflow-visible sm:border-r sm:border-border sm:px-0 sm:py-3">
-        {sections.map((s) => (
-          <Button
-            key={s}
-            variant="ghost"
-            aria-current={section === s ? 'true' : undefined}
-            onClick={() => aller(s)}
-            className={cn(
-              'flex-none font-semibold',
-              // Téléphone : une puce ; ordinateur : une ligne du sommaire, filet bleu quand elle est choisie.
-              'h-8 rounded-full border-border-strong px-3.5 text-meta text-foreground-soft aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-white max-sm:border',
-              'sm:h-auto sm:w-full sm:justify-start sm:rounded-none sm:border-0 sm:border-l-[3px] sm:border-transparent sm:px-3 sm:py-2.5 sm:text-left sm:text-sm sm:whitespace-normal sm:hover:bg-muted sm:aria-[current=true]:border-primary sm:aria-[current=true]:bg-primary-soft sm:aria-[current=true]:text-primary-strong',
-            )}
-          >
-            {t(`ecoleProfil.informations.sections.${s}`)}
-          </Button>
-        ))}
-      </nav>
-      <div className="flex min-w-0 flex-1 flex-col gap-7 p-5">
+    <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[230px_minmax(0,1fr)_300px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-4">
+      <Carte as="div" className="p-0 lg:col-start-1 lg:row-start-1">
+        <nav aria-label={t('fiche.infos.sommaire')} className="flex gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0">
+          {sections.map((s) => (
+            <Button
+              key={s}
+              variant="ghost"
+              aria-current={section === s ? 'true' : undefined}
+              onClick={() => aller(s)}
+              className={cn(
+                'flex-none font-semibold',
+                // Téléphone : une puce ; ordinateur : une ligne du sommaire, filet bleu quand elle est choisie.
+                'h-8 rounded-full border-border-strong px-3.5 text-meta text-foreground-soft aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-white max-lg:border',
+                'lg:h-auto lg:w-full lg:justify-start lg:rounded-none lg:border-0 lg:border-l-[3px] lg:border-transparent lg:px-3 lg:py-2.5 lg:text-left lg:text-sm lg:whitespace-normal lg:hover:bg-muted lg:aria-[current=true]:border-primary lg:aria-[current=true]:bg-primary-soft lg:aria-[current=true]:text-primary-strong',
+              )}
+            >
+              {t(`ecoleProfil.informations.sections.${s}`)}
+            </Button>
+          ))}
+        </nav>
+      </Carte>
+      <Carte className="min-w-0 gap-7 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         {rubrique(
           'presentation',
-          <>
-            {/* La présentation saisie par l'école (Profil › Informations générales), comme sur l'Aperçu. */}
-            <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.description}</p>
-            <TitreCarte niveau={3}>{t('ecoleProfil.informations.general')}</TitreCarte>
-            <dl>
-              {agree && <LigneInfo cle={t('ecoleProfil.informations.statut')} valeur={t('ecoleProfil.informations.statutValue')} />}
-              {e.anneeCreation && <LigneInfo cle={t('ecoleProfil.informations.creation')} valeur={e.anneeCreation} />}
-              {diplomes && <LigneInfo cle={t('ecoleProfil.informations.diplomes')} valeur={diplomes} />}
-              {formations.length > 0 && <LigneInfo cle={t('ecoleProfil.informations.cours')} valeur={cours(formations)} />}
-              {estCentreLinguistique(e.type) ? <LigneInfo cle={t('ecoleProfil.informations.coursLangue')} valeur={t('vignette.cours', { count: formations.length })} /> : <LigneInfo cle={t('ecoleProfil.informations.formations')} valeur={t('vignette.formations', { count: formations.length })} />}
-            </dl>
-          </>,
+          // La présentation saisie par l'école (Profil › Informations générales), comme sur l'Aperçu.
+          <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.description}</p>,
         )}
         {rubrique(
           'admission',
@@ -395,35 +399,58 @@ export function InformationsEtablissement({ e, formations, apercu = false, visib
             {rentree && <LigneInfo cle={r('rentree')} valeur={formaterDate(rentree, 'longueSimple')} />}
           </dl>,
         )}
-        {rubrique(
-          'contact',
-          <>
-            <dl>
-              {/* Contacts et adresse : seulement si l'établissement les montre (Paramètres › Préférences). */}
-              {visible.contacts && <LigneInfo cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
-              {visible.contacts && !!e.autresTelephones?.length && <LigneInfo cle={r('telephone2')} valeur={e.autresTelephones.join(' · ')} />}
-              {visible.contacts && <LigneInfo cle={r('email')} valeur={e.email} />}
-              {e.siteWeb && (
-                <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
-                  <dt className="text-muted-foreground">{r('site')}</dt>
-                  <dd className="min-w-0 text-right font-bold [overflow-wrap:anywhere]">
-                    <a href={lienSiteWeb(e.siteWeb)} target="_blank" rel="noreferrer" className="text-primary no-underline hover:underline">
-                      {e.siteWeb}
-                    </a>
-                  </dd>
-                </div>
-              )}
-              {visible.adresse && <LigneInfo cle={r('adresse')} valeur={[e.adresse, e.lieuDit && !e.adresse?.includes(e.lieuDit) ? e.lieuDit : undefined, `${e.quartier}, ${e.ville}`].filter(Boolean).join(' — ')} />}
-            </dl>
-            {/* La carte de l'adresse ; « Ouvrir dans Google Maps » sauf dans l'aperçu de sa propre page. */}
-            {visible.adresse && <CarteLieu quartier={e.quartier} ville={e.ville} position={e.position} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} />}
-          </>,
-        )}
         {rubrique('actualites', <ActualitesPubliees id={e.id} />)}
         {rubrique('documents', <DocumentsPublies id={e.id} apercu={apercu} />)}
         {rubrique('faq', <FaqPubliee id={e.id} />)}
+      </Carte>
+      {/* À droite, comme la maquette : « Informations générales » puis « Contact & localisation ». */}
+      <div className="flex min-w-0 flex-col gap-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:gap-4">
+        <Carte>
+          <TitreCarte>{t('ecoleProfil.informations.general')}</TitreCarte>
+          <dl>
+            {agree && <LigneInfo cle={t('ecoleProfil.informations.statut')} valeur={t('ecoleProfil.informations.statutValue')} />}
+            {e.anneeCreation && <LigneInfo cle={t('ecoleProfil.informations.creation')} valeur={e.anneeCreation} />}
+            {diplomes && <LigneInfo cle={t('ecoleProfil.informations.diplomes')} valeur={diplomes} />}
+            {formations.length > 0 && <LigneInfo cle={t('ecoleProfil.informations.cours')} valeur={cours(formations)} />}
+            {estCentreLinguistique(e.type) ? (
+              <LigneInfo cle={t('ecoleProfil.informations.coursLangue')} valeur={t('vignette.cours', { count: formations.length })} />
+            ) : (
+              <LigneInfo cle={t('ecoleProfil.informations.formations')} valeur={t('vignette.formations', { count: formations.length })} />
+            )}
+          </dl>
+        </Carte>
+        {aContact && (
+          <Carte>
+            {rubrique(
+              'contact',
+              <>
+                <dl>
+                  {/* Contacts et adresse : seulement si l'établissement les montre (Paramètres › Préférences). */}
+                  {visible.contacts && <LigneInfo cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
+                  {visible.contacts && !!e.autresTelephones?.length && <LigneInfo cle={r('telephone2')} valeur={e.autresTelephones.join(' · ')} />}
+                  {visible.contacts && <LigneInfo cle={r('email')} valeur={e.email} />}
+                  {e.siteWeb && (
+                    <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
+                      <dt className="text-muted-foreground">{r('site')}</dt>
+                      <dd className="min-w-0 text-right font-bold [overflow-wrap:anywhere]">
+                        <a href={lienSiteWeb(e.siteWeb)} target="_blank" rel="noreferrer" className="text-primary no-underline hover:underline">
+                          {e.siteWeb}
+                        </a>
+                      </dd>
+                    </div>
+                  )}
+                  {visible.adresse && <LigneInfo cle={r('adresse')} valeur={[e.adresse, e.lieuDit && !e.adresse?.includes(e.lieuDit) ? e.lieuDit : undefined, `${e.quartier}, ${e.ville}`].filter(Boolean).join(' — ')} />}
+                </dl>
+                {/* La carte de l'adresse ; « Ouvrir dans Google Maps » sauf dans l'aperçu de sa propre page. */}
+                {visible.adresse && <CarteLieu quartier={e.quartier} ville={e.ville} position={e.position} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} />}
+              </>,
+            )}
+          </Carte>
+        )}
       </div>
-    </Carte>
+      {/* Sous le sommaire : la carte de contact (Appeler, WhatsApp, favoris, Partager). */}
+      {contact && <div className="flex min-w-0 flex-col gap-2 lg:col-start-1 lg:row-start-2">{contact}</div>}
+    </div>
   )
 }
 
@@ -504,7 +531,23 @@ function FaqPubliee({ id }: { id: string }) {
 /* --- 5. Galerie ------------------------------------------------------------- */
 
 /** Onglet « Galerie » : un album par titre (Profil › Médias), dans l'ordre de la liste des titres ; un album s'ouvre dans la visionneuse. */
-export function GalerieEtablissement({ e, pour = 'etablissement', titre, intro, vide, lien, max }: { e: Pick<Etablissement, 'id' | 'nom'>; pour?: 'etablissement' | 'auto-ecole'; titre?: string; intro?: string | null; vide?: string; lien?: ReactNode; max?: number }) {
+export function GalerieEtablissement({
+  e,
+  pour = 'etablissement',
+  titre,
+  intro,
+  vide,
+  lien,
+  max,
+}: {
+  e: Pick<Etablissement, 'id' | 'nom'>
+  pour?: 'etablissement' | 'auto-ecole'
+  titre?: string
+  intro?: string | null
+  vide?: string
+  lien?: ReactNode
+  max?: number
+}) {
   const { t } = useTranslation('schools')
   const albums = useAlbums(e.id, pour)
   const [ouvert, setOuvert] = useState<string | null>(null)

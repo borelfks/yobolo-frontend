@@ -119,10 +119,12 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
         // Les avis sur toute la largeur, comme la maquette ; la carte de contact y est masquée pour le moment (2026-12-21) :
         // <GrilleFiche aside={contact}>
         <AvisEtablissement e={e} />
+      ) : onglet === 'informations' ? (
+        // Trois colonnes, comme la maquette : sommaire et contact, rubriques, informations générales et localisation.
+        <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} contact={contact} />
       ) : (
         <GrilleFiche aside={contact}>
-          {onglet === 'formations' && <FormationsEtablissement formations={formations} centre={estCentreLinguistique(e.type)} />}
-          {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} />}
+          <FormationsEtablissement formations={formations} centre={estCentreLinguistique(e.type)} />
         </GrilleFiche>
       )}
     </>

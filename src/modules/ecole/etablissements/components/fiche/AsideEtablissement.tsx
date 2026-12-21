@@ -43,7 +43,7 @@ export function ContactEtablissement({ e, apercu = false, favori = false, contac
           )}
           {!apercu && (
             // WhatsApp seulement si l'école a coché que son numéro principal l'est aussi.
-            <div className={cn('mt-1 grid gap-2', e.whatsapp !== false && 'grid-cols-2')}>
+            <div className={cn('mt-1 grid gap-2', e.whatsapp !== false && '@[16rem]:grid-cols-2')}>
               <Button asChild className="px-3">
                 <a href={lienTelephone(e.telephone)}>
                   <Phone aria-hidden />
