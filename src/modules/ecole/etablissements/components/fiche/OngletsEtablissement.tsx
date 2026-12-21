@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from 'react'
+import { createElement, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Award, Building2, CircleCheck, Download, GraduationCap, Info, Languages, Layers, MapPin, Moon, Search, Sun, X, type LucideIcon } from 'lucide-react'
+import { Award, Building2, CalendarDays, CircleCheck, CircleHelp, Download, FileText, Globe, GraduationCap, Info, Languages, Layers, Mail, MapPin, Moon, Newspaper, Phone, Search, Sun, X, type LucideIcon } from 'lucide-react'
 import { useAccords, useActualites, useDocuments, useFaq, useFichiers } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
@@ -31,11 +31,14 @@ import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVi
 import { parseISO, startOfDay } from 'date-fns'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
 
-/** Une ligne « libellé … valeur » des rubriques (gris à gauche, en gras à droite). */
-export function LigneInfo({ cle, valeur }: { cle: string; valeur: string }) {
+/** Une ligne « libellé … valeur » des rubriques (gris à gauche, en gras à droite) ; `icone` devant le libellé (onglet Informations, maquette). */
+export function LigneInfo({ cle, valeur, icone: Icone }: { cle: string; valeur: string; icone?: LucideIcon }) {
   return (
     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
-      <dt className="text-muted-foreground">{cle}</dt>
+      <dt className="flex items-center gap-2 text-muted-foreground">
+        {Icone && <Icone className="size-4 shrink-0 text-primary" aria-hidden />}
+        {cle}
+      </dt>
       <dd className="min-w-0 text-right font-bold [overflow-wrap:anywhere] text-foreground">{valeur}</dd>
     </div>
   )
@@ -280,6 +283,9 @@ export function FormationsEtablissement({ formations, centre = false }: { format
 
 type Section = 'presentation' | 'admission' | 'calendrier' | 'contact' | 'actualites' | 'documents' | 'faq'
 
+/** L'icône de chaque rubrique de l'onglet Informations (sommaire et titres des cartes, maquette). */
+const ICONES_SECTION: Record<Section, LucideIcon> = { presentation: Info, admission: GraduationCap, calendrier: CalendarDays, contact: MapPin, actualites: Newspaper, documents: FileText, faq: CircleHelp }
+
 /** Les valeurs distinctes d'une liste, sans les vides. */
 const distinctes = (xs: (string | undefined)[]) => [...new Set(xs.map((x) => x?.trim()).filter((x): x is string => !!x))]
 
@@ -340,7 +346,10 @@ export function InformationsEtablissement({
   const rubrique = (s: Section, contenu: ReactNode) =>
     sections.includes(s) && (
       <div id={`info-${s}`} className="flex scroll-mt-4 flex-col gap-2.5">
-        <TitreCarte>{titre(s)}</TitreCarte>
+        <TitreCarte className="flex items-center gap-2">
+          {createElement(ICONES_SECTION[s], { className: 'size-5 shrink-0 text-primary', 'aria-hidden': true })}
+          {titre(s)}
+        </TitreCarte>
         {contenu}
       </div>
     )
@@ -361,6 +370,7 @@ export function InformationsEtablissement({
                 'lg:h-auto lg:w-full lg:justify-start lg:rounded-none lg:border-0 lg:border-l-[3px] lg:border-transparent lg:px-3 lg:py-2.5 lg:text-left lg:text-sm lg:whitespace-normal lg:hover:bg-muted lg:aria-[current=true]:border-primary lg:aria-[current=true]:bg-primary-soft lg:aria-[current=true]:text-primary-strong',
               )}
             >
+              {createElement(ICONES_SECTION[s], { className: 'size-4 shrink-0', 'aria-hidden': true })}
               {t(`ecoleProfil.informations.sections.${s}`)}
             </Button>
           ))}
@@ -406,16 +416,19 @@ export function InformationsEtablissement({
       {/* À droite, comme la maquette : « Informations générales » puis « Contact & localisation ». */}
       <div className="flex min-w-0 flex-col gap-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:gap-4">
         <Carte>
-          <TitreCarte>{t('ecoleProfil.informations.general')}</TitreCarte>
+          <TitreCarte className="flex items-center gap-2">
+            <Building2 className="size-5 shrink-0 text-primary" aria-hidden />
+            {t('ecoleProfil.informations.general')}
+          </TitreCarte>
           <dl>
-            {agree && <LigneInfo cle={t('ecoleProfil.informations.statut')} valeur={t('ecoleProfil.informations.statutValue')} />}
-            {e.anneeCreation && <LigneInfo cle={t('ecoleProfil.informations.creation')} valeur={e.anneeCreation} />}
-            {diplomes && <LigneInfo cle={t('ecoleProfil.informations.diplomes')} valeur={diplomes} />}
-            {formations.length > 0 && <LigneInfo cle={t('ecoleProfil.informations.cours')} valeur={cours(formations)} />}
+            {agree && <LigneInfo icone={Award} cle={t('ecoleProfil.informations.statut')} valeur={t('ecoleProfil.informations.statutValue')} />}
+            {e.anneeCreation && <LigneInfo icone={CalendarDays} cle={t('ecoleProfil.informations.creation')} valeur={e.anneeCreation} />}
+            {diplomes && <LigneInfo icone={Layers} cle={t('ecoleProfil.informations.diplomes')} valeur={diplomes} />}
+            {formations.length > 0 && <LigneInfo icone={Sun} cle={t('ecoleProfil.informations.cours')} valeur={cours(formations)} />}
             {estCentreLinguistique(e.type) ? (
-              <LigneInfo cle={t('ecoleProfil.informations.coursLangue')} valeur={t('vignette.cours', { count: formations.length })} />
+              <LigneInfo icone={Languages} cle={t('ecoleProfil.informations.coursLangue')} valeur={t('vignette.cours', { count: formations.length })} />
             ) : (
-              <LigneInfo cle={t('ecoleProfil.informations.formations')} valeur={t('vignette.formations', { count: formations.length })} />
+              <LigneInfo icone={GraduationCap} cle={t('ecoleProfil.informations.formations')} valeur={t('vignette.formations', { count: formations.length })} />
             )}
           </dl>
         </Carte>
@@ -426,12 +439,15 @@ export function InformationsEtablissement({
               <>
                 <dl>
                   {/* Contacts et adresse : seulement si l'établissement les montre (Paramètres › Préférences). */}
-                  {visible.contacts && <LigneInfo cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
-                  {visible.contacts && !!e.autresTelephones?.length && <LigneInfo cle={r('telephone2')} valeur={e.autresTelephones.join(' · ')} />}
-                  {visible.contacts && <LigneInfo cle={r('email')} valeur={e.email} />}
+                  {visible.contacts && <LigneInfo icone={Phone} cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
+                  {visible.contacts && !!e.autresTelephones?.length && <LigneInfo icone={Phone} cle={r('telephone2')} valeur={e.autresTelephones.join(' · ')} />}
+                  {visible.contacts && <LigneInfo icone={Mail} cle={r('email')} valeur={e.email} />}
                   {e.siteWeb && (
                     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
-                      <dt className="text-muted-foreground">{r('site')}</dt>
+                      <dt className="flex items-center gap-2 text-muted-foreground">
+                        <Globe className="size-4 shrink-0 text-primary" aria-hidden />
+                        {r('site')}
+                      </dt>
                       <dd className="min-w-0 text-right font-bold [overflow-wrap:anywhere]">
                         <a href={lienSiteWeb(e.siteWeb)} target="_blank" rel="noreferrer" className="text-primary no-underline hover:underline">
                           {e.siteWeb}
@@ -439,7 +455,7 @@ export function InformationsEtablissement({
                       </dd>
                     </div>
                   )}
-                  {visible.adresse && <LigneInfo cle={r('adresse')} valeur={[e.adresse, e.lieuDit && !e.adresse?.includes(e.lieuDit) ? e.lieuDit : undefined, `${e.quartier}, ${e.ville}`].filter(Boolean).join(' — ')} />}
+                  {visible.adresse && <LigneInfo icone={MapPin} cle={r('adresse')} valeur={[e.adresse, e.lieuDit && !e.adresse?.includes(e.lieuDit) ? e.lieuDit : undefined, `${e.quartier}, ${e.ville}`].filter(Boolean).join(' — ')} />}
                 </dl>
                 {/* La carte de l'adresse ; « Ouvrir dans Google Maps » sauf dans l'aperçu de sa propre page. */}
                 {visible.adresse && <CarteLieu quartier={e.quartier} ville={e.ville} position={e.position} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} />}

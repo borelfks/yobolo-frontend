@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Globe, Mail, MessageCircle, Phone, type LucideIcon } from 'lucide-react'
+import { Globe, Mail, MessageCircle, Phone, PhoneCall, type LucideIcon } from 'lucide-react'
 import { Button } from '@/shared/shadcn/button'
 import type { Etablissement } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
@@ -31,7 +31,10 @@ export function ContactEtablissement({ e, apercu = false, favori = false, contac
     <Carte className="@container min-w-0 gap-2.5 p-4">
       {contacts && (
         <>
-          <TitreCarte className="text-base">{t('fiche.aside.contacter')}</TitreCarte>
+          <TitreCarte className="flex items-center gap-2 text-base">
+            <PhoneCall className="size-5 shrink-0 text-primary" aria-hidden />
+            {t('fiche.aside.contacter')}
+          </TitreCarte>
           <Coordonnee icone={Phone}>{[e.telephone, ...(e.autresTelephones ?? [])].join(' · ')}</Coordonnee>
           <Coordonnee icone={Mail}>{e.email}</Coordonnee>
           {e.siteWeb && (
