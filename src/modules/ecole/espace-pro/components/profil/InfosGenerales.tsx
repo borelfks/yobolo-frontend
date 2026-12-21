@@ -74,7 +74,7 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
             </Champ>
           </>
         )}
-        <Champ id={`${id}-atout1`} label={t('atouts.titre')} facultatif aide={t('atouts.aide')}>
+        <Champ id={`${id}-atout1`} label={t('atouts.titre')} facultatif aide={autoEcole ? t('atouts.aideAutoEcole') : t('atouts.aide')}>
           <ListeLibre
             id={`${id}-atout1`}
             valeurs={atouts}

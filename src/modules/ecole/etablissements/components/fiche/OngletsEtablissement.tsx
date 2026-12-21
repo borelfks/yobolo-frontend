@@ -14,7 +14,7 @@ import { lienSiteWeb } from '@/shared/utils/liens'
 import { Lien } from '@/shared/ui/Lien'
 import { iconePointCle } from '@/shared/utils/pointsCles'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
-import type { Actualite as ActualiteType, Etablissement, Formation } from '@/shared/types'
+import type { Actualite as ActualiteType, Etablissement, Formation, PointCle } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { telecharger } from '@/shared/utils/fichiers'
 import { mesurer } from '@/shared/utils/mesures'
@@ -46,7 +46,22 @@ export function LigneInfo({ cle, valeur, icone: Icone }: { cle: string; valeur: 
   )
 }
 
-/** Les points forts d'une école, une coche verte devant chacun (Aperçu, et « Nos atouts » de l'onglet Informations). */
+/** Les points clés d'une école en tuiles bleu pâle, chacun avec son icône, trois côte à côte (onglet Informations, maquette). */
+function TuilesPointsCles({ points }: { points: PointCle[] }) {
+  const { t } = useTranslation('schools')
+  return (
+    <ul aria-label={t('ecoleProfil.informations.pointsCles')} className="grid gap-2.5 sm:grid-cols-3">
+      {points.map((p, i) => (
+        <li key={`${i}-${p.texte}`} className="flex min-w-0 items-center gap-2.5 rounded-lg bg-primary-wash px-3 py-3">
+          {createElement(iconePointCle(p.icone), { className: 'size-6 shrink-0 text-primary', 'aria-hidden': true })}
+          <span className="min-w-0 text-meta font-bold break-words hyphens-auto text-foreground">{p.texte}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Une liste avec une coche verte devant chaque ligne : les points clés dans l'Aperçu (« avec les coches vertes toujours »), les points forts dans « Nos atouts ». */
 function ListeAtouts({ atouts }: { atouts: string[] }) {
   return (
     <ul className="grid gap-2">
@@ -105,9 +120,6 @@ function CarteActualite({ actualite, petite }: { actualite: ActualiteType; petit
   )
 }
 
-/** Le nombre de points forts montrés d'emblée dans la carte Présentation. */
-const ATOUTS_MONTRES = 6
-
 /* --- 1. Aperçu -------------------------------------------------------------- */
 
 /** Une ligne des informations clés (maquette « Fiche IPC ») : l'icône, « Formations : » en gras, la valeur. */
@@ -139,10 +151,8 @@ export function ApercuEtablissement({ e, formations, ongletFormations, contact }
   const principales = principalesFilieres(formations)
   // Un centre linguistique : des cours, des langues, des attestations.
   const centre = estCentreLinguistique(e.type)
-  const atouts = (e.atouts ?? []).filter((a) => a.trim())
-  // Beaucoup de points forts : les 6 premiers, puis « Voir les N autres » (la carte ne s'allonge pas sans fin).
-  const [tousLesAtouts, setTousLesAtouts] = useState(false)
-  const atoutsMontres = tousLesAtouts ? atouts : atouts.slice(0, ATOUTS_MONTRES)
+  // Sous la présentation : les points clés de l'école (« ce sont les 3 points clés qui doivent être affichés sur l'Aperçu », 2026-12-21).
+  const pointsCles = (e.pointsCles ?? []).filter((p) => p.texte.trim())
   const diplomes = [...new Set(formations.map((f) => f.diplome))]
   const nom = e.sigle || e.nom
   const nomMedia = t(media?.video ? 'fiche.apercu.video' : 'fiche.apercu.photo', { nom })
@@ -167,12 +177,7 @@ export function ApercuEtablissement({ e, formations, ongletFormations, contact }
             {t('fiche.apercu.presentation')}
           </TitreCarte>
           <p className="text-sm leading-relaxed [overflow-wrap:anywhere] text-foreground-soft">{e.description}</p>
-          {atouts.length > 0 && <ListeAtouts atouts={atoutsMontres} />}
-          {atouts.length > ATOUTS_MONTRES && (
-            <Button variant="link" size="sm" className="h-auto self-start p-0 text-meta font-bold" aria-expanded={tousLesAtouts} onClick={() => setTousLesAtouts((v) => !v)}>
-              {tousLesAtouts ? t('fiche.apercu.atoutsMoins') : t('fiche.apercu.atoutsPlus', { count: atouts.length - ATOUTS_MONTRES })}
-            </Button>
-          )}
+          {pointsCles.length > 0 && <ListeAtouts atouts={pointsCles.map((p) => p.texte)} />}
         </Carte>
         <Carte className="min-w-0 gap-1">
           <TitreCarte className="flex items-center gap-2">
@@ -426,16 +431,7 @@ export function InformationsEtablissement({
           // tout ce que l'école saisit dans Profil › Informations générales ; un bloc vide ne s'affiche pas.
           <>
             <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.description}</p>
-            {pointsCles.length > 0 && (
-              <ul aria-label={t('ecoleProfil.informations.pointsCles')} className="grid gap-2.5 sm:grid-cols-3">
-                {pointsCles.map((p, i) => (
-                  <li key={`${i}-${p.texte}`} className="flex min-w-0 items-center gap-2.5 rounded-lg bg-primary-wash px-3 py-3">
-                    {createElement(iconePointCle(p.icone), { className: 'size-6 shrink-0 text-primary', 'aria-hidden': true })}
-                    <span className="min-w-0 text-meta font-bold break-words hyphens-auto text-foreground">{p.texte}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {pointsCles.length > 0 && <TuilesPointsCles points={pointsCles} />}
             {e.mission?.trim() && (
               <div className="flex flex-col gap-1.5 border-t border-border pt-4">
                 <TitreCarte niveau={3} className="flex items-center gap-2">

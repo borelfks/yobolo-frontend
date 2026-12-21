@@ -69,11 +69,11 @@ export type Etablissement = {
   rentree: string
   /** Photo du bâtiment dans l'en-tête de la fiche. */
   photoFiche?: string
-  /** Les points forts affichés sous la présentation (Aperçu), autant que l'école veut, saisis dans Profil › Informations générales. */
+  /** Les points forts (« Nos atouts » de l'onglet Informations), autant que l'école veut, saisis dans Profil › Informations générales. */
   atouts?: string[]
   /** « Notre mission » (onglet Informations › Présentation), saisie dans Profil › Informations générales. */
   mission?: string
-  /** Les trois « points clés » en tuiles (onglet Informations › Présentation) : une icône (clé de `ICONES_POINTS_CLES`) et un texte court. */
+  /** Les trois « points clés » en tuiles (Aperçu et onglet Informations › Présentation) : une icône (clé de `ICONES_POINTS_CLES`) et un texte court. */
   pointsCles?: PointCle[]
   /** La photo ou la vidéo à côté de la présentation (Aperçu), déposée dans Profil › Médias. */
   mediaPresentation?: { src: string; video: boolean }

@@ -227,11 +227,12 @@
       "caracteres": "{{n}} / {{max}} caractères",
       "atouts": {
         "titre": "Points forts",
-        "aide": "Affichés sous la présentation de votre page publique. Ajoutez-en autant que vous voulez.",
+        "aide": "Affichés dans l’onglet Informations de votre page publique (« Nos atouts »). Ajoutez-en autant que vous voulez.",
         "aria": "Point fort {{n}}",
         "exemple": "Ex. : Stages et insertion professionnelle",
         "ajouter": "Ajouter un point fort",
-        "retirer": "Retirer le point fort {{n}}"
+        "retirer": "Retirer le point fort {{n}}",
+        "aideAutoEcole": "Affichés dans « Pourquoi nous choisir ? » de votre page publique. Ajoutez-en autant que vous voulez."
       },
       "statut": {
         "titre": "Statut et visibilité",
@@ -257,7 +258,7 @@
       },
       "pointsCles": {
         "titre": "Points clés",
-        "aide": "Trois au plus, en tuiles sous la présentation (onglet Informations). Choisissez une icône et un texte court.",
+        "aide": "Trois au plus, en tuiles sous la présentation (Aperçu et onglet Informations). Choisissez une icône et un texte court.",
         "icone": "Icône du point clé {{n}}",
         "texte": "Point clé {{n}}",
         "exemple": "Ex. : Formation de qualité",

@@ -700,9 +700,6 @@
       "principales": "Our main fields of study",
       "photo": "{{nom}} photo",
       "voirPlus": "See more",
-      "atoutsPlus_one": "See the other strength",
-      "atoutsPlus_other": "See the {{count}} other strengths",
-      "atoutsMoins": "See less",
       "principalesLangues": "Languages taught",
       "decouvrir": "Discover {{nom}}"
     },

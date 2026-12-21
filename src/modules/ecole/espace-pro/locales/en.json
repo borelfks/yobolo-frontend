@@ -227,11 +227,12 @@
       "caracteres": "{{n}} / {{max}} characters",
       "atouts": {
         "titre": "Strengths",
-        "aide": "Shown under the presentation on your public page. Add as many as you like.",
+        "aide": "Shown in the Information tab of your public page (“Our strengths”). Add as many as you like.",
         "aria": "Strength {{n}}",
         "exemple": "E.g. Internships and job placement",
         "ajouter": "Add a strength",
-        "retirer": "Remove strength {{n}}"
+        "retirer": "Remove strength {{n}}",
+        "aideAutoEcole": "Shown in “Why choose us?” on your public page. Add as many as you like."
       },
       "statut": {
         "titre": "Status and visibility",
@@ -257,7 +258,7 @@
       },
       "pointsCles": {
         "titre": "Key points",
-        "aide": "Up to three, as tiles under the presentation (Information tab). Choose an icon and a short text.",
+        "aide": "Up to three, as tiles under the presentation (Overview and Information tab). Choose an icon and a short text.",
         "icone": "Icon of key point {{n}}",
         "texte": "Key point {{n}}",
         "exemple": "E.g. Quality training",
