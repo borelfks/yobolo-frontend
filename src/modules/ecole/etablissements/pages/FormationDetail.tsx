@@ -112,12 +112,13 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
       />
       <GrilleFiche aside={<AsideFormation f={f} e={e} contact={contacts ? contact : undefined} fiche={fiche} apercu={apercu} />}>
         {onglet === 'debouches' ? (
-          // Les débouchés ont leurs propres cartes (maquette).
+          // Les débouchés et le programme ont leurs propres cartes (maquette).
           <DebouchesFormation f={f} />
+        ) : onglet === 'programme' ? (
+          <ProgrammeFormation f={f} cours={cours} semestres={semestres} />
         ) : (
           <Carte className="gap-3.5">
             {onglet === '' && <DetailsFormation f={f} cours={cours} />}
-            {onglet === 'programme' && <ProgrammeFormation f={f} cours={cours} semestres={semestres} />}
             {onglet === 'admission' && <AdmissionFormation f={f} />}
           </Carte>
         )}

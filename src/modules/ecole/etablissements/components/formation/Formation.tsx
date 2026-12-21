@@ -1,13 +1,37 @@
-import { createElement } from 'react'
+import { createElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Award, Briefcase, CalendarDays, ChevronRight, CircleCheck, Factory, FileText, TrendingUp, Clock, GraduationCap, Info, Languages, Layers, ListChecks, MessageCircle, Monitor, Phone, Target, Users, type LucideIcon } from 'lucide-react'
+import {
+  Award,
+  BookOpen,
+  BookOpenText,
+  Briefcase,
+  CalendarDays,
+  ChevronRight,
+  CircleCheck,
+  Factory,
+  FileText,
+  TrendingUp,
+  Clock,
+  GraduationCap,
+  Info,
+  Languages,
+  Layers,
+  ListChecks,
+  MessageCircle,
+  Monitor,
+  Phone,
+  Target,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import type { Etablissement, Formation, SemestreProgramme } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
-import { BoutonFavori, Carte, MentionVerifie, NoteCourte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
+import { BoutonFavori, Carte, MentionVerifie, NoteCourte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
 import { estCoursDeLangue, niveauxDuCours } from '@/shared/utils/coursLangue'
 import { Fait } from '@/shared/blocs/Fiche'
@@ -129,53 +153,76 @@ export function DetailsFormation({ f, cours }: { f: Formation; cours: string }) 
   )
 }
 
-/** Onglet « Programme » : aperçu (durée, cours, volume horaire), puis chaque année et ses semestres. */
+/**
+ * Onglet « Programme » (maquette, 2026-12-21), en deux cartes comme les
+ * Débouchés : à gauche « Aperçu du programme » (durée, cours, volume horaire
+ * calculé à partir des semestres) ; à droite « Programme détaillé » : une
+ * pastille par année (« 1ère année (S1 – S2) »), puis chaque semestre qui se
+ * déplie (le premier ouvert) : ses matières, son nombre d'unités et ses heures.
+ * Sans semestre saisi : « pas encore renseigné ».
+ */
 export function ProgrammeFormation({ f, cours, semestres }: { f: Formation; cours: string; semestres: SemestreProgramme[] }) {
   const { t } = useTranslation('schools')
-  if (semestres.length === 0) return <PasRenseigne />
   const annees = [...new Set(semestres.map((s) => s.annee))]
+  const [choisie, setAnnee] = useState(annees[0] ?? '')
+  const annee = annees.includes(choisie) ? choisie : (annees[0] ?? '')
+  const siens = semestres.filter((s) => s.annee === annee)
   const total = semestres.reduce((n, s) => n + s.heures, 0)
+  const mode = modeCours(f.mode)
   return (
-    <>
-      <TitreCarte>{t('formationDetail.programme.overview')}</TitreCarte>
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        <Fait libelle={t('formationDetail.programme.duree')} valeur={t('shared.months', { count: f.dureeMois })} />
-        <Fait libelle={t('formationDetail.programme.cours')} valeur={cours} />
-        {total > 0 && <Fait libelle={t('formationDetail.programme.volume')} valeur={t('formationDetail.programme.hours', { count: total, n: num(total) })} />}
-      </div>
-      <TitreCarte>{t('formationDetail.programme.detailed')}</TitreCarte>
-      {annees.map((a) => {
-        const siens = semestres.filter((s) => s.annee === a)
-        const heures = siens.reduce((n, s) => n + s.heures, 0)
-        const ue = siens.reduce((n, s) => n + s.ue.length, 0)
-        return (
-          <div key={a} className="flex flex-col gap-2">
-            <div className="flex flex-wrap justify-between gap-x-3 gap-y-1 rounded-md bg-primary-soft px-3 py-2.5">
-              <b className="min-w-0 text-sm [overflow-wrap:anywhere] text-primary-strong">{a}</b>
-              <span className="text-meta text-foreground-soft">
-                {t('formationDetail.programme.units', { count: ue })}
-                {heures > 0 && ` · ${t('formationDetail.programme.hours', { count: heures, n: num(heures) })}`}
-              </span>
-            </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+    <div className="flex min-w-0 flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:items-start lg:gap-4">
+      <Carte className="min-w-0 gap-3">
+        <TitreCarte className="flex items-center gap-2">
+          <BookOpen className="size-5 shrink-0 text-primary" aria-hidden />
+          {t('formationDetail.programme.overview')}
+        </TitreCarte>
+        <div className="flex flex-col gap-2">
+          <Fait icone={<Clock />} libelle={t('formationDetail.programme.duree')} valeur={t('shared.months', { count: f.dureeMois })} />
+          <Fait icone={<mode.icone />} libelle={t('formationDetail.programme.cours')} valeur={cours} />
+          {total > 0 && <Fait icone={<Layers />} libelle={t('formationDetail.programme.volume')} valeur={t('formationDetail.programme.hours', { count: total, n: num(total) })} />}
+        </div>
+      </Carte>
+      <Carte className="min-w-0 gap-3">
+        <TitreCarte className="flex items-center gap-2">
+          <BookOpenText className="size-5 shrink-0 text-primary" aria-hidden />
+          {t('formationDetail.programme.detailed')}
+        </TitreCarte>
+        {semestres.length === 0 ? (
+          <PasRenseigne />
+        ) : (
+          <>
+            {annees.length > 1 && <RangeePuces ariaLabel={t('formationDetail.programme.annees')} valeur={annee} onChange={setAnnee} options={annees.map((a) => ({ valeur: a, libelle: a }))} />}
+            {/* Une autre année : ses semestres, le premier ouvert. */}
+            <Accordion key={annee} type="multiple" defaultValue={siens.slice(0, 1).map((s) => s.id)} className="flex flex-col gap-2">
               {siens.map((s) => (
-                <section key={s.id} className="flex flex-col gap-2 rounded-md border border-border p-4">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <b className="min-w-0 text-ui [overflow-wrap:anywhere] text-foreground">{s.semestre}</b>
-                    {s.heures > 0 && <span className="shrink-0 text-xs font-bold text-muted-foreground">{t('formation.heuresCourt', { n: s.heures })}</span>}
-                  </div>
-                  <ul className="flex list-disc flex-col gap-1 pl-[18px] text-sm leading-normal [overflow-wrap:anywhere] text-foreground-soft">
-                    {s.ue.map((u) => (
-                      <li key={u}>{u}</li>
-                    ))}
-                  </ul>
-                </section>
+                <AccordionItem key={s.id} value={s.id} className="overflow-hidden rounded-lg border border-border">
+                  <AccordionTrigger className="items-center bg-primary-wash px-4 py-3 hover:text-primary-strong">{s.semestre}</AccordionTrigger>
+                  <AccordionContent className="grid gap-3 px-4 pt-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
+                    <ul className="flex list-disc flex-col gap-1.5 pl-[18px] text-sm leading-normal break-words text-foreground-soft marker:text-primary">
+                      {s.ue.map((u) => (
+                        <li key={u}>{u}</li>
+                      ))}
+                    </ul>
+                    <div className="flex flex-col gap-2 text-sm font-semibold text-foreground sm:border-l sm:border-border sm:pl-6">
+                      <span className="flex items-center gap-2">
+                        <CalendarDays className="size-[18px] shrink-0 text-primary" aria-hidden />
+                        {t('formationDetail.programme.units', { count: s.ue.length })}
+                      </span>
+                      {s.heures > 0 && (
+                        <span className="flex items-center gap-2">
+                          <Clock className="size-[18px] shrink-0 text-primary" aria-hidden />
+                          {t('formationDetail.programme.hours', { count: s.heures, n: num(s.heures) })}
+                        </span>
+                      )}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
-          </div>
-        )
-      })}
-    </>
+            </Accordion>
+          </>
+        )}
+      </Carte>
+    </div>
   )
 }
 

@@ -339,7 +339,8 @@
       "units_one": "{{count}} unités d’enseignement",
       "units_other": "{{count}} unités d’enseignement",
       "hours_one": "≈ {{n}} heures",
-      "hours_other": "≈ {{n}} heures"
+      "hours_other": "≈ {{n}} heures",
+      "annees": "Années du programme"
     },
     "admission": {
       "title": "Conditions d’admission",
