@@ -18,7 +18,8 @@ import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { loadSession } from '@/shared/utils/storage'
 
 /** Un onglet de fiche (un segment de l'adresse ; `fin` : actif sur son adresse exacte seulement ; `icone` : devant le nom, maquette « Fiche IPC »). */
-export type OngletFiche = { to: string; label: string; fin?: boolean; icone?: LucideIcon }
+/** Un onglet d'une fiche ; `desactive` : montré, mais pas cliquable (en rouge grisé, « Frais & paiement » d'une formation). */
+export type OngletFiche = { to: string; label: string; fin?: boolean; icone?: LucideIcon; desactive?: boolean }
 
 /**
  * L'en-tête d'une fiche (établissement, auto-école) : photo de couverture,
@@ -80,12 +81,19 @@ function OngletsFiche({ onglets, className }: { onglets: OngletFiche[]; classNam
   const { t } = useTranslation('schools')
   return (
     <nav aria-label={t('fiche.ongletsAria')} className={cn('flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] sm:overflow-visible', className)}>
-      {onglets.map((o) => (
-        <LienActif key={o.to} to={o.to} end={o.fin} className={cn(tabTriggerClasses, o.icone && 'inline-flex items-center gap-2')}>
-          {o.icone && <o.icone className="size-[18px] shrink-0" aria-hidden />}
-          {o.label}
-        </LienActif>
-      ))}
+      {onglets.map((o) =>
+        o.desactive ? (
+          <span key={o.to} aria-disabled="true" className={cn(tabTriggerClasses, 'inline-flex cursor-not-allowed items-center gap-2 text-destructive/55 hover:text-destructive/55')}>
+            {o.icone && <o.icone className="size-[18px] shrink-0" aria-hidden />}
+            {o.label}
+          </span>
+        ) : (
+          <LienActif key={o.to} to={o.to} end={o.fin} className={cn(tabTriggerClasses, o.icone && 'inline-flex items-center gap-2')}>
+            {o.icone && <o.icone className="size-[18px] shrink-0" aria-hidden />}
+            {o.label}
+          </LienActif>
+        ),
+      )}
     </nav>
   )
 }

@@ -1,5 +1,6 @@
+import { createElement } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Award, Briefcase, CalendarDays, CircleCheck, Clock, GraduationCap, Info, Languages, Layers, ListChecks, MessageCircle, Monitor, Phone, Target, Users, type LucideIcon } from 'lucide-react'
+import { Award, Briefcase, CalendarDays, ChevronRight, CircleCheck, Factory, TrendingUp, Clock, GraduationCap, Info, Languages, Layers, ListChecks, MessageCircle, Monitor, Phone, Target, Users, type LucideIcon } from 'lucide-react'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
@@ -14,6 +15,7 @@ import { Fait } from '@/shared/blocs/Fiche'
 import { useAccords } from '@/data/hooks'
 import { lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
 import { modeCours } from '@/modules/ecole/etablissements/schoolListing'
+import { iconeMetier, teinteDebouche } from '@/shared/utils/iconesMetiers'
 
 /** Une partie d'onglet que l'établissement n'a pas encore renseignée. */
 function PasRenseigne() {
@@ -208,57 +210,90 @@ export function AdmissionFormation({ f }: { f: Formation }) {
   )
 }
 
-/** Onglet « Débouchés » : métiers accessibles, secteurs qui recrutent, évolution de carrière ; une partie vide ne s'affiche pas. */
+/**
+ * Onglet « Débouchés » (maquette « Débouchés », 2026-12-21) : « Métiers
+ * accessibles », chaque métier sur sa ligne avec son icône (couleurs à la
+ * suite), et « Secteurs qui recrutent » en tuiles, côte à côte ; dessous, sur
+ * toute la largeur, « Évolution de carrière », les postes en étapes reliées par des flèches. Tout vient de ce
+ * que l'école a saisi ; une partie vide ne s'affiche pas.
+ */
 export function DebouchesFormation({ f }: { f: Formation }) {
   const { t } = useTranslation('schools')
   const debouches = f.debouches ?? []
   const secteurs = f.secteurs ?? []
   const carriere = f.carriere ?? []
-  if (debouches.length + secteurs.length + carriere.length === 0) return <PasRenseigne />
+  if (debouches.length + secteurs.length + carriere.length === 0)
+    return (
+      <Carte>
+        <PasRenseigne />
+      </Carte>
+    )
+  const metiers =
+    debouches.length > 0 ? (
+      <Carte className="min-w-0 gap-3">
+        <TitreCarte className="flex items-center gap-2">
+          <Briefcase className="size-5 shrink-0 text-primary" aria-hidden />
+          {t('formationDetail.debouches.jobsTitle')}
+        </TitreCarte>
+        <p className="text-sm text-foreground-soft">{t('formationDetail.debouches.jobsIntro')}</p>
+        <ul className="flex flex-col gap-2">
+          {debouches.map((m, i) => (
+            <li key={i} className="flex min-w-0 items-center gap-3 rounded-lg bg-muted px-3 py-2.5">
+              <span className={cn('grid size-10 shrink-0 place-items-center rounded-md', teinteDebouche(i).pastille)}>{createElement(iconeMetier(m), { className: 'size-5', 'aria-hidden': true })}</span>
+              <b className="min-w-0 text-sm break-words text-foreground">{m}</b>
+            </li>
+          ))}
+        </ul>
+      </Carte>
+    ) : null
+  const secteursCarte =
+    secteurs.length > 0 ? (
+      <Carte className="min-w-0 gap-3">
+        <TitreCarte className="flex items-center gap-2">
+          <Factory className="size-5 shrink-0 text-primary" aria-hidden />
+          {t('formationDetail.debouches.sectors')}
+        </TitreCarte>
+        <ul className="grid flex-1 auto-rows-fr grid-cols-2 gap-2">
+          {secteurs.map((x, i) => (
+            <li key={i} className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-lg bg-muted px-2 py-3.5 text-center">
+              {createElement(iconeMetier(x), { className: 'size-7 text-primary', 'aria-hidden': true })}
+              <span className="text-meta leading-tight font-bold break-words text-foreground">{x}</span>
+            </li>
+          ))}
+        </ul>
+      </Carte>
+    ) : null
   return (
-    <>
-      {debouches.length > 0 && (
-        <>
-          <TitreCarte>{t('formationDetail.debouches.jobsTitle')}</TitreCarte>
-          <p className="text-sm text-foreground-soft">{t('formationDetail.debouches.jobsIntro')}</p>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {debouches.map((m, i) => (
-              <Fait key={i} valeur={m} className="min-w-0 [overflow-wrap:anywhere]" />
-            ))}
-          </div>
-        </>
-      )}
-      {secteurs.length > 0 && (
-        <>
-          <TitreCarte niveau={3}>{t('formationDetail.debouches.sectors')}</TitreCarte>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {secteurs.map((x, i) => (
-              <span key={i} className="flex min-w-0 items-center justify-center rounded-md bg-muted p-3 text-center text-meta font-bold [overflow-wrap:anywhere] text-foreground">
-                {x}
-              </span>
-            ))}
-          </div>
-        </>
+    <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
+      {(metiers || secteursCarte) && (
+        // Comme la maquette : les métiers et les secteurs côte à côte (même hauteur), puis l'évolution de carrière sur toute la largeur.
+        <div className={cn('flex flex-col gap-2 lg:grid lg:items-stretch lg:gap-4', metiers && secteursCarte && 'lg:grid-cols-2')}>
+          {metiers}
+          {secteursCarte}
+        </div>
       )}
       {carriere.length > 0 && (
-        <>
-          <TitreCarte niveau={3}>{t('formationDetail.debouches.career')}</TitreCarte>
+        <Carte className="gap-3">
+          <TitreCarte className="flex items-center gap-2">
+            <TrendingUp className="size-5 shrink-0 text-primary" aria-hidden />
+            {t('formationDetail.debouches.career')}
+          </TitreCarte>
           <p className="text-sm text-foreground-soft">{t('formationDetail.debouches.careerIntro')}</p>
-          <ol className="flex flex-wrap items-center gap-2">
+          <ol className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
             {carriere.map((poste, i) => (
-              <li key={i} className="flex min-w-0 items-center gap-2">
-                <span className={cn('inline-flex min-h-9 min-w-0 items-center rounded-full px-3.5 py-1.5 text-meta font-bold [overflow-wrap:anywhere]', i === 0 ? 'bg-primary text-primary-foreground' : 'bg-primary-soft text-primary-strong')}>{poste}</span>
-                {i < carriere.length - 1 && (
-                  <span aria-hidden className="font-extrabold text-input">
-                    →
-                  </span>
-                )}
+              <li key={i} className="flex min-w-0 flex-1 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+                <div className={cn('flex min-w-0 flex-1 items-center gap-3 overflow-hidden rounded-lg px-3 py-3 sm:h-full sm:flex-col sm:justify-center sm:gap-2 sm:px-2.5 sm:pt-4 sm:pb-0 sm:text-center', teinteDebouche(i).fond)}>
+                  {createElement(iconeMetier(poste), { className: cn('size-7 shrink-0', teinteDebouche(i).texte), 'aria-hidden': true })}
+                  <b className="min-w-0 text-meta leading-tight break-words text-foreground sm:pb-3">{poste}</b>
+                  <span aria-hidden className={cn('hidden h-1 w-3/4 shrink-0 rounded-full sm:mt-auto sm:mb-2 sm:block', teinteDebouche(i).trait)} />
+                </div>
+                {i < carriere.length - 1 && <ChevronRight className="size-5 shrink-0 self-center text-primary max-sm:rotate-90" aria-hidden />}
               </li>
             ))}
           </ol>
-        </>
+        </Carte>
       )}
-    </>
+    </div>
   )
 }
 

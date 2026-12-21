@@ -1,6 +1,6 @@
 import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { BookOpen, Building2, ClipboardList, LayoutList, MapPin, Users, type LucideIcon } from 'lucide-react'
+import { BookOpen, Building2, ClipboardList, Coins, LayoutList, MapPin, Users, type LucideIcon } from 'lucide-react'
 import { useEtablissement, useFormation, useFormations, useProgramme } from '@/data/hooks'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -9,7 +9,7 @@ import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
 import { Ariane, Carte } from '@/modules/ecole/etablissements/components/Bases'
-import { BandeauApercu, EnteteBandeau, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { BandeauApercu, EnteteBandeau, GrilleFiche, SqueletteFiche, type OngletFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { AdmissionFormation, AsideFormation, DebouchesFormation, DetailsFormation, ProgrammeFormation } from '@/modules/ecole/etablissements/components/formation/Formation'
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
@@ -71,6 +71,10 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   const typeNom = slug === 'auto-ecoles' ? '' : t(`ui.genresCourts.${slug}`)
   const cours = t(`modes.${modeKey[f.mode]}`)
   const langue = estCoursDeLangue(f)
+  const ongletsFiche: OngletFiche[] = onglets.map((o) => ({ to: o ? ROUTES.training(f.id, o) : base, label: t(`formationDetail.tabs.${NOMS[o]}`), icone: ICONES[o], fin: o === '' }))
+  // « Frais & paiement » (maquette) : montré avant « Débouchés » (en dernier pour un cours de langue), sans contenu ni lien, en rouge grisé (demande du 2026-12-21 ; pas de frais dans l'application).
+  const placeFrais = (onglets as readonly string[]).indexOf('debouches')
+  ongletsFiche.splice(placeFrais < 0 ? onglets.length : placeFrais, 0, { to: `${base}#frais`, label: t('formationDetail.tabs.frais'), icone: Coins, desactive: true })
   return (
     <>
       {apercu && <BandeauApercu />}
@@ -104,15 +108,19 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
           },
           { cle: 'lieu', icone: MapPin, texte: `${e.ville} – ${e.quartier}` },
         ]}
-        onglets={onglets.map((o) => ({ to: o ? ROUTES.training(f.id, o) : base, label: t(`formationDetail.tabs.${NOMS[o]}`), icone: ICONES[o], fin: o === '' }))}
+        onglets={ongletsFiche}
       />
       <GrilleFiche aside={<AsideFormation f={f} e={e} contact={contacts ? contact : undefined} fiche={fiche} apercu={apercu} />}>
-        <Carte className="gap-3.5">
-          {onglet === '' && <DetailsFormation f={f} cours={cours} />}
-          {onglet === 'programme' && <ProgrammeFormation f={f} cours={cours} semestres={semestres} />}
-          {onglet === 'admission' && <AdmissionFormation f={f} />}
-          {onglet === 'debouches' && <DebouchesFormation f={f} />}
-        </Carte>
+        {onglet === 'debouches' ? (
+          // Les débouchés ont leurs propres cartes (maquette).
+          <DebouchesFormation f={f} />
+        ) : (
+          <Carte className="gap-3.5">
+            {onglet === '' && <DetailsFormation f={f} cours={cours} />}
+            {onglet === 'programme' && <ProgrammeFormation f={f} cours={cours} semestres={semestres} />}
+            {onglet === 'admission' && <AdmissionFormation f={f} />}
+          </Carte>
+        )}
       </GrilleFiche>
     </>
   )
