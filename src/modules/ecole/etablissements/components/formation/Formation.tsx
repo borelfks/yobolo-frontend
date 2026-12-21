@@ -263,7 +263,7 @@ export function DebouchesFormation({ f }: { f: Formation }) {
         </ul>
       </Carte>
     ) : null
-  // L'évolution de carrière : les étapes en ligne, reliées par des flèches, quand la carte est assez large ; sinon l'une sous l'autre (aucun mot coupé).
+  // L'évolution de carrière : 4 étapes par ligne, reliées par des flèches, quand la carte est assez large ; sinon l'une sous l'autre (aucun mot coupé).
   const carriereCarte =
     carriere.length > 0 ? (
       <Carte className="@container min-w-0 gap-3">
@@ -272,15 +272,25 @@ export function DebouchesFormation({ f }: { f: Formation }) {
           {t('formationDetail.debouches.career')}
         </TitreCarte>
         <p className="text-sm text-foreground-soft">{t('formationDetail.debouches.careerIntro')}</p>
-        <ol className="flex flex-col gap-2 @[26rem]:flex-row @[26rem]:items-stretch @[26rem]:gap-1">
+        {/* 4 étapes par ligne, comme les secteurs ; une 5ᵉ commence une nouvelle ligne. Une flèche relie deux étapes d'une même ligne (vers le bas quand la carte est étroite). */}
+        <ol className="grid grid-cols-1 gap-y-6 @[26rem]:grid-cols-4 @[26rem]:gap-x-6 @[26rem]:gap-y-3">
           {carriere.map((poste, i) => (
-            <li key={i} className="flex min-w-0 flex-1 flex-col items-stretch gap-2 @[26rem]:flex-row @[26rem]:items-center @[26rem]:gap-1">
-              <div className={cn('flex min-w-0 flex-1 items-center gap-3 overflow-hidden rounded-lg px-3 py-3 @[26rem]:h-full @[26rem]:flex-col @[26rem]:justify-center @[26rem]:gap-2 @[26rem]:px-1.5 @[26rem]:pt-4 @[26rem]:pb-0 @[26rem]:text-center', teinteDebouche(i).fond)}>
+            <li key={i} className="relative min-w-0">
+              <div className={cn('flex h-full min-w-0 items-center gap-3 overflow-hidden rounded-lg px-3 py-3 @[26rem]:flex-col @[26rem]:justify-center @[26rem]:gap-2 @[26rem]:px-1.5 @[26rem]:pt-4 @[26rem]:pb-0 @[26rem]:text-center', teinteDebouche(i).fond)}>
                 {createElement(iconeMetier(poste), { className: cn('size-7 shrink-0', teinteDebouche(i).texte), 'aria-hidden': true })}
                 <b className="min-w-0 text-meta leading-tight break-words text-foreground @[26rem]:pb-3">{poste}</b>
                 <span aria-hidden className={cn('hidden h-1 w-3/4 shrink-0 rounded-full @[26rem]:mt-auto @[26rem]:mb-2 @[26rem]:block', teinteDebouche(i).trait)} />
               </div>
-              {i < carriere.length - 1 && <ChevronRight className="size-5 shrink-0 self-center text-primary @[26rem]:size-4 @max-[26rem]:rotate-90" aria-hidden />}
+              {i < carriere.length - 1 && (
+                <ChevronRight
+                  className={cn(
+                    'absolute -bottom-[22px] left-1/2 size-5 -translate-x-1/2 rotate-90 text-primary',
+                    '@[26rem]:top-1/2 @[26rem]:-right-[21px] @[26rem]:bottom-auto @[26rem]:left-auto @[26rem]:size-4 @[26rem]:translate-x-0 @[26rem]:-translate-y-1/2 @[26rem]:rotate-0',
+                    i % 4 === 3 && '@[26rem]:hidden',
+                  )}
+                  aria-hidden
+                />
+              )}
             </li>
           ))}
         </ol>
