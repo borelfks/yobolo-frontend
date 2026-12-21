@@ -12,6 +12,7 @@ import { VisionneuseMedias, type MediaVisionneuse } from '@/shared/blocs/Visionn
 import { CarteLieu } from '@/shared/blocs/CarteLieu'
 import { lienSiteWeb } from '@/shared/utils/liens'
 import { Lien } from '@/shared/ui/Lien'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import type { Actualite as ActualiteType, Etablissement, Formation } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { telecharger } from '@/shared/utils/fichiers'
@@ -337,22 +338,56 @@ export function InformationsEtablissement({
     'documents',
     'faq',
   ]
-  const [section, setSection] = useState<Section>('presentation')
-  const titre = (s: Section) => (s === 'presentation' ? t('ecoleProfil.informations.presentationTitle') : t(`ecoleProfil.informations.sections.${s}`))
-  const aller = (s: Section) => {
-    setSection(s)
-    document.getElementById(`info-${s}`)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
-  }
-  const rubrique = (s: Section, contenu: ReactNode) =>
-    sections.includes(s) && (
-      <div id={`info-${s}`} className="flex scroll-mt-4 flex-col gap-2.5">
-        <TitreCarte className="flex items-center gap-2">
-          {createElement(ICONES_SECTION[s], { className: 'size-5 shrink-0 text-primary', 'aria-hidden': true })}
-          {titre(s)}
-        </TitreCarte>
-        {contenu}
-      </div>
+  // La rubrique choisie dans le sommaire (`?rubrique=`) : seule elle s'affiche au milieu, sans défilement (demande du 2026-12-21).
+  const [params, setParams] = useParametresRecherche()
+  const demandee = params.get('rubrique') as Section | null
+  const section: Section = demandee && sections.includes(demandee) ? demandee : 'presentation'
+  const choisir = (s: Section) =>
+    setParams(
+      (p) => {
+        if (s === 'presentation') p.delete('rubrique')
+        else p.set('rubrique', s)
+        return p
+      },
+      { replace: true },
     )
+  const titre = (s: Section) => (s === 'presentation' ? t('ecoleProfil.informations.presentationTitle') : t(`ecoleProfil.informations.sections.${s}`))
+  const bloc = (s: Section, contenu: ReactNode) => (
+    <div className="flex flex-col gap-2.5">
+      <TitreCarte className="flex items-center gap-2">
+        {createElement(ICONES_SECTION[s], { className: 'size-5 shrink-0 text-primary', 'aria-hidden': true })}
+        {titre(s)}
+      </TitreCarte>
+      {contenu}
+    </div>
+  )
+  const rubrique = (s: Section, contenu: ReactNode) => s === section && bloc(s, contenu)
+  const contenuContact = (
+    <>
+      <dl>
+        {/* Contacts et adresse : seulement si l'établissement les montre (Paramètres › Préférences). */}
+        {visible.contacts && <LigneInfo icone={Phone} cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
+        {visible.contacts && !!e.autresTelephones?.length && <LigneInfo icone={Phone} cle={r('telephone2')} valeur={e.autresTelephones.join(' · ')} />}
+        {visible.contacts && <LigneInfo icone={Mail} cle={r('email')} valeur={e.email} />}
+        {e.siteWeb && (
+          <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
+            <dt className="flex items-center gap-2 text-muted-foreground">
+              <Globe className="size-4 shrink-0 text-primary" aria-hidden />
+              {r('site')}
+            </dt>
+            <dd className="min-w-0 text-right font-bold [overflow-wrap:anywhere]">
+              <a href={lienSiteWeb(e.siteWeb)} target="_blank" rel="noreferrer" className="text-primary no-underline hover:underline">
+                {e.siteWeb}
+              </a>
+            </dd>
+          </div>
+        )}
+        {visible.adresse && <LigneInfo icone={MapPin} cle={r('adresse')} valeur={[e.adresse, e.lieuDit && !e.adresse?.includes(e.lieuDit) ? e.lieuDit : undefined, `${e.quartier}, ${e.ville}`].filter(Boolean).join(' — ')} />}
+      </dl>
+      {/* La carte de l'adresse ; « Ouvrir dans Google Maps » sauf dans l'aperçu de sa propre page. */}
+      {visible.adresse && <CarteLieu quartier={e.quartier} ville={e.ville} position={e.position} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} />}
+    </>
+  )
   return (
     <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[230px_minmax(0,1fr)_300px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-4">
       <Carte as="div" className="p-0 lg:col-start-1 lg:row-start-1">
@@ -362,7 +397,7 @@ export function InformationsEtablissement({
               key={s}
               variant="ghost"
               aria-current={section === s ? 'true' : undefined}
-              onClick={() => aller(s)}
+              onClick={() => choisir(s)}
               className={cn(
                 'flex-none font-semibold',
                 // Téléphone : une puce ; ordinateur : une ligne du sommaire, filet bleu quand elle est choisie.
@@ -412,6 +447,8 @@ export function InformationsEtablissement({
         {rubrique('actualites', <ActualitesPubliees id={e.id} />)}
         {rubrique('documents', <DocumentsPublies id={e.id} apercu={apercu} />)}
         {rubrique('faq', <FaqPubliee id={e.id} />)}
+        {/* Contact & localisation, choisi dans le sommaire : au milieu (sa carte de droite disparaît alors). */}
+        {rubrique('contact', contenuContact)}
       </Carte>
       {/* À droite, comme la maquette : « Informations générales » puis « Contact & localisation ». */}
       <div className="flex min-w-0 flex-col gap-2 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:gap-4">
@@ -432,37 +469,7 @@ export function InformationsEtablissement({
             )}
           </dl>
         </Carte>
-        {aContact && (
-          <Carte>
-            {rubrique(
-              'contact',
-              <>
-                <dl>
-                  {/* Contacts et adresse : seulement si l'établissement les montre (Paramètres › Préférences). */}
-                  {visible.contacts && <LigneInfo icone={Phone} cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
-                  {visible.contacts && !!e.autresTelephones?.length && <LigneInfo icone={Phone} cle={r('telephone2')} valeur={e.autresTelephones.join(' · ')} />}
-                  {visible.contacts && <LigneInfo icone={Mail} cle={r('email')} valeur={e.email} />}
-                  {e.siteWeb && (
-                    <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
-                      <dt className="flex items-center gap-2 text-muted-foreground">
-                        <Globe className="size-4 shrink-0 text-primary" aria-hidden />
-                        {r('site')}
-                      </dt>
-                      <dd className="min-w-0 text-right font-bold [overflow-wrap:anywhere]">
-                        <a href={lienSiteWeb(e.siteWeb)} target="_blank" rel="noreferrer" className="text-primary no-underline hover:underline">
-                          {e.siteWeb}
-                        </a>
-                      </dd>
-                    </div>
-                  )}
-                  {visible.adresse && <LigneInfo icone={MapPin} cle={r('adresse')} valeur={[e.adresse, e.lieuDit && !e.adresse?.includes(e.lieuDit) ? e.lieuDit : undefined, `${e.quartier}, ${e.ville}`].filter(Boolean).join(' — ')} />}
-                </dl>
-                {/* La carte de l'adresse ; « Ouvrir dans Google Maps » sauf dans l'aperçu de sa propre page. */}
-                {visible.adresse && <CarteLieu quartier={e.quartier} ville={e.ville} position={e.position} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} />}
-              </>,
-            )}
-          </Carte>
-        )}
+        {aContact && section !== 'contact' && <Carte>{bloc('contact', contenuContact)}</Carte>}
       </div>
       {/* Sous le sommaire : la carte de contact (Appeler, WhatsApp, favoris, Partager). */}
       {contact && <div className="flex min-w-0 flex-col gap-2 lg:col-start-1 lg:row-start-2">{contact}</div>}
