@@ -157,7 +157,8 @@ export function DetailsFormation({ f, cours }: { f: Formation; cours: string }) 
  * Onglet « Programme » (maquette, 2026-12-21), en deux cartes comme les
  * Débouchés : à gauche « Aperçu du programme » (durée, cours, volume horaire
  * calculé à partir des semestres) ; à droite « Programme détaillé » : une
- * pastille par année (« 1ère année (S1 – S2) »), puis chaque semestre qui se
+ * pastille par année, avec autant de semestres que l'école en saisit
+ * (« 1ère année (S1 – S3) », plage calculée), puis chaque semestre qui se
  * déplie (le premier ouvert) : ses matières, son nombre d'unités et ses heures.
  * Sans semestre saisi : « pas encore renseigné ».
  */
@@ -168,6 +169,17 @@ export function ProgrammeFormation({ f, cours, semestres }: { f: Formation; cour
   const annee = annees.includes(choisie) ? choisie : (annees[0] ?? '')
   const siens = semestres.filter((s) => s.annee === annee)
   const total = semestres.reduce((n, s) => n + s.heures, 0)
+  // Une année a autant de semestres que l'école en saisit : la plage (« S1 – S3 ») est calculée
+  // d'après les numéros de ses semestres ; sans numéro, leur nombre (« 3 semestres »).
+  const libelleAnnee = (a: string) => {
+    const nom = a.replace(/\s*\(S\d.*\)\s*$/, '')
+    const liste = semestres.filter((s) => s.annee === a)
+    const numeros = liste.map((s) => Number(/(\d+)\s*$/.exec(s.semestre)?.[1]))
+    if (numeros.some((n) => !n)) return t('formationDetail.programme.anneeSemestres', { annee: nom, count: liste.length })
+    const debut = Math.min(...numeros)
+    const fin = Math.max(...numeros)
+    return debut === fin ? t('formationDetail.programme.anneeUnSemestre', { annee: nom, n: debut }) : t('formationDetail.programme.anneePlage', { annee: nom, debut, fin })
+  }
   const mode = modeCours(f.mode)
   return (
     <div className="flex min-w-0 flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:items-start lg:gap-4">
@@ -191,7 +203,7 @@ export function ProgrammeFormation({ f, cours, semestres }: { f: Formation; cour
           <PasRenseigne />
         ) : (
           <>
-            {annees.length > 1 && <RangeePuces ariaLabel={t('formationDetail.programme.annees')} valeur={annee} onChange={setAnnee} options={annees.map((a) => ({ valeur: a, libelle: a }))} />}
+            {annees.length > 1 && <RangeePuces ariaLabel={t('formationDetail.programme.annees')} valeur={annee} onChange={setAnnee} options={annees.map((a) => ({ valeur: a, libelle: libelleAnnee(a) }))} />}
             {/* Une autre année : ses semestres, le premier ouvert. */}
             <Accordion key={annee} type="multiple" defaultValue={siens.slice(0, 1).map((s) => s.id)} className="flex flex-col gap-2">
               {siens.map((s) => (
