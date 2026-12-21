@@ -10,13 +10,13 @@ import { Button } from '@/shared/shadcn/button'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import { ShieldCheck } from 'lucide-react'
+import { FileText, GraduationCap, Image as ImageIcon, LayoutList, ShieldCheck, Star } from 'lucide-react'
 import { Ariane, BoutonFavori, NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
-import { AutresEtablissements, ContactEtablissement } from '@/modules/ecole/etablissements/components/fiche/AsideEtablissement'
+import { ContactEtablissement } from '@/modules/ecole/etablissements/components/fiche/AsideEtablissement'
 import { AvisEtablissement } from '@/modules/ecole/etablissements/components/fiche/AvisEtablissement'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { ApercuEtablissement, FormationsEtablissement, GalerieEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
+import { ActionsApercu, ApercuEtablissement, FormationsEtablissement, GalerieEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 
@@ -26,8 +26,10 @@ type Onglet = (typeof ONGLETS)[number]
 /**
  * Fiche d'un établissement (planches « Fiche IPC / CFP de Nkoabang / Centre
  * de Langues Global ») : un seul gabarit. En-tête (couverture, logo, nom,
- * badges, Contacter, favori, partager), 5 onglets dans l'adresse (Aperçu,
- * Formations, Informations, Avis, Galerie), colonne de contact à droite.
+ * badges, Contacter, favori, partager), 5 onglets avec leur icône dans
+ * l'adresse (Aperçu, Formations, Informations, Avis, Galerie). L'Aperçu prend
+ * toute la largeur (maquette « Fiche IPC ») ; les autres onglets, la colonne
+ * de contact à droite. Plus d'« Autres IPES » (demande du 2026-12-21).
  */
 export function EcoleProfil() {
   const { id = '', tab = '' } = useParams({ strict: false })
@@ -66,7 +68,6 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
   const onglet = tab as Onglet
   const resume = ecoles.find((x) => x.id === e.id)
   const formations = resume?.formations ?? []
-  const memeType = ecoles.filter((x) => x.genre === slug)
   const typeNom = t(`ui.genresCourts.${slug}`)
   const lien = (o: Onglet) => ROUTES.school(slug, e.id, o || undefined)
   return (
@@ -106,28 +107,30 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
           )
         }
         onglets={[
-          { to: base, label: t('fiche.onglets.apercu'), fin: true },
+          { to: base, label: t('fiche.onglets.apercu'), fin: true, icone: LayoutList },
           // Un centre linguistique : ses formations sont des « Cours ».
-          { to: lien('formations'), label: estCentreLinguistique(e.type) ? t('fiche.onglets.cours', { n: formations.length }) : t('fiche.onglets.formations', { n: formations.length }) },
-          { to: lien('informations'), label: t('fiche.onglets.informations') },
-          ...(visible.avis ? [{ to: lien('avis'), label: t('fiche.onglets.avis', { n: e.avis }) }] : []),
-          { to: lien('galerie'), label: t('fiche.onglets.galerie') },
+          { to: lien('formations'), label: estCentreLinguistique(e.type) ? t('fiche.onglets.cours', { n: formations.length }) : t('fiche.onglets.formations', { n: formations.length }), icone: GraduationCap },
+          { to: lien('informations'), label: t('fiche.onglets.informations'), icone: FileText },
+          ...(visible.avis ? [{ to: lien('avis'), label: t('fiche.onglets.avis', { n: e.avis }), icone: Star }] : []),
+          { to: lien('galerie'), label: t('fiche.onglets.galerie'), icone: ImageIcon },
         ]}
       />
-      <GrilleFiche
-        aside={
-          <>
-            {visible.contacts && <ContactEtablissement e={e} apercu={apercu} />}
-            {!apercu && memeType.length > 1 && <AutresEtablissements type={slug} autres={memeType.filter((x) => x.id !== e.id).slice(0, 3)} total={memeType.length} />}
-          </>
-        }
-      >
-        {onglet === '' && <ApercuEtablissement e={e} formations={formations} ongletFormations={lien('formations')} />}
-        {onglet === 'formations' && <FormationsEtablissement formations={formations} centre={estCentreLinguistique(e.type)} />}
-        {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} />}
-        {onglet === 'avis' && <AvisEtablissement e={e} />}
-        {onglet === 'galerie' && <GalerieEtablissement e={e} />}
-      </GrilleFiche>
+      {onglet === '' ? (
+        <ApercuEtablissement
+          e={e}
+          formations={formations}
+          ongletFormations={lien('formations')}
+          contact={visible.contacts ? <ContactEtablissement e={e} apercu={apercu} /> : null}
+          actions={apercu ? null : <ActionsApercu contacter={visible.contacts ? `${lien('informations')}#info-contact` : undefined} id={e.id} />}
+        />
+      ) : (
+        <GrilleFiche aside={visible.contacts ? <ContactEtablissement e={e} apercu={apercu} /> : null}>
+          {onglet === 'formations' && <FormationsEtablissement formations={formations} centre={estCentreLinguistique(e.type)} />}
+          {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} />}
+          {onglet === 'avis' && <AvisEtablissement e={e} />}
+          {onglet === 'galerie' && <GalerieEtablissement e={e} />}
+        </GrilleFiche>
+      )}
     </>
   )
 }

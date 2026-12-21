@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { CircleCheck, Download, Languages, Layers, Search, X } from 'lucide-react'
+import { ArrowRight, Award, Building2, CircleCheck, Download, GraduationCap, Info, Languages, Layers, MapPin, Moon, Phone, Search, Sun, X, type LucideIcon } from 'lucide-react'
 import { useAccords, useActualites, useDocuments, useFaq, useFichiers, useMedias, useRubriquesGalerie } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
@@ -17,7 +17,8 @@ import { cn } from '@/shared/utils/cn'
 import { telecharger } from '@/shared/utils/fichiers'
 import { mesurer } from '@/shared/utils/mesures'
 import { ROUTES } from '@/shared/utils/routes'
-import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
+import { BoutonFavori, Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
+import { useIconeFormation } from '@/shared/hooks/useIconeFormation'
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { TuileAlbum, TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
@@ -27,16 +28,6 @@ import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
 import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { parseISO, startOfDay } from 'date-fns'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
-
-/** Une ligne « clé : valeur » d'une carte (Informations clés). */
-function LigneCle({ cle, valeur }: { cle: string; valeur: string | number }) {
-  return (
-    <div className="flex min-w-0 flex-col gap-1 rounded-md bg-muted px-3.5 py-3">
-      <dt className="text-xs font-semibold text-muted-foreground">{cle}</dt>
-      <dd className="text-ui font-bold [overflow-wrap:anywhere] text-foreground">{valeur}</dd>
-    </div>
-  )
-}
 
 /** Une ligne « libellé … valeur » des rubriques (gris à gauche, en gras à droite). */
 export function LigneInfo({ cle, valeur }: { cle: string; valeur: string }) {
@@ -104,11 +95,52 @@ const ATOUTS_MONTRES = 6
 
 /* --- 1. Aperçu -------------------------------------------------------------- */
 
-/** Onglet « Aperçu » : vidéo de présentation, présentation, informations clés, principales filières, actualité. */
-export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Etablissement; formations: Formation[]; ongletFormations: string }) {
+/** Une ligne des informations clés (maquette « Fiche IPC ») : l'icône, « Formations : » en gras, la valeur. */
+function LigneCleIcone({ icone: Icone, cle, valeur }: { icone: LucideIcon; cle: string; valeur: string | number }) {
+  return (
+    <div className="flex min-w-0 items-start gap-3 border-b border-border py-2.5 last:border-b-0">
+      <Icone className="mt-px size-5 shrink-0 text-primary" aria-hidden />
+      <dt className="shrink-0 text-sm font-bold text-foreground">{cle} :</dt>
+      <dd className="min-w-0 text-sm [overflow-wrap:anywhere] text-foreground-soft">{valeur}</dd>
+    </div>
+  )
+}
+
+/**
+ * Les actions de l'Aperçu (maquette « Fiche IPC », sans la préinscription,
+ * masquée) : « Contacter l’établissement » et « Ajouter aux favoris ».
+ */
+export function ActionsApercu({ id, contacter }: { id: string; contacter?: string }) {
+  const { t } = useTranslation('schools')
+  return (
+    <Carte className="justify-center gap-3">
+      {contacter && (
+        <Button asChild size="lg" className="w-full">
+          <Lien to={contacter}>
+            <Phone aria-hidden />
+            {t('fiche.aside.contacter')}
+            <ArrowRight aria-hidden />
+          </Lien>
+        </Button>
+      )}
+      <BoutonFavori id={id} kind="etablissement" className="h-11 w-full" />
+    </Carte>
+  )
+}
+
+/**
+ * Onglet « Aperçu » (maquette « Fiche IPC », 2026-12-21) : en haut, la vidéo
+ * ou la photo de présentation, la présentation et ses points forts, les
+ * informations clés (une icône par ligne) ; puis « Nos principales filières »
+ * (leur icône et leur couleur, celles de l'admin) et les actions ; en
+ * dernier, ce que la maquette ne montre pas : la dernière actualité et la
+ * carte de contact.
+ */
+export function ApercuEtablissement({ e, formations, ongletFormations, contact, actions }: { e: Etablissement; formations: Formation[]; ongletFormations: string; contact: ReactNode; actions: ReactNode }) {
   const { t } = useTranslation('schools')
   const cours = useCoursDe()
-  // La photo ou la vidéo de présentation (Profil › Médias), à côté du texte.
+  const iconeFiliere = useIconeFormation()
+  // La photo ou la vidéo de présentation (Profil › Médias).
   const media = e.mediaPresentation
   const aActualite = useActualites(e.id).some((a) => a.statut === 'Publiée')
   const [vue, setVue] = useState<number | null>(null)
@@ -120,26 +152,31 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
   const [tousLesAtouts, setTousLesAtouts] = useState(false)
   const atoutsMontres = tousLesAtouts ? atouts : atouts.slice(0, ATOUTS_MONTRES)
   const diplomes = [...new Set(formations.map((f) => f.diplome))]
-  const nomMedia = t(media?.video ? 'fiche.apercu.video' : 'fiche.apercu.photo', { nom: e.sigle || e.nom })
+  const nom = e.sigle || e.nom
+  const nomMedia = t(media?.video ? 'fiche.apercu.video' : 'fiche.apercu.photo', { nom })
+  const valeurCours = cours(formations)
+  const soirSeul = formations.length > 0 && formations.every((f) => !f.mode.includes('Jour'))
   return (
-    <>
-      {/* La présentation sur toute la largeur : la photo ou la vidéo (cadre 4:3, jamais étirée) à gauche, le texte et les points forts à droite ; au-dessus sur téléphone. */}
-      <Carte className={cn('min-w-0 gap-4', media && 'sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start sm:gap-5')}>
+    <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
+      <div className={cn('flex flex-col gap-2 lg:grid lg:items-stretch lg:gap-4', media ? 'lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.1fr)_minmax(0,0.95fr)]' : 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
         {media && (
           <>
             {media.video ? (
-              <TuileVideo grand legende={false} src={media.src} titre={nomMedia} onClick={() => setVue(0)} className="aspect-[4/3] w-full" />
+              <TuileVideo grand legende src={media.src} titre={t('fiche.apercu.decouvrir', { nom })} onClick={() => setVue(0)} className="aspect-[4/3] w-full sm:rounded-lg lg:aspect-auto lg:h-full lg:min-h-[260px]" />
             ) : (
-              <TuilePhoto src={media.src} libelle={nomMedia} onClick={() => setVue(0)} className="aspect-[4/3] w-full" />
+              <TuilePhoto src={media.src} libelle={nomMedia} onClick={() => setVue(0)} className="aspect-[4/3] w-full sm:rounded-lg lg:aspect-auto lg:h-full lg:min-h-[260px]" />
             )}
             <VisionneuseMedias medias={[{ src: media.src, video: media.video, alt: nomMedia }]} index={vue} onClose={() => setVue(null)} />
           </>
         )}
-        <div className="flex min-w-0 flex-col gap-3">
-          <TitreCarte>{t('fiche.apercu.presentation')}</TitreCarte>
+        <Carte className="min-w-0 gap-3">
+          <TitreCarte className="flex items-center gap-2">
+            <Info className="size-5 shrink-0 text-primary" aria-hidden />
+            {t('fiche.apercu.presentation')}
+          </TitreCarte>
           <p className="text-sm leading-relaxed [overflow-wrap:anywhere] text-foreground-soft">{e.description}</p>
           {atouts.length > 0 && (
-            <ul className={cn('grid gap-2', atouts.length > 3 && 'lg:grid-cols-2 lg:gap-x-4')}>
+            <ul className="grid gap-2">
               {atoutsMontres.map((a, i) => (
                 <li key={`${i}-${a}`} className="flex min-w-0 items-start gap-2.5 text-sm font-semibold [overflow-wrap:anywhere] text-foreground">
                   <CircleCheck className="mt-px size-[18px] shrink-0 fill-success text-card" aria-hidden />
@@ -153,44 +190,62 @@ export function ApercuEtablissement({ e, formations, ongletFormations }: { e: Et
               {tousLesAtouts ? t('fiche.apercu.atoutsMoins') : t('fiche.apercu.atoutsPlus', { count: atouts.length - ATOUTS_MONTRES })}
             </Button>
           )}
+        </Carte>
+        <Carte className="min-w-0 gap-1">
+          <TitreCarte className="flex items-center gap-2">
+            <Building2 className="size-5 shrink-0 text-primary" aria-hidden />
+            {t('fiche.apercu.infosCles')}
+          </TitreCarte>
+          <dl className="flex flex-col">
+            <LigneCleIcone icone={GraduationCap} cle={centre ? t('fiche.apercu.cles.nbCours') : t('fiche.apercu.cles.formations')} valeur={formations.length} />
+            <LigneCleIcone icone={centre ? Languages : Layers} cle={centre ? t('fiche.apercu.cles.langues') : t('fiche.apercu.cles.filieres')} valeur={principales.length} />
+            <LigneCleIcone icone={Award} cle={centre ? t('fiche.apercu.cles.attestations') : t('fiche.apercu.cles.diplomes')} valeur={diplomes.join(', ') || '—'} />
+            <LigneCleIcone icone={soirSeul ? Moon : Sun} cle={t('fiche.apercu.cles.cours')} valeur={valeurCours} />
+            <LigneCleIcone icone={MapPin} cle={t('fiche.apercu.cles.localisation')} valeur={`${e.ville} – ${e.quartier}`} />
+          </dl>
+        </Carte>
+      </div>
+      {(principales.length > 0 || actions) && (
+        <div className={cn('flex flex-col gap-2 lg:grid lg:items-stretch lg:gap-4', actions && principales.length > 0 && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
+          {principales.length > 0 && (
+            <Carte>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <TitreCarte className="flex items-center gap-2">
+                  <Layers className="size-5 shrink-0 text-primary" aria-hidden />
+                  {centre ? t('fiche.apercu.principalesLangues') : t('fiche.apercu.principales')}
+                </TitreCarte>
+                <Lien to={ongletFormations} className="text-meta font-bold text-primary no-underline hover:underline">
+                  {t('fiche.apercu.voirPlus')}
+                </Lien>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+                {principales.map((f) => {
+                  const { icone: Icone, pastille } = iconeFiliere(f, formations.find((x) => x.filiere === f)?.domaine)
+                  return (
+                    <Lien key={f} to={ongletFormations} className={cn('flex min-w-0 flex-col items-center justify-center gap-2 rounded-lg px-2.5 py-4 text-center no-underline transition-shadow hover:shadow-card-hover motion-reduce:transition-none', pastille)}>
+                      <Icone className="size-7" aria-hidden />
+                      <span className="text-meta leading-tight font-extrabold [overflow-wrap:anywhere] text-foreground">{f}</span>
+                    </Lien>
+                  )
+                })}
+              </div>
+            </Carte>
+          )}
+          {actions}
         </div>
-      </Carte>
-      {/* Les informations clés en une rangée de tuiles. */}
-      <Carte className="min-w-0">
-        <TitreCarte>{t('fiche.apercu.infosCles')}</TitreCarte>
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          <LigneCle cle={centre ? t('fiche.apercu.cles.nbCours') : t('fiche.apercu.cles.formations')} valeur={formations.length} />
-          <LigneCle cle={centre ? t('fiche.apercu.cles.langues') : t('fiche.apercu.cles.filieres')} valeur={principales.length} />
-          <LigneCle cle={centre ? t('fiche.apercu.cles.attestations') : t('fiche.apercu.cles.diplomes')} valeur={diplomes.join(', ') || '—'} />
-          <LigneCle cle={t('fiche.apercu.cles.cours')} valeur={cours(formations)} />
-          <LigneCle cle={t('fiche.apercu.cles.localisation')} valeur={`${e.ville} – ${e.quartier}`} />
-        </dl>
-      </Carte>
-      {principales.length > 0 && (
-        <Carte>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <TitreCarte>{centre ? t('fiche.apercu.principalesLangues') : t('fiche.apercu.principales')}</TitreCarte>
-            <Lien to={ongletFormations} className="text-meta font-bold text-primary no-underline hover:underline">
-              {t('fiche.apercu.voirPlus')}
-            </Lien>
-          </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fit,minmax(120px,1fr))]">
-            {principales.map((f) => (
-              <Lien key={f} to={ongletFormations} className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-md bg-muted px-2 py-3.5 text-center text-meta font-bold [overflow-wrap:anywhere] text-foreground no-underline hover:bg-accent hover:text-primary">
-                {centre ? <Languages className="size-6 text-primary" aria-hidden /> : <Layers className="size-6 text-primary" aria-hidden />}
-                {f}
-              </Lien>
-            ))}
-          </div>
-        </Carte>
       )}
-      {aActualite && (
-        <Carte>
-          <TitreCarte>{t('fiche.apercu.actualite')}</TitreCarte>
-          <Actualite id={e.id} />
-        </Carte>
+      {(aActualite || contact) && (
+        <div className={cn('flex flex-col gap-2 lg:grid lg:items-start lg:gap-4', aActualite && contact && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
+          {aActualite && (
+            <Carte>
+              <TitreCarte>{t('fiche.apercu.actualite')}</TitreCarte>
+              <Actualite id={e.id} />
+            </Carte>
+          )}
+          {contact}
+        </div>
       )}
-    </>
+    </div>
   )
 }
 

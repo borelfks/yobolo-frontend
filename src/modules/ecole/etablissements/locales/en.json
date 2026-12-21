@@ -702,7 +702,8 @@
       "atoutsPlus_one": "See the other strength",
       "atoutsPlus_other": "See the {{count}} other strengths",
       "atoutsMoins": "See less",
-      "principalesLangues": "Languages taught"
+      "principalesLangues": "Languages taught",
+      "decouvrir": "Discover {{nom}}"
     },
     "formations": {
       "titre": "Our programmes ({{n}})",
@@ -740,23 +741,7 @@
     "aside": {
       "contacter": "Contact the institution",
       "appeler": "Call",
-      "whatsapp": "WhatsApp",
-      "autres": {
-        "ipes": "Other IPES",
-        "cfp": "Other CFP",
-        "centres-linguistiques": "Other language centres",
-        "autres": "Other institutions"
-      },
-      "voirListe": {
-        "ipes_one": "See the IPES →",
-        "ipes_other": "See the {{count}} IPES →",
-        "cfp_one": "See the CFP →",
-        "cfp_other": "See the {{count}} CFP →",
-        "centres-linguistiques_one": "See the centre →",
-        "centres-linguistiques_other": "See the {{count}} centres →",
-        "autres_one": "See the institution →",
-        "autres_other": "See the {{count}} institutions →"
-      }
+      "whatsapp": "WhatsApp"
     },
     "apercuPublic": {
       "texte": "Preview of your public page: this is what visitors see.",

@@ -702,7 +702,8 @@
       "atoutsPlus_one": "Voir l’autre point fort",
       "atoutsPlus_other": "Voir les {{count}} autres points forts",
       "atoutsMoins": "Voir moins",
-      "principalesLangues": "Langues enseignées"
+      "principalesLangues": "Langues enseignées",
+      "decouvrir": "Découvrir {{nom}}"
     },
     "formations": {
       "titre": "Nos formations ({{n}})",
@@ -740,23 +741,7 @@
     "aside": {
       "contacter": "Contacter l’établissement",
       "appeler": "Appeler",
-      "whatsapp": "WhatsApp",
-      "autres": {
-        "ipes": "Autres IPES",
-        "cfp": "Autres CFP",
-        "centres-linguistiques": "Autres centres linguistiques",
-        "autres": "Autres établissements"
-      },
-      "voirListe": {
-        "ipes_one": "Voir l’IPES →",
-        "ipes_other": "Voir les {{count}} IPES →",
-        "cfp_one": "Voir le CFP →",
-        "cfp_other": "Voir les {{count}} CFP →",
-        "centres-linguistiques_one": "Voir le centre →",
-        "centres-linguistiques_other": "Voir les {{count}} centres →",
-        "autres_one": "Voir l’établissement →",
-        "autres_other": "Voir les {{count}} établissements →"
-      }
+      "whatsapp": "WhatsApp"
     },
     "apercuPublic": {
       "texte": "Aperçu de votre page publique : c’est ce que voient les visiteurs.",

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Eye, Image as ImageIcon, Images, Play, Send } from 'lucide-react'
+import { Eye, Image as ImageIcon, Images, Play, Send, type LucideIcon } from 'lucide-react'
 import { Encadre } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Skeleton } from '@/shared/shadcn/skeleton'
@@ -16,8 +16,8 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { loadSession } from '@/shared/utils/storage'
 
-/** Un onglet de fiche (un segment de l'adresse ; `fin` : actif sur son adresse exacte seulement). */
-export type OngletFiche = { to: string; label: string; fin?: boolean }
+/** Un onglet de fiche (un segment de l'adresse ; `fin` : actif sur son adresse exacte seulement ; `icone` : devant le nom, maquette « Fiche IPC »). */
+export type OngletFiche = { to: string; label: string; fin?: boolean; icone?: LucideIcon }
 
 /**
  * L'en-tête d'une fiche (établissement, auto-école) : photo de couverture,
@@ -42,7 +42,8 @@ export function EnteteFiche({ couverture, logo, logoAlt, nom, sousTitre, meta, a
       {onglets.length > 0 ? (
         <nav aria-label={t('fiche.ongletsAria')} className="mt-3 flex gap-6 overflow-x-auto border-t border-border px-5 [scrollbar-width:none] sm:overflow-visible">
           {onglets.map((o) => (
-            <LienActif key={o.to} to={o.to} end={o.fin} className={tabTriggerClasses}>
+            <LienActif key={o.to} to={o.to} end={o.fin} className={cn(tabTriggerClasses, o.icone && 'inline-flex items-center gap-2')}>
+              {o.icone && <o.icone className="size-[18px] shrink-0" aria-hidden />}
               {o.label}
             </LienActif>
           ))}
