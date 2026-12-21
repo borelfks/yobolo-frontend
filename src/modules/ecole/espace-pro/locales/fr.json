@@ -223,6 +223,8 @@
       },
       "annee": "Année de création",
       "choisirAnnee": "Choisir l’année",
+      "horaires": "Horaires d’ouverture",
+      "horairesExemple": "Ex. : Lun – Sam : 08h – 18h",
       "presentation": "Présentation (courte)",
       "caracteres": "{{n}} / {{max}} caractères",
       "atouts": {

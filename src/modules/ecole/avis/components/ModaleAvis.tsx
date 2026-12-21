@@ -50,7 +50,7 @@ export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendez
   const [texte, setTexte] = useState('')
   const [envoi, setEnvoi] = useState(false)
   const [erreurs, setErreurs] = useState<{ note?: string; texte?: string; profil?: string }>({})
-  // Établissement : qui écrit (étudiant, ancien étudiant, entreprise) ; une entreprise est choisie d'avance.
+  // Établissement et auto-école : qui écrit (étudiant, ancien étudiant, entreprise) ; une entreprise est choisie d'avance.
   const profilDepart: ProfilAvis | '' = account?.role === 'entreprise' ? 'entreprise' : ''
   const [profil, setProfil] = useState<ProfilAvis | ''>(profilDepart)
 
@@ -66,7 +66,7 @@ export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendez
     const suite = {
       note: note === 0 ? t('donnerAvis.toasts.note') : undefined,
       texte: texte.trim().length < 10 ? t('donnerAvis.toasts.tropCourt') : undefined,
-      profil: genre === 'etablissement' && !profil ? t('donnerAvis.toasts.profil') : undefined,
+      profil: (genre === 'etablissement' || ae) && !profil ? t('donnerAvis.toasts.profil') : undefined,
     }
     setErreurs(suite)
     if (suite.note || suite.texte || suite.profil) return
@@ -79,7 +79,7 @@ export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendez
       } else if (genre === 'talent') {
         await data.create('avisTalents', { ...auteur, talentId: id, entrepriseId: entrepriseId ?? '', utile: 0 }, 'avis')
       } else if (ae) {
-        await data.create('avisAutoEcoles', { ...auteur, autoEcoleId: id }, 'avis')
+        await data.create('avisAutoEcoles', { ...auteur, autoEcoleId: id, profil: profil || 'etudiant', utile: 0 }, 'avis')
       } else {
         const qui = profil || 'etudiant'
         await data.create('avisEtablissements', { ...auteur, etablissementId: id, profil: qui, role: fr(`donnerAvis.profils.${qui}`), utile: 0 }, 'avis')
@@ -113,7 +113,7 @@ export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendez
       }
     >
       <p className="text-sm text-foreground-soft">{genre === 'talent' ? t('donnerAvis.introTalent') : genre === 'consultant' ? t('donnerAvis.introConsultant') : t('donnerAvis.intro')}</p>
-      {genre === 'etablissement' && (
+      {(genre === 'etablissement' || ae) && (
         <Champ id="avis-profil" label={t('donnerAvis.profil')} requis erreur={erreurs.profil}>
           <RadioGroup
             id="avis-profil"

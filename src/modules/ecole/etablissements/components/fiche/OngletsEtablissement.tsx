@@ -37,7 +37,7 @@ import { parseISO, startOfDay } from 'date-fns'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
 
 /** Une ligne « libellé … valeur » des rubriques (gris à gauche, en gras à droite) ; `icone` devant le libellé (onglet Informations, maquette). */
-export function LigneInfo({ cle, valeur, icone: Icone }: { cle: string; valeur: string; icone?: LucideIcon | ComponentType<{ className?: string; 'aria-hidden'?: boolean }> }) {
+export function LigneInfo({ cle, valeur, icone: Icone }: { cle: string; valeur: ReactNode; icone?: LucideIcon | ComponentType<{ className?: string; 'aria-hidden'?: boolean }> }) {
   return (
     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
       <dt className="flex items-center gap-2 text-muted-foreground">

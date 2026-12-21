@@ -145,7 +145,8 @@
       "facts": {
         "founded": "Year founded",
         "location": "Location",
-        "status": "Status"
+        "status": "Status",
+        "hours": "Opening hours"
       },
       "licences": "Licences offered",
       "gallery": "Gallery ({{count}})",
@@ -194,13 +195,7 @@
       "vide": "No photos yet."
     },
     "reviews": {
-      "basedOn_one": "Based on {{count}} verified review",
-      "basedOn_other": "Based on {{count}} verified reviews",
-      "title": "Learner reviews ({{count}})",
-      "mostRecent": "Most recent",
-      "bestRated": "Highest rated",
       "replyFrom": "Reply from the driving school",
-      "trier": "Sort:",
       "invitation": "Be the first to review this driving school."
     },
     "fiche": {

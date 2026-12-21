@@ -55,6 +55,7 @@ export function InfosEcole({ f, tuiles }: { f: FicheEcoleDonnees; tuiles: Tuile[
           sous={t('ecole.page.sous')}
           lignes={[
             { cle: 'annee', libelle: t('ecole.page.annee'), valeur: e.anneeCreation ?? nr },
+            ...(e.type === 'Auto-école' ? [{ cle: 'horaires', libelle: t('ecole.page.horaires'), valeur: e.horaires?.trim() || nr }] : []),
             { cle: 'presentation', libelle: t('ecole.page.presentation'), valeur: e.description || nr },
             { cle: 'mission', libelle: t('ecole.page.mission'), valeur: e.mission?.trim() || nr },
             { cle: 'pointsCles', libelle: t('ecole.page.pointsCles'), valeur: (e.pointsCles ?? []).map((p) => p.texte).join(' · ') || nr },

@@ -1,20 +1,19 @@
-import { useState } from 'react'
+import { createElement, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useMedias, usePermisCatalogue, useSessions } from '@/data/hooks'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/shadcn/table'
-import { VisionneuseMedias } from '@/shared/blocs/Visionneuse'
 import { Lien } from '@/shared/ui/Lien'
 import type { AutoEcole, PermisCode } from '@/shared/types'
 import { fcfa } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
-import { TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { cn } from '@/shared/utils/cn'
-import { ListeCoches } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
+import { ListeCoches, PourquoiNousChoisir } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
+import { ICONES_PERMIS } from '@/modules/ecole/auto-ecoles/autoEcolePermis'
+import { BadgeCheck, CalendarDays, CarFront, Check, Clock, Info, ListChecks, MapPin } from 'lucide-react'
 import { parDate, permisDe, prixDe, sessionDays, sessionDuration, sessionHours, TYPES_FORMATION, type TypeFormation } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
-import { GalerieEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
+import { GalerieEtablissement, LigneInfo } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { demoDate } from '@/shared/utils/dates'
 
 /** Une puce « Catégorie de permis » : toutes, ou un permis. */
@@ -44,78 +43,89 @@ function PucesPermis({ codes, valeur, onChange }: { codes: PermisCode[]; valeur:
 
 /* --- 1. Aperçu -------------------------------------------------------------- */
 
-/** Onglet « Aperçu » : sa présentation (avec sa photo ou vidéo de présentation), ses repères, ses permis, ses albums ; la carte du lieu est dans « Contact & accès ». */
+/**
+ * Onglet « Aperçu » (maquette, page 35) : à gauche la présentation (du texte
+ * seul, sans image, comme la maquette) et les informations clés ; au milieu les
+ * permis proposés en tuiles (icône, permis, nom ; vers la page du permis) et
+ * « Pourquoi nous choisir ? » sur deux colonnes ; dessous la galerie en
+ * albums. « Contact & accès » est dans la colonne de droite.
+ */
 export function ApercuAutoEcole({ a }: { a: AutoEcole }) {
   const { t } = useTranslation('driving-schools')
   const codes = permisDe(a)
   const nbMedias = useMedias(a.id).length
-  const media = a.mediaPresentation
-  const [vue, setVue] = useState<number | null>(null)
-  const nomMedia = t(media?.video ? 'profile.overview.video' : 'profile.overview.photo', { name: a.sigle || a.nom })
-  const faits = [
-    ...(a.creation ? [{ k: t('profile.overview.facts.founded'), v: String(a.creation) }] : []),
-    { k: t('profile.overview.facts.location'), v: `${a.ville} – ${a.quartier}` },
-    ...(a.agreee ? [{ k: t('profile.overview.facts.status'), v: t('common.approved') }] : []),
-  ]
   return (
-    <>
-      {/* Comme la fiche d'un établissement : la photo ou la vidéo (4:3) à gauche du texte, au-dessus sur téléphone. */}
-      <Carte className={cn('min-w-0 gap-4', media && 'sm:grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-start sm:gap-5')}>
-        {media && (
-          <>
-            {media.video ? (
-              <TuileVideo grand legende={false} src={media.src} titre={nomMedia} onClick={() => setVue(0)} className="aspect-[4/3] w-full" />
-            ) : (
-              <TuilePhoto src={media.src} libelle={nomMedia} onClick={() => setVue(0)} className="aspect-[4/3] w-full" />
-            )}
-            <VisionneuseMedias medias={[{ src: media.src, video: media.video, alt: nomMedia }]} index={vue} onClose={() => setVue(null)} />
-          </>
-        )}
-        <div className="flex min-w-0 flex-col gap-3">
-          <TitreCarte>{t('profile.overview.presentationTitle')}</TitreCarte>
+    <div className="flex min-w-0 flex-col gap-2 lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-4">
+      <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
+        <Carte className="min-w-0 gap-3">
+          <TitreCarte className="flex items-center gap-2">
+            <Info className="size-5 shrink-0 text-primary" aria-hidden />
+            {t('profile.overview.presentationTitle')}
+          </TitreCarte>
           <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{a.description}</p>
-        </div>
-      </Carte>
-      <Carte>
-        <TitreCarte>{t('profile.overview.keyInfo')}</TitreCarte>
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {faits.map((f) => (
-            <div key={f.k} className="flex flex-col gap-0.5 rounded-md bg-background px-3 py-2.5">
-              <dt className="text-xs text-muted-foreground">{f.k}</dt>
-              <dd className="text-sm font-bold [overflow-wrap:anywhere] text-foreground">{f.v}</dd>
-            </div>
-          ))}
-        </dl>
-        <TitreCarte niveau={3} className="mt-1">
-          {t('profile.overview.licences')}
-        </TitreCarte>
-        <ul className="flex flex-wrap gap-2">
-          {codes.map((c) => (
-            <li key={c}>
-              <Lien to={ROUTES.license(a.id, c)} aria-label={t('profile.fiche.permisAria', { code: c })} className="flex h-9 items-center gap-2 rounded-full bg-background py-1 pr-3.5 pl-1.5 text-meta font-bold text-foreground no-underline hover:bg-primary-wash">
-                <CodePermis code={c} rond />
-                {t(`permis.${c}.name`)}
-              </Lien>
-            </li>
-          ))}
-        </ul>
-      </Carte>
-      {/* La galerie en albums, comme l'onglet Galerie : les six premiers. */}
+        </Carte>
+        <Carte className="min-w-0 gap-0">
+          <TitreCarte className="flex items-center gap-2 pb-2">
+            <ListChecks className="size-5 shrink-0 text-primary" aria-hidden />
+            {t('profile.overview.keyInfo')}
+          </TitreCarte>
+          <dl>
+            {a.creation > 0 && <LigneInfo icone={CalendarDays} cle={t('profile.overview.facts.founded')} valeur={String(a.creation)} />}
+            <LigneInfo icone={MapPin} cle={t('profile.overview.facts.location')} valeur={`${a.ville} – ${a.quartier}`} />
+            {a.horaires && <LigneInfo icone={Clock} cle={t('profile.overview.facts.hours')} valeur={a.horaires} />}
+            {a.agreee && (
+              <LigneInfo
+                icone={BadgeCheck}
+                cle={t('profile.overview.facts.status')}
+                valeur={
+                  <Badge variant="solid-green">
+                    <Check aria-hidden />
+                    {t('common.approved')}
+                  </Badge>
+                }
+              />
+            )}
+          </dl>
+        </Carte>
+      </div>
+      <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
+        <Carte className="@container min-w-0 gap-3">
+          <TitreCarte className="flex items-center gap-2">
+            <CarFront className="size-5 shrink-0 text-primary" aria-hidden />
+            {t('profile.overview.licences')}
+          </TitreCarte>
+          <ul className="grid grid-cols-2 gap-2 @[24rem]:grid-cols-4">
+            {codes.map((c) => (
+              <li key={c} className="min-w-0">
+                <Lien to={ROUTES.license(a.id, c)} aria-label={t('profile.fiche.permisAria', { code: c })} className="flex h-full flex-col items-center gap-1.5 rounded-lg bg-muted px-1 py-3.5 text-center no-underline transition-colors hover:bg-primary-wash motion-reduce:transition-none">
+                  {createElement(ICONES_PERMIS[c], { className: 'size-7 text-primary', 'aria-hidden': true })}
+                  <b className="text-sm text-foreground">{t('common.licence', { code: c })}</b>
+                  <span className="w-full text-meta leading-tight break-words hyphens-auto text-muted-foreground">{t(`permis.${c}.name`)}</span>
+                </Lien>
+              </li>
+            ))}
+          </ul>
+        </Carte>
+        <PourquoiNousChoisir atouts={a.atouts} large />
+      </div>
+      {/* La galerie en albums, comme l'onglet Galerie : les trois premiers, sur une ligne. */}
       {nbMedias > 0 && (
-        <GalerieEtablissement
-          e={a}
-          pour="auto-ecole"
-          titre={t('profile.overview.gallery', { count: nbMedias })}
-          intro={null}
-          max={6}
-          lien={
-            <Lien to={ROUTES.drivingSchool(a.id, 'galerie')} className="text-sm font-bold text-primary no-underline hover:underline">
-              {t('profile.overview.seeGallery')}
-            </Lien>
-          }
-        />
+        <div className="min-w-0 lg:col-span-2">
+          <GalerieEtablissement
+            e={a}
+            pour="auto-ecole"
+            titre={t('profile.overview.gallery', { count: nbMedias })}
+            intro={null}
+            max={3}
+            lien={
+              <Lien to={ROUTES.drivingSchool(a.id, 'galerie')} className="text-sm font-bold text-primary no-underline hover:underline">
+                {t('profile.overview.seeGallery')}
+              </Lien>
+            }
+          />
+        </div>
       )}
-    </>
+    </div>
   )
 }
 

@@ -145,7 +145,8 @@
       "facts": {
         "founded": "Année de création",
         "location": "Localisation",
-        "status": "Statut"
+        "status": "Statut",
+        "hours": "Horaires"
       },
       "licences": "Permis proposés",
       "gallery": "Galerie ({{count}})",
@@ -194,13 +195,7 @@
       "vide": "Aucune photo pour le moment."
     },
     "reviews": {
-      "basedOn_one": "Basée sur {{count}} avis vérifiés",
-      "basedOn_other": "Basée sur {{count}} avis vérifiés",
-      "title": "Avis des apprenants ({{count}})",
-      "mostRecent": "Les plus récents",
-      "bestRated": "Les mieux notés",
       "replyFrom": "Réponse de l’auto-école",
-      "trier": "Trier :",
       "invitation": "Soyez le premier à donner votre avis sur cette auto-école."
     },
     "fiche": {

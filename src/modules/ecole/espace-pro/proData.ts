@@ -78,7 +78,7 @@ export function lirePointsCles(texte: string): PointCle[] {
 export function patchEtablissement(valeurs: Valeurs): Partial<Etablissement> {
   const patch: Partial<Etablissement> = {}
   const s = (cle: string) => (typeof valeurs[cle] === 'string' ? (valeurs[cle] as string) : undefined)
-  const champs = ['nom', 'sigle', 'description', 'mission', 'region', 'departement', 'arrondissement', 'ville', 'quartier', 'telephone', 'email', 'anneeCreation', 'lieuDit', 'adresse', 'siteWeb', 'niu'] as const
+  const champs = ['nom', 'sigle', 'description', 'mission', 'region', 'departement', 'arrondissement', 'ville', 'quartier', 'telephone', 'email', 'anneeCreation', 'horaires', 'lieuDit', 'adresse', 'siteWeb', 'niu'] as const
   for (const champ of champs) {
     const v = s(champ)
     if (v !== undefined) patch[champ] = v

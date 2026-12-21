@@ -204,5 +204,19 @@
   {"id":"agrement-auto-ecole-moteur","etablissementId":"auto-ecole-moteur","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2005/0289","delivreLe":"2005-04-18"},
   {"id":"agrement-auto-ecole-prestige-de-loum","etablissementId":"auto-ecole-prestige-de-loum","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2002/0597","delivreLe":"2002-08-12"},
   {"id":"agrement-auto-ecole-ceinture","etablissementId":"auto-ecole-ceinture","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2018/0430","delivreLe":"2018-10-22"},
-  {"id":"agrement-auto-ecole-autoroute-de-yaounde","etablissementId":"auto-ecole-autoroute-de-yaounde","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2008/0539","delivreLe":"2008-01-19"}
+  {"id":"agrement-auto-ecole-autoroute-de-yaounde","etablissementId":"auto-ecole-autoroute-de-yaounde","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2008/0539","delivreLe":"2008-01-19"},
+  {"id":"agrement-nord-conduite","etablissementId":"nord-conduite","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2018/0798","delivreLe":"2018-10-03"},
+  {"id":"agrement-securite-routiere","etablissementId":"securite-routiere","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2014/0732","delivreLe":"2014-11-27"},
+  {"id":"agrement-auto-ecole-avenir-de-maroua","etablissementId":"auto-ecole-avenir-de-maroua","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2004/0864","delivreLe":"2004-11-17"},
+  {"id":"agrement-auto-ecole-horizon","etablissementId":"auto-ecole-horizon","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2001/0136","delivreLe":"2001-11-12"},
+  {"id":"agrement-auto-ecole-etoile-de-douala","etablissementId":"auto-ecole-etoile-de-douala","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2003/0548","delivreLe":"2003-09-26"},
+  {"id":"agrement-auto-ecole-confiance","etablissementId":"auto-ecole-confiance","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/1997/0210","delivreLe":"1997-11-15"},
+  {"id":"agrement-auto-ecole-moteur-de-tibati","etablissementId":"auto-ecole-moteur-de-tibati","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2019/0715","delivreLe":"2019-05-13"},
+  {"id":"agrement-auto-ecole-la-route-sure-de-bafang","etablissementId":"auto-ecole-la-route-sure-de-bafang","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2008/0853","delivreLe":"2008-07-15"},
+  {"id":"agrement-auto-ecole-route-royale-de-douala","etablissementId":"auto-ecole-route-royale-de-douala","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/1998/0247","delivreLe":"1998-01-03"},
+  {"id":"agrement-auto-ecole-autoroute-de-ngaoundere","etablissementId":"auto-ecole-autoroute-de-ngaoundere","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2019/0523","delivreLe":"2019-02-18"},
+  {"id":"agrement-auto-ecole-le-carrefour-de-nkongsamba","etablissementId":"auto-ecole-le-carrefour-de-nkongsamba","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/1997/0395","delivreLe":"1997-06-21"},
+  {"id":"agrement-auto-ecole-avenir","etablissementId":"auto-ecole-avenir","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/1995/0821","delivreLe":"1995-07-27"},
+  {"id":"agrement-auto-ecole-volant-d-or","etablissementId":"auto-ecole-volant-d-or","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/1996/0701","delivreLe":"1996-10-12"},
+  {"id":"agrement-auto-ecole-route-royale","etablissementId":"auto-ecole-route-royale","nature":"creation","autorite":"MINT","numero":"MINT/DTT/AE/2017/0754","delivreLe":"2017-12-19"}
 ]

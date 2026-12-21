@@ -31,6 +31,8 @@ export type Etablissement = {
   /** Photo de l'encart de la préinscription. */
   photoPreinscription?: string
   anneeCreation?: string
+  /** Horaires d'ouverture d'une auto-école (Profil › Informations générales ; « Lun – Sam : 08h – 18h »). */
+  horaires?: string
   /** Lieu-dit et adresse complète (Profil › Coordonnées). */
   lieuDit?: string
   adresse?: string
@@ -205,6 +207,8 @@ export type AutoEcole = {
   sigle?: string
   lieuDit?: string
   mediaPresentation?: { src: string; video: boolean }
+  /** Ses horaires d'ouverture, saisis dans son profil (« Lun – Sam : 08h – 18h »). */
+  horaires?: string
 }
 
 /* --- Inscription en auto-école --------------------------------------------- */
@@ -375,6 +379,8 @@ export type AvisAutoEcole = {
   avatar: string
   /** Nombre de « Utile » reçus. */
   utile?: number
+  /** Étudiant, ancien étudiant ou entreprise (comme un avis d'établissement, 2026-12-21). */
+  profil?: ProfilAvis
 }
 
 export type Actualite = {

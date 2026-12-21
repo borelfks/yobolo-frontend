@@ -65,6 +65,7 @@ function versAutoEcole(e: Etablissement, avis: AvisAutoEcole[], inscriptions: In
     sigle: e.sigle || undefined,
     lieuDit: e.lieuDit,
     mediaPresentation: e.mediaPresentation,
+    horaires: e.horaires,
     note: moyenne(siens.map((x) => x.note)),
     avis: siens.length,
     formes: inscriptions.filter((i) => i.autoEcoleId === e.id && i.statut !== 'Annulée').length,

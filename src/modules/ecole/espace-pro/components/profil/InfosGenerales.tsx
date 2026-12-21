@@ -58,6 +58,12 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
           <Champ id={`${id}-annee`} label={t('annee')}>
             <ListeDeroulante id={`${id}-annee`} valeur={form.texte('anneeCreation', ecole.anneeCreation ?? '')} onChange={(v) => form.changer('anneeCreation', v)} placeholder={t('choisirAnnee')} options={ANNEES.map((a) => ({ value: a, label: a }))} />
           </Champ>
+          {/* Une auto-école : ses horaires d'ouverture, montrés dans « Informations clés » de sa fiche (maquette, page 35). */}
+          {autoEcole && (
+            <Champ id={`${id}-horaires`} label={t('horaires')} facultatif>
+              <Input id={`${id}-horaires`} maxLength={80} placeholder={t('horairesExemple')} value={form.texte('horaires', ecole.horaires ?? '')} onChange={(e) => form.changer('horaires', e.target.value)} />
+            </Champ>
+          )}
         </div>
         <Champ id={`${id}-desc`} label={t('presentation')} erreur={form.erreur('description')}>
           <Textarea id={`${id}-desc`} rows={4} maxLength={300} value={description} onChange={(e) => form.changer('description', e.target.value)} />

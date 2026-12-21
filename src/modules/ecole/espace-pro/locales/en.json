@@ -222,6 +222,8 @@
         "autre": "Other training institution"
       },
       "annee": "Year founded",
+      "horaires": "Opening hours",
+      "horairesExemple": "E.g. Mon – Sat: 8am – 6pm",
       "choisirAnnee": "Choose the year",
       "presentation": "Overview (short)",
       "caracteres": "{{n}} / {{max}} characters",

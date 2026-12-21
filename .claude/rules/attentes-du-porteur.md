@@ -39,7 +39,7 @@ Il écrit vite, avec des fautes de frappe : lire l'intention, et en cas de vrai 
 
 ## Ce qu'il a refusé (ne pas le reproposer)
 - Toucher à la **landing** (sauf ses couleurs et sa police, accordées le 2026-11-30).
-- Les **frais de formation** (nulle part), les **horaires** d'ouverture, le **registre du commerce (RCCM)** pour les écoles (il reste pour les entreprises).
+- Les **frais de formation** (nulle part), les **horaires** d'ouverture d'un établissement (une auto-école les a de nouveau depuis le 2026-12-21, à sa demande : « mets ce qui est sur l'image »), le **registre du commerce (RCCM)** pour les écoles (il reste pour les entreprises).
 - La **validation par YIBOLO** des comptes école et des formations ; les **brouillons** de formation ; le bouton « Aperçu » d'une formation.
 - La **préinscription**, l'**inscription en auto-école** et **Mon espace** (masqués, code gardé).
 - La **comparaison** d'établissements, le « Suivre » d'un expert, les **alertes emploi**.

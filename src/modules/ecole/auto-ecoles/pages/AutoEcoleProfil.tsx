@@ -56,7 +56,8 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
   const cotes = (
     <>
       <ContactAutoEcole a={a} visible={visible} apercu={apercu} />
-      <PourquoiNousChoisir atouts={a.atouts} />
+      {/* Dans l'Aperçu, « Pourquoi nous choisir ? » est au milieu de la page (maquette, page 35). */}
+      {onglet !== '' && <PourquoiNousChoisir atouts={a.atouts} />}
     </>
   )
   return (
@@ -94,13 +95,15 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
           // Les cartes de contact sont masquées dans la Galerie pour le moment (demande du 2026-12-21) :
           // cotes={cotes}
         />
+      ) : onglet === 'avis' ? (
+        // Les avis sur toute la largeur, comme la fiche d'un établissement (sans la colonne de contact, 2026-12-21).
+        <AvisAutoEcole a={a} />
       ) : (
         <GrilleFiche aside={cotes}>
           {onglet === '' && <ApercuAutoEcole a={a} />}
           {onglet === 'formations' && <FormationsAutoEcole a={a} />}
           {onglet === 'tarifs' && <TarifsAutoEcole a={a} />}
           {onglet === 'planning' && <PlanningAutoEcole a={a} />}
-          {onglet === 'avis' && <AvisAutoEcole a={a} />}
         </GrilleFiche>
       )}
     </>
