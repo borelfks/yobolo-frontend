@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Globe, Mail, MessageCircle, Phone, PhoneCall, type LucideIcon } from 'lucide-react'
+import { Globe, Mail, Phone, PhoneCall, type LucideIcon } from 'lucide-react'
+import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import { Button } from '@/shared/shadcn/button'
 import type { Etablissement } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
@@ -56,7 +57,7 @@ export function ContactEtablissement({ e, apercu = false, favori = false, contac
               {e.whatsapp !== false && (
                 <Button asChild variant="secondary" className="px-3">
                   <a href={lienWhatsApp(e.telephone)} target="_blank" rel="noreferrer">
-                    <MessageCircle aria-hidden />
+                    <LogoMarque marque="whatsapp" />
                     {t('fiche.aside.whatsapp')}
                   </a>
                 </Button>

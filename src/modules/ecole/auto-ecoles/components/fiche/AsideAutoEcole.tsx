@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CircleCheck } from 'lucide-react'
+import { CircleCheck, Phone } from 'lucide-react'
+import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import { Button } from '@/shared/shadcn/button'
 import type { AutoEcole } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
@@ -57,12 +58,16 @@ export function ContactAutoEcole({ a, visible, apercu = false }: { a: AutoEcole;
         <div className={cn('grid gap-2', (visible.contacts ? 1 : 0) + (whatsapp || visible.adresse ? 1 : 0) === 2 && 'grid-cols-2')}>
           {visible.contacts && (
             <Button asChild className="px-3">
-              <a href={lienTelephone(a.telephone)}>{t('profile.fiche.appeler')}</a>
+              <a href={lienTelephone(a.telephone)}>
+                <Phone aria-hidden />
+                {t('profile.fiche.appeler')}
+              </a>
             </Button>
           )}
           {whatsapp ? (
             <Button asChild variant="secondary" className="px-3">
               <a href={lienWhatsApp(a.telephone)} target="_blank" rel="noreferrer">
+                <LogoMarque marque="whatsapp" />
                 {t('profile.fiche.whatsapp')}
               </a>
             </Button>

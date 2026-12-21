@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
-import { CreditCard, Smartphone } from 'lucide-react'
+import { CreditCard } from 'lucide-react'
+import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import type { SaisiePaiement } from '@/modules/consultation/consultants/paiementClient'
 import { Champ, ChampTelephone, ChampTexte, Encadre } from '@/shared/blocs/Formulaire'
 import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
@@ -20,7 +21,7 @@ export function ChampsPaiement({ valeur, onChange, erreurs, moyens = MOYENS_PAIE
       <RadioGroup value={valeur.moyen} onValueChange={(m) => maj({ moyen: m as MoyenPaiement })} aria-label={t('moyen')} className={moyens.length === 2 ? 'grid gap-2.5 sm:grid-cols-2' : 'grid gap-2.5 sm:grid-cols-3'}>
         {moyens.map((m) => (
           <RadioGroupCard key={m} value={m} className="gap-2.5 px-3.5 py-3">
-            {m === 'carte' ? <CreditCard className="size-5 shrink-0 text-primary" aria-hidden /> : <Smartphone className="size-5 shrink-0 text-primary" aria-hidden />}
+            {m === 'carte' ? <CreditCard className="size-5 shrink-0 text-primary" aria-hidden /> : <LogoMarque marque={m} className="size-6 rounded-md" />}
             <b className="text-sm">{tc(`consultation.moyens.${m}`)}</b>
           </RadioGroupCard>
         ))}

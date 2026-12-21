@@ -17,6 +17,7 @@ import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Champ, ChampTelephone, ChampTexte, Encadre } from '@/shared/blocs/Formulaire'
+import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
@@ -131,7 +132,7 @@ function Contenu() {
             <b className="text-sm text-foreground">{t('modeRetrait')}</b>
             <Rangee
               compacte
-              debut={<Pastille icone={Smartphone} ton="bleu" carree />}
+              debut={moi.encaissement && moi.encaissement.moyen !== 'carte' ? <LogoMarque marque={moi.encaissement.moyen} className="size-9 rounded-lg" /> : <Pastille icone={Smartphone} ton="bleu" carree />}
               titre={t('mobileMoney')}
               detail={moi.encaissement ? `${tc(`consultation.moyens.${moi.encaissement.moyen}`)} · ${moi.encaissement.compte}` : t('aucunCompte')}
               fin={
@@ -308,7 +309,7 @@ function Historique({ moi }: { moi: Expert }) {
         ) : (
           <div>
             {retraits.map((r) => (
-              <Rangee key={r.id} debut={<Pastille icone={Wallet} ton="vert" />} titre={t('retraitVers', { moyen: tc(`consultation.moyens.${r.moyen}`), compte: r.compte })} detail={t('retraitLe', { date: formaterDate(r.le, 'abregee') })} fin={<b className="text-sm text-foreground">{fcfa(r.montant)}</b>} />
+              <Rangee key={r.id} debut={r.moyen === 'carte' ? <Pastille icone={Wallet} ton="vert" /> : <LogoMarque marque={r.moyen} className="size-10 rounded-lg" />} titre={t('retraitVers', { moyen: tc(`consultation.moyens.${r.moyen}`), compte: r.compte })} detail={t('retraitLe', { date: formaterDate(r.le, 'abregee') })} fin={<b className="text-sm text-foreground">{fcfa(r.montant)}</b>} />
             ))}
           </div>
         )}
@@ -365,7 +366,8 @@ function FenetreRetrait({ moi, disponible, onFermer }: { moi: Expert; disponible
       </Champ>
       <RadioGroup value={moyen} onValueChange={(v) => setMoyen(v as MoyenPaiement)} aria-label={t('vers')} className="grid gap-2.5 sm:grid-cols-2">
         {(['mtn', 'orange'] as const).map((m) => (
-          <RadioGroupCard key={m} value={m} className="px-3.5 py-3">
+          <RadioGroupCard key={m} value={m} className="gap-2.5 px-3.5 py-3">
+            <LogoMarque marque={m} className="size-6 rounded-md" />
             <b className="text-sm">{tc(`consultation.moyens.${m}`)}</b>
           </RadioGroupCard>
         ))}

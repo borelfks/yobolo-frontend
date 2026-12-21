@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { differenceInYears } from 'date-fns'
-import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap, MessageCircle, Phone } from 'lucide-react'
+import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap, Phone } from 'lucide-react'
+import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import { useCollection } from '@/data'
 import { useAvisTalent, useRepartitionTalent, type Talent } from '@/data/hooks'
 import { ActionsAvis, FenetreSignalement } from '@/modules/ecole/avis/components/ActionsAvis'
@@ -243,7 +244,7 @@ export function AsideTalent({ talent, domaine, autres, total, valide }: { talent
                 {p.visibilite.whatsapp && c.whatsapp && (
                   <Button asChild variant="outline" size="md">
                     <a href={lienWhatsApp(c.telephone)} target="_blank" rel="noreferrer">
-                      <MessageCircle aria-hidden />
+                      <LogoMarque marque="whatsapp" />
                       {t('whatsapp')}
                     </a>
                   </Button>

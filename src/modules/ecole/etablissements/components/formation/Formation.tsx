@@ -17,13 +17,13 @@ import {
   Languages,
   Layers,
   ListChecks,
-  MessageCircle,
   Monitor,
   Phone,
   Target,
   Users,
   type LucideIcon,
 } from 'lucide-react'
+import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
@@ -417,7 +417,7 @@ export function AsideFormation({ f, e, contact, fiche, apercu = false }: { f: Fo
               (e.whatsapp !== false ? (
                 <Button asChild variant="secondary">
                   <a href={lienWhatsApp(e.telephone)} target="_blank" rel="noreferrer">
-                    <MessageCircle aria-hidden />
+                    <LogoMarque marque="whatsapp" />
                     {t('formationDetail.aside.contact')}
                   </a>
                 </Button>

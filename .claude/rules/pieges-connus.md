@@ -49,7 +49,7 @@ Chaque ligne est un défaut qui a vraiment eu lieu sur ce projet. Le relire avan
 | « Vidéos » de démonstration qui étaient des enregistrements d'écran d'une autre application | pas de vidéo de démonstration dans les données |
 | Photos d'internet avec filigrane (Rawpixel), marque, personnalité connue, personnes blanches | Openverse CC0 / domaine public, `excluded_source=rawpixel` ; **personnes africaines** ou sans personne ; vérifier chaque photo à l'œil |
 | Vrai logo d'une organisation | jamais : logo original (sigle + icône Lucide) |
-| Icônes des réseaux sociaux absentes de lucide | tracés repris de yibolo-client, couleurs en jetons `--color-reseau-*` |
+| Icônes des réseaux sociaux absentes de lucide | `LogoMarque` (`shared/blocs/LogoMarque.tsx`) : tracés repris de yibolo-client, couleurs en jetons `--color-reseau-*` et `--color-marque-*` posées sur le tracé (une couleur de texte du parent ne les change pas) |
 
 ## Carte (Google Maps intégré)
 - Google ne trouve pas une adresse détaillée (« immeuble …, 3e étage ») : la carte montre le **quartier** et la ville, ou le point exact enregistré (`position`).

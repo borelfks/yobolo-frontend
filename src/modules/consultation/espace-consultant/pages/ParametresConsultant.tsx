@@ -12,6 +12,7 @@ import { CartePro, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { CaseACocher, Champ, ChampTelephone, Encadre, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import { Button } from '@/shared/shadcn/button'
 import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import type { Expert, ModeIntervention } from '@/shared/types'
@@ -103,7 +104,8 @@ function Encaissement({ moi }: { moi: Expert }) {
         <div className="flex flex-col gap-4">
           <RadioGroup value={moyen} onValueChange={setMoyen} aria-label={t('moyen')} className="grid gap-2.5 sm:grid-cols-2">
             {MOYENS.map((m) => (
-              <RadioGroupCard key={m} value={m} className="px-3.5 py-3">
+              <RadioGroupCard key={m} value={m} className="gap-2.5 px-3.5 py-3">
+                <LogoMarque marque={m} className="size-6 rounded-md" />
                 <b className="text-sm">{tc(`consultation.moyens.${m}`)}</b>
               </RadioGroupCard>
             ))}

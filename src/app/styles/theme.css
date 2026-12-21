@@ -183,6 +183,10 @@
   --color-reseau-whatsapp: #25d366;
   --color-reseau-facebook: #1877f2;
   --color-reseau-linkedin: #0a66c2;
+  /* Couleurs des marques de paiement (logos de MTN Mobile Money et d'Orange Money). */
+  --color-marque-mtn: #ffcb05;
+  --color-marque-mtn-encre: #000000;
+  --color-marque-orange: #ff7900;
 }
 
 /*

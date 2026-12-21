@@ -1,4 +1,4 @@
-import { createElement, useState, type ReactNode } from 'react'
+import { createElement, useState, type ComponentType, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Award, BadgeCheck, Building2, CalendarDays, ChartColumn, Clock, CircleCheck, CircleHelp, Download, FileText, Globe, GraduationCap, Info, Languages, Layers, Mail, MapPin, Moon, Newspaper, Phone, Search, Sun, Target, X, type LucideIcon } from 'lucide-react'
@@ -10,6 +10,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { Input } from '@/shared/shadcn/input'
 import { VisionneuseMedias, type MediaVisionneuse } from '@/shared/blocs/Visionneuse'
 import { CarteLieu } from '@/shared/blocs/CarteLieu'
+import { IconeWhatsApp } from '@/shared/blocs/LogoMarque'
 import { lienSiteWeb } from '@/shared/utils/liens'
 import { Lien } from '@/shared/ui/Lien'
 import { iconePointCle } from '@/shared/utils/pointsCles'
@@ -36,7 +37,7 @@ import { parseISO, startOfDay } from 'date-fns'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
 
 /** Une ligne « libellé … valeur » des rubriques (gris à gauche, en gras à droite) ; `icone` devant le libellé (onglet Informations, maquette). */
-export function LigneInfo({ cle, valeur, icone: Icone }: { cle: string; valeur: string; icone?: LucideIcon }) {
+export function LigneInfo({ cle, valeur, icone: Icone }: { cle: string; valeur: string; icone?: LucideIcon | ComponentType<{ className?: string; 'aria-hidden'?: boolean }> }) {
   return (
     <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
       <dt className="flex items-center gap-2 text-muted-foreground">
@@ -526,7 +527,7 @@ export function InformationsEtablissement({
     <>
       <dl>
         {/* Contacts et adresse : seulement si l'établissement les montre (Paramètres › Préférences). */}
-        {visible.contacts && <LigneInfo icone={Phone} cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
+        {visible.contacts && <LigneInfo icone={e.whatsapp !== false ? IconeWhatsApp : Phone} cle={e.whatsapp !== false ? r('telephoneWhatsapp') : r('telephone')} valeur={e.telephone} />}
         {visible.contacts && !!e.autresTelephones?.length && <LigneInfo icone={Phone} cle={r('telephone2')} valeur={e.autresTelephones.join(' · ')} />}
         {visible.contacts && <LigneInfo icone={Mail} cle={r('email')} valeur={e.email} />}
         {e.siteWeb && (
