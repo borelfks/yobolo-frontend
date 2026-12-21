@@ -112,11 +112,13 @@ export function AvisEtablissement({ e }: { e: Etablissement }) {
 /** Un avis d'établissement : Utile, Partager, Signaler pour les visiteurs ; Répondre / Modifier / Retirer pour l'établissement sur sa page. */
 function LigneAvis({ a, ecole, peutRepondre, lecture, signale, onSignaler }: { a: Avis; ecole: string; peutRepondre: boolean; lecture: boolean; signale: boolean; onSignaler: () => void }) {
   const { t } = useTranslation('schools')
+  const { t: tr } = useTranslation('reviews')
   const reponse = useReponseAvis(a, 'avisEtablissements', ecole)
   return (
     <ArticleAvis
       avatar={a.avatar}
       nom={a.nom}
+      role={tr(`donnerAvis.profils.${a.profil ?? 'etudiant'}`)}
       meta={quandAvis(a.le)}
       note={a.note}
       texte={a.texte}

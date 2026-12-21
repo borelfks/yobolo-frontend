@@ -43,7 +43,7 @@ Il écrit vite, avec des fautes de frappe : lire l'intention, et en cas de vrai 
 - La **validation par YIBOLO** des comptes école et des formations ; les **brouillons** de formation ; le bouton « Aperçu » d'une formation.
 - La **préinscription**, l'**inscription en auto-école** et **Mon espace** (masqués, code gardé).
 - La **comparaison** d'établissements, le « Suivre » d'un expert, les **alertes emploi**.
-- Le rôle à côté du nom d'un avis (les pastilles Étudiants · Anciens étudiants · Entreprises sont revenues à sa demande le 2026-12-21), les notes par critère, « 4/5 – Très bien », l'encadré « Votre avis sera marqué Vérifié ».
+- Les notes par critère, « 4/5 – Très bien », l'encadré « Votre avis sera marqué Vérifié » (les pastilles Étudiants · Anciens étudiants · Entreprises et la mention du profil à côté du nom d'un avis sont revenues à sa demande le 2026-12-21 ; pas de profil « Autre »).
 - Les **boutons par notification** (« Marquer comme lue », « Supprimer ») : un clic la marque lue.
 - Les écoles et formations **mises en avant sur l'accueil** : l'accueil, ce sont les publications.
 - Les outils de développement de TanStack à l'écran.

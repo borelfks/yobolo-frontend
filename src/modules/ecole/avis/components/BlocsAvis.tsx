@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
+import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
@@ -71,7 +72,7 @@ export function EnteteListeAvis({ titre, tri }: { titre: string; tri: ReactNode 
 }
 
 /** Un avis : photo, nom, rôle et date, étoiles, texte, actions (Utile, Partager…), puis la réponse éventuelle. */
-export function ArticleAvis({ avatar, nom, meta, note, texte, actions, children }: { avatar: string; nom: string; meta: string; note: number; texte: string; actions?: ReactNode; children?: ReactNode }) {
+export function ArticleAvis({ avatar, nom, role, meta, note, texte, actions, children }: { avatar: string; nom: string; /** Qui l'a écrit (Étudiant(e), Entreprise…), en badge à côté du nom (maquette). */ role?: string; meta: string; note: number; texte: string; actions?: ReactNode; children?: ReactNode }) {
   return (
     <article className="flex gap-3 border-t border-border pt-3.5">
       <Avatar className="size-11 shrink-0">
@@ -81,8 +82,9 @@ export function ArticleAvis({ avatar, nom, meta, note, texte, actions, children 
         </AvatarFallback>
       </Avatar>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <b className="text-ui text-foreground">{nom}</b>
+          {role && <Badge variant="blue">{role}</Badge>}
           <span className="text-meta text-muted-foreground">{meta}</span>
         </div>
         <Etoiles note={note} />
