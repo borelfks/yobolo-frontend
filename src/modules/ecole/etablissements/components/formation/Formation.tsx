@@ -1,6 +1,6 @@
 import { createElement } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Award, Briefcase, CalendarDays, ChevronRight, CircleCheck, Factory, TrendingUp, Clock, GraduationCap, Info, Languages, Layers, ListChecks, MessageCircle, Monitor, Phone, Target, Users, type LucideIcon } from 'lucide-react'
+import { Award, Briefcase, CalendarDays, ChevronRight, CircleCheck, Factory, FileText, TrendingUp, Clock, GraduationCap, Info, Languages, Layers, ListChecks, MessageCircle, Monitor, Phone, Target, Users, type LucideIcon } from 'lucide-react'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
@@ -8,7 +8,6 @@ import type { Etablissement, Formation, SemestreProgramme } from '@/shared/types
 import { cn } from '@/shared/utils/cn'
 import { num } from '@/shared/utils/format'
 import { BoutonFavori, Carte, MentionVerifie, NoteCourte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
-import { LigneInfo } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
 import { estCoursDeLangue, niveauxDuCours } from '@/shared/utils/coursLangue'
 import { Fait } from '@/shared/blocs/Fiche'
@@ -180,32 +179,49 @@ export function ProgrammeFormation({ f, cours, semestres }: { f: Formation; cour
   )
 }
 
-/** Onglet « Conditions d’admission » : niveau requis, mode de sélection, date limite ; pièces à fournir. */
+/**
+ * Onglet « Conditions d’admission » (maquette, 2026-12-21) : le titre et sa
+ * phrase ; à gauche, en tuiles, le niveau requis, le mode de sélection et la
+ * date limite d'inscription ; à droite, séparées par un trait, les pièces à
+ * fournir, chacune cochée et « Obligatoire » en rouge. Tout vient de ce que
+ * l'école a saisi pour la formation ; un bloc vide ne s'affiche pas.
+ */
 export function AdmissionFormation({ f }: { f: Formation }) {
   const { t } = useTranslation('schools')
   const pieces = f.pieces ?? []
   return (
     <>
-      <TitreCarte>{t('formationDetail.admission.title')}</TitreCarte>
+      <TitreCarte className="flex items-center gap-2">
+        <GraduationCap className="size-5 shrink-0 text-primary" aria-hidden />
+        {t('formationDetail.admission.title')}
+      </TitreCarte>
       <p className="text-sm text-foreground-soft">{t('formationDetail.admission.intro', { name: f.nom })}</p>
-      <dl>
-        <LigneInfo cle={t('formationDetail.admission.niveau')} valeur={f.niveau} />
-        {f.selection && <LigneInfo cle={t('formationDetail.admission.selection')} valeur={f.selection} />}
-        {f.dateLimite && <LigneInfo cle={t('formationDetail.aside.deadline')} valeur={formaterDate(f.dateLimite, 'longueSimple')} />}
-      </dl>
-      {pieces.length > 0 && (
-        <>
-          <TitreCarte niveau={3}>{t('formationDetail.admission.documents')}</TitreCarte>
-          <ul>
-            {pieces.map((p, i) => (
-              <li key={i} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-border py-3 text-sm">
-                <span className="min-w-0 font-semibold [overflow-wrap:anywhere] text-foreground">{p}</span>
-                <Badge variant="blue">{t('formationDetail.admission.required')}</Badge>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <div className={cn('flex flex-col gap-4', pieces.length > 0 && 'md:grid md:grid-cols-2 md:gap-6')}>
+        <div className="flex min-w-0 flex-col gap-2">
+          <Fait icone={<Award />} libelle={t('formationDetail.admission.niveau')} valeur={f.niveau} />
+          {f.selection && <Fait icone={<Users />} libelle={t('formationDetail.admission.selection')} valeur={f.selection} />}
+          {f.dateLimite && <Fait icone={<CalendarDays />} libelle={t('formationDetail.aside.deadline')} valeur={formaterDate(f.dateLimite, 'longueSimple')} />}
+        </div>
+        {pieces.length > 0 && (
+          <section className="flex min-w-0 flex-col gap-2 md:border-l md:border-border md:pl-6">
+            <TitreCarte niveau={3} className="flex items-center gap-2">
+              <FileText className="size-5 shrink-0 text-primary" aria-hidden />
+              {t('formationDetail.admission.documents')}
+            </TitreCarte>
+            <ul className="flex flex-col gap-2">
+              {pieces.map((p, i) => (
+                <li key={i} className="flex min-w-0 items-center gap-2.5 rounded-lg bg-muted px-3 py-2.5 text-sm">
+                  <CircleCheck className="size-[18px] shrink-0 fill-primary text-card" aria-hidden />
+                  <span className="min-w-0 flex-1 font-semibold break-words text-foreground">{p}</span>
+                  <Badge variant="red" className="shrink-0">
+                    {t('formationDetail.admission.required')}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
     </>
   )
 }
