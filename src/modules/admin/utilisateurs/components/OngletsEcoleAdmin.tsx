@@ -208,7 +208,7 @@ export function FormationsEtablissement({ e, lienFormation }: { e: Pick<Etabliss
       colonnes={[
         { id: 'nom', entete: t('colonnes.formation'), largeur: 'minmax(0, 2fr)', cellule: (f) => <b className="text-ui">{f.nom}</b> },
         { id: 'diplome', entete: t('colonnes.diplome'), largeur: '0.7fr', cellule: (f) => f.diplome },
-        { id: 'filiere', entete: t('colonnes.filiere'), largeur: 'minmax(0, 1.2fr)', cellule: (f) => f.domaine ?? f.filiere },
+        { id: 'filiere', entete: t('colonnes.filiere'), largeur: 'minmax(0, 1.2fr)', cellule: (f) => f.filiere },
         { id: 'cours', entete: t('colonnes.cours'), largeur: '0.7fr', cellule: (f) => f.mode },
         { id: 'etat', entete: t('colonnes.etat'), largeur: '0.7fr', cellule: (f) => <Badge variant={m.masque('formations', f.id) ? 'gray' : 'green'}>{m.masque('formations', f.id) ? t('masquee') : t('publiee')}</Badge> },
       ]}

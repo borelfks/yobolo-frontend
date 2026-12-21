@@ -189,5 +189,7 @@
   {"id":"4.1.1.4","niveau":"specialite","nom":"E-Commerce et Marketing numérique","parentId":"4.1.1"},
   {"id":"4.1.2","niveau":"filiere","nom":"Réseaux et Télécommunications","parentId":"4.1"},
   {"id":"4.1.2.1","niveau":"specialite","nom":"Télécommunications","parentId":"4.1.2"},
-  {"id":"4.1.2.2","niveau":"specialite","nom":"Réseaux et Sécurité","parentId":"4.1.2"}
+  {"id":"4.1.2.2","niveau":"specialite","nom":"Réseaux et Sécurité","parentId":"4.1.2"},
+  {"id":"4.1.3","niveau":"filiere","nom":"Bureautique","parentId":"4.1"},
+  {"id":"4.1.3.1","niveau":"specialite","nom":"Bureautique professionnelle","parentId":"4.1.3"}
 ]

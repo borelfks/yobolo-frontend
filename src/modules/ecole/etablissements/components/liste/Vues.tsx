@@ -79,7 +79,7 @@ export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total
                                 <o.icone className="size-4" aria-hidden />
                               </span>
                             )}
-                            <span className="truncate">{o.libelle}</span>
+                            <span className="min-w-0">{o.libelle}</span>
                           </span>
                           <span className="text-meta text-muted-foreground">{num(o.nombre ?? 0)}</span>
                         </Button>
@@ -98,7 +98,7 @@ export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total
                           <o.icone className="size-4" aria-hidden />
                         </span>
                       )}
-                      <span className="truncate">{o.libelle}</span>
+                      <span className="min-w-0">{o.libelle}</span>
                     </span>
                     <span className="text-meta text-muted-foreground">{num(o.nombre ?? 0)}</span>
                   </Button>

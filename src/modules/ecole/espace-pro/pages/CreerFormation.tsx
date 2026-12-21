@@ -230,8 +230,8 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
       filiere: nomFiliere,
       specialiteId: centre ? undefined : spec?.id,
       optionId: centre ? undefined : opt?.id,
-      // Domaine de l'annuaire (filtre « Filière ») : celui des formations de la même filière ; la langue pour un cours.
-      domaine: centre ? langue : formation?.filiere === nomFiliere && formation.domaine ? formation.domaine : toutes.find((x) => x.filiere === nomFiliere && x.domaine)?.domaine,
+      // Le domaine d'une formation est celui de sa filière dans la nomenclature (calculé à la lecture) ; un cours garde sa langue.
+      domaine: centre ? langue : undefined,
       diplome,
       niveau: centre ? niveaux : NIVEAUX[niveau],
       ...(centre

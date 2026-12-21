@@ -36,7 +36,6 @@ import type {
   Actualite,
   Compte,
   DiplomeType,
-  Domaine,
   PermisInfo,
   Quartier,
   Region,
@@ -106,7 +105,6 @@ export type Collections = {
   comptes: Compte
   typesEcole: TypeEcoleInfo
   tuilesAnnuaire: TuileAnnuaire
-  domaines: Domaine
   diplomes: DiplomeType
   regions: Region
   villes: Ville
@@ -197,7 +195,6 @@ export const COLLECTIONS = [
   'comptes',
   'typesEcole',
   'tuilesAnnuaire',
-  'domaines',
   'diplomes',
   'regions',
   'villes',

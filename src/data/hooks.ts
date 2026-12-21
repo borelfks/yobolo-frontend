@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { addDays, format, isSameDay, startOfDay, subDays } from 'date-fns'
-import type { AutoEcole, AvisAutoEcole, AvisConsultant, AvisEtablissement, Candidature, Compte, Entreprise, Etablissement, Evenement, Expert, Formation, InscriptionAutoEcole, Offre, PermisCode, ProfilPro, ProvenanceVisite, ServiceConsultant, TypeSlug } from '@/shared/types'
+import type { AutoEcole, AvisAutoEcole, AvisConsultant, AvisEtablissement, Candidature, Compte, ElementNomenclature, Entreprise, Etablissement, Evenement, Expert, Formation, InscriptionAutoEcole, Offre, PermisCode, ProfilPro, ProvenanceVisite, ServiceConsultant, TypeSlug } from '@/shared/types'
 import { consultantVisible, prixDeDepart } from '@/shared/utils/consultation'
 import { etatOffre, type EtatOffre } from '@/shared/utils/emploi'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
@@ -127,8 +127,32 @@ export function useEtablissement(id?: string) {
 }
 
 /** Les formations ; une formation masquée par l'équipe YIBOLO (fiche de l'école dans l'admin) n'est plus montrée. */
+/**
+ * Le domaine d'une formation : celui de sa filière dans la nomenclature des
+ * formations tenue par l'admin (Référentiels › Formations ; décision du
+ * 2026-12-21 : une seule liste de domaines). On remonte de son option ou de sa
+ * spécialité jusqu'au domaine ; sinon on cherche sa filière par son nom. Un
+ * cours de langue (hors nomenclature) garde son domaine : sa langue.
+ */
+export function domaineSelonNomenclature(nomenclature: ElementNomenclature[]) {
+  const parId = new Map(nomenclature.map((e) => [e.id, e]))
+  const filieres = new Map(nomenclature.filter((e) => e.niveau === 'filiere').map((e) => [e.nom, e]))
+  const domaineAuDessus = (depart?: ElementNomenclature) => {
+    let x = depart
+    while (x && x.niveau !== 'domaine') x = x.parentId ? parId.get(x.parentId) : undefined
+    return x?.nom
+  }
+  return (f: Pick<Formation, 'optionId' | 'specialiteId' | 'filiere' | 'domaine'>) =>
+    domaineAuDessus(parId.get(f.optionId ?? f.specialiteId ?? '')) ?? domaineAuDessus(filieres.get(f.filiere)) ?? f.domaine
+}
+
+/** Les formations publiées (non masquées), avec le domaine de leur filière dans la nomenclature. */
 export function useFormations() {
-  return useVisibles('formations')
+  const domaineDe = domaineSelonNomenclature(useCollection('nomenclatureFormations'))
+  return useVisibles('formations').map((f) => {
+    const domaine = domaineDe(f)
+    return domaine === f.domaine ? f : { ...f, domaine }
+  })
 }
 
 export function useFormation(id?: string) {
@@ -268,18 +292,6 @@ export function useTuilesAnnuaire() {
   const autoEcoles = useAutoEcoles().length
   const parType = (type: string) => (type === 'Auto-école' ? autoEcoles : etablissements.filter((e) => e.type === type).length)
   return useCollection('tuilesAnnuaire').map((tuile) => ({ ...tuile, count: tuile.id === 'toutes' ? etablissements.length + autoEcoles : parType(tuile.id) }))
-}
-
-/** Les domaines d'un type qui ont au moins une formation publiée : filières, établissements, formations. */
-export function useDomaines(slug: TypeSlug) {
-  const { formations } = useDuType(slug)
-  return useCollection('domaines')
-    .filter((d) => d.typeSlug === slug)
-    .map((d) => {
-      const siennes = formations.filter((f) => f.domaine === d.nom)
-      return { ...d, count: new Set(siennes.map((f) => f.filiere)).size, ecoles: new Set(siennes.map((f) => f.etablissementId)).size, formations: siennes.length }
-    })
-    .filter((d) => d.formations > 0)
 }
 
 /** Les diplômes d'un type, avec le nombre de formations publiées qui y mènent. */

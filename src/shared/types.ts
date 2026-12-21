@@ -87,7 +87,10 @@ export type Formation = {
   nom: string
   code: string
   filiere: string
-  /** Domaine de l'annuaire (table `domaines`), pour le filtre « Filière ». */
+  /**
+   * Domaine : celui de sa filière dans la nomenclature (calculé à la lecture, `useFormations`) ;
+   * enregistré seulement pour un cours de langue (sa langue), hors nomenclature.
+   */
   domaine?: string
   diplome: string
   niveau: string
@@ -456,7 +459,6 @@ export type ParametresEtablissement = {
 export type TypeEcoleInfo = { id: TypeSlug; type: TypeEcole; count: number; filieres: number; diplomes: number; /** « Autre diplôme » de la liste des niveaux. */ autresDiplomes?: number }
 /** Nombre affiché sur une tuile de l'annuaire École (`toutes`, `IPES`, `CFP`, `Auto-école`, `Autre`). */
 export type TuileAnnuaire = { id: string; count: number }
-export type Domaine = { id: string; typeSlug: TypeSlug; nom: string; count: number; ecoles: number; formations: number }
 /** Un diplôme d'un type d'école ; `icone` et `couleur` choisies par l'admin (sinon déduites du nom, `suggestionDiplome`). */
 export type DiplomeType = { id: string; typeSlug: TypeSlug; nom: string; count: number; icone?: CleIconeFormation; couleur?: CleCouleurIcone }
 export type Region = { id: string; nom: string; chef: string; image: string }
