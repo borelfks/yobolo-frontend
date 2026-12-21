@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { ArrowRight, Award, Building2, CircleCheck, Download, GraduationCap, Info, Languages, Layers, MapPin, Moon, Phone, Search, Sun, X, type LucideIcon } from 'lucide-react'
+import { Award, Building2, CircleCheck, Download, GraduationCap, Info, Languages, Layers, MapPin, Moon, Search, Sun, X, type LucideIcon } from 'lucide-react'
 import { useAccords, useActualites, useDocuments, useFaq, useFichiers, useMedias, useRubriquesGalerie } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
@@ -17,7 +17,7 @@ import { cn } from '@/shared/utils/cn'
 import { telecharger } from '@/shared/utils/fichiers'
 import { mesurer } from '@/shared/utils/mesures'
 import { ROUTES } from '@/shared/utils/routes'
-import { BoutonFavori, Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
+import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import { useIconeFormation } from '@/shared/hooks/useIconeFormation'
 import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { TuileAlbum, TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
@@ -101,36 +101,14 @@ function LigneCleIcone({ icone: Icone, cle, valeur }: { icone: LucideIcon; cle: 
 }
 
 /**
- * Les actions de l'Aperçu (maquette « Fiche IPC », sans la préinscription,
- * masquée) : « Contacter l’établissement » et « Ajouter aux favoris ».
- */
-export function ActionsApercu({ id, contacter }: { id: string; contacter?: string }) {
-  const { t } = useTranslation('schools')
-  return (
-    <Carte className="justify-center gap-3">
-      {contacter && (
-        <Button asChild size="lg" className="w-full">
-          <Lien to={contacter}>
-            <Phone aria-hidden />
-            {t('fiche.aside.contacter')}
-            <ArrowRight aria-hidden />
-          </Lien>
-        </Button>
-      )}
-      <BoutonFavori id={id} kind="etablissement" className="h-11 w-full" />
-    </Carte>
-  )
-}
-
-/**
  * Onglet « Aperçu » (maquette « Fiche IPC », 2026-12-21) : en haut, la vidéo
  * ou la photo de présentation, la présentation et ses points forts, les
  * informations clés (une icône par ligne) ; puis « Nos principales filières »
- * (leur icône et leur couleur, celles de l'admin), et à droite les actions
- * puis la carte de contact. Pas d'actualité (retirée le 2026-12-21 : elle est
+ * (leur icône et leur couleur, celles de l'admin), et à droite une seule
+ * carte : contact, Appeler, WhatsApp et « Ajouter aux favoris ». Pas d'actualité (retirée le 2026-12-21 : elle est
  * dans l'onglet Informations).
  */
-export function ApercuEtablissement({ e, formations, ongletFormations, contact, actions }: { e: Etablissement; formations: Formation[]; ongletFormations: string; contact: ReactNode; actions: ReactNode }) {
+export function ApercuEtablissement({ e, formations, ongletFormations, contact }: { e: Etablissement; formations: Formation[]; ongletFormations: string; contact: ReactNode }) {
   const { t } = useTranslation('schools')
   const cours = useCoursDe()
   const iconeFiliere = useIconeFormation()
@@ -198,8 +176,8 @@ export function ApercuEtablissement({ e, formations, ongletFormations, contact, 
           </dl>
         </Carte>
       </div>
-      {(principales.length > 0 || actions || contact) && (
-        <div className={cn('flex flex-col gap-2 lg:grid lg:items-start lg:gap-4', (actions || contact) && principales.length > 0 && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
+      {(principales.length > 0 || contact) && (
+        <div className={cn('flex flex-col gap-2 lg:grid lg:items-start lg:gap-4', contact && principales.length > 0 && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
           {principales.length > 0 && (
             <Carte>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -224,12 +202,7 @@ export function ApercuEtablissement({ e, formations, ongletFormations, contact, 
               </div>
             </Carte>
           )}
-          {(actions || contact) && (
-            <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
-              {actions}
-              {contact}
-            </div>
-          )}
+          {contact}
         </div>
       )}
     </div>

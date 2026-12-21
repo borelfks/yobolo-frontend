@@ -16,7 +16,7 @@ import { ContactEtablissement } from '@/modules/ecole/etablissements/components/
 import { AvisEtablissement } from '@/modules/ecole/etablissements/components/fiche/AvisEtablissement'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { ActionsApercu, ApercuEtablissement, FormationsEtablissement, GalerieEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
+import { ApercuEtablissement, FormationsEtablissement, GalerieEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 
@@ -120,8 +120,7 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
           e={e}
           formations={formations}
           ongletFormations={lien('formations')}
-          contact={visible.contacts ? <ContactEtablissement e={e} apercu={apercu} /> : null}
-          actions={apercu ? null : <ActionsApercu contacter={visible.contacts ? `${lien('informations')}#info-contact` : undefined} id={e.id} />}
+          contact={visible.contacts || !apercu ? <ContactEtablissement e={e} apercu={apercu} favori contacts={visible.contacts} /> : null}
         />
       ) : (
         <GrilleFiche aside={visible.contacts ? <ContactEtablissement e={e} apercu={apercu} /> : null}>
