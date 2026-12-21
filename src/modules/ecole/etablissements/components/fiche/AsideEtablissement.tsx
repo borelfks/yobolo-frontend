@@ -6,6 +6,7 @@ import type { Etablissement } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { lienSiteWeb, lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
 import { BoutonFavori, Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
+import { BoutonPartager } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 
 /** Une coordonnée de la carte de contact : son icône, puis le texte (qui passe à la ligne s'il est long). */
 function Coordonnee({ icone: Icone, children }: { icone: LucideIcon; children: ReactNode }) {
@@ -20,7 +21,7 @@ function Coordonnee({ icone: Icone, children }: { icone: LucideIcon; children: R
 /**
  * La carte « Contacter l’établissement » : téléphones, e-mail, site web (une
  * icône chacun), Appeler et WhatsApp (s'il l'a coché) ; sans les boutons dans
- * l'aperçu de sa propre page. `favori` : « Ajouter aux favoris » en bas (Aperçu
+ * l'aperçu de sa propre page. `favori` : « Ajouter aux favoris » et « Partager » en bas (Aperçu
  * de la fiche : une seule carte d'actions, sans doublon, 2026-12-21) ;
  * `contacts` faux (l'école les cache) : seulement le favori.
  */
@@ -61,7 +62,12 @@ export function ContactEtablissement({ e, apercu = false, favori = false, contac
           )}
         </>
       )}
-      {favori && !apercu && <BoutonFavori id={e.id} kind="etablissement" className={cn('w-full', contacts && 'mt-1')} />}
+      {favori && !apercu && (
+        <div className={cn('grid grid-cols-[minmax(0,1fr)_auto] gap-2', contacts && 'mt-1')}>
+          <BoutonFavori id={e.id} kind="etablissement" className="w-full px-3" />
+          <BoutonPartager titre={e.nom} />
+        </div>
+      )}
     </Carte>
   )
 }
