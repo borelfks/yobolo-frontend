@@ -248,12 +248,12 @@ export function DebouchesFormation({ f }: { f: Formation }) {
     ) : null
   const secteursCarte =
     secteurs.length > 0 ? (
-      <Carte className="min-w-0 gap-3">
+      <Carte className="@container min-w-0 gap-3">
         <TitreCarte className="flex items-center gap-2">
           <Factory className="size-5 shrink-0 text-primary" aria-hidden />
           {t('formationDetail.debouches.sectors')}
         </TitreCarte>
-        <ul className="grid grid-cols-2 gap-2">
+        <ul className="grid grid-cols-2 gap-2 @[26rem]:grid-cols-4">
           {secteurs.map((x, i) => (
             <li key={i} className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-lg bg-muted px-2 py-3.5 text-center">
               {createElement(iconeMetier(x), { className: 'size-7 text-primary', 'aria-hidden': true })}
@@ -272,15 +272,15 @@ export function DebouchesFormation({ f }: { f: Formation }) {
           {t('formationDetail.debouches.career')}
         </TitreCarte>
         <p className="text-sm text-foreground-soft">{t('formationDetail.debouches.careerIntro')}</p>
-        <ol className="flex flex-col gap-2 @lg:flex-row @lg:items-stretch">
+        <ol className="flex flex-col gap-2 @[26rem]:flex-row @[26rem]:items-stretch @[26rem]:gap-1">
           {carriere.map((poste, i) => (
-            <li key={i} className="flex min-w-0 flex-1 flex-col items-stretch gap-2 @lg:flex-row @lg:items-center">
-              <div className={cn('flex min-w-0 flex-1 items-center gap-3 overflow-hidden rounded-lg px-3 py-3 @lg:h-full @lg:flex-col @lg:justify-center @lg:gap-2 @lg:px-2.5 @lg:pt-4 @lg:pb-0 @lg:text-center', teinteDebouche(i).fond)}>
+            <li key={i} className="flex min-w-0 flex-1 flex-col items-stretch gap-2 @[26rem]:flex-row @[26rem]:items-center @[26rem]:gap-1">
+              <div className={cn('flex min-w-0 flex-1 items-center gap-3 overflow-hidden rounded-lg px-3 py-3 @[26rem]:h-full @[26rem]:flex-col @[26rem]:justify-center @[26rem]:gap-2 @[26rem]:px-1.5 @[26rem]:pt-4 @[26rem]:pb-0 @[26rem]:text-center', teinteDebouche(i).fond)}>
                 {createElement(iconeMetier(poste), { className: cn('size-7 shrink-0', teinteDebouche(i).texte), 'aria-hidden': true })}
-                <b className="min-w-0 text-meta leading-tight break-words text-foreground @lg:pb-3">{poste}</b>
-                <span aria-hidden className={cn('hidden h-1 w-3/4 shrink-0 rounded-full @lg:mt-auto @lg:mb-2 @lg:block', teinteDebouche(i).trait)} />
+                <b className="min-w-0 text-meta leading-tight break-words text-foreground @[26rem]:pb-3">{poste}</b>
+                <span aria-hidden className={cn('hidden h-1 w-3/4 shrink-0 rounded-full @[26rem]:mt-auto @[26rem]:mb-2 @[26rem]:block', teinteDebouche(i).trait)} />
               </div>
-              {i < carriere.length - 1 && <ChevronRight className="size-5 shrink-0 self-center text-primary @max-lg:rotate-90" aria-hidden />}
+              {i < carriere.length - 1 && <ChevronRight className="size-5 shrink-0 self-center text-primary @[26rem]:size-4 @max-[26rem]:rotate-90" aria-hidden />}
             </li>
           ))}
         </ol>
@@ -289,7 +289,7 @@ export function DebouchesFormation({ f }: { f: Formation }) {
   const milieu = secteursCarte || carriereCarte
   return (
     // Comme la maquette, trois colonnes : les métiers, puis les secteurs et l'évolution de carrière l'un sous l'autre (la colonne de l'établissement est à droite).
-    <div className={cn('flex min-w-0 flex-col gap-2 lg:grid lg:items-start lg:gap-4', metiers && milieu && 'lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]')}>
+    <div className={cn('flex min-w-0 flex-col gap-2 lg:grid lg:items-start lg:gap-4', metiers && milieu && 'lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]')}>
       {metiers}
       {milieu && (
         <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
