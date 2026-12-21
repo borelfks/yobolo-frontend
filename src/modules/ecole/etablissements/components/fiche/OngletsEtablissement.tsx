@@ -1,7 +1,7 @@
 import { createElement, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Award, BadgeCheck, Building2, CalendarDays, CircleCheck, CircleHelp, Download, FileText, Globe, GraduationCap, Info, Languages, Layers, Mail, MapPin, Moon, Newspaper, Phone, Search, Sun, Target, X, type LucideIcon } from 'lucide-react'
+import { Award, BadgeCheck, Building2, CalendarDays, ChartColumn, Clock, CircleCheck, CircleHelp, Download, FileText, Globe, GraduationCap, Info, Languages, Layers, Mail, MapPin, Moon, Newspaper, Phone, Search, Sun, Target, X, type LucideIcon } from 'lucide-react'
 import { useAccords, useActualites, useDocuments, useFaq, useFichiers } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
@@ -18,12 +18,14 @@ import type { Actualite as ActualiteType, Etablissement, Formation, PointCle } f
 import { cn } from '@/shared/utils/cn'
 import { telecharger } from '@/shared/utils/fichiers'
 import { mesurer } from '@/shared/utils/mesures'
-import { ROUTES } from '@/shared/utils/routes'
-import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
+import { Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import { useIconeFormation } from '@/shared/hooks/useIconeFormation'
-import { MenuTri } from '@/modules/ecole/etablissements/components/liste/Resultats'
+import { MenuTri, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
+import { pageDe } from '@/shared/utils/pages'
+import { ChampFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
+import { LigneFormation } from '@/modules/ecole/etablissements/components/liste/Vues'
+import { EmptyState } from '@/shared/blocs/Etats'
 import { TuileAlbum, TuilePhoto, TuileVideo } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { prochaineRentree, principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
 import { estCentreLinguistique } from '@/modules/ecole/etablissements/schoolTypes'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
@@ -228,66 +230,211 @@ export function ApercuEtablissement({ e, formations, ongletFormations, contact }
 
 /* --- 2. Formations ---------------------------------------------------------- */
 
-type Cours = 'tous' | 'Jour' | 'Soir'
+/** Le tri de l'onglet Formations. */
+type TriFormations = 'pertinence' | 'duree'
 
-/** Onglet « Formations » : recherche, puces Diplôme et Cours, tri, la liste vers le détail de chaque formation. */
-export function FormationsEtablissement({ formations, centre = false }: { formations: Formation[]; /** Un centre linguistique : « Nos cours ». */ centre?: boolean }) {
+/** Les formations montrées par page (onglet Formations). */
+const FORMATIONS_PAR_PAGE = 10
+
+/**
+ * Onglet « Formations » (maquette « Formations », 2026-12-21, dans le style de
+ * l'application) : à gauche « À propos de … » (formations, filières, diplômes,
+ * cours) et ses principales filières, qui filtrent la liste, puis la carte de
+ * contact ; à droite « Nos formations », le tri, la recherche et les filtres
+ * Filière · Diplôme · Cours (Langue · Attestation · Cours pour un centre
+ * linguistique), et chaque formation sur sa ligne (celle des pages « Diplômes »
+ * et « Cours », avec sa filière). Recherche, filtres et tri sont dans l'adresse. Pas de frais.
+ */
+export function FormationsEtablissement({ e, formations, centre = false, contact }: { e: Etablissement; formations: Formation[]; /** Un centre linguistique : « Nos cours ». */ centre?: boolean; contact?: ReactNode }) {
   const { t } = useTranslation('schools')
-  const [q, setQ] = useState('')
-  const [diplome, setDiplome] = useState('tous')
-  const [cours, setCours] = useState<Cours>('tous')
-  const [tri, setTri] = useState<'pertinence' | 'duree'>('pertinence')
-  const diplomes = [...new Set(formations.map((f) => f.diplome))]
+  const coursDe = useCoursDe()
+  const iconeFiliere = useIconeFormation()
+  const [params, setParams] = useParametresRecherche()
+  const q = params.get('q') ?? ''
+  const filiere = params.get('filiere') ?? ''
+  const diplome = params.get('diplome') ?? ''
+  const cours = params.get('cours') ?? ''
+  const tri: TriFormations = params.get('tri') === 'duree' ? 'duree' : 'pertinence'
+  const choisir = (cle: string, valeur: string) =>
+    setParams(
+      (p) => {
+        if (valeur) p.set(cle, valeur)
+        else p.delete(cle)
+        // Un autre filtre ou un autre tri : retour à la première page.
+        if (cle !== 'page') p.delete('page')
+        return p
+      },
+      { replace: true },
+    )
+  const effacer = () =>
+    setParams(
+      (p) => {
+        for (const cle of ['q', 'filiere', 'diplome', 'cours', 'page']) p.delete(cle)
+        return p
+      },
+      { replace: true },
+    )
   const rq = q.trim().toLowerCase()
-  const liste = formations.filter((f) => (!rq || `${f.nom} ${f.domaine ?? ''}`.toLowerCase().includes(rq)) && (diplome === 'tous' || f.diplome === diplome) && (cours === 'tous' || f.mode.includes(cours)))
+  // Chaque filtre compte les formations qui passent les autres filtres.
+  const passe = (f: Formation, sauf?: 'filiere' | 'diplome' | 'cours') =>
+    (!rq || `${f.nom} ${f.filiere} ${f.domaine ?? ''}`.toLowerCase().includes(rq)) &&
+    (sauf === 'filiere' || !filiere || f.filiere === filiere) &&
+    (sauf === 'diplome' || !diplome || f.diplome === diplome) &&
+    (sauf === 'cours' || !cours || f.mode.includes(cours))
+  const liste = formations.filter((f) => passe(f))
   const triees = tri === 'duree' ? [...liste].sort((a, b) => a.dureeMois - b.dureeMois) : liste
+  const paginee = pageDe(triees, Number(params.get('page') ?? 1), FORMATIONS_PAR_PAGE)
+  const compter = (valeurs: string[], sauf: 'filiere' | 'diplome' | 'cours', vaut: (f: Formation, v: string) => boolean) => distinctes(valeurs).map((v) => ({ valeur: v, libelle: v, nombre: formations.filter((f) => passe(f, sauf) && vaut(f, v)).length }))
+  const filieres = compter(
+    formations.map((f) => f.filiere),
+    'filiere',
+    (f, v) => f.filiere === v,
+  ).map((o) => ({ ...o, ...iconeFiliere(o.valeur, formations.find((f) => f.filiere === o.valeur)?.domaine) }))
+  const diplomes = compter(
+    formations.map((f) => f.diplome),
+    'diplome',
+    (f, v) => f.diplome === v,
+  )
+  const modes = (['Jour', 'Soir'] as const).map((m) => ({ valeur: m, libelle: t(`liste.cours.${m === 'Jour' ? 'jour' : 'soir'}`), nombre: formations.filter((f) => passe(f, 'cours') && f.mode.includes(m)).length, icone: m === 'Jour' ? Sun : Moon }))
+  const principales = principalesFilieres(formations)
+  const tousDiplomes = distinctes(formations.map((f) => f.diplome))
+  const filtres = [
+    {
+      cle: 'filiere',
+      icone: centre ? Languages : Layers,
+      libelle: t(centre ? 'liste.filtres.langue' : 'liste.filtres.filiere'),
+      tous: t(centre ? 'liste.tous.langue' : 'liste.tous.filiere'),
+      valeur: filiere,
+      options: filieres,
+      recherche: t(centre ? 'liste.chercher.langue' : 'liste.chercher.filiere'),
+    },
+    { cle: 'diplome', icone: Award, libelle: t(centre ? 'liste.filtres.attestation' : 'fiche.formations.diplome'), tous: t(centre ? 'liste.tous.attestation' : 'liste.tous.diplome'), valeur: diplome, options: diplomes },
+    { cle: 'cours', icone: Clock, libelle: t('fiche.formations.cours'), tous: t('liste.tous.cours'), valeur: cours, options: modes },
+  ]
   return (
-    <Carte>
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <TitreCarte>{centre ? t('fiche.formations.titreCours', { n: formations.length }) : t('fiche.formations.titre', { n: formations.length })}</TitreCarte>
-        <MenuTri
-          valeur={tri}
-          onChange={setTri}
-          options={[
-            { valeur: 'pertinence', libelle: t('liste.tris.pertinence') },
-            { valeur: 'duree', libelle: t('fiche.formations.duree') },
-          ]}
-        />
-      </div>
-      <label className="flex h-[38px] items-center gap-2 rounded-sm bg-surface-search px-3 text-muted-foreground focus-within:outline-2 focus-within:outline-ring">
-        <Search className="size-4 shrink-0" aria-hidden />
-        <Input type="search" value={q} onChange={(ev) => setQ(ev.target.value)} aria-label={t('fiche.formations.chercherAria')} placeholder={t('fiche.formations.chercher')} className="h-auto border-0 bg-transparent px-0 text-sm focus-visible:outline-none" />
-      </label>
-      <div className="flex flex-col gap-2">
-        <RangeePuces libelle={t('fiche.formations.diplome')} largeurLibelle="w-16" valeur={diplome} onChange={setDiplome} options={[{ valeur: 'tous', libelle: t('fiche.formations.tous') }, ...diplomes.map((d) => ({ valeur: d, libelle: d }))]} />
-        <RangeePuces<Cours>
-          libelle={t('fiche.formations.cours')}
-          largeurLibelle="w-16"
-          valeur={cours}
-          onChange={setCours}
-          options={[
-            { valeur: 'tous', libelle: t('fiche.formations.tous') },
-            { valeur: 'Jour', libelle: t('modes.jour') },
-            { valeur: 'Soir', libelle: t('modes.soir') },
-          ]}
-        />
-      </div>
-      <ul>
-        {triees.map((f) => (
-          <li key={f.id} className="flex flex-wrap items-center gap-3 border-t border-border py-3.5">
-            <Badge variant="blue">{f.diplome}</Badge>
-            <span className="flex min-w-0 flex-[1_1_200px] flex-col gap-0.5">
-              <b className="text-ui text-foreground">{f.nom}</b>
-              <span className="text-meta text-muted-foreground">{[t('shared.months', { count: f.dureeMois }), t(`modes.${modeKey[f.mode]}`), f.domaine].filter(Boolean).join(' · ')}</span>
-            </span>
-            <Lien to={ROUTES.training(f.id)} className="text-meta font-bold text-primary no-underline hover:underline">
-              {t('fiche.formations.voir')}
-            </Lien>
+    <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-4">
+      <section aria-labelledby="titre-formations" className="flex min-w-0 flex-col gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-0.5">
+          <h2 id="titre-formations" className="flex items-center gap-2.5 text-xl font-extrabold text-foreground">
+            <GraduationCap className="size-6 shrink-0 text-primary" aria-hidden />
+            {centre ? t('fiche.formations.titreCours', { n: formations.length }) : t('fiche.formations.titre', { n: formations.length })}
+          </h2>
+          <MenuTri<TriFormations>
+            valeur={tri}
+            onChange={(v) => choisir('tri', v === 'pertinence' ? '' : v)}
+            options={[
+              { valeur: 'pertinence', libelle: t('liste.tris.pertinence') },
+              { valeur: 'duree', libelle: t('fiche.formations.duree') },
+            ]}
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-2 px-4 sm:grid-cols-3 sm:px-0 xl:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+          <label className="col-span-2 flex h-12 items-center gap-2 rounded-sm border border-input bg-card px-3 text-muted-foreground focus-within:outline-2 focus-within:outline-ring sm:col-span-3 xl:col-span-1">
+            <Search className="size-5 shrink-0" aria-hidden />
+            <Input
+              type="search"
+              value={q}
+              onChange={(ev) => choisir('q', ev.target.value)}
+              aria-label={t('fiche.formations.chercherAria')}
+              placeholder={t('fiche.formations.chercher')}
+              className="h-auto border-0 bg-transparent px-0 text-sm focus-visible:outline-none"
+            />
+          </label>
+          {filtres.map((f) => (
+            <ChampFiltre
+              key={f.cle}
+              compact
+              icone={f.icone}
+              libelle={f.libelle}
+              tous={f.tous}
+              valeur={f.valeur}
+              groupes={[{ options: f.options.filter((o) => o.nombre > 0 || o.valeur === f.valeur) }]}
+              recherche={f.recherche}
+              onChange={(v) => choisir(f.cle, v)}
+              className={f.cle === 'cours' ? 'max-sm:col-span-2' : undefined}
+            />
+          ))}
+        </div>
+        {triees.length > 0 ? (
+          <>
+            <ul className="flex flex-col gap-2.5 px-4 sm:px-0">
+              {paginee.elements.map((f) => (
+                <LigneFormation key={f.id} formation={f} ecole={e} filiere />
+              ))}
+            </ul>
+            <PaginationListe
+              page={paginee.page}
+              pages={paginee.pages}
+              total={triees.length}
+              parPage={FORMATIONS_PAR_PAGE}
+              unite={t(centre ? 'fiche.formations.uniteCours' : 'fiche.formations.unite', { count: triees.length })}
+              onPage={(n) => choisir('page', n > 1 ? String(n) : '')}
+            />
+          </>
+        ) : (
+          <EmptyState
+            titre={t('fiche.formations.aucune')}
+            action={
+              <Button variant="outline" onClick={effacer}>
+                {t('fiche.formations.effacer')}
+              </Button>
+            }
+            className="mx-4 sm:mx-0"
+          />
+        )}
+      </section>
+      <Carte className="min-w-0 gap-3 lg:col-start-1 lg:row-start-1">
+        <TitreCarte className="flex items-center gap-2">
+          <Info className="size-5 shrink-0 text-primary" aria-hidden />
+          {t(centre ? 'fiche.formations.aproposCentre' : 'fiche.formations.apropos')}
+        </TitreCarte>
+        <ul className="flex flex-col gap-2 text-sm text-foreground-soft">
+          <li className="flex items-center gap-2.5">
+            <GraduationCap className="size-5 shrink-0 text-primary" aria-hidden />
+            {centre ? t('vignette.cours', { count: formations.length }) : t('vignette.formations', { count: formations.length })}
           </li>
-        ))}
-      </ul>
-      {triees.length === 0 && <p className="py-4 text-sm text-muted-foreground">{t('fiche.formations.aucune')}</p>}
-    </Carte>
+          <li className="flex items-center gap-2.5">
+            {createElement(centre ? Languages : Layers, { className: 'size-5 shrink-0 text-primary', 'aria-hidden': true })}
+            {t(centre ? 'fiche.formations.nbLangues' : 'fiche.formations.nbFilieres', { count: distinctes(formations.map((f) => f.filiere)).length })}
+          </li>
+          {tousDiplomes.length > 0 && (
+            <li className="flex items-start gap-2.5">
+              <Award className="size-5 shrink-0 text-primary" aria-hidden />
+              <span className="min-w-0 [overflow-wrap:anywhere]">{tousDiplomes.join(', ')}</span>
+            </li>
+          )}
+          {formations.length > 0 && (
+            <li className="flex items-center gap-2.5">
+              <CalendarDays className="size-5 shrink-0 text-primary" aria-hidden />
+              {t('fiche.formations.coursValeur', { valeur: coursDe(formations) })}
+            </li>
+          )}
+        </ul>
+        {principales.length > 0 && (
+          <div className="flex flex-col gap-2 border-t border-border pt-3">
+            <TitreCarte niveau={3} className="flex items-center gap-2">
+              <ChartColumn className="size-5 shrink-0 text-primary" aria-hidden />
+              {t(centre ? 'fiche.formations.principalesLangues' : 'fiche.formations.principales')}
+            </TitreCarte>
+            <ul className="flex flex-col gap-1.5">
+              {principales.map((nom) => (
+                <li key={nom}>
+                  <Button
+                    variant="ghost"
+                    aria-pressed={filiere === nom}
+                    onClick={() => choisir('filiere', filiere === nom ? '' : nom)}
+                    className="h-auto w-full justify-start rounded-full bg-primary-wash px-3.5 py-2 text-left text-sm font-semibold whitespace-normal text-primary-strong hover:bg-primary-soft aria-pressed:bg-primary aria-pressed:text-white"
+                  >
+                    {nom}
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </Carte>
+      {contact && <div className="flex min-w-0 flex-col gap-2 lg:col-start-1 lg:row-start-2">{contact}</div>}
+    </div>
   )
 }
 

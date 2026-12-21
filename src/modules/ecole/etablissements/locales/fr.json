@@ -713,7 +713,21 @@
       "tous": "Tous",
       "voir": "Voir les détails →",
       "aucune": "Aucune formation ne correspond à ces filtres.",
-      "titreCours": "Nos cours ({{n}})"
+      "titreCours": "Nos cours ({{n}})",
+      "apropos": "À propos de l’établissement",
+      "nbFilieres_one": "{{count}} filière",
+      "nbFilieres_other": "{{count}} filières",
+      "nbLangues_one": "{{count}} langue",
+      "nbLangues_other": "{{count}} langues",
+      "coursValeur": "Cours : {{valeur}}",
+      "principales": "Principales filières",
+      "principalesLangues": "Principales langues",
+      "effacer": "Réinitialiser les filtres",
+      "unite_one": "formation",
+      "unite_other": "formations",
+      "uniteCours_one": "cours",
+      "uniteCours_other": "cours",
+      "aproposCentre": "À propos du centre"
     },
     "infos": {
       "sommaire": "Rubriques"

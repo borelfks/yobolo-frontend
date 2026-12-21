@@ -12,6 +12,7 @@ import type { Formation } from '@/shared/types'
 import { CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
 import { ChampFiltre, type GroupeFiltre, type OptionFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
 import { modeCours, type EcoleResumee } from '@/modules/ecole/etablissements/schoolListing'
+import { useIconeFormation } from '@/shared/hooks/useIconeFormation'
 
 /**
  * Une page d'un type d'école (filières, diplômes, régions, villes, cours ;
@@ -258,10 +259,14 @@ export function CarteVue({ vers, titre, sousTitre, icone: Icone, pastille, image
  * Une formation sur une ligne (pages « Cours (Jour/Soir) » et « Diplômes ») :
  * sa photo, son nom, l'établissement et son lieu, le mode de cours, le
  * diplôme, la durée, « Voir les détails » et le cœur. Pas de frais (refusés).
+ * `filiere` : dans la fiche d'une école (onglet Formations), la filière et son
+ * icône à la place du nom de l'école et de son lieu.
  */
-export function LigneFormation({ formation: f, ecole: e }: { formation: Formation; ecole: EcoleResumee }) {
+export function LigneFormation({ formation: f, ecole: e, filiere }: { formation: Formation; ecole: Pick<EcoleResumee, 'nom' | 'image' | 'ville' | 'quartier'>; filiere?: boolean }) {
   const { t } = useTranslation('schools')
   const mode = modeCours(f.mode)
+  const iconeFiliere = useIconeFormation()
+  const apparence = iconeFiliere(f.filiere, f.domaine)
   return (
     <li className="flex gap-3 rounded-lg border border-border bg-card p-3 max-sm:flex-col sm:items-center sm:gap-4">
       <img src={f.image || e.image} alt="" className="h-[120px] w-full shrink-0 rounded-md bg-border object-cover sm:h-[92px] sm:w-[150px]" />
@@ -271,16 +276,27 @@ export function LigneFormation({ formation: f, ecole: e }: { formation: Formatio
             {f.nom}
           </Lien>
         </h3>
-        <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-muted-foreground">
-          <span className="flex items-center gap-1.5">
-            <Building2 className="size-4 shrink-0" aria-hidden />
-            {e.nom}
+        {filiere ? (
+          f.filiere && (
+            <span className="flex items-center gap-1.5 text-meta font-semibold text-foreground-soft">
+              <span className={cn('grid size-6 shrink-0 place-items-center rounded-md', apparence.pastille)}>
+                <apparence.icone className="size-3.5" aria-hidden />
+              </span>
+              {f.filiere}
+            </span>
+          )
+        ) : (
+          <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <Building2 className="size-4 shrink-0" aria-hidden />
+              {e.nom}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <MapPin className="size-4 shrink-0" aria-hidden />
+              {e.ville} – {e.quartier}
+            </span>
           </span>
-          <span className="flex items-center gap-1.5">
-            <MapPin className="size-4 shrink-0" aria-hidden />
-            {e.ville} – {e.quartier}
-          </span>
-        </span>
+        )}
         <span className="flex flex-wrap items-center gap-2 pt-1">
           <Badge variant="blue">{f.diplome}</Badge>
           <Badge variant={mode.badge}>

@@ -13,7 +13,7 @@ import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { ContactEtablissement } from '@/modules/ecole/etablissements/components/fiche/AsideEtablissement'
 import { AvisEtablissement } from '@/modules/ecole/etablissements/components/fiche/AvisEtablissement'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
-import { BandeauApercu, EnteteBandeau, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { BandeauApercu, EnteteBandeau, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { GalerieOnglet } from '@/modules/ecole/etablissements/components/fiche/GalerieOnglet'
 import { ApercuEtablissement, FormationsEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
@@ -123,9 +123,8 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
         // Trois colonnes, comme la maquette : sommaire et contact, rubriques, informations générales et localisation.
         <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} contact={contact} />
       ) : (
-        <GrilleFiche aside={contact}>
-          <FormationsEtablissement formations={formations} centre={estCentreLinguistique(e.type)} />
-        </GrilleFiche>
+        // Comme la maquette : « À propos » et la carte de contact à gauche, les formations à droite.
+        <FormationsEtablissement e={e} formations={formations} centre={estCentreLinguistique(e.type)} contact={contact} />
       )}
     </>
   )

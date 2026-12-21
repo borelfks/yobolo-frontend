@@ -713,7 +713,21 @@
       "tous": "All",
       "voir": "See the details →",
       "aucune": "No programme matches these filters.",
-      "titreCours": "Our courses ({{n}})"
+      "titreCours": "Our courses ({{n}})",
+      "apropos": "About the institution",
+      "nbFilieres_one": "{{count}} field of study",
+      "nbFilieres_other": "{{count}} fields of study",
+      "nbLangues_one": "{{count}} language",
+      "nbLangues_other": "{{count}} languages",
+      "coursValeur": "Classes: {{valeur}}",
+      "principales": "Main fields of study",
+      "principalesLangues": "Main languages",
+      "effacer": "Reset filters",
+      "unite_one": "programme",
+      "unite_other": "programmes",
+      "uniteCours_one": "course",
+      "uniteCours_other": "courses",
+      "aproposCentre": "About the centre"
     },
     "infos": {
       "sommaire": "Sections"
