@@ -135,7 +135,10 @@ export function ApercuDuContenu({ cible, texte }: { cible: Cible; texte?: string
         const ecole = etablissements.find((e) => e.id === ('etablissementId' in a ? a.etablissementId : a.autoEcoleId))
         return (
           <>
-            <p className="text-xs text-muted-foreground">{t('surEtablissement', { nom: ecole?.nom ?? '—' })}</p>
+            <p className="text-xs text-muted-foreground">
+              {t('surEtablissement', { nom: ecole?.nom ?? '—' })}
+              {'profil' in a && a.profil && ` · ${t(`profilAvis.${a.profil}`)}`}
+            </p>
             <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
               <Etoiles note={a.note} />
               {t('note', { note: a.note })}

@@ -173,7 +173,12 @@
     "surEtablissement": "Sur {{nom}}",
     "offreTitre": "Offre d’emploi",
     "offre_one": "Publiée le {{publiee}} · date limite : {{limite}} · {{count}} candidature",
-    "offre_other": "Publiée le {{publiee}} · date limite : {{limite}} · {{count}} candidatures"
+    "offre_other": "Publiée le {{publiee}} · date limite : {{limite}} · {{count}} candidatures",
+    "profilAvis": {
+      "etudiant": "Écrit par un(e) étudiant(e)",
+      "ancien": "Écrit par un(e) ancien(ne) étudiant(e)",
+      "entreprise": "Écrit par une entreprise"
+    }
   },
   "toasts": {
     "masque": "Contenu masqué : il n’est plus visible du public.",

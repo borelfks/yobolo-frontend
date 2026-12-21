@@ -1,6 +1,6 @@
-import { Fragment } from 'react'
+import { Fragment, createElement } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Heart, ShieldCheck } from 'lucide-react'
+import { Heart, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/shared/shadcn/breadcrumb'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
@@ -125,7 +125,8 @@ export function RangeePuces<V extends string>({
   /** Le nom de la rangée pour les lecteurs d'écran, quand elle n'a pas de libellé visible. */
   ariaLabel?: string
   valeur: V
-  options: { valeur: V; libelle: string }[]
+  /** `icone` : une icône devant le libellé (pastilles des avis). */
+  options: { valeur: V; libelle: string; icone?: LucideIcon }[]
   onChange: (v: V) => void
   className?: string
   /** Largeur fixe du libellé (les rangées alignées du canevas). */
@@ -145,6 +146,7 @@ export function RangeePuces<V extends string>({
       >
         {options.map((o) => (
           <ToggleGroupItem key={o.valeur} value={o.valeur} className="px-3.5 data-[state=on]:border-foreground data-[state=on]:bg-foreground">
+            {o.icone && createElement(o.icone, { className: 'size-4', 'aria-hidden': true })}
             {o.libelle}
           </ToggleGroupItem>
         ))}

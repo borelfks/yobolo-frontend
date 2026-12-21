@@ -37,7 +37,8 @@
       "tropCourt": "Your comment must be at least 10 characters long.",
       "merci": "Thank you! Your review will be published once checked by YIBOLO.",
       "echec": "Your review could not be saved. Try again.",
-      "note": "Choose a rating from 1 to 5 stars."
+      "note": "Choose a rating from 1 to 5 stars.",
+      "profil": "Tell us who you are."
     },
     "notification": {
       "titre": "New review",
@@ -45,20 +46,32 @@
     },
     "compteur": "{{n}} / 500",
     "introTalent": "Share your experience with this talent to help other companies.",
-    "introConsultant": "Share your experience of this consultation to help other clients."
+    "introConsultant": "Share your experience of this consultation to help other clients.",
+    "profil": "You are",
+    "profils": {
+      "etudiant": "Student",
+      "ancien": "Former student",
+      "entreprise": "Company"
+    }
   },
   "blocs": {
     "noteGlobale": "Overall rating",
     "surCinq": "{{note}} out of 5",
     "pourcentage": "{{value}}%",
     "donnerAvis": "Give my review",
-    "aucun": "No reviews yet"
+    "aucun": "No reviews yet",
+    "voirPlus": "See more reviews ({{n}})",
+    "filtreProfil": "Who wrote the review",
+    "profils": {
+      "tous": "All ({{n}})",
+      "etudiant": "Students ({{n}})",
+      "ancien": "Former students ({{n}})",
+      "entreprise": "Companies ({{n}})"
+    },
+    "aucunProfil": "No reviews from this profile yet."
   },
   "actions": {
     "utile": "Helpful",
-    "partager": "Share",
-    "lienCopie": "Link copied",
-    "partageImpossible": "This link could not be shared.",
     "signaler": "Report",
     "signale": "Reported",
     "signalerTitre": "Report this review",

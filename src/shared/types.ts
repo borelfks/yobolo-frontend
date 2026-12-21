@@ -348,7 +348,10 @@ export type SessionAutoEcole = {
 /** La réponse de l'établissement (ou de l'auto-école) à un avis. */
 export type ReponseAvis = { texte: string; le: string }
 
-export type AvisEtablissement = Avis & { etablissementId: string; reponse?: ReponseAvis; /** Le compte qui l'a écrit (Mon espace › Mes avis). */ compteId?: string }
+/** Qui a écrit l'avis d'un établissement (pastilles de l'onglet Avis, demande du 2026-12-21). */
+export type ProfilAvis = 'etudiant' | 'ancien' | 'entreprise'
+
+export type AvisEtablissement = Avis & { etablissementId: string; reponse?: ReponseAvis; /** Le compte qui l'a écrit (Mon espace › Mes avis). */ compteId?: string; /** Étudiant, ancien étudiant ou entreprise. */ profil?: ProfilAvis }
 
 export type AvisAutoEcole = {
   id: string

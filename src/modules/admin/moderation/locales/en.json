@@ -173,7 +173,12 @@
     "surEtablissement": "On {{nom}}",
     "offreTitre": "Job offer",
     "offre_one": "Posted on {{publiee}} · closing date: {{limite}} · {{count}} application",
-    "offre_other": "Posted on {{publiee}} · closing date: {{limite}} · {{count}} applications"
+    "offre_other": "Posted on {{publiee}} · closing date: {{limite}} · {{count}} applications",
+    "profilAvis": {
+      "etudiant": "Written by a student",
+      "ancien": "Written by a former student",
+      "entreprise": "Written by a company"
+    }
   },
   "toasts": {
     "masque": "Content hidden: it is no longer visible to the public.",

@@ -724,9 +724,11 @@
       "titre": "Avis des apprenants ({{n}})",
       "tris": {
         "recents": "Les plus récents",
-        "mieuxNotes": "Les mieux notés"
+        "mieuxNotes": "Les mieux notés",
+        "utiles": "Les plus utiles"
       },
-      "invitation": "Vous avez étudié ici ? Soyez le premier à donner votre avis."
+      "invitation": "Vous avez étudié ici ? Soyez le premier à donner votre avis.",
+      "trier": "Trier par :"
     },
     "galerie": {
       "titre": "Galerie de l’établissement",

@@ -724,9 +724,11 @@
       "titre": "Learner reviews ({{n}})",
       "tris": {
         "recents": "Most recent",
-        "mieuxNotes": "Best rated"
+        "mieuxNotes": "Best rated",
+        "utiles": "Most helpful"
       },
-      "invitation": "Did you study here? Be the first to give your review."
+      "invitation": "Did you study here? Be the first to give your review.",
+      "trier": "Sort by:"
     },
     "galerie": {
       "titre": "Institution gallery",

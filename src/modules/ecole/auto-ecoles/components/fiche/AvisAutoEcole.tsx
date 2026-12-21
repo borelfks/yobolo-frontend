@@ -79,7 +79,7 @@ function LigneAvis({ r, nom, maPage, lecture, signale, onSignaler }: { r: Avis; 
       meta={quandAvis(r.le)}
       note={r.note}
       texte={r.texte}
-      actions={maPage ? <ActionsReponse reponse={reponse} /> : lecture ? null : <ActionsAvis avisId={r.id} table="avisAutoEcoles" utile={r.utile ?? 0} titrePartage={nom} signale={signale} onSignaler={onSignaler} />}
+      actions={maPage ? <ActionsReponse reponse={reponse} /> : lecture ? null : <ActionsAvis avisId={r.id} table="avisAutoEcoles" utile={r.utile ?? 0} signale={signale} onSignaler={onSignaler} />}
     >
       {r.reponse && !reponse.ouverte && <ReponseAvis titre={t('profile.reviews.replyFrom')} date={dateReponse(r.reponse.le)} texte={r.reponse.texte} />}
       <FormulaireReponse reponse={reponse} />

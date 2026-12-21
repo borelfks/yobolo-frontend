@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Star } from 'lucide-react'
 import { data } from '@/data'
-import type { RendezVous } from '@/shared/types'
+import type { ProfilAvis, RendezVous } from '@/shared/types'
+import { PROFILS_AVIS } from '@/modules/ecole/avis/avisProfils'
+import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { notifierEcole } from '@/shared/utils/notifications'
 import { donnerAvis } from '@/shared/utils/rendezVous'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -47,11 +49,15 @@ export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendez
   const [note, setNote] = useState(NOTE_DEPART)
   const [texte, setTexte] = useState('')
   const [envoi, setEnvoi] = useState(false)
-  const [erreurs, setErreurs] = useState<{ note?: string; texte?: string }>({})
+  const [erreurs, setErreurs] = useState<{ note?: string; texte?: string; profil?: string }>({})
+  // Établissement : qui écrit (étudiant, ancien étudiant, entreprise) ; une entreprise est choisie d'avance.
+  const profilDepart: ProfilAvis | '' = account?.role === 'entreprise' ? 'entreprise' : ''
+  const [profil, setProfil] = useState<ProfilAvis | ''>(profilDepart)
 
   const fermer = () => {
     setNote(NOTE_DEPART)
     setTexte('')
+    setProfil(profilDepart)
     setErreurs({})
     onClose()
   }
@@ -60,9 +66,10 @@ export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendez
     const suite = {
       note: note === 0 ? t('donnerAvis.toasts.note') : undefined,
       texte: texte.trim().length < 10 ? t('donnerAvis.toasts.tropCourt') : undefined,
+      profil: genre === 'etablissement' && !profil ? t('donnerAvis.toasts.profil') : undefined,
     }
     setErreurs(suite)
-    if (suite.note || suite.texte) return
+    if (suite.note || suite.texte || suite.profil) return
     setEnvoi(true)
     try {
       // Auteur : le compte connecté, sinon « Visiteur ». Sa date (ISO) s'affiche « à l'instant », « il y a 3 jours »…
@@ -74,7 +81,8 @@ export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendez
       } else if (ae) {
         await data.create('avisAutoEcoles', { ...auteur, autoEcoleId: id }, 'avis')
       } else {
-        await data.create('avisEtablissements', { ...auteur, etablissementId: id, role: 'Étudiant', utile: 0 }, 'avis')
+        const qui = profil || 'etudiant'
+        await data.create('avisEtablissements', { ...auteur, etablissementId: id, profil: qui, role: fr(`donnerAvis.profils.${qui}`), utile: 0 }, 'avis')
       }
       // L'école ou l'auto-école est prévenue ; la notification ouvre l'onglet Avis de sa fiche, où elle répond.
       if (genre === 'etablissement' || genre === 'auto-ecole') await notifierEcole(id, { type: 'review', titre: fr('donnerAvis.notification.titre'), texte: fr('donnerAvis.notification.texte', { name: auteur.nom, note }), vers: window.location.pathname })
@@ -105,6 +113,26 @@ export function ModaleAvis({ genre, id, nom, open, onClose, entrepriseId, rendez
       }
     >
       <p className="text-sm text-foreground-soft">{genre === 'talent' ? t('donnerAvis.introTalent') : genre === 'consultant' ? t('donnerAvis.introConsultant') : t('donnerAvis.intro')}</p>
+      {genre === 'etablissement' && (
+        <Champ id="avis-profil" label={t('donnerAvis.profil')} requis erreur={erreurs.profil}>
+          <RadioGroup
+            id="avis-profil"
+            aria-label={t('donnerAvis.profil')}
+            value={profil}
+            onValueChange={(v) => {
+              setProfil(v as ProfilAvis)
+              setErreurs((x) => ({ ...x, profil: undefined }))
+            }}
+            className="flex flex-col gap-2 sm:flex-row"
+          >
+            {PROFILS_AVIS.map((p) => (
+              <RadioGroupOption key={p} value={p}>
+                {t(`donnerAvis.profils.${p}`)}
+              </RadioGroupOption>
+            ))}
+          </RadioGroup>
+        </Champ>
+      )}
       <Champ id="avis-note" label={t('donnerAvis.noteGlobale')} requis erreur={erreurs.note}>
         <SaisieEtoiles
           grande

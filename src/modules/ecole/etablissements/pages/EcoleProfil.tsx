@@ -115,11 +115,14 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
           // La carte de contact est masquée dans la Galerie pour le moment (demande du 2026-12-21) :
           // cotes={contact}
         />
+      ) : onglet === 'avis' ? (
+        // Les avis sur toute la largeur, comme la maquette ; la carte de contact y est masquée pour le moment (2026-12-21) :
+        // <GrilleFiche aside={contact}>
+        <AvisEtablissement e={e} />
       ) : (
         <GrilleFiche aside={contact}>
           {onglet === 'formations' && <FormationsEtablissement formations={formations} centre={estCentreLinguistique(e.type)} />}
           {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} />}
-          {onglet === 'avis' && <AvisEtablissement e={e} />}
         </GrilleFiche>
       )}
     </>

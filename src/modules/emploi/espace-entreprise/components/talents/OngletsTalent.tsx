@@ -202,7 +202,7 @@ export function AvisTalent({ talent, entrepriseId }: { talent: Talent; entrepris
               meta={quandAvis(a.le)}
               note={a.note}
               texte={a.texte}
-              actions={<ActionsAvis avisId={a.id} table="avisTalents" utile={a.utile} titrePartage={talent.compte.name} signale={signales.includes(a.id)} onSignaler={() => setASignaler(a.id)} />}
+              actions={<ActionsAvis avisId={a.id} table="avisTalents" utile={a.utile} signale={signales.includes(a.id)} onSignaler={() => setASignaler(a.id)} />}
             />
           ))}
         </>

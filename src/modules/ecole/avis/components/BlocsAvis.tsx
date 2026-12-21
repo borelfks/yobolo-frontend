@@ -27,18 +27,20 @@ export function Etoiles({ note, className }: { note: number; className?: string 
 /**
  * Le résumé des notes : « Note globale », la moyenne en grand, les étoiles, le
  * nombre d'avis ; la répartition 5 → 1 étoiles en barres ; « Donner mon avis ».
+ * `colonne` : les mêmes éléments l'un sous l'autre (colonne de gauche de
+ * l'onglet Avis d'un établissement, maquette du 2026-12-21).
  */
-export function ResumeAvis({ note, nombre, repartition, onDonner }: { note: number; nombre: string; repartition: { etoiles: number; pct: number }[]; onDonner?: () => void }) {
+export function ResumeAvis({ note, nombre, repartition, onDonner, colonne }: { note: number; nombre: string; repartition: { etoiles: number; pct: number }[]; onDonner?: () => void; colonne?: boolean }) {
   const { t } = useTranslation('reviews')
   return (
-    <div className="flex flex-wrap items-center gap-6 py-2">
+    <div className={cn('flex gap-6 py-2', colonne ? 'flex-col items-stretch gap-5' : 'flex-wrap items-center')}>
       <div className="flex min-w-[110px] flex-col items-center gap-1">
         <span className="text-xs font-bold text-muted-foreground">{t('blocs.noteGlobale')}</span>
         <b className="text-chiffre leading-none font-bold text-foreground">{num(note)}</b>
         <Etoiles note={note} className="text-lg tracking-[2px]" />
         <span className="text-meta text-muted-foreground">{nombre}</span>
       </div>
-      <ul className="flex flex-[1_1_220px] flex-col gap-2 text-meta text-muted-foreground">
+      <ul className={cn('flex flex-col gap-2 text-meta text-muted-foreground', !colonne && 'flex-[1_1_220px]')}>
         {repartition.map((r) => (
           <li key={r.etoiles} className="flex items-center gap-2.5">
             <span className="w-7 shrink-0">{r.etoiles} ★</span>
@@ -50,7 +52,7 @@ export function ResumeAvis({ note, nombre, repartition, onDonner }: { note: numb
         ))}
       </ul>
       {onDonner && (
-        <Button onClick={onDonner} className="max-sm:w-full">
+        <Button onClick={onDonner} className={colonne ? 'w-full' : 'max-sm:w-full'}>
           {t('blocs.donnerAvis')}
         </Button>
       )}

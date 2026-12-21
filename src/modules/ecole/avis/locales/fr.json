@@ -37,7 +37,8 @@
       "tropCourt": "Votre commentaire doit compter au moins 10 caractères.",
       "merci": "Merci ! Votre avis sera publié après vérification par YIBOLO.",
       "echec": "Votre avis n’a pas pu être enregistré. Réessayez.",
-      "note": "Choisissez une note de 1 à 5 étoiles."
+      "note": "Choisissez une note de 1 à 5 étoiles.",
+      "profil": "Dites-nous qui vous êtes."
     },
     "notification": {
       "titre": "Nouvel avis",
@@ -45,20 +46,32 @@
     },
     "compteur": "{{n}} / 500",
     "introTalent": "Partagez votre expérience avec ce talent pour aider les autres entreprises.",
-    "introConsultant": "Partagez votre expérience de cette consultation pour aider les autres clients."
+    "introConsultant": "Partagez votre expérience de cette consultation pour aider les autres clients.",
+    "profil": "Vous êtes",
+    "profils": {
+      "etudiant": "Étudiant(e)",
+      "ancien": "Ancien(ne) étudiant(e)",
+      "entreprise": "Entreprise"
+    }
   },
   "blocs": {
     "noteGlobale": "Note globale",
     "surCinq": "{{note}} sur 5",
     "pourcentage": "{{value}} %",
     "donnerAvis": "Donner mon avis",
-    "aucun": "Pas encore d’avis"
+    "aucun": "Pas encore d’avis",
+    "voirPlus": "Voir plus d’avis ({{n}})",
+    "filtreProfil": "Qui a écrit l’avis",
+    "profils": {
+      "tous": "Tous ({{n}})",
+      "etudiant": "Étudiants ({{n}})",
+      "ancien": "Anciens étudiants ({{n}})",
+      "entreprise": "Entreprises ({{n}})"
+    },
+    "aucunProfil": "Aucun avis de ce profil pour le moment."
   },
   "actions": {
     "utile": "Utile",
-    "partager": "Partager",
-    "lienCopie": "Lien copié",
-    "partageImpossible": "Impossible de partager ce lien.",
     "signaler": "Signaler",
     "signale": "Signalé",
     "signalerTitre": "Signaler cet avis",

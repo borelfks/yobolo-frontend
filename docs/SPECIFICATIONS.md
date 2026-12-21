@@ -127,7 +127,7 @@ En-tête : couverture, logo, nom, type et lieu, « Établissement vérifié », 
 | **Aperçu** | — | photo ou vidéo de présentation (Profil › Médias), présentation courte, points forts (sans limite, passent à la ligne), informations clés (sans débordement), principales filières **calculées** avec « Voir plus », dernière actualité (s'ouvre en détail) |
 | **Formations** | `formations` | formations publiées, filtres par diplôme et cours |
 | **Informations** | `informations` | présentation, informations générales (année de création, statut agréé si accords, diplômes, cours), admission et calendrier **repris des formations**, contact (deux téléphones, e-mail, site web, adresse complète) et **carte Google Maps** (point exact ou quartier), actualités, documents à télécharger, FAQ ; une rubrique vide ne s'affiche pas ; selon les Préférences de visibilité |
-| **Avis** | `avis` | résumé des notes, avis triés (Les plus récents, Les mieux notés, Les plus utiles), Utile · Partager · Signaler sous chaque avis, réponse de l'établissement, « Donner mon avis » |
+| **Avis** | `avis` | résumé des notes, avis triés (Les plus récents, Les mieux notés, Les plus utiles), Utile · Signaler sous chaque avis, réponse de l'établissement, « Donner mon avis » |
 | **Galerie** | `galerie` | **albums**, un par titre (choisi dans une liste) : couverture, nom, nombre ; visionneuse plein écran |
 
 **« Voir ma page publique »** (l'école sur sa propre fiche) : aperçu sans aucune action, bandeau « Aperçu de votre page publique », « Retour à mon espace », « Répondre » gardé sous les avis.
