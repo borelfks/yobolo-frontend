@@ -71,6 +71,10 @@ export type Etablissement = {
   photoFiche?: string
   /** Les points forts affichés sous la présentation (Aperçu), autant que l'école veut, saisis dans Profil › Informations générales. */
   atouts?: string[]
+  /** « Notre mission » (onglet Informations › Présentation), saisie dans Profil › Informations générales. */
+  mission?: string
+  /** Les trois « points clés » en tuiles (onglet Informations › Présentation) : une icône (clé de `ICONES_POINTS_CLES`) et un texte court. */
+  pointsCles?: PointCle[]
   /** La photo ou la vidéo à côté de la présentation (Aperçu), déposée dans Profil › Médias. */
   mediaPresentation?: { src: string; video: boolean }
   /** Sa position exacte sur la carte (Profil › Coordonnées) ; sans elle, la carte montre son quartier. */
@@ -349,6 +353,9 @@ export type SessionAutoEcole = {
 export type ReponseAvis = { texte: string; le: string }
 
 /** Qui a écrit l'avis d'un établissement (pastilles de l'onglet Avis, demande du 2026-12-21). */
+/** Un point clé d'une école : la clé de son icône et son texte (« Formation de qualité »). */
+export type PointCle = { icone: string; texte: string }
+
 export type ProfilAvis = 'etudiant' | 'ancien' | 'entreprise'
 
 export type AvisEtablissement = Avis & { etablissementId: string; reponse?: ReponseAvis; /** Le compte qui l'a écrit (Mon espace › Mes avis). */ compteId?: string; /** Étudiant, ancien étudiant ou entreprise. */ profil?: ProfilAvis }

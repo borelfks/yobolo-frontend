@@ -1,4 +1,4 @@
-import { useState, type ComponentProps, type ReactNode } from 'react'
+import { createElement, useState, type ComponentProps, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useBlocker } from '@tanstack/react-router'
 import { ChevronDown, CircleAlert, Eye, FileText, Upload, X, type LucideIcon } from 'lucide-react'
@@ -216,7 +216,8 @@ export function ListeDeroulante({
   id?: string
   valeur: string
   onChange: (valeur: string) => void
-  options: { value: string; label: string }[]
+  /** `icone` : une icône devant le libellé (icône d'un point clé). */
+  options: { value: string; label: string; icone?: LucideIcon }[]
   placeholder?: string
   grand?: boolean
   invalide?: boolean
@@ -231,6 +232,7 @@ export function ListeDeroulante({
       <SelectContent position="popper" className="max-h-72">
         {options.map((o) => (
           <SelectItem key={o.value} value={o.value}>
+            {o.icone && createElement(o.icone, { className: 'size-4 shrink-0 text-primary', 'aria-hidden': true })}
             {o.label}
           </SelectItem>
         ))}

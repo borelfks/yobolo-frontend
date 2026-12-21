@@ -9,7 +9,8 @@ import { num } from '@/shared/utils/format'
 import { useSessions } from '@/data/hooks'
 import type { Etablissement } from '@/shared/types'
 import { CartePro, LigneReglage, ListeLibre } from '@/shared/blocs/BlocsPro'
-import { lireAtouts } from '@/modules/ecole/espace-pro/proData'
+import { lireAtouts, lirePointsCles } from '@/modules/ecole/espace-pro/proData'
+import { PointsCles } from '@/modules/ecole/espace-pro/components/profil/PointsCles'
 import type { ProfilForm } from '@/modules/ecole/espace-pro/proData'
 import { usePrincipalesFilieres } from '@/modules/ecole/etablissements/hooks/usePrincipalesFilieres'
 
@@ -36,6 +37,9 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
   // Les points forts : autant que l'école veut, gardés en liste (texte JSON) dans le formulaire du profil.
   const atouts = lireAtouts(form.texte('atouts', JSON.stringify(ecole.atouts ?? [])))
   const changerAtouts = (liste: string[]) => form.changer('atouts', JSON.stringify(liste))
+  // « Notre mission » et les points clés (tuiles) : la présentation de l'onglet Informations de la fiche.
+  const mission = form.texte('mission', ecole.mission ?? '')
+  const pointsCles = lirePointsCles(form.texte('pointsCles', JSON.stringify(ecole.pointsCles ?? [])))
   return (
     <>
       <CartePro titre={t('titre')}>
@@ -59,6 +63,17 @@ export function InfosGenerales({ form, ecole, nbFormations }: { form: ProfilForm
           <Textarea id={`${id}-desc`} rows={4} maxLength={300} value={description} onChange={(e) => form.changer('description', e.target.value)} />
           <span className="text-right text-xs font-medium text-muted-foreground">{t('caracteres', { n: description.length, max: 300 })}</span>
         </Champ>
+        {!autoEcole && (
+          <>
+            <Champ id={`${id}-mission`} label={t('mission.titre')} facultatif aide={t('mission.aide')}>
+              <Textarea id={`${id}-mission`} rows={3} maxLength={300} value={mission} placeholder={t('mission.exemple')} onChange={(e) => form.changer('mission', e.target.value)} />
+              <span className="text-right text-xs font-medium text-muted-foreground">{t('caracteres', { n: mission.length, max: 300 })}</span>
+            </Champ>
+            <Champ id={`${id}-point1`} label={t('pointsCles.titre')} facultatif aide={t('pointsCles.aide')}>
+              <PointsCles id={`${id}-point1`} valeurs={pointsCles} onChange={(liste) => form.changer('pointsCles', JSON.stringify(liste))} />
+            </Champ>
+          </>
+        )}
         <Champ id={`${id}-atout1`} label={t('atouts.titre')} facultatif aide={t('atouts.aide')}>
           <ListeLibre
             id={`${id}-atout1`}

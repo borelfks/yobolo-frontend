@@ -275,7 +275,10 @@
       "formations": "Programmes",
       "admissionNote": "Each programme gives its own requirements on its page.",
       "creation": "Year founded",
-      "coursLangue": "Language courses"
+      "coursLangue": "Language courses",
+      "mission": "Our mission",
+      "nosAtouts": "Our strengths",
+      "pointsCles": "Key points"
     },
     "avis": {
       "filters": {

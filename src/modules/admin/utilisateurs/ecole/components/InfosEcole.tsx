@@ -56,6 +56,9 @@ export function InfosEcole({ f, tuiles }: { f: FicheEcoleDonnees; tuiles: Tuile[
           lignes={[
             { cle: 'annee', libelle: t('ecole.page.annee'), valeur: e.anneeCreation ?? nr },
             { cle: 'presentation', libelle: t('ecole.page.presentation'), valeur: e.description || nr },
+            { cle: 'mission', libelle: t('ecole.page.mission'), valeur: e.mission?.trim() || nr },
+            { cle: 'pointsCles', libelle: t('ecole.page.pointsCles'), valeur: (e.pointsCles ?? []).map((p) => p.texte).join(' · ') || nr },
+            { cle: 'atouts', libelle: t('ecole.page.atouts'), valeur: (e.atouts ?? []).join(' · ') || nr },
             { cle: 'lieuDit', libelle: t('ecole.page.lieuDit'), valeur: e.lieuDit ?? nr },
             { cle: 'site', libelle: t('ecole.page.site'), valeur: e.siteWeb ?? nr },
             { cle: 'rentree', libelle: t('ecole.page.rentree'), valeur: e.rentree || nr },

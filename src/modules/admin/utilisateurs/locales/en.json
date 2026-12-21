@@ -496,7 +496,10 @@
       "filieres_one": "{{count}} field of study",
       "filieres_other": "{{count}} fields of study",
       "actualites": "News",
-      "medias": "Photos and videos"
+      "medias": "Photos and videos",
+      "mission": "Our mission",
+      "pointsCles": "Key points",
+      "atouts": "Strengths"
     }
   },
   "autoEcole": {

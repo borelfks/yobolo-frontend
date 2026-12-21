@@ -249,6 +249,34 @@
         "permis": "Licences offered",
         "sessions": "Sessions in the schedule",
         "aideAutoEcole": "Calculated from your licences and schedule: they update automatically."
+      },
+      "mission": {
+        "titre": "Our mission",
+        "aide": "Shown in the Information tab of your public page, under the presentation.",
+        "exemple": "E.g. Train qualified professionals with practical skills"
+      },
+      "pointsCles": {
+        "titre": "Key points",
+        "aide": "Up to three, as tiles under the presentation (Information tab). Choose an icon and a short text.",
+        "icone": "Icon of key point {{n}}",
+        "texte": "Key point {{n}}",
+        "exemple": "E.g. Quality training",
+        "ajouter": "Add a key point",
+        "retirer": "Remove key point {{n}}",
+        "icones": {
+          "qualite": "Trophy",
+          "enseignants": "People",
+          "emploi": "Briefcase",
+          "diplome": "Graduation cap",
+          "pratique": "Wrench",
+          "numerique": "Laptop",
+          "international": "Globe",
+          "accompagnement": "Handshake",
+          "bibliotheque": "Books",
+          "laboratoire": "Flask",
+          "langues": "Languages",
+          "equipements": "Building"
+        }
       }
     },
     "coordonnees": {

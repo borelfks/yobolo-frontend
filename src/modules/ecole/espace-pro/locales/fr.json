@@ -249,6 +249,34 @@
         "permis": "Permis proposés",
         "sessions": "Sessions au planning",
         "aideAutoEcole": "Calculés à partir de vos permis et de votre planning : ils se mettent à jour tout seuls."
+      },
+      "mission": {
+        "titre": "Notre mission",
+        "aide": "Affichée dans l’onglet Informations de votre page publique, sous la présentation.",
+        "exemple": "Ex. : Former des professionnels qualifiés, dotés de compétences pratiques"
+      },
+      "pointsCles": {
+        "titre": "Points clés",
+        "aide": "Trois au plus, en tuiles sous la présentation (onglet Informations). Choisissez une icône et un texte court.",
+        "icone": "Icône du point clé {{n}}",
+        "texte": "Point clé {{n}}",
+        "exemple": "Ex. : Formation de qualité",
+        "ajouter": "Ajouter un point clé",
+        "retirer": "Retirer le point clé {{n}}",
+        "icones": {
+          "qualite": "Trophée",
+          "enseignants": "Personnes",
+          "emploi": "Mallette",
+          "diplome": "Chapeau de diplômé",
+          "pratique": "Clé",
+          "numerique": "Ordinateur",
+          "international": "Globe",
+          "accompagnement": "Poignée de main",
+          "bibliotheque": "Livres",
+          "laboratoire": "Fiole",
+          "langues": "Langues",
+          "equipements": "Bâtiment"
+        }
       }
     },
     "coordonnees": {

@@ -275,7 +275,10 @@
       "formations": "Formations",
       "admissionNote": "Chaque formation précise ses propres conditions sur sa page.",
       "creation": "Année de création",
-      "coursLangue": "Cours de langue"
+      "coursLangue": "Cours de langue",
+      "mission": "Notre mission",
+      "nosAtouts": "Nos atouts",
+      "pointsCles": "Points clés"
     },
     "avis": {
       "filters": {

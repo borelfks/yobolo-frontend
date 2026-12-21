@@ -1,7 +1,7 @@
 import { createElement, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Award, Building2, CalendarDays, CircleCheck, CircleHelp, Download, FileText, Globe, GraduationCap, Info, Languages, Layers, Mail, MapPin, Moon, Newspaper, Phone, Search, Sun, X, type LucideIcon } from 'lucide-react'
+import { Award, BadgeCheck, Building2, CalendarDays, CircleCheck, CircleHelp, Download, FileText, Globe, GraduationCap, Info, Languages, Layers, Mail, MapPin, Moon, Newspaper, Phone, Search, Sun, Target, X, type LucideIcon } from 'lucide-react'
 import { useAccords, useActualites, useDocuments, useFaq, useFichiers } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
@@ -12,6 +12,7 @@ import { VisionneuseMedias, type MediaVisionneuse } from '@/shared/blocs/Visionn
 import { CarteLieu } from '@/shared/blocs/CarteLieu'
 import { lienSiteWeb } from '@/shared/utils/liens'
 import { Lien } from '@/shared/ui/Lien'
+import { iconePointCle } from '@/shared/utils/pointsCles'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import type { Actualite as ActualiteType, Etablissement, Formation } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
@@ -42,6 +43,20 @@ export function LigneInfo({ cle, valeur, icone: Icone }: { cle: string; valeur: 
       </dt>
       <dd className="min-w-0 text-right font-bold [overflow-wrap:anywhere] text-foreground">{valeur}</dd>
     </div>
+  )
+}
+
+/** Les points forts d'une école, une coche verte devant chacun (Aperçu, et « Nos atouts » de l'onglet Informations). */
+function ListeAtouts({ atouts }: { atouts: string[] }) {
+  return (
+    <ul className="grid gap-2">
+      {atouts.map((a, i) => (
+        <li key={`${i}-${a}`} className="flex min-w-0 items-start gap-2.5 text-sm font-semibold [overflow-wrap:anywhere] text-foreground">
+          <CircleCheck className="mt-px size-[18px] shrink-0 fill-success text-card" aria-hidden />
+          <span className="min-w-0">{a}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -152,16 +167,7 @@ export function ApercuEtablissement({ e, formations, ongletFormations, contact }
             {t('fiche.apercu.presentation')}
           </TitreCarte>
           <p className="text-sm leading-relaxed [overflow-wrap:anywhere] text-foreground-soft">{e.description}</p>
-          {atouts.length > 0 && (
-            <ul className="grid gap-2">
-              {atoutsMontres.map((a, i) => (
-                <li key={`${i}-${a}`} className="flex min-w-0 items-start gap-2.5 text-sm font-semibold [overflow-wrap:anywhere] text-foreground">
-                  <CircleCheck className="mt-px size-[18px] shrink-0 fill-success text-card" aria-hidden />
-                  <span className="min-w-0">{a}</span>
-                </li>
-              ))}
-            </ul>
-          )}
+          {atouts.length > 0 && <ListeAtouts atouts={atoutsMontres} />}
           {atouts.length > ATOUTS_MONTRES && (
             <Button variant="link" size="sm" className="h-auto self-start p-0 text-meta font-bold" aria-expanded={tousLesAtouts} onClick={() => setTousLesAtouts((v) => !v)}>
               {tousLesAtouts ? t('fiche.apercu.atoutsMoins') : t('fiche.apercu.atoutsPlus', { count: atouts.length - ATOUTS_MONTRES })}
@@ -328,6 +334,8 @@ export function InformationsEtablissement({
   const limite = prochaine(formations.map((f) => (f.dateLimite ? parseISO(f.dateLimite) : undefined)))
   const rentree = prochaineRentree(formations, aujourdhui)
   const aContact = visible.contacts || visible.adresse
+  const pointsCles = (e.pointsCles ?? []).filter((p) => p.texte.trim())
+  const atoutsEcole = (e.atouts ?? []).filter((a) => a.trim())
 
   const sections: Section[] = [
     'presentation',
@@ -414,8 +422,39 @@ export function InformationsEtablissement({
       <Carte className="min-w-0 gap-7 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         {rubrique(
           'presentation',
-          // La présentation saisie par l'école (Profil › Informations générales), comme sur l'Aperçu.
-          <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.description}</p>,
+          // Comme la maquette : la présentation, les points clés en tuiles, « Notre mission » et « Nos atouts » (ses points forts),
+          // tout ce que l'école saisit dans Profil › Informations générales ; un bloc vide ne s'affiche pas.
+          <>
+            <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.description}</p>
+            {pointsCles.length > 0 && (
+              <ul aria-label={t('ecoleProfil.informations.pointsCles')} className="grid gap-2.5 sm:grid-cols-3">
+                {pointsCles.map((p, i) => (
+                  <li key={`${i}-${p.texte}`} className="flex min-w-0 items-center gap-2.5 rounded-lg bg-primary-wash px-3 py-3">
+                    {createElement(iconePointCle(p.icone), { className: 'size-6 shrink-0 text-primary', 'aria-hidden': true })}
+                    <span className="min-w-0 text-meta font-bold break-words hyphens-auto text-foreground">{p.texte}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {e.mission?.trim() && (
+              <div className="flex flex-col gap-1.5 border-t border-border pt-4">
+                <TitreCarte niveau={3} className="flex items-center gap-2">
+                  <Target className="size-5 shrink-0 text-primary" aria-hidden />
+                  {t('ecoleProfil.informations.mission')}
+                </TitreCarte>
+                <p className="text-sm leading-relaxed [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.mission}</p>
+              </div>
+            )}
+            {atoutsEcole.length > 0 && (
+              <div className="flex flex-col gap-2 border-t border-border pt-4">
+                <TitreCarte niveau={3} className="flex items-center gap-2">
+                  <BadgeCheck className="size-5 shrink-0 text-primary" aria-hidden />
+                  {t('ecoleProfil.informations.nosAtouts')}
+                </TitreCarte>
+                <ListeAtouts atouts={atoutsEcole} />
+              </div>
+            )}
+          </>,
         )}
         {rubrique(
           'admission',

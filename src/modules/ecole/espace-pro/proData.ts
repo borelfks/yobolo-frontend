@@ -1,6 +1,7 @@
 import { dateDesDonnees } from '@/shared/utils/dates'
 import { formaterNumero } from '@/shared/utils/telephone'
-import type { Etablissement, ModeCours, SemestreProgramme, TypeEcole } from '@/shared/types'
+import type { Etablissement, ModeCours, PointCle, SemestreProgramme, TypeEcole } from '@/shared/types'
+import { MAX_POINTS_CLES } from '@/shared/utils/pointsCles'
 
 /**
  * Écritures de l'espace pro : mise en forme des valeurs enregistrées dans la
@@ -59,6 +60,16 @@ export function lireAtouts(texte: string): string[] {
   }
 }
 
+/** Les points clés gardés dans le formulaire du profil (texte JSON) ; une valeur illisible donne une liste vide. */
+export function lirePointsCles(texte: string): PointCle[] {
+  try {
+    const v: unknown = JSON.parse(texte)
+    return Array.isArray(v) ? v.filter((p): p is PointCle => typeof p === 'object' && p !== null && typeof (p as PointCle).icone === 'string' && typeof (p as PointCle).texte === 'string') : []
+  } catch {
+    return []
+  }
+}
+
 /**
  * Champs du formulaire « Profil » qui existent dans la fiche publique
  * (type Etablissement) : publiés, ils changent la fiche. Les autres
@@ -67,7 +78,7 @@ export function lireAtouts(texte: string): string[] {
 export function patchEtablissement(valeurs: Valeurs): Partial<Etablissement> {
   const patch: Partial<Etablissement> = {}
   const s = (cle: string) => (typeof valeurs[cle] === 'string' ? (valeurs[cle] as string) : undefined)
-  const champs = ['nom', 'sigle', 'description', 'region', 'departement', 'arrondissement', 'ville', 'quartier', 'telephone', 'email', 'anneeCreation', 'lieuDit', 'adresse', 'siteWeb', 'niu'] as const
+  const champs = ['nom', 'sigle', 'description', 'mission', 'region', 'departement', 'arrondissement', 'ville', 'quartier', 'telephone', 'email', 'anneeCreation', 'lieuDit', 'adresse', 'siteWeb', 'niu'] as const
   for (const champ of champs) {
     const v = s(champ)
     if (v !== undefined) patch[champ] = v
@@ -79,6 +90,9 @@ export function patchEtablissement(valeurs: Valeurs): Partial<Etablissement> {
   // Les points forts (Profil › Informations générales) : la liste saisie, sans les lignes vides.
   const atouts = s('atouts')
   if (atouts !== undefined) patch.atouts = lireAtouts(atouts).map((a) => a.trim()).filter(Boolean)
+  // Les points clés (tuiles de la présentation) : ceux qui ont un texte, trois au plus.
+  const points = s('pointsCles')
+  if (points !== undefined) patch.pointsCles = lirePointsCles(points).map((p) => ({ icone: p.icone, texte: p.texte.trim() })).filter((p) => p.texte).slice(0, MAX_POINTS_CLES)
   // Les autres numéros (Profil › Coordonnées) : la liste saisie, sans les lignes vides, au format des données.
   const autres = s('autresTelephones')
   if (autres !== undefined) patch.autresTelephones = lireAtouts(autres).filter((n) => n.trim()).map(formaterNumero)

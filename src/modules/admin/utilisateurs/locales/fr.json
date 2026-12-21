@@ -496,7 +496,10 @@
       "filieres_one": "{{count}} filière",
       "filieres_other": "{{count}} filières",
       "actualites": "Actualités",
-      "medias": "Photos et vidéos"
+      "medias": "Photos et vidéos",
+      "mission": "Notre mission",
+      "pointsCles": "Points clés",
+      "atouts": "Points forts"
     }
   },
   "autoEcole": {
