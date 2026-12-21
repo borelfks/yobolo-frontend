@@ -84,12 +84,6 @@ function CarteActualite({ actualite, petite }: { actualite: ActualiteType; petit
   )
 }
 
-/** La dernière actualité publiée (onglet Aperçu). */
-function Actualite({ id }: { id: string }) {
-  const actualite = useActualites(id).find((a) => a.statut === 'Publiée')
-  return actualite ? <CarteActualite actualite={actualite} /> : null
-}
-
 /** Le nombre de points forts montrés d'emblée dans la carte Présentation. */
 const ATOUTS_MONTRES = 6
 
@@ -132,9 +126,9 @@ export function ActionsApercu({ id, contacter }: { id: string; contacter?: strin
  * Onglet « Aperçu » (maquette « Fiche IPC », 2026-12-21) : en haut, la vidéo
  * ou la photo de présentation, la présentation et ses points forts, les
  * informations clés (une icône par ligne) ; puis « Nos principales filières »
- * (leur icône et leur couleur, celles de l'admin) et les actions ; en
- * dernier, ce que la maquette ne montre pas : la dernière actualité et la
- * carte de contact.
+ * (leur icône et leur couleur, celles de l'admin), et à droite les actions
+ * puis la carte de contact. Pas d'actualité (retirée le 2026-12-21 : elle est
+ * dans l'onglet Informations).
  */
 export function ApercuEtablissement({ e, formations, ongletFormations, contact, actions }: { e: Etablissement; formations: Formation[]; ongletFormations: string; contact: ReactNode; actions: ReactNode }) {
   const { t } = useTranslation('schools')
@@ -142,7 +136,6 @@ export function ApercuEtablissement({ e, formations, ongletFormations, contact, 
   const iconeFiliere = useIconeFormation()
   // La photo ou la vidéo de présentation (Profil › Médias).
   const media = e.mediaPresentation
-  const aActualite = useActualites(e.id).some((a) => a.statut === 'Publiée')
   const [vue, setVue] = useState<number | null>(null)
   const principales = principalesFilieres(formations)
   // Un centre linguistique : des cours, des langues, des attestations.
@@ -205,8 +198,8 @@ export function ApercuEtablissement({ e, formations, ongletFormations, contact, 
           </dl>
         </Carte>
       </div>
-      {(principales.length > 0 || actions) && (
-        <div className={cn('flex flex-col gap-2 lg:grid lg:items-stretch lg:gap-4', actions && principales.length > 0 && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
+      {(principales.length > 0 || actions || contact) && (
+        <div className={cn('flex flex-col gap-2 lg:grid lg:items-start lg:gap-4', (actions || contact) && principales.length > 0 && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
           {principales.length > 0 && (
             <Carte>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -231,18 +224,12 @@ export function ApercuEtablissement({ e, formations, ongletFormations, contact, 
               </div>
             </Carte>
           )}
-          {actions}
-        </div>
-      )}
-      {(aActualite || contact) && (
-        <div className={cn('flex flex-col gap-2 lg:grid lg:items-start lg:gap-4', aActualite && contact && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
-          {aActualite && (
-            <Carte>
-              <TitreCarte>{t('fiche.apercu.actualite')}</TitreCarte>
-              <Actualite id={e.id} />
-            </Carte>
+          {(actions || contact) && (
+            <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
+              {actions}
+              {contact}
+            </div>
           )}
-          {contact}
         </div>
       )}
     </div>
