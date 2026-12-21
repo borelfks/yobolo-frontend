@@ -332,13 +332,13 @@ export function DebouchesFormation({ f }: { f: Formation }) {
           {secteurs.map((x, i) => (
             <li key={i} className="flex min-w-0 flex-col items-center justify-center gap-2 rounded-lg bg-muted px-2 py-3.5 text-center">
               {createElement(iconeMetier(x), { className: 'size-7 text-primary', 'aria-hidden': true })}
-              <span className="text-meta leading-tight font-bold break-words text-foreground">{x}</span>
+              <span className="text-meta leading-tight font-bold break-words hyphens-auto text-foreground">{x}</span>
             </li>
           ))}
         </ul>
       </Carte>
     ) : null
-  // L'évolution de carrière : 4 étapes par ligne, reliées par des flèches, quand la carte est assez large ; sinon l'une sous l'autre (aucun mot coupé).
+  // L'évolution de carrière : 4 étapes par ligne, reliées par des flèches, quand la carte est assez large ; sinon l'une sous l'autre ; un mot trop long pour sa tuile se coupe avec un trait d'union (césure de la langue de la page).
   const carriereCarte =
     carriere.length > 0 ? (
       <Carte className="@container min-w-0 gap-3">
@@ -353,7 +353,7 @@ export function DebouchesFormation({ f }: { f: Formation }) {
             <li key={i} className="relative min-w-0">
               <div className={cn('flex h-full min-w-0 items-center gap-3 overflow-hidden rounded-lg px-3 py-3 @[26rem]:flex-col @[26rem]:justify-center @[26rem]:gap-2 @[26rem]:px-1.5 @[26rem]:pt-4 @[26rem]:pb-0 @[26rem]:text-center', teinteDebouche(i).fond)}>
                 {createElement(iconeMetier(poste), { className: cn('size-7 shrink-0', teinteDebouche(i).texte), 'aria-hidden': true })}
-                <b className="min-w-0 text-meta leading-tight break-words text-foreground @[26rem]:pb-3">{poste}</b>
+                <b className="min-w-0 text-meta leading-tight break-words hyphens-auto text-foreground @[26rem]:pb-3">{poste}</b>
                 <span aria-hidden className={cn('hidden h-1 w-3/4 shrink-0 rounded-full @[26rem]:mt-auto @[26rem]:mb-2 @[26rem]:block', teinteDebouche(i).trait)} />
               </div>
               {i < carriere.length - 1 && (

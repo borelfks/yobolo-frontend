@@ -22,7 +22,7 @@ export type EtatProfil = {
   prochaine?: EtapeProfil
 }
 
-type Contenu = { ecole: Etablissement; medias: number; documents: number; faq: number; /** Un centre linguistique : ses cours n'ont pas de débouchés. */ centre?: boolean }
+type Contenu = { ecole: Etablissement; medias: number; documents: number; faq: number }
 
 const rempli = (x?: string) => !!x && x.trim() !== ''
 
@@ -31,7 +31,7 @@ const rempli = (x?: string) => !!x && x.trim() !== ''
  * de fausses données) : chaque étape du profil et chaque information à gérer
  * est faite ou non selon sa fiche, ses formations, ses contenus et ses photos.
  */
-export function etatDuProfil({ ecole, medias, documents, faq, centre = false }: Contenu): EtatProfil {
+export function etatDuProfil({ ecole, medias, documents, faq }: Contenu): EtatProfil {
   const contact = contactRempli(ecole)
   const etapes: Record<(typeof ETAPES_PROFIL)[number], boolean> = {
     profile: rempli(ecole.description) && contact,
@@ -47,7 +47,7 @@ export function etatDuProfil({ ecole, medias, documents, faq, centre = false }: 
     careers: ecole.formations > 0,
     contact,
   }
-  return etat(ETAPES_PROFIL, etapes, centre ? INFOS_A_GERER.filter((i) => i !== 'careers') : INFOS_A_GERER, infos)
+  return etat(ETAPES_PROFIL, etapes, INFOS_A_GERER, infos)
 }
 
 /**

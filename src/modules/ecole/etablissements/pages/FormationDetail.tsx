@@ -60,8 +60,8 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   // Ses contacts masqués (Paramètres › Préférences) : pas de « Contacter l'établissement ».
   const { contacts } = useVisibilite(e.id)
   const base = ROUTES.training(f.id)
-  // Un cours de langue n'a pas d'onglet « Débouchés ».
-  const onglets = estCoursDeLangue(f) ? ONGLETS.filter((o) => o !== 'debouches') : ONGLETS
+  // Un cours de langue a aussi ses débouchés (demande du 2026-12-21).
+  const onglets = ONGLETS
   if (!(onglets as readonly string[]).includes(tab)) return <Navigate to={base} replace />
   const onglet = tab as Onglet
   const slug = slugOfType(e.type)
@@ -72,7 +72,7 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   const cours = t(`modes.${modeKey[f.mode]}`)
   const langue = estCoursDeLangue(f)
   const ongletsFiche: OngletFiche[] = onglets.map((o) => ({ to: o ? ROUTES.training(f.id, o) : base, label: t(`formationDetail.tabs.${NOMS[o]}`), icone: ICONES[o], fin: o === '' }))
-  // « Frais & paiement » (maquette) : montré avant « Débouchés » (en dernier pour un cours de langue), sans contenu ni lien, en rouge grisé (demande du 2026-12-21 ; pas de frais dans l'application).
+  // « Frais & paiement » (maquette) : montré avant « Débouchés », sans contenu ni lien, en rouge grisé (demande du 2026-12-21 ; pas de frais dans l'application).
   const placeFrais = (onglets as readonly string[]).indexOf('debouches')
   ongletsFiche.splice(placeFrais < 0 ? onglets.length : placeFrais, 0, { to: `${base}#frais`, label: t('formationDetail.tabs.frais'), icone: Coins, desactive: true })
   return (

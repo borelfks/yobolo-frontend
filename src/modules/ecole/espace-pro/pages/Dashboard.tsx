@@ -74,7 +74,7 @@ function Tableau() {
   const prochaineSession = (sessions[0] && lireDateFrancaise(sessions[0].debut)) || undefined
   const permis = permisDe({ permis: ecole.permis ?? [] })
   const sansPrix = permis.filter((c) => !(ecole.tarifs?.[c] ?? 0))
-  const etat = autoEcole ? etatAutoEcole({ ecole, medias, sessionsAVenir: sessions.length, agreee }) : etatDuProfil({ ecole, medias, documents, faq, centre })
+  const etat = autoEcole ? etatAutoEcole({ ecole, medias, sessionsAVenir: sessions.length, agreee }) : etatDuProfil({ ecole, medias, documents, faq })
   const sansReponse = avis.filter((a) => !a.reponse)
   const pagePublique = ecoleUrl(ecole)
   const pageAvis = ecoleUrl(ecole, 'avis')

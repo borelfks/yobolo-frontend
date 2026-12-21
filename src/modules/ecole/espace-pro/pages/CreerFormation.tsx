@@ -54,7 +54,7 @@ const maintenant = () => new Date().toISOString()
  * organisation, description. Un centre linguistique y crée ses **cours de
  * langue** (demande du 2026-12-05) : langue, intitulé, niveaux CECRL (A1 à C2),
  * attestation, examens préparés, volume horaire, formules, mode
- * d'enseignement, public, test de niveau ; pas de débouchés.
+ * d'enseignement, public, test de niveau ; ses débouchés, comme une formation (2026-12-21).
  */
 /** Réservée aux établissements (une auto-école va à ses permis). */
 export function CreerFormation() {
@@ -244,9 +244,6 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
             modalite,
             publics,
             testNiveau,
-            debouches: [],
-            secteurs: [],
-            carriere: [],
           }
         : {}),
       dureeMois: Number(duree),
@@ -478,20 +475,18 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
                 <ListeLibre id={`${uid}-objectifs`} valeurs={objectifs} onChange={setObjectifs} textes={{ aria: (n) => t('objectifs.aria', { n }), retirer: (n) => t('objectifs.retirer', { n }), ajouter: t('objectifs.ajouter'), exemple: t('objectifs.exemple') }} />
               </Champ>
             </CartePro>
-            {/* Un cours de langue n'a pas de débouchés. */}
-            {!centre && (
-              <CartePro titre={<TitreNumerote n={4}>{t('blocs.debouches')}</TitreNumerote>}>
-                <Champ id={`${uid}-debouches`} label={t('champs.debouches')} facultatif>
-                  <ListeLibre id={`${uid}-debouches`} valeurs={debouches} onChange={setDebouches} textes={{ aria: (n) => t('debouches.aria', { n }), retirer: (n) => t('debouches.retirer', { n }), ajouter: t('debouches.ajouter'), exemple: t('debouches.exemple') }} />
-                </Champ>
-                <Champ id={`${uid}-secteurs`} label={t('champs.secteurs')} facultatif>
-                  <ListeLibre id={`${uid}-secteurs`} valeurs={secteurs} onChange={setSecteurs} textes={{ aria: (n) => t('secteurs.aria', { n }), retirer: (n) => t('secteurs.retirer', { n }), ajouter: t('secteurs.ajouter'), exemple: t('secteurs.exemple') }} />
-                </Champ>
-                <Champ id={`${uid}-carriere`} label={t('champs.carriere')} facultatif aide={t('champs.carriereAide')}>
-                  <ListeLibre id={`${uid}-carriere`} valeurs={carriere} onChange={setCarriere} textes={{ aria: (n) => t('carriere.aria', { n }), retirer: (n) => t('carriere.retirer', { n }), ajouter: t('carriere.ajouter'), exemple: t('carriere.exemple') }} />
-                </Champ>
-              </CartePro>
-            )}
+            {/* Les débouchés, aussi pour un cours de langue (demande du 2026-12-21). */}
+            <CartePro titre={<TitreNumerote n={4}>{t('blocs.debouches')}</TitreNumerote>}>
+              <Champ id={`${uid}-debouches`} label={t('champs.debouches')} facultatif>
+                <ListeLibre id={`${uid}-debouches`} valeurs={debouches} onChange={setDebouches} textes={{ aria: (n) => t('debouches.aria', { n }), retirer: (n) => t('debouches.retirer', { n }), ajouter: t('debouches.ajouter'), exemple: t('debouches.exemple') }} />
+              </Champ>
+              <Champ id={`${uid}-secteurs`} label={t('champs.secteurs')} facultatif>
+                <ListeLibre id={`${uid}-secteurs`} valeurs={secteurs} onChange={setSecteurs} textes={{ aria: (n) => t('secteurs.aria', { n }), retirer: (n) => t('secteurs.retirer', { n }), ajouter: t('secteurs.ajouter'), exemple: t('secteurs.exemple') }} />
+              </Champ>
+              <Champ id={`${uid}-carriere`} label={t('champs.carriere')} facultatif aide={t('champs.carriereAide')}>
+                <ListeLibre id={`${uid}-carriere`} valeurs={carriere} onChange={setCarriere} textes={{ aria: (n) => t('carriere.aria', { n }), retirer: (n) => t('carriere.retirer', { n }), ajouter: t('carriere.ajouter'), exemple: t('carriere.exemple') }} />
+              </Champ>
+            </CartePro>
           </>
         )}
         {onglet === 'admission' && (
@@ -525,7 +520,7 @@ function FormulaireFormation({ id, onglet, adresse }: { id?: string; onglet: Ong
             { nom: centre ? t('cours.blocs.general') : t('blocs.general'), faite: faits.general },
             { nom: centre ? t('cours.blocs.organisation') : t('blocs.organisation'), faite: faits.organisation },
             { nom: centre ? t('cours.blocs.description') : t('blocs.description'), faite: faits.description },
-            ...(centre ? [] : [{ nom: t('blocs.debouches'), faite: faits.debouches }]),
+            { nom: t('blocs.debouches'), faite: faits.debouches },
             { nom: t('blocs.admission'), faite: faits.admission },
             { nom: t('blocs.programme'), faite: faits.programme },
           ]}
