@@ -1,35 +1,33 @@
 import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
+import { BookOpen, Building2, ClipboardList, LayoutList, MapPin, Users, type LucideIcon } from 'lucide-react'
 import { useEtablissement, useFormation, useFormations, useProgramme } from '@/data/hooks'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
-import { Badge } from '@/shared/shadcn/badge'
-import { Button } from '@/shared/shadcn/button'
-import { tabTriggerClasses } from '@/shared/shadcn/tabs'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { Lien } from '@/shared/ui/Lien'
-import { LienActif } from '@/shared/ui/LienActif'
 import { ROUTES } from '@/shared/utils/routes'
-import { Ariane, BoutonFavori, Carte } from '@/modules/ecole/etablissements/components/Bases'
-import { BandeauApercu, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { AdmissionFormation, AsideFormation, DebouchesFormation, DetailsFormation, EtablissementDeFormation, FaitsFormation, ProgrammeFormation } from '@/modules/ecole/etablissements/components/formation/Formation'
+import { Ariane, Carte } from '@/modules/ecole/etablissements/components/Bases'
+import { BandeauApercu, EnteteBandeau, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { AdmissionFormation, AsideFormation, DebouchesFormation, DetailsFormation, ProgrammeFormation } from '@/modules/ecole/etablissements/components/formation/Formation'
 import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
-import { demoDate } from '@/shared/utils/dates'
 import { estCoursDeLangue } from '@/shared/utils/coursLangue'
 
 const ONGLETS = ['', 'programme', 'admission', 'debouches'] as const
 type Onglet = (typeof ONGLETS)[number]
 const NOMS: Record<Onglet, 'details' | 'programme' | 'admission' | 'debouches'> = { '': 'details', programme: 'programme', admission: 'admission', debouches: 'debouches' }
+/** L'icône de chaque onglet (maquette). */
+const ICONES: Record<Onglet, LucideIcon> = { '': LayoutList, programme: BookOpen, admission: ClipboardList, debouches: Users }
 
 /**
- * Détail d'une formation (planches « BTS Comptabilité & Gestion »,
- * « Électricité Bâtiment », « Anglais Général ») : un seul gabarit. En-tête
- * (photo, établissement, nom, badges, faits, Contacter, favori), 4 onglets
- * dans l'adresse (Détails, Programme, Conditions d’admission, Débouchés),
- * colonne de droite (rentrée, établissement, autres formations).
+ * Détail d'une formation (maquette « BTS Comptabilité & Gestion », 2026-12-21) :
+ * un seul gabarit. En-tête en bande bleu nuit comme la fiche de l'école (photo
+ * de la formation, « Formation », nom, établissement et lieu), 4 onglets avec
+ * leur icône dans l'adresse (Détails, Programme, Conditions d’admission,
+ * Débouchés), colonne de droite (l'établissement, favori, contact, rentrée). Pas de frais ni de préinscription (refusés).
  */
 export function FormationDetail() {
   const { id = '', tab = '' } = useParams({ strict: false })
@@ -53,7 +51,6 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   const f = useFormation(id)
   const e = useEtablissement(f.etablissementId)
   const semestres = useProgramme(f.id)
-  const autres = useFormations().filter((x) => x.etablissementId === e.id && x.id !== f.id)
   const { account } = useSession()
   // Une vue de la formation, pour les statistiques de l'établissement.
   useMesureALaVue(account?.ecoleId === e.id ? null : { type: 'vueFormation', etablissementId: e.id, formationId: f.id }, `formation-${f.id}`)
@@ -69,55 +66,52 @@ function DetailFormation({ id, tab }: { id: string; tab: string }) {
   const onglet = tab as Onglet
   const slug = slugOfType(e.type)
   const fiche = slug === 'auto-ecoles' ? ROUTES.drivingSchool(e.id) : ROUTES.school(slug, e.id)
-  const contact = slug === 'auto-ecoles' ? fiche : `${ROUTES.school(slug, e.id, 'informations')}#info-contact`
+  // Pas de WhatsApp : « Contacter l’établissement » mène à ses coordonnées (onglet Informations).
+  const contact = slug === 'auto-ecoles' ? fiche : `${ROUTES.school(slug, e.id, 'informations')}?rubrique=contact`
   const typeNom = slug === 'auto-ecoles' ? '' : t(`ui.genresCourts.${slug}`)
-  const infos = `${typeNom} · ${e.ville}, ${e.quartier}`
   const cours = t(`modes.${modeKey[f.mode]}`)
+  const langue = estCoursDeLangue(f)
   return (
     <>
       {apercu && <BandeauApercu />}
       {/* Aperçu : pas de liens vers les annuaires ; le lien vers sa propre fiche reste. */}
-      <Ariane items={[{ label: t('ui.ariane.ecole'), to: apercu ? undefined : ROUTES.schools }, ...(slug === 'auto-ecoles' ? [] : [{ label: typeNom, to: apercu ? undefined : ROUTES.schoolType(slug) }]), { label: e.sigle || e.nom, to: fiche }, { label: f.nom }]} />
-      <GrilleFiche aside={<AsideFormation f={f} e={e} infos={infos} autres={autres} contact={contacts ? contact : undefined} fiche={fiche} apercu={apercu} />}>
-        <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
-          <img src={f.photoEntete ?? f.image} alt="" className="h-[170px] w-full bg-border object-cover sm:h-[240px]" />
-          <div className="flex flex-col gap-3 px-5 pt-[18px] pb-5">
-            <Lien to={fiche} className="text-foreground no-underline hover:[&_b]:text-primary hover:[&_b]:underline">
-              <EtablissementDeFormation e={e} infos={infos} />
-            </Lien>
-            <h1 className="text-2xl leading-[1.2] font-extrabold tracking-[-0.01em] text-foreground sm:text-titre">{f.nom}</h1>
-            <div className="flex flex-wrap gap-1.5">
-              <Badge variant="blue">{f.diplome}</Badge>
-              <Badge variant="gray">{cours}</Badge>
-              {f.rentree && <Badge variant="green">{estCoursDeLangue(f) ? t('formationDetail.cours.debutLe', { date: demoDate(f.rentree) }) : t('vignette.rentreeLe', { date: demoDate(f.rentree) })}</Badge>}
-            </div>
-            <FaitsFormation f={f} />
-            {!apercu && (
-              <div className="flex flex-wrap gap-2 pt-1">
-                {contacts && (
-                  <Button asChild>
-                    <Lien to={contact}>{t('formationDetail.aside.contact')}</Lien>
-                  </Button>
-                )}
-                <BoutonFavori id={f.id} kind="formation" />
-              </div>
-            )}
-          </div>
-        </section>
-        <Carte className="gap-0 overflow-hidden p-0">
-          <nav aria-label={t('formation.ongletsAria')} className="flex gap-[22px] overflow-x-auto border-b border-border px-5 [scrollbar-width:none] sm:flex-wrap">
-            {onglets.map((o) => (
-              <LienActif key={o} to={o ? ROUTES.training(f.id, o) : base} end={o === ''} className={tabTriggerClasses}>
-                {t(`formationDetail.tabs.${NOMS[o]}`)}
-              </LienActif>
-            ))}
-          </nav>
-          <div className="flex flex-col gap-3.5 p-5">
-            {onglet === '' && <DetailsFormation f={f} cours={cours} />}
-            {onglet === 'programme' && <ProgrammeFormation f={f} cours={cours} semestres={semestres} />}
-            {onglet === 'admission' && <AdmissionFormation f={f} />}
-            {onglet === 'debouches' && <DebouchesFormation f={f} />}
-          </div>
+      <Ariane
+        items={[
+          { label: t('ui.ariane.ecole'), to: apercu ? undefined : ROUTES.schools },
+          ...(slug === 'auto-ecoles' ? [] : [{ label: typeNom, to: apercu ? undefined : ROUTES.schoolType(slug) }]),
+          { label: e.sigle || e.nom, to: fiche },
+          ...(slug === 'auto-ecoles' ? [] : [{ label: langue ? t('formationDetail.arianeCours') : t('formationDetail.arianeFormations'), to: ROUTES.school(slug, e.id, 'formations') }]),
+          { label: f.nom },
+        ]}
+      />
+      {/* L'en-tête comme celui de la fiche de l'école (maquette) : la photo de la formation, « Formation », son nom, l'établissement et le lieu ; la couverture de l'école à droite. */}
+      <EnteteBandeau
+        photo={f.photoEntete ?? f.image}
+        couverture={e.couverture ?? e.photoFiche ?? e.image}
+        logoAlt=""
+        sansLogo
+        etiquette={langue ? t('formationDetail.etiquetteCours') : t('formationDetail.etiquette')}
+        nom={f.nom}
+        infos={[
+          {
+            cle: 'ecole',
+            icone: Building2,
+            texte: (
+              <Lien to={fiche} className="text-footer-foreground no-underline hover:text-white hover:underline">
+                {e.nom}
+              </Lien>
+            ),
+          },
+          { cle: 'lieu', icone: MapPin, texte: `${e.ville} – ${e.quartier}` },
+        ]}
+        onglets={onglets.map((o) => ({ to: o ? ROUTES.training(f.id, o) : base, label: t(`formationDetail.tabs.${NOMS[o]}`), icone: ICONES[o], fin: o === '' }))}
+      />
+      <GrilleFiche aside={<AsideFormation f={f} e={e} contact={contacts ? contact : undefined} fiche={fiche} apercu={apercu} />}>
+        <Carte className="gap-3.5">
+          {onglet === '' && <DetailsFormation f={f} cours={cours} />}
+          {onglet === 'programme' && <ProgrammeFormation f={f} cours={cours} semestres={semestres} />}
+          {onglet === 'admission' && <AdmissionFormation f={f} />}
+          {onglet === 'debouches' && <DebouchesFormation f={f} />}
         </Carte>
       </GrilleFiche>
     </>

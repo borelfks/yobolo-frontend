@@ -315,7 +315,8 @@
     "aside": {
       "contact": "Contact the institution",
       "nextIntake": "Next intake",
-      "deadline": "Application deadline"
+      "deadline": "Application deadline",
+      "appeler": "Call {{numero}}"
     },
     "details": {
       "diplome": "Diploma",
@@ -368,9 +369,12 @@
       "examens": "Exams prepared",
       "testNiveau": "Free placement test on enrolment",
       "presentation": "About the course",
-      "debutLe": "Starts on {{date}}",
-      "autres": "Other courses at the centre"
-    }
+      "debutLe": "Starts on {{date}}"
+    },
+    "etiquette": "Programme",
+    "etiquetteCours": "Language course",
+    "arianeFormations": "Programmes",
+    "arianeCours": "Courses"
   },
   "preinscription": {
     "sent": {
@@ -782,10 +786,7 @@
   "formation": {
     "ongletsAria": "Programme sections",
     "domaine": "Field",
-    "heuresCourt": "{{n}} h",
-    "aPropos": "About the institution",
-    "voirFiche": "See the profile",
-    "autres": "Other programmes of the institution"
+    "heuresCourt": "{{n}} h"
   },
   "vues": {
     "aria": "Browse schools of this type",

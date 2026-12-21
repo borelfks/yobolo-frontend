@@ -315,7 +315,8 @@
     "aside": {
       "contact": "Contacter l’établissement",
       "nextIntake": "Prochaine rentrée",
-      "deadline": "Date limite d’inscription"
+      "deadline": "Date limite d’inscription",
+      "appeler": "Appeler le {{numero}}"
     },
     "details": {
       "diplome": "Diplôme",
@@ -368,9 +369,12 @@
       "examens": "Examens préparés",
       "testNiveau": "Test de niveau gratuit à l’inscription",
       "presentation": "Présentation du cours",
-      "debutLe": "Début le {{date}}",
-      "autres": "Autres cours du centre"
-    }
+      "debutLe": "Début le {{date}}"
+    },
+    "etiquette": "Formation",
+    "etiquetteCours": "Cours de langue",
+    "arianeFormations": "Formations",
+    "arianeCours": "Cours"
   },
   "preinscription": {
     "sent": {
@@ -782,10 +786,7 @@
   "formation": {
     "ongletsAria": "Rubriques de la formation",
     "domaine": "Domaine",
-    "heuresCourt": "{{n}} h",
-    "aPropos": "À propos de l’établissement",
-    "voirFiche": "Voir la fiche",
-    "autres": "Autres formations de l’établissement"
+    "heuresCourt": "{{n}} h"
   },
   "vues": {
     "aria": "Parcourir les écoles de ce type",

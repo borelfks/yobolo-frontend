@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Eye, Image as ImageIcon, Images, Play, Send, type LucideIcon } from 'lucide-react'
 import { Encadre } from '@/shared/blocs/Formulaire'
+import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Skeleton } from '@/shared/shadcn/skeleton'
 import { tabTriggerClasses } from '@/shared/shadcn/tabs'
@@ -106,12 +107,18 @@ export function EnteteBandeau({
   nom,
   infos,
   onglets,
+  etiquette,
+  sansLogo = false,
 }: {
   photo: string
   couverture?: string
   logo?: string
   logoAlt: string
   nom: string
+  /** Une petite étiquette au-dessus du nom (« Formation », page d'une formation). */
+  etiquette?: string
+  /** Sans le logo qui déborde de la photo (page d'une formation : la photo est celle de la formation). */
+  sansLogo?: boolean
   /** La ligne d'informations (note, lieu, type, formations), chacune avec son icône. */ infos: { cle: string; icone: LucideIcon; texte: ReactNode; iconeClasse?: string; /** En gras et en blanc (la note, comme sur la maquette). */ fort?: boolean }[]
   onglets: OngletFiche[]
 }) {
@@ -130,11 +137,12 @@ export function EnteteBandeau({
         )}
         <div className="relative flex flex-col gap-5 p-4 pb-5 sm:flex-row sm:items-center sm:gap-7 sm:p-6 lg:min-h-[190px] lg:w-[68%]">
           {/* La photo de l'école, et son logo qui déborde du coin (comme une photo de profil sur une couverture), sans bord blanc. */}
-          <div className="relative mb-4 ml-4 shrink-0">
+          <div className={cn('relative shrink-0', !sansLogo && 'mb-4 ml-4')}>
             <img src={photo} alt="" className="h-[150px] w-full rounded-2xl bg-border object-cover shadow-dialog sm:h-[130px] sm:w-[220px]" />
-            <LogoEcole src={logo} nom={nom} alt={logoAlt} genre="ecole" className="absolute -bottom-4 -left-4 size-[72px] rounded-2xl text-base shadow-dialog sm:size-[80px]" />
+            {!sansLogo && <LogoEcole src={logo} nom={nom} alt={logoAlt} genre="ecole" className="absolute -bottom-4 -left-4 size-[72px] rounded-2xl text-base shadow-dialog sm:size-[80px]" />}
           </div>
           <div className="flex min-w-0 flex-col gap-3">
+            {etiquette && <Badge variant="solid" className="self-start">{etiquette}</Badge>}
             <h1 className="text-titre-sm leading-tight font-extrabold tracking-[-0.01em] [overflow-wrap:anywhere] sm:text-titre-md">{nom}</h1>
             {/* Du texte simple, séparé par de petits traits verticaux (maquette « Fiche IPC ») : pas de pastilles. */}
             {/* Chaque information porte son trait à gauche ; la liste est décalée d'autant et coupée : le trait du début de chaque ligne ne se voit pas. */}
