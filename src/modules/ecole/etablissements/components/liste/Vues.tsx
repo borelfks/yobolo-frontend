@@ -37,7 +37,7 @@ export type GroupeColonne = GroupeFiltre & { nombre?: number }
  * bleu. Les groupes titrés s'ouvrent et se ferment (les villes d'une région).
  * Sur téléphone : la même liste dans un champ de filtre.
  */
-export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total, onChange }: { titre: string; icone: LucideIcon; tous: string; valeur: string; groupes: GroupeColonne[]; total: number; onChange: (v: string) => void }) {
+export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total, onChange, intro, iconeTous: IconeTous }: { titre: string; icone: LucideIcon; tous: string; valeur: string; groupes: GroupeColonne[]; total: number; onChange: (v: string) => void; /** Une phrase sous le titre (la galerie). */ intro?: string; /** L'icône de « Tous » (la galerie : « Toutes les photos »). */ iconeTous?: LucideIcon }) {
   const ouvertDepart = groupes.find((g) => g.options.some((o) => o.valeur === valeur))?.titre ?? groupes[0]?.titre
   const [ouvert, setOuvert] = useState<string | undefined>(ouvertDepart)
   const ligne = (actif: boolean) => cn('h-auto w-full justify-between gap-2 rounded-md px-2.5 py-2 text-left text-sm whitespace-normal', actif ? 'bg-primary-soft font-bold text-primary hover:bg-primary-soft hover:text-primary' : 'font-normal text-foreground hover:bg-accent')
@@ -51,10 +51,14 @@ export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total
           <Icone className="size-5 text-primary" aria-hidden />
           {titre}
         </h2>
+        {intro && <p className="px-1.5 pb-3 text-sm text-muted-foreground">{intro}</p>}
         <ul className="flex flex-col gap-0.5">
           <li>
             <Button type="button" variant="ghost" aria-pressed={!valeur} onClick={() => onChange('')} className={ligne(!valeur)}>
-              <span>{tous}</span>
+              <span className="flex min-w-0 items-center gap-2.5">
+                {IconeTous && <IconeTous className="size-[18px] shrink-0" aria-hidden />}
+                {tous}
+              </span>
               <span className="text-meta text-muted-foreground">{num(total)}</span>
             </Button>
           </li>

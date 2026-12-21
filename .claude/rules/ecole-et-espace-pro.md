@@ -39,7 +39,7 @@ La personne inscrite ouvre « Créer un espace » › **Créer une école** → 
 - **Informations** : présentation (un seul texte, celui de Profil › Informations générales), conditions d'admission et calendrier **repris des formations**, contact et localisation (selon la visibilité), actualités, documents, FAQ.
 - **Contact** : téléphone principal et secondaire, e-mail, site web en lien, adresse complète ; WhatsApp seulement si l'école a coché « aussi notre numéro WhatsApp » ; **carte Google Maps** (point exact choisi, sinon le quartier).
 - **Avis** : voir [avis-et-favoris.md](avis-et-favoris.md).
-- **Galerie** : **en albums**, un par titre (choisi dans une **liste**, obligatoire, dès l'ajout) ; la visionneuse plein écran.
+- **Galerie** (établissement et auto-école, comme la maquette « Galerie de l'établissement », 2026-12-21 ; `GalerieOnglet`) : à gauche, « Galerie de l'établissement », une phrase, puis « Toutes les photos (n) » et **chaque album avec son icône** (d'après son titre, `iconeAlbum`) et son nombre (liste déroulante sur téléphone) ; la carte de contact y est **masquée pour le moment** (mise en commentaire le 2026-12-21, `cotes`) ; à droite, les albums en grandes vignettes, ou les photos et vidéos de l'album choisi (`?album=`), qui s'ouvrent dans la visionneuse. **En albums**, un par titre (choisi dans une **liste**, obligatoire, dès l'ajout). Pas de durée de vidéo inventée.
 - Badge « Établissement vérifié » (accords enregistrés), « Agréée » pour une auto-école (agrément du ministère des Transports).
 
 ## « Voir ma page publique » : un aperçu (aussi pour l'admin)

@@ -14,7 +14,8 @@ import { ContactEtablissement } from '@/modules/ecole/etablissements/components/
 import { AvisEtablissement } from '@/modules/ecole/etablissements/components/fiche/AvisEtablissement'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { BandeauApercu, EnteteBandeau, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { ApercuEtablissement, FormationsEtablissement, GalerieEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
+import { GalerieOnglet } from '@/modules/ecole/etablissements/components/fiche/GalerieOnglet'
+import { ApercuEtablissement, FormationsEtablissement, InformationsEtablissement } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { useEcolesResumees } from '@/modules/ecole/etablissements/hooks/useEcolesResumees'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 
@@ -72,6 +73,8 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
   const lien = (o: Onglet) => ROUTES.school(slug, e.id, o || undefined)
   // La couverture à droite, la photo de l'école à gauche : jamais deux fois la même image.
   const couverture = e.couverture ?? e.photoFiche ?? e.image
+  // Une seule carte de contact (coordonnées, Appeler, WhatsApp, favori, Partager), sur tous les onglets.
+  const contact = visible.contacts || !apercu ? <ContactEtablissement e={e} apercu={apercu} favori contacts={visible.contacts} /> : null
   const photoGauche = [e.image, e.photoFiche, e.vignette].find((x) => x && x !== couverture) ?? e.image
   return (
     <>
@@ -100,13 +103,23 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
         ]}
       />
       {onglet === '' ? (
-        <ApercuEtablissement e={e} formations={formations} ongletFormations={lien('formations')} contact={visible.contacts || !apercu ? <ContactEtablissement e={e} apercu={apercu} favori contacts={visible.contacts} /> : null} />
+        <ApercuEtablissement e={e} formations={formations} ongletFormations={lien('formations')} contact={contact} />
+      ) : onglet === 'galerie' ? (
+        <GalerieOnglet
+          id={e.id}
+          nom={e.nom}
+          pour="etablissement"
+          titre={t('fiche.galerie.titre')}
+          intro={t('fiche.galerie.intro')}
+          vide={t('fiche.galerie.vide')}
+          // La carte de contact est masquée dans la Galerie pour le moment (demande du 2026-12-21) :
+          // cotes={contact}
+        />
       ) : (
-        <GrilleFiche aside={visible.contacts || !apercu ? <ContactEtablissement e={e} apercu={apercu} favori contacts={visible.contacts} /> : null}>
+        <GrilleFiche aside={contact}>
           {onglet === 'formations' && <FormationsEtablissement formations={formations} centre={estCentreLinguistique(e.type)} />}
           {onglet === 'informations' && <InformationsEtablissement e={e} formations={formations} apercu={apercu} visible={visible} />}
           {onglet === 'avis' && <AvisEtablissement e={e} />}
-          {onglet === 'galerie' && <GalerieEtablissement e={e} />}
         </GrilleFiche>
       )}
     </>

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Award, Building2, CircleCheck, Download, GraduationCap, Info, Languages, Layers, MapPin, Moon, Search, Sun, X, type LucideIcon } from 'lucide-react'
-import { useAccords, useActualites, useDocuments, useFaq, useFichiers, useMedias, useRubriquesGalerie } from '@/data/hooks'
+import { useAccords, useActualites, useDocuments, useFaq, useFichiers } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -25,6 +25,8 @@ import { modeKey } from '@/modules/ecole/etablissements/schoolLinks'
 import { prochaineRentree, principalesFilieres } from '@/modules/ecole/etablissements/schoolListing'
 import { estCentreLinguistique } from '@/modules/ecole/etablissements/schoolTypes'
 import { useCoursDe } from '@/modules/ecole/etablissements/hooks/useCoursDe'
+import { useAlbums } from '@/modules/ecole/etablissements/hooks/useAlbums'
+import { iconeAlbum } from '@/modules/ecole/etablissements/schoolGalerie'
 import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { parseISO, startOfDay } from 'date-fns'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
@@ -504,15 +506,8 @@ function FaqPubliee({ id }: { id: string }) {
 /** Onglet « Galerie » : un album par titre (Profil › Médias), dans l'ordre de la liste des titres ; un album s'ouvre dans la visionneuse. */
 export function GalerieEtablissement({ e, pour = 'etablissement', titre, intro, vide, lien, max }: { e: Pick<Etablissement, 'id' | 'nom'>; pour?: 'etablissement' | 'auto-ecole'; titre?: string; intro?: string | null; vide?: string; lien?: ReactNode; max?: number }) {
   const { t } = useTranslation('schools')
-  const rubriques = useRubriquesGalerie(pour)
-  const medias = useMedias(e.id)
+  const albums = useAlbums(e.id, pour)
   const [ouvert, setOuvert] = useState<string | null>(null)
-  // Un album par titre ; un titre retiré de la liste range ses médias dans « Autres ».
-  const connus = new Set(rubriques.map((r) => r.id))
-  const albums = [
-    ...rubriques.map((r) => ({ id: r.id, nom: r.nom, medias: medias.filter((m) => m.rubrique === r.id) })),
-    { id: 'autres', nom: t('fiche.galerie.autres'), medias: medias.filter((m) => !connus.has(m.rubrique)) },
-  ].filter((a) => a.medias.length > 0)
   const album = albums.find((a) => a.id === ouvert)
   const elements: MediaVisionneuse[] = (album?.medias ?? []).map((m) => ({ src: m.src, alt: album?.nom ?? e.nom, video: m.video }))
   return (
@@ -535,6 +530,7 @@ export function GalerieEtablissement({ e, pour = 'etablissement', titre, intro, 
                 couverture={couverture.src}
                 video={couverture.video}
                 nom={a.nom}
+                icone={iconeAlbum(a.nom)}
                 nombre={a.medias.length}
                 libelle={t('fiche.galerie.album', { nom: a.nom, count: a.medias.length })}
                 onClick={() => setOuvert(a.id)}

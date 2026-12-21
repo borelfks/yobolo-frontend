@@ -734,7 +734,11 @@
       "autres": "Autres",
       "album_one": "Album {{nom}}, {{count}} photo ou vidéo",
       "album_other": "Album {{nom}}, {{count}} photos et vidéos",
-      "vide": "La galerie n’a pas encore été publiée par l’établissement."
+      "vide": "La galerie n’a pas encore été publiée par l’établissement.",
+      "toutes": "Toutes les photos",
+      "titreToutes": "Toutes les photos ({{n}})",
+      "titreAlbum": "{{nom}} ({{n}})",
+      "media": "{{nom}}, photo ou vidéo {{n}}"
     },
     "aside": {
       "contacter": "Contacter l’établissement",

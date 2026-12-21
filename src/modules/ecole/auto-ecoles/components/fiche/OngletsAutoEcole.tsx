@@ -280,11 +280,3 @@ export function PlanningAutoEcole({ a }: { a: AutoEcole }) {
     </Carte>
   )
 }
-
-/* --- 5. Galerie ------------------------------------------------------------- */
-
-/** Onglet « Galerie » : ses albums (Profil › Médias de son espace pro), comme la galerie d'un établissement. */
-export function GalerieAutoEcole({ a }: { a: AutoEcole }) {
-  const { t } = useTranslation('driving-schools')
-  return <GalerieEtablissement e={a} pour="auto-ecole" titre={t('profile.headers.gallery.title', { name: a.nom })} intro={t('profile.headers.gallery.subtitle')} vide={t('profile.gallery.vide')} />
-}

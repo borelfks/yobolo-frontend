@@ -223,13 +223,13 @@ export function TuilePhoto({ src, nom, libelle, onClick, className }: { src: str
 }
 
 /** Un album d'une galerie : sa couverture (la première photo ou vidéo), son nom en bas et le nombre de médias à droite. */
-export function TuileAlbum({ couverture, video, nom, nombre, libelle, onClick, className }: { couverture: string; video?: boolean; nom: string; nombre: number; libelle: string; onClick: () => void; className?: string }) {
+export function TuileAlbum({ couverture, video, nom, nombre, libelle, onClick, className, icone: Icone = Images }: { couverture: string; video?: boolean; nom: string; nombre: number; libelle: string; onClick: () => void; className?: string; /** L'icône de l'album (d'après son titre). */ icone?: LucideIcon }) {
   return (
     <Button variant="ghost" aria-label={libelle} onClick={onClick} className={cn('group relative block h-auto overflow-hidden rounded-md border-0 bg-foreground p-0 whitespace-normal hover:bg-foreground', className)}>
       {video ? <video src={couverture} muted preload="metadata" className="block size-full object-cover" /> : <img src={couverture} alt="" className="block size-full object-cover transition-transform group-hover:scale-[1.02] motion-reduce:transition-none" />}
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-linear-to-b from-transparent to-foreground/85 px-2.5 pt-6 pb-2">
         <span className="flex min-w-0 items-center gap-1.5 text-left text-meta font-bold text-white">
-          <Images className="size-4 shrink-0" aria-hidden />
+          <Icone className="size-4 shrink-0" aria-hidden />
           <span className="min-w-0 [overflow-wrap:anywhere]">{nom}</span>
         </span>
         <span className="flex shrink-0 items-center gap-1 rounded-full bg-card px-2 py-0.5 text-xs font-bold text-foreground">

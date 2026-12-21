@@ -15,7 +15,8 @@ import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { ContactAutoEcole, PourquoiNousChoisir } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { AvisAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/AvisAutoEcole'
-import { ApercuAutoEcole, FormationsAutoEcole, GalerieAutoEcole, PlanningAutoEcole, TarifsAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/OngletsAutoEcole'
+import { GalerieOnglet } from '@/modules/ecole/etablissements/components/fiche/GalerieOnglet'
+import { ApercuAutoEcole, FormationsAutoEcole, PlanningAutoEcole, TarifsAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/OngletsAutoEcole'
 import { ONGLETS_AUTO_ECOLE, type OngletAutoEcole } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 
 /**
@@ -51,6 +52,13 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
   if (!(ONGLETS_AUTO_ECOLE as readonly string[]).includes(tab) || (tab === 'avis' && !visible.avis)) return <Navigate to={base} replace />
   const onglet = tab as OngletAutoEcole
   const lien = (o: OngletAutoEcole) => (o ? ROUTES.drivingSchool(a.id, o) : base)
+  // La colonne de droite (dans la galerie : sous la liste des albums, rien ne disparaît).
+  const cotes = (
+    <>
+      <ContactAutoEcole a={a} visible={visible} apercu={apercu} />
+      <PourquoiNousChoisir atouts={a.atouts} />
+    </>
+  )
   return (
     <>
       {apercu && <BandeauApercu />}
@@ -95,21 +103,26 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
           ...(visible.avis ? [{ to: lien('avis'), label: t('profile.tabs.reviews', { count: a.avis }) }] : []),
         ]}
       />
-      <GrilleFiche
-        aside={
-          <>
-            <ContactAutoEcole a={a} visible={visible} apercu={apercu} />
-            <PourquoiNousChoisir atouts={a.atouts} />
-          </>
-        }
-      >
-        {onglet === '' && <ApercuAutoEcole a={a} visible={visible} apercu={apercu} />}
-        {onglet === 'formations' && <FormationsAutoEcole a={a} />}
-        {onglet === 'tarifs' && <TarifsAutoEcole a={a} />}
-        {onglet === 'planning' && <PlanningAutoEcole a={a} />}
-        {onglet === 'galerie' && <GalerieAutoEcole a={a} />}
-        {onglet === 'avis' && <AvisAutoEcole a={a} />}
-      </GrilleFiche>
+      {onglet === 'galerie' ? (
+        <GalerieOnglet
+          id={a.id}
+          nom={a.nom}
+          pour="auto-ecole"
+          titre={t('profile.headers.gallery.title', { name: a.nom })}
+          intro={t('profile.headers.gallery.subtitle')}
+          vide={t('profile.gallery.vide')}
+          // Les cartes de contact sont masquées dans la Galerie pour le moment (demande du 2026-12-21) :
+          // cotes={cotes}
+        />
+      ) : (
+        <GrilleFiche aside={cotes}>
+          {onglet === '' && <ApercuAutoEcole a={a} visible={visible} apercu={apercu} />}
+          {onglet === 'formations' && <FormationsAutoEcole a={a} />}
+          {onglet === 'tarifs' && <TarifsAutoEcole a={a} />}
+          {onglet === 'planning' && <PlanningAutoEcole a={a} />}
+          {onglet === 'avis' && <AvisAutoEcole a={a} />}
+        </GrilleFiche>
+      )}
     </>
   )
 }

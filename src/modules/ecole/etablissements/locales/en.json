@@ -734,7 +734,11 @@
       "autres": "Others",
       "album_one": "Album {{nom}}, {{count}} photo or video",
       "album_other": "Album {{nom}}, {{count}} photos and videos",
-      "vide": "The institution has not published its gallery yet."
+      "vide": "The institution has not published its gallery yet.",
+      "toutes": "All photos",
+      "titreToutes": "All photos ({{n}})",
+      "titreAlbum": "{{nom}} ({{n}})",
+      "media": "{{nom}}, photo or video {{n}}"
     },
     "aside": {
       "contacter": "Contact the institution",

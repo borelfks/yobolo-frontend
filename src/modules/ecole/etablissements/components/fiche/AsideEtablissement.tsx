@@ -28,7 +28,7 @@ function Coordonnee({ icone: Icone, children }: { icone: LucideIcon; children: R
 export function ContactEtablissement({ e, apercu = false, favori = false, contacts = true }: { e: Etablissement; apercu?: boolean; favori?: boolean; contacts?: boolean }) {
   const { t } = useTranslation('schools')
   return (
-    <Carte className="min-w-0 gap-2.5 p-4">
+    <Carte className="@container min-w-0 gap-2.5 p-4">
       {contacts && (
         <>
           <TitreCarte className="text-base">{t('fiche.aside.contacter')}</TitreCarte>
@@ -63,9 +63,10 @@ export function ContactEtablissement({ e, apercu = false, favori = false, contac
         </>
       )}
       {favori && !apercu && (
-        <div className={cn('grid grid-cols-[minmax(0,1fr)_auto] gap-2', contacts && 'mt-1')}>
+        // Côte à côte quand la carte est assez large (Aperçu) ; l'un sous l'autre dans une colonne étroite.
+        <div className={cn('grid gap-2 @xs:grid-cols-[minmax(0,1fr)_auto]', contacts && 'mt-1')}>
           <BoutonFavori id={e.id} kind="etablissement" className="w-full px-3" />
-          <BoutonPartager titre={e.nom} />
+          <BoutonPartager titre={e.nom} className="w-full" />
         </div>
       )}
     </Carte>
