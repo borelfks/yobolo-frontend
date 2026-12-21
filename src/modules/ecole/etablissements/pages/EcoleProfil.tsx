@@ -5,11 +5,10 @@ import { useEtablissement, useEtablissements } from '@/data/hooks'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
-import { Badge } from '@/shared/shadcn/badge'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { ROUTES } from '@/shared/utils/routes'
 import { num } from '@/shared/utils/format'
-import { Building2, FileText, GraduationCap, Image as ImageIcon, LayoutList, MapPin, ShieldCheck, Star } from 'lucide-react'
+import { Building2, FileText, GraduationCap, Image as ImageIcon, LayoutList, MapPin, Star } from 'lucide-react'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { ContactEtablissement } from '@/modules/ecole/etablissements/components/fiche/AsideEtablissement'
 import { AvisEtablissement } from '@/modules/ecole/etablissements/components/fiche/AvisEtablissement'
@@ -77,19 +76,10 @@ function FicheEtablissement({ id, tab }: { id: string; tab: string }) {
       {/* Aperçu : le fil d'Ariane reste, sans liens vers les annuaires (l'école ne voit que ce qui est à elle). */}
       <Ariane items={[{ label: t('ui.ariane.ecole'), to: apercu ? undefined : ROUTES.schools }, { label: typeNom, to: apercu ? undefined : ROUTES.schoolType(slug) }, { label: e.sigle || e.nom }]} />
       <EnteteBandeau
-        photo={e.photoFiche ?? e.image}
-        couverture={e.couverture ?? e.image}
+        couverture={e.couverture ?? e.photoFiche ?? e.image}
         logo={e.logo ?? e.vignette}
         logoAlt={t('fiche.logoAlt', { nom: e.sigle || e.nom })}
         nom={e.nom}
-        badges={
-          resume?.verifie && (
-            <Badge variant="green">
-              <ShieldCheck aria-hidden />
-              {t('ui.verifie')}
-            </Badge>
-          )
-        }
         infos={
           <>
             {visible.avis && (
