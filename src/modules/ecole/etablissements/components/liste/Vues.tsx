@@ -118,6 +118,22 @@ export function ColonneChoix({ titre, icone: Icone, tous, valeur, groupes, total
 }
 
 /**
+ * Une case d'une colonne de filtres : la case, l'icône s'il y en a une, le
+ * libellé et le nombre ; cochée, la ligne passe en bleu (« Niveau de
+ * diplôme », « Type de permis »).
+ */
+export function CaseFiltre({ coche, libelle, nombre, icone: Icone, pastille, onChange }: { coche: boolean; libelle: string; nombre?: number; icone?: LucideIcon; pastille?: string; onChange: (coche: boolean) => void }) {
+  return (
+    <label className={cn('flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors motion-reduce:transition-none', coche ? 'bg-primary-soft font-bold text-primary' : 'text-foreground hover:bg-accent')}>
+      <Checkbox checked={coche} onCheckedChange={(c) => onChange(c === true)} />
+      {Icone && <Icone className={cn('size-[18px] shrink-0', pastille)} aria-hidden />}
+      <span className="min-w-0 flex-1 leading-snug break-words">{libelle}</span>
+      {nombre !== undefined && <span className="text-meta font-normal text-muted-foreground">{num(nombre)}</span>}
+    </label>
+  )
+}
+
+/**
  * La colonne de choix à cocher (« Niveau de diplôme », maquette, image
  * « Diplômes des IPES », « Mode de cours », « Villes par région ») : « Tous »
  * puis une case par choix (et son icône s'il en a une), avec son nombre ; les
@@ -129,21 +145,12 @@ export function ColonneCases({ titre, icone: Icone, tous, valeurs, groupes, tota
     const avecCoches = groupes.filter((g) => g.titre && g.options.some((o) => valeurs.includes(o.valeur))).map((g) => g.titre!)
     return avecCoches.length ? avecCoches : groupes[0]?.titre ? [groupes[0].titre] : []
   })
-  const ligne = (actif: boolean) => cn('flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors motion-reduce:transition-none', actif ? 'bg-primary-soft font-bold text-primary' : 'text-foreground hover:bg-accent')
   const cases = (options: OptionFiltre[]) =>
-    options.map((o) => {
-      const coche = valeurs.includes(o.valeur)
-      return (
-        <li key={o.valeur}>
-          <label className={ligne(coche)}>
-            <Checkbox checked={coche} onCheckedChange={(c) => onChange(c ? [...valeurs, o.valeur] : valeurs.filter((v) => v !== o.valeur))} />
-            {o.icone && <o.icone className={cn('size-[18px] shrink-0', o.pastille)} aria-hidden />}
-            <span className="min-w-0 flex-1 truncate">{o.libelle}</span>
-            <span className="text-meta font-normal text-muted-foreground">{num(o.nombre ?? 0)}</span>
-          </label>
-        </li>
-      )
-    })
+    options.map((o) => (
+      <li key={o.valeur}>
+        <CaseFiltre coche={valeurs.includes(o.valeur)} libelle={o.libelle} nombre={o.nombre ?? 0} icone={o.icone} pastille={o.pastille} onChange={(c) => onChange(c ? [...valeurs, o.valeur] : valeurs.filter((v) => v !== o.valeur))} />
+      </li>
+    ))
   return (
     <>
       <div className="px-4 lg:hidden">
@@ -156,11 +163,7 @@ export function ColonneCases({ titre, icone: Icone, tous, valeurs, groupes, tota
         </h2>
         <ul className="flex flex-col gap-0.5">
           <li>
-            <label className={ligne(valeurs.length === 0)}>
-              <Checkbox checked={valeurs.length === 0} onCheckedChange={() => onChange([])} />
-              <span className="flex-1">{tous}</span>
-              <span className="text-meta font-normal text-muted-foreground">{num(total)}</span>
-            </label>
+            <CaseFiltre coche={valeurs.length === 0} libelle={tous} nombre={total} onChange={() => onChange([])} />
           </li>
           {groupes.map((g, i) =>
             g.titre ? (

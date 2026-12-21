@@ -164,7 +164,7 @@ export function BarreFiltres({
           {t('liste.rechercher')}
         </Button>
       </div>
-      <div className={cn('grid grid-cols-2 gap-2.5', filtres.length > 3 ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-3')}>
+      <div className={cn('grid grid-cols-2 gap-2.5', filtres.length === 4 ? 'sm:grid-cols-4' : filtres.length > 3 ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-3')}>
         {filtres.map((f, i) => (
           <ChampFiltre key={f.cle} compact icone={f.icone} libelle={f.libelle} tous={f.tous} aide={f.aide} valeur={f.valeur} groupes={f.groupes} recherche={f.recherche} resume={f.resume} onChange={(v) => onFiltre(f.cle, v)} className={cn(filtres.length % 2 === 1 && i === filtres.length - 1 && 'max-sm:col-span-2')} />
         ))}

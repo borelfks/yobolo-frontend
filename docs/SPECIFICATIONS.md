@@ -136,7 +136,7 @@ En-tête : couverture, logo, nom, type et lieu, « Établissement vérifié », 
 En-tête (photo, établissement, nom, diplôme, cours, rentrée), onglets **Détails** · **Programme** (`programme`) · **Conditions d'admission** (`admission`) · **Débouchés** (`debouches` : métiers, secteurs qui recrutent, évolution de carrière) ; à droite : prochaine rentrée et date limite, l'établissement, autres formations (pas dans l'aperçu de sa propre page). Tout vient de « Créer une formation » ; un onglet vide dit « Pas encore renseigné par l'établissement. ». **Aucune mention des frais.**
 
 ### 7.5 Auto-écoles — `/ecoles/auto-ecoles`
-Même gabarit que les listes : la même barre de filtres (« Rechercher une auto-école, un permis… », **Région, Ville, Permis**), carte « **Les permis** » (une tuile par permis, qui choisit le même filtre), tri, vignettes, pagination.
+Même gabarit que les listes : la même barre de filtres (« Raison sociale (nom de l’auto-école) », **Permis, Région, Ville, Quartier**), à gauche « **Affiner la recherche** » (les types de permis à cocher, plusieurs possibles, avec leur icône et leur nombre ; « Réinitialiser les filtres »), tri, vignettes (trois par ligne), pagination.
 
 ### 7.6 Fiche d'une auto-école — `/ecoles/auto-ecoles/:id/:onglet?`
 En-tête : couverture, logo, nom, lieu, « Agréée » (si un agrément est enregistré), note, année ; Contacter, Ajouter aux favoris, Partager. Colonne de droite : **Contact & accès** (adresse, téléphones, e-mail, site, Appeler, WhatsApp, plan d'accès) et **Pourquoi nous choisir ?** (ses atouts).

@@ -74,19 +74,26 @@
     "titre": "Driving schools",
     "intro": "Find a driving school and the licence you need near you.",
     "filtres": {
+      "permis": "Licence",
       "region": "Region",
       "ville": "City",
-      "permis": "Licence"
+      "quartier": "Neighbourhood"
     },
     "tous": {
+      "permis": "All",
       "region": "All",
       "ville": "All",
-      "permis": "All"
+      "quartier": "All"
     },
     "chercherVille": "Search for a city",
-    "optionPermis": "Licence {{code}} · {{nom}}",
-    "permis": "Licences",
-    "dureeAge": "{{duree}} · from age {{age}}",
+    "chercherQuartier": "Search for a neighbourhood",
+    "optionPermis": "Licence {{code}} – {{nom}}",
+    "affiner": {
+      "titre": "Refine your search",
+      "permis": "Licence type",
+      "tousPermis": "All licences",
+      "reinitialiser": "Reset filters"
+    },
     "resultats_one": "{{count}} driving school",
     "resultats_other": "{{count}} driving schools",
     "unite_one": "driving school",
@@ -99,7 +106,7 @@
     },
     "vide": "No driving school matches these criteria.",
     "reinitialiser": "Reset filters",
-    "recherche": "Search for a driving school, a licence…",
+    "recherche": "Business name (driving school name)",
     "rechercher": "Search"
   },
   "profile": {

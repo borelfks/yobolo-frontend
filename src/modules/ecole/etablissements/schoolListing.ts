@@ -192,11 +192,12 @@ export function trierAutoEcoles(liste: EcoleResumee[], tri: TriAutoEcoles) {
   return copie.sort((a, b) => b.note - a.note || b.nbAvis - a.nbAvis || b.permis.length - a.permis.length)
 }
 
-export const FILTRES_AUTO_ECOLES = ['region', 'ville', 'permis'] as const
+/** Les filtres de la liste des auto-écoles, dans l'ordre de la maquette (page 34). */
+export const FILTRES_AUTO_ECOLES = ['permis', 'region', 'ville', 'quartier'] as const
 export type FiltreAutoEcole = (typeof FILTRES_AUTO_ECOLES)[number]
 
 export function valeursAutoEcole(a: EcoleResumee, filtre: FiltreAutoEcole): string[] {
-  return filtre === 'permis' ? a.permis : filtre === 'region' ? (a.region ? [a.region] : []) : [a.ville]
+  return filtre === 'permis' ? a.permis : filtre === 'region' ? (a.region ? [a.region] : []) : filtre === 'quartier' ? (a.quartier ? [a.quartier] : []) : [a.ville]
 }
 
 /* --- Filtres communs ------------------------------------------------------- */
