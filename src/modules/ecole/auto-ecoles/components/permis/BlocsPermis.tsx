@@ -1,5 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, CarFront, ClipboardCheck, ShieldCheck } from 'lucide-react'
+import { BookOpenText, CalendarDays, CarFront, ChevronRight, ClipboardCheck, Clock, FileText, GraduationCap, Hourglass, Info, MapPin, ShieldCheck, UserRound, Users } from 'lucide-react'
+import type { ReactNode } from 'react'
+import type { AutoEcole } from '@/shared/types'
+import { LigneInfo } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { usePermisCatalogue, useSessions } from '@/data/hooks'
 import { Badge } from '@/shared/shadcn/badge'
 import type { PermisCode } from '@/shared/types'
@@ -22,7 +25,10 @@ export function PresentationPermis({ code }: { code: PermisCode }) {
   return (
     <Carte className="sm:flex-row sm:items-center sm:gap-5">
       <div className="flex flex-1 flex-col gap-2">
-        <TitreCarte>{t(`licence.content.${code}.presentationTitle`)}</TitreCarte>
+        <TitreCarte className="flex items-center gap-2">
+          <Info className="size-5 shrink-0 text-primary" aria-hidden />
+          {t(`licence.content.${code}.presentationTitle`)}
+        </TitreCarte>
         <p className="text-sm leading-relaxed text-foreground-soft">{t(`licence.content.${code}.presentation`)}</p>
       </div>
       <img src={catalogue[code].image} alt={t(`permis.${code}.vehicle`)} className="h-[140px] w-full rounded-md object-cover sm:w-[260px]" />
@@ -37,24 +43,30 @@ const ETAPES = [
   { cle: 'exam', icone: ClipboardCheck },
 ] as const
 
-/** « Programme de formation » : les quatre étapes, du code à l'examen. */
+/** « Programme de formation » (maquette) : les quatre étapes, du code à l'examen, reliées par des flèches ; l'une sous l'autre sur téléphone. */
 export function ProgrammePermis({ code }: { code: PermisCode }) {
   const { t } = useTranslation('driving-schools')
   const textes = t(`licence.content.${code}.programme`, { returnObjects: true })
   return (
-    <Carte>
-      <TitreCarte>{t('licence.programmeTitle')}</TitreCarte>
-      <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+    <Carte className="@container">
+      <TitreCarte className="flex items-center gap-2">
+        <GraduationCap className="size-5 shrink-0 text-primary" aria-hidden />
+        {t('licence.programmeTitle')}
+      </TitreCarte>
+      <ol className="grid grid-cols-1 gap-y-6 @[34rem]:grid-cols-4 @[34rem]:gap-x-6">
         {ETAPES.map(({ cle, icone: Icone }, i) => (
-          <li key={cle} className="flex flex-col gap-1.5 rounded-md bg-background p-3.5">
-            <span className="flex items-center gap-2">
-              <span aria-hidden className="grid size-7 place-items-center rounded-full bg-primary-tint text-meta font-extrabold text-primary-strong">
-                {i + 1}
-              </span>
-              <Icone className="size-5 text-primary" aria-hidden />
-            </span>
-            <b className="text-sm text-foreground">{t(`licence.steps.${cle}`)}</b>
-            <span className="text-meta text-muted-foreground">{textes[i]}</span>
+          <li key={cle} className="relative min-w-0">
+            <div className="flex h-full flex-col items-center gap-1.5 rounded-md bg-primary-wash px-2 py-3.5 text-center">
+              <Icone className="size-7 text-primary" aria-hidden />
+              <b className="text-sm leading-tight text-foreground">{t(`licence.steps.${cle}`)}</b>
+              <span className="text-meta leading-snug text-muted-foreground">{textes[i]}</span>
+            </div>
+            {i < ETAPES.length - 1 && (
+              <ChevronRight
+                className="absolute -bottom-[22px] left-1/2 size-5 -translate-x-1/2 rotate-90 text-primary @[34rem]:top-1/2 @[34rem]:-right-[21px] @[34rem]:bottom-auto @[34rem]:left-auto @[34rem]:size-4 @[34rem]:translate-x-0 @[34rem]:-translate-y-1/2 @[34rem]:rotate-0"
+                aria-hidden
+              />
+            )}
           </li>
         ))}
       </ol>
@@ -68,26 +80,32 @@ export function ConditionsPermis({ code }: { code: PermisCode }) {
   return (
     <div className="flex flex-col gap-2 sm:grid sm:grid-cols-2 sm:gap-3">
       <Carte>
-        <TitreCarte>{t('licence.admission')}</TitreCarte>
+        <TitreCarte className="flex items-center gap-2">
+          <Users className="size-5 shrink-0 text-primary" aria-hidden />
+          {t('licence.admission')}
+        </TitreCarte>
         <ListeCoches elements={t(`licence.content.${code}.conditions`, { returnObjects: true })} />
       </Carte>
       <Carte>
-        <TitreCarte>{t('licence.documents')}</TitreCarte>
+        <TitreCarte className="flex items-center gap-2">
+          <FileText className="size-5 shrink-0 text-primary" aria-hidden />
+          {t('licence.documents')}
+        </TitreCarte>
         <ListeCoches elements={t(`licence.content.${code}.documents`, { returnObjects: true })} />
       </Carte>
     </div>
   )
 }
 
-/** « Tarif de la formation » : le prix de l'auto-école, la durée et ce qui est compris. */
-export function TarifPermis({ code, prix }: { code: PermisCode; prix?: number }) {
+/** « Tarif de la formation » : le prix de l'auto-école, la durée et ce que comprend son tarif (saisi dans Permis & tarifs). */
+export function TarifPermis({ code, prix, inclus }: { code: PermisCode; prix?: number; inclus: string[] }) {
   const { t } = useTranslation('driving-schools')
   return (
     <Carte>
       <TitreCarte>{t('licence.priceTitle')}</TitreCarte>
       <b className="text-3xl leading-none font-extrabold text-primary">{prix ? fcfa(prix) : t('profile.prices.surDemande')}</b>
       <p className="text-sm text-muted-foreground">{t('licence.fullTraining', { duration: t(`permis.${code}.duration`) })}</p>
-      <ListeCoches elements={t(`licence.content.${code}.included`, { returnObjects: true })} />
+      {inclus.length > 0 && <ListeCoches elements={inclus} />}
     </Carte>
   )
 }
@@ -120,15 +138,39 @@ export function PlanningPermis({ code, autoEcoleId }: { code: PermisCode; autoEc
   )
 }
 
-/** La carte de prix de la colonne de droite : le prix et ce qu'il comprend. */
-export function PrixPermis({ code, prix }: { code: PermisCode; prix?: number }) {
+/** La carte de prix de la colonne de droite (maquette) : le prix et ce que comprend le tarif de l'auto-école. */
+export function PrixPermis({ code, prix, inclus }: { code: PermisCode; prix?: number; inclus: string[] }) {
   const { t } = useTranslation('driving-schools')
   return (
     <Carte className="gap-2.5 p-4">
       <TitreCarte className="text-base">{t('licence.priceTitle')}</TitreCarte>
       <b className="text-2xl font-extrabold text-primary">{prix ? fcfa(prix) : t('profile.prices.surDemande')}</b>
       <span className="text-meta text-muted-foreground">{t('licence.fullTraining', { duration: t(`permis.${code}.duration`) })}</span>
-      <ListeCoches elements={t(`licence.content.${code}.included`, { returnObjects: true })} />
+      {inclus.length > 0 && <ListeCoches elements={inclus} />}
+    </Carte>
+  )
+}
+
+/** « Informations pratiques » (maquette) : durée moyenne, âge minimum, horaires et lieu de formation de l'auto-école. */
+export function InfosPratiquesPermis({ code, a, ageMin }: { code: PermisCode; a: AutoEcole; ageMin: number }) {
+  const { t } = useTranslation('driving-schools')
+  const lignes: { cle: string; icone: typeof Clock; valeur: ReactNode }[] = [
+    { cle: t('licence.pratique.duree'), icone: Hourglass, valeur: t(`permis.${code}.duration`) },
+    { cle: t('licence.pratique.age'), icone: UserRound, valeur: t('licence.ageMin', { age: ageMin }) },
+    ...(a.horaires ? [{ cle: t('licence.pratique.horaires'), icone: Clock, valeur: a.horaires }] : []),
+    { cle: t('licence.pratique.lieu'), icone: MapPin, valeur: `${a.ville} – ${a.quartier}` },
+  ]
+  return (
+    <Carte className="gap-0 p-4">
+      <TitreCarte className="flex items-center gap-2 pb-2 text-base">
+        <CalendarDays className="size-5 shrink-0 text-primary" aria-hidden />
+        {t('licence.pratique.titre')}
+      </TitreCarte>
+      <dl>
+        {lignes.map((l) => (
+          <LigneInfo key={l.cle} icone={l.icone} cle={l.cle} valeur={l.valeur} />
+        ))}
+      </dl>
     </Carte>
   )
 }

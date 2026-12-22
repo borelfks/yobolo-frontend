@@ -3,23 +3,27 @@ import { useTranslation } from 'react-i18next'
 import { useAutoEcoles, usePermisCatalogue } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
-import { Badge } from '@/shared/shadcn/badge'
 import type { PermisCode } from '@/shared/types'
-import { fcfa } from '@/shared/utils/format'
+import { BookOpen, Building2, CalendarDays, ClipboardList, Clock, Coins, LayoutList, UserRound } from 'lucide-react'
+import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import { Ariane, BoutonFavori } from '@/modules/ecole/etablissements/components/Bases'
-import { BandeauApercu, BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
+import { BandeauApercu, EnteteBandeau, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { ContactAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
-import { ConditionsPermis, PlanningPermis, PresentationPermis, PrixPermis, ProgrammePermis, TarifPermis } from '@/modules/ecole/auto-ecoles/components/permis/BlocsPermis'
+import { ConditionsPermis, InfosPratiquesPermis, PlanningPermis, PresentationPermis, PrixPermis, ProgrammePermis, TarifPermis } from '@/modules/ecole/auto-ecoles/components/permis/BlocsPermis'
 import { ONGLETS_PERMIS, prixDe, type OngletPermis } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 
 /**
- * Le détail d'un permis dans une auto-école (pas de planche du canevas : le
- * gabarit des fiches) : en-tête, 5 onglets dans l'adresse (Aperçu,
- * Programme, Conditions, Tarifs, Planning), prix et contact à droite.
+ * Le détail d'un permis dans une auto-école (maquette, pages 37 et 38) :
+ * l'en-tête en bande bleu nuit des fiches d'école (la photo du véhicule et le
+ * logo de l'auto-école, le permis, l'auto-école, la durée et l'âge ; la
+ * couverture de l'auto-école à droite ; sans boutons), 5 onglets avec leur
+ * icône dans l'adresse (Aperçu, Programme, Conditions, Tarifs, Planning) ; à
+ * droite le tarif (ce que comprend le tarif de l'auto-école), les
+ * informations pratiques et le contact (favori du permis, Partager).
  */
 export function PermisDetail() {
   const { id = '', code = '', tab = '' } = useParams({ strict: false })
@@ -61,40 +65,33 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
           { label: t('common.licence', { code: c }) },
         ]}
       />
-      <EnteteFiche
+      <EnteteBandeau
+        // La photo du véhicule sur fond clair (`tarifImage`) : l'autre photo du permis est dans la présentation.
+        photo={catalogue[c].tarifImage ?? catalogue[c].image}
         couverture={a.image}
         logo={a.logo}
         logoAlt={t('profile.fiche.logoAlt', { nom: a.nom })}
         nom={nom}
-        sousTitre={`${a.nom} · ${t(`licence.content.${c}.subtitle`)}`}
-        meta={
-          <>
-            <Badge variant="blue">{t(`permis.${c}.duration`)}</Badge>
-            <span className="text-muted-foreground">{t('licence.ageMin', { age: catalogue[c].ageMin })}</span>
-            <b className="text-primary">{prixDe(a, c) ? fcfa(prixDe(a, c)!) : t('profile.prices.surDemande')}</b>
-          </>
-        }
-        actions={
-          apercu ? undefined : (
-            <>
-              <BoutonFavori id={`${a.id}:${c}`} kind="permis" />
-              <BoutonPartager titre={`${nom} · ${a.nom}`} />
-            </>
-          )
-        }
+        infos={[
+          { cle: 'ecole', icone: Building2, texte: <Lien to={ROUTES.drivingSchool(a.id)} className="text-footer-foreground no-underline hover:text-white hover:underline">{a.nom}</Lien> },
+          { cle: 'duree', icone: Clock, texte: t(`permis.${c}.duration`) },
+          { cle: 'age', icone: UserRound, texte: t('licence.ageMin', { age: catalogue[c].ageMin }) },
+        ]}
         onglets={[
-          { to: lien(''), label: t('licence.tabs.overview'), fin: true },
-          { to: lien('programme'), label: t('licence.tabs.programme') },
-          { to: lien('conditions'), label: t('licence.tabs.conditions') },
-          { to: lien('tarifs'), label: t('licence.tabs.prices') },
-          { to: lien('planning'), label: t('licence.tabs.schedule') },
+          { to: lien(''), label: t('licence.tabs.overview'), fin: true, icone: LayoutList },
+          { to: lien('programme'), label: t('licence.tabs.programme'), icone: BookOpen },
+          { to: lien('conditions'), label: t('licence.tabs.conditions'), icone: ClipboardList },
+          { to: lien('tarifs'), label: t('licence.tabs.prices'), icone: Coins },
+          { to: lien('planning'), label: t('licence.tabs.schedule'), icone: CalendarDays },
         ]}
       />
       <GrilleFiche
         aside={
           <>
-            <PrixPermis code={c} prix={prixDe(a, c)} />
-            <ContactAutoEcole a={a} visible={visible} apercu={apercu} />
+            <PrixPermis code={c} prix={prixDe(a, c)} inclus={a.inclus} />
+            <InfosPratiquesPermis code={c} a={a} ageMin={catalogue[c].ageMin} />
+            {/* Le favori et le partage sont ceux du permis. */}
+            <ContactAutoEcole a={a} visible={visible} apercu={apercu} favori={{ id: `${a.id}:${c}`, kind: 'permis', titre: `${nom} · ${a.nom}` }} />
           </>
         }
       >
@@ -107,7 +104,7 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
         )}
         {onglet === 'programme' && <ProgrammePermis code={c} />}
         {onglet === 'conditions' && <ConditionsPermis code={c} />}
-        {onglet === 'tarifs' && <TarifPermis code={c} prix={prixDe(a, c)} />}
+        {onglet === 'tarifs' && <TarifPermis code={c} prix={prixDe(a, c)} inclus={a.inclus} />}
         {onglet === 'planning' && <PlanningPermis code={c} autoEcoleId={a.id} />}
       </GrilleFiche>
     </>

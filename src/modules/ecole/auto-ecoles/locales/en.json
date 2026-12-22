@@ -228,7 +228,7 @@
     "priceTitle": "Programme price",
     "fullTraining": "Full programme · {{duration}}",
     "nextSessions": "Next sessions – Licence {{code}}",
-    "noSession": "No session scheduled at the moment. Enrol now: the driving school will offer you the next date.",
+    "noSession": "No session scheduled for the moment.",
     "startsOn": "Starts on {{date}}",
     "content": {
       "A": {
@@ -250,11 +250,6 @@
           "National ID card (copy) or birth certificate",
           "02 recent passport photos",
           "Medical certificate of fitness to drive"
-        ],
-        "included": [
-          "Highway code lessons",
-          "Driving lessons",
-          "Support up to the exam"
         ]
       },
       "B": {
@@ -276,11 +271,6 @@
           "Copy of national ID card (or accepted ID)",
           "02 recent passport photos",
           "Medical certificate of fitness to drive"
-        ],
-        "included": [
-          "Highway code lessons (theory)",
-          "Practical driving",
-          "Support up to the exam"
         ]
       },
       "C": {
@@ -303,11 +293,6 @@
           "Copy of Licence B",
           "02 recent passport photos",
           "Medical certificate of fitness to drive"
-        ],
-        "included": [
-          "Highway code lessons (theory)",
-          "Practical driving on a heavy vehicle",
-          "Support up to the exam"
         ]
       },
       "D": {
@@ -330,11 +315,6 @@
           "Copy of Licence B",
           "02 recent passport photos",
           "Medical certificate of fitness to drive"
-        ],
-        "included": [
-          "Highway code lessons (theory)",
-          "Practical driving on a bus",
-          "Support up to the exam"
         ]
       },
       "E": {
@@ -357,13 +337,15 @@
           "Copy of Licence B",
           "02 recent passport photos",
           "Medical certificate of fitness to drive"
-        ],
-        "included": [
-          "Highway code lessons (theory)",
-          "Practical driving with a trailer",
-          "Support up to the exam"
         ]
       }
+    },
+    "pratique": {
+      "titre": "Practical information",
+      "duree": "Average duration",
+      "age": "Minimum age",
+      "horaires": "Opening hours",
+      "lieu": "Training location"
     },
     "ageMin": "From age {{age}}"
   },

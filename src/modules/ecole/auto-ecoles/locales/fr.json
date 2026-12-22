@@ -228,7 +228,7 @@
     "priceTitle": "Tarif de la formation",
     "fullTraining": "Formation complète · {{duration}}",
     "nextSessions": "Prochaines sessions – Permis {{code}}",
-    "noSession": "Aucune session programmée pour le moment. Inscrivez-vous : l’auto-école vous proposera la prochaine date.",
+    "noSession": "Aucune session programmée pour le moment.",
     "startsOn": "Début le {{date}}",
     "content": {
       "A": {
@@ -250,11 +250,6 @@
           "CNI (copie) ou acte de naissance",
           "02 photos d’identité récentes",
           "Certificat médical d’aptitude à la conduite"
-        ],
-        "included": [
-          "Cours de code",
-          "Leçons de conduite",
-          "Accompagnement à l’examen"
         ]
       },
       "B": {
@@ -276,11 +271,6 @@
           "Copie de la CNI (ou pièce d’identité admise)",
           "02 photos d’identité récentes",
           "Certificat médical d’aptitude à la conduite"
-        ],
-        "included": [
-          "Cours de code (théorie)",
-          "Conduite pratique",
-          "Accompagnement à l’examen"
         ]
       },
       "C": {
@@ -303,11 +293,6 @@
           "Copie du Permis B",
           "02 photos d’identité récentes",
           "Certificat médical d’aptitude à la conduite"
-        ],
-        "included": [
-          "Cours de code (théorie)",
-          "Conduite pratique sur poids lourd",
-          "Accompagnement à l’examen"
         ]
       },
       "D": {
@@ -330,11 +315,6 @@
           "Copie du Permis B",
           "02 photos d’identité récentes",
           "Certificat médical d’aptitude à la conduite"
-        ],
-        "included": [
-          "Cours de code (théorie)",
-          "Conduite pratique sur bus",
-          "Accompagnement à l’examen"
         ]
       },
       "E": {
@@ -357,13 +337,15 @@
           "Copie du Permis B",
           "02 photos d’identité récentes",
           "Certificat médical d’aptitude à la conduite"
-        ],
-        "included": [
-          "Cours de code (théorie)",
-          "Conduite pratique avec remorque",
-          "Accompagnement à l’examen"
         ]
       }
+    },
+    "pratique": {
+      "titre": "Informations pratiques",
+      "duree": "Durée moyenne",
+      "age": "Âge minimum",
+      "horaires": "Horaires",
+      "lieu": "Lieu de formation"
     },
     "ageMin": "Dès {{age}} ans"
   },
