@@ -13,7 +13,7 @@
 
 ## Favoris
 1. Ce qu'on peut garder (`FavoriteKind`) : une **formation**, un **établissement**, une **auto-école**, un **permis**, une **offre d'emploi** (« Enregistrer l’offre », dossier « Mes offres »), un **consultant** et une **formation d'un consultant** (dossier « Mes consultants », filtre « Consultants » ; prix de départ gardé, décision du 2026-12-10).
-2. Ajouter / retirer : le cœur des vignettes (`CoeurFavori`) ou « Ajouter aux favoris » des fiches (`BoutonFavori`, `modules/ecole/etablissements/components/Bases.tsx`), y compris pour une auto-école et un permis ; le dossier est choisi selon le genre (plus de fenêtre `FavoriteModal`).
+2. Ajouter / retirer : le cœur des vignettes (`CoeurFavori`) ou « Ajouter aux favoris » des fiches (`BoutonFavori`, `modules/ecole/etablissements/components/Bases.tsx`), partout (formation, établissement, auto-école, permis, offre, consultant, formation d'un consultant). **Ajouter ouvre la fenêtre « Ajouter aux favoris »** (maquette page 44, 2026-12-22 : `FenetreFavori`, `shared/blocs/`) : l'élément (photo, nom, qui le propose, lieu, prix s'il en a un ; `useApercuFavori`), « Choisir un dossier (facultatif) » (le dossier de son genre choisi d'avance, `dossierParDefaut`, `shared/utils/favoris.ts`), « Annuler » et « Ajouter aux favoris ». **Retirer** reste immédiat (« Retiré de vos favoris »).
 3. Dossiers : **Mes consultants**, **Mes formations**, **Mes établissements**, **Mes offres**, **À comparer**.
 4. Messages : « Ajouté à vos favoris » (avec le dossier), « Retiré de vos favoris », « Tous vos favoris ont été supprimés ».
 5. Page **Mes favoris** (`/favoris`) : filtres Tous les favoris · Consultants · Formations · Établissements · Offres · Publications, avec leur nombre ; retirer un favori ; tout supprimer.

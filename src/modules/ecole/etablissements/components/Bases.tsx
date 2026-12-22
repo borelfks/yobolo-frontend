@@ -1,10 +1,11 @@
-import { Fragment, createElement } from 'react'
+import { Fragment, createElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Heart, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/shared/shadcn/breadcrumb'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { useFavorites } from '@/shared/hooks/useFavorites'
+import { FenetreFavori } from '@/shared/blocs/FenetreFavori'
 import { Lien } from '@/shared/ui/Lien'
 import type { FavoriteKind } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
@@ -43,44 +44,52 @@ export function Ariane({ items, className }: { items: { label: string; to?: stri
   )
 }
 
-/** Le dossier où ranger un favori. */
-const dossier = (kind: FavoriteKind) => (kind === 'formation' || kind === 'permis' ? 'Mes formations' : kind === 'offre' ? 'Mes offres' : kind === 'consultant' || kind === 'formationConsultant' ? 'Mes consultants' : 'Mes établissements')
-
 /** Le cœur rond posé sur la photo d'une vignette : ajoute ou retire des favoris. */
 export function CoeurFavori({ id, kind, className }: { id: string; kind: FavoriteKind; className?: string }) {
   const { t } = useTranslation()
-  const { isFavorite, toggle, peutGarder } = useFavorites()
+  const { isFavorite, remove, peutGarder } = useFavorites()
+  const [ouverte, setOuverte] = useState(false)
   const on = isFavorite(id)
   if (!peutGarder(kind)) return null
   return (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      aria-pressed={on}
-      aria-label={on ? t('favorites.remove') : t('favorites.add')}
-      onClick={(e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        toggle(id, kind, dossier(kind))
-      }}
-      className={cn('bg-card shadow-thumb hover:bg-accent', on ? 'text-destructive hover:text-destructive' : 'text-muted-foreground', className)}
-    >
-      <Heart className="size-[18px]" fill={on ? 'currentColor' : 'none'} aria-hidden />
-    </Button>
+    <>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-pressed={on}
+        aria-label={on ? t('favorites.remove') : t('favorites.add')}
+        onClick={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          // Ajouter : la fenêtre « Ajouter aux favoris » (maquette, page 44) ; retirer : tout de suite.
+          if (on) remove(id)
+          else setOuverte(true)
+        }}
+        className={cn('bg-card shadow-thumb hover:bg-accent', on ? 'text-destructive hover:text-destructive' : 'text-muted-foreground', className)}
+      >
+        <Heart className="size-[18px]" fill={on ? 'currentColor' : 'none'} aria-hidden />
+      </Button>
+      <FenetreFavori id={id} kind={kind} ouverte={ouverte} onFermer={() => setOuverte(false)} />
+    </>
   )
 }
 
 /** Le bouton « Ajouter aux favoris » / « Dans mes favoris » des fiches (pilule bordée, rouge une fois ajouté). */
 export function BoutonFavori({ id, kind, className, libelles }: { id: string; kind: FavoriteKind; className?: string; /** Textes propres (« Enregistrer l’offre » / « Offre enregistrée »). */ libelles?: { ajouter: string; dans: string } }) {
   const { t } = useTranslation('schools')
-  const { isFavorite, toggle, peutGarder } = useFavorites()
+  const { isFavorite, remove, peutGarder } = useFavorites()
+  const [ouverte, setOuverte] = useState(false)
   const on = isFavorite(id)
   if (!peutGarder(kind)) return null
   return (
-    <Button variant="secondary" aria-pressed={on} onClick={() => toggle(id, kind, dossier(kind))} className={cn(on && 'border-destructive text-destructive hover:bg-destructive-soft', className)}>
-      <Heart className="size-[18px]" fill={on ? 'currentColor' : 'none'} aria-hidden />
-      {on ? (libelles?.dans ?? t('ui.favori.dans')) : (libelles?.ajouter ?? t('ui.favori.ajouter'))}
-    </Button>
+    <>
+      {/* Ajouter : la fenêtre « Ajouter aux favoris » (maquette, page 44) ; retirer : tout de suite. */}
+      <Button variant="secondary" aria-pressed={on} onClick={() => (on ? remove(id) : setOuverte(true))} className={cn(on && 'border-destructive text-destructive hover:bg-destructive-soft', className)}>
+        <Heart className="size-[18px]" fill={on ? 'currentColor' : 'none'} aria-hidden />
+        {on ? (libelles?.dans ?? t('ui.favori.dans')) : (libelles?.ajouter ?? t('ui.favori.ajouter'))}
+      </Button>
+      <FenetreFavori id={id} kind={kind} ouverte={ouverte} onFermer={() => setOuverte(false)} />
+    </>
   )
 }
 
@@ -135,15 +144,7 @@ export function RangeePuces<V extends string>({
   return (
     <div className={cn('flex [scrollbar-width:none] items-center gap-2 max-sm:-mx-5 max-sm:overflow-x-auto max-sm:px-5 sm:flex-wrap', className)}>
       {libelle && <span className={cn('flex-none text-meta font-bold text-muted-foreground', largeurLibelle)}>{libelle}</span>}
-      <ToggleGroup
-        type="single"
-        variant="outline"
-        spacing={2}
-        value={valeur}
-        onValueChange={(v) => v && onChange(v as V)}
-        aria-label={libelle ?? ariaLabel}
-        className="flex-none sm:flex-wrap"
-      >
+      <ToggleGroup type="single" variant="outline" spacing={2} value={valeur} onValueChange={(v) => v && onChange(v as V)} aria-label={libelle ?? ariaLabel} className="flex-none sm:flex-wrap">
         {options.map((o) => (
           <ToggleGroupItem key={o.valeur} value={o.valeur} className="px-3.5 data-[state=on]:border-foreground data-[state=on]:bg-foreground">
             {o.icone && createElement(o.icone, { className: 'size-4', 'aria-hidden': true })}

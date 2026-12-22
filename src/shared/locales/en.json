@@ -156,6 +156,22 @@
       "compare": "To compare",
       "offres": "My job offers",
       "consultants": "My consultants"
+    },
+    "apercu": {
+      "permis": "Licence {{code}} – {{nom}}",
+      "autoEcole": "Driving school",
+      "aPartirDe": "From {{prix}}"
+    },
+    "fenetre": {
+      "titre": "Add to favourites",
+      "intro": {
+        "formation": "Save this programme to find it easily.",
+        "etablissement": "Save this institution to find it easily.",
+        "offre": "Save this job offer to find it easily.",
+        "consultant": "Save this consultant to find it easily."
+      },
+      "dossier": "Choose a folder",
+      "annuler": "Cancel"
     }
   },
   "status": {

@@ -156,6 +156,22 @@
       "compare": "À comparer",
       "offres": "Mes offres",
       "consultants": "Mes consultants"
+    },
+    "apercu": {
+      "permis": "Permis {{code}} – {{nom}}",
+      "autoEcole": "Auto-école",
+      "aPartirDe": "À partir de {{prix}}"
+    },
+    "fenetre": {
+      "titre": "Ajouter aux favoris",
+      "intro": {
+        "formation": "Enregistrez cette formation pour la retrouver facilement.",
+        "etablissement": "Enregistrez cet établissement pour le retrouver facilement.",
+        "offre": "Enregistrez cette offre pour la retrouver facilement.",
+        "consultant": "Enregistrez ce consultant pour le retrouver facilement."
+      },
+      "dossier": "Choisir un dossier",
+      "annuler": "Annuler"
     }
   },
   "status": {

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { data, useCollectionWhenReady } from '@/data'
 import type { Favorite, FavoriteKind } from '@/shared/types'
+import { CLES_DOSSIERS, DOSSIERS_FAVORIS } from '@/shared/utils/favoris'
 
 /** La ligne d'un favori d'un compte : `<compte>:<élément>`. */
 const cleFavori = (compteId: string, id: string) => `${compteId}:${id}`
@@ -19,17 +20,6 @@ type FavoritesValue = {
   clear: () => void
 }
 
-/**
- * Les noms de dossiers sont des identifiants gardés dans le navigateur : on ne
- * les change pas, seul leur affichage est traduit.
- */
-const folderKeys = {
-  'Mes formations': 'favorites.folders.trainings',
-  'Mes établissements': 'favorites.folders.institutions',
-  'À comparer': 'favorites.folders.compare',
-  'Mes offres': 'favorites.folders.offres',
-  'Mes consultants': 'favorites.folders.consultants',
-} as const
 
 const FavoritesContext = createContext<FavoritesValue | null>(null)
 
@@ -40,7 +30,7 @@ const FavoritesContext = createContext<FavoritesValue | null>(null)
  */
 export function FavoritesProvider({ compteId, genres, children }: { compteId?: string; genres?: FavoriteKind[]; children: ReactNode }) {
   const { t } = useTranslation()
-  const folderLabel = (folder: string) => (folder in folderKeys ? t(folderKeys[folder as keyof typeof folderKeys]) : folder)
+  const folderLabel = (folder: string) => (folder in CLES_DOSSIERS ? t(CLES_DOSSIERS[folder as keyof typeof CLES_DOSSIERS]) : folder)
   // Les favoris sont dans la base de test (collection « favoris ») ; vide le temps qu'elle s'ouvre.
   const lignes = useCollectionWhenReady('favoris').filter((f) => !!compteId && f.compteId === compteId)
   const favorites: Favorite[] = lignes.map(({ element, kind, folder, vignette }) => ({ id: element, kind, folder, vignette }))
@@ -58,7 +48,7 @@ export function FavoritesProvider({ compteId, genres, children }: { compteId?: s
   }
   const value: FavoritesValue = {
     favorites,
-    folders: ['Mes consultants', 'Mes formations', 'Mes établissements', 'Mes offres', 'À comparer'],
+    folders: [...DOSSIERS_FAVORIS],
     isFavorite,
     peutGarder,
     add,
