@@ -123,10 +123,6 @@
       "reviews": "Reviews ({{count}})"
     },
     "headers": {
-      "trainings": {
-        "title": "Programmes & Licences",
-        "subtitle": "All our driving programmes and licence categories."
-      },
       "schedule": {
         "title": "Programme schedule",
         "subtitle": "Calendar of upcoming sessions and class times."
@@ -163,11 +159,7 @@
       "video": "Presentation video of {{name}}"
     },
     "trainings": {
-      "type": "Programme type",
-      "types": {
-        "initial": "Initial training",
-        "refresher": "Refresher course"
-      },
+      "filtrer": "Filter programmes",
       "title": "Our programmes and licence categories",
       "details": "View details",
       "count_one": "{{count}} programme",
@@ -211,7 +203,6 @@
       "sansAvis": "No reviews yet",
       "logoAlt": "{{nom}} logo",
       "toutes": "All",
-      "tous": "All",
       "appeler": "Call",
       "permisAria": "See licence {{code}}",
       "whatsapp": "WhatsApp"

@@ -11,9 +11,10 @@ import { ROUTES } from '@/shared/utils/routes'
 import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import { PourquoiNousChoisir } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { ICONES_PERMIS } from '@/modules/ecole/auto-ecoles/autoEcolePermis'
-import { BadgeCheck, CalendarDays, CarFront, Check, Clock, Funnel, Hourglass, Info, ListChecks, MapPin, RotateCcw } from 'lucide-react'
+import { BadgeCheck, CalendarDays, CarFront, Check, ChevronRight, Clock, Coins, Funnel, GraduationCap, Hourglass, Info, ListChecks, MapPin, RotateCcw, type LucideIcon } from 'lucide-react'
+import { cn } from '@/shared/utils/cn'
 import { CaseFiltre } from '@/modules/ecole/etablissements/components/liste/Vues'
-import { parDate, permisDe, prixDe, sessionDays, sessionDuration, sessionHours, TYPES_FORMATION, type TypeFormation } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
+import { parDate, permisDe, prixDe, sessionDays, sessionDuration, sessionHours } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 import { GalerieEtablissement, LigneInfo } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
 import { demoDate, lireDateFrancaise } from '@/shared/utils/dates'
 import { differenceInCalendarDays, startOfDay } from 'date-fns'
@@ -36,6 +37,43 @@ function PucesPermis({ codes, valeur, onChange }: { codes: PermisCode[]; valeur:
       onChange={onChange}
       options={[{ valeur: 'tous', libelle: t('profile.fiche.toutes') }, ...codes.map((c) => ({ valeur: c, libelle: t('common.licence', { code: c }) }))]}
     />
+  )
+}
+
+/** Une rubrique du panneau de filtres : son titre et ses choix à cocher (avec leur nombre et, s'il y en a, leur icône). */
+type RubriqueFiltre = { titre: string; choix: { valeur: string; libelle: string; nombre: number; icone?: LucideIcon }[]; coches: string[]; onChange: (coches: string[]) => void }
+
+/**
+ * Le panneau de filtres d'un onglet de la fiche d'une auto-école (« Filtrer le
+ * planning », « Filtrer les formations », maquette pages 36 et 38) : ses
+ * rubriques à cocher, plusieurs choix possibles, puis « Réinitialiser ». Sur
+ * ordinateur seulement (sur téléphone, les puces de l'onglet).
+ */
+function PanneauFiltres({ titre, rubriques, onReinitialiser }: { titre: string; rubriques: RubriqueFiltre[]; onReinitialiser: () => void }) {
+  const { t } = useTranslation('driving-schools')
+  return (
+    <aside aria-label={titre} className="hidden flex-col gap-3 rounded-lg border border-border bg-card p-3 lg:flex">
+      <h2 className="flex items-center gap-2 border-b border-border px-1.5 pb-3 text-ui font-extrabold text-foreground">
+        <Funnel className="size-5 text-primary" aria-hidden />
+        {titre}
+      </h2>
+      {rubriques.map((r, i) => (
+        <section key={r.titre} className={cn('flex flex-col gap-1', i > 0 && 'border-t border-border pt-3')}>
+          <h3 className="px-1.5 pb-1 text-sm font-extrabold text-foreground">{r.titre}</h3>
+          <ul className="flex flex-col gap-0.5">
+            {r.choix.map((c) => (
+              <li key={c.valeur}>
+                <CaseFiltre coche={r.coches.includes(c.valeur)} libelle={c.libelle} nombre={c.nombre} icone={c.icone} pastille="text-muted-foreground" onChange={(oui) => r.onChange(oui ? [...r.coches, c.valeur] : r.coches.filter((v) => v !== c.valeur))} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <Button variant="secondary" className="w-full" onClick={onReinitialiser}>
+        <RotateCcw aria-hidden />
+        {t('profile.schedule.reinitialiser')}
+      </Button>
+    </aside>
   )
 }
 
@@ -129,48 +167,67 @@ export function ApercuAutoEcole({ a }: { a: AutoEcole }) {
 
 /* --- 2. Formations & Permis ------------------------------------------------- */
 
-/** Onglet « Formations & Permis » : puces Catégorie et Type, puis une ligne par permis (photo, durée, prix, Voir les détails). */
+/**
+ * Onglet « Formations & Permis » (maquette, page 36), sur toute la largeur : à
+ * gauche « Filtrer les formations » (catégorie de permis à cocher ; plus de
+ * « Type de formation », retiré le 2026-12-22) ; au milieu une ligne par permis (photo, nom, ce qu'il
+ * permet de conduire, durée et prix avec leur icône, « Voir les détails ») ;
+ * à droite « Pourquoi nous choisir ? ». Sur téléphone, les puces « Catégorie
+ * de permis ».
+ */
 export function FormationsAutoEcole({ a }: { a: AutoEcole }) {
   const { t } = useTranslation('driving-schools')
   const catalogue = usePermisCatalogue()
   const codes = permisDe(a)
-  const [categorie, setCategorie] = useState<ChoixPermis>('tous')
-  const [type, setType] = useState<TypeFormation>('tous')
-  // Chaque permis est une formation initiale : « Renforcement / Recyclage » n'en montre aucun.
-  const liste = codes.filter((c) => (categorie === 'tous' || c === categorie) && type !== 'refresher')
+  const [coches, setCoches] = useState<PermisCode[]>([])
+  const liste = codes.filter((c) => coches.length === 0 || coches.includes(c))
   return (
-    <Carte>
-      <TitreCarte>{t('profile.headers.trainings.title')}</TitreCarte>
-      <p className="text-sm text-muted-foreground">{t('profile.headers.trainings.subtitle')}</p>
-      <PucesPermis codes={codes} valeur={categorie} onChange={setCategorie} />
-      <RangeePuces<TypeFormation>
-        libelle={t('profile.trainings.type')}
-        valeur={type}
-        onChange={setType}
-        options={TYPES_FORMATION.map((v) => ({ valeur: v, libelle: v === 'tous' ? t('profile.fiche.tous') : t(`profile.trainings.types.${v}`) }))}
+    <div className="flex min-w-0 flex-col gap-2 lg:grid lg:grid-cols-[220px_minmax(0,1fr)_240px] lg:items-start lg:gap-4">
+      <PanneauFiltres
+        titre={t('profile.trainings.filtrer')}
+        onReinitialiser={() => setCoches([])}
+        rubriques={[{ titre: t('profile.filters.category'), choix: codes.map((c) => ({ valeur: c, libelle: t('common.licenceTitle', { code: c, name: t(`permis.${c}.filtre`) }), nombre: 1, icone: ICONES_PERMIS[c] })), coches, onChange: (v) => setCoches(v as PermisCode[]) }]}
       />
-      <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
-        <TitreCarte niveau={3}>{t('profile.trainings.title')}</TitreCarte>
-        <span className="text-meta text-muted-foreground">{t('profile.trainings.count', { count: liste.length })}</span>
-      </div>
-      {liste.length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">{t('profile.filters.aucuneFormation')}</p>}
-      {liste.map((c) => (
-        <article key={c} className="flex flex-col gap-3 rounded-md border border-border p-3 sm:flex-row sm:items-center sm:gap-4">
-          <img src={catalogue[c].image} alt="" className="h-[120px] w-full rounded-md object-cover sm:h-[82px] sm:w-[150px]" />
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <h4 className="text-base font-bold text-foreground">{t('common.licenceTitle', { code: c, name: t(`permis.${c}.name`) })}</h4>
-            <p className="text-sm text-muted-foreground">{t(`permis.${c}.sub`)}</p>
-            <p className="flex flex-wrap gap-x-3.5 text-sm">
-              <span className="text-muted-foreground">{t(`permis.${c}.duration`)}</span>
-              <b className="text-primary">{prixDe(a, c) ? fcfa(prixDe(a, c)!) : t('profile.prices.surDemande')}</b>
-            </p>
-          </div>
-          <Button asChild variant="secondary" size="md">
-            <Lien to={ROUTES.license(a.id, c)}>{t('profile.trainings.details')}</Lien>
-          </Button>
-        </article>
-      ))}
-    </Carte>
+      <Carte className="min-w-0 gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <TitreCarte className="flex items-center gap-2">
+            <GraduationCap className="size-5 shrink-0 text-primary" aria-hidden />
+            {t('profile.trainings.title')}
+          </TitreCarte>
+          <span className="shrink-0 text-meta text-muted-foreground">{t('profile.trainings.count', { count: liste.length })}</span>
+        </div>
+        <div className="lg:hidden">
+          <PucesPermis codes={codes} valeur={coches.length === 1 ? coches[0]! : 'tous'} onChange={(v) => setCoches(v === 'tous' ? [] : [v])} />
+        </div>
+        {liste.length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">{t('profile.filters.aucuneFormation')}</p>}
+        {liste.map((c) => (
+          <article key={c} className="flex flex-col gap-3 rounded-md border border-border p-3 sm:flex-row sm:items-center sm:gap-4">
+            <img src={catalogue[c].image} alt="" className="h-[120px] w-full rounded-md bg-muted object-cover sm:h-[82px] sm:w-[140px]" />
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <h4 className="text-base font-bold text-foreground">{t('common.licenceTitle', { code: c, name: t(`permis.${c}.filtre`) })}</h4>
+              <p className="text-sm text-muted-foreground">{t(`permis.${c}.sub`)}</p>
+              <p className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-sm">
+                <span className="flex items-center gap-1.5 text-muted-foreground">
+                  <Clock className="size-4 shrink-0 text-primary" aria-hidden />
+                  {t(`permis.${c}.duration`)}
+                </span>
+                <span className="flex items-center gap-1.5 font-bold text-primary">
+                  <Coins className="size-4 shrink-0" aria-hidden />
+                  {prixDe(a, c) ? fcfa(prixDe(a, c)!) : t('profile.prices.surDemande')}
+                </span>
+              </p>
+            </div>
+            <Button asChild variant="outline" size="md" className="shrink-0">
+              <Lien to={ROUTES.license(a.id, c)}>
+                {t('profile.trainings.details')}
+                <ChevronRight aria-hidden />
+              </Lien>
+            </Button>
+          </article>
+        ))}
+      </Carte>
+      <PourquoiNousChoisir atouts={a.atouts} />
+    </div>
   )
 }
 
@@ -209,37 +266,14 @@ export function PlanningAutoEcole({ a }: { a: AutoEcole }) {
   const photo = (c: PermisCode) => catalogue[c]?.image
   return (
     <div className="flex min-w-0 flex-col gap-2 lg:grid lg:grid-cols-[220px_minmax(0,1fr)_210px] lg:items-start lg:gap-4">
-      {/* Les filtres, comme « Affiner la recherche » de la liste des auto-écoles. */}
-      <aside aria-label={t('profile.schedule.filtrer')} className="hidden flex-col gap-3 rounded-lg border border-border bg-card p-3 lg:flex">
-        <h2 className="flex items-center gap-2 border-b border-border px-1.5 pb-3 text-ui font-extrabold text-foreground">
-          <Funnel className="size-5 text-primary" aria-hidden />
-          {t('profile.schedule.filtrer')}
-        </h2>
-        <section className="flex flex-col gap-1">
-          <h3 className="px-1.5 pb-1 text-sm font-extrabold text-foreground">{t('profile.filters.category')}</h3>
-          <ul className="flex flex-col gap-0.5">
-            {codes.map((c) => (
-              <li key={c}>
-                <CaseFiltre coche={coches.includes(c)} libelle={t('common.licenceTitle', { code: c, name: t(`permis.${c}.filtre`) })} nombre={nombre(c)} icone={ICONES_PERMIS[c]} pastille="text-muted-foreground" onChange={(oui) => setCoches((x) => (oui ? [...x, c] : x.filter((v) => v !== c)))} />
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="flex flex-col gap-1 border-t border-border pt-3">
-          <h3 className="px-1.5 pb-1 text-sm font-extrabold text-foreground">{t('profile.schedule.session')}</h3>
-          <ul className="flex flex-col gap-0.5">
-            {PERIODES_SESSION.map((p) => (
-              <li key={p}>
-                <CaseFiltre coche={periodes.includes(p)} libelle={t(`profile.schedule.periodes.${p}`)} nombre={nombrePeriode(p)} onChange={(oui) => setPeriodes((x) => (oui ? [...x, p] : x.filter((v) => v !== p)))} />
-              </li>
-            ))}
-          </ul>
-        </section>
-        <Button variant="secondary" className="w-full" onClick={reinitialiser}>
-          <RotateCcw aria-hidden />
-          {t('profile.schedule.reinitialiser')}
-        </Button>
-      </aside>
+      <PanneauFiltres
+        titre={t('profile.schedule.filtrer')}
+        onReinitialiser={reinitialiser}
+        rubriques={[
+          { titre: t('profile.filters.category'), choix: codes.map((c) => ({ valeur: c, libelle: t('common.licenceTitle', { code: c, name: t(`permis.${c}.filtre`) }), nombre: nombre(c), icone: ICONES_PERMIS[c] })), coches, onChange: (v) => setCoches(v as PermisCode[]) },
+          { titre: t('profile.schedule.session'), choix: PERIODES_SESSION.map((p) => ({ valeur: p, libelle: t(`profile.schedule.periodes.${p}`), nombre: nombrePeriode(p) })), coches: periodes, onChange: (v) => setPeriodes(v as PeriodeSession[]) },
+        ]}
+      />
       <Carte className="min-w-0 gap-3">
         <TitreCarte className="flex items-center gap-2">
           <CalendarDays className="size-5 shrink-0 text-primary" aria-hidden />

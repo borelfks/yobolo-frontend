@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { BadgeCheck, CircleCheck, Globe, Mail, MapPin, Phone, UserRound } from 'lucide-react'
 import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import { Button } from '@/shared/shadcn/button'
-import type { AutoEcole } from '@/shared/types'
+import type { AutoEcole, FavoriteKind } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { lienSiteWeb, lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
 import { CarteLieu } from '@/shared/blocs/CarteLieu'
@@ -34,7 +34,7 @@ export function ListeCoches({ elements, className }: { elements: ReactNode[]; cl
  * Suit ce que l'auto-école montre (Paramètres › Préférences) ; pas de boutons
  * dans l'aperçu de sa propre page.
  */
-export function ContactAutoEcole({ a, visible, apercu = false }: { a: AutoEcole; visible: VisibiliteFiche; apercu?: boolean }) {
+export function ContactAutoEcole({ a, visible, apercu = false, favori }: { a: AutoEcole; visible: VisibiliteFiche; apercu?: boolean; /** Ce qu'on garde en favori et partage (la page d'un permis) ; sinon l'auto-école. */ favori?: { id: string; kind: FavoriteKind; titre: string } }) {
   const { t } = useTranslation('driving-schools')
   const adresse = [a.adresse, a.lieuDit && !a.adresse?.includes(a.lieuDit) ? a.lieuDit : undefined, `${a.quartier}, ${a.ville}`].filter(Boolean).join(' — ')
   const whatsapp = visible.contacts && a.whatsapp !== false
@@ -83,8 +83,8 @@ export function ContactAutoEcole({ a, visible, apercu = false }: { a: AutoEcole;
       {visible.adresse && <CarteLieu quartier={a.quartier} ville={a.ville} position={a.position} lieu={`${a.sigle || a.nom}, ${a.quartier}, ${a.ville}`} lien={!apercu} />}
       {!apercu && (
         <div className={cn('grid gap-2 @xs:grid-cols-[minmax(0,1fr)_auto]', (visible.contacts || visible.adresse) && 'mt-1')}>
-          <BoutonFavori id={a.id} kind="auto-ecole" className="w-full px-3" />
-          <BoutonPartager titre={a.nom} className="w-full" />
+          <BoutonFavori id={favori?.id ?? a.id} kind={favori?.kind ?? 'auto-ecole'} className="w-full px-3" />
+          <BoutonPartager titre={favori?.titre ?? a.nom} className="w-full" />
         </div>
       )}
     </Carte>

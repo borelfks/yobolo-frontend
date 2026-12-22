@@ -94,6 +94,9 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
           // Les cartes de contact sont masquées dans la Galerie pour le moment (demande du 2026-12-21) :
           // cotes={cotes}
         />
+      ) : onglet === 'formations' ? (
+        // Sur toute la largeur, comme la maquette (page 36) : filtres, formations, « Pourquoi nous choisir ? ».
+        <FormationsAutoEcole a={a} />
       ) : onglet === 'planning' ? (
         // Le planning sur toute la largeur, comme la maquette (page 38) : filtres, sessions, prochaine rentrée.
         <PlanningAutoEcole a={a} />
@@ -103,7 +106,6 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
       ) : (
         <GrilleFiche aside={cotes}>
           {onglet === '' && <ApercuAutoEcole a={a} />}
-          {onglet === 'formations' && <FormationsAutoEcole a={a} />}
         </GrilleFiche>
       )}
     </>

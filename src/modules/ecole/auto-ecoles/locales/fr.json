@@ -123,10 +123,6 @@
       "reviews": "Avis ({{count}})"
     },
     "headers": {
-      "trainings": {
-        "title": "Formations & Permis",
-        "subtitle": "Toutes nos formations à la conduite et catégories de permis."
-      },
       "schedule": {
         "title": "Planning des formations",
         "subtitle": "Calendrier des prochaines sessions et horaires de cours."
@@ -163,11 +159,7 @@
       "video": "Vidéo de présentation de {{name}}"
     },
     "trainings": {
-      "type": "Type de formation",
-      "types": {
-        "initial": "Formation initiale",
-        "refresher": "Renforcement / Recyclage"
-      },
+      "filtrer": "Filtrer les formations",
       "title": "Nos formations et catégories de permis",
       "details": "Voir les détails",
       "count_one": "{{count}} formation",
@@ -211,7 +203,6 @@
       "sansAvis": "Pas encore d’avis",
       "logoAlt": "Logo de {{nom}}",
       "toutes": "Toutes",
-      "tous": "Tous",
       "appeler": "Appeler",
       "permisAria": "Voir le permis {{code}}",
       "whatsapp": "WhatsApp"

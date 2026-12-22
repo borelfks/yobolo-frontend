@@ -31,10 +31,6 @@ export const parDate = <S extends { debut: string }>(sessions: S[]) => [...sessi
 /** Les permis proposés par une auto-école, dans l'ordre A → E. */
 export const permisDe = (a: Pick<AutoEcole, 'permis'>) => ORDRE_PERMIS.filter((c) => a.permis.includes(c))
 
-/** Les types de formation (onglet Formations & Permis) ; chaque permis est une formation initiale. */
-export const TYPES_FORMATION = ['tous', 'initial', 'refresher'] as const
-export type TypeFormation = (typeof TYPES_FORMATION)[number]
-
 /** Les jours d'une session : la valeur des données (en français) et la clé de son libellé traduit. */
 export const JOURS_SESSION = [
   { valeur: 'Lun – Ven', cle: 'monFri' },
