@@ -11,7 +11,8 @@ import { lireDateFrancaise } from '@/shared/utils/dates'
 type T = TFunction<'driving-schools'>
 
 /** Les onglets de la fiche, dans l'ordre (le premier n'a pas de segment d'adresse). */
-export const ONGLETS_AUTO_ECOLE = ['', 'formations', 'tarifs', 'planning', 'galerie', 'avis'] as const
+/** Les onglets de la fiche d'une auto-école (plus de « Tarifs », retiré le 2026-12-22 : les prix sont dans « Formations & Permis » et la page de chaque permis). */
+export const ONGLETS_AUTO_ECOLE = ['', 'formations', 'planning', 'galerie', 'avis'] as const
 export type OngletAutoEcole = (typeof ONGLETS_AUTO_ECOLE)[number]
 
 /** Les onglets de la page d'un permis (le premier n'a pas de segment d'adresse). */

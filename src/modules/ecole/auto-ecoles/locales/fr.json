@@ -17,6 +17,7 @@
   },
   "permis": {
     "A": {
+      "filtre": "Moto",
       "name": "Motocyclette",
       "short": "Moto",
       "vehicle": "Moto",
@@ -24,18 +25,21 @@
       "sub": "Conduite d’une moto (≥ 125 cm³)"
     },
     "B": {
+      "filtre": "Véhicule léger",
       "name": "Véhicule léger",
       "vehicle": "Voiture",
       "duration": "≈ 2 à 3 mois",
       "sub": "Conduite d’un véhicule de tourisme"
     },
     "C": {
+      "filtre": "Poids lourd",
       "name": "Poids lourd",
       "vehicle": "Camion",
       "duration": "≈ 3 à 4 mois",
       "sub": "Conduite de camions et véhicules lourds"
     },
     "D": {
+      "filtre": "Transport en commun",
       "name": "Transport en commun",
       "short": "Transport commun",
       "vehicle": "Bus",
@@ -43,6 +47,7 @@
       "sub": "Conduite de bus, car ou minibus"
     },
     "E": {
+      "filtre": "Remorque",
       "name": "Remorque",
       "vehicle": "Remorque",
       "duration": "≈ 1 mois",
@@ -113,7 +118,6 @@
     "tabs": {
       "overview": "Aperçu",
       "trainings": "Formations & Permis",
-      "prices": "Tarifs",
       "schedule": "Planning",
       "gallery": "Galerie",
       "reviews": "Avis ({{count}})"
@@ -170,14 +174,17 @@
       "count_other": "{{count}} formations"
     },
     "prices": {
-      "title": "Nos tarifs de formation",
-      "fullTraining": "Formation complète",
-      "note": "Les tarifs peuvent varier selon la session. Consultez le <lien>planning</lien> pour les prochaines dates de formation.",
-      "includedTitle": "Ce que comprend le tarif",
       "surDemande": "Prix sur demande"
     },
     "schedule": {
       "title": "Prochaines sessions de formation",
+      "session": "Session",
+      "periodes": {
+        "prochaines": "Prochaines sessions",
+        "aVenir": "Sessions à venir"
+      },
+      "filtrer": "Filtrer le planning",
+      "reinitialiser": "Réinitialiser",
       "columns": {
         "training": "Formation / Permis",
         "start": "Date de début",

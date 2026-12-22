@@ -17,6 +17,7 @@
   },
   "permis": {
     "A": {
+      "filtre": "Motorbike",
       "name": "Motorcycle",
       "short": "Motorbike",
       "vehicle": "Motorbike",
@@ -24,18 +25,21 @@
       "sub": "Riding a motorbike (≥ 125 cc)"
     },
     "B": {
+      "filtre": "Light vehicle",
       "name": "Light vehicle",
       "vehicle": "Car",
       "duration": "≈ 2 to 3 months",
       "sub": "Driving a passenger car"
     },
     "C": {
+      "filtre": "Heavy vehicle",
       "name": "Heavy vehicle",
       "vehicle": "Lorry",
       "duration": "≈ 3 to 4 months",
       "sub": "Driving lorries and heavy vehicles"
     },
     "D": {
+      "filtre": "Public transport",
       "name": "Public transport",
       "short": "Public transport",
       "vehicle": "Bus",
@@ -43,6 +47,7 @@
       "sub": "Driving buses, coaches or minibuses"
     },
     "E": {
+      "filtre": "Trailer",
       "name": "Trailer",
       "vehicle": "Trailer",
       "duration": "≈ 1 month",
@@ -113,7 +118,6 @@
     "tabs": {
       "overview": "Overview",
       "trainings": "Programmes & Licences",
-      "prices": "Prices",
       "schedule": "Schedule",
       "gallery": "Gallery",
       "reviews": "Reviews ({{count}})"
@@ -170,10 +174,6 @@
       "count_other": "{{count}} programmes"
     },
     "prices": {
-      "title": "Our programme prices",
-      "fullTraining": "Full programme",
-      "note": "Prices may vary by session. Check the <lien>schedule</lien> for upcoming programme dates.",
-      "includedTitle": "What the price includes",
       "surDemande": "Price on request"
     },
     "schedule": {
@@ -185,6 +185,13 @@
         "duration": "Duration",
         "places": "Places"
       },
+      "session": "Session",
+      "periodes": {
+        "prochaines": "Upcoming sessions",
+        "aVenir": "Later sessions"
+      },
+      "filtrer": "Filter the schedule",
+      "reinitialiser": "Reset",
       "nextIntake": "Next intake",
       "debut": "Starts: {{date}} · {{duree}}"
     },

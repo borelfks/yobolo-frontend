@@ -12,7 +12,7 @@
 ## Périmètre
 - **Réalisé : l'univers École** (décision du 2026-11-17), voir [ecole-et-espace-pro.md](ecole-et-espace-pro.md).
   - **IPES, CFP, Centres linguistiques, Autres** : même gabarit (page École, liste avec filtres, fiche en 5 onglets, formation ; un centre linguistique publie des **cours de langue**, 2026-12-05). Le type vient de l'adresse (`/ecoles/ipes|cfp|centres-linguistiques|autres`) et de `modules/ecole/etablissements/schoolTypes.ts` (chiffres dans la table `typesEcole`).
-  - **Auto-écoles** : liste (même gabarit, filtres Permis, Région, Ville, Quartier et « Affiner la recherche » (permis à cocher)), fiche en 6 onglets, page d'un permis en 5 onglets.
+  - **Auto-écoles** : liste (même gabarit, filtres Permis, Région, Ville, Quartier et « Affiner la recherche » (permis à cocher)), fiche en 5 onglets, page d'un permis en 5 onglets.
   - **Espace professionnel** : **un seul**, partagé par les IPES, CFP, Autres **et auto-écoles** (`/pro/ecole`, menu adapté au type). Le compte choisit l'établissement (`useMonEcole`).
 - **Masqué** (décision du 2026-11-25, code gardé sans adresse, à refaire d'après le canevas s'il revient) : préinscription à une formation, inscription en auto-école et sa modification, Mon espace et ses dossiers.
 - **Réalisé : l'univers Emploi** (2026-12-02 au 2026-12-04), voir [emploi.md](emploi.md) : espace **entreprise** (validée par l'admin, offres, candidatures, talents, statistiques, paramètres), **personne** (offres, Postuler, profil professionnel validé par l'admin, Mes candidatures), **école** (lit les offres, sans postuler) ; trois types d'offre (Emploi, Stage, Contrat d’apprentissage) et la page publique d'une entreprise (2026-12-15).

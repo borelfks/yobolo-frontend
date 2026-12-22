@@ -16,7 +16,7 @@ src/
 │   └── styles/           globals.css (police, base), theme.css (jetons)
 ├── modules/            un dossier par univers, découpé en parties
 │   ├── ecole/            etablissements/ (page École, listes IPES · CFP · Autres, fiche, formation ; préinscription masquée)
-│   │                     auto-ecoles/ (liste, fiche en 6 onglets, permis ; inscription masquée) · avis/ (blocs d'avis, « Donner mon avis ») · espace-pro/
+│   │                     auto-ecoles/ (liste, fiche en 5 onglets, permis ; inscription masquée) · avis/ (blocs d'avis, « Donner mon avis ») · espace-pro/
 │   ├── compte/           auth/ (connexion, inscription, mot de passe oublié, session) · mon-espace/ (profil, paramètres, notifications ; Mon espace masqué) · favoris/
 │   ├── communaute/       accueil/ (accueil connecté, publications)
 │   ├── landing/          accueil des visiteurs, page « bientôt disponible »

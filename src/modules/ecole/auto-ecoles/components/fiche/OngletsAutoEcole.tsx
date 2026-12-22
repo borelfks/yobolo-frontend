@@ -1,5 +1,5 @@
 import { createElement, useState } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import { useMedias, usePermisCatalogue, useSessions } from '@/data/hooks'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -9,24 +9,22 @@ import type { AutoEcole, PermisCode } from '@/shared/types'
 import { fcfa } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 import { Carte, RangeePuces, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
-import { ListeCoches, PourquoiNousChoisir } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
+import { PourquoiNousChoisir } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { ICONES_PERMIS } from '@/modules/ecole/auto-ecoles/autoEcolePermis'
-import { BadgeCheck, CalendarDays, CarFront, Check, Clock, Info, ListChecks, MapPin } from 'lucide-react'
+import { BadgeCheck, CalendarDays, CarFront, Check, Clock, Funnel, Hourglass, Info, ListChecks, MapPin, RotateCcw } from 'lucide-react'
+import { CaseFiltre } from '@/modules/ecole/etablissements/components/liste/Vues'
 import { parDate, permisDe, prixDe, sessionDays, sessionDuration, sessionHours, TYPES_FORMATION, type TypeFormation } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 import { GalerieEtablissement, LigneInfo } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
-import { demoDate } from '@/shared/utils/dates'
+import { demoDate, lireDateFrancaise } from '@/shared/utils/dates'
+import { differenceInCalendarDays, startOfDay } from 'date-fns'
+
+/** Les sessions du planning : celles des 30 prochains jours, puis les autres. */
+const PERIODES_SESSION = ['prochaines', 'aVenir'] as const
+type PeriodeSession = (typeof PERIODES_SESSION)[number]
+const JOURS_PROCHAINES = 30
 
 /** Une puce « Catégorie de permis » : toutes, ou un permis. */
 type ChoixPermis = 'tous' | PermisCode
-
-/** Le code d'un permis dans une pastille bleu pâle (« A »). */
-function CodePermis({ code, rond }: { code: PermisCode; rond?: boolean }) {
-  return (
-    <span aria-hidden className={rond ? 'grid size-6 flex-none place-items-center rounded-full bg-card text-meta font-extrabold text-primary-strong' : 'grid size-[30px] flex-none place-items-center rounded-md bg-primary-tint text-meta font-extrabold text-primary-strong'}>
-      {code}
-    </span>
-  )
-}
 
 /** Les puces « Catégorie de permis » : Toutes, Permis A, Permis B… */
 function PucesPermis({ codes, valeur, onChange }: { codes: PermisCode[]; valeur: ChoixPermis; onChange: (v: ChoixPermis) => void }) {
@@ -176,106 +174,184 @@ export function FormationsAutoEcole({ a }: { a: AutoEcole }) {
   )
 }
 
-/* --- 3. Tarifs -------------------------------------------------------------- */
+/* --- 3. Planning ------------------------------------------------------------ */
 
-/** Onglet « Tarifs » : son prix pour chaque permis (formation complète), puis ce que comprend son tarif. */
-export function TarifsAutoEcole({ a }: { a: AutoEcole }) {
-  const { t } = useTranslation('driving-schools')
-  const codes = permisDe(a)
-  return (
-    <Carte>
-      <TitreCarte>{t('profile.prices.title')}</TitreCarte>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {codes.map((c) => (
-          <div key={c} className="flex min-w-0 flex-col gap-1 rounded-md border border-border p-3.5">
-            <CodePermis code={c} />
-            <b className="mt-1 text-ui leading-snug text-foreground">{t('common.licenceTitle', { code: c, name: t(`permis.${c}.name`) })}</b>
-            <span className="text-meta text-muted-foreground">{t('profile.prices.fullTraining')}</span>
-            <b className="mt-0.5 text-xl font-extrabold text-primary">{prixDe(a, c) ? fcfa(prixDe(a, c)!) : t('profile.prices.surDemande')}</b>
-          </div>
-        ))}
-      </div>
-      <p className="text-meta text-muted-foreground">
-        <Trans t={t} i18nKey="profile.prices.note" components={{ lien: <Lien to={ROUTES.drivingSchool(a.id, 'planning')} className="font-bold text-primary no-underline hover:underline" /> }} />
-      </p>
-      {a.inclus.length > 0 && (
-        <>
-          <TitreCarte niveau={3}>{t('profile.prices.includedTitle')}</TitreCarte>
-          <ListeCoches elements={a.inclus} className="flex flex-col gap-2" />
-        </>
-      )}
-    </Carte>
-  )
-}
-
-/* --- 4. Planning ------------------------------------------------------------ */
-
-/** Onglet « Planning » : puces Catégorie, ses prochaines sessions (tableau ; cartes sur téléphone), la plus proche. */
+/**
+ * Onglet « Planning » (maquette, page 38) : à gauche « Filtrer le planning »
+ * (les permis à cocher, plusieurs possibles, chacun avec son icône ;
+ * « Réinitialiser ») ; à droite les prochaines sessions : le permis avec sa
+ * photo, la date de début, les horaires, la durée et les places, chacun avec
+ * son icône. Sur téléphone, les puces « Catégorie de permis » et une carte par
+ * session ; à droite « Prochaine rentrée » (`ProchaineRentree`). Sur toute la
+ * largeur de la fiche, sans la colonne de contact.
+ */
 export function PlanningAutoEcole({ a }: { a: AutoEcole }) {
   const { t } = useTranslation('driving-schools')
+  const catalogue = usePermisCatalogue()
   const codes = permisDe(a)
   const sessions = parDate(useSessions(a.id).filter((s) => a.permis.includes(s.permis)))
-  const [categorie, setCategorie] = useState<ChoixPermis>('tous')
-  const liste = sessions.filter((s) => categorie === 'tous' || s.permis === categorie)
-  const prochaine = sessions[0]
-  const nom = (c: PermisCode) => t('common.licenceTitle', { code: c, name: t(`permis.${c}.name`) })
-  const horaires = (h: string[]) => `${sessionDays(t, h[0] ?? '')} · ${sessionHours(t, h[1] ?? '')}`
+  const [coches, setCoches] = useState<PermisCode[]>([])
+  const [periodes, setPeriodes] = useState<PeriodeSession[]>([])
+  // « Prochaines sessions » : celles qui commencent dans les 30 jours ; « Sessions à venir » : plus tard.
+  const [aujourdhui] = useState(() => startOfDay(new Date()))
+  const periodeDe = (debut: string): PeriodeSession => (differenceInCalendarDays(lireDateFrancaise(debut) ?? aujourdhui, aujourdhui) <= JOURS_PROCHAINES ? 'prochaines' : 'aVenir')
+  const passePermis = (s: (typeof sessions)[number]) => coches.length === 0 || coches.includes(s.permis)
+  const passePeriode = (s: (typeof sessions)[number]) => periodes.length === 0 || periodes.includes(periodeDe(s.debut))
+  const liste = sessions.filter((s) => passePermis(s) && passePeriode(s))
+  // Le nombre de sessions de chaque choix, avec l'autre filtre appliqué.
+  const nombre = (c: PermisCode) => sessions.filter((s) => s.permis === c && passePeriode(s)).length
+  const nombrePeriode = (p: PeriodeSession) => sessions.filter((s) => periodeDe(s.debut) === p && passePermis(s)).length
+  const reinitialiser = () => {
+    setCoches([])
+    setPeriodes([])
+  }
+  const horaires = (h: string[]) => [sessionDays(t, h[0] ?? ''), sessionHours(t, h[1] ?? '')]
+  const photo = (c: PermisCode) => catalogue[c]?.image
   return (
-    <Carte>
-      <TitreCarte>{t('profile.headers.schedule.title')}</TitreCarte>
-      <p className="text-sm text-muted-foreground">{t('profile.headers.schedule.subtitle')}</p>
-      <PucesPermis codes={codes} valeur={categorie} onChange={setCategorie} />
-      <TitreCarte niveau={3} className="mt-1">
-        {t('profile.schedule.title')}
-      </TitreCarte>
-      {liste.length === 0 ? (
-        <p className="py-4 text-center text-sm text-muted-foreground">{t('profile.filters.aucuneSession')}</p>
-      ) : (
-        <>
-          <Table className="max-sm:hidden">
-            <TableHeader>
-              <TableRow>
-                <TableHead>{t('profile.schedule.columns.training')}</TableHead>
-                <TableHead>{t('profile.schedule.columns.start')}</TableHead>
-                <TableHead>{t('profile.schedule.columns.hours')}</TableHead>
-                <TableHead>{t('profile.schedule.columns.duration')}</TableHead>
-                <TableHead>{t('profile.schedule.columns.places')}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {liste.map((s) => (
-                <TableRow key={s.id}>
-                  <TableCell className="font-bold">{nom(s.permis)}</TableCell>
-                  <TableCell>{demoDate(s.debut)}</TableCell>
-                  <TableCell>{horaires(s.horaires)}</TableCell>
-                  <TableCell>{sessionDuration(t, s.duree)}</TableCell>
-                  <TableCell>
-                    <Badge variant="green">{t('common.places', { count: s.places })}</Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <ul className="flex flex-col sm:hidden">
-            {liste.map((s) => (
-              <li key={s.id} className="flex flex-col gap-1 border-t border-border py-3 text-sm">
-                <b className="text-foreground">{nom(s.permis)}</b>
-                <span className="text-muted-foreground">{t('profile.schedule.debut', { date: demoDate(s.debut), duree: sessionDuration(t, s.duree) })}</span>
-                <span className="text-muted-foreground">{horaires(s.horaires)}</span>
-                <Badge variant="green" className="self-start">
-                  {t('common.places', { count: s.places })}
-                </Badge>
+    <div className="flex min-w-0 flex-col gap-2 lg:grid lg:grid-cols-[220px_minmax(0,1fr)_210px] lg:items-start lg:gap-4">
+      {/* Les filtres, comme « Affiner la recherche » de la liste des auto-écoles. */}
+      <aside aria-label={t('profile.schedule.filtrer')} className="hidden flex-col gap-3 rounded-lg border border-border bg-card p-3 lg:flex">
+        <h2 className="flex items-center gap-2 border-b border-border px-1.5 pb-3 text-ui font-extrabold text-foreground">
+          <Funnel className="size-5 text-primary" aria-hidden />
+          {t('profile.schedule.filtrer')}
+        </h2>
+        <section className="flex flex-col gap-1">
+          <h3 className="px-1.5 pb-1 text-sm font-extrabold text-foreground">{t('profile.filters.category')}</h3>
+          <ul className="flex flex-col gap-0.5">
+            {codes.map((c) => (
+              <li key={c}>
+                <CaseFiltre coche={coches.includes(c)} libelle={t('common.licenceTitle', { code: c, name: t(`permis.${c}.filtre`) })} nombre={nombre(c)} icone={ICONES_PERMIS[c]} pastille="text-muted-foreground" onChange={(oui) => setCoches((x) => (oui ? [...x, c] : x.filter((v) => v !== c)))} />
               </li>
             ))}
           </ul>
-        </>
-      )}
-      {prochaine && (
-        <p className="flex items-center justify-between gap-3 rounded-md bg-primary-wash px-3.5 py-3 text-sm text-foreground">
-          {t('profile.schedule.nextIntake')}
-          <b className="text-primary">{demoDate(prochaine.debut)}</b>
-        </p>
-      )}
+        </section>
+        <section className="flex flex-col gap-1 border-t border-border pt-3">
+          <h3 className="px-1.5 pb-1 text-sm font-extrabold text-foreground">{t('profile.schedule.session')}</h3>
+          <ul className="flex flex-col gap-0.5">
+            {PERIODES_SESSION.map((p) => (
+              <li key={p}>
+                <CaseFiltre coche={periodes.includes(p)} libelle={t(`profile.schedule.periodes.${p}`)} nombre={nombrePeriode(p)} onChange={(oui) => setPeriodes((x) => (oui ? [...x, p] : x.filter((v) => v !== p)))} />
+              </li>
+            ))}
+          </ul>
+        </section>
+        <Button variant="secondary" className="w-full" onClick={reinitialiser}>
+          <RotateCcw aria-hidden />
+          {t('profile.schedule.reinitialiser')}
+        </Button>
+      </aside>
+      <Carte className="min-w-0 gap-3">
+        <TitreCarte className="flex items-center gap-2">
+          <CalendarDays className="size-5 shrink-0 text-primary" aria-hidden />
+          {t('profile.schedule.title')}
+        </TitreCarte>
+        <div className="lg:hidden">
+          <PucesPermis codes={codes} valeur={coches.length === 1 ? coches[0]! : 'tous'} onChange={(v) => setCoches(v === 'tous' ? [] : [v])} />
+        </div>
+        {liste.length === 0 ? (
+          <p className="py-4 text-center text-sm text-muted-foreground">{t('profile.filters.aucuneSession')}</p>
+        ) : (
+          <>
+            <Table className="max-sm:hidden [&_td]:px-2 [&_th]:px-2">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('profile.schedule.columns.training')}</TableHead>
+                  <TableHead>{t('profile.schedule.columns.start')}</TableHead>
+                  <TableHead>{t('profile.schedule.columns.hours')}</TableHead>
+                  <TableHead>{t('profile.schedule.columns.duration')}</TableHead>
+                  <TableHead>{t('profile.schedule.columns.places')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {liste.map((s) => {
+                  const [jours, heures] = horaires(s.horaires)
+                  return (
+                    <TableRow key={s.id}>
+                      <TableCell>
+                        <span className="flex items-center gap-3">
+                          {photo(s.permis) && <img src={photo(s.permis)} alt="" className="h-10 w-14 shrink-0 rounded-md bg-muted object-cover" />}
+                          <span className="flex min-w-0 flex-col leading-tight">
+                            <b className="text-foreground">{t('common.licence', { code: s.permis })}</b>
+                            <span className="text-meta text-muted-foreground">{t(`permis.${s.permis}.name`)}</span>
+                          </span>
+                        </span>
+                      </TableCell>
+                      <TableCell>
+                        <span className="flex items-center gap-2">
+                          <CalendarDays className="size-4 shrink-0 text-primary" aria-hidden />
+                          {demoDate(s.debut)}
+                        </span>
+                      </TableCell>
+                      <TableCell>
+                        <span className="flex items-center gap-2">
+                          <Clock className="size-4 shrink-0 text-primary" aria-hidden />
+                          <span className="flex flex-col leading-tight whitespace-nowrap">
+                            <span>{jours}</span>
+                            <span>{heures}</span>
+                          </span>
+                        </span>
+                      </TableCell>
+                      <TableCell>
+                        <span className="flex items-center gap-2 whitespace-nowrap">
+                          <Hourglass className="size-4 shrink-0 text-primary" aria-hidden />
+                          {sessionDuration(t, s.duree)}
+                        </span>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="green">{t('common.places', { count: s.places })}</Badge>
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+            <ul className="flex flex-col sm:hidden">
+              {liste.map((s) => {
+                const [jours, heures] = horaires(s.horaires)
+                return (
+                  <li key={s.id} className="flex items-center gap-3 border-t border-border py-3 text-sm">
+                    {photo(s.permis) && <img src={photo(s.permis)} alt="" className="h-14 w-20 shrink-0 rounded-md bg-muted object-cover" />}
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <b className="text-foreground">{t('common.licenceTitle', { code: s.permis, name: t(`permis.${s.permis}.name`) })}</b>
+                      <span className="text-muted-foreground">{t('profile.schedule.debut', { date: demoDate(s.debut), duree: sessionDuration(t, s.duree) })}</span>
+                      <span className="text-muted-foreground">{`${jours} · ${heures}`}</span>
+                      <Badge variant="green" className="self-start">
+                        {t('common.places', { count: s.places })}
+                      </Badge>
+                    </span>
+                  </li>
+                )
+              })}
+            </ul>
+          </>
+        )}
+      </Carte>
+      <ProchaineRentree a={a} />
+    </div>
+  )
+}
+
+/** « Prochaine rentrée » (maquette, page 38) : la date de la prochaine session en grand, son permis et ses horaires ; rien s'il n'y en a pas. */
+function ProchaineRentree({ a }: { a: AutoEcole }) {
+  const { t } = useTranslation('driving-schools')
+  const prochaine = parDate(useSessions(a.id).filter((s) => a.permis.includes(s.permis)))[0]
+  if (!prochaine) return null
+  const Icone = ICONES_PERMIS[prochaine.permis]
+  return (
+    <Carte className="min-w-0 gap-3 p-4">
+      <TitreCarte className="flex items-center gap-2 text-base">
+        <CalendarDays className="size-5 shrink-0 text-primary" aria-hidden />
+        {t('profile.schedule.nextIntake')}
+      </TitreCarte>
+      <p className="rounded-md bg-success-wash px-3 py-3 text-center text-titre-sm font-extrabold text-foreground">{demoDate(prochaine.debut)}</p>
+      <p className="flex items-center gap-2.5 text-sm text-foreground-soft">
+        <Icone className="size-[18px] shrink-0 text-primary" aria-hidden />
+        {t('common.licenceTitle', { code: prochaine.permis, name: t(`permis.${prochaine.permis}.name`) })}
+      </p>
+      <p className="flex items-center gap-2.5 text-sm text-foreground-soft">
+        <Clock className="size-[18px] shrink-0 text-primary" aria-hidden />
+        {`${sessionDays(t, prochaine.horaires[0] ?? '')} : ${sessionHours(t, prochaine.horaires[1] ?? '')}`}
+      </p>
     </Carte>
   )
 }

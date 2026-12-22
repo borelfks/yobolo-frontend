@@ -1,6 +1,6 @@
 import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { CalendarDays, CarFront, Coins, Image as ImageIcon, LayoutList, MapPin, Star } from 'lucide-react'
+import { CalendarDays, CarFront, Image as ImageIcon, LayoutList, MapPin, Star } from 'lucide-react'
 import { useAutoEcoles } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
@@ -14,7 +14,7 @@ import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilit
 import { ContactAutoEcole, PourquoiNousChoisir } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { AvisAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/AvisAutoEcole'
 import { GalerieOnglet } from '@/modules/ecole/etablissements/components/fiche/GalerieOnglet'
-import { ApercuAutoEcole, FormationsAutoEcole, PlanningAutoEcole, TarifsAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/OngletsAutoEcole'
+import { ApercuAutoEcole, FormationsAutoEcole, PlanningAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/OngletsAutoEcole'
 import { ONGLETS_AUTO_ECOLE, type OngletAutoEcole } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 
 /**
@@ -22,8 +22,8 @@ import { ONGLETS_AUTO_ECOLE, type OngletAutoEcole } from '@/modules/ecole/auto-e
  * fiches d'école en bande bleu nuit (sa couverture et son logo, le nom, la
  * note et le lieu, la même couverture à droite ; sans boutons :
  * favori et partage sont dans « Contact & accès »), 6 onglets avec leur icône
- * dans l'adresse (Aperçu, Formations & Permis, Tarifs, Planning, Galerie,
- * Avis), « Contact & accès » et « Pourquoi nous choisir ? » à droite.
+ * dans l'adresse (Aperçu, Formations & Permis, Planning, Galerie, Avis ;
+ * plus de « Tarifs », retiré le 2026-12-22), « Contact & accès » et « Pourquoi nous choisir ? » à droite.
  */
 export function AutoEcoleProfil() {
   const { id = '', tab = '' } = useParams({ strict: false })
@@ -78,7 +78,6 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
         onglets={[
           { to: base, label: t('profile.tabs.overview'), fin: true, icone: LayoutList },
           { to: lien('formations'), label: t('profile.tabs.trainings'), icone: CarFront },
-          { to: lien('tarifs'), label: t('profile.tabs.prices'), icone: Coins },
           { to: lien('planning'), label: t('profile.tabs.schedule'), icone: CalendarDays },
           { to: lien('galerie'), label: t('profile.tabs.gallery'), icone: ImageIcon },
           ...(visible.avis ? [{ to: lien('avis'), label: t('profile.tabs.reviews', { count: a.avis }), icone: Star }] : []),
@@ -95,6 +94,9 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
           // Les cartes de contact sont masquées dans la Galerie pour le moment (demande du 2026-12-21) :
           // cotes={cotes}
         />
+      ) : onglet === 'planning' ? (
+        // Le planning sur toute la largeur, comme la maquette (page 38) : filtres, sessions, prochaine rentrée.
+        <PlanningAutoEcole a={a} />
       ) : onglet === 'avis' ? (
         // Les avis sur toute la largeur, comme la fiche d'un établissement (sans la colonne de contact, 2026-12-21).
         <AvisAutoEcole a={a} />
@@ -102,8 +104,6 @@ function FicheAutoEcole({ id, tab }: { id: string; tab: string }) {
         <GrilleFiche aside={cotes}>
           {onglet === '' && <ApercuAutoEcole a={a} />}
           {onglet === 'formations' && <FormationsAutoEcole a={a} />}
-          {onglet === 'tarifs' && <TarifsAutoEcole a={a} />}
-          {onglet === 'planning' && <PlanningAutoEcole a={a} />}
         </GrilleFiche>
       )}
     </>
