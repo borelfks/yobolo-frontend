@@ -124,12 +124,12 @@ function pageSuivante(piste: HTMLElement) {
   piste.scrollTo({ left: auBout ? 0 : piste.scrollLeft + visibles * pas, behavior: 'smooth' })
 }
 
-/** Toutes les 2 secondes, les écoles visibles laissent la place aux suivantes. */
-const INTERVALLE = 2000
+/** Toutes les 4 secondes, les écoles visibles laissent la place aux suivantes. */
+const INTERVALLE = 4000
 
 /**
  * La première rangée de la page École (demande du client, 2026-12-19) : une
- * école de chaque type, qui défile seule : toutes les 2 secondes, les 4 cartes
+ * école de chaque type, qui défile seule : toutes les 4 secondes, les 4 cartes
  * visibles partent ensemble (2 sur tablette, une sur téléphone) et les
  * suivantes arrivent ; pas de flèches (demande du 2026-12-19).
  * S'arrête au survol, au focus et au toucher ; ne défile pas seule si
