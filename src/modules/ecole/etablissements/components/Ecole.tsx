@@ -4,6 +4,7 @@ import { Building2, Car, GraduationCap, Languages, LayoutGrid, MapPin, Search, U
 import { EmptyState } from '@/shared/blocs/Etats'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
+import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
 import { CartesLiens, type CarteLien } from '@/modules/ecole/etablissements/components/liste/CartesLiens'
 import { ChampFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
@@ -111,44 +112,60 @@ export function RechercheEcole({ choix, lieux, nombres, onChange }: { choix: Cho
   )
 }
 
+/** Chaque carte reste 10 secondes à sa place, puis s'efface et une autre école apparaît. */
+const DUREE_CARTE = 10000
+/** Le temps que met une carte à s'effacer. */
+const SORTIE = 400
 /**
- * Fait partir toutes les écoles visibles d'un coup (4 sur ordinateur, 2 sur
- * tablette, une sur téléphone) pour laisser venir les suivantes ; au bout, on
- * repart du début.
+ * Les places changent l'une après l'autre, jamais ensemble (une toutes les
+ * 2,5 s sur ordinateur), en quinconce : sur tablette, les deux places visibles
+ * changent à 5 s d’écart ; sur téléphone, la seule visible toutes les 10 s.
  */
-function pageSuivante(piste: HTMLElement) {
-  const [a, b] = Array.from(piste.children) as HTMLElement[]
-  const pas = a && b ? b.offsetLeft - a.offsetLeft : piste.clientWidth
-  const visibles = Math.max(1, Math.round(piste.clientWidth / pas))
-  const auBout = piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 4
-  piste.scrollTo({ left: auBout ? 0 : piste.scrollLeft + visibles * pas, behavior: 'smooth' })
-}
-
-/** Toutes les 4 secondes, les écoles visibles laissent la place aux suivantes. */
-const INTERVALLE = 4000
+const ORDRE = [0, 2, 1, 3]
+const PLACES = ORDRE.length
 
 /**
- * La première rangée de la page École (demande du client, 2026-12-19) : une
- * école de chaque type, qui défile seule : toutes les 4 secondes, les 4 cartes
- * visibles partent ensemble (2 sur tablette, une sur téléphone) et les
- * suivantes arrivent ; pas de flèches (demande du 2026-12-19).
- * S'arrête au survol, au focus et au toucher ; ne défile pas seule si
- * « réduire les animations » est demandé.
+ * La première rangée de la page École (demande du client, 2026-12-19 ; changée
+ * le 2026-12-22) : 4 places (2 sur tablette, une sur téléphone) qui montrent les
+ * meilleures écoles de chaque type. Rien ne défile : chaque carte reste 10 s,
+ * s'efface et une autre école apparaît à sa place ; les places changent chacune
+ * à son tour, jamais en même temps. Pas de flèches.
+ * S'arrête au survol, au focus et au toucher ; rien ne change si « réduire les
+ * animations » est demandé.
  */
 export function CarrouselEcoles({ ecoles }: { ecoles: EcoleResumee[] }) {
   const { t } = useTranslation('schools')
-  const piste = useRef<HTMLDivElement>(null)
+  const [places, setPlaces] = useState(() => Array.from({ length: Math.min(PLACES, ecoles.length) }, (_, i) => i))
+  const [sortante, setSortante] = useState<number | null>(null)
   const [survol, setSurvol] = useState(false)
   const [reduit] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const etat = useRef({ places, suivante: places.length, tour: 0 })
   const reprise = useRef<number | undefined>(undefined)
+  const remplacement = useRef<number | undefined>(undefined)
   const enPause = survol || reduit
 
   useEffect(() => {
-    if (enPause || ecoles.length < 2) return
+    if (enPause || ecoles.length <= PLACES) return
     const id = window.setInterval(() => {
-      if (!document.hidden && piste.current) pageSuivante(piste.current)
-    }, INTERVALLE)
-    return () => window.clearInterval(id)
+      if (document.hidden) return
+      const e = etat.current
+      const place = ORDRE[e.tour++ % PLACES]
+      setSortante(place)
+      remplacement.current = window.setTimeout(() => {
+        // L'école suivante qui n'est pas déjà montrée par une autre place.
+        let n = e.suivante % ecoles.length
+        while (e.places.includes(n)) n = (n + 1) % ecoles.length
+        e.places = e.places.map((p, i) => (i === place ? n : p))
+        e.suivante = n + 1
+        setPlaces(e.places)
+        setSortante(null)
+      }, SORTIE)
+    }, DUREE_CARTE / PLACES)
+    return () => {
+      window.clearInterval(id)
+      window.clearTimeout(remplacement.current)
+      setSortante(null)
+    }
   }, [enPause, ecoles.length])
   useEffect(() => () => window.clearTimeout(reprise.current), [])
 
@@ -156,7 +173,7 @@ export function CarrouselEcoles({ ecoles }: { ecoles: EcoleResumee[] }) {
     <section
       aria-roledescription={t('ecole.carrouselRole')}
       aria-label={t('ecole.carrousel')}
-      className="relative"
+      className="grid gap-3 px-3 sm:grid-cols-2 sm:px-0 lg:grid-cols-4"
       onMouseEnter={() => setSurvol(true)}
       onMouseLeave={() => setSurvol(false)}
       onFocus={() => setSurvol(true)}
@@ -166,16 +183,25 @@ export function CarrouselEcoles({ ecoles }: { ecoles: EcoleResumee[] }) {
         setSurvol(true)
       }}
       onTouchEnd={() => {
-        reprise.current = window.setTimeout(() => setSurvol(false), INTERVALLE * 2)
+        reprise.current = window.setTimeout(() => setSurvol(false), DUREE_CARTE)
       }}
     >
-      <div ref={piste} className="flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:scroll-px-0 sm:px-0">
-        {ecoles.map((e, i) => (
-          <div key={`${e.genre}-${e.id}`} role="group" aria-roledescription={t('ecole.diapositive')} aria-label={t('ecole.position', { n: i + 1, total: ecoles.length })} className="flex w-[86%] flex-none snap-start *:flex-1 sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-2.25rem)/4)]">
-            <VignetteEcole ecole={e} />
+      {places.map((n, place) => {
+        const e = ecoles[n % ecoles.length]
+        return (
+          <div
+            key={place}
+            role="group"
+            aria-roledescription={t('ecole.diapositive')}
+            aria-label={t('ecole.position', { n: (n % ecoles.length) + 1, total: ecoles.length })}
+            className={cn('flex transition-[opacity,scale] duration-400 *:flex-1 motion-reduce:transition-none', place === 1 && 'max-sm:hidden', place > 1 && 'max-lg:hidden', sortante === place && 'scale-95 opacity-0')}
+          >
+            <div key={`${e.genre}-${e.id}`} className="flex *:flex-1 animate-in duration-400 fade-in zoom-in-95 motion-reduce:animate-none">
+              <VignetteEcole ecole={e} />
+            </div>
           </div>
-        ))}
-      </div>
+        )
+      })}
     </section>
   )
 }
