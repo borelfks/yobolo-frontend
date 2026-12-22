@@ -345,7 +345,9 @@
       "duree": "Average duration",
       "age": "Minimum age",
       "horaires": "Opening hours",
-      "lieu": "Training location"
+      "lieu": "Training location",
+      "contact": "Contact",
+      "whatsapp": "WhatsApp"
     },
     "ageMin": "From age {{age}}"
   },

@@ -1110,7 +1110,7 @@
       "prixAria": "Prix du {{nom}}, en FCFA",
       "prixExemple": "Ex. : 300000",
       "inclusTitre": "Ce que comprend le tarif",
-      "inclusAide": "Affiché dans l’onglet Tarifs de votre page.",
+      "inclusAide": "Affiché sur la page de chaque permis, dans « Tarif de la formation ».",
       "inclus": {
         "aria": "Élément {{n}}",
         "retirer": "Retirer l’élément {{n}}",

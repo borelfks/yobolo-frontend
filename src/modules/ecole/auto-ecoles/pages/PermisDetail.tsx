@@ -7,12 +7,11 @@ import type { PermisCode } from '@/shared/types'
 import { BookOpen, Building2, CalendarDays, ClipboardList, Clock, Coins, LayoutList, UserRound } from 'lucide-react'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
-import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
-import { BandeauApercu, EnteteBandeau, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { Ariane, BoutonFavori } from '@/modules/ecole/etablissements/components/Bases'
+import { BandeauApercu, BoutonPartager, EnteteBandeau, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { useVisibilite } from '@/modules/ecole/etablissements/hooks/useVisibilite'
-import { ContactAutoEcole } from '@/modules/ecole/auto-ecoles/components/fiche/AsideAutoEcole'
 import { ConditionsPermis, InfosPratiquesPermis, PlanningPermis, PresentationPermis, PrixPermis, ProgrammePermis, TarifPermis } from '@/modules/ecole/auto-ecoles/components/permis/BlocsPermis'
 import { ONGLETS_PERMIS, prixDe, type OngletPermis } from '@/modules/ecole/auto-ecoles/autoEcoleFiche'
 
@@ -23,7 +22,8 @@ import { ONGLETS_PERMIS, prixDe, type OngletPermis } from '@/modules/ecole/auto-
  * couverture de l'auto-école à droite ; sans boutons), 5 onglets avec leur
  * icône dans l'adresse (Aperçu, Programme, Conditions, Tarifs, Planning) ; à
  * droite le tarif (ce que comprend le tarif de l'auto-école), les
- * informations pratiques et le contact (favori du permis, Partager).
+ * informations pratiques (avec le téléphone et le WhatsApp de l'auto-école,
+ * comme la maquette), puis le favori et le partage du permis.
  */
 export function PermisDetail() {
   const { id = '', code = '', tab = '' } = useParams({ strict: false })
@@ -89,9 +89,14 @@ function FichePermis({ id, code, tab }: { id: string; code: string; tab: string 
         aside={
           <>
             <PrixPermis code={c} prix={prixDe(a, c)} inclus={a.inclus} />
-            <InfosPratiquesPermis code={c} a={a} ageMin={catalogue[c].ageMin} />
-            {/* Le favori et le partage sont ceux du permis. */}
-            <ContactAutoEcole a={a} visible={visible} apercu={apercu} favori={{ id: `${a.id}:${c}`, kind: 'permis', titre: `${nom} · ${a.nom}` }} />
+            <InfosPratiquesPermis code={c} a={a} ageMin={catalogue[c].ageMin} contacts={visible.contacts} />
+            {/* Le favori et le partage du permis, en bas de la colonne (demande du 2026-12-22 ; plus de « Contact & accès » sur cette page). */}
+            {!apercu && (
+              <div className="grid gap-2">
+                <BoutonFavori id={`${a.id}:${c}`} kind="permis" className="w-full" />
+                <BoutonPartager titre={`${nom} · ${a.nom}`} className="w-full" />
+              </div>
+            )}
           </>
         }
       >

@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { BookOpenText, CalendarDays, CarFront, ChevronRight, ClipboardCheck, Clock, FileText, GraduationCap, Hourglass, Info, MapPin, ShieldCheck, UserRound, Users } from 'lucide-react'
+import { BookOpenText, CalendarDays, CarFront, ChevronRight, ClipboardCheck, Clock, FileText, GraduationCap, Hourglass, Info, MapPin, Phone, ShieldCheck, UserRound, Users } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { AutoEcole } from '@/shared/types'
 import { LigneInfo } from '@/modules/ecole/etablissements/components/fiche/OngletsEtablissement'
+import { IconeWhatsApp } from '@/shared/blocs/LogoMarque'
+import { lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
 import { usePermisCatalogue, useSessions } from '@/data/hooks'
 import { Badge } from '@/shared/shadcn/badge'
 import type { PermisCode } from '@/shared/types'
@@ -151,14 +153,15 @@ export function PrixPermis({ code, prix, inclus }: { code: PermisCode; prix?: nu
   )
 }
 
-/** « Informations pratiques » (maquette) : durée moyenne, âge minimum, horaires et lieu de formation de l'auto-école. */
-export function InfosPratiquesPermis({ code, a, ageMin }: { code: PermisCode; a: AutoEcole; ageMin: number }) {
+/** « Informations pratiques » (maquette) : durée moyenne, âge minimum, horaires, lieu de formation, puis le téléphone et le WhatsApp de l'auto-école si elle les montre. */
+export function InfosPratiquesPermis({ code, a, ageMin, contacts }: { code: PermisCode; a: AutoEcole; ageMin: number; contacts: boolean }) {
   const { t } = useTranslation('driving-schools')
   const lignes: { cle: string; icone: typeof Clock; valeur: ReactNode }[] = [
     { cle: t('licence.pratique.duree'), icone: Hourglass, valeur: t(`permis.${code}.duration`) },
     { cle: t('licence.pratique.age'), icone: UserRound, valeur: t('licence.ageMin', { age: ageMin }) },
     ...(a.horaires ? [{ cle: t('licence.pratique.horaires'), icone: Clock, valeur: a.horaires }] : []),
     { cle: t('licence.pratique.lieu'), icone: MapPin, valeur: `${a.ville} – ${a.quartier}` },
+    ...(contacts ? [{ cle: t('licence.pratique.contact'), icone: Phone, valeur: <a href={lienTelephone(a.telephone)} className="text-foreground no-underline hover:text-primary hover:underline">{a.telephone}</a> }] : []),
   ]
   return (
     <Carte className="gap-0 p-4">
@@ -170,6 +173,17 @@ export function InfosPratiquesPermis({ code, a, ageMin }: { code: PermisCode; a:
         {lignes.map((l) => (
           <LigneInfo key={l.cle} icone={l.icone} cle={l.cle} valeur={l.valeur} />
         ))}
+        {contacts && a.whatsapp !== false && (
+          <LigneInfo
+            icone={IconeWhatsApp}
+            cle={t('licence.pratique.whatsapp')}
+            valeur={
+              <a href={lienWhatsApp(a.telephone)} target="_blank" rel="noreferrer" className="text-foreground no-underline hover:text-primary hover:underline">
+                {a.telephone}
+              </a>
+            }
+          />
+        )}
       </dl>
     </Carte>
   )

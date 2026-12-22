@@ -1110,7 +1110,7 @@
       "prixAria": "Price of {{nom}}, in FCFA",
       "prixExemple": "E.g. 300000",
       "inclusTitre": "What the price includes",
-      "inclusAide": "Shown in the Prices tab of your page.",
+      "inclusAide": "Shown on each licence page, under “Programme price”.",
       "inclus": {
         "aria": "Item {{n}}",
         "retirer": "Remove item {{n}}",

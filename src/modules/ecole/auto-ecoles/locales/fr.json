@@ -345,7 +345,9 @@
       "duree": "Durée moyenne",
       "age": "Âge minimum",
       "horaires": "Horaires",
-      "lieu": "Lieu de formation"
+      "lieu": "Lieu de formation",
+      "contact": "Contact",
+      "whatsapp": "WhatsApp"
     },
     "ageMin": "Dès {{age}} ans"
   },
