@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { Award, BadgeCheck, Briefcase, CalendarCheck, CircleCheck, GraduationCap, MessageSquareText, Scale, Trophy } from 'lucide-react'
+import { Award, BadgeCheck, Briefcase, CircleCheck, GraduationCap, MessageSquareText, Scale, Trophy } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
@@ -19,9 +19,9 @@ import { creneauxLibres, dateEtHeure } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import type { ServiceConsultant, TypeService } from '@/shared/types'
-import { MODES_INTERVENTION, TYPES_SERVICE, type AnneesExperience } from '@/shared/utils/consultation'
+import { MODES_INTERVENTION, TYPES_SERVICE } from '@/shared/utils/consultation'
 import { dateRelative, formaterDate, dateReponse } from '@/shared/utils/dates'
-import { fcfa, num } from '@/shared/utils/format'
+import { fcfa } from '@/shared/utils/format'
 
 /** Un mois des données (« 2016-01 ») écrit dans la langue choisie (« janv. 2016 »). */
 const mois = (m: string) => formaterDate(parseISO(`${m}-01`), 'moisAnnee')
@@ -376,15 +376,10 @@ function useDuConsultant(id: string) {
     .toSorted((a, b) => b.publieeLe.localeCompare(a.publieeLe))
 }
 
-/** La colonne de droite : le prix de départ, et « En bref » (expérience, ce qu'il propose, modes, langues, ville) ; les indicateurs sont dans l'en-tête (image du client). */
+/** La colonne de droite : le prix de départ, « Demander une consultation », « Comparer », et « En bref » (ce qu'il propose, ses modes ; l'expérience, les langues, la ville et la note sont dans l'en-tête ; plus de « Prochain créneau », retiré le 2026-12-23). */
 export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; apercu?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
   const { t: tc } = useTranslation()
-  const dispo = useCollection('disponibilitesConsultant').find((d) => d.id === c.id)
-  const rendezVous = useCollection('rendezVous').filter((r) => r.expertId === c.id)
-  const [maintenant] = useState(() => new Date())
-  // Le prochain créneau libre d'une heure (ses disponibilités, moins ses rendez-vous).
-  const prochain = creneauxLibres(dispo, rendezVous, 60, maintenant)[0]?.heures[0]
   const types = TYPES_SERVICE.filter((x) => c.services.some((s) => s.type === x))
   const modes = MODES_INTERVENTION.filter((m) => (c.modes ?? []).includes(m) || c.services.some((s) => s.modes.includes(m)))
   return (
@@ -395,12 +390,6 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
             <span className="flex flex-col gap-0.5">
               <span className="text-sm text-muted-foreground">{t('aPartirDe')}</span>
               <b className="text-xl font-extrabold text-foreground">{fcfa(c.prixMin)}</b>
-            </span>
-          )}
-          {prochain && (
-            <span className="flex items-center gap-2 text-sm font-semibold text-success">
-              <CalendarCheck className="size-4 shrink-0" aria-hidden />
-              {t('prochain', { quand: dateEtHeure(prochain.toISOString()) })}
             </span>
           )}
           {!apercu && (
@@ -421,12 +410,8 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
       )}
       <Carte className="gap-2 p-4">
         <TitreCarte className="text-base">{t('enBref')}</TitreCarte>
-        {c.experience && <Fait libelle={t('experience')} valeur={tc(`consultation.experiences.${c.experience as AnneesExperience}`)} />}
         {types.length > 0 && <Fait libelle={t('propose')} valeur={types.map((x) => tc(`consultation.typesServicePluriel.${x}`)).join(', ')} />}
         {modes.length > 0 && <Fait libelle={t('modes')} valeur={modes.map((m) => tc(`consultation.modesCourts.${m}`)).join(', ')} />}
-        {c.langues && c.langues.length > 0 && <Fait libelle={t('langues')} valeur={c.langues.join(', ')} />}
-        <Fait libelle={t('ville')} valeur={c.ville} />
-        {c.nbAvis > 0 && <Fait libelle={t('onglets.avis', { n: c.nbAvis })} valeur={`★ ${num(Math.round(c.note * 10) / 10)}`} />}
       </Carte>
     </>
   )

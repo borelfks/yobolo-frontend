@@ -116,8 +116,6 @@
     "experience": "Expérience",
     "propose": "Propose",
     "modes": "Mode d’intervention",
-    "langues": "Langues",
-    "ville": "Ville",
     "apropos": "À propos",
     "domaines": "Domaines d’expertise",
     "expertises": "Expertises vérifiées par YIBOLO",
@@ -143,7 +141,6 @@
     "nombreAvis_one": "{{count}} avis",
     "nombreAvis_other": "{{count}} avis",
     "reponse": "Réponse de {{nom}}",
-    "prochain": "Prochain créneau : {{quand}}",
     "demander": "Demander une consultation",
     "surMesure": {
       "titre": "Besoin d’une offre sur mesure ?",
