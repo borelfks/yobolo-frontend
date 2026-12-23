@@ -15,6 +15,7 @@ import { Textarea } from '@/shared/shadcn/textarea'
 import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import type { Actualite } from '@/shared/types'
 import { CATEGORIES_ACTUALITE, IMAGES_ACTUALITE, dateDuJour } from '@/modules/ecole/espace-pro/proData'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 
 type Categorie = keyof typeof CATEGORIES_ACTUALITE
 const CATEGORIES = Object.keys(CATEGORIES_ACTUALITE) as Categorie[]
@@ -91,7 +92,7 @@ export function FenetreActualite({ open, onClose, actu }: { open: boolean; onClo
           {image ? <img src={image.src} alt="" className="h-24 rounded-md object-cover" /> : <ImagePlus className="size-6 text-primary" aria-hidden />}
           <b className="text-sm text-foreground">{image ? image.nom : t('image')}</b>
           <span className="text-xs font-medium text-muted-foreground">{t('imageFormats')}</span>
-          <input type="file" accept="image/png,image/jpeg" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void choisirImage(f) }} />
+          <EntreeFichier accept="image/png,image/jpeg" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void choisirImage(f) }} />
         </label>
         <DialogFooter className="flex-row flex-wrap justify-end gap-2">
           <Button variant="outline" onClick={onClose}>

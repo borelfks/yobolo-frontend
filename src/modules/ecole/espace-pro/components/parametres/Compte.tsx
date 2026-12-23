@@ -14,6 +14,7 @@ import { CartePro, LigneReglage } from '@/shared/blocs/BlocsPro'
 import { sansIndicatif } from '@/modules/ecole/espace-pro/proData'
 import { aChange } from '@/shared/utils/modifications'
 import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -67,7 +68,7 @@ export function Compte() {
             <Button asChild variant="secondary" size="sm" className="h-[34px] cursor-pointer self-start px-3.5 focus-within:outline-2 focus-within:outline-ring">
               <label>
                 {t('changerPhoto')}
-                <input type="file" accept="image/png,image/jpeg" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void changerPhoto(f) }} />
+                <EntreeFichier accept="image/png,image/jpeg" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void changerPhoto(f) }} />
               </label>
             </Button>
             <span className="text-xs font-medium text-muted-foreground">{t('photoFormat')}</span>

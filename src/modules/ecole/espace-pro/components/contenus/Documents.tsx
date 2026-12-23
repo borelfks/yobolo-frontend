@@ -16,6 +16,7 @@ import type { DocumentPro } from '@/shared/types'
 import { CartePro, MenuPlus, VignetteFichier } from '@/shared/blocs/BlocsPro'
 import { dateDuJour, decoupeFichier } from '@/modules/ecole/espace-pro/proData'
 import { Pastille, type TonPastille } from '@/shared/blocs/Rangees'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 
 type CleType = 'brochure' | 'admission' | 'pieces' | 'rules' | 'calendar'
 
@@ -37,7 +38,7 @@ function BoutonImporter({ label, principal, pointille, onFichier }: { label: str
       <label>
         {pointille ? <Plus aria-hidden /> : <Upload aria-hidden />}
         {label}
-        <input type="file" accept={FORMATS} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
+        <EntreeFichier accept={FORMATS} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
       </label>
     </Button>
   )

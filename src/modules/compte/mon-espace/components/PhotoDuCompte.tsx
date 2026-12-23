@@ -10,6 +10,7 @@ import { Avatar as ShadAvatar, AvatarFallback, AvatarImage } from '@/shared/shad
 import { Button as ShadButton } from '@/shared/shadcn/button'
 import { cn } from '@/shared/utils/cn'
 import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 
 /**
  * La photo du compte, changée ou retirée sur-le-champ (enregistrée dans
@@ -48,9 +49,8 @@ export function PhotoDuCompte({ compte, size, variante }: { compte: Compte; size
   }
 
   const entree = (
-    <input
+    <EntreeFichier
       ref={champ}
-      type="file"
       accept="image/*"
       className="sr-only"
       tabIndex={-1}

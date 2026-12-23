@@ -16,6 +16,7 @@ import type { Administrateur } from '@/shared/types'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
 import { GrilleChamps, PiedParametres } from './Formulaire'
 import { imageParDefaut } from '@/shared/utils/photos'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 
 const schema = z.object({
   nom: z.string().trim().min(3, 'compte.erreurs.nom'),
@@ -92,7 +93,7 @@ export function OngletCompte({ moi }: { moi: Administrateur }) {
               {t('compte.changerPhoto')}
             </Button>
             <span className="text-xs font-medium text-muted-foreground">{t('compte.photoAide')}</span>
-            <input ref={fichier} type="file" accept="image/jpeg,image/png" className="hidden" aria-label={t('compte.changerPhoto')} onChange={(e) => {
+            <EntreeFichier ref={fichier} accept="image/jpeg,image/png" className="hidden" aria-label={t('compte.changerPhoto')} onChange={(e) => {
                 const champ = e.target
                 void choisirPhoto(champ.files?.[0]).finally(() => {
                   champ.value = ''

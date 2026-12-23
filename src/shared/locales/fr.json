@@ -1017,5 +1017,17 @@
     "heureDu": "Heure le {{jour}}",
     "heureAide": "Tapez l’heure que vous voulez (ex. 14:45).",
     "legendeJour": "Jours possibles"
+  },
+  "photo": {
+    "titre": "Ajouter une photo",
+    "prendre": "Prendre une photo",
+    "choisir": "Choisir une photo",
+    "choisirFichier": "Choisir un fichier",
+    "annuler": "Annuler",
+    "declencher": "Prendre la photo",
+    "reprendre": "Reprendre",
+    "utiliser": "Utiliser cette photo",
+    "apercu": "La photo prise",
+    "indisponible": "Aucune caméra n’est disponible (ou l’accès a été refusé). Choisissez plutôt une photo enregistrée."
   }
 }

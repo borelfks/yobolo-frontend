@@ -15,6 +15,7 @@ import type { Etablissement, MediaEtablissement } from '@/shared/types'
 import { BoutonFichier, CartePro, MenuPlus } from '@/shared/blocs/BlocsPro'
 import { Button } from '@/shared/shadcn/button'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 
 type Filtre = 'toutes' | 'photos' | 'videos'
 
@@ -132,7 +133,7 @@ export function Medias({ ecole }: { ecole: Etablissement }) {
           <b className="text-ui text-foreground">{t('ajouter')}</b>
           <span className="text-xs font-medium text-muted-foreground">{t('deposer')}</span>
           <span className="text-xs font-medium text-muted-foreground">{t('formats')}</span>
-          <input type="file" accept="image/png,image/jpeg,video/mp4" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void choisirFichier(f) }} />
+          <EntreeFichier accept="image/png,image/jpeg,video/mp4" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void choisirFichier(f) }} />
         </label>
       </CartePro>
       <Dialog open={vue !== null} onOpenChange={(o) => !o && setVue(null)}>

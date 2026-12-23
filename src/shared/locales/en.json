@@ -1017,5 +1017,17 @@
     "heureDu": "Time on {{jour}}",
     "heureAide": "Type any time you want (e.g. 14:45).",
     "legendeJour": "Available days"
+  },
+  "photo": {
+    "titre": "Add a photo",
+    "prendre": "Take a photo",
+    "choisir": "Choose a photo",
+    "choisirFichier": "Choose a file",
+    "annuler": "Cancel",
+    "declencher": "Take the photo",
+    "reprendre": "Retake",
+    "utiliser": "Use this photo",
+    "apercu": "The photo taken",
+    "indisponible": "No camera is available (or access was denied). Choose a saved photo instead."
   }
 }

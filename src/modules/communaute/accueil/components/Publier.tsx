@@ -20,6 +20,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/shadcn/tooltip
 import type { Expert, MediaPublication, Publication } from '@/shared/types'
 import { statutConsultant } from '@/shared/utils/consultation'
 import { lireFichier, tailleFichier } from '@/shared/utils/fichiers'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 
 type TypeMedia = MediaPublication['type']
 
@@ -184,9 +185,8 @@ export function EditeurPublication({ fiche, publication, choisir, onFermer }: { 
   const choisirFichier = (type: TypeMedia) => champs[type].current?.click()
   const libelleAjout = (type: TypeMedia) => t(type === 'image' ? 'ajouterImages' : type === 'video' ? 'ajouterVideo' : 'ajouterDocument')
   const champFichier = (type: TypeMedia) => (
-    <input
+    <EntreeFichier
       ref={champs[type]}
-      type="file"
       accept={FORMATS[type]}
       multiple={type !== 'document'}
       hidden

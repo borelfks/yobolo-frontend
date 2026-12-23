@@ -12,6 +12,7 @@ import { Lien } from '@/shared/ui/Lien'
 import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 
 /*
  * Les blocs de l'espace professionnel (canevas « Espace professionnel ») :
@@ -248,7 +249,7 @@ export function BoutonFichier({ label, accept, onFichier, className }: { label: 
     <Button asChild variant="secondary" size="sm" className={cn('h-[34px] cursor-pointer px-3.5 focus-within:outline-2 focus-within:outline-ring', className)}>
       <label>
         {label}
-        <input type="file" accept={accept} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
+        <EntreeFichier accept={accept} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
       </label>
     </Button>
   )
@@ -263,7 +264,7 @@ export function BoutonCamera({ label, accept, onFichier, className }: { label: s
     <label title={label} className={cn('grid size-10 cursor-pointer place-items-center rounded-full bg-card text-foreground shadow-thumb transition-colors hover:bg-accent focus-within:outline-2 focus-within:outline-ring motion-reduce:transition-none', className)}>
       <Camera className="size-[18px]" aria-hidden />
       <span className="sr-only">{label}</span>
-      <input type="file" accept={accept} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
+      <EntreeFichier accept={accept} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
     </label>
   )
 }

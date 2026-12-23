@@ -13,6 +13,7 @@ import { cn } from '@/shared/utils/cn'
 import { INDICATIF } from '@/shared/utils/telephone'
 import { forceDuMotDePasse, NIVEAUX_FORCE } from '@/shared/utils/motDePasse'
 import { useColleEnBas } from '@/shared/hooks/useColleEnBas'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 
 /**
  * Un champ de formulaire du canevas : libellé (14 px, gras), astérisque rouge
@@ -406,8 +407,7 @@ export function PieceAJoindre({
           <label>
             <Upload aria-hidden />
             {nomFichier ? t('formulaire.pieces.remplacer') : t('formulaire.pieces.importer')}
-            <input
-              type="file"
+            <EntreeFichier
               accept={accept}
               className="sr-only"
               onChange={(e) => {
