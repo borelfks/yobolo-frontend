@@ -86,7 +86,7 @@
 |---|---|
 | Photo ronde d'un consultant · modes d'intervention · type d'un service · pavé d'un service | `PhotoConsultant`, `ModesIntervention`, `TypeService`, `PaveService` (`BlocsConsultant.tsx`) ; textes d'un service (prix selon la tarification, durée) : `useTextesService` |
 | Un service (page publique, « Mes services ») | `CarteService` |
-| Vignettes de la liste « Consultation » (sans prix) | `VignetteConsultant`, `VignetteFormation`, `SqueletteConsultants` (`Vignettes.tsx`) |
+| Vignettes de la liste « Consultation » (sans prix) · « Affiner les résultats » de cette liste | `VignetteConsultant`, `VignetteFormation`, `SqueletteConsultants` (`Vignettes.tsx`) · `FiltresConsultation` |
 | Espace du consultant : en-tête, bandeau de vérification, retrait confirmé, vérification d'une expertise ou d'un document | `EnteteEspace`, `BandeauVerification`, `ConfirmerRetrait`, `BadgeVerification` (`espace-consultant/components/BlocsEspace.tsx`) |
 | Demander, payer, reporter (et programmer un entretien d'embauche) : créneaux libres **dans un calendrier du mois** (`ChoixCreneau`, devenu un bloc commun `shared/blocs/ChoixCreneau.tsx` ; `heureLibre` : l'heure se tape, pour un entretien), paiement simulé, colonne récapitulative de la demande ; ce que dit une demande (client et consultant) : `FaitsDemande` | `ChoixCreneau`, `ChampsPaiement`, `RecapDemande` |
 | Un rendez-vous (client et consultant, un seul code) : ses faits, payer, reporter, annuler | `FaitsRendezVous`, `FenetrePayer`, `FenetreReporter`, `FenetreAnnuler` (`components/mes/BlocsRendezVous.tsx`) ; « Mes consultations » : `ConsultationsClient` |

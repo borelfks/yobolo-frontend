@@ -11,7 +11,7 @@
       "formations": "Training ({{n}})"
     },
     "recherche": {
-      "consultants": "A name, a field, a need (e.g. tax, articles of association)…",
+      "consultants": "Describe your need (e.g. financial audit, HR training…)",
       "formations": "A training topic (e.g. management control, public procurement)…"
     },
     "rechercher": "Search",
@@ -20,6 +20,7 @@
       "format": "Type of training",
       "domaine": "Field",
       "mode": "How they work",
+      "region": "Region",
       "ville": "City",
       "langue": "Language",
       "prix": "Price"
@@ -53,7 +54,23 @@
     },
     "reinitialiser": "Reset filters",
     "toutEffacer": "Clear all",
-    "dispoSemaine": "Available this week"
+    "dispoSemaine": "Available this week",
+    "affiner": {
+      "titre": "Refine results",
+      "localisation": "Location",
+      "disponibilite": "Availability",
+      "reinitialiser": "Reset filters"
+    },
+    "tous": {
+      "type": "All (Consultation or Training)",
+      "mode": "All modes",
+      "region": "All regions",
+      "ville": "All of Cameroon"
+    },
+    "chercher": {
+      "region": "Search a region",
+      "ville": "Search a city"
+    }
   },
   "vignette": {
     "verifie": "Consultant checked by YIBOLO",

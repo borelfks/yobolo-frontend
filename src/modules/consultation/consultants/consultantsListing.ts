@@ -15,9 +15,9 @@ export const VUES = ['consultants', 'formations'] as const
 export type VueConsultation = (typeof VUES)[number]
 
 /** Les filtres de la vue Consultants (`?type=formation&ville=Douala`) et de la vue Formations. */
-export const FILTRES_CONSULTANTS = ['type', 'domaine', 'mode', 'ville', 'langue', 'prix'] as const
+export const FILTRES_CONSULTANTS = ['type', 'domaine', 'mode', 'region', 'ville', 'langue', 'prix'] as const
 export type FiltreConsultant = (typeof FILTRES_CONSULTANTS)[number]
-export const FILTRES_FORMATIONS = ['format', 'domaine', 'mode', 'ville', 'langue'] as const
+export const FILTRES_FORMATIONS = ['format', 'domaine', 'mode', 'region', 'ville', 'langue'] as const
 export type FiltreFormation = (typeof FILTRES_FORMATIONS)[number]
 
 export const TRIS_CONSULTANTS = ['note', 'experience', 'nom'] as const
@@ -38,6 +38,7 @@ export function valeursConsultant(c: ConsultantResume, f: FiltreConsultant): str
   if (f === 'type') return [...new Set(c.services.map((s) => s.type))]
   if (f === 'domaine') return c.domainesNoms
   if (f === 'mode') return modesDuConsultant(c)
+  if (f === 'region') return c.region ? [c.region] : []
   if (f === 'ville') return [c.ville]
   if (f === 'langue') return c.langues ?? []
   return c.prixMin ? [tranchePrix(c.prixMin)] : []
@@ -47,6 +48,7 @@ export function valeursFormation({ s, c }: FormationConsultant, f: FiltreFormati
   if (f === 'format') return [s.format ?? 'formation']
   if (f === 'domaine') return c.domainesNoms
   if (f === 'mode') return s.modes
+  if (f === 'region') return c.region ? [c.region] : []
   if (f === 'ville') return [c.ville]
   return c.langues ?? []
 }

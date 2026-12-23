@@ -484,12 +484,15 @@ function useResumer() {
   const services = useServicesEnLigne()
   const avis = useVisibles('avisConsultants')
   const domaines = useCollection('domainesExpertise')
+  const villes = useCollection('villes')
   return (e: Expert): ConsultantResume => {
     const s = services.filter((x) => x.expertId === e.id)
     const a = avis.filter((x) => x.expertId === e.id).toSorted((x, y) => y.le.localeCompare(x.le))
     // Arrondie au dixième, comme partout (« 4,8 »).
     const note = a.length ? Math.round((a.reduce((t, x) => t + x.note, 0) / a.length) * 10) / 10 : 0
-    return { ...e, services: s, avis: a, note, nbAvis: a.length, prixMin: prixDeDepart(s), domainesNoms: nomsDesDomaines(domaines, e.domaines) }
+    // Sa région : celle qu'il a saisie, sinon celle de sa ville (filtre « Région » de la liste).
+    const region = e.region ?? villes.find((v) => v.nom === e.ville)?.region
+    return { ...e, region, services: s, avis: a, note, nbAvis: a.length, prixMin: prixDeDepart(s), domainesNoms: nomsDesDomaines(domaines, e.domaines) }
   }
 }
 

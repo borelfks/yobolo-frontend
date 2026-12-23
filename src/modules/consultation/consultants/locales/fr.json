@@ -11,7 +11,7 @@
       "formations": "Formations ({{n}})"
     },
     "recherche": {
-      "consultants": "Un nom, un domaine, un besoin (ex. fiscalité, statuts)…",
+      "consultants": "Décrivez votre besoin (ex. : audit financier, formation RH…)",
       "formations": "Un sujet de formation (ex. contrôle de gestion, marchés publics)…"
     },
     "rechercher": "Rechercher",
@@ -20,6 +20,7 @@
       "format": "Type de formation",
       "domaine": "Domaine",
       "mode": "Mode d’intervention",
+      "region": "Région",
       "ville": "Ville",
       "langue": "Langue",
       "prix": "Prix"
@@ -53,7 +54,23 @@
     },
     "reinitialiser": "Réinitialiser les filtres",
     "toutEffacer": "Tout effacer",
-    "dispoSemaine": "Disponible cette semaine"
+    "dispoSemaine": "Disponible cette semaine",
+    "affiner": {
+      "titre": "Affiner les résultats",
+      "localisation": "Localisation",
+      "disponibilite": "Disponibilité",
+      "reinitialiser": "Réinitialiser les filtres"
+    },
+    "tous": {
+      "type": "Tous (Consultation ou Formation)",
+      "mode": "Tous les modes",
+      "region": "Toutes les régions",
+      "ville": "Tout le Cameroun"
+    },
+    "chercher": {
+      "region": "Chercher une région",
+      "ville": "Chercher une ville"
+    }
   },
   "vignette": {
     "verifie": "Consultant vérifié par YIBOLO",
