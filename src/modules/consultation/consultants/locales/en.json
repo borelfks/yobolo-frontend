@@ -179,7 +179,9 @@
     },
     "filtrerServices": "Filter services",
     "typePrestation": "Type of service",
-    "tousLesServices": "All services and prices ({{n}})"
+    "tousLesServices": "All services and prices ({{n}})",
+    "domaine": "Field",
+    "tousDomaines": "All fields"
   },
   "paiement": {
     "moyen": "Payment method",

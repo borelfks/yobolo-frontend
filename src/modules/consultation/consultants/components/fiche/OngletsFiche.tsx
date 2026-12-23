@@ -10,6 +10,7 @@ import { PublicationDuFil } from '@/modules/communaute/accueil/components/Public
 import { ligneExpert } from '@/modules/communaute/accueil/accueilFil'
 import { ArticleAvis, AucunAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
 import { RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
+import { ChampFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
 import { CaseFiltre } from '@/modules/ecole/etablissements/components/liste/Vues'
 import { Carte, Fait, TitreCarte } from '@/shared/blocs/Fiche'
 import { Badge } from '@/shared/shadcn/badge'
@@ -90,11 +91,7 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
                 {enTete(f.icone, t(`enBrefFaits.${f.cle as 'formation'}`), f.lignes.length)}
                 {f.lignes.map((l) => (
                   <dd key={l.intitule} className="flex items-start gap-2">
-                    {f.cle === 'certifications' ? (
-                      <BadgeCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label={t('certifieeYibolo')} />
-                    ) : (
-                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
-                    )}
+                    {f.cle === 'certifications' ? <BadgeCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label={t('certifieeYibolo')} /> : <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />}
                     <span className="flex min-w-0 flex-col">
                       <span className="text-sm leading-snug font-semibold break-words text-foreground">{l.intitule}</span>
                       {l.detail && <span className="text-xs break-words text-muted-foreground">{l.detail}</span>}
@@ -120,9 +117,7 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
                 <b className="text-base break-words text-foreground">{e.titre}</b>
                 <Badge variant="blue">{tc(`consultation.niveaux.${e.niveau}`)}</Badge>
               </span>
-              <span className="text-meta text-muted-foreground">
-                {[domaines.find((d) => d.id === e.domaine)?.nom, t('anneesPratique', { count: e.annees })].filter(Boolean).join(' · ')}
-              </span>
+              <span className="text-meta text-muted-foreground">{[domaines.find((d) => d.id === e.domaine)?.nom, t('anneesPratique', { count: e.annees })].filter(Boolean).join(' · ')}</span>
               <p className="text-sm break-words text-foreground-soft">{e.description}</p>
               <ul className="flex flex-wrap gap-1.5">
                 {e.competences.map((k) => (
@@ -194,7 +189,11 @@ function Disponibilites({ c, apercu }: { c: ConsultantResume; apercu: boolean })
             {apercu ? (
               <Badge variant="gray">{formaterDate(h, 'heure')}</Badge>
             ) : (
-              <Lien to={ROUTES.demander(c.id, undefined, h.toISOString())} aria-label={t('creneauAria', { quand: dateEtHeure(h.toISOString()) })} className="inline-flex rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-foreground-soft hover:bg-primary-soft hover:text-primary">
+              <Lien
+                to={ROUTES.demander(c.id, undefined, h.toISOString())}
+                aria-label={t('creneauAria', { quand: dateEtHeure(h.toISOString()) })}
+                className="inline-flex rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-foreground-soft hover:bg-primary-soft hover:text-primary"
+              >
                 {formaterDate(h, 'heure')}
               </Lien>
             )}
@@ -214,19 +213,29 @@ const FILTRES_SERVICES = ['tous', ...TYPES_SERVICE] as const
 
 /**
  * Onglet « Services & Tarifs », organisé comme l'image du client
- * (2026-12-23 : rien d'ajouté ni de retiré) : à gauche « Filtrer les
- * services » (les types de prestation à cocher, avec leur nombre ; dans
- * l'adresse, `?type=`) et « Besoin d’une offre sur mesure ? » ; à côté, « Tous
- * les services et tarifs (n) », un service par ligne. Sur téléphone, les types
- * en puces au-dessus de la liste, et l'offre sur mesure dessous.
+ * (2026-12-23), sur toute la largeur (sans la colonne de droite) : à gauche
+ * « Filtrer les services » (le domaine, puis les types de prestation à cocher,
+ * avec leur nombre ; dans l'adresse, `?domaine=`, `?type=`) et « Besoin d’une
+ * offre sur mesure ? » ; à côté, « Tous les services et tarifs (n) », un
+ * service par ligne. Sur téléphone, le domaine et les types au-dessus de la
+ * liste, et l'offre sur mesure dessous.
  */
 export function OngletServices({ c, apercu = false }: { c: ConsultantResume; apercu?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
   const { t: tc } = useTranslation()
   const [params, setParams] = useParametresRecherche()
+  const domaines = useCollection('domainesExpertise')
   const coches = params.getAll('type').filter((v): v is TypeService => (TYPES_SERVICE as readonly string[]).includes(v))
+  const domaine = params.get('domaine') ?? ''
   if (c.services.length === 0) return <Vide texte={t('vide.services')} />
-  const nombre = (f: (typeof FILTRES_SERVICES)[number]) => (f === 'tous' ? c.services.length : c.services.filter((s) => s.type === f).length)
+  // Les nombres suivent le domaine choisi ; le domaine, les types cochés.
+  const duDomaine = c.services.filter((s) => !domaine || s.domaine === domaine)
+  const nombre = (f: (typeof FILTRES_SERVICES)[number]) => (f === 'tous' ? duDomaine.length : duDomaine.filter((s) => s.type === f).length)
+  const optionsDomaine = [...new Set(c.services.map((s) => s.domaine).filter((d): d is string => !!d))]
+    .map((d) => ({ valeur: d, libelle: domaines.find((x) => x.id === d)?.nom ?? d, nombre: c.services.filter((s) => s.domaine === d && (coches.length === 0 || coches.includes(s.type))).length }))
+    .toSorted((a, b) => a.libelle.localeCompare(b.libelle))
+  const choisirDomaine = (v: string) => setParams((p) => (v ? p.set('domaine', v) : p.delete('domaine'), p))
+  const champDomaine = optionsDomaine.length > 0 && <ChampFiltre icone={Briefcase} libelle={t('domaine')} tous={t('tousDomaines')} valeur={domaine} groupes={[{ options: optionsDomaine }]} onChange={choisirDomaine} />
   const types = TYPES_SERVICE.filter((f) => nombre(f) > 0)
   const cocher = (valeurs: string[]) =>
     setParams((p) => {
@@ -234,7 +243,7 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
       valeurs.forEach((v) => p.append('type', v))
       return p
     })
-  const affiches = c.services.filter((s) => coches.length === 0 || coches.includes(s.type))
+  const affiches = duDomaine.filter((s) => coches.length === 0 || coches.includes(s.type))
   return (
     <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:items-start lg:gap-4">
       <aside aria-label={t('filtrerServices')} className="flex min-w-0 flex-col gap-2 max-lg:order-last lg:sticky lg:top-24">
@@ -242,6 +251,7 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
           <TitreCarte icone={Funnel} className="border-b border-border px-1.5 pb-3 text-base">
             {t('filtrerServices')}
           </TitreCarte>
+          {champDomaine}
           <section className="flex flex-col gap-1">
             <h3 className="px-1.5 pb-1 text-sm font-extrabold text-foreground">{t('typePrestation')}</h3>
             <ul className="flex flex-col gap-0.5">
@@ -274,6 +284,7 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
           options={FILTRES_SERVICES.filter((f) => nombre(f) > 0).map((f) => ({ valeur: f, libelle: t(`filtreServices.${f}`, { n: nombre(f) }) }))}
           className="lg:hidden"
         />
+        {champDomaine && <div className="lg:hidden">{champDomaine}</div>}
         <div className="flex flex-col gap-2.5">
           {affiches.map((s) => (
             <CarteService key={s.id} s={s} action={!apercu && <ActionService c={c} s={s} />} />
@@ -456,7 +467,9 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
         </Carte>
       )}
       <Carte className="gap-2 p-4">
-        <TitreCarte icone={Info} className="text-base">{t('enBref')}</TitreCarte>
+        <TitreCarte icone={Info} className="text-base">
+          {t('enBref')}
+        </TitreCarte>
         {c.experience && <Fait icone={<Briefcase />} libelle={t('experience')} valeur={tc(`consultation.experiences.${c.experience as AnneesExperience}`)} />}
         {types.length > 0 && <Fait icone={<Layers />} libelle={t('propose')} valeur={types.map((x) => tc(`consultation.typesServicePluriel.${x}`)).join(', ')} />}
         {modes.length > 0 && <Fait icone={<Video />} libelle={t('modes')} valeur={modes.map((m) => tc(`consultation.modesCourts.${m}`)).join(', ')} />}
@@ -467,4 +480,3 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
     </>
   )
 }
-

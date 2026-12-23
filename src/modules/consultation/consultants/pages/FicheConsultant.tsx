@@ -70,14 +70,18 @@ function Fiche() {
       )}
       <Ariane items={[{ label: tr('ariane'), to: apercu ? undefined : ROUTES.consultation }, { label: tr('liste.arianeConsultants'), to: apercu ? undefined : ROUTES.consultation }, { label: c.nom }]} />
       <EnteteConsultant c={c} apercu={apercu} onglets={onglets} />
-      <GrilleFiche aside={<ColonneConsultant c={c} apercu={apercu} />}>
-        {onglet === 'profil' && <OngletProfil c={c} apercu={apercu} />}
-        {onglet === 'services' && <OngletServices c={c} apercu={apercu} />}
-        {onglet === 'experience' && <OngletExperience c={c} />}
-        {onglet === 'realisations' && <OngletRealisations c={c} />}
-        {onglet === 'avis' && <OngletAvis c={c} />}
-        {onglet === 'publications' && <OngletPublications c={c} />}
-      </GrilleFiche>
+      {/* Services & Tarifs : sur toute la largeur, sans la colonne de droite (image du client, 2026-12-23). */}
+      {onglet === 'services' ? (
+        <OngletServices c={c} apercu={apercu} />
+      ) : (
+        <GrilleFiche aside={<ColonneConsultant c={c} apercu={apercu} />}>
+          {onglet === 'profil' && <OngletProfil c={c} apercu={apercu} />}
+          {onglet === 'experience' && <OngletExperience c={c} />}
+          {onglet === 'realisations' && <OngletRealisations c={c} />}
+          {onglet === 'avis' && <OngletAvis c={c} />}
+          {onglet === 'publications' && <OngletPublications c={c} />}
+        </GrilleFiche>
+      )}
       {!apercu && (
         <BarreActionMobile>
           <Button asChild size="lg" className="flex-1">
