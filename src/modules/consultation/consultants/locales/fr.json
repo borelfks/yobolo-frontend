@@ -176,7 +176,10 @@
       "missions_other": "Missions réalisées",
       "satisfaction": "Clients satisfaits",
       "delai": "Délai moyen de réponse"
-    }
+    },
+    "filtrerServices": "Filtrer les services",
+    "typePrestation": "Type de prestation",
+    "tousLesServices": "Tous les services et tarifs ({{n}})"
   },
   "paiement": {
     "moyen": "Moyen de paiement",

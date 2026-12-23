@@ -176,7 +176,10 @@
       "missions_other": "Assignments completed",
       "satisfaction": "Satisfied clients",
       "delai": "Average response time"
-    }
+    },
+    "filtrerServices": "Filter services",
+    "typePrestation": "Type of service",
+    "tousLesServices": "All services and prices ({{n}})"
   },
   "paiement": {
     "moyen": "Payment method",

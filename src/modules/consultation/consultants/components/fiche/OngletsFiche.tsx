@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { Award, BadgeCheck, Briefcase, CalendarCheck, CalendarDays, CircleCheck, Coins, GraduationCap, Info, Languages, Layers, MapPin, MessageSquareText, Scale, Star, Trophy, UserRound, Video } from 'lucide-react'
+import { Award, BadgeCheck, Briefcase, CalendarCheck, CalendarDays, CircleCheck, Coins, Funnel, GraduationCap, Info, Languages, Layers, MapPin, MessageSquareText, Scale, Star, Trophy, UserRound, Video } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
@@ -10,6 +10,7 @@ import { PublicationDuFil } from '@/modules/communaute/accueil/components/Public
 import { ligneExpert } from '@/modules/communaute/accueil/accueilFil'
 import { ArticleAvis, AucunAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
 import { RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
+import { CaseFiltre } from '@/modules/ecole/etablissements/components/liste/Vues'
 import { Carte, Fait, TitreCarte } from '@/shared/blocs/Fiche'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
@@ -211,40 +212,75 @@ function Disponibilites({ c, apercu }: { c: ConsultantResume; apercu: boolean })
 
 const FILTRES_SERVICES = ['tous', ...TYPES_SERVICE] as const
 
-/** Onglet « Services & Tarifs » : les services en ligne, filtrés par type (dans l'adresse). */
+/**
+ * Onglet « Services & Tarifs », organisé comme l'image du client
+ * (2026-12-23 : rien d'ajouté ni de retiré) : à gauche « Filtrer les
+ * services » (les types de prestation à cocher, avec leur nombre ; dans
+ * l'adresse, `?type=`) et « Besoin d’une offre sur mesure ? » ; à côté, « Tous
+ * les services et tarifs (n) », un service par ligne. Sur téléphone, les types
+ * en puces au-dessus de la liste, et l'offre sur mesure dessous.
+ */
 export function OngletServices({ c, apercu = false }: { c: ConsultantResume; apercu?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const { t: tc } = useTranslation()
   const [params, setParams] = useParametresRecherche()
-  const filtre = FILTRES_SERVICES.find((f) => f === params.get('type')) ?? 'tous'
+  const coches = params.getAll('type').filter((v): v is TypeService => (TYPES_SERVICE as readonly string[]).includes(v))
   if (c.services.length === 0) return <Vide texte={t('vide.services')} />
   const nombre = (f: (typeof FILTRES_SERVICES)[number]) => (f === 'tous' ? c.services.length : c.services.filter((s) => s.type === f).length)
+  const types = TYPES_SERVICE.filter((f) => nombre(f) > 0)
+  const cocher = (valeurs: string[]) =>
+    setParams((p) => {
+      p.delete('type')
+      valeurs.forEach((v) => p.append('type', v))
+      return p
+    })
+  const affiches = c.services.filter((s) => coches.length === 0 || coches.includes(s.type))
   return (
-    <Carte className="gap-3 p-5">
-      <RangeePuces
-        ariaLabel={t('filtreAria')}
-        valeur={filtre}
-        onChange={(v) => setParams((p) => (v === 'tous' ? p.delete('type') : p.set('type', v), p))}
-        options={FILTRES_SERVICES.filter((f) => nombre(f) > 0).map((f) => ({ valeur: f, libelle: t(`filtreServices.${f}`, { n: nombre(f) }) }))}
-      />
-      <div className="grid gap-2.5 md:grid-cols-2">
-        {c.services
-          .filter((s) => filtre === 'tous' || s.type === (filtre as TypeService))
-          .map((s) => (
+    <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:items-start lg:gap-4">
+      <aside aria-label={t('filtrerServices')} className="flex min-w-0 flex-col gap-2 max-lg:order-last lg:sticky lg:top-24">
+        <Carte className="hidden gap-3 p-3 lg:flex">
+          <TitreCarte icone={Funnel} className="border-b border-border px-1.5 pb-3 text-base">
+            {t('filtrerServices')}
+          </TitreCarte>
+          <section className="flex flex-col gap-1">
+            <h3 className="px-1.5 pb-1 text-sm font-extrabold text-foreground">{t('typePrestation')}</h3>
+            <ul className="flex flex-col gap-0.5">
+              {types.map((f) => (
+                <li key={f}>
+                  <CaseFiltre coche={coches.includes(f)} libelle={tc(`consultation.typesServicePluriel.${f}`)} nombre={nombre(f)} onChange={(oui) => cocher(oui ? [...coches, f] : coches.filter((v) => v !== f))} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Carte>
+        {!apercu && (
+          <Carte className="gap-2 p-4">
+            <TitreCarte icone={CalendarDays} niveau={3} className="text-base">
+              {t('surMesure.titre')}
+            </TitreCarte>
+            <p className="text-sm text-muted-foreground">{t('surMesure.texte', { nom: c.nom })}</p>
+            <Button asChild variant="secondary" className="w-full">
+              <Lien to={ROUTES.demander(c.id)}>{t('surMesure.bouton')}</Lien>
+            </Button>
+          </Carte>
+        )}
+      </aside>
+      <Carte className="min-w-0 gap-3 p-5">
+        <TitreCarte icone={Layers}>{t('tousLesServices', { n: c.services.length })}</TitreCarte>
+        <RangeePuces
+          ariaLabel={t('filtreAria')}
+          valeur={coches[0] ?? 'tous'}
+          onChange={(v) => cocher(v === 'tous' ? [] : [v])}
+          options={FILTRES_SERVICES.filter((f) => nombre(f) > 0).map((f) => ({ valeur: f, libelle: t(`filtreServices.${f}`, { n: nombre(f) }) }))}
+          className="lg:hidden"
+        />
+        <div className="flex flex-col gap-2.5">
+          {affiches.map((s) => (
             <CarteService key={s.id} s={s} action={!apercu && <ActionService c={c} s={s} />} />
           ))}
-      </div>
-      {!apercu && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-          <span className="flex min-w-0 flex-col">
-            <b className="text-base text-foreground">{t('surMesure.titre')}</b>
-            <span className="text-sm text-muted-foreground">{t('surMesure.texte', { nom: c.nom })}</span>
-          </span>
-          <Button asChild variant="secondary">
-            <Lien to={ROUTES.demander(c.id)}>{t('surMesure.bouton')}</Lien>
-          </Button>
         </div>
-      )}
-    </Carte>
+      </Carte>
+    </div>
   )
 }
 
