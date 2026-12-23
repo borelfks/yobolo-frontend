@@ -13,8 +13,8 @@ export type RubriqueCases = { cle: string; titre: string; icone: LucideIcon; opt
  * 2026-12-23), sur le modèle de celui des auto-écoles : la localisation
  * (région, ville), puis chaque rubrique à cocher avec le nombre de résultats
  * de chaque choix (plusieurs possibles) et « Réinitialiser les filtres ». Sur
- * ordinateur seulement : sur téléphone, les mêmes filtres sont dans la barre
- * du haut et la rangée de pilules.
+ * ordinateur seulement : sur téléphone, la barre du haut suffit (sa
+ * « Localisation » range les villes par région).
  */
 export function FiltresConsultation({
   localisation,

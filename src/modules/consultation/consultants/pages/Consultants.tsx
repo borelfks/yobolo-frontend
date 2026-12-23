@@ -20,8 +20,7 @@ import {
 } from '@/modules/consultation/consultants/consultantsListing'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { BarreFiltres, ChampFiltre, type FiltreBarre, type GroupeFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
-import { EnteteListe, RangeePilules } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
-import { FiltreListe } from '@/modules/ecole/etablissements/components/liste/FiltreListe'
+import { EnteteListe } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
 import { MiseEnPageVue } from '@/modules/ecole/etablissements/components/liste/Vues'
 import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { SquelettePageListe } from '@/modules/ecole/etablissements/components/Vignette'
@@ -165,12 +164,6 @@ function Liste() {
           { cle: 'formations', vers: versVue('formations'), libelle: t('pilules.formations', { n: formations.length }), actif: vue === 'formations' },
         ]}
         recherche={<BarreFiltres key={vue} texte={qBrut} placeholder={t(`recherche.${vue}`)} filtres={barre} onTexte={(v) => choisir('q', v)} onFiltre={choisir} onEffacer={toutEffacer} actifs={aFiltres} />}
-        filtres={
-          // Sur téléphone, sans la colonne de gauche : la région en pilule.
-          <RangeePilules className="lg:hidden">
-            <FiltreListe titre={t('filtres.region')} options={options('region')} coches={selection.region ?? []} onChange={(v) => cocher('region', v)} resultats={resultats} />
-          </RangeePilules>
-        }
       />
       <MiseEnPageVue colonne={<FiltresConsultation localisation={localisation} rubriques={rubriques} onCocher={cocher} onReinitialiser={toutEffacer} />}>
         <BarreResultats
