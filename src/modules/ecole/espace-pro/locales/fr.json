@@ -204,11 +204,7 @@
       "corriger": "Corrigez les champs en rouge avant d’enregistrer."
     },
     "banniere": {
-      "alt": "Bannière",
-      "changer": "Changer la bannière",
-      "logoAlt": "Logo",
-      "devise": "Formations professionnelles et diplômes reconnus",
-      "note": "★ {{note}}/5 ({{count}} avis)"
+      "logoAlt": "Logo"
     },
     "general": {
       "titre": "Informations générales",

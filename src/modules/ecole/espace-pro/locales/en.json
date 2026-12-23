@@ -204,11 +204,7 @@
       "corriger": "Correct the fields in red before saving."
     },
     "banniere": {
-      "alt": "Banner",
-      "changer": "Change the banner",
-      "logoAlt": "Logo",
-      "devise": "Professional training and recognised diplomas",
-      "note": "★ {{note}}/5 ({{count}} reviews)"
+      "logoAlt": "Logo"
     },
     "general": {
       "titre": "General information",

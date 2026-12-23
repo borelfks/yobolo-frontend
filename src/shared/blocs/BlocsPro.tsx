@@ -1,6 +1,6 @@
 import { Fragment, useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MoreHorizontal, Plus, X } from 'lucide-react'
+import { Camera, MoreHorizontal, Plus, X } from 'lucide-react'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/shared/shadcn/breadcrumb'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -251,6 +251,20 @@ export function BoutonFichier({ label, accept, onFichier, className }: { label: 
         <input type="file" accept={accept} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
       </label>
     </Button>
+  )
+}
+
+/**
+ * Un bouton rond avec un appareil photo, posé sur une image (bannière, logo) :
+ * il ouvre le choix d'un fichier ; `label` est lu par les lecteurs d'écran.
+ */
+export function BoutonCamera({ label, accept, onFichier, className }: { label: string; accept: string; onFichier: (f: File) => void; className?: string }) {
+  return (
+    <label title={label} className={cn('grid size-10 cursor-pointer place-items-center rounded-full bg-card text-foreground shadow-thumb transition-colors hover:bg-accent focus-within:outline-2 focus-within:outline-ring motion-reduce:transition-none', className)}>
+      <Camera className="size-[18px]" aria-hidden />
+      <span className="sr-only">{label}</span>
+      <input type="file" accept={accept} className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFichier(f) }} />
+    </label>
   )
 }
 

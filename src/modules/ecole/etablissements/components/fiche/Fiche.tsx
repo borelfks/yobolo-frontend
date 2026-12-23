@@ -117,6 +117,9 @@ export function EnteteBandeau({
   onglets,
   etiquette,
   sansLogo = false,
+  action,
+  actionLogo,
+  sansCadre = false,
 }: {
   photo: string
   couverture?: string
@@ -128,11 +131,19 @@ export function EnteteBandeau({
   /** Sans le logo qui déborde de la photo (page d'une formation : la photo est celle de la formation). */
   sansLogo?: boolean
   /** La ligne d'informations (note, lieu, type, formations), chacune avec son icône. */ infos: { cle: string; icone: LucideIcon; texte: ReactNode; iconeClasse?: string; /** En gras et en blanc (la note, comme sur la maquette). */ fort?: boolean }[]
-  onglets: OngletFiche[]
+  /** Sans onglets : le profil de l'école dans son espace (ses onglets sont ceux de la page). */
+  onglets?: OngletFiche[]
+  /** Un bouton posé en haut à droite de la bande (« Changer la bannière » du profil). */
+  action?: ReactNode
+  /** Un bouton posé sur le coin du logo (changer le logo, dans le profil). */
+  actionLogo?: ReactNode
+  /** Dans une carte qui a déjà son cadre (l'en-tête d'une page de l'espace pro). */
+  sansCadre?: boolean
 }) {
   return (
-    <section className="flex flex-col overflow-hidden border-y border-border bg-card sm:rounded-lg sm:border">
+    <section className={cn('flex flex-col overflow-hidden', !sansCadre && 'border-y border-border bg-card sm:rounded-lg sm:border')}>
       <div className="relative overflow-hidden bg-linear-[120deg] from-foreground to-primary-hover text-white">
+        {action && <div className="absolute top-3 right-3 z-10">{action}</div>}
         {couverture && (
           // La couverture occupe le côté droit : sa photo entière, découpée en arc, un fin arc jaune devant elle et un voile bleu qui la fond dans la bande.
           <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[34%] lg:block">
@@ -148,6 +159,7 @@ export function EnteteBandeau({
           <div className={cn('relative shrink-0', !sansLogo && 'mb-4 ml-4')}>
             <img src={photo} alt="" className="h-[150px] w-full rounded-2xl bg-border object-cover shadow-dialog sm:h-[130px] sm:w-[220px]" />
             {!sansLogo && <LogoEcole src={logo} nom={nom} alt={logoAlt} genre="ecole" className="absolute -bottom-4 -left-4 size-[72px] rounded-2xl text-base shadow-dialog sm:size-[80px]" />}
+            {!sansLogo && actionLogo && <div className="absolute -bottom-6 left-10 z-10 sm:left-12">{actionLogo}</div>}
           </div>
           <div className="flex min-w-0 flex-col gap-3">
             {etiquette && <Badge variant="solid" className="self-start">{etiquette}</Badge>}
@@ -167,7 +179,7 @@ export function EnteteBandeau({
           </div>
         </div>
       </div>
-      <OngletsFiche onglets={onglets} />
+      {onglets && <OngletsFiche onglets={onglets} />}
     </section>
   )
 }
