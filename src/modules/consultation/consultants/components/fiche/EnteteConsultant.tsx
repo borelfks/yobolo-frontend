@@ -1,27 +1,30 @@
 import { useTranslation } from 'react-i18next'
-import { BadgeCheck, Clock, Languages, MapPin, Smile, Trophy, type LucideIcon } from 'lucide-react'
+import { BadgeCheck, Briefcase, Clock, Languages, MapPin, Smile, Trophy, type LucideIcon } from 'lucide-react'
 import type { ConsultantResume } from '@/data/hooks'
 import { useDelaiLisible, useIndicateurs } from '@/modules/consultation/consultants/hooks/useIndicateurs'
 import { Etoiles } from '@/modules/ecole/avis/components/BlocsAvis'
 import { BoutonFavori } from '@/modules/ecole/etablissements/components/Bases'
-import { BoutonPartager, OngletsFiche, type OngletFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { OngletsFiche, type OngletFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { LogoEcole } from '@/shared/blocs/Fiche'
 import { Badge } from '@/shared/shadcn/badge'
-import { consultantVisible } from '@/shared/utils/consultation'
+import { consultantVisible, type AnneesExperience } from '@/shared/utils/consultation'
 import { num } from '@/shared/utils/format'
 
 /**
  * L'en-tête de la page publique d'un consultant, organisé comme l'image du
  * client « Profil du consultant » (2026-12-23 : rien d'ajouté ni de retiré),
  * dans le style de l'application : une bande claire ; à gauche sa photo ronde,
- * son nom, son titre, sa note, puis « Consultant vérifié », sa ville et ses
+ * son nom, son titre, sa note et ses années d'expérience (comme l'image),
+ * puis « Consultant vérifié », sa ville et ses
  * langues ; à droite ses indicateurs de performance (missions réalisées,
  * clients satisfaits, délai moyen de réponse : calculés, un chiffre inconnu ne
- * s'affiche pas), « Ajouter aux favoris » et « Partager » ; puis les onglets.
+ * s'affiche pas) et « Ajouter aux favoris » (plus de « Partager », retiré le
+ * 2026-12-23) ; puis les onglets.
  * Dans son aperçu, le consultant ne voit pas les boutons.
  */
 export function EnteteConsultant({ c, apercu, onglets }: { c: ConsultantResume; apercu: boolean; onglets: OngletFiche[] }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const { t: tc } = useTranslation()
   const ind = useIndicateurs(c.id)
   const delai = useDelaiLisible()
   const verifie = consultantVisible(c)
@@ -38,11 +41,22 @@ export function EnteteConsultant({ c, apercu, onglets }: { c: ConsultantResume; 
           <div className="flex min-w-0 flex-col gap-2">
             <h1 className="text-titre-sm leading-tight font-extrabold tracking-[-0.01em] [overflow-wrap:anywhere] text-foreground sm:text-titre-md">{c.nom}</h1>
             <p className="text-sm font-semibold break-words text-foreground-soft sm:text-base">{c.titre ?? c.domainesNoms.join(', ')}</p>
-            {c.nbAvis > 0 && (
-              <span className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-foreground">
-                <Etoiles note={c.note} />
-                {num(Math.round(c.note * 10) / 10)} ({t('nombreAvis', { count: c.nbAvis })})
-              </span>
+            {(c.nbAvis > 0 || c.experience) && (
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                {c.nbAvis > 0 && (
+                  <span className="flex items-center gap-1.5 font-bold text-foreground">
+                    <Etoiles note={c.note} />
+                    {num(Math.round(c.note * 10) / 10)} ({t('nombreAvis', { count: c.nbAvis })})
+                  </span>
+                )}
+                {c.nbAvis > 0 && c.experience && <span aria-hidden className="h-4 w-px bg-border max-sm:hidden" />}
+                {c.experience && (
+                  <span className="flex items-center gap-1.5 font-bold text-foreground">
+                    <Briefcase className="size-4 text-primary" aria-hidden />
+                    {tc(`consultation.experiences.${c.experience as AnneesExperience}`)}
+                  </span>
+                )}
+              </div>
             )}
             <ul className="flex flex-wrap gap-1.5">
               {verifie && (
@@ -83,10 +97,7 @@ export function EnteteConsultant({ c, apercu, onglets }: { c: ConsultantResume; 
             ))}
           </dl>
           {!apercu && (
-            <div className="grid grid-cols-2 gap-2 *:w-full">
-              <BoutonFavori id={c.id} kind="consultant" />
-              <BoutonPartager titre={c.nom} />
-            </div>
+            <BoutonFavori id={c.id} kind="consultant" className="w-full" />
           )}
         </div>
       </div>
