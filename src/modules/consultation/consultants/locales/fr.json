@@ -91,7 +91,6 @@
     "devis": "Sur devis",
     "pack": "{{prix}} le pack",
     "seance": "Séance de {{duree}}",
-    "livrables": "Livrables",
     "contenu": "Ce que comprend le pack",
     "forfaitSeances": "Forfait {{seances}} séances : {{prix}} (au lieu de {{avant}})",
     "attestation": "Attestation de participation",

@@ -612,7 +612,7 @@ export type FormatFormation = 'formation' | 'seminaire' | 'conference' | 'atelie
 export type TarificationService = 'heure' | 'forfait' | 'devis'
 /**
  * Un service du consultant, publié tout de suite (pas de brouillon) ; `actif` faux : caché de sa page.
- * Consultation : durée d'une séance, tarif (sauf sur devis), forfait de plusieurs séances, livrables.
+ * Consultation : durée d'une séance, tarif (sauf sur devis), forfait de plusieurs séances.
  * Formation : durée, prix pour le groupe, participants au plus, attestation. Pack : ce qu'il comprend (`livrables`), durée en mois, prix.
  */
 export type ServiceConsultant = {
@@ -633,7 +633,7 @@ export type ServiceConsultant = {
   /** Durée d'un pack, en mois. */
   dureeMois?: number
   forfait?: { seances: number; prix: number }
-  /** Consultation : les livrables ; pack : ce qu'il comprend. */
+  /** Pack : ce qu'il comprend (plus de livrables pour une consultation, 2026-12-23). */
   livrables?: string[]
   participants?: number
   attestation?: boolean

@@ -392,8 +392,6 @@
       },
       "devisInfo": "On quotation: the client describes their need and you propose a price.",
       "attestation": "Certificate of attendance at the end",
-      "livrables": "Deliverables",
-      "livrablesExemple": "E.g. Diagnostic report",
       "contenu": "What the package includes",
       "contenuExemple": "E.g. Initial audit",
       "ajouterAide": "Press Enter to add.",

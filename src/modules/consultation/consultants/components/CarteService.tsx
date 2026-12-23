@@ -10,7 +10,8 @@ import { fcfa } from '@/shared/utils/format'
 /**
  * Un service tel que le client le lit (page publique › Services & Tarifs, et
  * « Mes services » du consultant) : son type, son prix selon la tarification,
- * son titre et sa description, ses livrables (ou ce que comprend un pack), le
+ * son titre et sa description, ce que comprend un pack (plus de livrables
+ * pour une consultation, 2026-12-23 : absents des images du client), le
  * forfait de plusieurs séances, la durée et les modes ; `action` à droite.
  */
 export function CarteService({ s, action, className, sansPrix = false, principal = false }: { s: ServiceConsultant; action?: ReactNode; className?: string; /** La page d'une formation : le prix est celui d'une place de chaque session (le prix pour le groupe est dans « Pour votre équipe »). */ sansPrix?: boolean; /** Le titre est celui de la page (`h1`). */ principal?: boolean }) {
@@ -26,9 +27,9 @@ export function CarteService({ s, action, className, sansPrix = false, principal
       </div>
       {principal ? <h1 className="text-xl font-extrabold break-words text-foreground">{s.titre}</h1> : <h3 className="text-base font-extrabold break-words text-foreground">{s.titre}</h3>}
       <p className="text-sm break-words text-muted-foreground">{s.description}</p>
-      {s.livrables && s.livrables.length > 0 && (
+      {pack && s.livrables && s.livrables.length > 0 && (
         <div className="flex flex-col gap-1">
-          <b className="text-meta text-foreground">{pack ? t('contenu') : t('livrables')}</b>
+          <b className="text-meta text-foreground">{t('contenu')}</b>
           <ul className="flex flex-col gap-1">
             {s.livrables.map((l) => (
               <li key={l} className="flex items-start gap-1.5 text-sm break-words text-foreground-soft">

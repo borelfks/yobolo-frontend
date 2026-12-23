@@ -392,8 +392,6 @@
       },
       "devisInfo": "Sur devis : le client décrit son besoin et vous lui proposez un prix.",
       "attestation": "Attestation de participation à la fin",
-      "livrables": "Livrables",
-      "livrablesExemple": "Ex. : Rapport de diagnostic",
       "contenu": "Ce que comprend le pack",
       "contenuExemple": "Ex. : Audit de départ",
       "ajouterAide": "Entrée pour ajouter.",

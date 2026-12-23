@@ -91,7 +91,6 @@
     "devis": "On quotation",
     "pack": "{{prix}} for the package",
     "seance": "{{duree}} session",
-    "livrables": "Deliverables",
     "contenu": "What the package includes",
     "forfaitSeances": "{{seances}}-session bundle: {{prix}} (instead of {{avant}})",
     "attestation": "Certificate of attendance",

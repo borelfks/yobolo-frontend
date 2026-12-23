@@ -187,7 +187,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
       duree: x.type === 'formation' ? service?.duree : x.type === 'pack' ? undefined : Number(x.duree),
       dureeMois: x.type === 'pack' ? Number(x.duree) : undefined,
       forfait: x.type === 'consultation' && !sansPrix && x.forfait ? { seances: Number(x.seances), prix: montant(x.prixForfait) } : undefined,
-      livrables: x.type !== 'formation' && x.livrables.length ? x.livrables : undefined,
+      livrables: x.type === 'pack' && x.livrables.length ? x.livrables : undefined,
       participants: x.type === 'formation' ? service?.participants : undefined,
       attestation: x.type === 'formation' ? x.attestation : undefined,
       modes: x.modes,
@@ -262,9 +262,10 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
               <Textarea id="s-description" rows={3} maxLength={800} aria-invalid={!!e.description || undefined} {...register('description')} />
             </Champ>
           </div>
-          {v.type !== 'formation' && (
-            <Champ id="s-livrables" label={v.type === 'pack' ? t('champs.contenu') : t('champs.livrables')} requis={v.type === 'pack'} facultatif={v.type !== 'pack'} aide={t('champs.ajouterAide')} erreur={e.livrables?.message}>
-              <ListeEtiquettes id="s-livrables" valeurs={v.livrables} onChange={(x) => setValue('livrables', x, { shouldValidate: valider, shouldDirty: true })} placeholder={v.type === 'pack' ? t('champs.contenuExemple') : t('champs.livrablesExemple')} invalide={!!e.livrables} />
+          {/* Ce que comprend un pack (images du client) ; plus de livrables pour une consultation (2026-12-23). */}
+          {v.type === 'pack' && (
+            <Champ id="s-livrables" label={t('champs.contenu')} requis aide={t('champs.ajouterAide')} erreur={e.livrables?.message}>
+              <ListeEtiquettes id="s-livrables" valeurs={v.livrables} onChange={(x) => setValue('livrables', x, { shouldValidate: valider, shouldDirty: true })} placeholder={t('champs.contenuExemple')} invalide={!!e.livrables} />
             </Champ>
           )}
           {formation && (
