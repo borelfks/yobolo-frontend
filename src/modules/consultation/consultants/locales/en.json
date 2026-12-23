@@ -781,7 +781,11 @@
       "bouton": "Request competing quotes"
     },
     "telecharger": "Download the comparison (PDF)",
-    "etabliLe": "Comparison made on YIBOLO on {{date}}."
+    "etabliLe": "Comparison made on YIBOLO on {{date}}.",
+    "choisirCourt": "Choose",
+    "servicesCourt": "Services",
+    "choisirNom": "Choose {{nom}}",
+    "servicesNom": "See {{nom}}’s services"
   },
   "faitsDemande": {
     "domaine": "Consulting field",

@@ -781,7 +781,11 @@
       "bouton": "Demander un devis comparatif"
     },
     "telecharger": "Télécharger le comparatif (PDF)",
-    "etabliLe": "Comparatif établi sur YIBOLO le {{date}}."
+    "etabliLe": "Comparatif établi sur YIBOLO le {{date}}.",
+    "choisirCourt": "Choisir",
+    "servicesCourt": "Services",
+    "choisirNom": "Choisir {{nom}}",
+    "servicesNom": "Voir les services de {{nom}}"
   },
   "faitsDemande": {
     "domaine": "Domaine de consultation",

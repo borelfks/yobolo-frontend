@@ -91,10 +91,17 @@ function Comparaison() {
           <b className="text-sm text-foreground">{t('aComparer', { n: choisis.length, max: MAX_DEVIS })}</b>
           <ul className="flex flex-wrap items-center gap-2">
             {choisis.map((c) => (
-              <li key={c.id} className="flex items-center gap-2 rounded-full border border-border bg-muted py-1 pr-1 pl-1.5 text-sm font-semibold">
-                <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-7 text-xs" />
-                {c.nom}
-                <Button variant="ghost" size="icon-sm" aria-label={t('retirer', { nom: c.nom })} onClick={() => aller(choisis.filter((x) => x.id !== c.id).map((x) => x.id))}>
+              // Sur téléphone, la bulle de sa photo seule, avec sa croix : tous sur une ligne.
+              <li key={c.id} title={c.nom} className="relative flex items-center gap-2 text-sm font-semibold sm:rounded-full sm:border sm:border-border sm:bg-muted sm:py-1 sm:pr-1 sm:pl-1.5">
+                <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-12 text-xs max-sm:border-2 max-sm:border-card max-sm:shadow-raised sm:size-7" />
+                <span className="max-sm:sr-only">{c.nom}</span>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t('retirer', { nom: c.nom })}
+                  onClick={() => aller(choisis.filter((x) => x.id !== c.id).map((x) => x.id))}
+                  className="max-sm:absolute max-sm:-top-1.5 max-sm:-right-1.5 max-sm:size-6 max-sm:rounded-full max-sm:bg-card max-sm:shadow-thumb max-sm:after:absolute max-sm:after:-inset-2 max-sm:after:content-[''] max-sm:[&_svg]:size-3.5"
+                >
                   <X />
                 </Button>
               </li>
@@ -164,11 +171,17 @@ function Comparaison() {
                 <div key={c.id} role="cell" className="flex min-w-0 flex-col gap-2 max-sm:*:h-auto max-sm:*:min-h-9 max-sm:*:px-2 max-sm:*:py-1.5 max-sm:*:text-center max-sm:*:leading-tight max-sm:*:whitespace-normal">
                   {!moi(c) && (
                     <Button asChild size="md">
-                      <Lien to={ROUTES.demander(c.id)}>{t('choisir')}</Lien>
+                      <Lien to={ROUTES.demander(c.id)} aria-label={t('choisirNom', { nom: c.nom })}>
+                        <span className="max-sm:hidden">{t('choisir')}</span>
+                        <span className="sm:hidden">{t('choisirCourt')}</span>
+                      </Lien>
                     </Button>
                   )}
                   <Button asChild variant="secondary" size="md">
-                    <Lien to={ROUTES.consultant(c.id, 'services')}>{t('services')}</Lien>
+                    <Lien to={ROUTES.consultant(c.id, 'services')} aria-label={t('servicesNom', { nom: c.nom })}>
+                      <span className="max-sm:hidden">{t('services')}</span>
+                      <span className="sm:hidden">{t('servicesCourt')}</span>
+                    </Lien>
                   </Button>
                 </div>
               ))}
