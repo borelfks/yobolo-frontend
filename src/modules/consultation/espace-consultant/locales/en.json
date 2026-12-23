@@ -420,7 +420,10 @@
       "sessionsPubliees_one": "Session already published",
       "sessionsPubliees_other": "Sessions already published ({{count}})",
       "ajouterAutreSession": "Add another session",
-      "surSiteEquipe": "I can also run it at the client’s premises (on site), for a team"
+      "surSiteEquipe": "I can also run it at the client’s premises (on site), for a team",
+      "dureeMax": "Up to",
+      "dureeMaxAide": "To show a range: “1 to 2 h”.",
+      "dureeMaxAucune": "A single length"
     },
     "annuler": "Cancel",
     "publier": {

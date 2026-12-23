@@ -97,7 +97,8 @@
     "gratuite": "Free",
     "place": "From {{prix}} per place",
     "placeSeule": "{{prix}} per place",
-    "aPartirDe": "From"
+    "aPartirDe": "From",
+    "intervalle": "{{de}} to {{a}}"
   },
   "fiche": {
     "onglets": {

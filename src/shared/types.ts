@@ -630,8 +630,12 @@ export type ServiceConsultant = {
   tarif?: number
   /** Durée en minutes (consultation, formation). */
   duree?: number
+  /** Consultation : la durée la plus longue (« 1 à 2 h », 2026-12-23), en minutes ; absente : une seule durée. */
+  dureeMax?: number
   /** Durée d'un pack, en mois. */
   dureeMois?: number
+  /** Pack : la durée la plus longue (« 1 à 2 mois »), en mois. */
+  dureeMoisMax?: number
   forfait?: { seances: number; prix: number }
   /** Pack : ce qu'il comprend (plus de livrables pour une consultation, 2026-12-23). */
   livrables?: string[]

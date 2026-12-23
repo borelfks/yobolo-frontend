@@ -24,7 +24,7 @@ import { Switch } from '@/shared/shadcn/switch'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { Expert, FormatFormation, ModeIntervention, PrestationService, ServiceConsultant, TarificationService, TypeService } from '@/shared/types'
-import { DUREES_FORMATION, DUREES_PACK, DUREES_SEANCE, dureeEnClair, FORMATS_FORMATION, MODES_INTERVENTION, PRESTATIONS_SERVICE, TARIFICATIONS, TYPES_SERVICE } from '@/shared/utils/consultation'
+import { DUREES_FORMATION, DUREES_MAX_SEANCE, DUREES_PACK, DUREES_SEANCE, dureeEnClair, FORMATS_FORMATION, MODES_INTERVENTION, PRESTATIONS_SERVICE, TARIFICATIONS, TYPES_SERVICE } from '@/shared/utils/consultation'
 import { allerALErreur } from '@/shared/utils/erreurs'
 import { fcfa } from '@/shared/utils/format'
 import { creerSession, etatSession, resumerSessions } from '@/shared/utils/formations'
@@ -94,6 +94,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
           titre: z.string().trim().min(3, t('erreurs.titre')),
           description: z.string().trim().min(20, t('erreurs.description')),
           duree: z.string(),
+          dureeMax: z.string(),
           tarification: z.string(),
           tarif: z.string(),
           forfait: z.boolean(),
@@ -129,6 +130,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
     titre: service?.titre ?? '',
     description: service?.description ?? '',
     duree: String(service?.type === 'pack' ? (service.dureeMois ?? 3) : (service?.duree ?? (typeDepart === 'formation' ? 420 : typeDepart === 'pack' ? 3 : (moi.preferences?.duree ?? 60)))),
+    dureeMax: String((service?.type === 'pack' ? service.dureeMoisMax : service?.dureeMax) ?? ''),
     tarification: service?.tarification ?? 'heure',
     tarif: champMontant(service?.tarif),
     forfait: !!service?.forfait,
@@ -164,6 +166,11 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
     const d = dureeEnClair(m)
     return d.cle === 'jours' ? tc('consultation.duree.jours', { count: d.n }) : tc(`consultation.duree.${d.cle}`, { n: d.n })
   }
+  // La durée la plus longue : celles qui dépassent la plus courte, ou aucune (une seule durée).
+  const dureesMax = [
+    { value: '', label: t('champs.dureeMaxAucune') },
+    ...(v.type === 'pack' ? DUREES_PACK.filter((m) => m > Number(v.duree)).map((m) => ({ value: String(m), label: tc('consultation.duree.mois', { count: m }) })) : DUREES_MAX_SEANCE.filter((m) => m > Number(v.duree)).map((m) => ({ value: String(m), label: libelleDuree(m) }))),
+  ]
   const durees = v.type === 'pack' ? DUREES_PACK.map((m) => ({ value: String(m), label: tc('consultation.duree.mois', { count: m }) })) : (v.type === 'formation' ? DUREES_FORMATION : DUREES_SEANCE).map((m) => ({ value: String(m), label: libelleDuree(m) }))
 
   const enregistrer = handleSubmit(async (x) => {
@@ -185,7 +192,9 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
       // Une formation : repris de ses sessions (`resumerSessions`).
       tarif: x.type === 'formation' ? service?.tarif : sansPrix ? undefined : montant(x.tarif),
       duree: x.type === 'formation' ? service?.duree : x.type === 'pack' ? undefined : Number(x.duree),
+      dureeMax: x.type === 'consultation' && Number(x.dureeMax) > Number(x.duree) ? Number(x.dureeMax) : undefined,
       dureeMois: x.type === 'pack' ? Number(x.duree) : undefined,
+      dureeMoisMax: x.type === 'pack' && Number(x.dureeMax) > Number(x.duree) ? Number(x.dureeMax) : undefined,
       forfait: x.type === 'consultation' && !sansPrix && x.forfait ? { seances: Number(x.seances), prix: montant(x.prixForfait) } : undefined,
       livrables: x.type === 'pack' && x.livrables.length ? x.livrables : undefined,
       participants: x.type === 'formation' ? service?.participants : undefined,
@@ -231,6 +240,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
                   setValue('type', x as TypeService, { shouldDirty: true })
                   // La durée par défaut du nouveau type (une séance, une journée de formation, trois mois de pack).
                   setValue('duree', x === 'formation' ? '420' : x === 'pack' ? '3' : String(moi.preferences?.duree ?? 60))
+                  setValue('dureeMax', '')
                   if (x === 'formation' && sessions.length === 0) setSessions([sessionVide()])
                 }} className="flex-wrap justify-start gap-2" aria-label={t('champs.type')}>
                 {TYPES_SERVICE.map((x) => (
@@ -298,7 +308,21 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
               </Champ>
             )}
             <Champ id="s-duree" label={t(`champs.duree.${v.type === 'pack' ? 'pack' : 'consultation'}`)} requis>
-              <ListeDeroulante id="s-duree" valeur={v.duree} onChange={choisir('duree')} options={durees} grand />
+              <ListeDeroulante
+                id="s-duree"
+                valeur={v.duree}
+                onChange={(x) => {
+                  choisir('duree')(x)
+                  // La durée la plus longue reste plus longue que la plus courte.
+                  if (Number(v.dureeMax) <= Number(x)) setValue('dureeMax', '', { shouldDirty: true })
+                }}
+                options={durees}
+                grand
+              />
+            </Champ>
+            {/* « 1 à 2 h », « 1 à 3 mois » : la durée la plus longue, facultative (2026-12-23). */}
+            <Champ id="s-duree-max" label={t('champs.dureeMax')} facultatif aide={t('champs.dureeMaxAide')}>
+              <ListeDeroulante id="s-duree-max" valeur={v.dureeMax} onChange={(x) => setValue('dureeMax', x, { shouldDirty: true })} options={dureesMax} grand />
             </Champ>
           </div>
           {v.type === 'consultation' && !devis && (

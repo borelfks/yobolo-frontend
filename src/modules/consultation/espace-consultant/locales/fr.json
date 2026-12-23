@@ -420,7 +420,10 @@
       "sessionsPubliees_one": "Session déjà publiée",
       "sessionsPubliees_other": "Sessions déjà publiées ({{count}})",
       "ajouterAutreSession": "Ajouter une autre session",
-      "surSiteEquipe": "Je peux aussi l’organiser chez le client (sur site), pour une équipe"
+      "surSiteEquipe": "Je peux aussi l’organiser chez le client (sur site), pour une équipe",
+      "dureeMax": "Jusqu’à",
+      "dureeMaxAide": "Pour afficher un intervalle : « 1 à 2 h ».",
+      "dureeMaxAucune": "Une seule durée"
     },
     "annuler": "Annuler",
     "publier": {

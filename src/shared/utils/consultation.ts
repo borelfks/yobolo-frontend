@@ -48,6 +48,8 @@ export const TYPES_DOCUMENT: readonly DocumentConsultant['type'][] = ['diplome',
 export const DUREES_SEANCE = [30, 45, 60, 90, 120, 180, 240] as const
 export const DUREES_FORMATION = [120, 180, 240, 420, 840, 1260] as const
 export const DUREES_PACK = [1, 2, 3, 6, 12] as const
+/** La durée la plus longue d'une consultation (« 1 à 2 h », « 3 à 5 jours ») : une séance, ou jusqu'à 1, 2, 3, 5 jours (2026-12-23). */
+export const DUREES_MAX_SEANCE = [...DUREES_SEANCE, 420, 840, 1260, 2100] as const
 /** Les heures d'ouverture proposées pour les disponibilités, et les durées d'un créneau. */
 export const HEURES_DISPONIBILITE = ['07:00', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00'] as const
 export const CRENEAUX = [30, 45, 60, 90, 120] as const

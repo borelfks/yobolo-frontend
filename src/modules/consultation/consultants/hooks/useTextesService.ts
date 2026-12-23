@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { ServiceConsultant } from '@/shared/types'
 import { dureeEnClair } from '@/shared/utils/consultation'
-import { fcfa } from '@/shared/utils/format'
+import { fcfa, num } from '@/shared/utils/format'
 
 /**
  * Les textes d'un service, communs à la page publique et à l'espace du
@@ -30,6 +30,18 @@ export function useTextesService() {
     if (s.tarif === undefined || s.tarification === 'devis' || s.tarif === 0) return null
     return s.type === 'formation' ? t('placeSeule', { prix: fcfa(s.tarif) }) : prix(s)
   }
-  const dureeDe = (s: Pick<ServiceConsultant, 'type' | 'duree' | 'dureeMois'>) => (s.type === 'pack' ? tc('consultation.duree.mois', { count: s.dureeMois ?? 1 }) : duree(s.duree ?? 60))
+  // Une durée, ou un intervalle quand le consultant a donné la plus longue : « 1 à 2 h », « 45 min à 1 h », « 1 à 3 mois ».
+  const dureeDe = (s: Pick<ServiceConsultant, 'type' | 'duree' | 'dureeMax' | 'dureeMois' | 'dureeMoisMax'>) => {
+    if (s.type === 'pack') {
+      const de = s.dureeMois ?? 1
+      const a = s.dureeMoisMax
+      return a && a > de ? t('intervalle', { de: num(de), a: tc('consultation.duree.mois', { count: a }) }) : tc('consultation.duree.mois', { count: de })
+    }
+    const de = s.duree ?? 60
+    const a = s.type === 'consultation' ? s.dureeMax : undefined
+    if (!a || a <= de) return duree(de)
+    const memeUnite = dureeEnClair(de).cle === dureeEnClair(a).cle
+    return t('intervalle', { de: memeUnite ? num(dureeEnClair(de).n) : duree(de), a: duree(a) })
+  }
   return { duree, dureeDe, type, prix, prixSeul }
 }
