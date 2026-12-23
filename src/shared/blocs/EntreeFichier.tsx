@@ -1,24 +1,28 @@
 import { useEffect, useRef, useState, type ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Camera, ImageUp, RotateCcw } from 'lucide-react'
+import { Camera, Check, ImageUp, RotateCcw, X } from 'lucide-react'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Button } from '@/shared/shadcn/button'
+import { Dialog, DialogContent, DialogTitle } from '@/shared/shadcn/dialog'
 
 /** Le champ accepte-t-il des photos (« image/png », « .jpg »…) ? Sans `accept`, oui. */
 const accepteDesPhotos = (accept?: string) => !accept || /image|\.jpe?g|\.png|\.webp|\.heic/i.test(accept)
 /** Accepte-t-il aussi autre chose que des photos (PDF, Word…) ? « Choisir un fichier » plutôt que « Choisir une photo ». */
 const accepteAutreChose = (accept?: string) => !!accept && accept.split(',').some((a) => !/image|\.jpe?g|\.png|\.webp|\.heic/i.test(a.trim()))
-/** Un écran tactile (téléphone, tablette) : son appareil photo s'ouvre directement. */
+/** Un écran tactile (téléphone, tablette) : la caméra de dos d'abord. */
 const ecranTactile = () => window.matchMedia('(pointer: coarse)').matches
+/** Le navigateur sait-il ouvrir la caméra dans la page ? */
+const cameraPossible = () => !!navigator.mediaDevices?.getUserMedia
 
 /**
  * Le champ de fichier de l'application (demande du 2026-12-23 : « partout où
  * on accepte les photos, donne le choix de prendre la photo ou de la
  * choisir »). Il s'emploie comme `<input type="file">`, avec les mêmes
  * propriétés et le même `onChange`. Quand il accepte des photos, un clic ouvre
- * d'abord « Ajouter une photo » : « Prendre une photo » (sur téléphone,
- * l'appareil photo ; sur ordinateur, la webcam dans la fenêtre) ou « Choisir
- * une photo » (ou « Choisir un fichier » s'il accepte aussi des documents).
+ * d'abord « Ajouter une photo » : « Prendre une photo » (la caméra s'ouvre dans
+ * l'application, en grand, en plein écran sur téléphone ; sans caméra dans la
+ * page, l'appareil photo du téléphone) ou « Choisir une photo » (ou « Choisir
+ * un fichier » s'il accepte aussi des documents).
  * La photo prise arrive dans le `onChange` comme un fichier choisi.
  */
 export function EntreeFichier({ ref, accept, onClick, ...props }: Omit<ComponentProps<'input'>, 'type'>) {
@@ -49,10 +53,11 @@ export function EntreeFichier({ ref, accept, onClick, ...props }: Omit<Component
     direct.current = true
     champ.current?.click()
   }
+  // La caméra dans la page, partout (aussi en vue téléphone sur un ordinateur, qui n'a pas d'appareil photo à ouvrir).
   const prendre = () => {
     setChoix(false)
-    if (ecranTactile()) appareil.current?.click()
-    else setWebcam(true)
+    if (cameraPossible()) setWebcam(true)
+    else appareil.current?.click()
   }
   return (
     <>
@@ -90,6 +95,7 @@ export function EntreeFichier({ ref, accept, onClick, ...props }: Omit<Component
           <Fenetre
             ouverte={choix}
             onFermer={() => setChoix(false)}
+            largeur="etroite"
             titre={t('photo.titre')}
             pied={
               <Button variant="secondary" onClick={() => setChoix(false)}>
@@ -111,6 +117,10 @@ export function EntreeFichier({ ref, accept, onClick, ...props }: Omit<Component
           {webcam && (
             <PriseWebcam
               onFermer={() => setWebcam(false)}
+              onChoisir={() => {
+                setWebcam(false)
+                choisir()
+              }}
               onPhoto={(f) => {
                 setWebcam(false)
                 transmettre(f)
@@ -123,8 +133,15 @@ export function EntreeFichier({ ref, accept, onClick, ...props }: Omit<Component
   )
 }
 
-/** Prendre une photo avec la webcam d'un ordinateur : l'image en direct, « Prendre la photo », puis « Reprendre » ou « Utiliser cette photo ». */
-function PriseWebcam({ onFermer, onPhoto }: { onFermer: () => void; onPhoto: (f: File) => void }) {
+/**
+ * Prendre une photo avec la caméra (webcam d'un ordinateur, caméra de dos d'un
+ * téléphone), sur toute la page comme l'appareil photo d'un téléphone (demande
+ * du 2026-12-23) : l'image en direct sur tout l'écran, un gros bouton rond au
+ * milieu en bas pour prendre la photo, une croix pour fermer ; puis la photo
+ * prise, « Reprendre » ou « Utiliser cette photo ». Sans caméra : un message
+ * et « Choisir une photo ».
+ */
+function PriseWebcam({ onFermer, onPhoto, onChoisir }: { onFermer: () => void; onPhoto: (f: File) => void; onChoisir: () => void }) {
   const { t } = useTranslation()
   const video = useRef<HTMLVideoElement>(null)
   const flux = useRef<MediaStream | null>(null)
@@ -137,7 +154,7 @@ function PriseWebcam({ onFermer, onPhoto }: { onFermer: () => void; onPhoto: (f:
       return
     }
     navigator.mediaDevices
-      .getUserMedia({ video: true, audio: false })
+      .getUserMedia({ video: { facingMode: ecranTactile() ? 'environment' : 'user' }, audio: false })
       .then((s) => {
         if (annule) return s.getTracks().forEach((p) => p.stop())
         flux.current = s
@@ -169,41 +186,57 @@ function PriseWebcam({ onFermer, onPhoto }: { onFermer: () => void; onPhoto: (f:
     )
   }
   return (
-    <Fenetre
-      ouverte
-      onFermer={onFermer}
-      titre={t('photo.prendre')}
-      pied={
-        prise ? (
-          <>
-            <Button variant="secondary" onClick={() => setPrise(null)}>
-              <RotateCcw aria-hidden />
-              {t('photo.reprendre')}
-            </Button>
-            <Button onClick={() => onPhoto(prise.fichier)}>{t('photo.utiliser')}</Button>
-          </>
-        ) : (
-          <>
-            <Button variant="secondary" onClick={onFermer}>
-              {t('photo.annuler')}
-            </Button>
-            <Button disabled={etat !== 'pret'} onClick={declencher}>
-              <Camera aria-hidden />
-              {t('photo.declencher')}
-            </Button>
-          </>
-        )
-      }
-    >
-      {etat === 'indisponible' ? (
-        <p className="rounded-md bg-muted p-4 text-sm text-muted-foreground">{t('photo.indisponible')}</p>
-      ) : (
-        <div className="overflow-hidden rounded-md bg-foreground">
-          {/* La vidéo reste en place sous la photo prise : « Reprendre » la retrouve tout de suite. */}
-          <video ref={video} autoPlay playsInline muted className={prise ? 'hidden' : 'aspect-video w-full object-cover'} />
-          {prise && <img src={prise.url} alt={t('photo.apercu')} className="aspect-video w-full object-contain" />}
+    <Dialog open onOpenChange={(o) => !o && onFermer()}>
+      <DialogContent showCloseButton={false} aria-describedby={undefined} className="inset-0 flex h-dvh max-h-dvh w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-0 bg-foreground p-0 text-white sm:max-w-none">
+        <DialogTitle className="sr-only">{t('photo.prendre')}</DialogTitle>
+        {/* L'image sur toute la page ; la vidéo reste sous la photo prise : « Reprendre » la retrouve tout de suite. */}
+        <div className="relative min-h-0 flex-1">
+          <video ref={video} autoPlay playsInline muted className={prise ? 'hidden' : 'absolute inset-0 size-full object-cover'} />
+          {prise && <img src={prise.url} alt={t('photo.apercu')} className="absolute inset-0 size-full object-contain" />}
+          {etat === 'indisponible' && (
+            <div className="absolute inset-0 grid place-items-center p-6">
+              <div className="flex max-w-sm flex-col items-center gap-4 text-center">
+                <Camera className="size-10 text-white/70" aria-hidden />
+                <p className="text-sm text-white/85">{t('photo.indisponible')}</p>
+                <Button onClick={onChoisir}>
+                  <ImageUp aria-hidden />
+                  {t('photo.choisir')}
+                </Button>
+              </div>
+            </div>
+          )}
+          <Button variant="ghost" size="icon" aria-label={t('photo.annuler')} onClick={onFermer} className="absolute top-4 right-4 rounded-full bg-black/40 text-white hover:bg-black/60 hover:text-white">
+            <X />
+          </Button>
         </div>
-      )}
-    </Fenetre>
+        {/* En bas, au milieu : le déclencheur ; après la photo, Reprendre et Utiliser cette photo. */}
+        {etat !== 'indisponible' && (
+          <div className="flex items-center justify-center gap-4 px-4 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+            {prise ? (
+              <>
+                <Button variant="outline" size="lg" onClick={() => setPrise(null)} className="border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white">
+                  <RotateCcw aria-hidden />
+                  {t('photo.reprendre')}
+                </Button>
+                <Button size="lg" onClick={() => onPhoto(prise.fichier)}>
+                  <Check aria-hidden />
+                  {t('photo.utiliser')}
+                </Button>
+              </>
+            ) : (
+              <Button
+                variant="ghost"
+                disabled={etat !== 'pret'}
+                onClick={declencher}
+                aria-label={t('photo.declencher')}
+                className="size-[72px] rounded-full border-4 border-white p-0 transition-transform hover:bg-white/10 active:scale-95 disabled:bg-transparent disabled:opacity-40 motion-reduce:transition-none"
+              >
+                <span aria-hidden className="size-14 rounded-full bg-white" />
+              </Button>
+            )}
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
   )
 }
