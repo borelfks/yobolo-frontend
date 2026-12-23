@@ -1,32 +1,29 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CalendarCheck, Funnel, MapPin, RotateCcw, type LucideIcon } from 'lucide-react'
+import { Funnel, MapPin, RotateCcw, type LucideIcon } from 'lucide-react'
 import { Button } from '@/shared/shadcn/button'
-import { cn } from '@/shared/utils/cn'
 import type { OptionFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
 import { CaseFiltre } from '@/modules/ecole/etablissements/components/liste/Vues'
 
-/** Une rubrique à cocher de « Affiner les résultats » (Type de service, Mode d’intervention, Domaine…). */
-export type RubriqueCases = { cle: string; titre: string; icone: LucideIcon; options: OptionFiltre[]; coches: string[]; defile?: boolean }
+/** Une rubrique à cocher de « Affiner les résultats » (Type de service, Mode d’intervention). */
+export type RubriqueCases = { cle: string; titre: string; icone: LucideIcon; options: OptionFiltre[]; coches: string[] }
 
 /**
  * « Affiner les résultats » de la liste Consultation (image du client,
  * 2026-12-23), sur le modèle de celui des auto-écoles : la localisation
  * (région, ville), puis chaque rubrique à cocher avec le nombre de résultats
- * de chaque choix (plusieurs possibles), « Disponible cette semaine » et
- * « Réinitialiser les filtres ». Sur ordinateur seulement : sur téléphone,
- * les mêmes filtres sont dans la barre du haut et la rangée de pilules.
+ * de chaque choix (plusieurs possibles) et « Réinitialiser les filtres ». Sur
+ * ordinateur seulement : sur téléphone, les mêmes filtres sont dans la barre
+ * du haut et la rangée de pilules.
  */
 export function FiltresConsultation({
   localisation,
   rubriques,
-  dispo,
   onCocher,
   onReinitialiser,
 }: {
   localisation: ReactNode
   rubriques: RubriqueCases[]
-  dispo: { libelle: string; actif: boolean; onChange: (actif: boolean) => void }
   onCocher: (cle: string, valeurs: string[]) => void
   onReinitialiser: () => void
 }) {
@@ -52,7 +49,7 @@ export function FiltresConsultation({
           r.options.length > 0 && (
             <section key={r.cle} className="flex flex-col gap-1">
               {titreRubrique(r.icone, r.titre)}
-              <ul className={cn('flex flex-col gap-0.5', r.defile && 'max-h-60 overflow-y-auto')}>
+              <ul className="flex flex-col gap-0.5">
                 {r.options.map((o) => (
                   <li key={o.valeur}>
                     <CaseFiltre coche={r.coches.includes(o.valeur)} libelle={o.libelle} nombre={o.nombre ?? 0} onChange={(c) => onCocher(r.cle, c ? [...r.coches, o.valeur] : r.coches.filter((v) => v !== o.valeur))} />
@@ -62,10 +59,6 @@ export function FiltresConsultation({
             </section>
           ),
       )}
-      <section className="flex flex-col gap-1">
-        {titreRubrique(CalendarCheck, t('disponibilite'))}
-        <CaseFiltre coche={dispo.actif} libelle={dispo.libelle} onChange={dispo.onChange} />
-      </section>
       <Button variant="secondary" className="w-full" onClick={onReinitialiser}>
         <RotateCcw aria-hidden />
         {t('reinitialiser')}

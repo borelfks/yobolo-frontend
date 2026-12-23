@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Briefcase, Building2, Coins, Languages, Layers, MapPin, Video } from 'lucide-react'
+import { Briefcase, Building2, Languages, Layers, MapPin, Video } from 'lucide-react'
 import { useConsultants, type ConsultantResume } from '@/data/hooks'
 import { FiltresConsultation, type RubriqueCases } from '@/modules/consultation/consultants/components/FiltresConsultation'
 import { SqueletteConsultants, VignetteConsultant, VignetteFormation } from '@/modules/consultation/consultants/components/Vignettes'
@@ -8,7 +8,6 @@ import {
   FILTRES_CONSULTANTS,
   FILTRES_FORMATIONS,
   PAR_PAGE_CONSULTANTS,
-  TRANCHES_PRIX,
   TRIS_CONSULTANTS,
   texteConsultant,
   texteFormation,
@@ -22,7 +21,7 @@ import {
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { BarreFiltres, ChampFiltre, type FiltreBarre, type GroupeFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
 import { EnteteListe, RangeePilules } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
-import { FiltreBascule, FiltreListe } from '@/modules/ecole/etablissements/components/liste/FiltreListe'
+import { FiltreListe } from '@/modules/ecole/etablissements/components/liste/FiltreListe'
 import { MiseEnPageVue } from '@/modules/ecole/etablissements/components/liste/Vues'
 import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { SquelettePageListe } from '@/modules/ecole/etablissements/components/Vignette'
@@ -35,19 +34,16 @@ import { FORMATS_FORMATION, MODES_INTERVENTION, TYPES_SERVICE } from '@/shared/u
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** L'ordre des rubriques de « Affiner les résultats » (image du client) : Type de service, Mode d’intervention, puis les autres. */
-const ORDRE_RUBRIQUES: string[] = ['type', 'format', 'mode', 'domaine', 'langue', 'prix']
-
 /**
  * « Consultation » (canevas, page 4) : trouver un consultant vérifié par YIBOLO
  * ou une formation. Le gabarit des listes d'écoles : les deux vues en pilules ;
  * les filtres organisés comme l'image du client (2026-12-23), sur le modèle des
  * auto-écoles : en haut, la recherche, Localisation, Type de service (Type de
- * formation dans la vue Formations) et Mode d’intervention ; à gauche,
- * « Affiner les résultats » : région et ville, puis les rubriques à cocher
- * (Type de service, Mode d’intervention, Domaine, Langue, Prix) et
- * « Disponible cette semaine » (prochain créneau libre calculé). Le nombre et
- * le tri, la pagination. Tout est dans l'adresse.
+ * formation dans la vue Formations), Mode d’intervention, Domaine et Langue ;
+ * à gauche, « Affiner les résultats » : région et ville, puis Type de service
+ * et Mode d’intervention à cocher (plus de Prix ni de « Disponible cette
+ * semaine », retirés à la demande). Le nombre et le tri, la pagination. Tout
+ * est dans l'adresse.
  */
 export function Consultants() {
   return (
@@ -74,18 +70,12 @@ function Liste() {
   const qBrut = params.get('q') ?? ''
   const q = qBrut.trim().toLowerCase()
   const tri = parmi(params.get('tri'), TRIS_CONSULTANTS)
-  // « Disponible cette semaine » : un créneau libre aujourd'hui ou d'ici dimanche.
-  const dispoSemaine = params.get('dispo') === 'semaine'
-  const disponible = (c: ConsultantResume) => {
-    const d = disponibilite(c.id)
-    return d === 'aujourdhui' || d === 'semaine'
-  }
   const formations: FormationConsultant[] = consultants.flatMap((c) => c.services.filter((s) => s.type === 'formation').map((s) => ({ s, c })))
 
   // Vue Consultants
-  const passeC = (c: ConsultantResume, sauf?: FiltreConsultant) => passeFiltres((f) => valeursConsultant(c, f), selC, FILTRES_CONSULTANTS, sauf) && (!q || texteConsultant(c).includes(q)) && (!dispoSemaine || disponible(c))
+  const passeC = (c: ConsultantResume, sauf?: FiltreConsultant) => passeFiltres((f) => valeursConsultant(c, f), selC, FILTRES_CONSULTANTS, sauf) && (!q || texteConsultant(c).includes(q))
   // Vue Formations
-  const passeF = (x: FormationConsultant, sauf?: FiltreFormation) => passeFiltres((f) => valeursFormation(x, f), selF, FILTRES_FORMATIONS, sauf) && (!q || texteFormation(x).includes(q)) && (!dispoSemaine || disponible(x.c))
+  const passeF = (x: FormationConsultant, sauf?: FiltreFormation) => passeFiltres((f) => valeursFormation(x, f), selF, FILTRES_FORMATIONS, sauf) && (!q || texteFormation(x).includes(q))
   const listeC = trierConsultants(
     consultants.filter((c) => passeC(c)),
     tri,
@@ -107,8 +97,8 @@ function Liste() {
       p.delete(f)
       valeurs.forEach((v) => p.append(f, v))
     })
-  const toutEffacer = () => modifier((p) => [...FILTRES_CONSULTANTS, ...FILTRES_FORMATIONS, 'q', 'dispo'].forEach((k) => p.delete(k)))
-  const aFiltres = filtres.some((f) => (selection[f] ?? []).length > 0) || !!q || dispoSemaine
+  const toutEffacer = () => modifier((p) => [...FILTRES_CONSULTANTS, ...FILTRES_FORMATIONS, 'q'].forEach((k) => p.delete(k)))
+  const aFiltres = filtres.some((f) => (selection[f] ?? []).length > 0) || !!q
 
   const choisir = (f: string, valeur: string) => modifier((p) => (valeur ? p.set(f, valeur) : p.delete(f)))
   const libelle = (f: FiltreConsultant | FiltreFormation, v: string) =>
@@ -118,10 +108,8 @@ function Liste() {
         ? tc(`consultation.formats.${v as (typeof FORMATS_FORMATION)[number]}`)
         : f === 'mode'
           ? tc(`consultation.modesCourts.${v as (typeof MODES_INTERVENTION)[number]}`)
-          : f === 'prix'
-            ? t(`prix.${v as (typeof TRANCHES_PRIX)[number]}`)
-            : v
-  const ORDRES: Partial<Record<FiltreConsultant | FiltreFormation, readonly string[]>> = { type: TYPES_SERVICE, format: FORMATS_FORMATION, mode: MODES_INTERVENTION, prix: TRANCHES_PRIX }
+          : v
+  const ORDRES: Partial<Record<FiltreConsultant | FiltreFormation, readonly string[]>> = { type: TYPES_SERVICE, format: FORMATS_FORMATION, mode: MODES_INTERVENTION }
   const options = (f: FiltreConsultant | FiltreFormation) => {
     const brutes =
       vue === 'formations' ? optionsDuFiltre(formations, f as FiltreFormation, valeursFormation, (x) => passeF(x, f as FiltreFormation)) : optionsDuFiltre(consultants, f as FiltreConsultant, valeursConsultant, (c) => passeC(c, f as FiltreConsultant))
@@ -144,25 +132,26 @@ function Liste() {
       cle: f,
       icone,
       libelle: libelleChamp,
-      tous: t(`tous.${f === 'format' ? 'type' : (f as 'type' | 'mode' | 'region' | 'ville')}`),
+      tous: t(`tous.${f}`),
       valeur: coches[0] ?? '',
       resume: coches.length > 1 ? coches.map((v) => libelle(f, v)).join(', ') : undefined,
       groupes,
-      recherche: f === 'ville' || f === 'region' ? t(`chercher.${f}`) : undefined,
+      recherche: f === 'ville' || f === 'region' || f === 'domaine' || f === 'langue' ? t(`chercher.${f}`) : undefined,
     }
   }
-  const barre: FiltreBarre[] = [champ('ville', MapPin, t('affiner.localisation'), parRegion), champ(typeService, Layers, t(`filtres.${typeService}`), [{ options: options(typeService) }]), champ('mode', Video, t('filtres.mode'), [{ options: options('mode') }])]
+  const barre: FiltreBarre[] = [
+    champ('ville', MapPin, t('affiner.localisation'), parRegion),
+    champ(typeService, Layers, t(`filtres.${typeService}`), [{ options: options(typeService) }]),
+    champ('mode', Video, t('filtres.mode'), [{ options: options('mode') }]),
+    champ('domaine', Briefcase, t('filtres.domaine'), [{ options: options('domaine') }]),
+    champ('langue', Languages, t('filtres.langue'), [{ options: options('langue') }]),
+  ]
   const localisation = (['region', 'ville'] as const).map((f) => {
     const c = champ(f, f === 'region' ? MapPin : Building2, t(`filtres.${f}`), f === 'region' ? [{ options: options('region') }] : parRegion)
     return <ChampFiltre key={f} icone={c.icone} libelle={c.libelle} tous={c.tous} valeur={c.valeur} groupes={c.groupes} recherche={c.recherche} resume={c.resume} onChange={(v) => choisir(f, v)} />
   })
-  const icones = { type: Layers, format: Layers, mode: Video, domaine: Briefcase, langue: Languages, prix: Coins }
-  const rubriques: RubriqueCases[] = filtres
-    .filter((f): f is Exclude<FiltreConsultant | FiltreFormation, 'region' | 'ville'> => f !== 'region' && f !== 'ville')
-    // L'ordre de l'image : Type de service, Mode d’intervention, puis les autres.
-    .toSorted((a, b) => ORDRE_RUBRIQUES.indexOf(a) - ORDRE_RUBRIQUES.indexOf(b))
-    .map((f) => ({ cle: f, titre: t(`filtres.${f}`), icone: icones[f], options: options(f), coches: selection[f] ?? [], defile: f === 'domaine' }))
-  const dispo = { libelle: t('dispoSemaine'), actif: dispoSemaine, onChange: (on: boolean) => modifier((p) => (on ? p.set('dispo', 'semaine') : p.delete('dispo'))) }
+  // À gauche, comme l'image : Type de service et Mode d’intervention à cocher (Domaine et Langue sont en haut).
+  const rubriques: RubriqueCases[] = ([typeService, 'mode'] as const).map((f) => ({ cle: f, titre: t(`filtres.${f}`), icone: f === 'mode' ? Video : Layers, options: options(f), coches: selection[f] ?? [] }))
 
   return (
     <>
@@ -177,18 +166,13 @@ function Liste() {
         ]}
         recherche={<BarreFiltres key={vue} texte={qBrut} placeholder={t(`recherche.${vue}`)} filtres={barre} onTexte={(v) => choisir('q', v)} onFiltre={choisir} onEffacer={toutEffacer} actifs={aFiltres} />}
         filtres={
-          // Sur téléphone, sans la colonne de gauche : les autres filtres en pilules.
+          // Sur téléphone, sans la colonne de gauche : la région en pilule.
           <RangeePilules className="lg:hidden">
-            {filtres
-              .filter((f) => f !== typeService && f !== 'mode' && f !== 'ville')
-              .map((f) => (
-                <FiltreListe key={f} titre={t(`filtres.${f}`)} options={options(f)} coches={selection[f] ?? []} onChange={(v) => cocher(f, v)} recherche={f === 'domaine' ? t('chercherDomaine') : undefined} resultats={resultats} />
-              ))}
-            <FiltreBascule libelle={dispo.libelle} actif={dispo.actif} onChange={dispo.onChange} />
+            <FiltreListe titre={t('filtres.region')} options={options('region')} coches={selection.region ?? []} onChange={(v) => cocher('region', v)} resultats={resultats} />
           </RangeePilules>
         }
       />
-      <MiseEnPageVue colonne={<FiltresConsultation localisation={localisation} rubriques={rubriques} dispo={dispo} onCocher={cocher} onReinitialiser={toutEffacer} />}>
+      <MiseEnPageVue colonne={<FiltresConsultation localisation={localisation} rubriques={rubriques} onCocher={cocher} onReinitialiser={toutEffacer} />}>
         <BarreResultats
           texte={resultats}
           tri={{

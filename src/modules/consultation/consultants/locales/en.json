@@ -22,14 +22,7 @@
       "mode": "How they work",
       "region": "Region",
       "ville": "City",
-      "langue": "Language",
-      "prix": "Price"
-    },
-    "chercherDomaine": "Search a field",
-    "prix": {
-      "moins25": "Under 25,000 FCFA",
-      "de25a50": "25,000 to 50,000 FCFA",
-      "plus50": "Over 50,000 FCFA"
+      "langue": "Language"
     },
     "resultats": {
       "consultants_one": "{{count}} checked consultant",
@@ -54,22 +47,25 @@
     },
     "reinitialiser": "Reset filters",
     "toutEffacer": "Clear all",
-    "dispoSemaine": "Available this week",
     "affiner": {
       "titre": "Refine results",
       "localisation": "Location",
-      "disponibilite": "Availability",
       "reinitialiser": "Reset filters"
     },
     "tous": {
       "type": "All (Consultation or Training)",
+      "format": "All types",
       "mode": "All modes",
       "region": "All regions",
-      "ville": "All of Cameroon"
+      "ville": "All of Cameroon",
+      "domaine": "All fields",
+      "langue": "All languages"
     },
     "chercher": {
       "region": "Search a region",
-      "ville": "Search a city"
+      "ville": "Search a city",
+      "domaine": "Search a field",
+      "langue": "Search a language"
     }
   },
   "vignette": {

@@ -22,14 +22,7 @@
       "mode": "Mode d’intervention",
       "region": "Région",
       "ville": "Ville",
-      "langue": "Langue",
-      "prix": "Prix"
-    },
-    "chercherDomaine": "Chercher un domaine",
-    "prix": {
-      "moins25": "Moins de 25 000 FCFA",
-      "de25a50": "25 000 à 50 000 FCFA",
-      "plus50": "Plus de 50 000 FCFA"
+      "langue": "Langue"
     },
     "resultats": {
       "consultants_one": "{{count}} consultant vérifié",
@@ -54,22 +47,25 @@
     },
     "reinitialiser": "Réinitialiser les filtres",
     "toutEffacer": "Tout effacer",
-    "dispoSemaine": "Disponible cette semaine",
     "affiner": {
       "titre": "Affiner les résultats",
       "localisation": "Localisation",
-      "disponibilite": "Disponibilité",
       "reinitialiser": "Réinitialiser les filtres"
     },
     "tous": {
       "type": "Tous (Consultation ou Formation)",
+      "format": "Tous les types",
       "mode": "Tous les modes",
       "region": "Toutes les régions",
-      "ville": "Tout le Cameroun"
+      "ville": "Tout le Cameroun",
+      "domaine": "Tous les domaines",
+      "langue": "Toutes les langues"
     },
     "chercher": {
       "region": "Chercher une région",
-      "ville": "Chercher une ville"
+      "ville": "Chercher une ville",
+      "domaine": "Chercher un domaine",
+      "langue": "Chercher une langue"
     }
   },
   "vignette": {
