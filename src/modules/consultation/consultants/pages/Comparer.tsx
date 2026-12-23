@@ -25,8 +25,16 @@ import { ROUTES } from '@/shared/utils/routes'
 
 const CRITERES = ['domaines', 'experience', 'tarifs', 'disponibilite', 'modes', 'formations', 'avis', 'certifications', 'langues', 'ville'] as const
 type Critere = (typeof CRITERES)[number]
-/** Les colonnes du tableau : les critères (ordinateur), puis un consultant par colonne. */
-const COLONNES = { 1: 'sm:grid-cols-[200px_minmax(0,1fr)]', 2: 'sm:grid-cols-[200px_repeat(2,minmax(0,1fr))]', 3: 'sm:grid-cols-[200px_repeat(3,minmax(0,1fr))]' } as const
+/**
+ * Les colonnes du tableau : sur ordinateur, les critères puis un consultant par
+ * colonne ; sur téléphone, un consultant par colonne, le critère en titre sur
+ * toute la largeur au-dessus de ses valeurs (comme un comparateur).
+ */
+const COLONNES = {
+  1: 'grid-cols-1 sm:grid-cols-[200px_minmax(0,1fr)]',
+  2: 'grid-cols-2 sm:grid-cols-[200px_repeat(2,minmax(0,1fr))]',
+  3: 'grid-cols-3 sm:grid-cols-[200px_repeat(3,minmax(0,1fr))]',
+} as const
 
 /**
  * « Comparer des consultants » (canevas, page 4) : 3 consultants au plus, côte
@@ -35,8 +43,9 @@ const COLONNES = { 1: 'sm:grid-cols-[200px_minmax(0,1fr)]', 2: 'sm:grid-cols-[20
  * « Choisir ce consultant » mène à « Demander une consultation » ; « Demander
  * un devis comparatif » envoie la même demande à tous. Les consultants sont
  * dans l'adresse (`?ids=`) ; on en ajoute depuis la page publique ou « Mes favoris ».
- * « Télécharger le comparatif (PDF) » imprime le tableau seul (date du jour) ;
- * « Partager » envoie le lien de la comparaison.
+ * En bas du comparatif, « Télécharger le comparatif (PDF) » imprime le tableau
+ * seul (date du jour) et « Partager » envoie le lien de la comparaison. Sur
+ * téléphone, les consultants restent en colonnes (un comparateur).
  */
 export function Comparer() {
   return (
@@ -77,14 +86,6 @@ function Comparaison() {
             <p className="text-sm text-muted-foreground print:hidden">{t('sousTitre')}</p>
             <p className="hidden text-sm text-muted-foreground print:block">{t('etabliLe', { date: formaterDate(maintenant, 'longue') })}</p>
           </div>
-          {choisis.length > 0 && (
-            <div data-imprimer="non" className="flex flex-wrap gap-2 max-sm:w-full max-sm:*:flex-1">
-              <Button variant="outline" onClick={() => window.print()}>
-                <Download aria-hidden /> {t('telecharger')}
-              </Button>
-              <BoutonPartager titre={t('titre')} />
-            </div>
-          )}
         </div>
         <div data-imprimer="non" className="flex flex-col gap-2">
           <b className="text-sm text-foreground">{t('aComparer', { n: choisis.length, max: MAX_DEVIS })}</b>
@@ -131,13 +132,13 @@ function Comparaison() {
       ) : (
         <Carte className="gap-0 p-0">
           <div role="table" aria-label={t('titre')} className="flex flex-col">
-            <div role="row" className={cn('grid grid-cols-1 gap-3 border-b border-border p-4', COLONNES[choisis.length as 1 | 2 | 3])}>
+            <div role="row" className={cn('grid gap-3 border-b border-border p-4 max-sm:gap-2 max-sm:px-3', COLONNES[choisis.length as 1 | 2 | 3])}>
               <span role="columnheader" className="text-xs font-bold tracking-wide text-muted-foreground uppercase max-sm:sr-only">
                 {t('critere')}
               </span>
-              <div className={cn('grid gap-3 sm:contents', choisis.length === 1 ? 'grid-cols-1' : choisis.length === 2 ? 'grid-cols-2' : 'grid-cols-3')}>
+              <div className="contents">
                 {choisis.map((c) => (
-                  <div key={c.id} role="columnheader" className="flex min-w-0 flex-col items-start gap-1.5">
+                  <div key={c.id} role="columnheader" className="flex min-w-0 flex-col items-start gap-1.5 max-sm:items-center max-sm:text-center">
                     <PhotoConsultant src={c.photo || undefined} nom={c.nom} civilite={c.civilite} className="size-10 text-sm sm:size-12" />
                     <Lien to={ROUTES.consultant(c.id)} className="text-sm font-extrabold break-words text-foreground hover:text-primary hover:underline">
                       {c.nom}
@@ -156,11 +157,11 @@ function Comparaison() {
                 ))}
               </Ligne>
             ))}
-            <div data-imprimer="non" role="row" className={cn('grid grid-cols-1 gap-3 p-4', COLONNES[choisis.length as 1 | 2 | 3])}>
+            <div data-imprimer="non" role="row" className={cn('grid gap-3 p-4 max-sm:gap-2 max-sm:px-3', COLONNES[choisis.length as 1 | 2 | 3])}>
               <span role="cell" className="max-sm:hidden" />
               {choisis.map((c) => (
-                <div key={c.id} role="cell" className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-muted-foreground sm:hidden">{c.nom}</span>
+                // Sur téléphone, les boutons dans la colonne du consultant : leur texte passe à la ligne.
+                <div key={c.id} role="cell" className="flex min-w-0 flex-col gap-2 max-sm:*:h-auto max-sm:*:min-h-9 max-sm:*:px-2 max-sm:*:py-1.5 max-sm:*:text-center max-sm:*:leading-tight max-sm:*:whitespace-normal">
                   {!moi(c) && (
                     <Button asChild size="md">
                       <Lien to={ROUTES.demander(c.id)}>{t('choisir')}</Lien>
@@ -172,6 +173,13 @@ function Comparaison() {
                 </div>
               ))}
             </div>
+          </div>
+          {/* En bas du comparatif (demande du 2026-12-23 : pas en haut de la page). */}
+          <div data-imprimer="non" className="flex flex-wrap justify-end gap-2 border-t border-border p-4 max-sm:px-3 max-sm:*:flex-1">
+            <Button variant="outline" onClick={() => window.print()}>
+              <Download aria-hidden /> {t('telecharger')}
+            </Button>
+            <BoutonPartager titre={t('titre')} />
           </div>
         </Carte>
       )}
@@ -191,11 +199,11 @@ function Comparaison() {
   )
 }
 
-/** Une ligne du tableau : le critère, puis la valeur de chaque consultant. */
+/** Une ligne du tableau : le critère (sur téléphone, en titre sur toute la largeur), puis la valeur de chaque consultant. */
 function Ligne({ libelle, nombre, children }: { libelle: string; nombre: number; children: ReactNode }) {
   return (
-    <div role="row" className={cn('grid grid-cols-1 gap-2 border-b border-border px-4 py-3 sm:gap-3', COLONNES[nombre as 1 | 2 | 3])}>
-      <span role="rowheader" className="text-sm font-bold text-foreground">
+    <div role="row" className={cn('grid gap-x-2 gap-y-1.5 border-b border-border px-3 py-3 sm:gap-3 sm:px-4', COLONNES[nombre as 1 | 2 | 3])}>
+      <span role="rowheader" className="col-span-full text-sm font-bold text-foreground sm:col-span-1">
         {libelle}
       </span>
       {children}
@@ -203,11 +211,11 @@ function Ligne({ libelle, nombre, children }: { libelle: string; nombre: number;
   )
 }
 
-/** Une valeur ; sur téléphone, le nom du consultant la précède. */
+/** Une valeur, dans la colonne de son consultant (son nom pour les lecteurs d'écran sur téléphone). */
 function Cellule({ nom, children }: { nom: string; children: ReactNode }) {
   return (
-    <div role="cell" className="flex min-w-0 flex-col gap-0.5 text-sm break-words text-foreground-soft max-sm:border-l-2 max-sm:border-border max-sm:pl-2.5">
-      <span className="text-xs font-semibold text-muted-foreground sm:hidden">{nom}</span>
+    <div role="cell" className="flex min-w-0 flex-col gap-0.5 text-sm break-words text-foreground-soft max-sm:text-meta">
+      <span className="sr-only sm:hidden">{nom}</span>
       {children}
     </div>
   )
