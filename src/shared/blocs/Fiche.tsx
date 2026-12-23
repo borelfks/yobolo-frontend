@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { LucideIcon } from 'lucide-react'
 import type { Etablissement } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { imageParDefaut, photoDePersonne, replierSur } from '@/shared/utils/photos'
@@ -21,10 +22,11 @@ export function Carte({ children, className, as: Balise = 'section', ...props }:
 }
 
 /** Titre d'une carte (18 px, en gras). */
-export function TitreCarte({ children, className, id, niveau = 2 }: { children: ReactNode; className?: string; id?: string; niveau?: 2 | 3 }) {
+export function TitreCarte({ children, className, id, niveau = 2, icone: Icone }: { children: ReactNode; className?: string; id?: string; niveau?: 2 | 3; /** Une icône bleue devant le titre. */ icone?: LucideIcon }) {
   const Balise = niveau === 2 ? 'h2' : 'h3'
   return (
-    <Balise id={id} className={cn(niveau === 2 ? 'text-lg font-bold' : 'text-base font-bold', 'text-foreground', className)}>
+    <Balise id={id} className={cn(niveau === 2 ? 'text-lg font-bold' : 'text-base font-bold', 'text-foreground', Icone && 'flex items-center gap-2', className)}>
+      {Icone && <Icone className="size-5 shrink-0 text-primary" aria-hidden />}
       {children}
     </Balise>
   )

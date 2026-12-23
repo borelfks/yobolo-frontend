@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { Award, BadgeCheck, Briefcase, CalendarCheck, CircleCheck, GraduationCap, MessageSquareText, Scale, Trophy } from 'lucide-react'
+import { Award, BadgeCheck, Briefcase, CalendarCheck, CalendarDays, CircleCheck, Coins, GraduationCap, Info, Languages, Layers, MapPin, MessageSquareText, Scale, Star, Trophy, UserRound, Video } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
@@ -67,12 +67,12 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           {c.apropos && (
             <div className="flex flex-col gap-2">
-              <TitreCarte>{t('apropos')}</TitreCarte>
+              <TitreCarte icone={UserRound}>{t('apropos')}</TitreCarte>
               <p className="text-sm break-words whitespace-pre-line text-foreground-soft">{c.apropos}</p>
             </div>
           )}
           <div className="flex flex-col gap-2.5">
-            <TitreCarte>{t('domaines')}</TitreCarte>
+            <TitreCarte icone={Layers}>{t('domaines')}</TitreCarte>
             <ul className="flex flex-wrap gap-1.5">
               {c.domainesNoms.map((d) => (
                 <li key={d}>
@@ -111,7 +111,7 @@ export function OngletProfil({ c, apercu = false }: { c: ConsultantResume; aperc
       </div>
       {expertises.length > 0 && (
         <Carte className="gap-1 p-5">
-          <TitreCarte>{t('expertises')}</TitreCarte>
+          <TitreCarte icone={BadgeCheck}>{t('expertises')}</TitreCarte>
           {expertises.map((e) => (
             <article key={e.id} className="flex flex-col gap-1.5 border-t border-border py-3.5 first-of-type:border-t-0">
               <span className="flex flex-wrap items-center gap-2">
@@ -147,7 +147,7 @@ function TarifsEnBref({ c }: { c: ConsultantResume }) {
   const services = c.services.toSorted((a, b) => ordre(a) - ordre(b) || (a.tarif ?? Infinity) - (b.tarif ?? Infinity))
   return (
     <Carte className="gap-2 p-5">
-      <TitreCarte>{t('tarifs')}</TitreCarte>
+      <TitreCarte icone={Coins}>{t('tarifs')}</TitreCarte>
       <ul>
         {services.slice(0, 3).map((s) => (
           <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-t border-border py-2 text-sm first:border-t-0">
@@ -177,7 +177,7 @@ function Disponibilites({ c, apercu }: { c: ConsultantResume; apercu: boolean })
   const jour = jours[Math.min(choisi, jours.length - 1)]
   return (
     <Carte className="gap-3 p-5">
-      <TitreCarte>{t('titre')}</TitreCarte>
+      <TitreCarte icone={CalendarDays}>{t('titre')}</TitreCarte>
       <ToggleGroup type="single" variant="outline" value={String(choisi)} onValueChange={(v) => v && setChoisi(Number(v))} aria-label={t('jours')} className="flex flex-wrap justify-start gap-1.5">
         {jours.map((j, i) => (
           <ToggleGroupItem key={j.jour.toISOString()} value={String(i)} className="h-auto flex-col gap-0 px-2.5 py-1.5 text-xs">
@@ -277,7 +277,7 @@ export function OngletExperience({ c }: { c: ConsultantResume }) {
   if (experiences.length === 0) return <Vide texte={t('vide.experience')} />
   return (
     <Carte className="gap-1 p-5">
-      <TitreCarte>{t('experience')}</TitreCarte>
+      <TitreCarte icone={Briefcase}>{t('experience')}</TitreCarte>
       {experiences.map((x) => (
         <article key={x.id} className="flex gap-3 border-t border-border py-3.5 first-of-type:border-t-0">
           <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-wash text-primary">
@@ -420,13 +420,13 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
         </Carte>
       )}
       <Carte className="gap-2 p-4">
-        <TitreCarte className="text-base">{t('enBref')}</TitreCarte>
-        {c.experience && <Fait libelle={t('experience')} valeur={tc(`consultation.experiences.${c.experience as AnneesExperience}`)} />}
-        {types.length > 0 && <Fait libelle={t('propose')} valeur={types.map((x) => tc(`consultation.typesServicePluriel.${x}`)).join(', ')} />}
-        {modes.length > 0 && <Fait libelle={t('modes')} valeur={modes.map((m) => tc(`consultation.modesCourts.${m}`)).join(', ')} />}
-        {c.langues && c.langues.length > 0 && <Fait libelle={t('langues')} valeur={c.langues.join(', ')} />}
-        <Fait libelle={t('ville')} valeur={c.ville} />
-        {c.nbAvis > 0 && <Fait libelle={t('onglets.avis', { n: c.nbAvis })} valeur={`★ ${num(Math.round(c.note * 10) / 10)}`} />}
+        <TitreCarte icone={Info} className="text-base">{t('enBref')}</TitreCarte>
+        {c.experience && <Fait icone={<Briefcase />} libelle={t('experience')} valeur={tc(`consultation.experiences.${c.experience as AnneesExperience}`)} />}
+        {types.length > 0 && <Fait icone={<Layers />} libelle={t('propose')} valeur={types.map((x) => tc(`consultation.typesServicePluriel.${x}`)).join(', ')} />}
+        {modes.length > 0 && <Fait icone={<Video />} libelle={t('modes')} valeur={modes.map((m) => tc(`consultation.modesCourts.${m}`)).join(', ')} />}
+        {c.langues && c.langues.length > 0 && <Fait icone={<Languages />} libelle={t('langues')} valeur={c.langues.join(', ')} />}
+        <Fait icone={<MapPin />} libelle={t('ville')} valeur={c.ville} />
+        {c.nbAvis > 0 && <Fait icone={<Star />} libelle={t('onglets.avis', { n: c.nbAvis })} valeur={`★ ${num(Math.round(c.note * 10) / 10)}`} />}
       </Carte>
     </>
   )
