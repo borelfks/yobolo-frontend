@@ -166,15 +166,17 @@
       "creneauAria": "Demander une consultation le {{quand}}"
     },
     "indicateurs": {
-      "titre": "Indicateurs de performance",
-      "realisees_one": "{{count}} mission réalisée",
-      "realisees_other": "{{count}} missions réalisées",
-      "satisfaits": "{{pct}} % de clients satisfaits",
-      "delai": "Délai moyen de réponse : {{delai}}"
+      "titre": "Indicateurs de performance"
     },
     "certifieeYibolo": "Vérifiée par YIBOLO",
     "demanderService": "Demander",
-    "voirSessions": "Voir les sessions"
+    "voirSessions": "Voir les sessions",
+    "entete": {
+      "missions_one": "Mission réalisée",
+      "missions_other": "Missions réalisées",
+      "satisfaction": "Clients satisfaits",
+      "delai": "Délai moyen de réponse"
+    }
   },
   "paiement": {
     "moyen": "Moyen de paiement",

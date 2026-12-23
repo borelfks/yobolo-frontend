@@ -5,7 +5,6 @@ import { Award, BadgeCheck, Briefcase, CalendarCheck, CircleCheck, GraduationCap
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
-import { useDelaiLisible, useIndicateurs } from '@/modules/consultation/consultants/hooks/useIndicateurs'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { PublicationDuFil } from '@/modules/communaute/accueil/components/PublicationDuFil'
 import { ligneExpert } from '@/modules/communaute/accueil/accueilFil'
@@ -210,31 +209,6 @@ function Disponibilites({ c, apercu }: { c: ConsultantResume; apercu: boolean })
   )
 }
 
-/** Les indicateurs de performance (image du client) : missions réalisées, clients satisfaits, délai moyen de réponse. Un chiffre inconnu ne s'affiche pas. */
-function IndicateursPerformance({ expertId }: { expertId: string }) {
-  const { t } = useTranslation('consultation', { keyPrefix: 'fiche.indicateurs' })
-  const ind = useIndicateurs(expertId)
-  const delai = useDelaiLisible()
-  const lignes = [
-    t('realisees', { count: ind.realisees }),
-    ind.satisfaits !== undefined && t('satisfaits', { pct: num(ind.satisfaits) }),
-    ind.delaiReponse !== undefined && t('delai', { delai: delai(ind.delaiReponse) }),
-  ].filter((l): l is string => !!l)
-  return (
-    <Carte className="gap-2 p-4">
-      <TitreCarte className="text-base">{t('titre')}</TitreCarte>
-      <ul className="flex flex-col gap-2">
-        {lignes.map((l) => (
-          <li key={l} className="flex items-start gap-2 text-sm text-foreground-soft">
-            <CircleCheck className="mt-0.5 size-4 shrink-0 fill-success text-card" aria-hidden />
-            {l}
-          </li>
-        ))}
-      </ul>
-    </Carte>
-  )
-}
-
 const FILTRES_SERVICES = ['tous', ...TYPES_SERVICE] as const
 
 /** Onglet « Services & Tarifs » : les services en ligne, filtrés par type (dans l'adresse). */
@@ -402,7 +376,7 @@ function useDuConsultant(id: string) {
     .toSorted((a, b) => b.publieeLe.localeCompare(a.publieeLe))
 }
 
-/** La colonne de droite : le prix de départ, et « En bref » (expérience, ce qu'il propose, modes, langues, ville). */
+/** La colonne de droite : le prix de départ, et « En bref » (expérience, ce qu'il propose, modes, langues, ville) ; les indicateurs sont dans l'en-tête (image du client). */
 export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; apercu?: boolean }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
   const { t: tc } = useTranslation()
@@ -454,7 +428,6 @@ export function ColonneConsultant({ c, apercu = false }: { c: ConsultantResume; 
         <Fait libelle={t('ville')} valeur={c.ville} />
         {c.nbAvis > 0 && <Fait libelle={t('onglets.avis', { n: c.nbAvis })} valeur={`★ ${num(Math.round(c.note * 10) / 10)}`} />}
       </Carte>
-      <IndicateursPerformance expertId={c.id} />
     </>
   )
 }

@@ -166,15 +166,17 @@
       "creneauAria": "Request a consultation on {{quand}}"
     },
     "indicateurs": {
-      "titre": "Performance indicators",
-      "realisees_one": "{{count}} assignment completed",
-      "realisees_other": "{{count}} assignments completed",
-      "satisfaits": "{{pct}}% satisfied clients",
-      "delai": "Average response time: {{delai}}"
+      "titre": "Performance indicators"
     },
     "certifieeYibolo": "Verified by YIBOLO",
     "demanderService": "Request",
-    "voirSessions": "See the sessions"
+    "voirSessions": "See the sessions",
+    "entete": {
+      "missions_one": "Assignment completed",
+      "missions_other": "Assignments completed",
+      "satisfaction": "Satisfied clients",
+      "delai": "Average response time"
+    }
   },
   "paiement": {
     "moyen": "Payment method",

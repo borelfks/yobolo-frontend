@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import { useParams } from '@tanstack/react-router'
-import { BadgeCheck, Eye, Languages, MapPin } from 'lucide-react'
+import { Briefcase, Eye, Layers, Newspaper, Star, Trophy, UserRound } from 'lucide-react'
 import { useConsultantPublic } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { EnteteConsultant } from '@/modules/consultation/consultants/components/fiche/EnteteConsultant'
 import { ColonneConsultant, OngletAvis, OngletExperience, OngletProfil, OngletPublications, OngletRealisations, OngletServices } from '@/modules/consultation/consultants/components/fiche/OngletsFiche'
-import { Etoiles } from '@/modules/ecole/avis/components/BlocsAvis'
-import { Ariane, BoutonFavori } from '@/modules/ecole/etablissements/components/Bases'
-import { BoutonPartager, EnteteFiche, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
+import { GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { usePublications } from '@/data/hooks'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { BarreActionMobile } from '@/shared/blocs/BarreActionMobile'
@@ -16,17 +16,17 @@ import { Encadre } from '@/shared/blocs/Formulaire'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { Lien } from '@/shared/ui/Lien'
 import { consultantVisible } from '@/shared/utils/consultation'
-import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 
-const ONGLETS = ['services', 'experience', 'realisations', 'avis', 'publications'] as const
+const ONGLETS = ['services', 'experience', 'avis', 'realisations', 'publications'] as const
 
 /**
  * La page publique d'un consultant (canevas, page 4) : le gabarit de la fiche
- * d'un établissement. En-tête (photo, nom, « Consultant vérifié », titre,
- * ville, langues, note calculée), onglets Profil · Services & Tarifs ·
- * Expérience · Réalisations · Avis clients · Publications, et « En bref » à
- * droite. Le consultant la voit en aperçu, même avant sa vérification.
+ * d'un établissement. En-tête comme l'image du client (`EnteteConsultant` :
+ * photo, nom, titre, note, expérience, « Consultant vérifié », ville, langues,
+ * indicateurs, actions), onglets Profil · Services & Tarifs · Expérience ·
+ * Avis clients · Réalisations · Publications (l'ordre de l'image, chacun avec
+ * son icône), et « En bref » à droite. Le consultant la voit en aperçu, même avant sa vérification.
  */
 export function FicheConsultant() {
   return (
@@ -51,12 +51,12 @@ function Fiche() {
   useMesureALaVue(c && !apercu ? { type: 'vueConsultant', etablissementId: c.id } : null, `consultant-${id}`)
   if (!c) return <MessagePage type="404" />
   const onglets = [
-    { to: ROUTES.consultant(c.id), label: t('onglets.profil'), fin: true },
-    { to: ROUTES.consultant(c.id, 'services'), label: t('onglets.services') },
-    { to: ROUTES.consultant(c.id, 'experience'), label: t('onglets.experience') },
-    { to: ROUTES.consultant(c.id, 'realisations'), label: t('onglets.realisations') },
-    { to: ROUTES.consultant(c.id, 'avis'), label: t('onglets.avis', { n: c.nbAvis }) },
-    { to: ROUTES.consultant(c.id, 'publications'), label: t('onglets.publications', { n: nbPublications }) },
+    { to: ROUTES.consultant(c.id), label: t('onglets.profil'), fin: true, icone: UserRound },
+    { to: ROUTES.consultant(c.id, 'services'), label: t('onglets.services'), icone: Layers },
+    { to: ROUTES.consultant(c.id, 'experience'), label: t('onglets.experience'), icone: Briefcase },
+    { to: ROUTES.consultant(c.id, 'avis'), label: t('onglets.avis', { n: c.nbAvis }), icone: Star },
+    { to: ROUTES.consultant(c.id, 'realisations'), label: t('onglets.realisations'), icone: Trophy },
+    { to: ROUTES.consultant(c.id, 'publications'), label: t('onglets.publications', { n: nbPublications }), icone: Newspaper },
   ]
   return (
     <>
@@ -69,49 +69,7 @@ function Fiche() {
         </Encadre>
       )}
       <Ariane items={[{ label: tr('ariane'), to: apercu ? undefined : ROUTES.consultation }, { label: tr('liste.arianeConsultants'), to: apercu ? undefined : ROUTES.consultation }, { label: c.nom }]} />
-      <EnteteFiche
-        rond
-        civilite={c.civilite}
-        logo={c.photo || undefined}
-        logoAlt={c.nom}
-        nom={c.nom}
-        sousTitre={c.titre ?? c.domainesNoms.join(', ')}
-        meta={
-          <>
-            {consultantVisible(c) && (
-              <span className="inline-flex items-center gap-1 text-xs font-bold text-success">
-                <BadgeCheck className="size-4" aria-hidden />
-                {t('verifie')}
-              </span>
-            )}
-            <span className="flex items-center gap-1 text-muted-foreground">
-              <MapPin className="size-4" aria-hidden />
-              {c.ville}
-            </span>
-            {c.langues && c.langues.length > 0 && (
-              <span className="flex items-center gap-1 text-muted-foreground">
-                <Languages className="size-4" aria-hidden />
-                {c.langues.join(', ')}
-              </span>
-            )}
-            {c.nbAvis > 0 && (
-              <span className="flex items-center gap-1 font-bold text-foreground">
-                <Etoiles note={c.note} />
-                {num(Math.round(c.note * 10) / 10)} ({t('nombreAvis', { count: c.nbAvis })})
-              </span>
-            )}
-          </>
-        }
-        actions={
-          apercu ? undefined : (
-            <>
-              <BoutonFavori id={c.id} kind="consultant" />
-              <BoutonPartager titre={c.nom} />
-            </>
-          )
-        }
-        onglets={onglets}
-      />
+      <EnteteConsultant c={c} apercu={apercu} onglets={onglets} />
       <GrilleFiche aside={<ColonneConsultant c={c} apercu={apercu} />}>
         {onglet === 'profil' && <OngletProfil c={c} apercu={apercu} />}
         {onglet === 'services' && <OngletServices c={c} apercu={apercu} />}

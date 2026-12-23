@@ -77,7 +77,7 @@ export function EnteteFiche({
 }
 
 /** Les onglets d'une fiche (dans l'adresse), soulignés en bleu, avec leur icône s'ils en ont une. */
-function OngletsFiche({ onglets, className }: { onglets: OngletFiche[]; className?: string }) {
+export function OngletsFiche({ onglets, className }: { onglets: OngletFiche[]; className?: string }) {
   const { t } = useTranslation('schools')
   return (
     <nav aria-label={t('fiche.ongletsAria')} className={cn('flex gap-6 overflow-x-auto px-5 [scrollbar-width:none] sm:overflow-visible', className)}>
