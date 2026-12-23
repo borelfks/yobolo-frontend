@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { parseISO } from 'date-fns'
+import { parseISO, subDays, subMonths } from 'date-fns'
 import { Award, BadgeCheck, Briefcase, CalendarCheck, CalendarDays, CircleCheck, Coins, Funnel, GraduationCap, Info, Languages, Layers, MapPin, MessageSquareText, RotateCcw, Scale, Star, Trophy, UserRound, Video } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
@@ -11,6 +11,7 @@ import { ligneExpert } from '@/modules/communaute/accueil/accueilFil'
 import { ArticleAvis, AucunAvis, ReponseAvis, ResumeAvis } from '@/modules/ecole/avis/components/BlocsAvis'
 import { RangeePuces } from '@/modules/ecole/etablissements/components/Bases'
 import { ChampFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
+import { MenuTri, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { CaseFiltre } from '@/modules/ecole/etablissements/components/liste/Vues'
 import { Carte, Fait, TitreCarte } from '@/shared/blocs/Fiche'
 import { Badge } from '@/shared/shadcn/badge'
@@ -18,6 +19,7 @@ import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import { creneauxLibres, dateEtHeure } from '@/shared/utils/reservations'
+import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import type { ServiceConsultant, TypeService } from '@/shared/types'
@@ -394,20 +396,108 @@ export function OngletRealisations({ c }: { c: ConsultantResume }) {
   )
 }
 
-/** Onglet « Avis clients » : la note (calculée), la répartition des étoiles, les avis et les réponses du consultant. */
+const PERIODES_AVIS = ['j30', 'm3', 'm12'] as const
+const TRIS_AVIS = ['recents', 'note'] as const
+const AVIS_PAR_PAGE = 5
+
+/**
+ * Onglet « Avis clients », organisé comme l'image du client (2026-12-23), sur
+ * toute la largeur (sans la colonne de droite) : en haut la note (calculée) et
+ * la répartition des étoiles ; à gauche « Filtrer les avis » : le type de
+ * mission (le service noté, à cocher, avec son nombre), la période,
+ * « Réinitialiser les filtres » ; à côté « Avis clients (n) », « Trier par »
+ * (les plus récents, les mieux notés), les avis et les réponses du consultant,
+ * 5 par page. Tout est dans l'adresse (`?mission=`, `?periode=`, `?tri=`, `?page=`).
+ */
 export function OngletAvis({ c }: { c: ConsultantResume }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const [params, setParams] = useParametresRecherche()
+  const [maintenant] = useState(() => new Date())
   if (c.nbAvis === 0) return <AucunAvis texte={t('vide.avis')} />
   const repartition = [5, 4, 3, 2, 1].map((e) => ({ etoiles: e, pct: Math.round((c.avis.filter((a) => a.note === e).length / c.nbAvis) * 100) }))
+  const missions = params.getAll('mission')
+  const periode = PERIODES_AVIS.find((p) => p === params.get('periode')) ?? ''
+  const tri = TRIS_AVIS.find((x) => x === params.get('tri')) ?? 'recents'
+  const depuis = periode === 'j30' ? subDays(maintenant, 30) : periode === 'm3' ? subMonths(maintenant, 3) : periode === 'm12' ? subMonths(maintenant, 12) : undefined
+  const dansPeriode = c.avis.filter((a) => !depuis || parseISO(a.le) >= depuis)
+  const filtres = dansPeriode.filter((a) => missions.length === 0 || (a.service && missions.includes(a.service)))
+  const tries = tri === 'note' ? filtres.toSorted((x, y) => y.note - x.note || y.le.localeCompare(x.le)) : filtres.toSorted((x, y) => y.le.localeCompare(x.le))
+  const { page, pages, elements } = pageDe(tries, Number(params.get('page') ?? 1), AVIS_PAR_PAGE)
+  // Les types de mission : les services notés (le nombre suit la période choisie).
+  const services = [...new Set(c.avis.map((a) => a.service).filter((x): x is string => !!x))]
+    .map((x) => ({ valeur: x, nombre: dansPeriode.filter((a) => a.service === x).length }))
+    .toSorted((x, y) => y.nombre - x.nombre || x.valeur.localeCompare(y.valeur))
+  const modifier = (maj: (p: URLSearchParams) => void) =>
+    setParams((p) => {
+      maj(p)
+      p.delete('page')
+      return p
+    })
+  const cocher = (valeurs: string[]) =>
+    modifier((p) => {
+      p.delete('mission')
+      valeurs.forEach((v) => p.append('mission', v))
+    })
+  const choisirPeriode = (v: string) => modifier((p) => (v ? p.set('periode', v) : p.delete('periode')))
+  const reinitialiser = () => modifier((p) => ['mission', 'periode'].forEach((k) => p.delete(k)))
+  const champPeriode = (
+    <ChampFiltre icone={CalendarDays} libelle={t('avisFiltres.periode')} tous={t('avisFiltres.periodes.tous')} valeur={periode} groupes={[{ options: PERIODES_AVIS.map((x) => ({ valeur: x, libelle: t(`avisFiltres.periodes.${x}`) })) }]} onChange={choisirPeriode} />
+  )
   return (
-    <Carte className="gap-3 p-5">
-      <ResumeAvis note={c.note} nombre={t('nombreAvis', { count: c.nbAvis })} repartition={repartition} />
-      {c.avis.map((a) => (
-        <ArticleAvis key={a.id} avatar={a.avatar} nom={a.nom} meta={[a.service, dateRelative(a.le)].filter(Boolean).join(' · ')} note={a.note} texte={a.texte}>
-          {a.reponse && <ReponseAvis titre={t('reponse', { nom: c.nom })} date={dateReponse(a.reponse.le)} texte={a.reponse.texte} />}
-        </ArticleAvis>
-      ))}
-    </Carte>
+    <div className="flex flex-col gap-2 sm:gap-3">
+      <Carte className="p-5">
+        <ResumeAvis note={c.note} nombre={t('nombreAvis', { count: c.nbAvis })} repartition={repartition} />
+      </Carte>
+      <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-4">
+        <aside aria-label={t('avisFiltres.titre')} className="hidden lg:sticky lg:top-24 lg:block">
+          <Carte className="gap-3 p-3">
+            <TitreCarte icone={Funnel} className="border-b border-border px-1.5 pb-3 text-base">
+              {t('avisFiltres.titre')}
+            </TitreCarte>
+            {services.length > 0 && (
+              <section className="flex flex-col gap-1">
+                <h3 className="px-1.5 pb-1 text-sm font-extrabold text-foreground">{t('avisFiltres.mission')}</h3>
+                <ul className="flex flex-col gap-0.5">
+                  {services.map((x) => (
+                    <li key={x.valeur}>
+                      <CaseFiltre coche={missions.includes(x.valeur)} libelle={x.valeur} nombre={x.nombre} onChange={(oui) => cocher(oui ? [...missions, x.valeur] : missions.filter((v) => v !== x.valeur))} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {champPeriode}
+            <Button variant="secondary" className="w-full" onClick={reinitialiser}>
+              <RotateCcw aria-hidden />
+              {t('reinitialiser')}
+            </Button>
+          </Carte>
+        </aside>
+        <Carte className="min-w-0 gap-3 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <TitreCarte icone={Star}>{t('avisFiltres.liste', { n: c.nbAvis })}</TitreCarte>
+            <MenuTri valeur={tri} options={TRIS_AVIS.map((x) => ({ valeur: x, libelle: t(`avisFiltres.tris.${x}`) }))} onChange={(v) => modifier((p) => (v === 'recents' ? p.delete('tri') : p.set('tri', v)))} />
+          </div>
+          {/* Sur téléphone, sans la colonne : le type de mission et la période au-dessus des avis. */}
+          <div className="grid gap-2 sm:grid-cols-2 lg:hidden">
+            {services.length > 0 && (
+              <ChampFiltre icone={Briefcase} libelle={t('avisFiltres.mission')} tous={t('avisFiltres.toutes')} valeur={missions[0] ?? ''} resume={missions.length > 1 ? missions.join(', ') : undefined} groupes={[{ options: services.map((x) => ({ valeur: x.valeur, libelle: x.valeur, nombre: x.nombre })) }]} onChange={(v) => cocher(v ? [v] : [])} />
+            )}
+            {champPeriode}
+          </div>
+          {elements.length === 0 ? (
+            <p className="border-t border-border pt-3.5 text-sm text-muted-foreground">{t('avisFiltres.aucun')}</p>
+          ) : (
+            elements.map((a) => (
+              <ArticleAvis key={a.id} avatar={a.avatar} nom={a.nom} meta={[a.service, dateRelative(a.le)].filter(Boolean).join(' · ')} note={a.note} texte={a.texte}>
+                {a.reponse && <ReponseAvis titre={t('reponse', { nom: c.nom })} date={dateReponse(a.reponse.le)} texte={a.reponse.texte} />}
+              </ArticleAvis>
+            ))
+          )}
+          {tries.length > AVIS_PAR_PAGE && <PaginationListe page={page} pages={pages} total={tries.length} parPage={AVIS_PAR_PAGE} unite={t('nombreAvis', { count: tries.length })} onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))} />}
+        </Carte>
+      </div>
+    </div>
   )
 }
 

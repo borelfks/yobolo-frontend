@@ -184,7 +184,25 @@
     "tousLesServices": "Tous les services et tarifs ({{n}})",
     "domaine": "Domaine",
     "tousDomaines": "Tous les domaines",
-    "reinitialiser": "Réinitialiser les filtres"
+    "reinitialiser": "Réinitialiser les filtres",
+    "avisFiltres": {
+      "titre": "Filtrer les avis",
+      "mission": "Type de mission",
+      "toutes": "Toutes les missions",
+      "periode": "Période",
+      "periodes": {
+        "tous": "Tous les avis",
+        "j30": "30 derniers jours",
+        "m3": "3 derniers mois",
+        "m12": "12 derniers mois"
+      },
+      "tris": {
+        "recents": "Plus récents",
+        "note": "Les mieux notés"
+      },
+      "liste": "Avis clients ({{n}})",
+      "aucun": "Aucun avis ne correspond à ces filtres."
+    }
   },
   "paiement": {
     "moyen": "Moyen de paiement",

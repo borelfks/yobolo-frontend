@@ -70,15 +70,16 @@ function Fiche() {
       )}
       <Ariane items={[{ label: tr('ariane'), to: apercu ? undefined : ROUTES.consultation }, { label: tr('liste.arianeConsultants'), to: apercu ? undefined : ROUTES.consultation }, { label: c.nom }]} />
       <EnteteConsultant c={c} apercu={apercu} onglets={onglets} />
-      {/* Services & Tarifs : sur toute la largeur, sans la colonne de droite (image du client, 2026-12-23). */}
+      {/* Services & Tarifs et Avis clients : sur toute la largeur, sans la colonne de droite (images du client, 2026-12-23). */}
       {onglet === 'services' ? (
         <OngletServices c={c} apercu={apercu} />
+      ) : onglet === 'avis' ? (
+        <OngletAvis c={c} />
       ) : (
         <GrilleFiche aside={<ColonneConsultant c={c} apercu={apercu} />}>
           {onglet === 'profil' && <OngletProfil c={c} apercu={apercu} />}
           {onglet === 'experience' && <OngletExperience c={c} />}
           {onglet === 'realisations' && <OngletRealisations c={c} />}
-          {onglet === 'avis' && <OngletAvis c={c} />}
           {onglet === 'publications' && <OngletPublications c={c} />}
         </GrilleFiche>
       )}

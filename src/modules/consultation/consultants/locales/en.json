@@ -184,7 +184,25 @@
     "tousLesServices": "All services and prices ({{n}})",
     "domaine": "Field",
     "tousDomaines": "All fields",
-    "reinitialiser": "Reset filters"
+    "reinitialiser": "Reset filters",
+    "avisFiltres": {
+      "titre": "Filter reviews",
+      "mission": "Type of assignment",
+      "toutes": "All assignments",
+      "periode": "Period",
+      "periodes": {
+        "tous": "All reviews",
+        "j30": "Last 30 days",
+        "m3": "Last 3 months",
+        "m12": "Last 12 months"
+      },
+      "tris": {
+        "recents": "Most recent",
+        "note": "Top rated"
+      },
+      "liste": "Client reviews ({{n}})",
+      "aucun": "No review matches these filters."
+    }
   },
   "paiement": {
     "moyen": "Payment method",
