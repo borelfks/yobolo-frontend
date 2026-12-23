@@ -180,7 +180,8 @@
     "typePrestation": "Type de prestation",
     "tousLesServices": "Tous les services et tarifs ({{n}})",
     "domaine": "Domaine",
-    "tousDomaines": "Tous les domaines"
+    "tousDomaines": "Tous les domaines",
+    "reinitialiser": "Réinitialiser les filtres"
   },
   "paiement": {
     "moyen": "Moyen de paiement",

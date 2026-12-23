@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO } from 'date-fns'
-import { Award, BadgeCheck, Briefcase, CalendarCheck, CalendarDays, CircleCheck, Coins, Funnel, GraduationCap, Info, Languages, Layers, MapPin, MessageSquareText, Scale, Star, Trophy, UserRound, Video } from 'lucide-react'
+import { Award, BadgeCheck, Briefcase, CalendarCheck, CalendarDays, CircleCheck, Coins, Funnel, GraduationCap, Info, Languages, Layers, MapPin, MessageSquareText, RotateCcw, Scale, Star, Trophy, UserRound, Video } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
 import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
@@ -215,7 +215,8 @@ const FILTRES_SERVICES = ['tous', ...TYPES_SERVICE] as const
  * Onglet « Services & Tarifs », organisé comme l'image du client
  * (2026-12-23), sur toute la largeur (sans la colonne de droite) : à gauche
  * « Filtrer les services » (le domaine, puis les types de prestation à cocher,
- * avec leur nombre ; dans l'adresse, `?domaine=`, `?type=`) et « Besoin d’une
+ * avec leur nombre ; dans l'adresse, `?domaine=`, `?type=` ; « Réinitialiser
+ * les filtres ») et « Besoin d’une
  * offre sur mesure ? » ; à côté, « Tous les services et tarifs (n) », un
  * service par ligne. Sur téléphone, le domaine et les types au-dessus de la
  * liste, et l'offre sur mesure dessous.
@@ -243,6 +244,12 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
       valeurs.forEach((v) => p.append('type', v))
       return p
     })
+  const reinitialiser = () =>
+    setParams((p) => {
+      p.delete('type')
+      p.delete('domaine')
+      return p
+    })
   const affiches = duDomaine.filter((s) => coches.length === 0 || coches.includes(s.type))
   return (
     <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:items-start lg:gap-4">
@@ -262,6 +269,10 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
               ))}
             </ul>
           </section>
+          <Button variant="secondary" className="w-full" onClick={reinitialiser}>
+            <RotateCcw aria-hidden />
+            {t('reinitialiser')}
+          </Button>
         </Carte>
         {!apercu && (
           <Carte className="gap-2 p-4">

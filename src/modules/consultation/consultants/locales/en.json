@@ -180,7 +180,8 @@
     "typePrestation": "Type of service",
     "tousLesServices": "All services and prices ({{n}})",
     "domaine": "Field",
-    "tousDomaines": "All fields"
+    "tousDomaines": "All fields",
+    "reinitialiser": "Reset filters"
   },
   "paiement": {
     "moyen": "Payment method",
