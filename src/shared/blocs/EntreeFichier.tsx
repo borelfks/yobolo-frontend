@@ -208,34 +208,34 @@ function PriseWebcam({ onFermer, onPhoto, onChoisir }: { onFermer: () => void; o
           <Button variant="ghost" size="icon" aria-label={t('photo.annuler')} onClick={onFermer} className="absolute top-4 right-4 rounded-full bg-black/40 text-white hover:bg-black/60 hover:text-white">
             <X />
           </Button>
+          {/* Sur l'image, en bas au milieu, comme l'appareil photo d'un téléphone : le déclencheur ; après la photo, Reprendre et Utiliser cette photo. */}
+          {etat !== 'indisponible' && (
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-4 px-4 pt-10 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+              {prise ? (
+                <>
+                  <Button variant="outline" size="lg" onClick={() => setPrise(null)} className="border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white">
+                    <RotateCcw aria-hidden />
+                    {t('photo.reprendre')}
+                  </Button>
+                  <Button size="lg" onClick={() => onPhoto(prise.fichier)}>
+                    <Check aria-hidden />
+                    {t('photo.utiliser')}
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  variant="ghost"
+                  disabled={etat !== 'pret'}
+                  onClick={declencher}
+                  aria-label={t('photo.declencher')}
+                  className="size-[72px] rounded-full border-4 border-white p-0 transition-transform hover:bg-white/10 active:scale-95 disabled:bg-transparent disabled:opacity-40 motion-reduce:transition-none"
+                >
+                  <span aria-hidden className="size-14 rounded-full bg-white" />
+                </Button>
+              )}
+            </div>
+          )}
         </div>
-        {/* En bas, au milieu : le déclencheur ; après la photo, Reprendre et Utiliser cette photo. */}
-        {etat !== 'indisponible' && (
-          <div className="flex items-center justify-center gap-4 px-4 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            {prise ? (
-              <>
-                <Button variant="outline" size="lg" onClick={() => setPrise(null)} className="border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white">
-                  <RotateCcw aria-hidden />
-                  {t('photo.reprendre')}
-                </Button>
-                <Button size="lg" onClick={() => onPhoto(prise.fichier)}>
-                  <Check aria-hidden />
-                  {t('photo.utiliser')}
-                </Button>
-              </>
-            ) : (
-              <Button
-                variant="ghost"
-                disabled={etat !== 'pret'}
-                onClick={declencher}
-                aria-label={t('photo.declencher')}
-                className="size-[72px] rounded-full border-4 border-white p-0 transition-transform hover:bg-white/10 active:scale-95 disabled:bg-transparent disabled:opacity-40 motion-reduce:transition-none"
-              >
-                <span aria-hidden className="size-14 rounded-full bg-white" />
-              </Button>
-            )}
-          </div>
-        )}
       </DialogContent>
     </Dialog>
   )
