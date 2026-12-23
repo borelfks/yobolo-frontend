@@ -116,6 +116,8 @@
     "experience": "Experience",
     "propose": "Offers",
     "modes": "How they work",
+    "langues": "Languages",
+    "ville": "City",
     "apropos": "About",
     "domaines": "Fields of expertise",
     "expertises": "Expertise checked by YIBOLO",
@@ -141,6 +143,7 @@
     "nombreAvis_one": "{{count}} review",
     "nombreAvis_other": "{{count}} reviews",
     "reponse": "Reply from {{nom}}",
+    "prochain": "Next slot: {{quand}}",
     "demander": "Request a consultation",
     "surMesure": {
       "titre": "Need a tailored offer?",
