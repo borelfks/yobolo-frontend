@@ -95,7 +95,9 @@
     "forfaitSeances": "{{seances}}-session bundle: {{prix}} (instead of {{avant}})",
     "attestation": "Certificate of attendance",
     "gratuite": "Free",
-    "place": "From {{prix}} per place"
+    "place": "From {{prix}} per place",
+    "placeSeule": "{{prix}} per place",
+    "aPartirDe": "From"
   },
   "fiche": {
     "onglets": {

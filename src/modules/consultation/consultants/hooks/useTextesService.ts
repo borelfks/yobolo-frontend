@@ -25,6 +25,11 @@ export function useTextesService() {
     if (s.type === 'pack') return t('pack', { prix: montant })
     return s.tarification === 'heure' ? t('heure', { prix: montant }) : t('forfait', { prix: montant })
   }
+  // Le prix seul, sous « À partir de » (ligne d'un service, image du client) ; `null` : sur devis ou gratuit, sans « À partir de ».
+  const prixSeul = (s: Pick<ServiceConsultant, 'type' | 'tarif' | 'tarification'>) => {
+    if (s.tarif === undefined || s.tarification === 'devis' || s.tarif === 0) return null
+    return s.type === 'formation' ? t('placeSeule', { prix: fcfa(s.tarif) }) : prix(s)
+  }
   const dureeDe = (s: Pick<ServiceConsultant, 'type' | 'duree' | 'dureeMois'>) => (s.type === 'pack' ? tc('consultation.duree.mois', { count: s.dureeMois ?? 1 }) : duree(s.duree ?? 60))
-  return { duree, dureeDe, type, prix }
+  return { duree, dureeDe, type, prix, prixSeul }
 }

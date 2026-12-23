@@ -95,7 +95,9 @@
     "forfaitSeances": "Forfait {{seances}} séances : {{prix}} (au lieu de {{avant}})",
     "attestation": "Attestation de participation",
     "gratuite": "Gratuite",
-    "place": "À partir de {{prix}} la place"
+    "place": "À partir de {{prix}} la place",
+    "placeSeule": "{{prix}} la place",
+    "aPartirDe": "À partir de"
   },
   "fiche": {
     "onglets": {

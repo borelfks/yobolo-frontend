@@ -4,7 +4,7 @@ import { parseISO } from 'date-fns'
 import { Award, BadgeCheck, Briefcase, CalendarCheck, CalendarDays, CircleCheck, Coins, Funnel, GraduationCap, Info, Languages, Layers, MapPin, MessageSquareText, RotateCcw, Scale, Star, Trophy, UserRound, Video } from 'lucide-react'
 import { usePublications, type ConsultantResume } from '@/data/hooks'
 import { useCollection } from '@/data'
-import { CarteService } from '@/modules/consultation/consultants/components/CarteService'
+import { LigneService } from '@/modules/consultation/consultants/components/CarteService'
 import { useTextesService } from '@/modules/consultation/consultants/hooks/useTextesService'
 import { PublicationDuFil } from '@/modules/communaute/accueil/components/PublicationDuFil'
 import { ligneExpert } from '@/modules/communaute/accueil/accueilFil'
@@ -298,7 +298,7 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
         {champDomaine && <div className="lg:hidden">{champDomaine}</div>}
         <div className="flex flex-col gap-2.5">
           {affiches.map((s) => (
-            <CarteService key={s.id} s={s} action={!apercu && <ActionService c={c} s={s} />} />
+            <LigneService key={s.id} s={s} action={!apercu && <ActionService c={c} s={s} />} />
           ))}
         </div>
       </Carte>

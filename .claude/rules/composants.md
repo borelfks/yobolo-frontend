@@ -85,7 +85,7 @@
 | Besoin | Composant |
 |---|---|
 | Photo ronde d'un consultant · modes d'intervention · type d'un service · pavé d'un service | `PhotoConsultant`, `ModesIntervention`, `TypeService`, `PaveService` (`BlocsConsultant.tsx`) ; textes d'un service (prix selon la tarification, durée) : `useTextesService` |
-| Un service (page publique, « Mes services ») | `CarteService` |
+| Un service (page de la formation) · un service sur une ligne (page publique › Services & Tarifs : icône, type, titre, description, durée, « À partir de » et le prix, action) | `CarteService` · `LigneService` (`CarteService.tsx`) |
 | Vignettes de la liste « Consultation » (sans prix) · « Affiner les résultats » de cette liste | `VignetteConsultant`, `VignetteFormation`, `SqueletteConsultants` (`Vignettes.tsx`) · `FiltresConsultation` |
 | En-tête de la page publique d'un consultant (bande claire, identité, indicateurs, favori, onglets) | `EnteteConsultant` (`consultants/components/fiche/`) ; les onglets d'une fiche seuls : `OngletsFiche` (`fiche/Fiche.tsx`) |
 | Espace du consultant : en-tête, bandeau de vérification, retrait confirmé, vérification d'une expertise ou d'un document | `EnteteEspace`, `BandeauVerification`, `ConfirmerRetrait`, `BadgeVerification` (`espace-consultant/components/BlocsEspace.tsx`) |
