@@ -217,15 +217,6 @@
       "aucune": "Aucune réalisation ne correspond à ces filtres.",
       "mission": "Type de mission",
       "toutesMissions": "Tous les types"
-    },
-    "experienceTab": {
-      "parcours": "Parcours professionnel",
-      "depuis": "Depuis {{annee}}",
-      "missionsCles": "Missions et projets clés",
-      "voirToutes_one": "Voir la réalisation",
-      "voirToutes_other": "Voir les {{count}} réalisations",
-      "references": "Références (extraits)",
-      "clientsSecteurs": "Clients et secteurs"
     }
   },
   "paiement": {
