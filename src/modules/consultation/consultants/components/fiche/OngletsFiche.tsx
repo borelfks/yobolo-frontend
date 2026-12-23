@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { parseISO, subDays, subMonths } from 'date-fns'
 import {
+  ArrowRight,
   Award,
   BadgeCheck,
   Briefcase,
@@ -19,6 +20,7 @@ import {
   MapPin,
   MessageCircleMore,
   MessageSquareText,
+  Quote,
   RotateCcw,
   Scale,
   Star,
@@ -43,15 +45,13 @@ import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
 import { creneauxLibres, dateEtHeure } from '@/shared/utils/reservations'
+import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import type { ServiceConsultant, TypeService } from '@/shared/types'
 import { MODES_INTERVENTION, PRESTATIONS_DEMANDE, TYPES_SERVICE, type AnneesExperience } from '@/shared/utils/consultation'
 import { dateRelative, formaterDate, dateReponse } from '@/shared/utils/dates'
 import { fcfa, num } from '@/shared/utils/format'
-
-/** Un mois des données (« 2016-01 ») écrit dans la langue choisie (« janv. 2016 »). */
-const mois = (m: string) => formaterDate(parseISO(`${m}-01`), 'moisAnnee')
 
 /** Un bloc vide d'un onglet : une phrase, sans cadre inventé. */
 function Vide({ texte }: { texte: string }) {
@@ -351,32 +351,140 @@ function ActionService({ c, s }: { c: ConsultantResume; s: ServiceConsultant }) 
   )
 }
 
-/** Onglet « Expérience » : son parcours, du plus récent au plus ancien. */
+/**
+ * Onglet « Expérience », organisé comme l'image du client (2026-12-23), sur
+ * toute la largeur : à gauche son « Parcours professionnel » en frise (du plus
+ * récent au plus ancien : « Depuis 2017 », « 2012 – 2017 », le poste,
+ * l'entreprise et la ville, ce qu'il y faisait) ; au milieu « Missions et
+ * projets clés » (ses 3 dernières réalisations, avec leur premier résultat, et
+ * « Voir toutes les réalisations ») ; à droite ses domaines d'expertise, des
+ * extraits des avis de ses clients (« Références ») et les secteurs de ses
+ * réalisations (« Clients et secteurs »). Un bloc sans donnée ne s'affiche pas.
+ */
 export function OngletExperience({ c }: { c: ConsultantResume }) {
   const { t } = useTranslation('consultation', { keyPrefix: 'fiche' })
+  const { t: tc } = useTranslation()
   const experiences = useCollection('experiencesConsultant')
     .filter((x) => x.expertId === c.id)
     .toSorted((a, b) => b.debut.localeCompare(a.debut))
-  if (experiences.length === 0) return <Vide texte={t('vide.experience')} />
+  const realisations = useCollection('realisationsConsultant')
+    .filter((x) => x.expertId === c.id)
+    .toSorted((a, b) => b.annee.localeCompare(a.annee) || a.titre.localeCompare(b.titre))
+  if (experiences.length === 0 && realisations.length === 0) return <Vide texte={t('vide.experience')} />
+  const annee = (d: string) => d.slice(0, 4)
+  const periode = (debut: string, fin?: string) => (fin ? t('periode', { debut: annee(debut), fin: annee(fin) }) : t('experienceTab.depuis', { annee: annee(debut) }))
+  // Des extraits d'avis de ses clients : les mieux notés, puis les plus récents.
+  const references = c.avis
+    .filter((a) => a.note >= 4)
+    .toSorted((x, y) => y.note - x.note || y.le.localeCompare(x.le))
+    .slice(0, 2)
+  const secteurs = [...new Set(realisations.map((r) => r.secteur))].map((s) => ({ s, n: realisations.filter((r) => r.secteur === s).length }))
   return (
-    <Carte className="gap-1 p-5">
-      <TitreCarte icone={Briefcase}>{t('experience')}</TitreCarte>
-      {experiences.map((x) => (
-        <article key={x.id} className="flex gap-3 border-t border-border py-3.5 first-of-type:border-t-0">
-          <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-wash text-primary">
-            <Briefcase className="size-5" />
-          </span>
-          <span className="flex min-w-0 flex-col gap-0.5">
-            <b className="text-base break-words text-foreground">{x.poste}</b>
-            <span className="text-sm font-semibold break-words text-foreground-soft">
-              {x.organisation} · {x.ville}
-            </span>
-            <span className="text-meta text-muted-foreground">{t('periode', { debut: mois(x.debut), fin: x.fin ? mois(x.fin) : t('aujourdhui') })}</span>
-            <p className="text-sm break-words text-muted-foreground">{x.description}</p>
-          </span>
-        </article>
-      ))}
-    </Carte>
+    <div className="flex flex-col gap-2 sm:gap-3 lg:grid lg:grid-cols-[280px_minmax(0,1fr)_280px] lg:items-start lg:gap-4">
+      {experiences.length > 0 && (
+        <Carte className="gap-4 p-5">
+          <TitreCarte icone={CalendarDays}>{t('experienceTab.parcours')}</TitreCarte>
+          <ol className="flex flex-col">
+            {experiences.map((x, i) => (
+              <li key={x.id} className="relative flex gap-3 pb-5 last:pb-0">
+                {/* La frise : un rond par poste, relié au suivant ; le poste actuel en couleur. */}
+                {i < experiences.length - 1 && <span aria-hidden className="absolute top-5 bottom-0 left-[9px] w-0.5 bg-border" />}
+                <span aria-hidden className={cn('relative mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 bg-card', !x.fin ? 'border-primary' : 'border-input')}>
+                  {!x.fin && <span className="size-2 rounded-full bg-primary" />}
+                </span>
+                <div className={cn('flex min-w-0 flex-1 flex-col gap-0.5', !x.fin && 'rounded-md bg-primary-wash p-2.5 -mt-1.5')}>
+                  <b className={cn('text-sm', !x.fin ? 'text-primary' : 'text-foreground')}>{periode(x.debut, x.fin)}</b>
+                  <span className="text-sm font-extrabold break-words text-foreground">{x.poste}</span>
+                  <span className="text-meta break-words text-foreground-soft">
+                    {x.organisation} · {x.ville}
+                  </span>
+                  <p className="text-meta break-words text-muted-foreground">{x.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Carte>
+      )}
+      {realisations.length > 0 && (
+        <Carte className="min-w-0 gap-3 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <TitreCarte icone={Trophy}>{t('experienceTab.missionsCles')}</TitreCarte>
+            <Button asChild variant="link" size="sm" className="px-0">
+              <Lien to={ROUTES.consultant(c.id, 'realisations')}>
+                {t('experienceTab.voirToutes', { count: realisations.length })} <ArrowRight aria-hidden />
+              </Lien>
+            </Button>
+          </div>
+          <ul className="flex flex-col gap-2.5">
+            {realisations.slice(0, 3).map((r) => (
+              <li key={r.id} className="flex gap-3 rounded-lg border border-border p-3">
+                <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-lg bg-primary-wash text-primary">
+                  <Trophy className="size-5" />
+                </span>
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <b className="text-sm leading-snug font-extrabold break-words text-foreground">{r.titre}</b>
+                  <span className="text-meta text-muted-foreground">{[r.prestation && tc(`consultation.prestationsService.${r.prestation}`), r.secteur, r.annee].filter(Boolean).join(' · ')}</span>
+                  {r.resultats[0] && (
+                    <span className="flex items-center gap-1.5 self-start rounded-md bg-success-soft px-2 py-0.5 text-meta font-semibold break-words text-success">
+                      <CircleCheck className="size-3.5 shrink-0" aria-hidden />
+                      {r.resultats[0]}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Carte>
+      )}
+      <div className="flex min-w-0 flex-col gap-2 sm:gap-3 lg:gap-4">
+        {c.domainesNoms.length > 0 && (
+          <Carte className="gap-3 p-5">
+            <TitreCarte icone={Layers} className="text-base">
+              {t('domaines')}
+            </TitreCarte>
+            <ul className="flex flex-wrap gap-1.5">
+              {c.domainesNoms.map((d) => (
+                <li key={d}>
+                  <Badge variant="blue">{d}</Badge>
+                </li>
+              ))}
+            </ul>
+          </Carte>
+        )}
+        {references.length > 0 && (
+          <Carte className="gap-3 p-5">
+            <TitreCarte icone={Award} className="text-base">
+              {t('experienceTab.references')}
+            </TitreCarte>
+            {references.map((a) => (
+              <figure key={a.id} className="flex flex-col gap-1.5 rounded-md bg-primary-wash p-3">
+                <blockquote className="flex gap-2 text-sm text-foreground-soft">
+                  <Quote className="size-4 shrink-0 fill-primary text-primary" aria-hidden />
+                  <p className="break-words">{a.texte}</p>
+                </blockquote>
+                <figcaption className="text-meta font-bold text-foreground">— {a.nom}</figcaption>
+              </figure>
+            ))}
+          </Carte>
+        )}
+        {secteurs.length > 0 && (
+          <Carte className="gap-3 p-5">
+            <TitreCarte icone={Building2} className="text-base">
+              {t('experienceTab.clientsSecteurs')}
+            </TitreCarte>
+            <ul className="flex flex-wrap gap-1.5">
+              {secteurs.map(({ s, n }) => (
+                <li key={s}>
+                  <Badge variant="gray">
+                    {s} · {n}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </Carte>
+        )}
+      </div>
+    </div>
   )
 }
 

@@ -217,6 +217,15 @@
       "aucune": "No achievement matches these filters.",
       "mission": "Type of assignment",
       "toutesMissions": "All types"
+    },
+    "experienceTab": {
+      "parcours": "Career path",
+      "depuis": "Since {{annee}}",
+      "missionsCles": "Key assignments and projects",
+      "voirToutes_one": "See the achievement",
+      "voirToutes_other": "See all {{count}} achievements",
+      "references": "References (extracts)",
+      "clientsSecteurs": "Clients and sectors"
     }
   },
   "paiement": {
