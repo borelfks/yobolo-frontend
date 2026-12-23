@@ -671,7 +671,7 @@ export type ExpertiseConsultant = {
 /** Une expérience professionnelle (page publique, onglet « Expérience »). Mois au format « 2008-01 ». */
 export type ExperienceConsultant = { id: string; expertId: string; poste: string; organisation: string; ville: string; debut: string; fin?: string; description: string }
 /** Une mission réalisée, montrée sur la page publique (onglet « Réalisations »). */
-export type RealisationConsultant = { id: string; expertId: string; titre: string; client: string; secteur: string; annee: string; description: string; resultats: string[] }
+export type RealisationConsultant = { id: string; expertId: string; titre: string; client: string; /** Le domaine (`domainesExpertise`), un de ceux du consultant (filtre de sa page, 2026-12-23). */ domaine?: string; /** Le type de mission (un type de prestation : conseil, audit, accompagnement, outils, formation). */ prestation?: PrestationDemande; secteur: string; annee: string; description: string; resultats: string[] }
 /** Un avis de client sur un consultant (note globale et commentaire), avec sa réponse ; donné à la fin d'un rendez-vous (`rendezVousId`). */
 export type AvisConsultant = { id: string; expertId: string; compteId?: string; rendezVousId?: string; missionId?: string; /** L'avis d'un participant à une session de formation. */ inscriptionId?: string; nom: string; avatar: string; note: number; texte: string; service?: string; le: string; reponse?: { texte: string; le: string } }
 /** Les disponibilités du consultant (une ligne par consultant, `id` = son identifiant) : jours ouverts (1 = lundi), heures, durée d'un créneau (minutes), délai de réservation et annulation gratuite (heures), jours fermés. */

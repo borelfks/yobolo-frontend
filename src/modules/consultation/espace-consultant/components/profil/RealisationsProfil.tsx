@@ -12,7 +12,8 @@ import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Champ, ChampTexte, ListeDeroulante, ListeEtiquettes } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { RealisationConsultant } from '@/shared/types'
+import type { PrestationDemande, RealisationConsultant } from '@/shared/types'
+import { PRESTATIONS_DEMANDE } from '@/shared/utils/consultation'
 
 const ANNEE = new Date().getFullYear()
 const ANNEES = Array.from({ length: 30 }, (_, i) => String(ANNEE - i))
@@ -90,15 +91,19 @@ export function RealisationsProfil({ expertId }: { expertId: string }) {
   )
 }
 
-/** « Ajouter une réalisation » : intitulé, client, secteur, année, ce qu'il a fait, résultats. */
+/** « Ajouter une réalisation » : intitulé, client, domaine (un des siens), type de mission, secteur, année, ce qu'il a fait, résultats. */
 function FenetreRealisation({ expertId, onFermer }: { expertId: string; onFermer: () => void }) {
   const { t } = useTranslation('consultant', { keyPrefix: 'profil.realisations' })
   const { t: tc } = useTranslation()
+  const moi = useCollection('experts').find((x) => x.id === expertId)
+  const domaines = useCollection('domainesExpertise').filter((d) => moi?.domaines.includes(d.id))
   const schema = useMemo(
     () =>
       z.object({
         titre: z.string().trim().min(3, t('erreurs.intitule')),
         client: z.string().trim().min(2, t('erreurs.client')),
+        domaine: z.string().min(1, t('erreurs.domaine')),
+        prestation: z.string().min(1, t('erreurs.prestation')),
         secteur: z.string().trim().min(2, t('erreurs.secteur')),
         annee: z.string().min(4),
         description: z.string().trim().min(10, t('erreurs.description')),
@@ -106,12 +111,20 @@ function FenetreRealisation({ expertId, onFermer }: { expertId: string; onFermer
       }),
     [t],
   )
-  const { register, handleSubmit, watch, setValue, formState } = useForm({ resolver: zodResolver(schema), mode: 'onTouched', defaultValues: { titre: '', client: '', secteur: '', annee: String(ANNEE), description: '', resultats: [] as string[] } })
+  const { register, handleSubmit, watch, setValue, formState } = useForm({
+    resolver: zodResolver(schema),
+    mode: 'onTouched',
+    defaultValues: { titre: '', client: '', domaine: domaines.length === 1 ? domaines[0].id : '', prestation: '', secteur: '', annee: String(ANNEE), description: '', resultats: [] as string[] },
+  })
   const e = formState.errors
   const v = watch()
   const ajouter = handleSubmit(async (x) => {
     try {
-      await data.create('realisationsConsultant', { expertId, titre: x.titre.trim(), client: x.client.trim(), secteur: x.secteur.trim(), annee: x.annee, description: x.description.trim(), resultats: x.resultats }, 'rea')
+      await data.create(
+        'realisationsConsultant',
+        { expertId, titre: x.titre.trim(), client: x.client.trim(), domaine: x.domaine, prestation: x.prestation as PrestationDemande, secteur: x.secteur.trim(), annee: x.annee, description: x.description.trim(), resultats: x.resultats },
+        'rea',
+      )
       toast.success(t('ajoutee'))
       onFermer()
     } catch (err) {
@@ -142,6 +155,28 @@ function FenetreRealisation({ expertId, onFermer }: { expertId: string; onFermer
         </Champ>
         <Champ id="rea-client" label={t('fenetre.client')} requis erreur={e.client?.message} className="sm:col-span-2">
           <ChampTexte id="rea-client" maxLength={100} placeholder={t('fenetre.clientExemple')} aria-invalid={!!e.client || undefined} {...register('client')} />
+        </Champ>
+        <Champ id="rea-domaine" label={t('fenetre.domaine')} requis erreur={e.domaine?.message} className="sm:col-span-2">
+          <ListeDeroulante
+            id="rea-domaine"
+            valeur={v.domaine}
+            onChange={(x) => setValue('domaine', x, { shouldValidate: true })}
+            options={domaines.map((d) => ({ value: d.id, label: d.nom }))}
+            placeholder={t('fenetre.domaineChoisir')}
+            invalide={!!e.domaine}
+            grand
+          />
+        </Champ>
+        <Champ id="rea-prestation" label={t('fenetre.prestation')} requis erreur={e.prestation?.message} className="sm:col-span-2">
+          <ListeDeroulante
+            id="rea-prestation"
+            valeur={v.prestation}
+            onChange={(x) => setValue('prestation', x, { shouldValidate: true })}
+            options={PRESTATIONS_DEMANDE.map((x) => ({ value: x, label: tc(`consultation.prestationsService.${x}`) }))}
+            placeholder={t('fenetre.prestationChoisir')}
+            invalide={!!e.prestation}
+            grand
+          />
         </Champ>
         <Champ id="rea-secteur" label={t('fenetre.secteur')} requis erreur={e.secteur?.message}>
           <ChampTexte id="rea-secteur" maxLength={60} aria-invalid={!!e.secteur || undefined} {...register('secteur')} />

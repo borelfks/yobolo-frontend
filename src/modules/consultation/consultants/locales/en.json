@@ -202,6 +202,21 @@
       },
       "liste": "Client reviews ({{n}})",
       "aucun": "No review matches these filters."
+    },
+    "realisationsFiltres": {
+      "domaine": "Field",
+      "tousDomaines": "All fields",
+      "titre": "Filter achievements",
+      "annee": "Year",
+      "toutesAnnees": "All years",
+      "liste": "Main achievements ({{n}})",
+      "tris": {
+        "recentes": "Most recent",
+        "anciennes": "Oldest"
+      },
+      "aucune": "No achievement matches these filters.",
+      "mission": "Type of assignment",
+      "toutesMissions": "All types"
     }
   },
   "paiement": {

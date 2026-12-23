@@ -204,13 +204,19 @@
         "resultatsAide": "Press Enter to add.",
         "resultatsExemple": "E.g. +18% margin",
         "annuler": "Cancel",
-        "ajouter": "Add the achievement"
+        "ajouter": "Add the achievement",
+        "domaine": "Field",
+        "domaineChoisir": "Choose the field",
+        "prestation": "Type of assignment",
+        "prestationChoisir": "Choose the type of assignment"
       },
       "erreurs": {
         "intitule": "Enter the assignment title.",
         "client": "Enter the client (its name or type).",
         "secteur": "Enter the sector.",
-        "description": "Describe the assignment in at least 10 characters."
+        "description": "Describe the assignment in at least 10 characters.",
+        "domaine": "Choose the field of this achievement.",
+        "prestation": "Choose the type of assignment."
       }
     },
     "documents": {

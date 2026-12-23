@@ -202,6 +202,21 @@
       },
       "liste": "Avis clients ({{n}})",
       "aucun": "Aucun avis ne correspond à ces filtres."
+    },
+    "realisationsFiltres": {
+      "domaine": "Domaine",
+      "tousDomaines": "Tous les domaines",
+      "titre": "Filtrer les réalisations",
+      "annee": "Année",
+      "toutesAnnees": "Toutes les années",
+      "liste": "Mes principales réalisations ({{n}})",
+      "tris": {
+        "recentes": "Plus récentes",
+        "anciennes": "Plus anciennes"
+      },
+      "aucune": "Aucune réalisation ne correspond à ces filtres.",
+      "mission": "Type de mission",
+      "toutesMissions": "Tous les types"
     }
   },
   "paiement": {

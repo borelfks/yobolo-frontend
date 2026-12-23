@@ -204,13 +204,19 @@
         "resultatsAide": "Entrée pour ajouter.",
         "resultatsExemple": "Ex. : +18 % de marge",
         "annuler": "Annuler",
-        "ajouter": "Ajouter la réalisation"
+        "ajouter": "Ajouter la réalisation",
+        "domaine": "Domaine",
+        "domaineChoisir": "Choisissez le domaine",
+        "prestation": "Type de mission",
+        "prestationChoisir": "Choisissez le type de mission"
       },
       "erreurs": {
         "intitule": "Indiquez l’intitulé de la mission.",
         "client": "Indiquez le client (son nom ou son type).",
         "secteur": "Indiquez le secteur.",
-        "description": "Décrivez la mission en 10 caractères au moins."
+        "description": "Décrivez la mission en 10 caractères au moins.",
+        "domaine": "Choisissez le domaine de cette réalisation.",
+        "prestation": "Choisissez le type de mission."
       }
     },
     "documents": {
