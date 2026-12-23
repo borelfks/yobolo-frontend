@@ -116,7 +116,7 @@ export function LigneService({ s, action }: { s: ServiceConsultant; action?: Rea
             {s.forfait && s.tarif !== undefined && <p className="text-meta font-semibold text-success">{t('forfaitSeances', { seances: s.forfait.seances, prix: fcfa(s.forfait.prix), avant: fcfa(s.tarif * s.forfait.seances) })}</p>}
           </div>
         </div>
-        <div className="flex items-center gap-3 sm:contents">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 sm:contents">
           <span className="flex shrink-0 items-center gap-1.5 text-sm text-foreground-soft sm:w-24">
             <Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden />
             {dureeDe(s)}
@@ -125,7 +125,8 @@ export function LigneService({ s, action }: { s: ServiceConsultant; action?: Rea
             {seul && <span className="text-legende text-muted-foreground">{t('aPartirDe')}</span>}
             <b className="text-sm font-extrabold text-foreground">{seul ?? prix(s)}</b>
           </span>
-          {action && <span className="flex shrink-0 sm:w-36 sm:justify-end">{action}</span>}
+          {/* Sur téléphone, le bouton sur toute la largeur, sous la durée et le prix. */}
+          {action && <span className="flex shrink-0 max-sm:basis-full max-sm:*:w-full sm:w-36 sm:justify-end">{action}</span>}
         </div>
       </div>
       {/* En bas, sous un trait : les participants, l'attestation et les modes (demande du 2026-12-23). */}
