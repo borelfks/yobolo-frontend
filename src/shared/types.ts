@@ -1326,8 +1326,6 @@ export type Offre = {
   dateDebut?: string
   /** Ce que l'apprenti obtient à la fin (« Attestation de fin d'apprentissage »). */
   certification?: string
-  /** Matériel que l'apprenti apporte. */
-  materiel?: string[]
   /** Pièces demandées en plus du CV (facultatif pour un apprentissage). */
   lettre: boolean
   diplomes: boolean

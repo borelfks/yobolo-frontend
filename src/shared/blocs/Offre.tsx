@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Award, BadgeCheck, Layers, Banknote, BriefcaseBusiness, Building2, CalendarClock, CalendarDays, CircleCheck, Clock, FileText, ListChecks, MapPin, Package, Paperclip, Target, UserRound, UsersRound } from 'lucide-react'
+import { Award, BadgeCheck, Layers, Banknote, BriefcaseBusiness, Building2, CalendarClock, CalendarDays, CircleCheck, Clock, FileText, ListChecks, MapPin, Paperclip, Target, UserRound, UsersRound } from 'lucide-react'
 import type { OffreResumee } from '@/data/hooks'
 import { LogoEcole } from '@/shared/blocs/Fiche'
 import { RubriquesPliables, type Rubrique } from '@/shared/blocs/RubriquesPliables'
@@ -32,7 +32,7 @@ export function LimiteOffre({ offre: o }: { offre: OffreResumee }) {
   return <>{jours <= 0 ? t('vignette.aujourdhui') : t('vignette.bientot', { date, count: jours })}</>
 }
 
-/** Une liste à coches vertes (missions, matériel), comme les objectifs d'une formation. */
+/** Une liste à coches vertes (missions, points du profil), comme les objectifs d'une formation. */
 function ListeCoches({ elements }: { elements: string[] }) {
   return (
     <ul className="flex flex-col gap-2">
@@ -153,8 +153,7 @@ export function EnTeteOffre({ offre: o, lienEntreprise, children }: { offre: Off
 /**
  * Le corps d'une offre, comme l'image du client (2026-12-24) : une carte de
  * rubriques (La mission, Responsabilités, Profil recherché ; pour
- * un apprentissage : ce qu'on apprend, ce qu'on obtient à la fin, le matériel
- * à apporter), puis « Conditions de l'offre » (lieu, contrat, salaire ou
+ * un apprentissage : ce qu'on apprend, ce qu'on obtient à la fin), puis « Conditions de l'offre » (lieu, contrat, salaire ou
  * coût s'ils sont saisis, début, date limite, pièces demandées ; le mode, les
  * postes et la publication sont en haut, demande du 2026-12-24) ; sur téléphone, des rubriques pliables.
  */
@@ -162,7 +161,6 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
   const { t } = useTranslation('candidat')
   const { contrat, argent, lieu } = useLibellesEmploi()
   const apprenti = estApprentissage(o)
-  const materiel = o.materiel ?? []
   const nomPiece = (p: PieceDemandee) => (p === 'cv' && cvFacultatif(o) ? t('offre.cvFacultatif') : t(`offre.piecesNoms.${p}`))
   const emploi = o.contrat === 'Emploi'
   // Les titres des rubriques selon le type d'offre (images du client : « Objectif du stage », « Missions confiées »…).
@@ -190,7 +188,6 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
         ]
       : []),
     ...(o.certification ? [{ cle: 'certification', icone: Award, titre: t('offre.certification'), contenu: <ListeCoches elements={[o.certification]} /> }] : []),
-    ...(materiel.length ? [{ cle: 'materiel', icone: Package, titre: t('offre.materiel'), contenu: <ListeCoches elements={materiel} /> }] : []),
     // Un profil sans point, sans filière ni compétence ne s'affiche pas.
     ...(o.profil.length || o.filieresNoms.length || (emploi && o.competences.length) ? [{
       cle: 'profil',

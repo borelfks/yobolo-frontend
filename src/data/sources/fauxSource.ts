@@ -24,7 +24,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  * du 2026-12-24). Une donnée de départ qu'ils avaient modifiée ou supprimée
  * revient telle qu'elle est dans les fichiers.
  */
-export const VERSION_DONNEES = '145'
+export const VERSION_DONNEES = '146'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -46,12 +46,14 @@ const idsDe = (t: Tables): Depart => Object.fromEntries(Object.entries(t).map(([
 /**
  * Une ligne gardée, mise à la forme actuelle de sa table. Une offre d'avant
  * le 2026-12-24 a un niveau, une expérience, des langues… : son profil
- * recherché devient la liste de points (`profil`), vide à remplir.
+ * recherché devient la liste de points (`profil`), vide à remplir ; plus de
+ * matériel à apporter.
  */
 function adapter(c: CollectionName, ligne: { id: string }): { id: string } {
-  if (c === 'offres' && !Array.isArray((ligne as { profil?: unknown }).profil)) {
-    const { niveau: _n, experience: _e, langues: _l, diplomesSouhaites: _d, permis: _p, ageMin: _a, ...reste } = ligne as Record<string, unknown>
-    return { ...reste, id: ligne.id, profil: [] } as { id: string }
+  if (c === 'offres') {
+    // Plus de niveau, d'expérience, de langues… (profil en points, 2026-12-24) ni de matériel à apporter.
+    const { niveau: _n, experience: _e, langues: _l, diplomesSouhaites: _d, permis: _p, ageMin: _a, materiel: _m, profil, ...reste } = ligne as Record<string, unknown>
+    return { ...reste, id: ligne.id, profil: Array.isArray(profil) ? profil : [] } as { id: string }
   }
   return ligne
 }

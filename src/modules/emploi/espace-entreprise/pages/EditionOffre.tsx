@@ -72,7 +72,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
   const [competences, setCompetences] = useState<string[]>(modele?.competences ?? [])
   // « Profil recherché » : les points que l'entreprise écrit (demande du 2026-12-24).
   const [profil, setProfil] = useState<string[]>(modele?.profil ?? [])
-  const [materiel, setMateriel] = useState<string[]>(modele?.materiel ?? [])
   const aujourdhuiISO = jourISO(aujourdhui)
 
   const schema = useMemo(
@@ -158,7 +157,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
   const valeurLieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
   const valider = formState.isSubmitted
   // Une offre modifiée : « Enregistrer » reste gris tant que rien n'a changé (une nouvelle se publie toujours).
-  const saisie = { ...watch(), missions, profil, competences, materiel }
+  const saisie = { ...watch(), missions, profil, competences }
   const [depart] = useState(saisie)
   const change = aChange(saisie, depart)
   const modifie = !offre || change
@@ -194,7 +193,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
       coutPar: apprentissage && v.financement === 'payant' ? (v.coutPar as 'formation' | 'mois') : undefined,
       dateDebut: apprentissage ? v.dateDebut || undefined : undefined,
       certification: apprentissage ? v.certification.trim() || undefined : undefined,
-      materiel: apprentissage && materiel.length ? materiel : undefined,
       lettre: v.lettre,
       diplomes: v.diplomes,
       // Prolongée au-delà d'aujourd'hui, une offre fermée par sa date limite se rouvre ; fermée par l'entreprise, elle le reste.
@@ -354,11 +352,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
           <Champ id="o-competences" label={contrat === 'Emploi' ? t('competences') : apprenti ? t('competencesVisees') : t('competencesAcquerir')}>
             <ListeLibre id="o-competences" valeurs={competences} onChange={setCompetences} maxLength={60} textes={{ aria: (n) => t('competence', { n }), retirer: (n) => t('retirerCompetence', { n }), ajouter: t('ajouter'), exemple: t('competenceExemple') }} />
           </Champ>
-          {apprenti && (
-            <Champ id="o-materiel" label={t('materiel')} facultatif aide={t('materielAide')}>
-              <ListeLibre id="o-materiel" valeurs={materiel} onChange={setMateriel} maxLength={80} textes={{ aria: (n) => t('materielItem', { n }), retirer: (n) => t('retirerMateriel', { n }), ajouter: t('ajouter'), exemple: t('materielExemple') }} />
-            </Champ>
-          )}
         </CartePro>
         <CartePro titre={t('candidature')}>
           <Champ id="o-limite" label={t('dateLimite')} requis aide={t('dateLimiteAide')} erreur={e.dateLimite?.message} className="max-w-[320px]">
