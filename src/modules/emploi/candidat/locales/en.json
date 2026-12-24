@@ -106,7 +106,8 @@
       "typeContrat": "Contract type",
       "remuneration": "Pay",
       "duree": "Duration",
-      "indemnite": "Allowance"
+      "indemnite": "Allowance",
+      "organisation": "Organisation and conditions (hours, etc.)"
     },
     "enregistrer": "Save the offer",
     "enregistree": "Offer saved",
@@ -169,7 +170,8 @@
         "postuler": "Apply for the contract"
       }
     },
-    "nonPrecisee": "not specified by the company"
+    "nonPrecisee": "not specified by the company",
+    "organisationContrat": "set out in the contract."
   },
   "postuler": {
     "titre": "Apply",

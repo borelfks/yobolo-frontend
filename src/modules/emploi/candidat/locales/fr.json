@@ -106,7 +106,8 @@
       "typeContrat": "Type de contrat",
       "remuneration": "Rémunération",
       "duree": "Durée",
-      "indemnite": "Indemnité"
+      "indemnite": "Indemnité",
+      "organisation": "Organisation et conditions (horaires, etc.)"
     },
     "enregistrer": "Enregistrer l’offre",
     "enregistree": "Offre enregistrée",
@@ -169,7 +170,8 @@
         "postuler": "Postuler au contrat"
       }
     },
-    "nonPrecisee": "non précisée par l’entreprise"
+    "nonPrecisee": "non précisée par l’entreprise",
+    "organisationContrat": "précisées dans le contrat."
   },
   "postuler": {
     "titre": "Postuler",

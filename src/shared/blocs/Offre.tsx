@@ -232,29 +232,25 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
             {contrat(o)}
           </Condition>
         )}
-        {o.contrat !== 'Apprentissage' ? (
-          // Un emploi, un stage : la rémunération (l'indemnité d'un stage), sinon « non précisée par l’entreprise » (image du client).
+        {/* Un emploi, un stage : la rémunération (l'indemnité d'un stage), sinon « non précisée par l’entreprise » (image du client). Un apprentissage n'affiche ni coût, ni début, ni pièces (demande du 2026-12-24). */}
+        {!apprenti && (
           <Condition icone={<Banknote />} libelle={o.contrat === 'Stage' ? t('offre.faits.indemnite') : t('offre.faits.remuneration')}>
             {argent(o)[0]?.libelle ?? t('offre.nonPrecisee')}
           </Condition>
-        ) : (
-          argent(o).map((m) => (
-            <Condition key={m.genre} icone={<Banknote />} libelle={m.genre === 'salaire' ? t('offre.faits.remuneration') : t('offre.faits.cout')}>
-              {m.libelle}
-            </Condition>
-          ))
         )}
-        {o.dateDebut && (
-          <Condition icone={<CalendarDays />} libelle={t('offre.faits.debut')}>
-            {formaterDate(o.dateDebut, 'longue')}
+        {apprenti && (
+          <Condition icone={<Clock />} libelle={t('offre.faits.organisation')}>
+            {t('offre.organisationContrat')}
           </Condition>
         )}
         <Condition icone={<CalendarClock />} libelle={t('offre.limite')}>
           {formaterDate(o.dateLimite, 'moyenne')}
         </Condition>
-        <Condition icone={<Paperclip />} libelle={t('offre.pieces')}>
-          {piecesDemandees(o).map(nomPiece).join(', ')}
-        </Condition>
+        {!apprenti && (
+          <Condition icone={<Paperclip />} libelle={t('offre.pieces')}>
+            {piecesDemandees(o).map(nomPiece).join(', ')}
+          </Condition>
+        )}
       </ul>
     ),
   }
