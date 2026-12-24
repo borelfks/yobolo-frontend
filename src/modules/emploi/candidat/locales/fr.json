@@ -83,7 +83,12 @@
     "dureeMois_other": "{{count}} mois",
     "dureeEntreprise": "Durée précisée par l’entreprise",
     "dureeContrat": "Durée définie dans le contrat",
-    "competencesAcquerir": "Compétences à acquérir :"
+    "competencesAcquerir": "Compétences à acquérir :",
+    "parcours": {
+      "titre": "Parcours vérifié",
+      "texte": "La candidature à un contrat d’apprentissage sur YIBOLO nécessite un dossier candidat vérifié et validé.",
+      "preparer": "Préparer mon dossier"
+    }
   },
   "vignette": {
     "limite": "Date limite : {{date}}",

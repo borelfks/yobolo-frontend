@@ -9,6 +9,7 @@ import { SquelettePageListe } from '@/modules/ecole/etablissements/components/Vi
 import { optionsDuFiltre, passeFiltres } from '@/modules/ecole/etablissements/schoolListing'
 import { estContrat, FILTRES_OFFRES, PAR_PAGE_OFFRES, trierOffres, valeurPays, valeurRegion, valeursOffre, valeurVille, type FiltreOffre } from '@/modules/emploi/candidat/candidatListing'
 import { AideEmploi } from '@/modules/emploi/candidat/components/AideEmploi'
+import { ParcoursVerifie } from '@/modules/emploi/candidat/components/ParcoursVerifie'
 import { BandeauOffres, TitreOffres, TypesOffres } from '@/modules/emploi/candidat/components/EnteteOffres'
 import { RechercheOffres, type ChoixOffres } from '@/modules/emploi/candidat/components/RechercheOffres'
 import { SqueletteOffres, VignetteOffre } from '@/modules/emploi/candidat/components/VignetteOffre'
@@ -112,7 +113,15 @@ function ListeOffres() {
       <BandeauOffres type={contrat} />
       <TypesOffres actif={contrat} vers={versContrat} />
       <RechercheOffres key={FILTRES_OFFRES.map((f) => choix[f]).join('|')} choix={choix} champs={champs} onRechercher={rechercher} onEffacer={toutEffacer} />
-      <GrilleFiche aside={<AideEmploi />}>
+      <GrilleFiche
+        aside={
+          <>
+            {/* Les contrats d'apprentissage : « Parcours vérifié » au-dessus de l'aide (image du client). */}
+            {contrat === 'Apprentissage' && <ParcoursVerifie />}
+            <AideEmploi />
+          </>
+        }
+      >
         <TitreOffres type={contrat} nombre={liste.length} />
         {liste.length === 0 ? (
           <EmptyState

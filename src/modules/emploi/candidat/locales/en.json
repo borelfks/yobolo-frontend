@@ -83,7 +83,12 @@
     "dureeMois_other": "{{count}} months",
     "dureeEntreprise": "Duration set by the company",
     "dureeContrat": "Duration set in the contract",
-    "competencesAcquerir": "Skills to acquire:"
+    "competencesAcquerir": "Skills to acquire:",
+    "parcours": {
+      "titre": "Verified pathway",
+      "texte": "Applying for an apprenticeship contract on YIBOLO requires a verified and validated candidate file.",
+      "preparer": "Prepare my file"
+    }
   },
   "vignette": {
     "limite": "Closing date: {{date}}",
