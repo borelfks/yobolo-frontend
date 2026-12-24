@@ -215,23 +215,35 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
     icone: FileText,
     titre: titre('conditions'),
     contenu: (
-      <ul className="flex flex-wrap gap-x-6 gap-y-2">
+      // Un stage, un apprentissage : les lignes l'une sous l'autre (images du client).
+      <ul className={emploi ? 'flex flex-wrap gap-x-6 gap-y-2' : 'flex flex-col gap-2'}>
         {!emploi && (
           <Condition icone={<CalendarDays />} libelle={t('offre.faits.duree')}>
             {o.dureeMois ? t('liste.dureeMois', { count: o.dureeMois }) : o.contrat === 'Stage' ? t('liste.dureeEntreprise') : t('liste.dureeContrat')}
           </Condition>
         )}
         <Condition icone={<MapPin />} libelle={apprenti ? t('offre.faits.lieuApprentissage') : t('offre.faits.lieu')}>
-          {lieu(o)}
+          {/* Un stage, un apprentissage : ville, région et pays (« Douala, Littoral, Cameroun »). */}
+          {emploi ? lieu(o) : [o.ville, o.region, o.pays].filter(Boolean).join(', ')}
         </Condition>
-        <Condition icone={<BriefcaseBusiness />} libelle={t('offre.faits.typeContrat')}>
-          {contrat(o)}
-        </Condition>
-        {argent(o).map((m) => (
-          <Condition key={m.genre} icone={<Banknote />} libelle={m.genre === 'salaire' ? t('offre.faits.remuneration') : t('offre.faits.cout')}>
-            {m.libelle}
+        {/* Un stage, un apprentissage : leur type est en haut et leur durée juste au-dessus (pas de doublon). */}
+        {emploi && (
+          <Condition icone={<BriefcaseBusiness />} libelle={t('offre.faits.typeContrat')}>
+            {contrat(o)}
           </Condition>
-        ))}
+        )}
+        {o.contrat === 'Stage' ? (
+          // Un stage : son indemnité, sinon « non précisée par l’entreprise » (image du client).
+          <Condition icone={<Banknote />} libelle={t('offre.faits.indemnite')}>
+            {argent(o)[0]?.libelle ?? t('offre.indemniteNonPrecisee')}
+          </Condition>
+        ) : (
+          argent(o).map((m) => (
+            <Condition key={m.genre} icone={<Banknote />} libelle={m.genre === 'salaire' ? t('offre.faits.remuneration') : t('offre.faits.cout')}>
+              {m.libelle}
+            </Condition>
+          ))
+        )}
         {o.dateDebut && (
           <Condition icone={<CalendarDays />} libelle={t('offre.faits.debut')}>
             {formaterDate(o.dateDebut, 'longue')}

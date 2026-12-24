@@ -105,7 +105,8 @@
       "debut": "Start",
       "typeContrat": "Contract type",
       "remuneration": "Pay",
-      "duree": "Duration"
+      "duree": "Duration",
+      "indemnite": "Allowance"
     },
     "enregistrer": "Save the offer",
     "enregistree": "Offer saved",
@@ -161,17 +162,18 @@
         "postuler": "Apply for this internship"
       },
       "Apprentissage": {
-        "mission": "About the apprenticeship",
-        "responsabilites": "What you will learn",
-        "competences": "Skills to acquire",
-        "conditions": "Offer conditions",
-        "postuler": "Apply for this offer"
+        "mission": "Apprenticeship objective",
+        "responsabilites": "Planned activities",
+        "competences": "Target skills",
+        "conditions": "Contract framework",
+        "postuler": "Apply for the contract"
       }
     },
     "verificationEntreprise": {
       "titre": "Verified company",
       "texte": "{{nom}} has been verified by YIBOLO. Company information is checked for greater reliability."
-    }
+    },
+    "indemniteNonPrecisee": "not specified by the company"
   },
   "postuler": {
     "titre": "Apply",

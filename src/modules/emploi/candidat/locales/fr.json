@@ -105,7 +105,8 @@
       "debut": "Début",
       "typeContrat": "Type de contrat",
       "remuneration": "Rémunération",
-      "duree": "Durée"
+      "duree": "Durée",
+      "indemnite": "Indemnité"
     },
     "enregistrer": "Enregistrer l’offre",
     "enregistree": "Offre enregistrée",
@@ -161,17 +162,18 @@
         "postuler": "Postuler à ce stage"
       },
       "Apprentissage": {
-        "mission": "Présentation de l’apprentissage",
-        "responsabilites": "Ce que vous apprendrez",
-        "competences": "Compétences à acquérir",
-        "conditions": "Conditions de l’offre",
-        "postuler": "Postuler à cette offre"
+        "mission": "Objectif d’apprentissage",
+        "responsabilites": "Activités prévues",
+        "competences": "Compétences visées",
+        "conditions": "Cadre du contrat",
+        "postuler": "Postuler au contrat"
       }
     },
     "verificationEntreprise": {
       "titre": "Entreprise vérifiée",
       "texte": "{{nom}} a été vérifiée par YIBOLO. Les informations de l’entreprise sont contrôlées pour plus de fiabilité."
-    }
+    },
+    "indemniteNonPrecisee": "non précisée par l’entreprise"
   },
   "postuler": {
     "titre": "Postuler",
