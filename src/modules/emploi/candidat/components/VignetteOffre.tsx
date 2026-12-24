@@ -22,7 +22,8 @@ const COMPETENCES_VUES = 4
 /**
  * Une offre dans la liste, comme l'image du client (2026-12-24) : le logo de
  * l'entreprise et un trait ; l'entreprise avec sa coche (validée par YIBOLO),
- * le poste, puis le lieu, le contrat, l'argent s'il est saisi (salaire, coût
+ * le poste, puis le lieu, le type d'offre seul (« Emploi », sans contrat ni
+ * durée, comme l'image), l'argent s'il est saisi (salaire, coût
  * d'un apprentissage ou « Gratuit ») et la date limite (ambre quand elle
  * approche) ; les compétences en étiquettes, « Candidature envoyée ✓ » si la
  * personne a postulé (`envoyee`) ; « Voir l’offre » à droite (dessous sur
@@ -30,7 +31,8 @@ const COMPETENCES_VUES = 4
  */
 export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResumee; envoyee?: boolean }) {
   const { t } = useTranslation('candidat')
-  const { contrat, argent, lieu } = useLibellesEmploi()
+  const { t: tc } = useTranslation()
+  const { argent, lieu } = useLibellesEmploi()
   const montants = argent(o)
   const autres = o.competences.length - COMPETENCES_VUES
   return (
@@ -60,7 +62,7 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
 
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-meta text-muted-foreground">
             <Info icone={<MapPin />}>{lieu(o)}</Info>
-            <Info icone={<BriefcaseBusiness />}>{contrat(o)}</Info>
+            <Info icone={<BriefcaseBusiness />}>{tc(`emploi.contrats.${o.contrat}`)}</Info>
             {montants.map((m) => (
               <Info key={m.genre} icone={<Wallet />} className={cn('font-semibold', TEXTE_ARGENT[m.genre])}>
                 {m.libelle}

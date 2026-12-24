@@ -22,13 +22,17 @@ function AccordionItem({
   )
 }
 
+/** `niveau` : le niveau du titre qui porte la rubrique (h3 par défaut ; h2 sous le titre de la page). */
 function AccordionTrigger({
   className,
   children,
+  niveau = 3,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & { niveau?: 2 | 3 }) {
+  const Titre = niveau === 2 ? "h2" : "h3"
   return (
-    <AccordionPrimitive.Header className="flex">
+    <AccordionPrimitive.Header asChild>
+      <Titre className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
@@ -40,6 +44,7 @@ function AccordionTrigger({
         {children}
         <ChevronDownIcon className="pointer-events-none size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200" />
       </AccordionPrimitive.Trigger>
+      </Titre>
     </AccordionPrimitive.Header>
   )
 }

@@ -5,7 +5,7 @@ import { useEntreprise, useNomsDomaines, useOffresResumees, useRegions, useSuspe
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { BandeauApercu, BoutonPartager, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { CarteInfo } from '@/modules/emploi/candidat/components/CarteInfo'
+import { InfosEntreprise } from '@/modules/emploi/candidat/components/InfosEntreprise'
 import { CarteOffreEntreprise } from '@/modules/emploi/candidat/components/CarteOffreEntreprise'
 import { EnteteEntreprise } from '@/modules/emploi/candidat/components/EnteteEntreprise'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -97,40 +97,52 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
           </>
         }
       />
-      <div className="grid gap-2 sm:gap-3 lg:grid-cols-3">
-        {e.presentation && (
-          <CarteInfo icone={Info} titre={t('apropos')}>
-            <p className="text-sm leading-[1.6] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.presentation}</p>
-          </CarteInfo>
-        )}
-        {noms.length > 0 && (
-          <CarteInfo icone={Layers} titre={t('domaines')}>
-            <div className="flex flex-wrap gap-1.5">
-              {noms.map((n) => (
-                <Badge key={n} variant="blue" className="h-auto min-h-6 max-w-full whitespace-normal">
-                  {n}
-                </Badge>
-              ))}
-            </div>
-          </CarteInfo>
-        )}
-        <CarteInfo icone={MapPin} titre={t('localisation')}>
-          <p className="text-sm text-foreground-soft">{[e.adresse, lieu, e.region, pays].filter(Boolean).join(', ')}</p>
-          {/* Comme l'image : l'adresse, sans grande carte ; la position choisie dans Profil › Coordonnées, sinon le quartier, s'ouvre dans Google Maps. */}
-          {!apercu && (
-            <a href={e.position ? lienDuPoint(e.position) : lienCarte(`Quartier ${e.quartier}`, e.ville)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-primary no-underline hover:underline">
-              <IconeCarte className="size-4 shrink-0" aria-hidden />
-              {t('voirCarte')}
-            </a>
-          )}
-          {e.siteWeb && (
-            <a href={e.siteWeb.startsWith('http') ? e.siteWeb : `https://${e.siteWeb}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm font-bold [overflow-wrap:anywhere] text-primary">
-              <Globe className="size-4 shrink-0" aria-hidden />
-              {e.siteWeb}
-            </a>
-          )}
-        </CarteInfo>
-      </div>
+      <InfosEntreprise
+        infos={[
+          ...(e.presentation ? [{ cle: 'apropos', icone: Info, titre: t('apropos'), contenu: <p className="text-sm leading-[1.6] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.presentation}</p> }] : []),
+          ...(noms.length > 0
+            ? [
+                {
+                  cle: 'domaines',
+                  icone: Layers,
+                  titre: t('domaines'),
+                  contenu: (
+                    <div className="flex flex-wrap gap-1.5">
+                      {noms.map((n) => (
+                        <Badge key={n} variant="blue" className="h-auto min-h-6 max-w-full whitespace-normal">
+                          {n}
+                        </Badge>
+                      ))}
+                    </div>
+                  ),
+                },
+              ]
+            : []),
+          {
+            cle: 'localisation',
+            icone: MapPin,
+            titre: t('localisation'),
+            contenu: (
+              <>
+                <p className="text-sm text-foreground-soft">{[e.adresse, lieu, e.region, pays].filter(Boolean).join(', ')}</p>
+                {/* Comme l'image : l'adresse, sans grande carte ; la position choisie dans Profil › Coordonnées, sinon le quartier, s'ouvre dans Google Maps. */}
+                {!apercu && (
+                  <a href={e.position ? lienDuPoint(e.position) : lienCarte(`Quartier ${e.quartier}`, e.ville)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-primary no-underline hover:underline">
+                    <IconeCarte className="size-4 shrink-0" aria-hidden />
+                    {t('voirCarte')}
+                  </a>
+                )}
+                {e.siteWeb && (
+                  <a href={e.siteWeb.startsWith('http') ? e.siteWeb : `https://${e.siteWeb}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm font-bold [overflow-wrap:anywhere] text-primary">
+                    <Globe className="size-4 shrink-0" aria-hidden />
+                    {e.siteWeb}
+                  </a>
+                )}
+              </>
+            ),
+          },
+        ]}
+      />
       <section id="offres-entreprise" aria-labelledby="titre-offres-entreprise" className="flex scroll-mt-24 flex-col gap-3 px-4 pt-2 sm:px-0">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="titre-offres-entreprise" className="text-titre-sm font-extrabold tracking-[-0.01em] text-foreground">

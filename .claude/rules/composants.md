@@ -22,7 +22,7 @@
 | Carte · tableau · séparateur | `Card…` · `Table…` · `Separator` |
 | Avatar · progression · squelette | `Avatar…` · `Progress` · `Skeleton` |
 | Graphiques | `ChartContainer`, `ChartTooltip`… (recharts) avec `ChartConfig` ; couleurs `var(--color-chart-1…5)` |
-| Accordéon · défilement | `Accordion…` · `ScrollArea` |
+| Accordéon · défilement | `Accordion…` (`AccordionTrigger niveau` : titre h2 ou h3) · `ScrollArea` |
 | Messages éphémères | `toast` de **sonner** (`toast.success/error/warning/info/promise`) ; le `Toaster` est déjà posé |
 
 ## Blocs (`src/shared/blocs/`)
