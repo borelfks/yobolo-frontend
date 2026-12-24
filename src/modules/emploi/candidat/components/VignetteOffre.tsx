@@ -20,7 +20,7 @@ const COMPETENCES_VUES = 4
  * Une offre dans la liste, comme l'image du client (2026-12-24) : le logo de
  * l'entreprise et un trait ; l'entreprise avec sa coche (validée par YIBOLO),
  * le poste, puis le lieu, le type d'offre seul (« Emploi », sans contrat ni
- * durée, comme l'image ; un stage dit sa durée, « 3 mois ») et la date limite (ambre quand elle approche) ;
+ * durée, comme l'image ; un stage ou un apprentissage dit sa durée, « 3 mois ») et la date limite (ambre quand elle approche) ;
  * pas de salaire ni de coût sur la ligne (retirés à la demande : ils sont sur
  * la page de l'offre) ; les compétences en étiquettes, « Candidature envoyée ✓ » si la
  * personne a postulé (`envoyee`) ; « Voir l’offre » (« Voir le stage », « Voir
@@ -60,8 +60,8 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-meta text-muted-foreground">
             <Info icone={<MapPin />}>{lieu(o)}</Info>
             <Info icone={<BriefcaseBusiness />}>{tc(`emploi.contrats.${o.contrat}`)}</Info>
-            {/* Un stage dit sa durée, sinon « Durée précisée par l’entreprise » (image du client « Stages en cours »). */}
-            {o.contrat === 'Stage' && <Info icone={<CalendarDays />}>{o.dureeMois ? t('liste.dureeMois', { count: o.dureeMois }) : t('liste.dureeEntreprise')}</Info>}
+            {/* Un stage ou un apprentissage dit sa durée, sinon « Durée précisée par l’entreprise » ou « Durée définie dans le contrat » (images du client). */}
+            {o.contrat !== 'Emploi' && <Info icone={<CalendarDays />}>{o.dureeMois ? t('liste.dureeMois', { count: o.dureeMois }) : o.contrat === 'Stage' ? t('liste.dureeEntreprise') : t('liste.dureeContrat')}</Info>}
             <Info icone={<CalendarClock />} className={cn(o.etat === 'bientot' && 'font-semibold text-warning-strong')}>
               <LimiteOffre offre={o} />
             </Info>
