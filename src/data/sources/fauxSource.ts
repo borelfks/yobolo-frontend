@@ -24,7 +24,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  * du 2026-12-24). Une donnée de départ qu'ils avaient modifiée ou supprimée
  * revient telle qu'elle est dans les fichiers.
  */
-export const VERSION_DONNEES = '144'
+export const VERSION_DONNEES = '145'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -43,12 +43,25 @@ const idsDe = (t: Tables): Depart => Object.fromEntries(Object.entries(t).map(([
  * placé avant, comme tout ajout. Si une forme de champ change (un domaine
  * devient plusieurs), adapter aussi ces lignes ici.
  */
+/**
+ * Une ligne gardée, mise à la forme actuelle de sa table. Une offre d'avant
+ * le 2026-12-24 a un niveau, une expérience, des langues… : son profil
+ * recherché devient la liste de points (`profil`), vide à remplir.
+ */
+function adapter(c: CollectionName, ligne: { id: string }): { id: string } {
+  if (c === 'offres' && !Array.isArray((ligne as { profil?: unknown }).profil)) {
+    const { niveau: _n, experience: _e, langues: _l, diplomesSouhaites: _d, permis: _p, ageMin: _a, ...reste } = ligne as Record<string, unknown>
+    return { ...reste, id: ligne.id, profil: [] } as { id: string }
+  }
+  return ligne
+}
+
 function avecLesAjouts(nouvelles: Tables, ancienne: Copie, departAncien: Depart): Tables {
   const fusion: Record<string, unknown[]> = { ...(nouvelles as Record<string, unknown[]>) }
   for (const c of COLLECTIONS) {
     const deDepart = new Set(departAncien[c] ?? [])
     const dejaLa = new Set(((nouvelles[c] ?? []) as { id: string }[]).map((l) => l.id))
-    const ajouts = ((ancienne.tables[c] ?? []) as { id: string }[]).filter((l) => !deDepart.has(l.id) && !dejaLa.has(l.id))
+    const ajouts = ((ancienne.tables[c] ?? []) as { id: string }[]).filter((l) => !deDepart.has(l.id) && !dejaLa.has(l.id)).map((l) => adapter(c, l))
     if (ajouts.length) fusion[c] = [...ajouts, ...(nouvelles[c] ?? [])]
   }
   return fusion as Tables

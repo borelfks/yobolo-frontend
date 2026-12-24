@@ -92,14 +92,10 @@
   },
   "offre": {
     "faits": {
-      "experience": "Experience",
       "lieu": "Location",
-      "niveauEtudes": "Education level",
-      "langues": "Languages",
       "cout": "Cost of the apprenticeship",
       "lieuApprentissage": "Place of the apprenticeship",
       "debut": "Start",
-      "ageMin": "Minimum age",
       "typeContrat": "Contract type",
       "remuneration": "Pay"
     },
@@ -113,12 +109,6 @@
       "diplomes": "Diplomas / certifications"
     },
     "competences": "Skills expected",
-    "diplomes": "Diplomas / certifications sought",
-    "permis": "Driving licence",
-    "nonDemande": "Not required",
-    "permisCode": "Licence {{code}}",
-    "aucuneLangue": "Not specified",
-    "aucuneCompetence": "The company has not listed any skill.",
     "limite": "Deadline",
     "envoyee": {
       "titre": "Application sent on {{date}}",
@@ -138,8 +128,6 @@
     "certification": "At the end of the apprenticeship",
     "materiel": "Equipment to bring",
     "cvFacultatif": "CV (optional)",
-    "ans_one": "{{count}} year",
-    "ans_other": "{{count}} years",
     "filieres": "Fields of study",
     "mission": "The role",
     "responsabilites": "Responsibilities",

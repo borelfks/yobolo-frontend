@@ -1311,17 +1311,11 @@ export type Offre = {
   salaireMax?: number
   description: string
   missions: string[]
-  niveau: NiveauEtudes
-  experience: ExperienceDemandee
+  /** « Profil recherché » : les points que l'entreprise écrit elle-même, un par ligne (« Formation technique. », « Rigueur et esprit d’équipe. ») ; plus de niveau, d'expérience, de langues, de diplômes ni de permis à choisir (demande du 2026-12-24). */
+  profil: string[]
   competences: string[]
   /** Date limite (AAAA-MM-JJ) : l'offre se ferme seule ce jour-là. */
   dateLimite: string
-  /** Diplômes / certifications souhaités (texte libre, un par ligne). */
-  diplomesSouhaites?: string[]
-  /** Langues demandées (noms de la table `languesEmploi`, tenue par l'admin). */
-  langues?: string[]
-  /** Permis de conduire demandés (vide : non demandé). */
-  permis?: PermisCode[]
   /* Apprentissage (demande du 2026-12-05) : un métier appris dans l'entreprise, souvent payé par l'apprenti. */
   /** Payant ou gratuit pour l'apprenti. */
   financement?: FinancementApprentissage
@@ -1332,8 +1326,6 @@ export type Offre = {
   dateDebut?: string
   /** Ce que l'apprenti obtient à la fin (« Attestation de fin d'apprentissage »). */
   certification?: string
-  /** Âge minimum de l'apprenti. */
-  ageMin?: number
   /** Matériel que l'apprenti apporte. */
   materiel?: string[]
   /** Pièces demandées en plus du CV (facultatif pour un apprentissage). */

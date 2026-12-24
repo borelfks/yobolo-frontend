@@ -72,12 +72,12 @@ function Listes() {
       <ListeFixe
         titre={t('niveaux.titre')}
         sous={t('niveaux.sous')}
-        lignes={NIVEAUX_ETUDES.map((n) => ({ nom: tc(`emploi.niveaux.${n}`), usage: usage(offres.filter((o) => o.niveau === n).length, profils.filter((p) => p.niveau === n).length) }))}
+        lignes={NIVEAUX_ETUDES.map((n) => ({ nom: tc(`emploi.niveaux.${n}`), usage: usage(0, profils.filter((p) => p.niveau === n).length) }))}
       />
       <ListeFixe
         titre={t('experiences.titre')}
         sous={t('experiences.sous')}
-        lignes={EXPERIENCES.map((x) => ({ nom: tc(`emploi.experiences.${x}`), usage: usage(offres.filter((o) => o.experience === x).length, profils.filter((p) => p.experience === x).length) }))}
+        lignes={EXPERIENCES.map((x) => ({ nom: tc(`emploi.experiences.${x}`), usage: usage(0, profils.filter((p) => p.experience === x).length) }))}
       />
       <TableauReferentiel onglet="langues" titreVisible />
       <ListeFixe

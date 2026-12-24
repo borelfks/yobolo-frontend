@@ -90,7 +90,7 @@ export function useReferentiel(onglet: OngletListe): ElementReferentiel[] {
         (p) => p.code,
       )
     case 'langues':
-      return construire(langues, false, (l) => ({ ...VIDE, offres: offres.filter((o) => (o.langues ?? []).includes(l.nom)).length, profils: profils.filter((p) => p.langues.some((x) => x.langue === l.nom)).length }))
+      return construire(langues, false, (l) => ({ ...VIDE, profils: profils.filter((p) => p.langues.some((x) => x.langue === l.nom)).length }))
     case 'galerie':
     case 'galerieAuto': {
       // Le nombre d'établissements (ou d'auto-écoles) qui ont au moins une photo ou vidéo sous ce titre.
@@ -164,9 +164,8 @@ export function useActionsReferentiel(onglet: OngletListe) {
       for (const id of el.ids) await mettreAJour(collection, id, { nom })
       // Les formations gardent le nom de leur diplôme : elles suivent le nouveau nom.
       if (onglet === 'diplomes') for (const f of await data.list('formations')) if (f.diplome === el.nom) await data.update('formations', f.id, { diplome: nom })
-      // Les offres et les profils gardent le nom de leurs langues : ils suivent le nouveau nom.
+      // Les profils gardent le nom de leurs langues : ils suivent le nouveau nom (une offre n'a plus de langues à choisir depuis le 2026-12-24).
       if (onglet === 'langues') {
-        for (const o of await data.list('offres')) if (o.langues?.includes(el.nom)) await data.update('offres', o.id, { langues: o.langues.map((x) => (x === el.nom ? nom : x)) })
         for (const p of await data.list('profilsPro')) if (p.langues.some((x) => x.langue === el.nom)) await data.update('profilsPro', p.id, { langues: p.langues.map((x) => (x.langue === el.nom ? { ...x, langue: nom } : x)) })
       }
       await noter('elementRenomme', fr('journal.objetRenomme', { ancien: el.nom, nom, liste }), 'blue')

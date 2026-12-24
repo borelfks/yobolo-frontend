@@ -153,35 +153,33 @@ export function EnTeteOffre({ offre: o, lienEntreprise, children }: { offre: Off
  */
 export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
   const { t } = useTranslation('candidat')
-  const { t: tc } = useTranslation()
   const { contrat, argent, lieu } = useLibellesEmploi()
   const apprenti = estApprentissage(o)
   const materiel = o.materiel ?? []
-  const langues = o.langues ?? []
-  const diplomes = o.diplomesSouhaites ?? []
-  const permis = o.permis ?? []
   const nomPiece = (p: PieceDemandee) => (p === 'cv' && cvFacultatif(o) ? t('offre.cvFacultatif') : t(`offre.piecesNoms.${p}`))
   const rubriques: Rubrique[] = [
     { cle: 'mission', icone: Target, titre: apprenti ? t('offre.descriptionApprentissage') : t('offre.mission'), contenu: <p className="text-sm leading-[1.7] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{o.description}</p> },
     ...(o.missions.length ? [{ cle: 'responsabilites', icone: ListChecks, titre: apprenti ? t('offre.apprendre') : t('offre.responsabilites'), contenu: <ListeCoches elements={o.missions} /> }] : []),
     ...(o.certification ? [{ cle: 'certification', icone: Award, titre: t('offre.certification'), contenu: <ListeCoches elements={[o.certification]} /> }] : []),
     ...(materiel.length ? [{ cle: 'materiel', icone: Package, titre: t('offre.materiel'), contenu: <ListeCoches elements={materiel} /> }] : []),
-    {
+    // Un profil sans point, sans filière ni compétence ne s'affiche pas.
+    ...(o.profil.length || o.filieresNoms.length || o.competences.length ? [{
       cle: 'profil',
       icone: UserRound,
       titre: t('offre.profilRecherche'),
       contenu: (
-        <ul className="flex flex-col gap-2">
-          <LigneProfil libelle={t('offre.faits.niveauEtudes')}>{tc(`emploi.niveaux.${o.niveau}`)}</LigneProfil>
-          {apprenti ? o.ageMin && <LigneProfil libelle={t('offre.faits.ageMin')}>{t('offre.ans', { count: o.ageMin })}</LigneProfil> : <LigneProfil libelle={t('offre.faits.experience')}>{tc(`emploi.experiences.${o.experience}`)}</LigneProfil>}
-          <LigneProfil libelle={t('offre.faits.langues')}>{langues.length ? langues.join(', ') : t('offre.aucuneLangue')}</LigneProfil>
-          {o.filieresNoms.length > 0 && <LigneProfil libelle={t('offre.filieres')}>{o.filieresNoms.join(', ')}</LigneProfil>}
-          <LigneProfil libelle={t('offre.competences')}>{o.competences.length ? o.competences.join(', ') : t('offre.aucuneCompetence')}</LigneProfil>
-          {diplomes.length > 0 && <LigneProfil libelle={t('offre.diplomes')}>{diplomes.join(' ; ')}</LigneProfil>}
-          <LigneProfil libelle={t('offre.permis')}>{permis.length ? permis.map((c) => t('offre.permisCode', { code: c })).join(', ') : t('offre.nonDemande')}</LigneProfil>
-        </ul>
+        <>
+          {/* Les points écrits par l'entreprise (demande du 2026-12-24), puis les filières et les compétences, à part. */}
+          {o.profil.length > 0 && <ListeCoches elements={o.profil} />}
+          {(o.filieresNoms.length > 0 || o.competences.length > 0) && (
+            <ul className="flex flex-col gap-2">
+              {o.filieresNoms.length > 0 && <LigneProfil libelle={t('offre.filieres')}>{o.filieresNoms.join(', ')}</LigneProfil>}
+              {o.competences.length > 0 && <LigneProfil libelle={t('offre.competences')}>{o.competences.join(', ')}</LigneProfil>}
+            </ul>
+          )}
+        </>
       ),
-    },
+    }] : []),
   ]
   const conditions: Rubrique = {
     cle: 'conditions',

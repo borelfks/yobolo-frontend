@@ -9,7 +9,7 @@ import { toast } from 'sonner'
 import { addDays } from 'date-fns'
 import { data, useCollection } from '@/data'
 import { actifsDansLOrdre, estActif } from '@/shared/utils/referentiels'
-import { useDecoupage, useDomainesActivite, useLanguesEmploi } from '@/data/hooks'
+import { useDecoupage, useDomainesActivite } from '@/data/hooks'
 import { CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
@@ -22,9 +22,9 @@ import { RadioGroup, RadioGroupCard } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { Lien } from '@/shared/ui/Lien'
-import type { ExperienceDemandee, FinancementApprentissage, Lieu, ModeTravail, NiveauEtudes, Offre, PermisCode, TypeContrat, TypeEmploi } from '@/shared/types'
+import type { FinancementApprentissage, Lieu, ModeTravail, Offre, TypeContrat, TypeEmploi } from '@/shared/types'
 import { jourISO } from '@/shared/utils/dates'
-import { aUneDuree, CONTRATS, ICONE_CONTRAT, TYPES_EMPLOI, EXPERIENCES, FINANCEMENTS, LANGUES_OFFICIELLES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import { aUneDuree, CONTRATS, ICONE_CONTRAT, TYPES_EMPLOI, FINANCEMENTS, MODES_TRAVAIL } from '@/shared/utils/emploi'
 import { villeDuLieu } from '@/shared/utils/geographie'
 import { ROUTES } from '@/shared/utils/routes'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
@@ -34,7 +34,6 @@ const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 /** Une nouvelle offre reste ouverte 30 jours par défaut. */
 const JOURS_PAR_DEFAUT = 30
 const chiffres = (v: string) => v.replace(/\D/g, '')
-const PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 
 /**
  * « Publier une offre » (canevas « Entreprise › Publier une offre ») : le
@@ -71,12 +70,9 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
   const { arrondissements } = useDecoupage()
   const [missions, setMissions] = useState<string[]>(modele?.missions ?? [])
   const [competences, setCompetences] = useState<string[]>(modele?.competences ?? [])
-  const [diplomesSouhaites, setDiplomesSouhaites] = useState<string[]>(modele?.diplomesSouhaites ?? [])
-  const [langues, setLangues] = useState<string[]>(modele?.langues ?? ['Français'])
-  const [permis, setPermis] = useState<PermisCode[]>(modele?.permis ?? [])
+  // « Profil recherché » : les points que l'entreprise écrit (demande du 2026-12-24).
+  const [profil, setProfil] = useState<string[]>(modele?.profil ?? [])
   const [materiel, setMateriel] = useState<string[]>(modele?.materiel ?? [])
-  const [erreurLangues, setErreurLangues] = useState(false)
-  const proposees = useLanguesEmploi()
   const aujourdhuiISO = jourISO(aujourdhui)
 
   const schema = useMemo(
@@ -98,23 +94,18 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
           salaireMin: z.string(),
           salaireMax: z.string(),
           description: z.string().trim().min(30, t('erreurs.description')),
-          niveau: z.string().min(1, t('erreurs.niveau')),
-          experience: z.string(),
           financement: z.string(),
           cout: z.string(),
           coutPar: z.string(),
           dateDebut: z.string(),
           certification: z.string().trim().max(120),
-          ageMin: z.string(),
           dateLimite: z.string().refine((v) => !!v && v >= aujourdhuiISO, t('erreurs.dateLimite')),
           lettre: z.boolean(),
           diplomes: z.boolean(),
         })
         .refine((v) => !aUneDuree({ contrat: v.contrat as TypeContrat, typeEmploi: v.typeEmploi as TypeEmploi }) || Number(chiffres(v.dureeMois)) >= 1, { path: ['dureeMois'], message: t('erreurs.duree') })
-        // Un apprentissage n'a pas d'expérience demandée ; payant, il a un coût.
-        .refine((v) => v.contrat === 'Apprentissage' || !!v.experience, { path: ['experience'], message: t('erreurs.experience') })
+        // Payant, un apprentissage a un coût.
         .refine((v) => v.contrat !== 'Apprentissage' || v.financement !== 'payant' || Number(chiffres(v.cout)) >= 1, { path: ['cout'], message: t('erreurs.cout') })
-        .refine((v) => !chiffres(v.ageMin) || (Number(chiffres(v.ageMin)) >= 10 && Number(chiffres(v.ageMin)) <= 60), { path: ['ageMin'], message: t('erreurs.ageMin') })
         .refine((v) => !chiffres(v.salaireMin) || !chiffres(v.salaireMax) || Number(chiffres(v.salaireMax)) >= Number(chiffres(v.salaireMin)), { path: ['salaireMax'], message: t('erreurs.salaire') }),
     [t, aujourdhuiISO],
   )
@@ -147,14 +138,11 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
       salaireMin: modele?.salaireMin ? String(modele.salaireMin) : '',
       salaireMax: modele?.salaireMax ? String(modele.salaireMax) : '',
       description: modele?.description ?? '',
-      niveau: modele?.niveau ?? '',
-      experience: modele?.experience ?? '',
       financement: modele?.financement ?? 'payant',
       cout: modele?.cout ? String(modele.cout) : '',
       coutPar: modele?.coutPar ?? 'formation',
       dateDebut: modele?.dateDebut ?? '',
       certification: modele?.certification ?? '',
-      ageMin: modele?.ageMin ? String(modele.ageMin) : '',
       // Une offre modifiée garde sa date ; une nouvelle (ou une copie) reste ouverte 30 jours.
       dateLimite: offre?.dateLimite ?? jourISO(addDays(aujourdhui, JOURS_PAR_DEFAUT)),
       lettre: modele?.lettre ?? true,
@@ -167,22 +155,16 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
   const typeEmploi = watch('typeEmploi') as TypeEmploi
   const avecDuree = aUneDuree({ contrat, typeEmploi })
   const financement = watch('financement') as FinancementApprentissage
-  // Les langues : le français et l'anglais pour une offre ; toutes celles de l'admin pour un apprentissage (et celles déjà choisies, même désactivées depuis).
-  const permises = apprenti ? proposees : proposees.filter((l) => LANGUES_OFFICIELLES.includes(l))
-  const LANGUES = [...permises, ...langues.filter((l) => !permises.includes(l) && (apprenti || LANGUES_OFFICIELLES.includes(l)))]
   const valeurLieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
   const valider = formState.isSubmitted
   // Une offre modifiée : « Enregistrer » reste gris tant que rien n'a changé (une nouvelle se publie toujours).
-  const saisie = { ...watch(), missions, competences, diplomesSouhaites, langues, permis, materiel }
+  const saisie = { ...watch(), missions, profil, competences, materiel }
   const [depart] = useState(saisie)
   const change = aChange(saisie, depart)
   const modifie = !offre || change
 
   const enregistrer = handleSubmit(async (v) => {
     if (!peutPublier) return void toast.warning(te('validation.publicationBloquee'))
-    // Une offre qui n'est pas un apprentissage ne garde que le français et l'anglais.
-    const languesOffre = v.contrat === 'Apprentissage' ? langues : langues.filter((l) => LANGUES_OFFICIELLES.includes(l))
-    if (!languesOffre.length) return setErreurLangues(true)
     const apprentissage = v.contrat === 'Apprentissage'
     const champs: Omit<Offre, 'id' | 'le'> = {
       entrepriseId,
@@ -204,19 +186,14 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
       salaireMax: !apprentissage && chiffres(v.salaireMax) ? Number(chiffres(v.salaireMax)) : undefined,
       description: v.description.trim(),
       missions,
-      niveau: v.niveau as NiveauEtudes,
-      experience: (apprentissage ? 'debutant' : v.experience) as ExperienceDemandee,
+      profil,
       competences,
-      diplomesSouhaites,
-      langues: languesOffre,
-      permis,
       dateLimite: v.dateLimite,
       financement: apprentissage ? (v.financement as FinancementApprentissage) : undefined,
       cout: apprentissage && v.financement === 'payant' ? Number(chiffres(v.cout)) : undefined,
       coutPar: apprentissage && v.financement === 'payant' ? (v.coutPar as 'formation' | 'mois') : undefined,
       dateDebut: apprentissage ? v.dateDebut || undefined : undefined,
       certification: apprentissage ? v.certification.trim() || undefined : undefined,
-      ageMin: apprentissage && chiffres(v.ageMin) ? Number(chiffres(v.ageMin)) : undefined,
       materiel: apprentissage && materiel.length ? materiel : undefined,
       lettre: v.lettre,
       diplomes: v.diplomes,
@@ -369,57 +346,18 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
           )}
         </CartePro>
         <CartePro titre={t('profil')}>
-          <div className="grid items-start gap-3.5 lg:grid-cols-2">
-            <Champ id="o-niveau" label={t('niveau')} requis erreur={e.niveau?.message}>
-              <ListeDeroulante id="o-niveau" valeur={watch('niveau')} onChange={(v) => setValue('niveau', v, { shouldValidate: valider })} placeholder={t('choisirNiveau')} invalide={!!e.niveau} options={NIVEAUX_ETUDES.map((n) => ({ value: n, label: tc(`emploi.niveaux.${n}`) }))} />
-            </Champ>
-            {apprenti ? (
-              <Champ id="o-age" label={t('ageMin')} facultatif erreur={e.ageMin?.message}>
-                <div className="flex items-center gap-2.5">
-                  <Input id="o-age" inputMode="numeric" placeholder={t('ageMinExemple')} aria-invalid={!!e.ageMin || undefined} className="w-[120px]" {...register('ageMin')} />
-                  <span className="text-sm text-muted-foreground">{t('ans')}</span>
-                </div>
-              </Champ>
-            ) : (
-              <Champ id="o-experience" label={t('experience')} requis erreur={e.experience?.message}>
-                <ListeDeroulante id="o-experience" valeur={watch('experience')} onChange={(v) => setValue('experience', v, { shouldValidate: valider })} placeholder={t('choisirExperience')} invalide={!!e.experience} options={EXPERIENCES.map((x) => ({ value: x, label: tc(`emploi.experiences.${x}`) }))} />
-              </Champ>
-            )}
-          </div>
+          {/* Le profil recherché en points libres, comme les missions (demande du 2026-12-24) : plus de niveau, d'expérience, de langues, de diplômes ni de permis à choisir. */}
+          <Champ id="o-profil" label={t('profilPoints')} facultatif aide={t('profilPointsAide')}>
+            <ListeLibre id="o-profil" valeurs={profil} onChange={setProfil} maxLength={140} textes={{ aria: (n) => t('profilPoint', { n }), retirer: (n) => t('retirerProfilPoint', { n }), ajouter: t('ajouter'), exemple: t('profilPointExemple') }} />
+          </Champ>
           <Champ id="o-competences" label={t('competences')}>
             <ListeLibre id="o-competences" valeurs={competences} onChange={setCompetences} maxLength={60} textes={{ aria: (n) => t('competence', { n }), retirer: (n) => t('retirerCompetence', { n }), ajouter: t('ajouter'), exemple: t('competenceExemple') }} />
-          </Champ>
-          <Champ id="o-langues" label={t('langues')} requis aide={apprenti ? t('languesAideApprentissage') : t('languesAide')} erreur={erreurLangues ? t('erreurs.langues') : undefined}>
-            <ToggleGroup
-              id="o-langues"
-              type="multiple"
-              variant="outline"
-              value={langues.filter((l) => LANGUES.includes(l))}
-              onValueChange={(v) => {
-                setLangues(LANGUES.filter((l) => v.includes(l)))
-                setErreurLangues(false)
-              }}
-              aria-label={t('langues')}
-              className="flex-wrap"
-            >
-              {LANGUES.map((l) => (
-                <ToggleGroupItem key={l} value={l}>
-                  {l}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </Champ>
-          <Champ id="o-diplomes-souhaites" label={t('diplomesSouhaites')} facultatif aide={t('diplomesSouhaitesAide')}>
-            <ListeLibre id="o-diplomes-souhaites" valeurs={diplomesSouhaites} onChange={setDiplomesSouhaites} maxLength={120} textes={{ aria: (n) => t('diplomeSouhaite', { n }), retirer: (n) => t('retirerDiplome', { n }), ajouter: t('ajouter'), exemple: t('diplomeExemple') }} />
           </Champ>
           {apprenti && (
             <Champ id="o-materiel" label={t('materiel')} facultatif aide={t('materielAide')}>
               <ListeLibre id="o-materiel" valeurs={materiel} onChange={setMateriel} maxLength={80} textes={{ aria: (n) => t('materielItem', { n }), retirer: (n) => t('retirerMateriel', { n }), ajouter: t('ajouter'), exemple: t('materielExemple') }} />
             </Champ>
           )}
-          <Champ id="o-permis" label={t('permis')} facultatif className="lg:max-w-[50%]">
-            <ListeMultiple id="o-permis" valeurs={permis} onChange={(v) => setPermis(PERMIS.filter((x) => v.includes(x)))} placeholder={t('nonDemande')} options={PERMIS.map((x) => ({ value: x, label: t('permisCode', { code: x }) }))} />
-          </Champ>
         </CartePro>
         <CartePro titre={t('candidature')}>
           <Champ id="o-limite" label={t('dateLimite')} requis aide={t('dateLimiteAide')} erreur={e.dateLimite?.message} className="max-w-[320px]">

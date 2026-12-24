@@ -44,7 +44,7 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
   const c = candidature
   const email = compte?.identifiant.includes('@') ? compte.identifiant : ''
   const telephone = compte ? [compte.telephone, compte.whatsapp ? t('dossier.whatsapp') : ''].filter(Boolean).join(' · ') : ''
-  const corr = offre && profil?.niveau && profil.experience ? correspondance(offre, profil) : undefined
+  const corr = offre && profil ? correspondance(offre, profil) : undefined
   const coche = (ok: boolean, libelle: string) => `${ok ? '✓' : '✗'} ${libelle}`
   return (
     <Fenetre
@@ -87,8 +87,6 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
             {corr && (
               <Info nom={t('dossier.correspondance')}>
                 {[
-                  coche(corr.niveau, t('dossier.niveau')),
-                  coche(corr.experience, t('dossier.experience')),
                   coche(corr.ville, t('dossier.ville')),
                   corr.competences.total > 0 && t('dossier.competences', { n: corr.competences.trouvees, total: corr.competences.total }) + (corr.competences.manquantes.length ? ` (${t('dossier.manquant', { liste: corr.competences.manquantes.join(', ') })})` : ''),
                 ]

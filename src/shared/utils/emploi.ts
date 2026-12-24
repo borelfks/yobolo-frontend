@@ -65,15 +65,14 @@ export const profilComplet = (p?: ProfilPro) => !!p && p.metiers.some((m) => m.t
 /** Les métiers recherchés d'un profil, à la suite (« Comptable, Contrôleur de gestion »). */
 export const postesRecherches = (p?: Pick<ProfilPro, 'metiers'>) => (p?.metiers ?? []).join(', ')
 
-const RANG_NIVEAU: Record<NiveauEtudes, number> = { aucun: 0, bepc: 1, bac: 2, bac2: 3, licence: 4, master: 5, doctorat: 6 }
-const RANG_EXPERIENCE: Record<ExperienceDemandee, number> = { debutant: 0, '1-2': 1, '3-5': 2, '5+': 3 }
 const normaliser = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 
 /**
- * Le profil d'une personne et une offre (colonne « Votre profil et cette offre ») :
- * poste (un des métiers recherchés dans l'intitulé), domaine (un de ceux de
- * l'offre parmi les siens), niveau, expérience, ville, langues, compétences (toutes
- * celles du profil). Calculé, jamais enregistré.
+ * Le profil d'une personne et une offre (dossier d'une candidature) : poste
+ * (un des métiers recherchés dans l'intitulé), domaine (un de ceux de l'offre
+ * parmi les siens), ville, compétences (toutes celles du profil). Le profil
+ * recherché d'une offre est écrit en points libres (2026-12-24) : plus de
+ * niveau, d'expérience ni de langues à comparer. Calculé, jamais enregistré.
  */
 export function correspondance(o: Offre, p: ProfilPro) {
   const titre = normaliser(o.titre)
@@ -81,14 +80,10 @@ export function correspondance(o: Offre, p: ProfilPro) {
   // Une compétence demandée par l'offre (« Excel ») peut figurer parmi les outils maîtrisés.
   const competences = [...p.competences, ...(p.outils ?? [])].map(normaliser)
   const manquantes = o.competences.filter((c) => !competences.includes(normaliser(c)))
-  const langues = p.langues.map((l) => normaliser(l.langue))
   return {
     poste,
     domaine: p.domaines.some((d) => o.domaines.includes(d)),
-    niveau: !!p.niveau && RANG_NIVEAU[p.niveau] >= RANG_NIVEAU[o.niveau],
-    experience: !!p.experience && RANG_EXPERIENCE[p.experience] >= RANG_EXPERIENCE[o.experience],
     ville: o.mode === 'teletravail' || p.villes.some((v) => normaliser(v) === normaliser(o.ville)),
-    langues: (o.langues ?? []).every((l) => langues.includes(normaliser(l))),
     competences: { trouvees: o.competences.length - manquantes.length, total: o.competences.length, manquantes },
   }
 }
