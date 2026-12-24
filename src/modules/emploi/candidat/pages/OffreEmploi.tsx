@@ -54,6 +54,7 @@ function OffreOuIntrouvable({ id, tab }: { id: string; tab: string }) {
 
 function FicheOffre({ offre: o }: { offre: OffreResumee }) {
   const { t } = useTranslation('candidat')
+  const { t: tc } = useTranslation()
   const { account } = useSession()
   const profil = useProfilPro(account?.id)
   const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === o.id)
@@ -87,7 +88,14 @@ function FicheOffre({ offre: o }: { offre: OffreResumee }) {
   )
   return (
     <>
-      <Ariane items={[{ label: t('liste.ariane'), to: ROUTES.emploi }, { label: t('liste.arianeOffres'), to: ROUTES.emploi }, { label: o.titre }]} />
+      {/* Le fil suit le type de l'offre (images du client) : Offres d’emploi, Stages ou Contrats d’apprentissage, qui mènent à la liste de ce type. */}
+      <Ariane
+        items={[
+          { label: t('liste.ariane'), to: ROUTES.emploi },
+          { label: o.contrat === 'Emploi' ? t('liste.arianeOffres') : tc(`emploi.contratsPluriel.${o.contrat}`), to: o.contrat === 'Emploi' ? ROUTES.emploi : `${ROUTES.emploi}?contrat=${o.contrat}` },
+          { label: o.titre },
+        ]}
+      />
       <GrilleFiche aside={<AsideOffre offre={o} correspondance={personne} />}>
         <EnTeteOffre offre={o} lienEntreprise={ROUTES.entrepriseEmploi(o.entrepriseId)}>
           {envoi && (
