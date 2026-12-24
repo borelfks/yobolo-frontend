@@ -1,15 +1,15 @@
 import { useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Briefcase, Globe, Layers, MapPin, ShieldCheck } from 'lucide-react'
-import { useEntreprise, useNomsDomaines, useOffresResumees, useSuspendus } from '@/data/hooks'
+import { Briefcase, Globe, Info, Layers, Map as IconeCarte, MapPin, ShieldCheck } from 'lucide-react'
+import { useEntreprise, useNomsDomaines, useOffresResumees, useRegions, useSuspendus } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
-import { BandeauApercu, BoutonPartager, EnteteFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { BandeauApercu, BoutonPartager, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
+import { CarteInfo } from '@/modules/emploi/candidat/components/CarteInfo'
 import { CarteOffreEntreprise } from '@/modules/emploi/candidat/components/CarteOffreEntreprise'
+import { EnteteEntreprise } from '@/modules/emploi/candidat/components/EnteteEntreprise'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
-import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
-import { CarteLieu } from '@/shared/blocs/CarteLieu'
 import { Encadre } from '@/shared/blocs/Formulaire'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
@@ -18,13 +18,15 @@ import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { Entreprise, TypeContrat } from '@/shared/types'
 import { CONTRATS } from '@/shared/utils/emploi'
+import { lienCarte, lienDuPoint } from '@/shared/utils/liens'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
- * La page d'une entreprise (image du client « Énergie Verte Cameroun ») : sa
- * bannière, son logo, « Entreprise vérifiée », ses domaines et son lieu ;
- * « Voir les offres » et « Partager » ; À propos, Domaines d’activité,
- * Localisation ; puis ses offres en cours, filtrées par type (Emploi, Stage,
+ * La page d'une entreprise (image du client « Énergie Verte Cameroun »,
+ * disposée comme elle le 2026-12-24) : sa bannière, puis son logo, son nom,
+ * « Entreprise vérifiée », ses domaines et son lieu ; « Voir les offres » et
+ * « Partager » ; À propos, Domaines d’activité, Localisation (l'adresse et
+ * « Voir sur la carte », sans grande carte) ; puis ses offres en cours, filtrées par type (Emploi, Stage,
  * Contrat d’apprentissage). On y arrive depuis une offre. L'entreprise y voit
  * l'aperçu de sa propre page (« Voir ma page publique »), sans « Partager ».
  */
@@ -55,6 +57,8 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
   const { t: tc } = useTranslation()
   const { account } = useSession()
   const noms = useNomsDomaines()(e.domaines)
+  // Son pays : celui de sa région (« Cameroun »).
+  const pays = useRegions().find((r) => r.nom === e.region)?.pays
   const [params, setParams] = useParametresRecherche()
   // Ses offres en cours, comme les candidats les voient (publiées, pas fermées, pas masquées par YIBOLO).
   const offres = useOffresResumees().filter((o) => o.entrepriseId === e.id)
@@ -80,53 +84,28 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
     <>
       {apercu && <BandeauApercu retour={ROUTES.entreprise.root} />}
       <Ariane items={[{ label: tl('ariane'), to: apercu ? undefined : ROUTES.emploi }, { label: e.nom }]} />
-      <EnteteFiche
-        entreprise
-        couverture={e.banniere}
-        logo={e.logo}
-        logoAlt={t('logo', { nom: e.nom })}
-        nom={e.nom}
-        sousTitre={[tc(`emploi.tailles.${e.taille}`), e.anneeCreation && t('creee', { annee: e.anneeCreation })].filter(Boolean).join(' · ')}
-        meta={
-          <>
-            {e.statut === 'Validée' && (
-              <Badge variant="green">
-                <ShieldCheck aria-hidden />
-                {t('verifiee')}
-              </Badge>
-            )}
-            {noms.length > 0 && (
-              <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                <Layers className="size-4 text-success" aria-hidden />
-                {noms.join(', ')}
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-              <MapPin className="size-4" aria-hidden />
-              {[e.ville, e.region].filter(Boolean).join(', ')}
-            </span>
-          </>
-        }
+      <EnteteEntreprise
+        entreprise={e}
+        domaines={noms}
+        pays={pays}
         actions={
           <>
-            <Button className="max-sm:flex-1" onClick={voirOffres}>
+            <Button className="max-lg:flex-1" onClick={voirOffres}>
               <Briefcase aria-hidden />
               {t('voirOffres')}
             </Button>
-            {!apercu && <BoutonPartager titre={e.nom} className="max-sm:flex-1" />}
+            {!apercu && <BoutonPartager titre={e.nom} className="max-lg:flex-1" />}
           </>
         }
       />
       <div className="grid gap-2 sm:gap-3 lg:grid-cols-3">
         {e.presentation && (
-          <Carte className="gap-2">
-            <TitreCarte niveau={3}>{t('apropos')}</TitreCarte>
+          <CarteInfo icone={Info} titre={t('apropos')}>
             <p className="text-sm leading-[1.6] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.presentation}</p>
-          </Carte>
+          </CarteInfo>
         )}
         {noms.length > 0 && (
-          <Carte className="gap-2">
-            <TitreCarte niveau={3}>{t('domaines')}</TitreCarte>
+          <CarteInfo icone={Layers} titre={t('domaines')}>
             <div className="flex flex-wrap gap-1.5">
               {noms.map((n) => (
                 <Badge key={n} variant="blue" className="h-auto min-h-6 max-w-full whitespace-normal">
@@ -134,20 +113,24 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
                 </Badge>
               ))}
             </div>
-          </Carte>
+          </CarteInfo>
         )}
-        <Carte className="gap-2">
-          <TitreCarte niveau={3}>{t('localisation')}</TitreCarte>
-          <p className="text-sm text-foreground-soft">{[e.adresse, lieu, e.region].filter(Boolean).join(' · ')}</p>
-          {/* La position choisie dans Profil › Coordonnées, sinon le quartier (comme une école). */}
-          <CarteLieu quartier={e.quartier} ville={e.ville} position={e.position} lieu={`${e.sigle || e.nom}, ${e.quartier}, ${e.ville}`} lien={!apercu} className="h-40" />
+        <CarteInfo icone={MapPin} titre={t('localisation')}>
+          <p className="text-sm text-foreground-soft">{[e.adresse, lieu, e.region, pays].filter(Boolean).join(', ')}</p>
+          {/* Comme l'image : l'adresse, sans grande carte ; la position choisie dans Profil › Coordonnées, sinon le quartier, s'ouvre dans Google Maps. */}
+          {!apercu && (
+            <a href={e.position ? lienDuPoint(e.position) : lienCarte(`Quartier ${e.quartier}`, e.ville)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-primary no-underline hover:underline">
+              <IconeCarte className="size-4 shrink-0" aria-hidden />
+              {t('voirCarte')}
+            </a>
+          )}
           {e.siteWeb && (
             <a href={e.siteWeb.startsWith('http') ? e.siteWeb : `https://${e.siteWeb}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 self-start text-sm font-bold [overflow-wrap:anywhere] text-primary">
               <Globe className="size-4 shrink-0" aria-hidden />
               {e.siteWeb}
             </a>
           )}
-        </Carte>
+        </CarteInfo>
       </div>
       <section id="offres-entreprise" aria-labelledby="titre-offres-entreprise" className="flex scroll-mt-24 flex-col gap-3 px-4 pt-2 sm:px-0">
         <div className="flex flex-wrap items-center justify-between gap-3">

@@ -429,6 +429,7 @@
     "apropos": "About",
     "domaines": "Business sectors",
     "localisation": "Location",
+    "voirCarte": "View on the map",
     "avantages": "Why join us",
     "offres_one": "Current offer ({{count}})",
     "offres_other": "Current offers ({{count}})",
