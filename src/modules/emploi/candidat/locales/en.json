@@ -67,26 +67,20 @@
   },
   "offre": {
     "faits": {
-      "contrat": "Offer type",
-      "niveau": "Level required",
       "experience": "Experience",
-      "salaire": "Salary",
       "lieu": "Location",
-      "mode": "Work mode",
-      "postes": "Positions",
       "niveauEtudes": "Education level",
       "langues": "Languages",
       "cout": "Cost of the apprenticeship",
       "lieuApprentissage": "Place of the apprenticeship",
-      "places": "Places",
       "debut": "Start",
-      "ageMin": "Minimum age"
+      "ageMin": "Minimum age",
+      "typeContrat": "Contract type",
+      "remuneration": "Pay"
     },
-    "postuler": "Apply now",
+    "postuler": "Apply for this job",
     "enregistrer": "Save the offer",
     "enregistree": "Offer saved",
-    "description": "Job description",
-    "missions": "Main duties",
     "avantages": "Benefits",
     "pieces": "Documents requested",
     "piecesNoms": {
@@ -101,7 +95,6 @@
     "permisCode": "Licence {{code}}",
     "aucuneLangue": "Not specified",
     "aucuneCompetence": "The company has not listed any skill.",
-    "publiee": "Published on",
     "limite": "Deadline",
     "envoyee": {
       "titre": "Application sent on {{date}}",
@@ -110,31 +103,10 @@
       "bouton": "Application sent ✓"
     },
     "fermee": "This offer no longer accepts applications.",
-    "correspondance": {
-      "titre": "Your profile and this offer",
-      "niveau": "Education level",
-      "experience": "Experience",
-      "ville": "City",
-      "diplomes": "Diplomas / certifications",
-      "competences": "Skills",
-      "sur": "{{n}} of {{total}}",
-      "dansProfil_one": "{{count}} in your profile",
-      "dansProfil_other": "{{count}} in your profile",
-      "aucun": "None",
-      "manque": "You are missing: {{liste}}. Worked out from your professional profile.",
-      "calcule": "Worked out from your professional profile.",
-      "sansProfil": "Fill in your professional profile to see whether it matches this offer.",
-      "remplir": "Fill in my professional profile",
-      "teletravail": "Remote",
-      "poste": "Position sought",
-      "autrePoste": "Another position",
-      "domaine": "Field"
-    },
     "entreprise": {
       "titre": "About the company",
-      "infos": "{{domaine}} · {{taille}} · {{ville}}"
+      "voirProfil": "View the company profile"
     },
-    "autres": "Other offers from this company",
     "reserveePersonnes": "Only individuals and consultants can apply for jobs.",
     "profilRecherche": "Profile sought",
     "descriptionApprentissage": "About the apprenticeship",
@@ -144,7 +116,20 @@
     "cvFacultatif": "CV (optional)",
     "ans_one": "{{count}} year",
     "ans_other": "{{count}} years",
-    "filieres": "Fields of study"
+    "filieres": "Fields of study",
+    "mission": "The role",
+    "responsabilites": "Responsibilities",
+    "conditions": "Offer conditions",
+    "verification": {
+      "titre": "Verified profile and skills",
+      "texte": "Your application file must be verified before your profile can be shared with an employer.",
+      "lien": "Understand verification"
+    },
+    "nbPostes_one": "{{n}} position",
+    "nbPostes_other": "{{n}} positions",
+    "nbPlaces_one": "{{n}} place",
+    "nbPlaces_other": "{{n}} places",
+    "publieeLe": "Posted on {{date}}"
   },
   "postuler": {
     "titre": "Apply",

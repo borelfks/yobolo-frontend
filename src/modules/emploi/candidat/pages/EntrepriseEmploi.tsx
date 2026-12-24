@@ -5,12 +5,12 @@ import { useEntreprise, useNomsDomaines, useOffresResumees, useRegions, useSuspe
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { BandeauApercu, BoutonPartager, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { InfosEntreprise } from '@/modules/emploi/candidat/components/InfosEntreprise'
 import { CarteOffreEntreprise } from '@/modules/emploi/candidat/components/CarteOffreEntreprise'
 import { EnteteEntreprise } from '@/modules/emploi/candidat/components/EnteteEntreprise'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { Encadre } from '@/shared/blocs/Formulaire'
+import { RubriquesPliables } from '@/shared/blocs/RubriquesPliables'
 import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Badge } from '@/shared/shadcn/badge'
@@ -97,8 +97,8 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
           </>
         }
       />
-      <InfosEntreprise
-        infos={[
+      <RubriquesPliables
+        rubriques={[
           ...(e.presentation ? [{ cle: 'apropos', icone: Info, titre: t('apropos'), contenu: <p className="text-sm leading-[1.6] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{e.presentation}</p> }] : []),
           ...(noms.length > 0
             ? [

@@ -23,7 +23,7 @@ Les façons de faire décidées avec le porteur du projet, valables **sur tous l
 
 ## Téléphone (390 px)
 1. **Jamais de défilement horizontal** de la page ; les rangées de puces défilent de côté dans leur bande.
-2. **Barre d'action fixée en bas** sur une fiche où l'on agit (`BarreActionMobile`, comme la page « devis » d'Autopia, 2026-12-04) : l'action principale en pleine largeur et des boutons d'icône (cœur, Partager). Sur ordinateur, ces boutons sont dans la page et la barre est cachée. Aujourd'hui : la fiche d'une offre (« Postuler maintenant » ou « Voir mes candidatures », le cœur, « Partager »).
+2. **Barre d'action fixée en bas** sur une fiche où l'on agit (`BarreActionMobile`, comme la page « devis » d'Autopia, 2026-12-04) : l'action principale en pleine largeur et des boutons d'icône (cœur, Partager). Sur ordinateur, ces boutons sont dans la page et la barre est cachée. (La fiche d'une offre ne l'a plus depuis le 2026-12-24 : ses boutons sont dans le pied collé des formulaires, `PiedFormulaire`.)
 3. Le menu d'un espace (pro, entreprise, consultant, admin) et celui de « Mon compte » s'ouvrent en **tiroir** (☰), qui se ferme après un choix ; jamais un menu qui défile de côté.
 4. Les **onglets** restent soulignés comme sur ordinateur (ils passent à la ligne), jamais en pilules ; les pilules sont pour les filtres.
 5. Les filtres d'une liste s'ouvrent dans un panneau plein écran.

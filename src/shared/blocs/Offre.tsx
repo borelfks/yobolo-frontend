@@ -1,12 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Banknote, BriefcaseBusiness, CircleCheck, GraduationCap, Hourglass, UsersRound } from 'lucide-react'
+import { Award, BadgeCheck, Banknote, BriefcaseBusiness, Building2, CalendarClock, CalendarDays, CircleCheck, Clock, FileText, Gift, ListChecks, MapPin, Package, Paperclip, Target, UserRound, UsersRound } from 'lucide-react'
 import type { OffreResumee } from '@/data/hooks'
-import { Carte, EtablissementDeFormation, Fait, TitreCarte } from '@/shared/blocs/Fiche'
+import { LogoEcole } from '@/shared/blocs/Fiche'
+import { RubriquesPliables, type Rubrique } from '@/shared/blocs/RubriquesPliables'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import { Badge } from '@/shared/shadcn/badge'
 import { formaterDate } from '@/shared/utils/dates'
-import { cvFacultatif, estApprentissage, joursRestants, piecesDemandees, TON_ETAT_OFFRE, type PieceDemandee } from '@/shared/utils/emploi'
+import { cvFacultatif, estApprentissage, joursRestants, piecesDemandees, type PieceDemandee } from '@/shared/utils/emploi'
 import { num } from '@/shared/utils/format'
 import { Lien } from '@/shared/ui/Lien'
 
@@ -45,170 +46,180 @@ function ListeCoches({ elements }: { elements: string[] }) {
   )
 }
 
-/** Des étiquettes grises (pièces, compétences, permis), comme les débouchés d'une formation. */
-function Etiquettes({ elements }: { elements: string[] }) {
+/** Une ligne du profil recherché : « Niveau d’études : Licence (Bac + 3) », avec une coche verte. */
+function LigneProfil({ libelle, children }: { libelle: string; children: ReactNode }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {elements.map((m, i) => (
-        <Badge key={i} variant="gray" className="h-auto min-h-[30px] max-w-full rounded-sm px-3 py-1 text-meta whitespace-normal [overflow-wrap:anywhere]">
-          {m}
-        </Badge>
-      ))}
-    </div>
+    <li className="flex min-w-0 gap-2.5 text-sm [overflow-wrap:anywhere] text-foreground-soft">
+      <CircleCheck className="mt-0.5 size-[18px] shrink-0 fill-success text-card" aria-hidden />
+      <span className="min-w-0">
+        <b className="font-semibold text-foreground">{libelle} :</b> {children}
+      </span>
+    </li>
+  )
+}
+
+/** Un fait des conditions de l'offre, sur une ligne : l'icône, le libellé en gras, la valeur. */
+function Condition({ icone, libelle, children }: { icone: ReactNode; libelle: string; children: ReactNode }) {
+  return (
+    <li className="flex min-w-0 items-center gap-1.5 text-sm text-foreground-soft [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground">
+      {icone}
+      <span className="min-w-0 [overflow-wrap:anywhere]">
+        <b className="font-semibold text-foreground">{libelle} :</b> {children}
+      </span>
+    </li>
   )
 }
 
 /**
- * Les faits de l'en-tête d'une offre : Contrat, Niveau requis, Expérience
- * (places, pour un apprentissage), Salaire s'il est saisi ; pour un
- * apprentissage, son coût (ou « Gratuit »).
+ * L'en-tête d'une offre, comme l'image du client (2026-12-24) : le poste en
+ * titre ; dessous, le logo de l'entreprise dans un carré et un trait, son nom
+ * avec sa coche (validée par YIBOLO), le lieu, le type d'offre, le mode de
+ * travail, les postes (places) et la date de publication, les domaines du
+ * poste en étiquettes ; `children` : ce qui suit selon qui lit (encadrés).
  */
-export function FaitsOffre({ offre: o }: { offre: OffreResumee }) {
-  const { t } = useTranslation('candidat')
-  const { t: tc } = useTranslation()
-  const { contrat, argent } = useLibellesEmploi()
-  const apprenti = estApprentissage(o)
-  return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
-      <Fait icone={<BriefcaseBusiness />} libelle={t('offre.faits.contrat')} valeur={contrat(o)} />
-      <Fait icone={<GraduationCap />} libelle={t('offre.faits.niveau')} valeur={tc(`emploi.niveaux.${o.niveau}`)} />
-      {apprenti ? <Fait icone={<UsersRound />} libelle={t('offre.faits.places')} valeur={num(o.postes)} /> : <Fait icone={<Hourglass />} libelle={t('offre.faits.experience')} valeur={tc(`emploi.experiences.${o.experience}`)} />}
-      {argent(o).map((m) => (
-        <Fait key={m.genre} icone={<Banknote />} libelle={m.genre === 'salaire' ? t('offre.faits.salaire') : t('offre.faits.cout')} valeur={m.libelle} />
-      ))}
-    </div>
-  )
-}
-
-/**
- * Les détails : lieu, mode, postes ; description ; missions ; avantages ; pièces demandées. Un apprentissage : lieu, places et
- * début ; ce qu'on apprend, ce qu'on obtient à la fin, le matériel à apporter.
- */
-export function DetailsOffre({ offre: o }: { offre: OffreResumee }) {
+export function EnTeteOffre({ offre: o, lienEntreprise, children }: { offre: OffreResumee; /** Sur le site : la page de l'entreprise, ouverte par son nom. */ lienEntreprise?: string; children?: ReactNode }) {
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
   const { lieu } = useLibellesEmploi()
-  const apprenti = estApprentissage(o)
-  // Les avantages se saisissent dans l'offre seulement (plus dans le profil de l'entreprise, 2026-12-15).
-  const avantages = o.avantages ?? []
-  const materiel = o.materiel ?? []
-  const nomPiece = (p: PieceDemandee) => (p === 'cv' && cvFacultatif(o) ? t('offre.cvFacultatif') : t(`offre.piecesNoms.${p}`))
   return (
-    <>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <Fait libelle={apprenti ? t('offre.faits.lieuApprentissage') : t('offre.faits.lieu')} valeur={lieu(o)} />
-        <Fait libelle={t('offre.faits.mode')} valeur={tc(`emploi.modes.${o.mode}`)} />
-        {/* Les places d'un apprentissage sont déjà dans l'en-tête. */}
-        {!apprenti && <Fait libelle={t('offre.faits.postes')} valeur={num(o.postes)} />}
-        {o.dateDebut && <Fait libelle={t('offre.faits.debut')} valeur={formaterDate(o.dateDebut, 'longue')} />}
+    <section className="flex flex-col gap-4 border-y border-border bg-card px-4 py-5 sm:rounded-lg sm:border sm:px-6">
+      <h1 className="text-2xl leading-[1.2] font-extrabold tracking-[-0.01em] [overflow-wrap:anywhere] text-foreground sm:text-titre-xl">{o.titre}</h1>
+      <div className="flex min-w-0 gap-4 sm:gap-5">
+        <div className="flex shrink-0 items-start sm:items-center sm:border-r sm:border-border sm:pr-5">
+          <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-14 rounded-md border border-border text-sm sm:size-20 sm:text-base" />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          {/* La coche suit le nom, même quand il passe à la ligne. */}
+          <p className="min-w-0 text-base leading-[1.3] font-extrabold [overflow-wrap:anywhere] text-foreground sm:text-lg">
+            {lienEntreprise ? (
+              <Lien to={lienEntreprise} className="text-foreground no-underline hover:text-primary hover:underline">
+                {o.entreprise.nom}
+              </Lien>
+            ) : (
+              o.entreprise.nom
+            )}
+            {o.entreprise.statut === 'Validée' && (
+              <>
+                <BadgeCheck aria-hidden className="ml-1.5 inline-block size-5 align-[-4px] text-primary" />
+                <span className="sr-only">{t('liste.entrepriseValidee')}</span>
+              </>
+            )}
+          </p>
+          <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-foreground-soft">
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+              {lieu(o)}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <BriefcaseBusiness className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+              {tc(`emploi.contrats.${o.contrat}`)}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Building2 className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+              {tc(`emploi.modes.${o.mode}`)}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <UsersRound className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+              {estApprentissage(o) ? t('offre.nbPlaces', { count: o.postes, n: num(o.postes) }) : t('offre.nbPostes', { count: o.postes, n: num(o.postes) })}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+              {t('offre.publieeLe', { date: formaterDate(o.le, 'moyenne') })}
+            </span>
+          </p>
+          {o.domainesNoms.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {o.domainesNoms.map((d) => (
+                <Badge key={d} variant="blue" className="h-auto min-h-6 max-w-full whitespace-normal">
+                  {d}
+                </Badge>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-      <TitreCarte>{apprenti ? t('offre.descriptionApprentissage') : t('offre.description')}</TitreCarte>
-      <p className="text-ui leading-[1.7] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{o.description}</p>
-      {o.missions.length > 0 && (
-        <>
-          <TitreCarte niveau={3}>{apprenti ? t('offre.apprendre') : t('offre.missions')}</TitreCarte>
-          <ListeCoches elements={o.missions} />
-        </>
-      )}
-      {o.certification && (
-        <>
-          <TitreCarte niveau={3}>{t('offre.certification')}</TitreCarte>
-          <ListeCoches elements={[o.certification]} />
-        </>
-      )}
-      {materiel.length > 0 && (
-        <>
-          <TitreCarte niveau={3}>{t('offre.materiel')}</TitreCarte>
-          <ListeCoches elements={materiel} />
-        </>
-      )}
-      {avantages.length > 0 && (
-        <>
-          <TitreCarte niveau={3}>{t('offre.avantages')}</TitreCarte>
-          <ListeCoches elements={avantages} />
-        </>
-      )}
-      <TitreCarte niveau={3}>{t('offre.pieces')}</TitreCarte>
-      <Etiquettes elements={piecesDemandees(o).map(nomPiece)} />
-    </>
-  )
-}
-
-/** Le profil recherché : niveau, expérience (âge minimum pour un apprentissage), langues ; filières ; compétences ; diplômes / certifications souhaités ; permis. */
-export function ProfilOffre({ offre: o }: { offre: OffreResumee }) {
-  const { t } = useTranslation('candidat')
-  const { t: tc } = useTranslation()
-  const langues = o.langues ?? []
-  const diplomes = o.diplomesSouhaites ?? []
-  const permis = o.permis ?? []
-  return (
-    <>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <Fait libelle={t('offre.faits.niveauEtudes')} valeur={tc(`emploi.niveaux.${o.niveau}`)} />
-        {estApprentissage(o) ? o.ageMin && <Fait libelle={t('offre.faits.ageMin')} valeur={t('offre.ans', { count: o.ageMin })} /> : <Fait libelle={t('offre.faits.experience')} valeur={tc(`emploi.experiences.${o.experience}`)} />}
-        <Fait libelle={t('offre.faits.langues')} valeur={langues.length ? langues.join(', ') : t('offre.aucuneLangue')} />
-      </div>
-      {o.filieresNoms.length > 0 && (
-        <>
-          <TitreCarte niveau={3}>{t('offre.filieres')}</TitreCarte>
-          <Etiquettes elements={o.filieresNoms} />
-        </>
-      )}
-      <TitreCarte>{t('offre.competences')}</TitreCarte>
-      {o.competences.length ? <Etiquettes elements={o.competences} /> : <p className="text-sm text-muted-foreground">{t('offre.aucuneCompetence')}</p>}
-      {diplomes.length > 0 && (
-        <>
-          <TitreCarte niveau={3}>{t('offre.diplomes')}</TitreCarte>
-          <ListeCoches elements={diplomes} />
-        </>
-      )}
-      <TitreCarte niveau={3}>{t('offre.permis')}</TitreCarte>
-      <Etiquettes elements={permis.length ? permis.map((c) => t('offre.permisCode', { code: c })) : [t('offre.nonDemande')]} />
-    </>
-  )
-}
-
-/**
- * L'en-tête d'une offre : la bannière de l'entreprise, son logo et son nom,
- * le poste, le contrat, le mode, la date limite et les faits ; `children` :
- * ce qui suit selon qui lit (encadrés, « Postuler maintenant »…).
- */
-export function EnTeteOffre({ offre: o, lienEntreprise, children }: { offre: OffreResumee; /** Sur le site : la page de l'entreprise, ouverte par son logo et son nom. */ lienEntreprise?: string; children?: ReactNode }) {
-  const { t: tc } = useTranslation()
-  const { lieu } = useLibellesEmploi()
-  const infos = [o.domainesNoms.join(', '), lieu(o.entreprise)].filter(Boolean).join(' · ')
-  return (
-    <section className="flex flex-col gap-3 overflow-hidden border-y border-border bg-card px-5 pt-[18px] pb-5 sm:rounded-lg sm:border">
-      {o.entreprise.banniere && <img src={o.entreprise.banniere} alt="" className="-mx-5 -mt-[18px] mb-1 block h-28 w-[calc(100%+2.5rem)] max-w-none object-cover sm:h-40" />}
-      {lienEntreprise ? (
-        <Lien to={lienEntreprise} className="self-start no-underline hover:[&_b]:text-primary hover:[&_b]:underline">
-          <EtablissementDeFormation e={o.entreprise} infos={infos} entreprise />
-        </Lien>
-      ) : (
-        <EtablissementDeFormation e={o.entreprise} infos={infos} entreprise />
-      )}
-      <h1 className="text-2xl leading-[1.2] font-extrabold tracking-[-0.01em] text-foreground sm:text-titre">{o.titre}</h1>
-      <div className="flex flex-wrap gap-1.5">
-        <Badge variant="blue">{tc(`emploi.contrats.${o.contrat}`)}</Badge>
-        <Badge variant="gray">{tc(`emploi.modes.${o.mode}`)}</Badge>
-        <Badge variant={TON_ETAT_OFFRE[o.etat]}>
-          <LimiteOffre offre={o} />
-        </Badge>
-      </div>
-      <FaitsOffre offre={o} />
       {children}
     </section>
   )
 }
 
-/** Le corps d'une offre : les détails, puis « Profil recherché ». */
+/**
+ * Le corps d'une offre, comme l'image du client (2026-12-24) : une carte de
+ * rubriques (La mission, Responsabilités, Profil recherché, Avantages ; pour
+ * un apprentissage : ce qu'on apprend, ce qu'on obtient à la fin, le matériel
+ * à apporter), puis « Conditions de l'offre » (lieu, contrat, salaire ou
+ * coût s'ils sont saisis, début, date limite, pièces demandées ; le mode, les
+ * postes et la publication sont en haut, demande du 2026-12-24) ; sur téléphone, des rubriques pliables.
+ */
 export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
   const { t } = useTranslation('candidat')
+  const { t: tc } = useTranslation()
+  const { contrat, argent, lieu } = useLibellesEmploi()
+  const apprenti = estApprentissage(o)
+  const avantages = o.avantages ?? []
+  const materiel = o.materiel ?? []
+  const langues = o.langues ?? []
+  const diplomes = o.diplomesSouhaites ?? []
+  const permis = o.permis ?? []
+  const nomPiece = (p: PieceDemandee) => (p === 'cv' && cvFacultatif(o) ? t('offre.cvFacultatif') : t(`offre.piecesNoms.${p}`))
+  const rubriques: Rubrique[] = [
+    { cle: 'mission', icone: Target, titre: apprenti ? t('offre.descriptionApprentissage') : t('offre.mission'), contenu: <p className="text-sm leading-[1.7] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{o.description}</p> },
+    ...(o.missions.length ? [{ cle: 'responsabilites', icone: ListChecks, titre: apprenti ? t('offre.apprendre') : t('offre.responsabilites'), contenu: <ListeCoches elements={o.missions} /> }] : []),
+    ...(o.certification ? [{ cle: 'certification', icone: Award, titre: t('offre.certification'), contenu: <ListeCoches elements={[o.certification]} /> }] : []),
+    ...(materiel.length ? [{ cle: 'materiel', icone: Package, titre: t('offre.materiel'), contenu: <ListeCoches elements={materiel} /> }] : []),
+    {
+      cle: 'profil',
+      icone: UserRound,
+      titre: t('offre.profilRecherche'),
+      contenu: (
+        <ul className="flex flex-col gap-2">
+          <LigneProfil libelle={t('offre.faits.niveauEtudes')}>{tc(`emploi.niveaux.${o.niveau}`)}</LigneProfil>
+          {apprenti ? o.ageMin && <LigneProfil libelle={t('offre.faits.ageMin')}>{t('offre.ans', { count: o.ageMin })}</LigneProfil> : <LigneProfil libelle={t('offre.faits.experience')}>{tc(`emploi.experiences.${o.experience}`)}</LigneProfil>}
+          <LigneProfil libelle={t('offre.faits.langues')}>{langues.length ? langues.join(', ') : t('offre.aucuneLangue')}</LigneProfil>
+          {o.filieresNoms.length > 0 && <LigneProfil libelle={t('offre.filieres')}>{o.filieresNoms.join(', ')}</LigneProfil>}
+          <LigneProfil libelle={t('offre.competences')}>{o.competences.length ? o.competences.join(', ') : t('offre.aucuneCompetence')}</LigneProfil>
+          {diplomes.length > 0 && <LigneProfil libelle={t('offre.diplomes')}>{diplomes.join(' ; ')}</LigneProfil>}
+          <LigneProfil libelle={t('offre.permis')}>{permis.length ? permis.map((c) => t('offre.permisCode', { code: c })).join(', ') : t('offre.nonDemande')}</LigneProfil>
+        </ul>
+      ),
+    },
+    ...(avantages.length ? [{ cle: 'avantages', icone: Gift, titre: t('offre.avantages'), contenu: <ListeCoches elements={avantages} /> }] : []),
+  ]
+  const conditions: Rubrique = {
+    cle: 'conditions',
+    icone: FileText,
+    titre: t('offre.conditions'),
+    contenu: (
+      <ul className="flex flex-wrap gap-x-6 gap-y-2">
+        <Condition icone={<MapPin />} libelle={apprenti ? t('offre.faits.lieuApprentissage') : t('offre.faits.lieu')}>
+          {lieu(o)}
+        </Condition>
+        <Condition icone={<BriefcaseBusiness />} libelle={t('offre.faits.typeContrat')}>
+          {contrat(o)}
+        </Condition>
+        {argent(o).map((m) => (
+          <Condition key={m.genre} icone={<Banknote />} libelle={m.genre === 'salaire' ? t('offre.faits.remuneration') : t('offre.faits.cout')}>
+            {m.libelle}
+          </Condition>
+        ))}
+        {o.dateDebut && (
+          <Condition icone={<CalendarDays />} libelle={t('offre.faits.debut')}>
+            {formaterDate(o.dateDebut, 'longue')}
+          </Condition>
+        )}
+        <Condition icone={<CalendarClock />} libelle={t('offre.limite')}>
+          {formaterDate(o.dateLimite, 'moyenne')}
+        </Condition>
+        <Condition icone={<Paperclip />} libelle={t('offre.pieces')}>
+          {piecesDemandees(o).map(nomPiece).join(', ')}
+        </Condition>
+      </ul>
+    ),
+  }
   return (
-    <Carte className="gap-3.5 p-5">
-      <DetailsOffre offre={o} />
-      <h2 className="border-t border-border pt-4 text-lg font-extrabold text-foreground">{t('offre.profilRecherche')}</h2>
-      <ProfilOffre offre={o} />
-    </Carte>
+    <>
+      <RubriquesPliables rubriques={rubriques} disposition="liste" ouvertes={['mission']} />
+      <RubriquesPliables rubriques={[conditions]} disposition="liste" />
+    </>
   )
 }

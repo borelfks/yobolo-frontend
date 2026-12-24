@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useProfilPro } from '@/data/hooks'
 import { genreEspace } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
+import { CarteVerte } from '@/shared/blocs/RubriquesPliables'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
@@ -13,7 +13,8 @@ import { ROUTES } from '@/shared/utils/routes'
  * 2026-12-24) : le profil professionnel, que YIBOLO compare à chaque offre
  * (« Votre profil et cette offre » de la fiche), « Préparer mon profil » (ou
  * « Voir mon profil » une fois validé) ; puis « Vous recrutez ? Publier une
- * offre » : l'espace entreprise de la personne, sinon sa création.
+ * offre » : l'espace entreprise de la personne, sinon sa création. Sur
+ * téléphone, pliable et fermée au départ (`CarteVerte`).
  */
 export function AideEmploi() {
   const { t } = useTranslation('candidat', { keyPrefix: 'liste.aideYibolo' })
@@ -21,14 +22,8 @@ export function AideEmploi() {
   const profil = useProfilPro(account?.id)
   const entreprise = espaces.some((e) => genreEspace(e) === 'entreprise')
   return (
-    <Carte as="div" className="gap-4 border-success-line bg-success-wash">
-      <div className="flex flex-col gap-2">
-        <TitreCarte className="flex items-center gap-2 text-xl font-extrabold">
-          <Sparkles className="size-6 shrink-0 text-success" aria-hidden />
-          {t('titre')}
-        </TitreCarte>
-        <p className="text-sm text-foreground-soft">{t('texte')}</p>
-      </div>
+    <CarteVerte icone={Sparkles} titre={t('titre')}>
+      <p className="text-sm text-foreground-soft">{t('texte')}</p>
       <Button asChild className="w-full">
         <Lien to={ROUTES.profilPro()}>
           <UserRound className="size-[18px]" aria-hidden />
@@ -45,6 +40,6 @@ export function AideEmploi() {
           </Lien>
         </p>
       </div>
-    </Carte>
+    </CarteVerte>
   )
 }

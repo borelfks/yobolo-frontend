@@ -67,26 +67,20 @@
   },
   "offre": {
     "faits": {
-      "contrat": "Type d’offre",
-      "niveau": "Niveau requis",
       "experience": "Expérience",
-      "salaire": "Salaire",
       "lieu": "Lieu",
-      "mode": "Mode de travail",
-      "postes": "Postes",
       "niveauEtudes": "Niveau d’études",
       "langues": "Langues",
       "cout": "Coût de l’apprentissage",
       "lieuApprentissage": "Lieu de l’apprentissage",
-      "places": "Places",
       "debut": "Début",
-      "ageMin": "Âge minimum"
+      "ageMin": "Âge minimum",
+      "typeContrat": "Type de contrat",
+      "remuneration": "Rémunération"
     },
-    "postuler": "Postuler maintenant",
+    "postuler": "Postuler à cette offre",
     "enregistrer": "Enregistrer l’offre",
     "enregistree": "Offre enregistrée",
-    "description": "Description du poste",
-    "missions": "Missions principales",
     "avantages": "Avantages",
     "pieces": "Pièces demandées",
     "piecesNoms": {
@@ -101,7 +95,6 @@
     "permisCode": "Permis {{code}}",
     "aucuneLangue": "Non précisé",
     "aucuneCompetence": "L’entreprise n’a pas indiqué de compétence.",
-    "publiee": "Publiée le",
     "limite": "Date limite",
     "envoyee": {
       "titre": "Candidature envoyée le {{date}}",
@@ -110,31 +103,10 @@
       "bouton": "Candidature envoyée ✓"
     },
     "fermee": "Cette offre n’accepte plus de candidatures.",
-    "correspondance": {
-      "titre": "Votre profil et cette offre",
-      "niveau": "Niveau d’études",
-      "experience": "Expérience",
-      "ville": "Ville",
-      "diplomes": "Diplômes / certifications",
-      "competences": "Compétences",
-      "sur": "{{n}} sur {{total}}",
-      "dansProfil_one": "{{count}} dans votre profil",
-      "dansProfil_other": "{{count}} dans votre profil",
-      "aucun": "Aucun",
-      "manque": "Il vous manque : {{liste}}. Calculé avec votre profil professionnel.",
-      "calcule": "Calculé avec votre profil professionnel.",
-      "sansProfil": "Remplissez votre profil professionnel pour voir s’il correspond à cette offre.",
-      "remplir": "Remplir mon profil professionnel",
-      "teletravail": "Télétravail",
-      "poste": "Poste recherché",
-      "autrePoste": "Autre poste",
-      "domaine": "Domaine"
-    },
     "entreprise": {
       "titre": "À propos de l’entreprise",
-      "infos": "{{domaine}} · {{taille}} · {{ville}}"
+      "voirProfil": "Voir le profil de l’entreprise"
     },
-    "autres": "Autres offres de l’entreprise",
     "reserveePersonnes": "Seuls les personnes et les consultants peuvent postuler aux offres.",
     "profilRecherche": "Profil recherché",
     "descriptionApprentissage": "Présentation de l’apprentissage",
@@ -144,7 +116,20 @@
     "cvFacultatif": "CV (facultatif)",
     "ans_one": "{{count}} an",
     "ans_other": "{{count}} ans",
-    "filieres": "Filières"
+    "filieres": "Filières",
+    "mission": "La mission",
+    "responsabilites": "Responsabilités",
+    "conditions": "Conditions de l’offre",
+    "verification": {
+      "titre": "Profil et compétences vérifiés",
+      "texte": "Votre dossier de candidature doit être vérifié avant que votre profil puisse être partagé avec un employeur.",
+      "lien": "Comprendre la vérification"
+    },
+    "nbPostes_one": "{{n}} poste",
+    "nbPostes_other": "{{n}} postes",
+    "nbPlaces_one": "{{n}} place",
+    "nbPlaces_other": "{{n}} places",
+    "publieeLe": "Publiée le {{date}}"
   },
   "postuler": {
     "titre": "Postuler",
