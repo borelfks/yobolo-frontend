@@ -327,7 +327,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
           )}
         </CartePro>
         <CartePro titre={t('description')}>
-          <Champ id="o-description" label={apprenti ? t('descriptionApprentissage') : t('descriptionPoste')} requis erreur={e.description?.message}>
+          <Champ id="o-description" label={apprenti ? t('descriptionApprentissage') : contrat === 'Stage' ? t('descriptionStage') : t('descriptionPoste')} requis erreur={e.description?.message}>
             <Textarea id="o-description" className="h-[140px]" placeholder={apprenti ? t('descriptionApprentissageExemple') : t('descriptionExemple')} aria-invalid={!!e.description || undefined} {...register('description')} />
           </Champ>
           {apprenti ? (
@@ -335,7 +335,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
               <ListeLibre id="o-missions" valeurs={missions} onChange={setMissions} textes={{ aria: (n) => t('apprendreItem', { n }), retirer: (n) => t('retirerApprendre', { n }), ajouter: t('ajouter'), exemple: t('apprendreExemple') }} />
             </Champ>
           ) : (
-            <Champ id="o-missions" label={t('missions')}>
+            <Champ id="o-missions" label={contrat === 'Stage' ? t('missionsStage') : t('missions')}>
               <ListeLibre id="o-missions" valeurs={missions} onChange={setMissions} textes={{ aria: (n) => t('mission', { n }), retirer: (n) => t('retirerMission', { n }), ajouter: t('ajouter'), exemple: t('missionExemple') }} />
             </Champ>
           )}

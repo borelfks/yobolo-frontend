@@ -73,7 +73,7 @@ function FicheOffre({ offre: o }: { offre: OffreResumee }) {
   ) : candidat && ouverte ? (
     <Button size="lg" className="max-lg:min-w-0 max-lg:flex-1" disabled={!EMPLOI_ACTIONS_ACTIVES} onClick={() => setPostuler(true)}>
       <BriefcaseBusiness aria-hidden />
-      {t('offre.postuler')}
+      {t(`offre.parType.${o.contrat}.postuler`)}
     </Button>
   ) : null
   const boutons = (

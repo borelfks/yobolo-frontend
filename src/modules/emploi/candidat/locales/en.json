@@ -104,9 +104,9 @@
       "lieuApprentissage": "Place of the apprenticeship",
       "debut": "Start",
       "typeContrat": "Contract type",
-      "remuneration": "Pay"
+      "remuneration": "Pay",
+      "duree": "Duration"
     },
-    "postuler": "Apply for this job",
     "enregistrer": "Save the offer",
     "enregistree": "Offer saved",
     "pieces": "Documents requested",
@@ -130,15 +130,10 @@
     },
     "reserveePersonnes": "Only individuals and consultants can apply for jobs.",
     "profilRecherche": "Profile sought",
-    "descriptionApprentissage": "About the apprenticeship",
-    "apprendre": "What you will learn",
     "certification": "At the end of the apprenticeship",
     "materiel": "Equipment to bring",
     "cvFacultatif": "CV (optional)",
     "filieres": "Fields of study",
-    "mission": "The role",
-    "responsabilites": "Responsibilities",
-    "conditions": "Offer conditions",
     "verification": {
       "titre": "Verified profile and skills",
       "texte": "Your application file must be verified before your profile can be shared with an employer.",
@@ -149,7 +144,34 @@
     "nbPlaces_one": "{{n}} place",
     "nbPlaces_other": "{{n}} places",
     "publieeLe": "Posted on {{date}}",
-    "competencesAcquerir": "Skills to acquire"
+    "competencesAcquerir": "Skills to acquire",
+    "parType": {
+      "Emploi": {
+        "mission": "The role",
+        "responsabilites": "Responsibilities",
+        "competences": "Required skills",
+        "conditions": "Offer conditions",
+        "postuler": "Apply for this job"
+      },
+      "Stage": {
+        "mission": "Internship objective",
+        "responsabilites": "Assigned tasks",
+        "competences": "Skills to acquire",
+        "conditions": "Conditions",
+        "postuler": "Apply for this internship"
+      },
+      "Apprentissage": {
+        "mission": "About the apprenticeship",
+        "responsabilites": "What you will learn",
+        "competences": "Skills to acquire",
+        "conditions": "Offer conditions",
+        "postuler": "Apply for this offer"
+      }
+    },
+    "verificationEntreprise": {
+      "titre": "Verified company",
+      "texte": "{{nom}} has been verified by YIBOLO. Company information is checked for greater reliability."
+    }
   },
   "postuler": {
     "titre": "Apply",

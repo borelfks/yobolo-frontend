@@ -40,15 +40,40 @@ function VerificationProfil() {
 }
 
 /**
- * La colonne de droite d'une offre, comme l'image du client (2026-12-24) :
- * pour une personne, « Profil et compétences vérifiés » et « Aide YIBOLO »
- * (la même que la liste des offres) ;
- * « À propos de l’entreprise » (logo, nom, présentation, « Voir le profil de
- * l’entreprise ») ; plus de « Autres offres de l’entreprise » (retiré à la
- * demande, 2026-12-24 : elles sont sur la page de l'entreprise).
+ * « Entreprise vérifiée » (images du client : un stage, un apprentissage) :
+ * l'entreprise vérifiée par YIBOLO et « Voir le profil de l’entreprise ».
+ */
+function EntrepriseVerifiee({ offre: o }: { offre: OffreResumee }) {
+  const { t } = useTranslation('candidat')
+  return (
+    <CarteVerte icone={ShieldCheck} titre={t('offre.verificationEntreprise.titre')}>
+      <p className="text-sm text-foreground-soft">{t('offre.verificationEntreprise.texte', { nom: o.entreprise.nom })}</p>
+      <Button asChild className="w-full">
+        <Lien to={ROUTES.entrepriseEmploi(o.entrepriseId)}>
+          <SquareArrowOutUpRight aria-hidden />
+          {t('offre.entreprise.voirProfil')}
+        </Lien>
+      </Button>
+    </CarteVerte>
+  )
+}
+
+/**
+ * La colonne de droite d'une offre, comme les images du client (2026-12-24).
+ * Un emploi : pour une personne, « Profil et compétences vérifiés » et
+ * « Aide YIBOLO » (la même que la liste) ; « À propos de l’entreprise ».
+ * Un stage, un apprentissage : « Entreprise vérifiée », puis l'Aide YIBOLO
+ * pour une personne.
  */
 export function AsideOffre({ offre: o, correspondance: comparer }: { offre: OffreResumee; correspondance: boolean }) {
   const { t } = useTranslation('candidat')
+  if (o.contrat !== 'Emploi')
+    return (
+      <>
+        {o.entreprise.statut === 'Validée' && <EntrepriseVerifiee offre={o} />}
+        {comparer && <AideEmploi />}
+      </>
+    )
   return (
     <>
       {comparer && <VerificationProfil />}

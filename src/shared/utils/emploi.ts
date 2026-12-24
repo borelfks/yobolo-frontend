@@ -20,6 +20,12 @@ export const CONTRATS: readonly TypeContrat[] = ['Emploi', 'Stage', 'Apprentissa
  * « Partager » restent actifs. Mettre `true` pour tout rouvrir.
  */
 export const EMPLOI_ACTIONS_ACTIVES = false
+/** La photo d'un type d'offre (découpées des images du client) : en haut de la liste, et sur la page d'un stage ou d'un apprentissage. */
+export const PHOTOS_TYPE_OFFRE: Record<TypeContrat, string> = {
+  Emploi: '/images/maquette/emploi-hero.jpg',
+  Stage: '/images/maquette/emploi-hero-stage.jpg',
+  Apprentissage: '/images/maquette/emploi-hero-apprentissage.jpg',
+}
 /** L'icône d'un type d'offre (images du client) : une mallette, un mortier, une poignée de main. */
 export const ICONE_CONTRAT: Record<TypeContrat, LucideIcon> = { Emploi: BriefcaseBusiness, Stage: GraduationCap, Apprentissage: Handshake }
 /** Le contrat d'une offre « Emploi » (image du client : « Type de contrat / d’emploi »). */

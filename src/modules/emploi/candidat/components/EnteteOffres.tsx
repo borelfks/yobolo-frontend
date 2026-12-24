@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { CartesLiens, type CarteLien } from '@/modules/ecole/etablissements/components/liste/CartesLiens'
 import type { TypeContrat } from '@/shared/types'
-import { CONTRATS, ICONE_CONTRAT } from '@/shared/utils/emploi'
+import { CONTRATS, ICONE_CONTRAT, PHOTOS_TYPE_OFFRE } from '@/shared/utils/emploi'
 import { num } from '@/shared/utils/format'
 
 /** La teinte de chaque type d'offre (comme les cartes des types d'école). */
@@ -9,13 +9,6 @@ const PASTILLES: Record<TypeContrat, string> = {
   Emploi: 'bg-primary-tint text-primary',
   Stage: 'bg-tone-violet-soft text-tone-violet',
   Apprentissage: 'bg-tone-orange-soft text-tone-orange',
-}
-
-/** La photo du haut selon le type d'offre (découpées des images du client). */
-const PHOTOS: Record<TypeContrat, string> = {
-  Emploi: '/images/maquette/emploi-hero.jpg',
-  Stage: '/images/maquette/emploi-hero-stage.jpg',
-  Apprentissage: '/images/maquette/emploi-hero-apprentissage.jpg',
 }
 
 /**
@@ -33,7 +26,7 @@ export function BandeauOffres({ type }: { type: TypeContrat }) {
         <h1 className="text-2xl leading-tight font-extrabold tracking-[-0.01em] text-foreground sm:text-titre-xl">{t(`parType.${type}.titre`)}</h1>
         <p className="text-sm text-muted-foreground sm:text-intro">{t(`parType.${type}.intro`)}</p>
       </div>
-      <img src={PHOTOS[type]} alt={t(`parType.${type}.photo`)} className="h-44 w-full rounded-lg object-cover object-[center_30%] max-sm:hidden lg:flex-[1.2_1_0]" />
+      <img src={PHOTOS_TYPE_OFFRE[type]} alt={t(`parType.${type}.photo`)} className="h-44 w-full rounded-lg object-cover object-[center_30%] max-sm:hidden lg:flex-[1.2_1_0]" />
     </section>
   )
 }

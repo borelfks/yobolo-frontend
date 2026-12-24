@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Award, BadgeCheck, Banknote, BriefcaseBusiness, Building2, CalendarClock, CalendarDays, CircleCheck, Clock, FileText, ListChecks, MapPin, Package, Paperclip, Target, UserRound, UsersRound } from 'lucide-react'
+import { Award, BadgeCheck, Layers, Banknote, BriefcaseBusiness, Building2, CalendarClock, CalendarDays, CircleCheck, Clock, FileText, ListChecks, MapPin, Package, Paperclip, Target, UserRound, UsersRound } from 'lucide-react'
 import type { OffreResumee } from '@/data/hooks'
 import { LogoEcole } from '@/shared/blocs/Fiche'
 import { RubriquesPliables, type Rubrique } from '@/shared/blocs/RubriquesPliables'
@@ -81,6 +81,7 @@ export function EnTeteOffre({ offre: o, lienEntreprise, children }: { offre: Off
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
   const { lieu } = useLibellesEmploi()
+  const emploi = o.contrat === 'Emploi'
   return (
     <section className="flex flex-col gap-4 border-y border-border bg-card px-4 py-5 sm:rounded-lg sm:border sm:px-6">
       <h1 className="text-2xl leading-[1.2] font-extrabold tracking-[-0.01em] [overflow-wrap:anywhere] text-foreground sm:text-titre-xl">{o.titre}</h1>
@@ -114,6 +115,12 @@ export function EnTeteOffre({ offre: o, lienEntreprise, children }: { offre: Off
               <BriefcaseBusiness className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               {tc(`emploi.contrats.${o.contrat}`)}
             </span>
+            {!emploi && (
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarDays className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                {o.dureeMois ? t('liste.dureeMois', { count: o.dureeMois }) : o.contrat === 'Stage' ? t('liste.dureeEntreprise') : t('liste.dureeContrat')}
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5">
               <Building2 className="size-4 shrink-0 text-muted-foreground" aria-hidden />
               {tc(`emploi.modes.${o.mode}`)}
@@ -157,13 +164,35 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
   const apprenti = estApprentissage(o)
   const materiel = o.materiel ?? []
   const nomPiece = (p: PieceDemandee) => (p === 'cv' && cvFacultatif(o) ? t('offre.cvFacultatif') : t(`offre.piecesNoms.${p}`))
+  const emploi = o.contrat === 'Emploi'
+  // Les titres des rubriques selon le type d'offre (images du client : « Objectif du stage », « Missions confiées »…).
+  const titre = (cle: 'mission' | 'responsabilites' | 'competences' | 'conditions') => t(`offre.parType.${o.contrat}.${cle}`)
   const rubriques: Rubrique[] = [
-    { cle: 'mission', icone: Target, titre: apprenti ? t('offre.descriptionApprentissage') : t('offre.mission'), contenu: <p className="text-sm leading-[1.7] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{o.description}</p> },
-    ...(o.missions.length ? [{ cle: 'responsabilites', icone: ListChecks, titre: apprenti ? t('offre.apprendre') : t('offre.responsabilites'), contenu: <ListeCoches elements={o.missions} /> }] : []),
+    { cle: 'mission', icone: Target, titre: titre('mission'), contenu: <p className="text-sm leading-[1.7] [overflow-wrap:anywhere] whitespace-pre-line text-foreground-soft">{o.description}</p> },
+    ...(o.missions.length ? [{ cle: 'responsabilites', icone: ListChecks, titre: titre('responsabilites'), contenu: <ListeCoches elements={o.missions} /> }] : []),
+    // Un stage, un apprentissage : les compétences en étiquettes, dans leur rubrique (images du client).
+    ...(!emploi && o.competences.length
+      ? [
+          {
+            cle: 'competences',
+            icone: Layers,
+            titre: titre('competences'),
+            contenu: (
+              <div className="flex flex-wrap gap-1.5">
+                {o.competences.map((c) => (
+                  <Badge key={c} variant="blue" className="h-auto min-h-6 max-w-full font-semibold whitespace-normal">
+                    {c}
+                  </Badge>
+                ))}
+              </div>
+            ),
+          },
+        ]
+      : []),
     ...(o.certification ? [{ cle: 'certification', icone: Award, titre: t('offre.certification'), contenu: <ListeCoches elements={[o.certification]} /> }] : []),
     ...(materiel.length ? [{ cle: 'materiel', icone: Package, titre: t('offre.materiel'), contenu: <ListeCoches elements={materiel} /> }] : []),
     // Un profil sans point, sans filière ni compétence ne s'affiche pas.
-    ...(o.profil.length || o.filieresNoms.length || o.competences.length ? [{
+    ...(o.profil.length || o.filieresNoms.length || (emploi && o.competences.length) ? [{
       cle: 'profil',
       icone: UserRound,
       titre: t('offre.profilRecherche'),
@@ -171,10 +200,10 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
         <>
           {/* Les points écrits par l'entreprise (demande du 2026-12-24), puis les filières et les compétences, à part. */}
           {o.profil.length > 0 && <ListeCoches elements={o.profil} />}
-          {(o.filieresNoms.length > 0 || o.competences.length > 0) && (
+          {(o.filieresNoms.length > 0 || (emploi && o.competences.length > 0)) && (
             <ul className="flex flex-col gap-2">
               {o.filieresNoms.length > 0 && <LigneProfil libelle={t('offre.filieres')}>{o.filieresNoms.join(', ')}</LigneProfil>}
-              {o.competences.length > 0 && <LigneProfil libelle={o.contrat === 'Emploi' ? t('offre.competences') : t('offre.competencesAcquerir')}>{o.competences.join(', ')}</LigneProfil>}
+              {emploi && o.competences.length > 0 && <LigneProfil libelle={t('offre.competences')}>{o.competences.join(', ')}</LigneProfil>}
             </ul>
           )}
         </>
@@ -184,9 +213,14 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
   const conditions: Rubrique = {
     cle: 'conditions',
     icone: FileText,
-    titre: t('offre.conditions'),
+    titre: titre('conditions'),
     contenu: (
       <ul className="flex flex-wrap gap-x-6 gap-y-2">
+        {!emploi && (
+          <Condition icone={<CalendarDays />} libelle={t('offre.faits.duree')}>
+            {o.dureeMois ? t('liste.dureeMois', { count: o.dureeMois }) : o.contrat === 'Stage' ? t('liste.dureeEntreprise') : t('liste.dureeContrat')}
+          </Condition>
+        )}
         <Condition icone={<MapPin />} libelle={apprenti ? t('offre.faits.lieuApprentissage') : t('offre.faits.lieu')}>
           {lieu(o)}
         </Condition>

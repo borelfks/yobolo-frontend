@@ -104,9 +104,9 @@
       "lieuApprentissage": "Lieu de l’apprentissage",
       "debut": "Début",
       "typeContrat": "Type de contrat",
-      "remuneration": "Rémunération"
+      "remuneration": "Rémunération",
+      "duree": "Durée"
     },
-    "postuler": "Postuler à cette offre",
     "enregistrer": "Enregistrer l’offre",
     "enregistree": "Offre enregistrée",
     "pieces": "Pièces demandées",
@@ -130,15 +130,10 @@
     },
     "reserveePersonnes": "Seuls les personnes et les consultants peuvent postuler aux offres.",
     "profilRecherche": "Profil recherché",
-    "descriptionApprentissage": "Présentation de l’apprentissage",
-    "apprendre": "Ce que vous apprendrez",
     "certification": "À la fin de l’apprentissage",
     "materiel": "Matériel à apporter",
     "cvFacultatif": "CV (facultatif)",
     "filieres": "Filières",
-    "mission": "La mission",
-    "responsabilites": "Responsabilités",
-    "conditions": "Conditions de l’offre",
     "verification": {
       "titre": "Profil et compétences vérifiés",
       "texte": "Votre dossier de candidature doit être vérifié avant que votre profil puisse être partagé avec un employeur.",
@@ -149,7 +144,34 @@
     "nbPlaces_one": "{{n}} place",
     "nbPlaces_other": "{{n}} places",
     "publieeLe": "Publiée le {{date}}",
-    "competencesAcquerir": "Compétences à acquérir"
+    "competencesAcquerir": "Compétences à acquérir",
+    "parType": {
+      "Emploi": {
+        "mission": "La mission",
+        "responsabilites": "Responsabilités",
+        "competences": "Compétences attendues",
+        "conditions": "Conditions de l’offre",
+        "postuler": "Postuler à cette offre"
+      },
+      "Stage": {
+        "mission": "Objectif du stage",
+        "responsabilites": "Missions confiées",
+        "competences": "Compétences à acquérir",
+        "conditions": "Conditions",
+        "postuler": "Postuler à ce stage"
+      },
+      "Apprentissage": {
+        "mission": "Présentation de l’apprentissage",
+        "responsabilites": "Ce que vous apprendrez",
+        "competences": "Compétences à acquérir",
+        "conditions": "Conditions de l’offre",
+        "postuler": "Postuler à cette offre"
+      }
+    },
+    "verificationEntreprise": {
+      "titre": "Entreprise vérifiée",
+      "texte": "{{nom}} a été vérifiée par YIBOLO. Les informations de l’entreprise sont contrôlées pour plus de fiabilité."
+    }
   },
   "postuler": {
     "titre": "Postuler",
