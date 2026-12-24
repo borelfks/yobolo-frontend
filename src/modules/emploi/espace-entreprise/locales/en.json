@@ -257,6 +257,7 @@
     "retirerProfilPoint": "Remove point {{n}}",
     "profilPointExemple": "E.g. Technical training in electricity",
     "competences": "Skills",
+    "competencesAcquerir": "Skills to acquire",
     "competence": "Skill {{n}}",
     "retirerCompetence": "Remove skill {{n}}",
     "competenceExemple": "E.g. SYSCOHADA",

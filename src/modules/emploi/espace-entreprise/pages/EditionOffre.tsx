@@ -350,7 +350,8 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
           <Champ id="o-profil" label={t('profilPoints')} facultatif aide={t('profilPointsAide')}>
             <ListeLibre id="o-profil" valeurs={profil} onChange={setProfil} maxLength={140} textes={{ aria: (n) => t('profilPoint', { n }), retirer: (n) => t('retirerProfilPoint', { n }), ajouter: t('ajouter'), exemple: t('profilPointExemple') }} />
           </Champ>
-          <Champ id="o-competences" label={t('competences')}>
+          {/* Un stage, un apprentissage : les compétences que la personne va acquérir. */}
+          <Champ id="o-competences" label={contrat === 'Emploi' ? t('competences') : t('competencesAcquerir')}>
             <ListeLibre id="o-competences" valeurs={competences} onChange={setCompetences} maxLength={60} textes={{ aria: (n) => t('competence', { n }), retirer: (n) => t('retirerCompetence', { n }), ajouter: t('ajouter'), exemple: t('competenceExemple') }} />
           </Champ>
           {apprenti && (

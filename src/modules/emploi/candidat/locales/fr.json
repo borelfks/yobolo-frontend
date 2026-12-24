@@ -82,7 +82,8 @@
     "dureeMois_one": "{{count}} mois",
     "dureeMois_other": "{{count}} mois",
     "dureeEntreprise": "Durée précisée par l’entreprise",
-    "dureeContrat": "Durée définie dans le contrat"
+    "dureeContrat": "Durée définie dans le contrat",
+    "competencesAcquerir": "Compétences à acquérir :"
   },
   "vignette": {
     "limite": "Date limite : {{date}}",
@@ -142,7 +143,8 @@
     "nbPostes_other": "{{n}} postes",
     "nbPlaces_one": "{{n}} place",
     "nbPlaces_other": "{{n}} places",
-    "publieeLe": "Publiée le {{date}}"
+    "publieeLe": "Publiée le {{date}}",
+    "competencesAcquerir": "Compétences à acquérir"
   },
   "postuler": {
     "titre": "Postuler",

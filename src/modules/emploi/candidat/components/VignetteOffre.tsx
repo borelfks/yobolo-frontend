@@ -69,8 +69,10 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
 
           {(o.competences.length > 0 || envoyee) && (
             <div className="flex flex-wrap items-center gap-1.5">
+              {/* Un stage, un apprentissage : « Compétences à acquérir : » devant les étiquettes (images du client). */}
+              {o.competences.length > 0 && o.contrat !== 'Emploi' && <span className="text-meta font-bold text-foreground">{t('liste.competencesAcquerir')}</span>}
               {o.competences.length > 0 && (
-                <ul className="contents" aria-label={t('liste.competences')}>
+                <ul className="contents" aria-label={o.contrat === 'Emploi' ? t('liste.competences') : t('offre.competencesAcquerir')}>
                   {o.competences.slice(0, COMPETENCES_VUES).map((c) => (
                     <li key={c}>
                       <Badge variant="blue" className="h-auto min-h-6 font-semibold whitespace-normal">

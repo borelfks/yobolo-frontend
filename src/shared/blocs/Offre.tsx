@@ -174,7 +174,7 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
           {(o.filieresNoms.length > 0 || o.competences.length > 0) && (
             <ul className="flex flex-col gap-2">
               {o.filieresNoms.length > 0 && <LigneProfil libelle={t('offre.filieres')}>{o.filieresNoms.join(', ')}</LigneProfil>}
-              {o.competences.length > 0 && <LigneProfil libelle={t('offre.competences')}>{o.competences.join(', ')}</LigneProfil>}
+              {o.competences.length > 0 && <LigneProfil libelle={o.contrat === 'Emploi' ? t('offre.competences') : t('offre.competencesAcquerir')}>{o.competences.join(', ')}</LigneProfil>}
             </ul>
           )}
         </>
