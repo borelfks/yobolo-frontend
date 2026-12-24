@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Layers, MapPin, ShieldCheck } from 'lucide-react'
+import { MapPin, ShieldCheck } from 'lucide-react'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { Badge } from '@/shared/shadcn/badge'
 import type { Entreprise } from '@/shared/types'
@@ -9,11 +9,12 @@ import type { Entreprise } from '@/shared/types'
  * L'en-tête de la page d'une entreprise, comme l'image du client
  * (« Énergie Verte Cameroun », 2026-12-24) : la bannière sur toute la
  * largeur ; dessous, le logo dans un carré et un trait, le nom avec
- * « Entreprise vérifiée », ses domaines et son lieu (ville, région, pays),
- * sa taille et son année de création ; `actions` à droite (dessous sur
+ * « Entreprise vérifiée », son lieu (ville, région, pays), sa taille et son
+ * année de création (ses domaines sont dans leur carte, pas ici : pas de
+ * doublon) ; `actions` à droite (dessous sur
  * téléphone).
  */
-export function EnteteEntreprise({ entreprise: e, domaines, pays, actions }: { entreprise: Entreprise; domaines: string[]; pays?: string; actions: ReactNode }) {
+export function EnteteEntreprise({ entreprise: e, pays, actions }: { entreprise: Entreprise; pays?: string; actions: ReactNode }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'pageEntreprise' })
   const { t: tc } = useTranslation()
   const details = [tc(`emploi.tailles.${e.taille}`), e.anneeCreation && t('creee', { annee: e.anneeCreation })].filter(Boolean).join(' · ')
@@ -40,12 +41,6 @@ export function EnteteEntreprise({ entreprise: e, domaines, pays, actions }: { e
               )}
             </div>
             <p className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-foreground-soft">
-              {domaines.length > 0 && (
-                <span className="inline-flex items-center gap-1.5">
-                  <Layers className="size-4 shrink-0 text-success" aria-hidden />
-                  {domaines.join(', ')}
-                </span>
-              )}
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                 {[e.ville, e.region, pays].filter(Boolean).join(', ')}

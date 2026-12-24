@@ -86,7 +86,6 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
       <Ariane items={[{ label: tl('ariane'), to: apercu ? undefined : ROUTES.emploi }, { label: e.nom }]} />
       <EnteteEntreprise
         entreprise={e}
-        domaines={noms}
         pays={pays}
         actions={
           <>
