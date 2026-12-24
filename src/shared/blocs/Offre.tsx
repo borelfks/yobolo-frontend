@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Award, BadgeCheck, Layers, Banknote, BriefcaseBusiness, Building2, CalendarClock, CalendarDays, CircleCheck, Clock, FileText, ListChecks, MapPin, Paperclip, Target, UserRound, UsersRound } from 'lucide-react'
+import { BadgeCheck, Layers, Banknote, BriefcaseBusiness, Building2, CalendarClock, CalendarDays, CircleCheck, Clock, FileText, ListChecks, MapPin, Paperclip, Target, UserRound, UsersRound } from 'lucide-react'
 import type { OffreResumee } from '@/data/hooks'
 import { LogoEcole } from '@/shared/blocs/Fiche'
 import { RubriquesPliables, type Rubrique } from '@/shared/blocs/RubriquesPliables'
@@ -153,7 +153,7 @@ export function EnTeteOffre({ offre: o, lienEntreprise, children }: { offre: Off
 /**
  * Le corps d'une offre, comme l'image du client (2026-12-24) : une carte de
  * rubriques (La mission, Responsabilités, Profil recherché ; pour
- * un apprentissage : ce qu'on apprend, ce qu'on obtient à la fin), puis « Conditions de l'offre » (lieu, contrat, salaire ou
+ * un apprentissage : les activités prévues), puis « Conditions de l'offre » (lieu, contrat, salaire ou
  * coût s'ils sont saisis, début, date limite, pièces demandées ; le mode, les
  * postes et la publication sont en haut, demande du 2026-12-24) ; sur téléphone, des rubriques pliables.
  */
@@ -187,7 +187,6 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
           },
         ]
       : []),
-    ...(o.certification ? [{ cle: 'certification', icone: Award, titre: t('offre.certification'), contenu: <ListeCoches elements={[o.certification]} /> }] : []),
     // Un profil sans point, sans filière ni compétence ne s'affiche pas.
     ...(o.profil.length || o.filieresNoms.length || (emploi && o.competences.length) ? [{
       cle: 'profil',

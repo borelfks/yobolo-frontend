@@ -97,7 +97,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
           cout: z.string(),
           coutPar: z.string(),
           dateDebut: z.string(),
-          certification: z.string().trim().max(120),
           dateLimite: z.string().refine((v) => !!v && v >= aujourdhuiISO, t('erreurs.dateLimite')),
           lettre: z.boolean(),
           diplomes: z.boolean(),
@@ -141,7 +140,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
       cout: modele?.cout ? String(modele.cout) : '',
       coutPar: modele?.coutPar ?? 'formation',
       dateDebut: modele?.dateDebut ?? '',
-      certification: modele?.certification ?? '',
       // Une offre modifiée garde sa date ; une nouvelle (ou une copie) reste ouverte 30 jours.
       dateLimite: offre?.dateLimite ?? jourISO(addDays(aujourdhui, JOURS_PAR_DEFAUT)),
       lettre: modele?.lettre ?? true,
@@ -192,7 +190,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
       cout: apprentissage && v.financement === 'payant' ? Number(chiffres(v.cout)) : undefined,
       coutPar: apprentissage && v.financement === 'payant' ? (v.coutPar as 'formation' | 'mois') : undefined,
       dateDebut: apprentissage ? v.dateDebut || undefined : undefined,
-      certification: apprentissage ? v.certification.trim() || undefined : undefined,
       lettre: v.lettre,
       diplomes: v.diplomes,
       // Prolongée au-delà d'aujourd'hui, une offre fermée par sa date limite se rouvre ; fermée par l'entreprise, elle le reste.
@@ -335,11 +332,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
           ) : (
             <Champ id="o-missions" label={contrat === 'Stage' ? t('missionsStage') : t('missions')}>
               <ListeLibre id="o-missions" valeurs={missions} onChange={setMissions} textes={{ aria: (n) => t('mission', { n }), retirer: (n) => t('retirerMission', { n }), ajouter: t('ajouter'), exemple: t('missionExemple') }} />
-            </Champ>
-          )}
-          {apprenti && (
-            <Champ id="o-certification" label={t('certification')} facultatif erreur={e.certification?.message}>
-              <Input id="o-certification" maxLength={120} placeholder={t('certificationExemple')} {...register('certification')} />
             </Champ>
           )}
         </CartePro>

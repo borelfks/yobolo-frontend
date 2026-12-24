@@ -1324,8 +1324,6 @@ export type Offre = {
   coutPar?: 'formation' | 'mois'
   /** Début de l'apprentissage (AAAA-MM-JJ). */
   dateDebut?: string
-  /** Ce que l'apprenti obtient à la fin (« Attestation de fin d'apprentissage »). */
-  certification?: string
   /** Pièces demandées en plus du CV (facultatif pour un apprentissage). */
   lettre: boolean
   diplomes: boolean

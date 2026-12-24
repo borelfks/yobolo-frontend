@@ -24,7 +24,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  * du 2026-12-24). Une donnée de départ qu'ils avaient modifiée ou supprimée
  * revient telle qu'elle est dans les fichiers.
  */
-export const VERSION_DONNEES = '146'
+export const VERSION_DONNEES = '147'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -51,8 +51,8 @@ const idsDe = (t: Tables): Depart => Object.fromEntries(Object.entries(t).map(([
  */
 function adapter(c: CollectionName, ligne: { id: string }): { id: string } {
   if (c === 'offres') {
-    // Plus de niveau, d'expérience, de langues… (profil en points, 2026-12-24) ni de matériel à apporter.
-    const { niveau: _n, experience: _e, langues: _l, diplomesSouhaites: _d, permis: _p, ageMin: _a, materiel: _m, profil, ...reste } = ligne as Record<string, unknown>
+    // Plus de niveau, d'expérience, de langues… (profil en points, 2026-12-24), ni de matériel à apporter, ni de « À la fin de l’apprentissage ».
+    const { niveau: _n, experience: _e, langues: _l, diplomesSouhaites: _d, permis: _p, ageMin: _a, materiel: _m, certification: _c, profil, ...reste } = ligne as Record<string, unknown>
     return { ...reste, id: ligne.id, profil: Array.isArray(profil) ? profil : [] } as { id: string }
   }
   return ligne
