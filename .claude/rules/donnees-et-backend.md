@@ -14,7 +14,7 @@
 | `fausses-donnees/<table>.json` | **les données de départ** : une liste d'éléments par table, dans l'ordre d'affichage. La copie de chaque testeur en est faite au premier lancement. C'est là qu'on modifie une donnée de départ |
 | `collections.ts` | la liste des tables (`Collections`, `COLLECTIONS`) et le type de leurs éléments |
 | `source.ts` | le **contrat** `DataSource` (init, list, put, remove, reset), asynchrone comme un appel réseau |
-| `sources/fauxSource.ts` | la source utilisée : les fausses données, copiées dans l'IndexedDB du navigateur (`sources/indexedDb.ts`). `VERSION_DONNEES` : à augmenter quand les fichiers JSON changent (les copies des testeurs sont alors refaites) |
+| `sources/fauxSource.ts` | la source utilisée : les fausses données, copiées dans l'IndexedDB du navigateur (`sources/indexedDb.ts`). `VERSION_DONNEES` : à augmenter quand les fichiers JSON changent (les copies des testeurs reprennent alors les données de départ et gardent leurs ajouts) |
 | `index.ts` | **point d'entrée** : `startData()` (dans `main.tsx`), `useCollection`, `useCollectionWhenReady`, `useDataReady`, `data.create / update / put / remove / reset`, `newId`, `queryClient`. Choix de la source : `VITE_DATA_SOURCE` (`faux`) |
 | `hooks.ts` | **les lectures**, par sujet : établissements, formations, avis, auto-écoles, sessions, espace pro, comptes, et toutes les données de référence (`useTypeEcole`, `useRegions`, `useVilles`, `useQuartiers`, `useDomaines`, `useDiplomes`, `usePermisCatalogue`, `useIndicateurs`…) |
 
@@ -59,7 +59,7 @@
 
 ## Changer une donnée de départ
 1. Modifier `src/data/fausses-donnees/<table>.json` (une ligne = un élément), **par un script qui garde la forme du fichier** (certains sont compacts, comme `etablissements.json`) : le diff ne doit montrer que les lignes changées.
-2. Augmenter `VERSION_DONNEES` dans `sources/fauxSource.ts` (144 au 2026-12-24) : les copies des testeurs seront refaites à leur prochaine visite (ce qu'ils avaient fait est perdu : le dire au porteur du projet).
+2. Augmenter `VERSION_DONNEES` dans `sources/fauxSource.ts` (144 au 2026-12-24) : à leur prochaine visite, les copies des testeurs reprennent les nouvelles données de départ **en gardant ce qu'ils ont ajouté** (comptes, espaces, profils, candidatures, favoris, avis… ; décision du 2026-12-24, après un compte de testeur perdu). Chaque copie garde la liste des données de départ qu'elle a reçues (`depart`) : le reste est un ajout du testeur, gardé ; une donnée de départ retirée des fichiers ne revient pas. Ce qu'un testeur avait **modifié ou supprimé** dans les données de départ revient tel que dans les fichiers : le dire au porteur du projet. Si la **forme** d'un champ change, adapter aussi les lignes gardées (`avecLesAjouts`).
 3. Un champ qui change de forme (un domaine → plusieurs domaines) se change dans **toutes** les lignes de départ, le type et chaque lecture.
 
 ## Brancher l'API plus tard

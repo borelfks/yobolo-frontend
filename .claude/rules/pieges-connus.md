@@ -36,6 +36,7 @@ Chaque ligne est un défaut qui a vraiment eu lieu sur ce projet. Le relire avan
 |---|---|
 | Un fichier JSON de `fausses-donnees/` reformaté en entier (diff illisible) | modifier par un script qui garde la forme du fichier (`etablissements.json` est compact : `separators=(',', ':')`) ; sinon `git checkout` et recommencer |
 | Données de départ changées mais copies des testeurs anciennes | augmenter `VERSION_DONNEES` (`sources/fauxSource.ts`) |
+| Compte d'un testeur perdu après un changement des données de départ (2026-12-24 : « je crée mon compte… je ne parviens plus à me connecter ») : la copie était refaite à zéro | la copie garde maintenant ses ajouts (`depart`, `avecLesAjouts`) ; un champ qui change de forme s'adapte aussi dans les lignes gardées |
 | Deux onglets du même navigateur désaccordés (2026-12-01) | chaque enregistrement prévient les autres onglets (`BroadcastChannel`) ; ne pas garder de copie des données hors de la source |
 | Favoris partagés entre deux comptes du même navigateur | favoris rattachés au compte (`compteId`, ligne `<compte>:<élément>`, 2026-12-04) ; tout ce qui appartient à quelqu'un porte son `compteId` |
 | Dates figées dans les données : « il y a 3 jours » devenait faux le lendemain | dates relatives « J-3 10:15 », converties à la copie |

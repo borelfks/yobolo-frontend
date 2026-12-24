@@ -17,13 +17,42 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  * aux hooks générés par Orval) : les écrans ne changent pas.
  */
 
-/** À augmenter quand les fausses données ou leur forme changent : les copies des testeurs sont alors refaites. */
+/**
+ * À augmenter quand les fausses données ou leur forme changent : les copies
+ * des testeurs reprennent alors les nouvelles données de départ, **en gardant
+ * ce qu'ils ont ajouté** (comptes, espaces, candidatures, favoris…, décision
+ * du 2026-12-24). Une donnée de départ qu'ils avaient modifiée ou supprimée
+ * revient telle qu'elle est dans les fichiers.
+ */
 export const VERSION_DONNEES = '144'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
 type Tables = { [K in CollectionName]?: Collections[K][] }
-type Copie = { version: string; tables: Tables }
+/** Les identifiants des données de départ, par table. */
+type Depart = Partial<Record<CollectionName, string[]>>
+/** La copie d'un testeur : ses tables et les identifiants des données de départ qu'elle a reçues (le reste, il l'a ajouté). */
+type Copie = { version: string; tables: Tables; depart?: Depart }
+
+/** Les identifiants des lignes de chaque table. */
+const idsDe = (t: Tables): Depart => Object.fromEntries(Object.entries(t).map(([c, lignes]) => [c, (lignes as { id: string }[]).map((l) => l.id)]))
+
+/**
+ * Les nouvelles données de départ, avec ce que le testeur avait ajouté à
+ * l'ancienne copie (ses lignes absentes des anciennes données de départ),
+ * placé avant, comme tout ajout. Si une forme de champ change (un domaine
+ * devient plusieurs), adapter aussi ces lignes ici.
+ */
+function avecLesAjouts(nouvelles: Tables, ancienne: Copie, departAncien: Depart): Tables {
+  const fusion: Record<string, unknown[]> = { ...(nouvelles as Record<string, unknown[]>) }
+  for (const c of COLLECTIONS) {
+    const deDepart = new Set(departAncien[c] ?? [])
+    const dejaLa = new Set(((nouvelles[c] ?? []) as { id: string }[]).map((l) => l.id))
+    const ajouts = ((ancienne.tables[c] ?? []) as { id: string }[]).filter((l) => !deDepart.has(l.id) && !dejaLa.has(l.id))
+    if (ajouts.length) fusion[c] = [...ajouts, ...(nouvelles[c] ?? [])]
+  }
+  return fusion as Tables
+}
 
 /** Les fichiers JSON, chargés à la demande (ils ne pèsent pas sur la première page). */
 const FICHIERS = import.meta.glob<unknown[]>('../fausses-donnees/*.json', { import: 'default' })
@@ -116,6 +145,8 @@ const CANAL = 'yibolo:fausses-donnees'
 
 export function createFauxSource(): DataSource {
   let tables: Tables = {}
+  /** Les identifiants des données de départ de cette copie. */
+  let depart: Depart = {}
   let timer: number | undefined
   /** Faux si le navigateur refuse d'enregistrer : les données restent alors en mémoire. */
   let enregistrable = true
@@ -129,7 +160,7 @@ export function createFauxSource(): DataSource {
   const save = async () => {
     if (!enregistrable) return
     try {
-      await ecrireValeur(CLE, { version: VERSION_DONNEES, tables } satisfies Copie)
+      await ecrireValeur(CLE, { version: VERSION_DONNEES, tables, depart } satisfies Copie)
       canal?.postMessage(VERSION_DONNEES)
     } catch {
       enregistrable = false
@@ -161,8 +192,17 @@ export function createFauxSource(): DataSource {
       })
       if (copie?.version === VERSION_DONNEES) {
         tables = copie.tables
+        // Une copie d'avant le 2026-12-24 ne connaît pas ses données de départ : ce sont celles d'aujourd'hui (même version).
+        if (copie.depart) depart = copie.depart
+        else {
+          depart = idsDe(await donneesDeDepart())
+          await save()
+        }
       } else {
-        tables = await donneesDeDepart()
+        const nouvelles = await donneesDeDepart()
+        // Les données de départ ont changé : on garde ce que le testeur avait ajouté (une copie qui ne connaît pas ses données de départ est refaite).
+        tables = copie?.depart ? avecLesAjouts(nouvelles, copie, copie.depart) : nouvelles
+        depart = idsDe(nouvelles)
         await save()
       }
       // L'ancienne base SQLite ne sert plus.
@@ -190,6 +230,7 @@ export function createFauxSource(): DataSource {
 
     async reset() {
       tables = await donneesDeDepart()
+      depart = idsDe(tables)
       await save()
     },
 
@@ -202,6 +243,7 @@ export function createFauxSource(): DataSource {
           const copie = await lireValeur<Copie>(CLE).catch(() => undefined)
           if (copie?.version !== VERSION_DONNEES) return
           tables = copie.tables
+          if (copie.depart) depart = copie.depart
           rappel()
         })()
       })
