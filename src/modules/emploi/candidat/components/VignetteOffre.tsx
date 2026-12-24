@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { BadgeCheck, BriefcaseBusiness, CalendarClock, ChevronRight, MapPin, Wallet } from 'lucide-react'
+import { BadgeCheck, BriefcaseBusiness, CalendarClock, ChevronRight, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { OffreResumee } from '@/data/hooks'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
@@ -13,9 +13,6 @@ import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** La couleur de l'argent d'une offre : le salaire en vert, le coût d'un apprentissage en ambre (à ne pas confondre), « Gratuit » en bleu. */
-const TEXTE_ARGENT = { salaire: 'text-success', cout: 'text-warning-strong', gratuit: 'text-primary-strong' } as const
-
 /** Le nombre de compétences montrées en étiquettes ; les autres sont comptées (« +2 »). */
 const COMPETENCES_VUES = 4
 
@@ -23,17 +20,16 @@ const COMPETENCES_VUES = 4
  * Une offre dans la liste, comme l'image du client (2026-12-24) : le logo de
  * l'entreprise et un trait ; l'entreprise avec sa coche (validée par YIBOLO),
  * le poste, puis le lieu, le type d'offre seul (« Emploi », sans contrat ni
- * durée, comme l'image), l'argent s'il est saisi (salaire, coût
- * d'un apprentissage ou « Gratuit ») et la date limite (ambre quand elle
- * approche) ; les compétences en étiquettes, « Candidature envoyée ✓ » si la
+ * durée, comme l'image) et la date limite (ambre quand elle approche) ;
+ * pas de salaire ni de coût sur la ligne (retirés à la demande : ils sont sur
+ * la page de l'offre) ; les compétences en étiquettes, « Candidature envoyée ✓ » si la
  * personne a postulé (`envoyee`) ; « Voir l’offre » à droite (dessous sur
  * téléphone). Toute la carte mène à l'offre ; pas de « Postuler » sur la ligne.
  */
 export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResumee; envoyee?: boolean }) {
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
-  const { argent, lieu } = useLibellesEmploi()
-  const montants = argent(o)
+  const { lieu } = useLibellesEmploi()
   const autres = o.competences.length - COMPETENCES_VUES
   return (
     <article className="group relative flex flex-col gap-3 rounded-lg border border-border bg-card p-4 transition-shadow hover:shadow-card-hover motion-reduce:transition-none sm:flex-row sm:items-center sm:gap-5 sm:p-5">
@@ -63,11 +59,6 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-meta text-muted-foreground">
             <Info icone={<MapPin />}>{lieu(o)}</Info>
             <Info icone={<BriefcaseBusiness />}>{tc(`emploi.contrats.${o.contrat}`)}</Info>
-            {montants.map((m) => (
-              <Info key={m.genre} icone={<Wallet />} className={cn('font-semibold', TEXTE_ARGENT[m.genre])}>
-                {m.libelle}
-              </Info>
-            ))}
             <Info icone={<CalendarClock />} className={cn(o.etat === 'bientot' && 'font-semibold text-warning-strong')}>
               <LimiteOffre offre={o} />
             </Info>
