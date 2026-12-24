@@ -9,8 +9,8 @@ import type { Entreprise } from '@/shared/types'
  * L'en-tête de la page d'une entreprise, comme l'image du client
  * (« Énergie Verte Cameroun », 2026-12-24) : la bannière sur toute la
  * largeur ; dessous, le logo dans un carré et un trait, le nom avec
- * « Entreprise vérifiée », son lieu (ville, région, pays), sa taille et son
- * année de création (ses domaines sont dans leur carte, pas ici : pas de
+ * « Entreprise vérifiée », son lieu (ville, région, pays), sa description
+ * courte (Profil › Informations générales), sa taille et son année de création (ses domaines sont dans leur carte, pas ici : pas de
  * doublon) ; `actions` à droite (dessous sur
  * téléphone).
  */
@@ -46,6 +46,7 @@ export function EnteteEntreprise({ entreprise: e, pays, actions }: { entreprise:
                 {[e.ville, e.region, pays].filter(Boolean).join(', ')}
               </span>
             </p>
+            {e.description && <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.description}</p>}
             {details && <p className="text-sm text-muted-foreground">{details}</p>}
           </div>
         </div>

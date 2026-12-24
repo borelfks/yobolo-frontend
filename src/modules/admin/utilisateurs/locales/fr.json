@@ -722,7 +722,8 @@
       "taille": "Taille",
       "annee": "Année de création",
       "site": "Site web",
-      "presentation": "Présentation",
+      "description": "Description courte",
+      "presentation": "À propos",
       "autresTelephones": "Autres numéros"
     },
     "coordonnees": {

@@ -65,6 +65,7 @@ export function InfosEntreprise({ f, tuiles }: { f: FicheEntrepriseDonnees; tuil
             { cle: 'taille', libelle: t('entreprise.infos.taille'), valeur: tc(`emploi.tailles.${e.taille}`) },
             { cle: 'annee', libelle: t('entreprise.infos.annee'), valeur: e.anneeCreation ?? nr },
             { cle: 'site', libelle: t('entreprise.infos.site'), valeur: e.siteWeb ?? nr },
+            { cle: 'description', libelle: t('entreprise.infos.description'), valeur: e.description ?? nr },
             { cle: 'presentation', libelle: t('entreprise.infos.presentation'), valeur: e.presentation ?? nr },
           ]}
         />

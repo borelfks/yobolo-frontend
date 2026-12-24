@@ -118,11 +118,12 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         taille: z.string(),
         anneeCreation: z.string().trim().refine((v) => v === '' || /^\d{4}$/.test(v), t('erreurs.annee')),
         siteWeb: z.string().trim(),
+        description: z.string().trim().max(160, t('erreurs.description')),
         presentation: z.string().trim().max(1000, t('erreurs.presentation')),
       }),
     [t],
   )
-  const depart = () => ({ nom: entreprise.nom, sigle: entreprise.sigle ?? '', domaines: entreprise.domaines, taille: entreprise.taille as string, anneeCreation: entreprise.anneeCreation ?? '', siteWeb: entreprise.siteWeb ?? '', presentation: entreprise.presentation ?? '' })
+  const depart = () => ({ nom: entreprise.nom, sigle: entreprise.sigle ?? '', domaines: entreprise.domaines, taille: entreprise.taille as string, anneeCreation: entreprise.anneeCreation ?? '', siteWeb: entreprise.siteWeb ?? '', description: entreprise.description ?? '', presentation: entreprise.presentation ?? '' })
   const { register, handleSubmit, watch, setValue, reset, formState } = useForm({ resolver: zodResolver(schema), mode: 'onTouched', defaultValues: depart() })
   const e = formState.errors
   const modifie = aChange(watch(), depart())
@@ -142,7 +143,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         void handleSubmit((v) =>
           enregistrer(
             entreprise.id,
-            { nom: v.nom.trim(), sigle: v.sigle || undefined, domaines: v.domaines, taille: v.taille as TailleEntreprise, anneeCreation: v.anneeCreation || undefined, siteWeb: v.siteWeb || undefined, presentation: v.presentation || undefined },
+            { nom: v.nom.trim(), sigle: v.sigle || undefined, domaines: v.domaines, taille: v.taille as TailleEntreprise, anneeCreation: v.anneeCreation || undefined, siteWeb: v.siteWeb || undefined, description: v.description || undefined, presentation: v.presentation || undefined },
             t('enregistre'),
             tc('errors.save'),
           ).then((ok) => ok && site.proposer(v.siteWeb)),
@@ -186,6 +187,9 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         </div>
         <Champ id="p-site" label={t('infos.site')} facultatif>
           <Input id="p-site" placeholder={t('infos.siteExemple')} {...register('siteWeb')} />
+        </Champ>
+        <Champ id="p-description" label={t('infos.description')} facultatif aide={t('infos.descriptionAide')} erreur={e.description?.message}>
+          <Input id="p-description" maxLength={160} placeholder={t('infos.descriptionExemple')} aria-invalid={!!e.description || undefined} {...register('description')} />
         </Champ>
         <Champ id="p-presentation" label={t('infos.presentation')} aide={t('infos.presentationAide')} erreur={e.presentation?.message}>
           <Textarea id="p-presentation" className="h-[130px]" maxLength={1000} placeholder={t('infos.presentationExemple')} aria-invalid={!!e.presentation || undefined} {...register('presentation')} />

@@ -116,9 +116,12 @@
       "anneeExemple": "E.g. 2008",
       "site": "Website",
       "siteExemple": "E.g. www.company.cm",
+      "description": "Short description",
+      "descriptionAide": "One sentence under your name, on your public page. 160 characters maximum.",
+      "descriptionExemple": "E.g. Distribution of consumer goods across Cameroon.",
       "presentation": "About the company",
       "presentationExemple": "Your business, your teams, your locations…",
-      "presentationAide": "Shown on your offers. 1,000 characters maximum.",
+      "presentationAide": "Shown in “About” on your public page and on your offers. 1,000 characters maximum.",
       "ajouterAvantage": "Add",
       "choisirDomaines": "Choose one or more sectors",
       "ajouterBanniere": "Add a banner",
@@ -161,7 +164,8 @@
       "annee": "Enter a 4-digit year.",
       "presentation": "The presentation is 1,000 characters maximum.",
       "email": "Enter a valid email.",
-      "telephone": "Enter a valid Cameroonian number (9 digits)."
+      "telephone": "Enter a valid Cameroonian number (9 digits).",
+      "description": "The short description is 160 characters maximum."
     },
     "enregistre": "The company profile has been saved.",
     "annuler": "Cancel",

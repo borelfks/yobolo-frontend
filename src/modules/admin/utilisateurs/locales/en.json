@@ -722,6 +722,7 @@
       "taille": "Size",
       "annee": "Year founded",
       "site": "Website",
+      "description": "Short description",
       "presentation": "About",
       "autresTelephones": "Other numbers"
     },

@@ -1249,6 +1249,9 @@ export type Entreprise = {
   logo?: string
   /** Sa bannière (photo large) : en haut de ses offres, de son profil et de sa fiche dans l'admin. */
   banniere?: string
+  /** Sa description courte : une phrase sous son nom, sur sa page publique (160 caractères au plus ; demande du 2026-12-24). */
+  description?: string
+  /** « À propos de l’entreprise » : sa présentation, sur sa page publique et ses offres. */
   presentation?: string
   anneeCreation?: string
   siteWeb?: string
