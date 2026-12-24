@@ -17,6 +17,7 @@ import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
+import { EMPLOI_ACTIONS_ACTIVES } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
 
 
@@ -70,7 +71,7 @@ function FicheOffre({ offre: o }: { offre: OffreResumee }) {
       <Lien to={ROUTES.candidatures}>{t('offre.envoyee.voir')}</Lien>
     </Button>
   ) : candidat && ouverte ? (
-    <Button size="lg" className="max-lg:min-w-0 max-lg:flex-1" onClick={() => setPostuler(true)}>
+    <Button size="lg" className="max-lg:min-w-0 max-lg:flex-1" disabled={!EMPLOI_ACTIONS_ACTIVES} onClick={() => setPostuler(true)}>
       <BriefcaseBusiness aria-hidden />
       {t('offre.postuler')}
     </Button>

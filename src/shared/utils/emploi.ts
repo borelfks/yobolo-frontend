@@ -12,6 +12,14 @@ export const TAILLES_ENTREPRISE: readonly TailleEntreprise[] = ['1-10', '11-50',
 export const FONCTIONS_ENTREPRISE = ['directeurGeneral', 'gerant', 'responsableRH', 'chargeRecrutement', 'assistant', 'autre'] as const
 /** Les types d'offre, dans l'ordre des images du client : Emploi, Stage, Contrat d'apprentissage (plus de CDI, CDD, alternance ni freelance, demande du 2026-12-15). */
 export const CONTRATS: readonly TypeContrat[] = ['Emploi', 'Stage', 'Apprentissage']
+/**
+ * Les actions de l'Emploi côté candidat, ouvertes ou non (demande du
+ * 2026-12-24 : « pour le moment », grisées et non cliquables) : « Postuler à
+ * cette offre », « Préparer mon profil », « Publier une offre », « Préparer
+ * mon dossier », « Comprendre la vérification ». « Enregistrer l’offre » et
+ * « Partager » restent actifs. Mettre `true` pour tout rouvrir.
+ */
+export const EMPLOI_ACTIONS_ACTIVES = false
 /** L'icône d'un type d'offre (images du client) : une mallette, un mortier, une poignée de main. */
 export const ICONE_CONTRAT: Record<TypeContrat, LucideIcon> = { Emploi: BriefcaseBusiness, Stage: GraduationCap, Apprentissage: Handshake }
 /** Le contrat d'une offre « Emploi » (image du client : « Type de contrat / d’emploi »). */

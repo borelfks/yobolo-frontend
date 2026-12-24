@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { CarteVerte } from '@/shared/blocs/RubriquesPliables'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
+import { EMPLOI_ACTIONS_ACTIVES } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -15,12 +16,19 @@ export function ParcoursVerifie() {
   return (
     <CarteVerte icone={ShieldCheck} titre={t('titre')}>
       <p className="text-sm text-foreground-soft">{t('texte')}</p>
-      <Button asChild className="w-full">
-        <Lien to={ROUTES.profilPro()}>
+      {EMPLOI_ACTIONS_ACTIVES ? (
+        <Button asChild className="w-full">
+          <Lien to={ROUTES.profilPro()}>
+            <FileText className="size-[18px]" aria-hidden />
+            {t('preparer')}
+          </Lien>
+        </Button>
+      ) : (
+        <Button className="w-full" disabled>
           <FileText className="size-[18px]" aria-hidden />
           {t('preparer')}
-        </Lien>
-      </Button>
+        </Button>
+      )}
     </CarteVerte>
   )
 }

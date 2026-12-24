@@ -2,6 +2,8 @@
 
 > **Gelé jusqu'à nouvel ordre** (2026-12-08, « ne touche plus emploi jusqu'à nouvel ordre ») : aucun changement de l'Emploi sans nouvelle demande. Dernière demande faite : le 2026-12-24 (la liste des offres comme l'image du client, `Pictures/yibolo 2/images 3` ; « commençons par le listing » : les autres écrans suivront).
 
+> **Actions du candidat grisées pour le moment** (2026-12-24) : « Postuler à cette offre », « Préparer mon profil » / « Voir mon profil », « Publier une offre », « Préparer mon dossier », « Comprendre la vérification » sont gris et non cliquables ; « Enregistrer l’offre » et « Partager » restent actifs. Un seul réglage : `EMPLOI_ACTIONS_ACTIVES` (`shared/utils/emploi.ts`), à mettre à `true` pour tout rouvrir.
+
 L'Emploi relie **quatre comptes** et l'**admin** : l'entreprise publie des offres et cherche des talents, la personne remplit son profil professionnel et postule, le consultant postule sans profil professionnel (2026-12-08), l'école lit les offres, l'équipe YIBOLO valide. Tout ce qui est saisi d'un côté se retrouve **à l'identique** de l'autre (décisions du 2026-12-02 au 2026-12-04).
 
 Code : `modules/emploi/candidat/` (namespace `candidat` : offres, Postuler, profil professionnel, candidatures) et `modules/emploi/espace-entreprise/` (namespace `entreprise`) ; listes communes (contrats, tailles, niveaux, expériences, modes de travail) : `common`, clé `emploi`, et `shared/utils/emploi.ts`, `shared/hooks/useLibellesEmploi.ts` ; statuts : `shared/blocs/BadgesEmploi.tsx`.
