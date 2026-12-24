@@ -169,10 +169,6 @@
         "postuler": "Apply for the contract"
       }
     },
-    "verificationEntreprise": {
-      "titre": "Verified company",
-      "texte": "{{nom}} has been verified by YIBOLO. Company information is checked for greater reliability."
-    },
     "nonPrecisee": "not specified by the company"
   },
   "postuler": {

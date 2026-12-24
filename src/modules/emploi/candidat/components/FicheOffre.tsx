@@ -40,40 +40,13 @@ function VerificationProfil() {
 }
 
 /**
- * « Entreprise vérifiée » (images du client : un stage, un apprentissage) :
- * l'entreprise vérifiée par YIBOLO et « Voir le profil de l’entreprise ».
- */
-function EntrepriseVerifiee({ offre: o }: { offre: OffreResumee }) {
-  const { t } = useTranslation('candidat')
-  return (
-    <CarteVerte icone={ShieldCheck} titre={t('offre.verificationEntreprise.titre')}>
-      <p className="text-sm text-foreground-soft">{t('offre.verificationEntreprise.texte', { nom: o.entreprise.nom })}</p>
-      <Button asChild className="w-full">
-        <Lien to={ROUTES.entrepriseEmploi(o.entrepriseId)}>
-          <SquareArrowOutUpRight aria-hidden />
-          {t('offre.entreprise.voirProfil')}
-        </Lien>
-      </Button>
-    </CarteVerte>
-  )
-}
-
-/**
- * La colonne de droite d'une offre, comme les images du client (2026-12-24).
- * Un emploi : pour une personne, « Profil et compétences vérifiés » et
- * « Aide YIBOLO » (la même que la liste) ; « À propos de l’entreprise ».
- * Un stage, un apprentissage : « Entreprise vérifiée », puis l'Aide YIBOLO
- * pour une personne.
+ * La colonne de droite d'une offre, la même pour un emploi, un stage et un
+ * apprentissage (demande du 2026-12-24) : pour une personne, « Profil et
+ * compétences vérifiés » et « Aide YIBOLO » (la même que la liste) ;
+ * « À propos de l’entreprise ».
  */
 export function AsideOffre({ offre: o, correspondance: comparer }: { offre: OffreResumee; correspondance: boolean }) {
   const { t } = useTranslation('candidat')
-  if (o.contrat !== 'Emploi')
-    return (
-      <>
-        {o.entreprise.statut === 'Validée' && <EntrepriseVerifiee offre={o} />}
-        {comparer && <AideEmploi />}
-      </>
-    )
   return (
     <>
       {comparer && <VerificationProfil />}

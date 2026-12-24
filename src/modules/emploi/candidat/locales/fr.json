@@ -169,10 +169,6 @@
         "postuler": "Postuler au contrat"
       }
     },
-    "verificationEntreprise": {
-      "titre": "Entreprise vérifiée",
-      "texte": "{{nom}} a été vérifiée par YIBOLO. Les informations de l’entreprise sont contrôlées pour plus de fiabilité."
-    },
     "nonPrecisee": "non précisée par l’entreprise"
   },
   "postuler": {
