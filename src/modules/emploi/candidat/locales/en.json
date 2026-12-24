@@ -2,9 +2,6 @@
   "liste": {
     "ariane": "Jobs",
     "arianeOffres": "Job offers",
-    "titre": "Find an opportunity that helps you grow.",
-    "intro": "Jobs, internships and apprenticeships in the CEMAC zone.",
-    "photo": "A job interview",
     "contratsAria": "Offer types",
     "courts": {
       "Emploi": "Jobs",
@@ -47,16 +44,43 @@
       "metier": "Find a job"
     },
     "toutEffacer": "Clear all",
-    "enCours": "Current offers",
-    "opportunites_one": "{{n}} opportunity in the CEMAC zone",
-    "opportunites_other": "{{n}} opportunities in the CEMAC zone",
-    "voir": "View offer",
     "vide": "No offer matches your search.",
     "reinitialiser": "Reset filters",
     "entrepriseValidee": "Company validated by YIBOLO",
     "competences": "Skills",
     "unite_one": "offer",
-    "unite_other": "offers"
+    "unite_other": "offers",
+    "parType": {
+      "Emploi": {
+        "titre": "Find an opportunity that helps you grow.",
+        "intro": "Jobs, internships and apprenticeships in the CEMAC zone.",
+        "photo": "A job interview",
+        "enCours": "Current offers",
+        "nombre_one": "{{n}} opportunity in the CEMAC zone",
+        "nombre_other": "{{n}} opportunities in the CEMAC zone",
+        "voir": "View offer"
+      },
+      "Stage": {
+        "titre": "Find an internship to build your skills.",
+        "intro": "Work experience in the CEMAC countries.",
+        "photo": "An intern in front of an electrical cabinet",
+        "enCours": "Current internships",
+        "nombre_one": "{{n}} internship",
+        "nombre_other": "{{n}} internships",
+        "voir": "View internship"
+      },
+      "Apprentissage": {
+        "titre": "Learn a trade on the job.",
+        "intro": "Apprenticeship contracts to gain skills with companies in the CEMAC zone.",
+        "photo": "An apprentice and her trainer at an electrical installation",
+        "enCours": "Current apprenticeships",
+        "nombre_one": "{{n}} contract",
+        "nombre_other": "{{n}} contracts",
+        "voir": "View contract"
+      }
+    },
+    "dureeMois_one": "{{count}} month",
+    "dureeMois_other": "{{count}} months"
   },
   "vignette": {
     "limite": "Closing date: {{date}}",

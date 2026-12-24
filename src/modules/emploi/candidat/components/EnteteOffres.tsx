@@ -11,21 +11,29 @@ const PASTILLES: Record<TypeContrat, string> = {
   Apprentissage: 'bg-tone-orange-soft text-tone-orange',
 }
 
+/** La photo du haut selon le type d'offre (découpées des images du client). */
+const PHOTOS: Record<TypeContrat, string> = {
+  Emploi: '/images/maquette/emploi-hero.jpg',
+  Stage: '/images/maquette/emploi-hero-stage.jpg',
+  Apprentissage: '/images/maquette/emploi-hero-apprentissage.jpg',
+}
+
 /**
- * Le haut de la liste des offres, comme l'image du client (2026-12-24), dans
- * le style de l'application (sans le trait vert, retiré à la demande) :
- * « Trouvez une opportunité qui vous fait progresser. » et sa phrase, la photo à droite (cachée sur
- * téléphone : seule l'image de l'ordinateur est suivie, 2026-12-24).
+ * Le haut de la liste des offres, comme les images du client (2026-12-24),
+ * dans le style de l'application (sans le trait vert, retiré à la demande) :
+ * le titre, sa phrase et la photo **du type choisi** (Emplois : « Trouvez une
+ * opportunité… » ; Stages : « Trouvez un stage… » ; Contrats d’apprentissage :
+ * « Apprenez un métier… ») ; la photo est cachée sur téléphone.
  */
-export function BandeauOffres() {
+export function BandeauOffres({ type }: { type: TypeContrat }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'liste' })
   return (
     <section className="flex flex-col gap-4 border-b border-border bg-card px-4 py-5 sm:rounded-lg sm:border sm:p-6 lg:flex-row lg:items-center lg:gap-8">
       <div className="flex flex-col gap-2 lg:flex-[1_1_0]">
-        <h1 className="text-2xl leading-tight font-extrabold tracking-[-0.01em] text-foreground sm:text-titre-xl">{t('titre')}</h1>
-        <p className="text-sm text-muted-foreground sm:text-intro">{t('intro')}</p>
+        <h1 className="text-2xl leading-tight font-extrabold tracking-[-0.01em] text-foreground sm:text-titre-xl">{t(`parType.${type}.titre`)}</h1>
+        <p className="text-sm text-muted-foreground sm:text-intro">{t(`parType.${type}.intro`)}</p>
       </div>
-      <img src="/images/maquette/emploi-hero.jpg" alt={t('photo')} className="h-44 w-full rounded-lg object-cover max-sm:hidden lg:flex-[1.2_1_0]" />
+      <img src={PHOTOS[type]} alt={t(`parType.${type}.photo`)} className="h-44 w-full rounded-lg object-cover object-[center_30%] max-sm:hidden lg:flex-[1.2_1_0]" />
     </section>
   )
 }
@@ -44,13 +52,13 @@ export function TypesOffres({ actif, vers }: { actif: TypeContrat; vers: (c: Typ
   return <CartesLiens cartes={cartes} aria={t('contratsAria')} trois />
 }
 
-/** « Offres en cours » et le nombre d'opportunités, au-dessus de la liste (image du client). */
-export function TitreOffres({ nombre }: { nombre: number }) {
+/** « Offres en cours » (« Stages en cours »…) et leur nombre, selon le type choisi, au-dessus de la liste (images du client). */
+export function TitreOffres({ type, nombre }: { type: TypeContrat; nombre: number }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'liste' })
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 pt-2 sm:px-0">
-      <h2 className="text-xl font-extrabold text-foreground sm:text-titre-sm">{t('enCours')}</h2>
-      <p className="text-sm text-muted-foreground">{t('opportunites', { count: nombre, n: num(nombre) })}</p>
+      <h2 className="text-xl font-extrabold text-foreground sm:text-titre-sm">{t(`parType.${type}.enCours`)}</h2>
+      <p className="text-sm text-muted-foreground">{t(`parType.${type}.nombre`, { count: nombre, n: num(nombre) })}</p>
     </div>
   )
 }

@@ -109,11 +109,11 @@ function ListeOffres() {
 
   return (
     <>
-      <BandeauOffres />
+      <BandeauOffres type={contrat} />
       <TypesOffres actif={contrat} vers={versContrat} />
       <RechercheOffres key={FILTRES_OFFRES.map((f) => choix[f]).join('|')} choix={choix} champs={champs} onRechercher={rechercher} onEffacer={toutEffacer} />
       <GrilleFiche aside={<AideEmploi />}>
-        <TitreOffres nombre={liste.length} />
+        <TitreOffres type={contrat} nombre={liste.length} />
         {liste.length === 0 ? (
           <EmptyState
             titre={t('vide')}

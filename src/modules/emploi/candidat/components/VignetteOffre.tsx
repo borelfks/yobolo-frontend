@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { BadgeCheck, BriefcaseBusiness, CalendarClock, ChevronRight, MapPin } from 'lucide-react'
+import { BadgeCheck, BriefcaseBusiness, CalendarClock, CalendarDays, ChevronRight, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { OffreResumee } from '@/data/hooks'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
@@ -20,10 +20,11 @@ const COMPETENCES_VUES = 4
  * Une offre dans la liste, comme l'image du client (2026-12-24) : le logo de
  * l'entreprise et un trait ; l'entreprise avec sa coche (validée par YIBOLO),
  * le poste, puis le lieu, le type d'offre seul (« Emploi », sans contrat ni
- * durée, comme l'image) et la date limite (ambre quand elle approche) ;
+ * durée, comme l'image ; un stage dit sa durée, « 3 mois ») et la date limite (ambre quand elle approche) ;
  * pas de salaire ni de coût sur la ligne (retirés à la demande : ils sont sur
  * la page de l'offre) ; les compétences en étiquettes, « Candidature envoyée ✓ » si la
- * personne a postulé (`envoyee`) ; « Voir l’offre » à droite (dessous sur
+ * personne a postulé (`envoyee`) ; « Voir l’offre » (« Voir le stage », « Voir
+ * le contrat ») à droite (dessous sur
  * téléphone). Toute la carte mène à l'offre ; pas de « Postuler » sur la ligne.
  */
 export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResumee; envoyee?: boolean }) {
@@ -59,6 +60,8 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-meta text-muted-foreground">
             <Info icone={<MapPin />}>{lieu(o)}</Info>
             <Info icone={<BriefcaseBusiness />}>{tc(`emploi.contrats.${o.contrat}`)}</Info>
+            {/* Un stage dit sa durée (image du client « Stages en cours »). */}
+            {o.contrat === 'Stage' && o.dureeMois ? <Info icone={<CalendarDays />}>{t('liste.dureeMois', { count: o.dureeMois })}</Info> : null}
             <Info icone={<CalendarClock />} className={cn(o.etat === 'bientot' && 'font-semibold text-warning-strong')}>
               <LimiteOffre offre={o} />
             </Info>
@@ -90,7 +93,7 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
 
       {/* Le bouton de l'image ; le clic passe par le lien de la carte, qui le couvre. */}
       <span aria-hidden className={cn(buttonVariants({ variant: 'outline', size: 'md' }), 'shrink-0 group-hover:border-primary group-hover:text-primary max-sm:w-full')}>
-        {t('liste.voir')}
+        {t(`liste.parType.${o.contrat}.voir`)}
         <ChevronRight className="size-4" />
       </span>
     </article>

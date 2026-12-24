@@ -2,9 +2,6 @@
   "liste": {
     "ariane": "Emploi",
     "arianeOffres": "Offres d’emploi",
-    "titre": "Trouvez une opportunité qui vous fait progresser.",
-    "intro": "Emplois, stages et contrats d’apprentissage dans la zone CEMAC.",
-    "photo": "Un entretien de recrutement",
     "contratsAria": "Types d’offre",
     "courts": {
       "Emploi": "Emplois",
@@ -47,16 +44,43 @@
       "metier": "Chercher un métier"
     },
     "toutEffacer": "Tout effacer",
-    "enCours": "Offres en cours",
-    "opportunites_one": "{{n}} opportunité dans la CEMAC",
-    "opportunites_other": "{{n}} opportunités dans la CEMAC",
-    "voir": "Voir l’offre",
     "vide": "Aucune offre ne correspond à votre recherche.",
     "reinitialiser": "Réinitialiser les filtres",
     "entrepriseValidee": "Entreprise validée par YIBOLO",
     "competences": "Compétences",
     "unite_one": "offre",
-    "unite_other": "offres"
+    "unite_other": "offres",
+    "parType": {
+      "Emploi": {
+        "titre": "Trouvez une opportunité qui vous fait progresser.",
+        "intro": "Emplois, stages et contrats d’apprentissage dans la zone CEMAC.",
+        "photo": "Un entretien de recrutement",
+        "enCours": "Offres en cours",
+        "nombre_one": "{{n}} opportunité dans la CEMAC",
+        "nombre_other": "{{n}} opportunités dans la CEMAC",
+        "voir": "Voir l’offre"
+      },
+      "Stage": {
+        "titre": "Trouvez un stage pour développer vos compétences.",
+        "intro": "Des expériences professionnelles dans les pays de la CEMAC.",
+        "photo": "Une stagiaire devant une armoire électrique",
+        "enCours": "Stages en cours",
+        "nombre_one": "{{n}} stage",
+        "nombre_other": "{{n}} stages",
+        "voir": "Voir le stage"
+      },
+      "Apprentissage": {
+        "titre": "Apprenez un métier en situation réelle.",
+        "intro": "Des contrats d’apprentissage pour acquérir des compétences auprès d’entreprises de la CEMAC.",
+        "photo": "Une apprentie et son formateur devant une installation électrique",
+        "enCours": "Contrats d’apprentissage en cours",
+        "nombre_one": "{{n}} contrat",
+        "nombre_other": "{{n}} contrats",
+        "voir": "Voir le contrat"
+      }
+    },
+    "dureeMois_one": "{{count}} mois",
+    "dureeMois_other": "{{count}} mois"
   },
   "vignette": {
     "limite": "Date limite : {{date}}",
