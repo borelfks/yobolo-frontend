@@ -80,7 +80,8 @@
       }
     },
     "dureeMois_one": "{{count}} month",
-    "dureeMois_other": "{{count}} months"
+    "dureeMois_other": "{{count}} months",
+    "dureeEntreprise": "Duration set by the company"
   },
   "vignette": {
     "limite": "Closing date: {{date}}",

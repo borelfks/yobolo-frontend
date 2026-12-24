@@ -60,8 +60,8 @@ export function VignetteOffre({ offre: o, envoyee = false }: { offre: OffreResum
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-meta text-muted-foreground">
             <Info icone={<MapPin />}>{lieu(o)}</Info>
             <Info icone={<BriefcaseBusiness />}>{tc(`emploi.contrats.${o.contrat}`)}</Info>
-            {/* Un stage dit sa durée (image du client « Stages en cours »). */}
-            {o.contrat === 'Stage' && o.dureeMois ? <Info icone={<CalendarDays />}>{t('liste.dureeMois', { count: o.dureeMois })}</Info> : null}
+            {/* Un stage dit sa durée, sinon « Durée précisée par l’entreprise » (image du client « Stages en cours »). */}
+            {o.contrat === 'Stage' && <Info icone={<CalendarDays />}>{o.dureeMois ? t('liste.dureeMois', { count: o.dureeMois }) : t('liste.dureeEntreprise')}</Info>}
             <Info icone={<CalendarClock />} className={cn(o.etat === 'bientot' && 'font-semibold text-warning-strong')}>
               <LimiteOffre offre={o} />
             </Info>
