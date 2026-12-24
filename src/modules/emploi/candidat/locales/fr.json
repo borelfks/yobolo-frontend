@@ -173,7 +173,7 @@
       "titre": "Entreprise vérifiée",
       "texte": "{{nom}} a été vérifiée par YIBOLO. Les informations de l’entreprise sont contrôlées pour plus de fiabilité."
     },
-    "indemniteNonPrecisee": "non précisée par l’entreprise"
+    "nonPrecisee": "non précisée par l’entreprise"
   },
   "postuler": {
     "titre": "Postuler",

@@ -232,10 +232,10 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
             {contrat(o)}
           </Condition>
         )}
-        {o.contrat === 'Stage' ? (
-          // Un stage : son indemnité, sinon « non précisée par l’entreprise » (image du client).
-          <Condition icone={<Banknote />} libelle={t('offre.faits.indemnite')}>
-            {argent(o)[0]?.libelle ?? t('offre.indemniteNonPrecisee')}
+        {o.contrat !== 'Apprentissage' ? (
+          // Un emploi, un stage : la rémunération (l'indemnité d'un stage), sinon « non précisée par l’entreprise » (image du client).
+          <Condition icone={<Banknote />} libelle={o.contrat === 'Stage' ? t('offre.faits.indemnite') : t('offre.faits.remuneration')}>
+            {argent(o)[0]?.libelle ?? t('offre.nonPrecisee')}
           </Condition>
         ) : (
           argent(o).map((m) => (

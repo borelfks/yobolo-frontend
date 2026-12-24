@@ -173,7 +173,7 @@
       "titre": "Verified company",
       "texte": "{{nom}} has been verified by YIBOLO. Company information is checked for greater reliability."
     },
-    "indemniteNonPrecisee": "not specified by the company"
+    "nonPrecisee": "not specified by the company"
   },
   "postuler": {
     "titre": "Apply",
