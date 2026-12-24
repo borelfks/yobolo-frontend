@@ -4,7 +4,7 @@ import { useNavigate, useRouter } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { ArrowRight } from 'lucide-react'
-import { accueilEspace } from '@/modules/compte/auth/espaces'
+import { accueilEspace, BASCULE_ESPACES_ACTIVE } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Spinner } from '@/shared/blocs/Chargement'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
@@ -112,6 +112,8 @@ export function BasculeEspaceProvider({ children }: { children: ReactNode }) {
               <AlertDialogCancel>{t('espaces.proposer.annuler')}</AlertDialogCancel>
               <AlertDialogAction
                 autoFocus
+                // Grisé et non cliquable pour le moment (`BASCULE_ESPACES_ACTIVE`) : seul « Annuler » reste.
+                disabled={!BASCULE_ESPACES_ACTIVE}
                 onClick={() => {
                   confirme.current = true
                   void confirmer()

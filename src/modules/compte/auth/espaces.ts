@@ -11,6 +11,10 @@ import { ROUTES } from '@/shared/utils/routes'
 
 /** Les genres d'espace qu'une personne peut créer, dans l'ordre du choix. */
 export const GENRES_ESPACE = ['consultant', 'ecole', 'entreprise'] as const
+/** « Créer un espace » ouvert ou non : pour le moment, grisé et non cliquable dans le menu du compte (demande du 2026-12-24). Mettre `true` pour le rouvrir. */
+export const CREATION_ESPACES_ACTIVE = false
+/** Passer d'un espace à l'autre (« Mes espaces », « Passer à … ? ») : pour le moment, grisé et non cliquable, même avec des espaces (demande du 2026-12-24). Mettre `true` pour le rouvrir. */
+export const BASCULE_ESPACES_ACTIVE = false
 export type GenreEspace = (typeof GENRES_ESPACE)[number]
 
 /** Un compte qui est un espace (école, entreprise, consultant), et non une personne ou un membre de l'équipe YIBOLO. */

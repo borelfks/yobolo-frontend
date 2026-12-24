@@ -1,6 +1,8 @@
 # Comptes et accès
 
 ## Une personne, plusieurs espaces (décision du 2026-12-14)
+> **Pour le moment** (2026-12-24) : « Créer un espace » et le passage d'un espace à l'autre (les espaces de « Mes espaces », le bouton « Changer d’espace » de la fenêtre « Passer à … ? ») sont **grisés et non cliquables**, même pour qui a déjà des espaces. Deux réglages, à mettre à `true` pour rouvrir : `CREATION_ESPACES_ACTIVE` et `BASCULE_ESPACES_ACTIVE` (`modules/compte/auth/espaces.ts`). Une personne reste dans l'espace où elle s'est connectée (son `espaceActif`).
+
 - **Tout le monde crée un compte de personne** (`/inscription` : Vous → Votre accès → Code) ; plus de choix « École, Consultant, Entreprise, Personne » au départ.
 - **Comme yibolo-client** (« ça doit se comporter comme yibolo-client », 2026-12-14) : son fonctionnement d'avant « un compte, un espace » (commit 1bfe5f2), adapté au menu du compte.
 - Depuis le menu du compte, **« Créer un espace »** ouvre une fenêtre de choix (`FenetreCreerEspace`), puis le formulaire (`/creer-un-espace/:type?`) : **Devenir consultant**, **Créer une école**, **Créer une entreprise**. La personne envoie ce qui est propre à l'espace (Infos, Activité, Documents ou Justificatifs ; **ni mot de passe ni code** : elle est déjà inscrite), l'espace est créé et elle y entre aussitôt. **Un espace de chaque type** par personne (un espace suspendu compte) : la fenêtre ne propose que les types manquants, et « Créer un espace » disparaît quand elle a les trois (`genresLibres`).

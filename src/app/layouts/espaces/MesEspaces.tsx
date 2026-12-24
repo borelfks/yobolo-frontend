@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Ban, Plus } from 'lucide-react'
 import { FenetreCreerEspace } from '@/modules/compte/auth/components/FenetreCreerEspace'
+import { BASCULE_ESPACES_ACTIVE, CREATION_ESPACES_ACTIVE } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from '@/shared/shadcn/dropdown-menu'
 import { cn } from '@/shared/utils/cn'
@@ -38,6 +39,8 @@ export function ListeMesEspaces({ onCreer }: { onCreer: () => void }) {
                 key={c.id}
                 aria-label={suspendu ? `${resume.nom} · ${t('espaces.suspendu.type')}` : t('espaces.changer', { nom: resume.nom })}
                 className={cn(ENTREE, 'py-1 sm:min-h-10')}
+                // Grisé et non cliquable pour le moment (`BASCULE_ESPACES_ACTIVE`).
+                disabled={!BASCULE_ESPACES_ACTIVE}
                 onSelect={() => {
                   if (suspendu) toast.warning(t('espaces.suspendu.message', { nom: resume.nom }))
                   else demanderBascule({ cible: c === personne ? null : c })
@@ -67,7 +70,8 @@ export function ListeMesEspaces({ onCreer }: { onCreer: () => void }) {
         </DropdownMenuGroup>
       )}
       {libres.length > 0 && (
-        <DropdownMenuItem className={ENTREE} onSelect={onCreer}>
+        // Grisé et non cliquable pour le moment (`CREATION_ESPACES_ACTIVE`).
+        <DropdownMenuItem className={ENTREE} disabled={!CREATION_ESPACES_ACTIVE} onSelect={onCreer}>
           <Plus className="text-muted-foreground" aria-hidden />
           <span className="flex flex-1 flex-col leading-tight">
             {t('espaces.creer')}
