@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Award, BadgeCheck, Banknote, BriefcaseBusiness, Building2, CalendarClock, CalendarDays, CircleCheck, Clock, FileText, Gift, ListChecks, MapPin, Package, Paperclip, Target, UserRound, UsersRound } from 'lucide-react'
+import { Award, BadgeCheck, Banknote, BriefcaseBusiness, Building2, CalendarClock, CalendarDays, CircleCheck, Clock, FileText, ListChecks, MapPin, Package, Paperclip, Target, UserRound, UsersRound } from 'lucide-react'
 import type { OffreResumee } from '@/data/hooks'
 import { LogoEcole } from '@/shared/blocs/Fiche'
 import { RubriquesPliables, type Rubrique } from '@/shared/blocs/RubriquesPliables'
@@ -32,7 +32,7 @@ export function LimiteOffre({ offre: o }: { offre: OffreResumee }) {
   return <>{jours <= 0 ? t('vignette.aujourdhui') : t('vignette.bientot', { date, count: jours })}</>
 }
 
-/** Une liste à coches vertes (missions, avantages, diplômes souhaités), comme les objectifs d'une formation. */
+/** Une liste à coches vertes (missions, matériel), comme les objectifs d'une formation. */
 function ListeCoches({ elements }: { elements: string[] }) {
   return (
     <ul className="flex flex-col gap-2">
@@ -145,7 +145,7 @@ export function EnTeteOffre({ offre: o, lienEntreprise, children }: { offre: Off
 
 /**
  * Le corps d'une offre, comme l'image du client (2026-12-24) : une carte de
- * rubriques (La mission, Responsabilités, Profil recherché, Avantages ; pour
+ * rubriques (La mission, Responsabilités, Profil recherché ; pour
  * un apprentissage : ce qu'on apprend, ce qu'on obtient à la fin, le matériel
  * à apporter), puis « Conditions de l'offre » (lieu, contrat, salaire ou
  * coût s'ils sont saisis, début, date limite, pièces demandées ; le mode, les
@@ -156,7 +156,6 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
   const { t: tc } = useTranslation()
   const { contrat, argent, lieu } = useLibellesEmploi()
   const apprenti = estApprentissage(o)
-  const avantages = o.avantages ?? []
   const materiel = o.materiel ?? []
   const langues = o.langues ?? []
   const diplomes = o.diplomesSouhaites ?? []
@@ -183,7 +182,6 @@ export function CorpsOffre({ offre: o }: { offre: OffreResumee }) {
         </ul>
       ),
     },
-    ...(avantages.length ? [{ cle: 'avantages', icone: Gift, titre: t('offre.avantages'), contenu: <ListeCoches elements={avantages} /> }] : []),
   ]
   const conditions: Rubrique = {
     cle: 'conditions',

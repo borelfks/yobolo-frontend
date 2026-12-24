@@ -1319,8 +1319,6 @@ export type Offre = {
   langues?: string[]
   /** Permis de conduire demandés (vide : non demandé). */
   permis?: PermisCode[]
-  /** Avantages de l'offre (repris du profil de l'entreprise, modifiables pour l'offre). */
-  avantages?: string[]
   /* Apprentissage (demande du 2026-12-05) : un métier appris dans l'entreprise, souvent payé par l'apprenti. */
   /** Payant ou gratuit pour l'apprenti. */
   financement?: FinancementApprentissage

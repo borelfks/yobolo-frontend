@@ -22,8 +22,8 @@ import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * La page d'une offre d'emploi, comme l'image du client (2026-12-24) : le
- * poste et l'entreprise ; La mission, Responsabilités, Profil recherché,
- * Avantages ; Conditions de l'offre ; les boutons « Postuler à cette offre »,
+ * poste et l'entreprise ; La mission, Responsabilités, Profil recherché ;
+ * Conditions de l'offre ; les boutons « Postuler à cette offre »,
  * « Enregistrer l’offre », « Partager », visibles pendant le défilement puis à
  * leur place en bas (`PiedFormulaire`) ; à droite, « Profil et compétences vérifiés », la même
  * « Aide YIBOLO » que la liste et l'entreprise. Une offre fermée reste

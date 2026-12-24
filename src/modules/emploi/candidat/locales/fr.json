@@ -81,7 +81,6 @@
     "postuler": "Postuler à cette offre",
     "enregistrer": "Enregistrer l’offre",
     "enregistree": "Offre enregistrée",
-    "avantages": "Avantages",
     "pieces": "Pièces demandées",
     "piecesNoms": {
       "cv": "CV",
@@ -415,7 +414,6 @@
     "domaines": "Domaines d’activité",
     "localisation": "Localisation",
     "voirCarte": "Voir sur la carte",
-    "avantages": "Pourquoi nous rejoindre",
     "offres_one": "Offre en cours ({{count}})",
     "offres_other": "Offres en cours ({{count}})",
     "typesAria": "Types d’offre",

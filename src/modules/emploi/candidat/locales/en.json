@@ -81,7 +81,6 @@
     "postuler": "Apply for this job",
     "enregistrer": "Save the offer",
     "enregistree": "Offer saved",
-    "avantages": "Benefits",
     "pieces": "Documents requested",
     "piecesNoms": {
       "cv": "CV",
@@ -415,7 +414,6 @@
     "domaines": "Business sectors",
     "localisation": "Location",
     "voirCarte": "View on the map",
-    "avantages": "Why join us",
     "offres_one": "Current offer ({{count}})",
     "offres_other": "Current offers ({{count}})",
     "typesAria": "Offer types",

@@ -72,7 +72,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
   const [missions, setMissions] = useState<string[]>(modele?.missions ?? [])
   const [competences, setCompetences] = useState<string[]>(modele?.competences ?? [])
   const [diplomesSouhaites, setDiplomesSouhaites] = useState<string[]>(modele?.diplomesSouhaites ?? [])
-  const [avantages, setAvantages] = useState<string[]>(modele?.avantages ?? [])
   const [langues, setLangues] = useState<string[]>(modele?.langues ?? ['Français'])
   const [permis, setPermis] = useState<PermisCode[]>(modele?.permis ?? [])
   const [materiel, setMateriel] = useState<string[]>(modele?.materiel ?? [])
@@ -174,7 +173,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
   const valeurLieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
   const valider = formState.isSubmitted
   // Une offre modifiée : « Enregistrer » reste gris tant que rien n'a changé (une nouvelle se publie toujours).
-  const saisie = { ...watch(), missions, competences, diplomesSouhaites, avantages, langues, permis, materiel }
+  const saisie = { ...watch(), missions, competences, diplomesSouhaites, langues, permis, materiel }
   const [depart] = useState(saisie)
   const change = aChange(saisie, depart)
   const modifie = !offre || change
@@ -211,7 +210,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
       diplomesSouhaites,
       langues: languesOffre,
       permis,
-      avantages,
       dateLimite: v.dateLimite,
       financement: apprentissage ? (v.financement as FinancementApprentissage) : undefined,
       cout: apprentissage && v.financement === 'payant' ? Number(chiffres(v.cout)) : undefined,
@@ -369,9 +367,6 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
               <Input id="o-certification" maxLength={120} placeholder={t('certificationExemple')} {...register('certification')} />
             </Champ>
           )}
-          <Champ id="o-avantages" label={t('avantages')} facultatif aide={t('avantagesAide')}>
-            <ListeLibre id="o-avantages" valeurs={avantages} onChange={setAvantages} maxLength={80} textes={{ aria: (n) => t('avantage', { n }), retirer: (n) => t('retirerAvantage', { n }), ajouter: t('ajouter'), exemple: t('avantageExemple') }} />
-          </Champ>
         </CartePro>
         <CartePro titre={t('profil')}>
           <div className="grid items-start gap-3.5 lg:grid-cols-2">
