@@ -1,32 +1,33 @@
 import { useTranslation } from 'react-i18next'
+import { BriefcaseBusiness, GraduationCap, LayoutGrid, MapPin } from 'lucide-react'
 import { useCandidaturesCompte, useOffresResumees, type OffreResumee } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
-import { EnteteListe, RangeePilules } from '@/modules/ecole/etablissements/components/liste/EnteteListe'
-import { FiltreBascule, FiltreListe } from '@/modules/ecole/etablissements/components/liste/FiltreListe'
-import { RechercheListe } from '@/modules/ecole/etablissements/components/liste/RechercheListe'
-import { BarreResultats, PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
+import type { FiltreBarre, GroupeFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
+import { PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
 import { GrilleFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { SquelettePageListe } from '@/modules/ecole/etablissements/components/Vignette'
-import { lireSelection, optionsDuFiltre, parmi, passeFiltres } from '@/modules/ecole/etablissements/schoolListing'
-import { estContrat, FILTRES_OFFRES, PAR_PAGE_OFFRES, texteOffre, TRIS_OFFRES, trierOffres, valeursOffre, type FiltreOffre } from '@/modules/emploi/candidat/candidatListing'
-import { EspaceEmploi } from '@/modules/emploi/candidat/components/EspaceEmploi'
+import { optionsDuFiltre, passeFiltres } from '@/modules/ecole/etablissements/schoolListing'
+import { estContrat, FILTRES_OFFRES, PAR_PAGE_OFFRES, trierOffres, valeurRegion, valeursOffre, valeurVille, type FiltreOffre } from '@/modules/emploi/candidat/candidatListing'
+import { AideEmploi } from '@/modules/emploi/candidat/components/AideEmploi'
+import { BandeauOffres, TitreOffres, TypesOffres } from '@/modules/emploi/candidat/components/EnteteOffres'
+import { RechercheOffres, type ChoixOffres } from '@/modules/emploi/candidat/components/RechercheOffres'
 import { SqueletteOffres, VignetteOffre } from '@/modules/emploi/candidat/components/VignetteOffre'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState } from '@/shared/blocs/Etats'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
-import { CONTRATS, EXPERIENCES, MODES_TRAVAIL, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import type { TypeContrat } from '@/shared/types'
+import { CONTRATS, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
- * Les offres d'emploi d'une personne (canevas « Emploi : les offres ») : le
- * gabarit des listes d'écoles. Contrats en pilules, recherche, filtres Ville,
- * Domaine, Niveau d’études, Expérience, Mode de travail, Salaire indiqué ;
- * nombre d'offres et tri ; les offres en lignes (date limite, « Candidature
- * envoyée ✓ ») ; pagination. Tout est dans
- * l'adresse. À droite, pour une personne, « Mon espace emploi » (ordinateur).
+ * Les offres d'emploi d'une personne, organisées comme l'image du client
+ * (2026-12-24) dans le style de la page École : en haut le titre et sa photo,
+ * les types d'offre en cartes, la recherche (Localisation, Niveau d’études,
+ * Domaine, Métier, « Rechercher ») ; puis « Offres en cours » et leur nombre,
+ * les offres en lignes (« Voir l’offre »), la pagination ; à droite
+ * « Aide YIBOLO ». Tout est dans l'adresse.
  */
 export function OffresEmploi() {
   return (
@@ -38,35 +39,22 @@ export function OffresEmploi() {
   )
 }
 
-/** L'ordre des options d'un filtre à liste fermée (niveaux, expériences, modes). */
-const ORDRES: Partial<Record<FiltreOffre, readonly string[]>> = { niveau: NIVEAUX_ETUDES, experience: EXPERIENCES, mode: MODES_TRAVAIL }
-
 function ListeOffres() {
-  const { t } = useTranslation('candidat')
+  const { t } = useTranslation('candidat', { keyPrefix: 'liste' })
   const { t: tc } = useTranslation()
   const offres = useOffresResumees()
   const [params, setParams] = useParametresRecherche()
-  const selection = lireSelection(params, FILTRES_OFFRES)
+  const choix = Object.fromEntries(FILTRES_OFFRES.map((f) => [f, params.get(f) ?? ''])) as ChoixOffres
   const contratParam = params.get('contrat')
   const contrat = estContrat(contratParam, CONTRATS) ? contratParam : null
-  const salaire = params.get('salaire') === '1'
-  const qBrut = params.get('q') ?? ''
-  const q = qBrut.trim().toLowerCase()
-  const tri = parmi(params.get('tri'), TRIS_OFFRES)
   const { account } = useSession()
-  // « Mon espace emploi » : pour une personne ou un consultant ; une école lit les offres (décision du 2026-12-04).
-  const candidat = account?.role === 'utilisateur' || account?.role === 'consultant'
   const envoyees = new Set(useCandidaturesCompte(account?.id).map((c) => c.offreId))
 
-  const passe = (o: OffreResumee, sauf?: FiltreOffre) =>
-    passeFiltres((f) => valeursOffre(o, f), selection, FILTRES_OFFRES, sauf) && (!salaire || !!(o.salaireMin || o.salaireMax)) && (!q || texteOffre(o).includes(q))
+  const enSelection = (c: ChoixOffres) => Object.fromEntries(FILTRES_OFFRES.map((f) => [f, c[f] ? [c[f]] : []])) as Record<FiltreOffre, string[]>
+  const passe = (o: OffreResumee, c: ChoixOffres, sauf?: FiltreOffre) => passeFiltres((f) => valeursOffre(o, f), enSelection(c), FILTRES_OFFRES, sauf)
   const duContrat = offres.filter((o) => !contrat || o.contrat === contrat)
-  const liste = trierOffres(
-    duContrat.filter((o) => passe(o)),
-    tri,
-  )
+  const liste = trierOffres(duContrat.filter((o) => passe(o, choix)))
   const { page, pages, elements } = pageDe(liste, Number(params.get('page') ?? 1), PAR_PAGE_OFFRES)
-  const resultats = t('liste.offres', { count: liste.length })
 
   const modifier = (maj: (p: URLSearchParams) => void) =>
     setParams((p) => {
@@ -74,24 +62,43 @@ function ListeOffres() {
       p.delete('page')
       return p
     })
-  const cocher = (f: FiltreOffre, valeurs: string[]) =>
-    modifier((p) => {
-      p.delete(f)
-      valeurs.forEach((v) => p.append(f, v))
-    })
-  const toutEffacer = () => modifier((p) => [...FILTRES_OFFRES, 'salaire', 'q'].forEach((k) => p.delete(k)))
-  const aFiltres = FILTRES_OFFRES.some((f) => selection[f].length > 0) || salaire || !!q
+  const rechercher = (c: ChoixOffres) => modifier((p) => FILTRES_OFFRES.forEach((f) => (c[f] ? p.set(f, c[f]) : p.delete(f))))
+  const toutEffacer = () => modifier((p) => FILTRES_OFFRES.forEach((f) => p.delete(f)))
 
-  const libelle = (f: FiltreOffre, v: string) => (f === 'niveau' ? tc(`emploi.niveaux.${v as (typeof NIVEAUX_ETUDES)[number]}`) : f === 'experience' ? tc(`emploi.experiences.${v as (typeof EXPERIENCES)[number]}`) : f === 'mode' ? tc(`emploi.modes.${v as (typeof MODES_TRAVAIL)[number]}`) : v)
-  const options = (f: FiltreOffre) => {
-    const ordre = ORDRES[f]
-    return optionsDuFiltre(duContrat, f, valeursOffre, (o) => passe(o, f))
-      .map((o) => ({ ...o, libelle: libelle(f, o.valeur) }))
-      .sort((a, b) => (ordre ? ordre.indexOf(a.valeur) - ordre.indexOf(b.valeur) : b.nombre - a.nombre || a.libelle.localeCompare(b.libelle)))
+  // Les champs de la recherche, pour les choix en cours : chaque option avec le nombre d'offres qui passent les autres choix.
+  const champs = (c: ChoixOffres): FiltreBarre[] => {
+    const options = (f: FiltreOffre) => optionsDuFiltre(duContrat, f, valeursOffre, (o) => passe(o, c, f))
+    const nombres = new Map(options('lieu').map((o) => [o.valeur, o.nombre]))
+    const regions = [...new Set(duContrat.map((o) => o.region))].toSorted((a, b) => a.localeCompare(b))
+    const lieux: GroupeFiltre[] = [
+      { titre: t('groupes.regions'), options: regions.map((r) => ({ valeur: valeurRegion(r), libelle: r, nombre: nombres.get(valeurRegion(r)) })) },
+      ...regions.map((r) => ({
+        titre: r,
+        options: [...new Set(duContrat.filter((o) => o.region === r).map((o) => o.ville))].toSorted((a, b) => a.localeCompare(b)).map((v) => ({ valeur: valeurVille(v), libelle: v, nombre: nombres.get(valeurVille(v)) })),
+      })),
+    ]
+    // Une ville choisie s'écrit avec sa région, comme l'image (« Littoral · Douala »).
+    const ville = c.lieu.startsWith('v:') ? c.lieu.slice(2) : ''
+    const regionVille = duContrat.find((o) => o.ville === ville)?.region
+    const parNombre = (f: FiltreOffre) => options(f).toSorted((a, b) => b.nombre - a.nombre || a.valeur.localeCompare(b.valeur))
+    return [
+      { cle: 'lieu', icone: MapPin, libelle: t('filtres.lieu'), tous: t('tous.lieu'), aide: t('aide.lieu'), valeur: c.lieu, groupes: lieux, recherche: t('chercher.lieu'), resume: ville && regionVille ? `${regionVille} · ${ville}` : undefined },
+      {
+        cle: 'niveau',
+        icone: GraduationCap,
+        libelle: t('filtres.niveau'),
+        tous: t('tous.niveau'),
+        valeur: c.niveau,
+        groupes: [{ options: options('niveau').toSorted((a, b) => NIVEAUX_ETUDES.indexOf(a.valeur as (typeof NIVEAUX_ETUDES)[number]) - NIVEAUX_ETUDES.indexOf(b.valeur as (typeof NIVEAUX_ETUDES)[number])).map((o) => ({ ...o, libelle: tc(`emploi.niveaux.${o.valeur as (typeof NIVEAUX_ETUDES)[number]}`) })) }],
+      },
+      { cle: 'domaine', icone: LayoutGrid, libelle: t('filtres.domaine'), tous: t('tous.domaine'), valeur: c.domaine, groupes: [{ options: parNombre('domaine').map((o) => ({ ...o, libelle: o.valeur })) }], recherche: t('chercher.domaine') },
+      { cle: 'metier', icone: BriefcaseBusiness, libelle: t('filtres.metier'), tous: t('tous.metier'), valeur: c.metier, groupes: [{ options: parNombre('metier').map((o) => ({ ...o, libelle: o.valeur })) }], recherche: t('chercher.metier') },
+    ]
   }
-  // Les contrats proposés : ceux des offres en ligne, dans l'ordre de la liste.
-  const contrats = CONTRATS.filter((c) => offres.some((o) => o.contrat === c))
-  const versContrat = (c?: string) => {
+
+  // Les types d'offre : une carte par type qui a des offres.
+  const nombresContrats = Object.fromEntries(CONTRATS.map((c) => [c, offres.filter((o) => o.contrat === c).length])) as Record<TypeContrat, number>
+  const versContrat = (c?: TypeContrat) => {
     const p = new URLSearchParams(params)
     p.delete('page')
     if (c) p.set('contrat', c)
@@ -102,121 +109,39 @@ function ListeOffres() {
 
   return (
     <>
-      <Ariane items={[{ label: t('liste.ariane'), to: ROUTES.emploi }, { label: t('liste.arianeOffres') }]} />
-      <EnteteListe
-        titre={t('liste.titre')}
-        intro={t('liste.intro')}
-        pilulesAria={t('liste.contratsAria')}
-        pilules={[
-          { cle: 'toutes', vers: versContrat(), libelle: t('liste.toutes', { n: offres.length }), actif: !contrat },
-          ...contrats.map((c) => ({ cle: c, vers: versContrat(c), libelle: t('liste.contrat', { libelle: tc(`emploi.contratsPluriel.${c}`), n: offres.filter((o) => o.contrat === c).length }), actif: contrat === c })),
-        ]}
-        recherche={<RechercheListe key={qBrut} valeur={qBrut} placeholder={t('liste.recherche')} bouton={t('liste.rechercher')} onRecherche={(v) => modifier((p) => (v ? p.set('q', v) : p.delete('q')))} />}
-        filtres={
-          <RangeePilules>
-            {FILTRES_OFFRES.map((f) => (
-              <FiltreListe
-                key={f}
-                titre={t(`liste.filtres.${f}`)}
-                options={options(f)}
-                coches={selection[f]}
-                onChange={(v) => cocher(f, v)}
-                recherche={f === 'ville' || f === 'domaine' ? t(`liste.chercher.${f}`) : undefined}
-                resultats={resultats}
-              />
-            ))}
-            <FiltreBascule libelle={t('liste.salaireIndique')} actif={salaire} onChange={(on) => modifier((p) => (on ? p.set('salaire', '1') : p.delete('salaire')))} />
-            {aFiltres && (
-              <Button variant="link" className="flex-none px-1.5" onClick={toutEffacer}>
-                {t('liste.toutEffacer')}
+      <BandeauOffres />
+      <TypesOffres total={offres.length} nombres={nombresContrats} actif={contrat} vers={versContrat} />
+      <RechercheOffres key={FILTRES_OFFRES.map((f) => choix[f]).join('|')} choix={choix} champs={champs} onRechercher={rechercher} onEffacer={toutEffacer} />
+      <GrilleFiche aside={<AideEmploi />}>
+        <TitreOffres nombre={liste.length} />
+        {liste.length === 0 ? (
+          <EmptyState
+            titre={t('vide')}
+            className="rounded-none border-x-0 sm:rounded-lg sm:border-x"
+            action={
+              <Button variant="secondary" onClick={toutEffacer}>
+                {t('reinitialiser')}
               </Button>
-            )}
-          </RangeePilules>
-        }
-      />
-      {candidat ? (
-        <GrilleFiche
-          aside={
-            <div className="hidden lg:contents">
-              <EspaceEmploi />
+            }
+          />
+        ) : (
+          <>
+            <div className="flex flex-col gap-2.5 px-3 sm:px-0">
+              {elements.map((o) => (
+                <VignetteOffre key={o.id} offre={o} envoyee={envoyees.has(o.id)} />
+              ))}
             </div>
-          }
-        >
-          <BarreResultats
-            texte={resultats}
-            tri={{
-              valeur: tri,
-              options: TRIS_OFFRES.map((v) => ({ valeur: v, libelle: t(`liste.tris.${v}`) })),
-              onChange: (v) => modifier((p) => (v === 'recentes' ? p.delete('tri') : p.set('tri', v))),
-            }}
-          />
-          {liste.length === 0 ? (
-            <EmptyState
-              titre={t('liste.vide')}
-              className="rounded-none border-x-0 sm:rounded-lg sm:border-x"
-              action={
-                <Button variant="secondary" onClick={toutEffacer}>
-                  {t('liste.reinitialiser')}
-                </Button>
-              }
+            <PaginationListe
+              page={page}
+              pages={pages}
+              total={liste.length}
+              parPage={PAR_PAGE_OFFRES}
+              unite={t('unite', { count: liste.length })}
+              onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))}
             />
-          ) : (
-            <>
-              <div className="flex flex-col gap-2.5 px-3 sm:px-0">
-                {elements.map((o) => (
-                  <VignetteOffre key={o.id} offre={o} envoyee={envoyees.has(o.id)} />
-                ))}
-              </div>
-              <PaginationListe
-                page={page}
-                pages={pages}
-                total={liste.length}
-                parPage={PAR_PAGE_OFFRES}
-                unite={t('liste.unite', { count: liste.length })}
-                onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))}
-              />
-            </>
-          )}
-        </GrilleFiche>
-      ) : (
-        <>
-          <BarreResultats
-            texte={resultats}
-            tri={{
-              valeur: tri,
-              options: TRIS_OFFRES.map((v) => ({ valeur: v, libelle: t(`liste.tris.${v}`) })),
-              onChange: (v) => modifier((p) => (v === 'recentes' ? p.delete('tri') : p.set('tri', v))),
-            }}
-          />
-          {liste.length === 0 ? (
-            <EmptyState
-              titre={t('liste.vide')}
-              className="rounded-none border-x-0 sm:rounded-lg sm:border-x"
-              action={
-                <Button variant="secondary" onClick={toutEffacer}>
-                  {t('liste.reinitialiser')}
-                </Button>
-              }
-            />
-          ) : (
-            <>
-              <div className="flex flex-col gap-2.5 px-3 sm:px-0">
-                {elements.map((o) => (
-                  <VignetteOffre key={o.id} offre={o} envoyee={envoyees.has(o.id)} />
-                ))}
-              </div>
-              <PaginationListe
-                page={page}
-                pages={pages}
-                total={liste.length}
-                parPage={PAR_PAGE_OFFRES}
-                unite={t('liste.unite', { count: liste.length })}
-                onPage={(n) => setParams((p) => (n > 1 ? p.set('page', String(n)) : p.delete('page'), p))}
-              />
-            </>
-          )}
-        </>
-      )}
+          </>
+        )}
+      </GrilleFiche>
     </>
   )
 }

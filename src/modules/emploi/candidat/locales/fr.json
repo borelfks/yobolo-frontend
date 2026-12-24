@@ -2,41 +2,55 @@
   "liste": {
     "ariane": "Emploi",
     "arianeOffres": "Offres d’emploi",
-    "titre": "Offres d’emploi, de stage et d’apprentissage",
-    "intro": "Des offres publiées par des entreprises validées par YIBOLO.",
+    "titre": "Trouvez une opportunité qui vous fait progresser.",
+    "intro": "Emplois, stages et contrats d’apprentissage dans la zone CEMAC.",
+    "photo": "Un entretien de recrutement",
     "contratsAria": "Types d’offre",
-    "toutes": "Toutes ({{n}})",
-    "contrat": "{{libelle}} ({{n}})",
-    "recherche": "Rechercher une offre : poste, entreprise, compétence…",
+    "toutes": "Toutes les offres",
+    "rechercheAria": "Rechercher une offre",
     "rechercher": "Rechercher",
     "filtres": {
-      "ville": "Ville",
-      "domaine": "Domaine",
+      "lieu": "Localisation",
       "niveau": "Niveau d’études",
-      "experience": "Expérience",
-      "mode": "Mode de travail"
+      "domaine": "Domaine",
+      "metier": "Métier"
+    },
+    "tous": {
+      "lieu": "Partout",
+      "niveau": "Tous les niveaux",
+      "domaine": "Tous les domaines",
+      "metier": "Tous les métiers"
+    },
+    "aide": {
+      "lieu": "Région · Ville"
+    },
+    "aideYibolo": {
+      "titre": "Aide YIBOLO",
+      "texte": "Avec votre profil professionnel, YIBOLO compare vos compétences aux critères de chaque offre et vous montre vos points forts et les compétences à renforcer.",
+      "preparer": "Préparer mon profil",
+      "voir": "Voir mon profil",
+      "recrutez": "Vous recrutez ?",
+      "publier": "Publier une offre"
+    },
+    "groupes": {
+      "regions": "Régions"
     },
     "chercher": {
-      "ville": "Chercher une ville",
-      "domaine": "Chercher un domaine"
+      "lieu": "Chercher une région ou une ville",
+      "domaine": "Chercher un domaine",
+      "metier": "Chercher un métier"
     },
-    "salaireIndique": "Salaire indiqué",
     "toutEffacer": "Tout effacer",
-    "offres_one": "{{count}} offre",
-    "offres_other": "{{count}} offres",
-    "unite_one": "offre",
-    "unite_other": "offres",
-    "tris": {
-      "recentes": "Plus récentes",
-      "limite": "Date limite proche",
-      "salaire": "Meilleur salaire"
-    },
+    "enCours": "Offres en cours",
+    "opportunites_one": "{{n}} opportunité dans la CEMAC",
+    "opportunites_other": "{{n}} opportunités dans la CEMAC",
+    "voir": "Voir l’offre",
     "vide": "Aucune offre ne correspond à votre recherche.",
     "reinitialiser": "Réinitialiser les filtres",
     "entrepriseValidee": "Entreprise validée par YIBOLO",
-    "publiee": "Publiée {{quand}}",
     "competences": "Compétences",
-    "debut": "Début le {{date}}"
+    "unite_one": "offre",
+    "unite_other": "offres"
   },
   "vignette": {
     "limite": "Date limite : {{date}}",
@@ -400,21 +414,6 @@
     }
   },
   "echec": "Le changement n’a pas pu être enregistré. Réessayez.",
-  "espace": {
-    "titre": "Mon espace emploi",
-    "profil": "Profil professionnel",
-    "candidatures": "Mes candidatures",
-    "favoris": "Offres enregistrées",
-    "etats": {
-      "valide": "Validé",
-      "attente": "En attente",
-      "refuse": "Non validé",
-      "vide": "À compléter"
-    },
-    "conseilTitre": "Faites-vous trouver",
-    "conseilTexte": "Validé par YIBOLO, votre profil professionnel est vu par les entreprises, qui peuvent vous proposer un poste.",
-    "completer": "Compléter mon profil"
-  },
   "pageEntreprise": {
     "logo": "Logo de {{nom}}",
     "verifiee": "Entreprise vérifiée",

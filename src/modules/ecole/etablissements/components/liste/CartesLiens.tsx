@@ -12,13 +12,14 @@ export type CarteLien = { cle: string; libelle: string; nombre?: number; icone: 
  * à 20) : une carte par lien (les types de la page École ; la liste, les
  * filières, les diplômes… d'un type), la carte courante en bleu. Six par
  * ligne sur ordinateur, trois par ligne sur téléphone, compactes (icône
- * au-dessus du nom).
+ * au-dessus du nom). `quatre` : quatre cartes, deux par ligne sur téléphone
+ * et quatre sur ordinateur (les types d'offre de l'Emploi).
  */
-export function CartesLiens({ cartes, aria, className }: { cartes: CarteLien[]; aria: string; className?: string }) {
+export function CartesLiens({ cartes, aria, className, quatre = false }: { cartes: CarteLien[]; aria: string; className?: string; quatre?: boolean }) {
   const { t } = useTranslation('schools')
   return (
     <nav aria-label={aria} className={className}>
-      <ul className="grid grid-cols-3 gap-2 px-4 sm:gap-2.5 sm:px-0 lg:grid-cols-6">
+      <ul className={cn('grid gap-2 px-4 sm:gap-2.5 sm:px-0', quatre ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3 lg:grid-cols-6')}>
         {cartes.map(({ cle, libelle, nombre, icone: Icone, pastille, vers, actif }) => (
           <li key={cle} className="flex min-w-0">
             <Lien

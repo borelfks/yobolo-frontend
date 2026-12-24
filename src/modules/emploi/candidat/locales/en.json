@@ -2,41 +2,55 @@
   "liste": {
     "ariane": "Jobs",
     "arianeOffres": "Job offers",
-    "titre": "Jobs, internships and apprenticeships",
-    "intro": "Offers published by companies validated by YIBOLO.",
+    "titre": "Find an opportunity that helps you grow.",
+    "intro": "Jobs, internships and apprenticeships in the CEMAC zone.",
+    "photo": "A job interview",
     "contratsAria": "Offer types",
-    "toutes": "All ({{n}})",
-    "contrat": "{{libelle}} ({{n}})",
-    "recherche": "Search for an offer: job, company, skill…",
+    "toutes": "All offers",
+    "rechercheAria": "Search for an offer",
     "rechercher": "Search",
     "filtres": {
-      "ville": "City",
-      "domaine": "Field",
+      "lieu": "Location",
       "niveau": "Education level",
-      "experience": "Experience",
-      "mode": "Work mode"
+      "domaine": "Field",
+      "metier": "Job"
+    },
+    "tous": {
+      "lieu": "Anywhere",
+      "niveau": "All levels",
+      "domaine": "All fields",
+      "metier": "All jobs"
+    },
+    "aide": {
+      "lieu": "Region · City"
+    },
+    "aideYibolo": {
+      "titre": "YIBOLO help",
+      "texte": "With your professional profile, YIBOLO compares your skills with each offer’s criteria and shows you your strengths and the skills to build up.",
+      "preparer": "Prepare my profile",
+      "voir": "View my profile",
+      "recrutez": "Hiring?",
+      "publier": "Post an offer"
+    },
+    "groupes": {
+      "regions": "Regions"
     },
     "chercher": {
-      "ville": "Find a city",
-      "domaine": "Find a field"
+      "lieu": "Find a region or a city",
+      "domaine": "Find a field",
+      "metier": "Find a job"
     },
-    "salaireIndique": "Salary shown",
     "toutEffacer": "Clear all",
-    "offres_one": "{{count}} offer",
-    "offres_other": "{{count}} offers",
-    "unite_one": "offer",
-    "unite_other": "offers",
-    "tris": {
-      "recentes": "Most recent",
-      "limite": "Closing soonest",
-      "salaire": "Best salary"
-    },
+    "enCours": "Current offers",
+    "opportunites_one": "{{n}} opportunity in the CEMAC zone",
+    "opportunites_other": "{{n}} opportunities in the CEMAC zone",
+    "voir": "View offer",
     "vide": "No offer matches your search.",
     "reinitialiser": "Reset filters",
     "entrepriseValidee": "Company validated by YIBOLO",
-    "publiee": "Posted {{quand}}",
     "competences": "Skills",
-    "debut": "Starts on {{date}}"
+    "unite_one": "offer",
+    "unite_other": "offers"
   },
   "vignette": {
     "limite": "Closing date: {{date}}",
@@ -400,21 +414,6 @@
     }
   },
   "echec": "The change could not be saved. Try again.",
-  "espace": {
-    "titre": "My jobs space",
-    "profil": "Professional profile",
-    "candidatures": "My applications",
-    "favoris": "Saved offers",
-    "etats": {
-      "valide": "Validated",
-      "attente": "Pending",
-      "refuse": "Not validated",
-      "vide": "To complete"
-    },
-    "conseilTitre": "Get noticed",
-    "conseilTexte": "Once validated by YIBOLO, your professional profile is seen by companies, who can offer you a job.",
-    "completer": "Complete my profile"
-  },
   "pageEntreprise": {
     "logo": "{{nom}} logo",
     "verifiee": "Verified company",
