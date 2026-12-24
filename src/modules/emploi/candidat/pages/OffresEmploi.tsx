@@ -47,13 +47,14 @@ function ListeOffres() {
   const [params, setParams] = useParametresRecherche()
   const choix = Object.fromEntries(FILTRES_OFFRES.map((f) => [f, params.get(f) ?? ''])) as ChoixOffres
   const contratParam = params.get('contrat')
-  const contrat = estContrat(contratParam, CONTRATS) ? contratParam : null
+  // La liste s'ouvre sur les emplois (image du client) ; `?contrat=Stage` ou `Apprentissage` pour les autres.
+  const contrat: TypeContrat = estContrat(contratParam, CONTRATS) ? contratParam : 'Emploi'
   const { account } = useSession()
   const envoyees = new Set(useCandidaturesCompte(account?.id).map((c) => c.offreId))
 
   const enSelection = (c: ChoixOffres) => Object.fromEntries(FILTRES_OFFRES.map((f) => [f, c[f] ? [c[f]] : []])) as Record<FiltreOffre, string[]>
   const passe = (o: OffreResumee, c: ChoixOffres, sauf?: FiltreOffre) => passeFiltres((f) => valeursOffre(o, f), enSelection(c), FILTRES_OFFRES, sauf)
-  const duContrat = offres.filter((o) => !contrat || o.contrat === contrat)
+  const duContrat = offres.filter((o) => o.contrat === contrat)
   const liste = trierOffres(duContrat.filter((o) => passe(o, choix)))
   const { page, pages, elements } = pageDe(liste, Number(params.get('page') ?? 1), PAR_PAGE_OFFRES)
 
@@ -96,13 +97,12 @@ function ListeOffres() {
     ]
   }
 
-  // Les types d'offre : une carte par type qui a des offres.
-  const nombresContrats = Object.fromEntries(CONTRATS.map((c) => [c, offres.filter((o) => o.contrat === c).length])) as Record<TypeContrat, number>
-  const versContrat = (c?: TypeContrat) => {
+  // Les types d'offre : Emplois sans paramètre (la liste s'ouvre dessus), les autres avec `?contrat=`.
+  const versContrat = (c: TypeContrat) => {
     const p = new URLSearchParams(params)
     p.delete('page')
-    if (c) p.set('contrat', c)
-    else p.delete('contrat')
+    if (c === 'Emploi') p.delete('contrat')
+    else p.set('contrat', c)
     const s = p.toString()
     return s ? `${ROUTES.emploi}?${s}` : ROUTES.emploi
   }
@@ -110,7 +110,7 @@ function ListeOffres() {
   return (
     <>
       <BandeauOffres />
-      <TypesOffres nombres={nombresContrats} actif={contrat} vers={versContrat} />
+      <TypesOffres actif={contrat} vers={versContrat} />
       <RechercheOffres key={FILTRES_OFFRES.map((f) => choix[f]).join('|')} choix={choix} champs={champs} onRechercher={rechercher} onEffacer={toutEffacer} />
       <GrilleFiche aside={<AideEmploi />}>
         <TitreOffres nombre={liste.length} />

@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { LayoutGrid } from 'lucide-react'
 import { CartesLiens, type CarteLien } from '@/modules/ecole/etablissements/components/liste/CartesLiens'
 import type { TypeContrat } from '@/shared/types'
-import { ICONE_CONTRAT } from '@/shared/utils/emploi'
+import { CONTRATS, ICONE_CONTRAT } from '@/shared/utils/emploi'
 import { num } from '@/shared/utils/format'
 
 /** La teinte de chaque type d'offre (comme les cartes des types d'école). */
@@ -32,20 +31,17 @@ export function BandeauOffres() {
 }
 
 /**
- * Les types d'offre en cartes, comme les types de la page École : « Toutes
- * les offres », puis Emplois, Stages, Contrats d’apprentissage (ceux qui ont
- * des offres), sans nombre (retiré à la demande) ; la carte choisie en bleu. Sur téléphone,
- * de petits onglets aux noms courts (« Contrats »), comme l'image.
+ * Les types d'offre en cartes, comme les types de la page École (image du
+ * client) : Emplois, Stages, Contrats d’apprentissage, sans nombre ; la liste
+ * s'ouvre sur Emplois (plus de « Toutes les offres », retiré à la demande) ;
+ * la carte choisie en bleu. Sur téléphone, de petits onglets aux noms courts
+ * (« Contrats »).
  */
-export function TypesOffres({ nombres, actif, vers }: { nombres: Partial<Record<TypeContrat, number>>; actif: TypeContrat | null; vers: (c?: TypeContrat) => string }) {
+export function TypesOffres({ actif, vers }: { actif: TypeContrat; vers: (c: TypeContrat) => string }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'liste' })
   const { t: tc } = useTranslation()
-  const types = (Object.keys(PASTILLES) as TypeContrat[]).filter((c) => nombres[c])
-  const cartes: CarteLien[] = [
-    { cle: 'toutes', libelle: t('toutes'), court: t('courts.toutes'), icone: LayoutGrid, pastille: 'bg-tone-teal-soft text-tone-teal', vers: vers(), actif: !actif },
-    ...types.map((c) => ({ cle: c, libelle: tc(`emploi.contratsPluriel.${c}`), court: t(`courts.${c}`), icone: ICONE_CONTRAT[c], pastille: PASTILLES[c], vers: vers(c), actif: actif === c })),
-  ]
-  return <CartesLiens cartes={cartes} aria={t('contratsAria')} quatre={cartes.length === 4} />
+  const cartes: CarteLien[] = CONTRATS.map((c) => ({ cle: c, libelle: tc(`emploi.contratsPluriel.${c}`), court: t(`courts.${c}`), icone: ICONE_CONTRAT[c], pastille: PASTILLES[c], vers: vers(c), actif: actif === c }))
+  return <CartesLiens cartes={cartes} aria={t('contratsAria')} trois />
 }
 
 /** « Offres en cours » et le nombre d'opportunités, au-dessus de la liste (image du client). */
