@@ -134,7 +134,7 @@ export function DetailsOffre({ offre: o }: { offre: OffreResumee }) {
   )
 }
 
-/** Le profil recherché : niveau, expérience (âge minimum pour un apprentissage), langues ; compétences ; diplômes / certifications souhaités ; permis. */
+/** Le profil recherché : niveau, expérience (âge minimum pour un apprentissage), langues ; filières ; compétences ; diplômes / certifications souhaités ; permis. */
 export function ProfilOffre({ offre: o }: { offre: OffreResumee }) {
   const { t } = useTranslation('candidat')
   const { t: tc } = useTranslation()
@@ -148,6 +148,12 @@ export function ProfilOffre({ offre: o }: { offre: OffreResumee }) {
         {estApprentissage(o) ? o.ageMin && <Fait libelle={t('offre.faits.ageMin')} valeur={t('offre.ans', { count: o.ageMin })} /> : <Fait libelle={t('offre.faits.experience')} valeur={tc(`emploi.experiences.${o.experience}`)} />}
         <Fait libelle={t('offre.faits.langues')} valeur={langues.length ? langues.join(', ') : t('offre.aucuneLangue')} />
       </div>
+      {o.filieresNoms.length > 0 && (
+        <>
+          <TitreCarte niveau={3}>{t('offre.filieres')}</TitreCarte>
+          <Etiquettes elements={o.filieresNoms} />
+        </>
+      )}
       <TitreCarte>{t('offre.competences')}</TitreCarte>
       {o.competences.length ? <Etiquettes elements={o.competences} /> : <p className="text-sm text-muted-foreground">{t('offre.aucuneCompetence')}</p>}
       {diplomes.length > 0 && (

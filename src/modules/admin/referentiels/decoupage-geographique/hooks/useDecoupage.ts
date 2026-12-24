@@ -140,7 +140,8 @@ export function useActionsLieu() {
     async ajouter(niveau: NiveauLieu, parent: Lieu, nom: string, chef: string) {
       let cle: string
       if (niveau === 'reg') {
-        const r = await data.create('regions', { id: newId(enSlug(nom) || 'region'), nom, chef, image: '' })
+        // Une région du découpage est du pays de l'admin (« Cameroun », écrit en français dans les données).
+        const r = await data.create('regions', { id: newId(enSlug(nom) || 'region'), nom, chef, image: '', pays: fr('geo.pays') })
         cle = `reg:${r.id}`
       } else if (niveau === 'dep') {
         const d = await data.create('departements', { id: newId(enSlug(nom) || 'departement'), region: parent.nom, nom, chefLieu: chef })

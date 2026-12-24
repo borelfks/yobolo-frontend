@@ -7,22 +7,28 @@
     "photo": "A job interview",
     "contratsAria": "Offer types",
     "toutes": "All offers",
+    "courts": {
+      "toutes": "All",
+      "Emploi": "Jobs",
+      "Stage": "Internships",
+      "Apprentissage": "Apprenticeships"
+    },
     "rechercheAria": "Search for an offer",
     "rechercher": "Search",
     "filtres": {
       "lieu": "Location",
-      "niveau": "Education level",
+      "filiere": "Fields of study",
       "domaine": "Field",
       "metier": "Job"
     },
     "tous": {
       "lieu": "Anywhere",
-      "niveau": "All levels",
+      "filiere": "All fields of study",
       "domaine": "All fields",
       "metier": "All jobs"
     },
     "aide": {
-      "lieu": "Region · City"
+      "lieu": "Country · Region · City"
     },
     "aideYibolo": {
       "titre": "YIBOLO help",
@@ -33,10 +39,12 @@
       "publier": "Post an offer"
     },
     "groupes": {
+      "pays": "Countries",
       "regions": "Regions"
     },
     "chercher": {
-      "lieu": "Find a region or a city",
+      "lieu": "Find a country, region or city",
+      "filiere": "Find a field of study",
       "domaine": "Find a field",
       "metier": "Find a job"
     },
@@ -137,7 +145,8 @@
     "materiel": "Equipment to bring",
     "cvFacultatif": "CV (optional)",
     "ans_one": "{{count}} year",
-    "ans_other": "{{count}} years"
+    "ans_other": "{{count}} years",
+    "filieres": "Fields of study"
   },
   "postuler": {
     "titre": "Apply",

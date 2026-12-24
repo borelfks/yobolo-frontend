@@ -478,7 +478,8 @@ export type TypeEcoleInfo = { id: TypeSlug; type: TypeEcole; count: number; fili
 export type TuileAnnuaire = { id: string; count: number }
 /** Un diplôme d'un type d'école ; `icone` et `couleur` choisies par l'admin (sinon déduites du nom, `suggestionDiplome`). */
 export type DiplomeType = { id: string; typeSlug: TypeSlug; nom: string; count: number; icone?: CleIconeFormation; couleur?: CleCouleurIcone }
-export type Region = { id: string; nom: string; chef: string; image: string }
+/** Une région, avec son pays (« Cameroun » ; la localisation des offres : Pays · Région · Ville). */
+export type Region = { id: string; nom: string; chef: string; image: string; pays: string }
 export type Ville = { id: string; nom: string; region: string; image: string }
 export type Quartier = { id: string; nom: string }
 /** Le découpage officiel du Cameroun (repris de yibolo-backend) : région → département → arrondissement. */
@@ -1287,6 +1288,8 @@ export type Offre = {
   titre: string
   /** Les domaines du poste, un ou plusieurs, choisis parmi tous les domaines d'activité de YIBOLO (table `domainesExpertise`), pas seulement ceux de l'entreprise. */
   domaines: string[]
+  /** Les filières de formation qui mènent au poste (identifiants de la nomenclature des formations, niveau « filière » ; facultatives : un poste n'en a pas toujours). */
+  filieres?: string[]
   /** Postes ouverts (places, pour un apprentissage). */
   postes: number
   contrat: TypeContrat

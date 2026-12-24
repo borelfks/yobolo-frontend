@@ -658,7 +658,7 @@ export function useOffresPubliees() {
 }
 
 /** Une offre prête à afficher : l'offre, son entreprise, les noms de ses domaines et de ceux de l'entreprise, son état du jour. */
-export type OffreResumee = Offre & { entreprise: Entreprise; domainesNoms: string[]; domainesEntreprise: string[]; etat: EtatOffre }
+export type OffreResumee = Offre & { entreprise: Entreprise; domainesNoms: string[]; domainesEntreprise: string[]; etat: EtatOffre; /** Les noms de ses filières (nomenclature). */ filieresNoms: string[]; /** Le pays de sa région (« Cameroun »). */ pays?: string }
 
 /**
  * Les noms des domaines d'activité (table `domainesExpertise`) pour une liste
@@ -685,13 +685,17 @@ export function useOffresResumees({ fermees = false, toutes = false } = {}): Off
   const offres = toutes ? toutesLesOffres : publiees
   const entreprises = useCollection('entreprises')
   const noms = useNomsDomaines()
+  const nomenclature = useCollection('nomenclatureFormations')
+  const regions = useCollection('regions')
   const [aujourdhui] = useState(() => new Date())
+  // Une filière renommée par l'admin l'est partout ; une filière retirée de la nomenclature ne s'affiche plus.
+  const filieres = (ids: string[] = []) => ids.flatMap((id) => nomenclature.find((e) => e.id === id && e.niveau === 'filiere')?.nom ?? [])
   return offres.flatMap((o) => {
     const entreprise = entreprises.find((e) => e.id === o.entrepriseId)
     if (!entreprise) return []
     const etat = etatOffre(o, aujourdhui)
     if (!fermees && etat === 'fermee') return []
-    return [{ ...o, entreprise, domainesNoms: noms(o.domaines), domainesEntreprise: noms(entreprise.domaines), etat }]
+    return [{ ...o, entreprise, domainesNoms: noms(o.domaines), domainesEntreprise: noms(entreprise.domaines), etat, filieresNoms: filieres(o.filieres), pays: regions.find((r) => r.nom === o.region)?.pays }]
   })
 }
 

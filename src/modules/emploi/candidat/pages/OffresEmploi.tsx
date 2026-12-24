@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { BriefcaseBusiness, GraduationCap, LayoutGrid, MapPin } from 'lucide-react'
+import { BriefcaseBusiness, Layers, LayoutGrid, MapPin } from 'lucide-react'
 import { useCandidaturesCompte, useOffresResumees, type OffreResumee } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import type { FiltreBarre, GroupeFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
@@ -7,7 +7,7 @@ import { PaginationListe } from '@/modules/ecole/etablissements/components/liste
 import { GrilleFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { SquelettePageListe } from '@/modules/ecole/etablissements/components/Vignette'
 import { optionsDuFiltre, passeFiltres } from '@/modules/ecole/etablissements/schoolListing'
-import { estContrat, FILTRES_OFFRES, PAR_PAGE_OFFRES, trierOffres, valeurRegion, valeursOffre, valeurVille, type FiltreOffre } from '@/modules/emploi/candidat/candidatListing'
+import { estContrat, FILTRES_OFFRES, PAR_PAGE_OFFRES, trierOffres, valeurPays, valeurRegion, valeursOffre, valeurVille, type FiltreOffre } from '@/modules/emploi/candidat/candidatListing'
 import { AideEmploi } from '@/modules/emploi/candidat/components/AideEmploi'
 import { BandeauOffres, TitreOffres, TypesOffres } from '@/modules/emploi/candidat/components/EnteteOffres'
 import { RechercheOffres, type ChoixOffres } from '@/modules/emploi/candidat/components/RechercheOffres'
@@ -17,15 +17,16 @@ import { EmptyState } from '@/shared/blocs/Etats'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import type { TypeContrat } from '@/shared/types'
-import { CONTRATS, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import { useIconeFormation } from '@/shared/hooks/useIconeFormation'
+import { CONTRATS } from '@/shared/utils/emploi'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
  * Les offres d'emploi d'une personne, organisées comme l'image du client
  * (2026-12-24) dans le style de la page École : en haut le titre et sa photo,
- * les types d'offre en cartes, la recherche (Localisation, Niveau d’études,
- * Domaine, Métier, « Rechercher ») ; puis « Offres en cours » et leur nombre,
+ * les types d'offre en cartes, la recherche (Localisation : Pays · Région ·
+ * Ville, Filières, Domaine, Métier, « Rechercher ») ; puis « Offres en cours » et leur nombre,
  * les offres en lignes (« Voir l’offre »), la pagination ; à droite
  * « Aide YIBOLO ». Tout est dans l'adresse.
  */
@@ -41,8 +42,8 @@ export function OffresEmploi() {
 
 function ListeOffres() {
   const { t } = useTranslation('candidat', { keyPrefix: 'liste' })
-  const { t: tc } = useTranslation()
   const offres = useOffresResumees()
+  const iconeFiliere = useIconeFormation()
   const [params, setParams] = useParametresRecherche()
   const choix = Object.fromEntries(FILTRES_OFFRES.map((f) => [f, params.get(f) ?? ''])) as ChoixOffres
   const contratParam = params.get('contrat')
@@ -65,32 +66,31 @@ function ListeOffres() {
   const rechercher = (c: ChoixOffres) => modifier((p) => FILTRES_OFFRES.forEach((f) => (c[f] ? p.set(f, c[f]) : p.delete(f))))
   const toutEffacer = () => modifier((p) => FILTRES_OFFRES.forEach((f) => p.delete(f)))
 
+  // Un lieu choisi s'écrit avec ce qui le contient, comme l'image (« Cameroun · Littoral · Douala »).
+  const cheminLieu = (lieu: string) => {
+    const [nature, nom] = [lieu.slice(0, 2), lieu.slice(2)]
+    const o = duContrat.find((x) => (nature === 'v:' ? x.ville : nature === 'r:' ? x.region : x.pays) === nom)
+    if (!o || nature === 'p:') return undefined
+    return [o.pays, o.region, nature === 'v:' ? o.ville : undefined].filter(Boolean).join(' · ')
+  }
   // Les champs de la recherche, pour les choix en cours : chaque option avec le nombre d'offres qui passent les autres choix.
   const champs = (c: ChoixOffres): FiltreBarre[] => {
     const options = (f: FiltreOffre) => optionsDuFiltre(duContrat, f, valeursOffre, (o) => passe(o, c, f))
     const nombres = new Map(options('lieu').map((o) => [o.valeur, o.nombre]))
+    const pays = [...new Set(duContrat.flatMap((o) => o.pays ?? []))].toSorted((a, b) => a.localeCompare(b))
     const regions = [...new Set(duContrat.map((o) => o.region))].toSorted((a, b) => a.localeCompare(b))
     const lieux: GroupeFiltre[] = [
+      { titre: t('groupes.pays'), options: pays.map((p) => ({ valeur: valeurPays(p), libelle: p, nombre: nombres.get(valeurPays(p)) })) },
       { titre: t('groupes.regions'), options: regions.map((r) => ({ valeur: valeurRegion(r), libelle: r, nombre: nombres.get(valeurRegion(r)) })) },
       ...regions.map((r) => ({
         titre: r,
         options: [...new Set(duContrat.filter((o) => o.region === r).map((o) => o.ville))].toSorted((a, b) => a.localeCompare(b)).map((v) => ({ valeur: valeurVille(v), libelle: v, nombre: nombres.get(valeurVille(v)) })),
       })),
     ]
-    // Une ville choisie s'écrit avec sa région, comme l'image (« Littoral · Douala »).
-    const ville = c.lieu.startsWith('v:') ? c.lieu.slice(2) : ''
-    const regionVille = duContrat.find((o) => o.ville === ville)?.region
     const parNombre = (f: FiltreOffre) => options(f).toSorted((a, b) => b.nombre - a.nombre || a.valeur.localeCompare(b.valeur))
     return [
-      { cle: 'lieu', icone: MapPin, libelle: t('filtres.lieu'), tous: t('tous.lieu'), aide: t('aide.lieu'), valeur: c.lieu, groupes: lieux, recherche: t('chercher.lieu'), resume: ville && regionVille ? `${regionVille} · ${ville}` : undefined },
-      {
-        cle: 'niveau',
-        icone: GraduationCap,
-        libelle: t('filtres.niveau'),
-        tous: t('tous.niveau'),
-        valeur: c.niveau,
-        groupes: [{ options: options('niveau').toSorted((a, b) => NIVEAUX_ETUDES.indexOf(a.valeur as (typeof NIVEAUX_ETUDES)[number]) - NIVEAUX_ETUDES.indexOf(b.valeur as (typeof NIVEAUX_ETUDES)[number])).map((o) => ({ ...o, libelle: tc(`emploi.niveaux.${o.valeur as (typeof NIVEAUX_ETUDES)[number]}`) })) }],
-      },
+      { cle: 'lieu', icone: MapPin, libelle: t('filtres.lieu'), tous: t('tous.lieu'), aide: t('aide.lieu'), valeur: c.lieu, groupes: lieux, recherche: t('chercher.lieu'), resume: cheminLieu(c.lieu) },
+      { cle: 'filiere', icone: Layers, libelle: t('filtres.filiere'), tous: t('tous.filiere'), valeur: c.filiere, groupes: [{ options: parNombre('filiere').map((o) => ({ ...o, libelle: o.valeur, ...iconeFiliere(o.valeur) })) }], recherche: t('chercher.filiere') },
       { cle: 'domaine', icone: LayoutGrid, libelle: t('filtres.domaine'), tous: t('tous.domaine'), valeur: c.domaine, groupes: [{ options: parNombre('domaine').map((o) => ({ ...o, libelle: o.valeur })) }], recherche: t('chercher.domaine') },
       { cle: 'metier', icone: BriefcaseBusiness, libelle: t('filtres.metier'), tous: t('tous.metier'), valeur: c.metier, groupes: [{ options: parNombre('metier').map((o) => ({ ...o, libelle: o.valeur })) }], recherche: t('chercher.metier') },
     ]
@@ -110,7 +110,7 @@ function ListeOffres() {
   return (
     <>
       <BandeauOffres />
-      <TypesOffres total={offres.length} nombres={nombresContrats} actif={contrat} vers={versContrat} />
+      <TypesOffres nombres={nombresContrats} actif={contrat} vers={versContrat} />
       <RechercheOffres key={FILTRES_OFFRES.map((f) => choix[f]).join('|')} choix={choix} champs={champs} onRechercher={rechercher} onEffacer={toutEffacer} />
       <GrilleFiche aside={<AideEmploi />}>
         <TitreOffres nombre={liste.length} />

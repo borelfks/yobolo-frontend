@@ -17,14 +17,14 @@
 | Liste | Table | Tenue par | Sert à |
 |---|---|---|---|
 | Domaines d'activité | `domainesExpertise` | admin (Référentiels) | experts, entreprises, offres, profils professionnels ; **une seule liste** (plus de « secteurs d'activité ») |
-| Nomenclature des formations | `nomenclatureFormations` | admin (Référentiels › Formations) | nom des formations (secteur › domaine › filière › spécialité › option), filières de la fiche ; **le domaine de chaque formation** (celui de sa filière : une seule liste de domaines de formation, 2026-12-21) ; **icône et couleur** d'un domaine ou d'une filière (`icone`, `couleur`), montrées sur le site |
+| Nomenclature des formations | `nomenclatureFormations` | admin (Référentiels › Formations) | nom des formations (secteur › domaine › filière › spécialité › option), filières de la fiche ; **filières d'une offre d'emploi** (2026-12-24) ; **le domaine de chaque formation** (celui de sa filière : une seule liste de domaines de formation, 2026-12-21) ; **icône et couleur** d'un domaine ou d'une filière (`icone`, `couleur`), montrées sur le site |
 | Diplômes | `diplomes` | admin | formations des écoles ; **icône et couleur** (`icone`, `couleur`), sur la page « Diplômes » des écoles |
 | Permis | `permis` | admin | auto-écoles |
 | Langues de l'Emploi | `languesEmploi` | admin (Référentiels › Emploi) | offres, profils professionnels, langues de travail d'un consultant |
 | Types d'offre (Emploi, Stage, Contrat d’apprentissage), niveaux, expériences, fonctions, tailles | fixes (`common`, clé `emploi`) | code (avec leur usage affiché dans l'admin) | offres, profils, inscription |
 | Titres de la galerie | `rubriquesGalerie` (`pour: 'auto-ecole'` pour les auto-écoles) | admin (Référentiels › Galerie) | Profil › Médias |
 | Sujets | `sujetsPublication` | admin | publications |
-| Découpage géographique | `regions`, `departements`, `arrondissements` | admin | lieu de tout compte (`ChampsLieu`) ; le quartier reste un texte libre |
+| Découpage géographique | `regions` (avec leur `pays`), `departements`, `arrondissements` | admin | lieu de tout compte (`ChampsLieu`) ; le quartier reste un texte libre ; le pays de la Localisation des offres |
 
 - Un élément **désactivé** n'est plus proposé ; il reste affiché là où il est déjà utilisé.
 - Un élément **utilisé** ne se supprime pas (« Utilisé par … »).

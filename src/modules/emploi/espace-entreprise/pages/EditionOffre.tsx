@@ -8,6 +8,7 @@ import { z } from 'zod'
 import { toast } from 'sonner'
 import { addDays } from 'date-fns'
 import { data, useCollection } from '@/data'
+import { actifsDansLOrdre, estActif } from '@/shared/utils/referentiels'
 import { useDecoupage, useDomainesActivite, useLanguesEmploi } from '@/data/hooks'
 import { CartePro, EntetePro, ListeLibre, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -85,6 +86,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
         .object({
           titre: z.string().trim().min(3, t('erreurs.titre')),
           domaines: z.array(z.string()).min(1, t('erreurs.domaine')),
+          filieres: z.array(z.string()),
           postes: z.string().refine((v) => Number.isInteger(Number(v)) && Number(v) >= 1, t('erreurs.postes')),
           contrat: z.string(),
           typeEmploi: z.string(),
@@ -122,6 +124,9 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
   const actifs = useDomainesActivite()
   const anciens = useCollection('domainesExpertise').filter((d) => modele?.domaines.includes(d.id) && !actifs.some((a) => a.id === d.id))
   const domaines = [...actifs, ...anciens]
+  // Les filières de la nomenclature de l'admin, actives et dans son ordre (et celles de l'offre désactivées depuis).
+  const nomenclature = useCollection('nomenclatureFormations')
+  const filieres = [...actifsDansLOrdre(nomenclature), ...nomenclature.filter((e) => modele?.filieres?.includes(e.id) && !estActif(e))].filter((e) => e.niveau === 'filiere')
   const { register, handleSubmit, watch, setValue, formState } = useForm({
     resolver: zodResolver(schema),
     mode: 'onTouched',
@@ -129,6 +134,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
       titre: modele?.titre ?? '',
       // Par défaut, le premier domaine de l'entreprise ; elle en choisit d'autres parmi tous ceux de YIBOLO.
       domaines: modele?.domaines ?? domainesEntreprise.slice(0, 1),
+      filieres: modele?.filieres ?? [],
       postes: String(modele?.postes ?? 1),
       contrat: modele?.contrat ?? 'Emploi',
       // Un emploi est en CDI par défaut (image du client).
@@ -183,6 +189,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
       entrepriseId,
       titre: v.titre.trim(),
       domaines: v.domaines,
+      filieres: v.filieres.length ? v.filieres : undefined,
       postes: Number(v.postes),
       contrat: v.contrat as TypeContrat,
       typeEmploi: v.contrat === 'Emploi' ? (v.typeEmploi as TypeEmploi) : undefined,
@@ -269,6 +276,10 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
           </div>
           <Champ id="o-domaines" label={t('domaine')} requis aide={e.domaines ? undefined : t('domaineAide')} erreur={e.domaines?.message} className="lg:max-w-[50%]">
             <ListeMultiple id="o-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+          </Champ>
+          {/* Les filières de formation qui mènent au poste (le filtre « Filières » des offres) ; facultatives. */}
+          <Champ id="o-filieres" label={t('filieres')} facultatif aide={t('filieresAide')} className="lg:max-w-[50%]">
+            <ListeMultiple id="o-filieres" valeurs={watch('filieres')} onChange={(v) => setValue('filieres', v)} placeholder={t('choisirFilieres')} options={filieres.map((f) => ({ value: f.id, label: f.nom }))} />
           </Champ>
           {/* Un emploi : son contrat (« Type de contrat / d’emploi », CDI par défaut) ; un CDD a sa durée. */}
           {contrat === 'Emploi' && (

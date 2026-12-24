@@ -11,7 +11,7 @@ export type ChoixOffres = Record<FiltreOffre, string>
 
 /**
  * La recherche des offres, comme l'image du client (2026-12-24) mais dans le
- * style de la page École : Localisation (région ou ville), Niveau d’études,
+ * style de la page École : Localisation (pays, région ou ville), Filières,
  * Domaine, Métier, puis « Rechercher », sur une ligne (deux par ligne sur
  * téléphone). Les choix s'appliquent à « Rechercher » ; « Tout effacer »
  * quand une recherche est faite. `champs` donne les champs pour les choix en

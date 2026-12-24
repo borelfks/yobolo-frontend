@@ -7,22 +7,28 @@
     "photo": "Un entretien de recrutement",
     "contratsAria": "Types d’offre",
     "toutes": "Toutes les offres",
+    "courts": {
+      "toutes": "Toutes",
+      "Emploi": "Emplois",
+      "Stage": "Stages",
+      "Apprentissage": "Contrats"
+    },
     "rechercheAria": "Rechercher une offre",
     "rechercher": "Rechercher",
     "filtres": {
       "lieu": "Localisation",
-      "niveau": "Niveau d’études",
+      "filiere": "Filières",
       "domaine": "Domaine",
       "metier": "Métier"
     },
     "tous": {
       "lieu": "Partout",
-      "niveau": "Tous les niveaux",
+      "filiere": "Toutes les filières",
       "domaine": "Tous les domaines",
       "metier": "Tous les métiers"
     },
     "aide": {
-      "lieu": "Région · Ville"
+      "lieu": "Pays · Région · Ville"
     },
     "aideYibolo": {
       "titre": "Aide YIBOLO",
@@ -33,10 +39,12 @@
       "publier": "Publier une offre"
     },
     "groupes": {
+      "pays": "Pays",
       "regions": "Régions"
     },
     "chercher": {
-      "lieu": "Chercher une région ou une ville",
+      "lieu": "Chercher un pays, une région ou une ville",
+      "filiere": "Chercher une filière",
       "domaine": "Chercher un domaine",
       "metier": "Chercher un métier"
     },
@@ -137,7 +145,8 @@
     "materiel": "Matériel à apporter",
     "cvFacultatif": "CV (facultatif)",
     "ans_one": "{{count}} an",
-    "ans_other": "{{count}} ans"
+    "ans_other": "{{count}} ans",
+    "filieres": "Filières"
   },
   "postuler": {
     "titre": "Postuler",
