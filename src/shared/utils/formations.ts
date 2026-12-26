@@ -47,14 +47,10 @@ export const MOYENS_MOBILE: readonly MoyenPaiement[] = ['mtn', 'orange']
 
 /** Le compte a-t-il accès à cette inscription : il l'a payée, ou il y participe ? */
 export const participeA = (i: Pick<InscriptionFormation, 'compteId' | 'participants'>, compteId?: string) => !!compteId && (i.compteId === compteId || (i.participants ?? []).some((p) => p.compteId === compteId))
-/**
- * Les comptes au nom desquels on suit des formations : le compte, et pour un
- * espace consultant la personne qui le possède (inscrite par elle-même ou
- * par un autre, c'est elle qui participe).
- */
-export const comptesQuiSuivent = (c: Pick<Compte, 'id' | 'role' | 'proprietaireId'>) => (c.role === 'consultant' && c.proprietaireId ? [c.id, c.proprietaireId] : [c.id])
-/** Le compte suit-il cette inscription (il l'a payée, ou il y participe, lui ou la personne de son espace) ? */
-export const suit = (i: Pick<InscriptionFormation, 'compteId' | 'participants'>, c?: Pick<Compte, 'id' | 'role' | 'proprietaireId'>) => !!c && comptesQuiSuivent(c).some((id) => participeA(i, id))
+/** Les comptes au nom desquels on suit des formations : le compte lui-même (un consultant est une personne, il participe en son nom). */
+export const comptesQuiSuivent = (c: Pick<Compte, 'id'>) => [c.id]
+/** Le compte suit-il cette inscription (il l'a payée, ou il y participe) ? */
+export const suit = (i: Pick<InscriptionFormation, 'compteId' | 'participants'>, c?: Pick<Compte, 'id'>) => !!c && comptesQuiSuivent(c).some((id) => participeA(i, id))
 /** Est-il déjà inscrit à la session (comme participant) ? */
 export const dejaInscrit = (s: Pick<SessionFormation, 'id'>, inscriptions: InscriptionFormation[], compteId: string) => inscritsDe(s, inscriptions).some((i) => (i.participants ?? []).some((p) => p.compteId === compteId))
 

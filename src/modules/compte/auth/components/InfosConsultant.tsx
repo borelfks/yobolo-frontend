@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useDomainesActivite, useLanguesEmploi } from '@/data/hooks'
 import { NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscription'
+import { NouveauMotDePasse } from '@/modules/compte/auth/components/NouveauMotDePasse'
 import { CaseACocher, Champ, ChampTelephone, ChampTexte, ListeDeroulante, ListeMultiple } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
@@ -20,7 +21,7 @@ const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 export type PartieConsultant = 'infos' | 'activite'
 /** Longueur maximale de « À propos de moi ». */
 const APROPOS_MAX = 600
-const CHAMPS_INFOS = ['prenom', 'nom', 'civilite', 'nationalite', ...LIEU, 'adresse', 'telephone', 'whatsapp', 'email'] as const
+const CHAMPS_INFOS = ['prenom', 'nom', 'civilite', 'nationalite', ...LIEU, 'adresse', 'telephone', 'whatsapp', 'email', 'motDePasse', 'confirmation'] as const
 
 /** Ce que l'étape « Infos » d'un consultant transmet à l'inscription. */
 export type InfosConsultantSaisies = {
@@ -39,27 +40,33 @@ export type InfosConsultantSaisies = {
   whatsapp: boolean
   email: string
   adresse: string
+  motDePasse: string
 } & Lieu
 
 /**
- * Les étapes « Infos » et « Activité » de « Devenir consultant » : un
- * consultant est une personne (décision du 2026-12-07), déjà inscrite sur
- * YIBOLO (décision du 2026-12-14) ; un seul formulaire, gardé d'une étape à l'autre.
- * Infos : nom, civilité, nationalité, lieu, téléphone et e-mail, repris de son compte ;
+ * Les étapes « Infos » et « Activité » de l'inscription d'un consultant : un
+ * consultant est une personne (décision du 2026-12-07) ; un seul formulaire,
+ * gardé d'une étape à l'autre.
+ * Infos : nom, civilité, nationalité, lieu, téléphone et e-mail, mot de passe ;
  * Activité : titre, domaines, expérience, ce qu'il propose, mode d'intervention, langues de
- * travail, « À propos de moi » (son profil dans les images du client), puis les justificatifs.
+ * travail, « À propos de moi » (son profil dans les images du client), puis le code et les justificatifs.
  */
 export function InfosConsultant({
   partie,
   onPartie,
-  personne,
+  reprise,
+  envoi,
+  dejaPris,
   onValider,
 }: {
   partie: PartieConsultant
-  /** Aller à l'étape d'avant (jusqu'au choix de l'espace) ou à la suivante. */
-  onPartie: (etape: PartieConsultant | 'genre') => void
-  /** La personne connectée : ses informations remplissent « Infos ». */
-  personne: Compte | null
+  /** Aller à l'étape d'avant (jusqu'au choix du profil) ou à la suivante. */
+  onPartie: (etape: PartieConsultant | 'profil') => void
+  /** Le compte déjà enregistré (retour à cette étape) : il remplit le formulaire. */
+  reprise: Compte | null
+  envoi: boolean
+  /** Le numéro ou l'e-mail déjà utilisé par un autre compte. */
+  dejaPris: (v: { telephone: string; email: string }) => { telephone?: string; email?: string }
   onValider: (v: InfosConsultantSaisies) => void
 }) {
   const { t } = useTranslation('auth', { keyPrefix: 'inscription' })
@@ -89,11 +96,13 @@ export function InfosConsultant({
           arrondissement: z.string().min(1, tc('geographie.erreurs.arrondissement')),
           quartier: z.string().trim().min(1, tc('geographie.erreurs.quartier')),
           adresse: z.string().trim(),
-        }),
+          motDePasse: z.string().min(8, t('errors.passwordLength')),
+          confirmation: z.string(),
+        })
+        .refine((v) => v.motDePasse === v.confirmation, { path: ['confirmation'], message: t('errors.passwordMatch') }),
     [t, tc],
   )
-  const reprise = personne
-  const { register, watch, setValue, handleSubmit, trigger, formState } = useForm({
+  const { register, watch, setValue, getValues, setError, handleSubmit, trigger, formState } = useForm({
     resolver: zodResolver(schema),
     mode: 'onTouched',
     defaultValues: {
@@ -117,6 +126,8 @@ export function InfosConsultant({
       arrondissement: reprise?.arrondissement ?? '',
       quartier: reprise?.quartier ?? '',
       adresse: reprise?.adresse ?? '',
+      motDePasse: '',
+      confirmation: '',
     },
   })
   const e = formState.errors
@@ -131,8 +142,15 @@ export function InfosConsultant({
   const modes = watch('modes')
   const apropos = watch('apropos')
 
+  // « Infos » : ses champs sont vérifiés (avec la confirmation du mot de passe et les identifiants déjà pris) avant « Activité ».
   const suivante = async () => {
-    if (await trigger([...CHAMPS_INFOS])) onPartie('activite')
+    if (!(await trigger([...CHAMPS_INFOS]))) return
+    const v = getValues()
+    if (v.motDePasse !== v.confirmation) return setError('confirmation', { message: t('errors.passwordMatch') })
+    const pris = dejaPris(v)
+    if (pris.telephone) return setError('telephone', { message: pris.telephone })
+    if (pris.email) return setError('email', { message: pris.email })
+    onPartie('activite')
   }
 
   return (
@@ -145,7 +163,7 @@ export function InfosConsultant({
           void suivante()
           return
         }
-        void handleSubmit(onValider)(ev)
+        void handleSubmit(({ confirmation: _c, ...v }) => onValider(v))(ev)
       }}
     >
       {partie === 'infos' && (
@@ -209,6 +227,7 @@ export function InfosConsultant({
               <ChampTexte id="insc-email" type="email" autoComplete="email" placeholder={t('consultant.emailExemple')} aria-invalid={!!e.email || undefined} {...register('email')} />
             </Champ>
           </div>
+          <NouveauMotDePasse id="insc-consultant" motDePasse={register('motDePasse')} confirmation={register('confirmation')} valeur={watch('motDePasse')} erreurs={{ motDePasse: e.motDePasse?.message, confirmation: e.confirmation?.message }} />
         </>
       )}
       {partie === 'activite' && (
@@ -311,7 +330,7 @@ export function InfosConsultant({
           </Champ>
         </>
       )}
-      <NavigationEtapes onRetour={() => onPartie(partie === 'infos' ? 'genre' : 'infos')} suivant={t('continue')} />
+      <NavigationEtapes onRetour={() => onPartie(partie === 'infos' ? 'profil' : 'infos')} suivant={partie === 'infos' ? t('continue') : t('recevoirCode')} envoi={envoi} />
     </form>
   )
 }

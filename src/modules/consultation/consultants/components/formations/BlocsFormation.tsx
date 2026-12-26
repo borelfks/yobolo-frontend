@@ -105,8 +105,8 @@ export function FenetreInscription({ s, service, ouverte, onFermer, onInscrit }:
   const inscriptions = useCollection('inscriptionsFormation')
   const comptes = useCollection('comptes')
   const restantes = placesRestantes(s, inscriptions)
-  // Une personne vient elle-même (elle peut se retirer de la liste pour n'inscrire que d'autres personnes) ; depuis un espace consultant, la personne qui le possède.
-  const moiParticipant = account?.role === 'utilisateur' ? account.id : account?.role === 'consultant' ? account.proprietaireId : undefined
+  // Une personne ou un consultant vient lui-même (il peut se retirer de la liste pour n'inscrire que d'autres personnes).
+  const moiParticipant = account?.role === 'utilisateur' || account?.role === 'consultant' ? account.id : undefined
   const [participants, setParticipants] = useState<ParticipantFormation[]>(() => (account && moiParticipant && !dejaInscrit(s, inscriptions, moiParticipant) ? [{ compteId: moiParticipant, nom: account.name }] : []))
   const [numero, setNumero] = useState('')
   const [erreur, setErreur] = useState('')

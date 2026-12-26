@@ -7,12 +7,12 @@ Commencé le 2026-12-07, **lot par lot**, à partir des images du client (`Pictu
 - Compte de rôle `consultant` (`consultantId`) et fiche dans `experts` (la même table que les experts de l'accueil) ; statut « En attente » / « Validé » / « Refusé » (`statutConsultant`, `consultantVisible`, `shared/utils/consultation.ts`). Les experts de départ sans statut sont validés.
 - Comptes de départ : `alain.tchana@exemple.cm` (Alain Tchana, vérifié), `h.ndjock@exemple.cm` (Hélène Ndjock, en attente), mot de passe `yibolo2026`.
 
-## Devenir consultant (depuis son compte, décision du 2026-12-14 ; avant : inscription en 5 étapes)
-La personne, déjà inscrite, ouvre « Créer un espace » › **Devenir consultant** : Espace → **Infos** → **Activité** → **Justificatifs** ; pas de mot de passe ni de code. Son espace consultant est un compte rattaché à elle (`proprietaireId`) ; un seul par personne (voir [comptes-et-acces.md](comptes-et-acces.md)).
+## L'inscription d'un consultant (profil « Consultant », de nouveau depuis le 2026-12-26)
+Il choisit « Consultant » à l'inscription : Profil → **Infos** (avec son mot de passe) → **Activité** → **Code** → **Justificatifs**. Son compte se connecte avec ses propres identifiants (un compte, un type : voir [comptes-et-acces.md](comptes-et-acces.md)). Du 2026-12-14 au 2026-12-26, on devenait consultant depuis son compte de personne (« Créer un espace »).
 
 | Étape | Ce qu'on saisit |
 |---|---|
-| Infos | prénom, nom, civilité, nationalité (comme une personne), « Où êtes-vous situé ? » (région → quartier), adresse, téléphone (et WhatsApp), e-mail ; repris de son compte |
+| Infos | prénom, nom, civilité, nationalité (comme une personne), « Où êtes-vous situé ? » (région → quartier), adresse, téléphone (et WhatsApp), e-mail, mot de passe et sa confirmation |
 | Activité | titre professionnel (« Il s'affiche sous votre nom »), domaines d'expertise (plusieurs, `domainesExpertise`), années d'expérience, **ce qu’il propose** (Consultations : conseil, audit, accompagnement ; Formations : séminaires, conférences, ateliers ; au moins un), **mode d’intervention** (En ligne, En présentiel dans ses locaux, Sur site chez le client ; au moins un ; demande du 2026-12-10), langues de travail (`languesEmploi`), « À propos de moi » (facultatif, 600 caractères) |
 | Justificatifs | pièce d'identité (carte nationale d'identité, passeport ou carte de séjour ; numéro ; fin de validité, refusée si passée ; document), CV, au moins un diplôme / certification avec son document, attestation de travail (facultative, « Expérience confirmée »), NIU et son certificat, déclaration sur l'honneur |
 
@@ -21,7 +21,7 @@ Code : `InfosConsultant` (Infos et Activité, un seul formulaire gardé d'une é
 ## Vérification par YIBOLO
 - Le consultant arrive « En attente » : dans « À traiter » de la Vue d'ensemble et sur le compteur « Utilisateurs ». Fiche de l'admin : Informations (tout ce qu'il a saisi), **Documents** (Valider, ou Refuser avec un motif), Publications, **Candidatures**, Historique.
 - Validé : il est prévenu (notification), il entre dans « Experts » sur l'accueil (son titre sous son nom), ses candidatures portent « Profil vérifié ».
-- Suspendu : son espace consultant reste grisé dans « Mes espaces » (« Suspendu par YIBOLO »), on n'y entre plus (la personne garde son espace personnel) ; il disparaît de « Experts » avec ses publications (`useExperts`).
+- Suspendu : il ne se connecte plus ; il disparaît de « Experts » avec ses publications (`useExperts`).
 
 ## Sur le site (2026-12-08)
 | Où | Ce qu'il fait |

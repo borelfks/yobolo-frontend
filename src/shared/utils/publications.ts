@@ -48,12 +48,8 @@ export function contient(publication: Pick<Publication, 'titre' | 'texte'>, rech
   return simplifier(`${texteDe(publication)} ${nomAuteur}`).includes(simplifier(recherche))
 }
 
-/**
- * Le compte de la personne qui a écrit une publication : celle qui possède
- * l'espace consultant (ses publications sont dans son « Mes publications »).
- */
+/** Le compte qui a écrit une publication : le compte du consultant auteur. */
 export function compteAuteur(p: Pick<Publication, 'auteurType' | 'auteurId'>, comptes: Compte[]) {
   if (p.auteurType === 'compte') return p.auteurId
-  const espace = comptes.find((c) => c.consultantId === p.auteurId)
-  return espace?.proprietaireId ?? espace?.id
+  return comptes.find((c) => c.consultantId === p.auteurId)?.id
 }

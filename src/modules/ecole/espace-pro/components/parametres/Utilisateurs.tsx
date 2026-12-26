@@ -27,7 +27,7 @@ const MOI = 'moi'
 
 /**
  * 7.5 Utilisateurs : chiffres, recherche, filtres, « + Inviter un utilisateur », la liste et ses actions.
- * En tête, la personne qui a créé l'espace (l'administrateur) ; puis les personnes invitées. « Vous » : la personne connectée.
+ * En tête, le compte de l'espace lui-même (l'administrateur) ; puis les personnes invitées. « Vous » : le compte connecté.
  */
 export function Utilisateurs() {
   const { t } = useTranslation('pro', { keyPrefix: 'parametres.utilisateurs' })
@@ -38,7 +38,7 @@ export function Utilisateurs() {
   const { account, personne } = useSession()
   const roles = useRoles(organisation.genre)
   const comptes = useComptes()
-  const proprietaire = comptes.find((c) => c.id === account?.proprietaireId)
+  const proprietaire = comptes.find((c) => c.id === account?.id)
   const invites = useUtilisateurs(organisation.id).map((u) => (u.compteId && u.compteId === personne?.id ? { ...u, vous: true } : u))
   const derniere = useActiviteSecurite(proprietaire?.id).find((a) => a.evenement === 'connexion' && a.ok)
   const [q, setQ] = useState('')
@@ -50,7 +50,7 @@ export function Utilisateurs() {
     const cle = cleRole(r)
     return cle ? tp(`roles.${cle}.nom`) : r
   }
-  // La personne qui a créé l'espace en est l'administrateur ; puis les personnes invitées.
+  // Le compte de l'espace en est l'administrateur ; puis les personnes invitées.
   const moi: UtilisateurPro | null = proprietaire
     ? { id: MOI, etablissementId: organisation.id, nom: proprietaire.name, role: 'Administrateur', telephone: proprietaire.telephone, email: proprietaire.identifiant.includes('@') ? proprietaire.identifiant : '', statut: 'Actif', connexion: derniere ? formaterDate(derniere.le, 'dateHeure') : '—', avatar: proprietaire.avatar, vous: proprietaire.id === personne?.id }
     : null

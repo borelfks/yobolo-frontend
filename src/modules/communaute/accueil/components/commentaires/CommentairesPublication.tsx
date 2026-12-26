@@ -39,7 +39,7 @@ export function CommentairesPublication({ publicationId }: { publicationId: stri
       // L'auteur de la publication est prévenu (pas quand il commente lui-même).
       const p = (await data.list('publications')).find((x) => x.id === publicationId)
       const auteur = p && compteAuteur(p, await data.list('comptes'))
-      if (p && auteur && auteur !== account.id && auteur !== account.proprietaireId) {
+      if (p && auteur && auteur !== account.id) {
         const fr = i18next.getFixedT('fr', 'common', 'notifications.commentaire')
         await notifier(auteur, { type: 'message', titre: fr('titre'), texte: fr('texte', { nom: account.name, titre: titreDe(p) }), vers: `${ROUTES.publication(publicationId)}#commentaires` })
       }

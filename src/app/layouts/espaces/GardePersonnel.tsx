@@ -10,12 +10,13 @@ import { useBasculeEspace } from './useEspaces'
  * Une page de l'espace personnel (le fil, École, Consultation, Emploi, les
  * favoris…) : un espace de travail n'y entre pas (décision du 2026-12-14),
  * sauf ceux qu'elle accepte (`espaces` : l'aperçu de sa fiche pour une école,
- * la Consultation pour un client…). Comme entre deux espaces : après un clic
- * ou une adresse tapée, « Passer à <la personne> ? » ; après un retour
- * arrière, un rechargement ou une redirection, le tableau de bord de l'espace.
+ * la Consultation pour un client…). Un compte école, entreprise ou consultant
+ * va à son tableau de bord. Une personne entrée dans un espace où elle est
+ * invitée : après un clic ou une adresse tapée, « Passer à <la personne> ? » ;
+ * après un retour arrière, un rechargement ou une redirection, le tableau de bord de l'espace.
  */
 export function GardePersonnel({ espaces, children }: { espaces: readonly GenreEspace[]; children: ReactNode }) {
-  const { account, pret, compteId } = useSession()
+  const { account, personne, pret, compteId } = useSession()
   const { pathname, searchStr } = useLocation()
   const navigate = useNavigate()
   const router = useRouter()
@@ -37,10 +38,11 @@ export function GardePersonnel({ espaces, children }: { espaces: readonly GenreE
     const versActif = () => void navigate({ href: accueilEspace(account), replace: true })
     const initial = derniereAction() === null
     const sansClic = initial ? chargementSansClic() : derniereAction() !== 'PUSH'
-    if (sansClic) return versActif()
+    // Un compte école, entreprise ou consultant n'a pas d'espace personnel où passer.
+    if (sansClic || !personne || estEspace(personne)) return versActif()
     demandee.current = adresse
     demanderBascule({ cible: null, vers: adresse, onAnnuler: initial ? versActif : () => router.history.back() })
-  }, [permis, account, attente, ici, enCours, adresse, navigate, router, demanderBascule])
+  }, [permis, account, personne, attente, ici, enCours, adresse, navigate, router, demanderBascule])
 
   return permis ? children : <PageSpinner />
 }

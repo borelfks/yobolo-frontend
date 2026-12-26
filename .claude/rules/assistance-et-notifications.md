@@ -31,7 +31,7 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 | Entreprise | Paramètres › Notifications de son espace (`/notifications` y mène) | idem |
 | Admin | sa cloche dans l'admin (signalements à traiter) | — |
 
-Chaque espace (école, entreprise, consultant) est un compte : ses notifications portent son identifiant ; « Mes espaces » montre les non lues des autres espaces.
+Chaque espace (école, entreprise, consultant) est un compte : ses notifications portent son identifiant ; « Mes espaces » d'une personne invitée montre les non lues de ces espaces.
 
 ### Comment elles se lisent
 - Un **clic** la marque lue et ouvre ce dont elle parle (`vers`) ; « Tout marquer comme lu » ; Toutes / Non lues ; « Nouvelles » puis « Plus tôt ». Pas de bouton par notification.
@@ -61,7 +61,7 @@ Chaque espace (école, entreprise, consultant) est un compte : ses notifications
 | Session de formation annulée par le consultant (avec le motif ; place remboursée) | chaque inscrit | « Mes formations » |
 | Nouvelle session d'une formation gardée en favori | les personnes qui l'ont en favori | la page de la formation |
 | **Contenu masqué par YIBOLO** (publication, avis, commentaire, formation, actualité, document, photo, offre, service), avec le motif ou le message réécrit dans « Masquer le contenu » | son auteur | ce contenu dans son espace |
-| **Espace suspendu par YIBOLO, puis rouvert** (école, entreprise, consultant) | la personne qui le possède | ses notifications |
+| **Compte suspendu par YIBOLO, puis rouvert** (école, entreprise, consultant) | le compte lui-même (il la lit à sa réouverture) | ses notifications |
 
 - **Pas** de notification pour ce qu'on vient de faire soi-même (candidature envoyée, formation publiée), ni pour des fonctions masquées (préinscription, session de permis).
 - Écrire une notification : `notifier` (un compte), `notifierEcole`, `notifierEntreprise`, `notifierConsultant`, `notifierLesFavoris` (`src/shared/utils/notifications.ts`) ; la date est mise par la fonction.

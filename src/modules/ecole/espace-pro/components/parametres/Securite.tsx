@@ -23,8 +23,8 @@ const DATE_HEURE = 'dateHeure' as const
 
 /**
  * 7.2 Sécurité : changer le mot de passe (vérifié), double authentification, session actuelle, activité récente.
- * Le mot de passe et l'activité sont ceux de la personne connectée (on entre dans un espace par son compte) ;
- * la double authentification est un réglage de l'espace.
+ * Le mot de passe et l'activité sont ceux du compte connecté (le compte de l'école, ou la personne
+ * invitée qui y est entrée) ; la double authentification est un réglage de l'espace.
  */
 export function Securite() {
   const { t } = useTranslation('pro', { keyPrefix: 'parametres.securite' })

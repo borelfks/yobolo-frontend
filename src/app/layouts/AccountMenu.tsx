@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Bell, ChevronDown, CircleHelp, LogOut, SlidersVertical, type LucideIcon } from 'lucide-react'
@@ -11,7 +10,7 @@ import { LienActif } from '@/shared/ui/LienActif'
 import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
 import { TuileEspace } from './espaces/BasculeEspace'
-import { CreationEspace, ListeMesEspaces } from './espaces/MesEspaces'
+import { ListeMesEspaces } from './espaces/MesEspaces'
 import { useMesEspaces, useNonLuesDe, useResumeEspace } from './espaces/useEspaces'
 
 /**
@@ -94,9 +93,8 @@ export function MenuCompte() {
   const { t } = useTranslation('layout')
   const { signOut } = useSession()
   const navigate = useNavigate()
-  const [creation, setCreation] = useState(false)
   // « Mes espaces » (une personne seulement ; l'équipe YIBOLO n'en a pas) ; pastille : des non lues dans un autre espace.
-  const { mesEspaces, libres, ailleurs } = useMesEspaces()
+  const { mesEspaces, ailleurs } = useMesEspaces()
   const r = useResumeCompte()
   if (!r) return null
   // Peu d'options (« il y a trop d'options », décision du 2026-12-15), comme Facebook : le reste est dans « Mon compte »
@@ -157,10 +155,10 @@ export function MenuCompte() {
             </div>
           )}
           <DropdownMenuSeparator className="mx-1 my-1.5" />
-          {(mesEspaces.length > 1 || libres.length > 0) && (
+          {mesEspaces.length > 1 && (
             <>
-              {/* Mes espaces : les autres espaces (l'actif est en tête) ; on passe de l'un à l'autre (comme yibolo-client, décision du 2026-12-14). */}
-              <ListeMesEspaces onCreer={() => setCreation(true)} />
+              {/* Mes espaces : ceux où la personne est invitée (l'actif est en tête) ; on passe de l'un à l'autre. */}
+              <ListeMesEspaces />
               <DropdownMenuSeparator className="mx-1 my-1.5" />
             </>
           )}
@@ -193,7 +191,6 @@ export function MenuCompte() {
           </div>
         </DropdownMenuContent>
       </DropdownMenu>
-      <CreationEspace ouverte={creation} onFermer={() => setCreation(false)} />
     </>
   )
 }

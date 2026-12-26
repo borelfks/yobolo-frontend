@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Ban, Plus } from 'lucide-react'
-import { FenetreCreerEspace } from '@/modules/compte/auth/components/FenetreCreerEspace'
-import { BASCULE_ESPACES_ACTIVE, CREATION_ESPACES_ACTIVE } from '@/modules/compte/auth/espaces'
+import { Ban } from 'lucide-react'
+import { BASCULE_ESPACES_ACTIVE } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from '@/shared/shadcn/dropdown-menu'
 import { cn } from '@/shared/utils/cn'
@@ -12,18 +11,17 @@ import { useBasculeEspace, useMesEspaces, useNonLuesDe, useResumeEspace } from '
 const ENTREE = 'min-h-11 gap-3 rounded-md px-3 text-sm font-semibold text-foreground focus:bg-background sm:min-h-9 sm:py-1.5 [&_svg]:size-5'
 
 /**
- * Les lignes de « Mes espaces », dans un menu déroulant : la personne et ses
- * espaces (coche sur l'actif, non lues des autres, suspendu grisé), puis
- * « Créer un espace » s'il reste un type à créer. Un clic demande
- * confirmation (« Passer à … ? »), comme yibolo-client.
+ * Les lignes de « Mes espaces », dans un menu déroulant : la personne et les
+ * espaces où elle est invitée (non lues des autres, suspendu grisé). Un clic
+ * demande confirmation (« Passer à … ? »), comme yibolo-client.
  */
-export function ListeMesEspaces({ onCreer }: { onCreer: () => void }) {
+export function ListeMesEspaces() {
   const { t } = useTranslation('layout')
   const { personne, suspendus, account } = useSession()
   const { demanderBascule } = useBasculeEspace()
   const resumer = useResumeEspace()
   const nonLues = useNonLuesDe()
-  const { mesEspaces, libres } = useMesEspaces()
+  const { mesEspaces } = useMesEspaces()
   return (
     <>
       {mesEspaces.length > 0 && (
@@ -69,22 +67,6 @@ export function ListeMesEspaces({ onCreer }: { onCreer: () => void }) {
           })}
         </DropdownMenuGroup>
       )}
-      {libres.length > 0 && (
-        // Grisé et non cliquable pour le moment (`CREATION_ESPACES_ACTIVE`).
-        <DropdownMenuItem className={ENTREE} disabled={!CREATION_ESPACES_ACTIVE} onSelect={onCreer}>
-          <Plus className="text-muted-foreground" aria-hidden />
-          <span className="flex flex-1 flex-col leading-tight">
-            {t('espaces.creer')}
-            <span className="text-xs font-medium text-muted-foreground">{libres.map((g) => t(`espaces.genres.${g}`)).join(' · ')}</span>
-          </span>
-        </DropdownMenuItem>
-      )}
     </>
   )
-}
-
-/** La fenêtre « Créer un espace », avec les types que la personne peut encore créer. */
-export function CreationEspace({ ouverte, onFermer }: { ouverte: boolean; onFermer: () => void }) {
-  const { libres } = useMesEspaces()
-  return libres.length > 0 ? <FenetreCreerEspace ouverte={ouverte} onFermer={onFermer} genres={libres} /> : null
 }

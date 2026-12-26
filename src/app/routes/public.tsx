@@ -9,7 +9,6 @@ import {
   Aide,
   Conditions,
   Consultants,
-  CreerEspace,
   FicheConsultant,
   Demander,
   Comparer,
@@ -82,7 +81,6 @@ export const routesPubliques = cadre.addChildren([
   // Les notifications : la page mène une école et une entreprise à celles de leur espace ; le consultant lit les siennes ici.
   page(P.notifications, MesNotifications, TOUS),
   page(P.profil, MonProfil),
-  page(P.creerEspace, CreerEspace, TOUS),
   page(P.parametres, MesParametres),
   // L'aperçu de sa page publique (« Voir ma page publique ») : sa fiche, ses formations, ses permis.
   page(P.training, FormationDetail, ['ecole']),

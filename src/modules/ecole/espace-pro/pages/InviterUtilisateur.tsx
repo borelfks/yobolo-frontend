@@ -83,7 +83,7 @@ function FormulaireInvitation() {
     )
     if (!personne) return setError('telephone', { message: t('erreurs.pasInscrit') })
     const espace = comptes.find((c) => c.id === organisation.compteId)
-    if (personne.id === espace?.proprietaireId || invites.some((u) => u.compteId === personne.id)) return setError('telephone', { message: t('erreurs.dejaMembre', { nom: personne.name }) })
+    if (invites.some((u) => u.compteId === personne.id)) return setError('telephone', { message: t('erreurs.dejaMembre', { nom: personne.name }) })
     // Invitation pas encore acceptée : « En attente », pas encore de connexion.
     await data.create('utilisateurs', { etablissementId: organisation.id, compteId: personne.id, nom: v.nom.trim(), role, telephone: numeroPropre(v.telephone), email: v.email.trim(), statut: 'En attente', connexion: '—', avatar: '' }, 'utilisateur')
     const fr = i18next.getFixedT('fr', 'pro', 'inviter.notification')

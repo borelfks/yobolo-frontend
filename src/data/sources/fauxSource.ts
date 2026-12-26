@@ -24,7 +24,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  * du 2026-12-24). Une donnée de départ qu'ils avaient modifiée ou supprimée
  * revient telle qu'elle est dans les fichiers.
  */
-export const VERSION_DONNEES = '147'
+export const VERSION_DONNEES = '148'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 
@@ -58,6 +58,24 @@ function adapter(c: CollectionName, ligne: { id: string }): { id: string } {
   return ligne
 }
 
+/**
+ * Un compte, un type (2026-12-26) : un espace créé par un testeur depuis
+ * « Créer un espace » (`proprietaireId`, sans mot de passe) devient un compte
+ * qui se connecte seul, avec le mot de passe de la personne qui l'avait créé ;
+ * la personne ne le garde plus comme espace actif.
+ */
+function comptesSepares(comptes: Collections['comptes'][]): Collections['comptes'][] {
+  const possedes = new Set<string>()
+  const separes = comptes.map((c) => {
+    const { proprietaireId, ...reste } = c as Collections['comptes'] & { proprietaireId?: string }
+    if (!proprietaireId) return c
+    possedes.add(c.id)
+    const proprietaire = comptes.find((p) => p.id === proprietaireId)
+    return { ...reste, motDePasse: reste.motDePasse ?? proprietaire?.motDePasse, telephoneVerifie: true }
+  })
+  return separes.map((c) => (c.espaceActif && possedes.has(c.espaceActif) ? { ...c, espaceActif: '' } : c))
+}
+
 function avecLesAjouts(nouvelles: Tables, ancienne: Copie, departAncien: Depart): Tables {
   const fusion: Record<string, unknown[]> = { ...(nouvelles as Record<string, unknown[]>) }
   for (const c of COLLECTIONS) {
@@ -66,6 +84,7 @@ function avecLesAjouts(nouvelles: Tables, ancienne: Copie, departAncien: Depart)
     const ajouts = ((ancienne.tables[c] ?? []) as { id: string }[]).filter((l) => !deDepart.has(l.id) && !dejaLa.has(l.id)).map((l) => adapter(c, l))
     if (ajouts.length) fusion[c] = [...ajouts, ...(nouvelles[c] ?? [])]
   }
+  if (fusion.comptes) fusion.comptes = comptesSepares(fusion.comptes as Collections['comptes'][])
   return fusion as Tables
 }
 

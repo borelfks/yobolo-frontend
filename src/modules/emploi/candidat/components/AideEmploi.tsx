@@ -26,7 +26,7 @@ function LienAction({ to, className, children }: { to: string; className: string
  * 2026-12-24) : le profil professionnel, que YIBOLO compare à chaque offre
  * (« Votre profil et cette offre » de la fiche), « Préparer mon profil » (ou
  * « Voir mon profil » une fois validé) ; puis « Vous recrutez ? Publier une
- * offre » : l'espace entreprise de la personne, sinon sa création. Sur
+ * offre » : l'espace entreprise où la personne est invitée, sinon la création d'un compte entreprise. Sur
  * téléphone, pliable et fermée au départ (`CarteVerte`).
  */
 export function AideEmploi() {
@@ -54,7 +54,7 @@ export function AideEmploi() {
         <BriefcaseBusiness className="mt-0.5 size-6 shrink-0 text-foreground-soft" aria-hidden />
         <p className="flex flex-col text-sm">
           <b className="font-bold text-foreground">{t('recrutez')}</b>
-          <LienAction to={entreprise ? ROUTES.entreprise.nouvelleOffre : ROUTES.creerEspace('entreprise')} className="inline-flex items-center gap-1.5 font-semibold text-primary underline">
+          <LienAction to={entreprise ? ROUTES.entreprise.nouvelleOffre : ROUTES.signUp} className="inline-flex items-center gap-1.5 font-semibold text-primary underline">
             {t('publier')}
             <SquareArrowOutUpRight className="size-4" aria-hidden />
           </LienAction>

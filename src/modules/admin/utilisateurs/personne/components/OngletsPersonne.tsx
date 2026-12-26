@@ -32,16 +32,13 @@ export function InfosPersonne({ f }: { f: FichePersonneDonnees }) {
   const nr = t('nonRenseigne')
   const ecoles = f.avis.filter((a) => a.surEcole).length
   const aTraiter = f.signalements.filter((s) => s.statut === 'a-traiter').length
-  // Ses espaces (décision du 2026-12-14) : ceux qu'elle a créés, puis ceux où une école ou une entreprise l'a invitée.
+  // Les espaces où une école ou une entreprise l'a invitée (un compte, un type : elle n'en crée pas, 2026-12-26).
   const comptes = useComptes()
   const invitations = useCollection('utilisateurs')
-  const espaces = [
-    ...comptes.filter((x) => estEspace(x) && x.proprietaireId === c?.id).map((x) => ({ x, role: '' })),
-    ...invitations.flatMap((u) => {
-      const x = u.compteId === c?.id ? comptes.find((e) => estEspace(e) && organisationDe(e) === u.etablissementId) : undefined
-      return x ? [{ x, role: u.role }] : []
-    }),
-  ]
+  const espaces = invitations.flatMap((u) => {
+    const x = u.compteId === c?.id ? comptes.find((e) => estEspace(e) && organisationDe(e) === u.etablissementId) : undefined
+    return x ? [{ x, role: u.role }] : []
+  })
 
   return (
     <>
@@ -81,7 +78,7 @@ export function InfosPersonne({ f }: { f: FichePersonneDonnees }) {
           titre={t('espaces.titre')}
           sous={espaces.length ? t('espaces.sous') : t('espaces.aucun')}
           lignes={espaces.map(({ x, role }) => ({ cle: x.id, libelle: t(`espaces.${genreEspace(x)}`), valeur: `${x.name}
-${role ? t('espaces.invitee', { role }) : t('espaces.creee')}` }))}
+${t('espaces.invitee', { role })}` }))}
         />
         <SectionInfos
           titre={t('profil.titre')}

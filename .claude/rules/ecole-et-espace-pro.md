@@ -9,8 +9,8 @@ Ce qui a été décidé, écran par écran, pour les établissements (IPES, CFP,
 4. **Les chiffres sont calculés** (note, avis, formations, filières, établissements par type, région, ville) ; les statistiques sont **mesurées** (`evenements`).
 5. **Plus de frais de formation** nulle part ; **plus d'horaires** pour un établissement (une **auto-école** a ses horaires d'ouverture depuis le 2026-12-21, maquette page 35) ; **plus de RCCM** pour une école.
 
-## Créer une école (depuis son compte, décision du 2026-12-14)
-La personne inscrite ouvre « Créer un espace » › **Créer une école** → Infos (**type d'établissement**, dans une **liste déroulante** avec la description du type dessous : IPES, CFP, Centre linguistique, Auto-école, Autre établissement ; nom de l'établissement, sigle, responsable (prérempli avec son nom) et sa **fonction** en liste, téléphone, e-mail, lieu, adresse ; ni mot de passe ni code) → Documents (au moins un **accord de création** et un **accord d'ouverture**, chacun avec autorité, numéro, dates et document ; NIU et son certificat) → « Créer mon espace » : elle entre dans l'espace pro de l'école. Une école par personne (un espace de chaque type, comme yibolo-client) ; elle passe de son espace personnel à l'école par « Mes espaces ».
+## Inscrire une école (profil « École », de nouveau depuis le 2026-12-26)
+À l'inscription, profil **École** → Infos (**type d'établissement**, dans une **liste déroulante** avec la description du type dessous : IPES, CFP, Centre linguistique, Auto-école, Autre établissement ; nom de l'établissement, sigle, responsable et sa **fonction** en liste, téléphone, e-mail, lieu, adresse, mot de passe) → Code → Documents (au moins un **accord de création** et un **accord d'ouverture**, chacun avec autorité, numéro, dates et document ; NIU et son certificat) → « Créer mon compte » : le compte de l'école entre dans son espace pro. Il se connecte ensuite avec ses propres identifiants.
 
 ## Page École (`/ecoles`, remarques du client du 2026-12-19)
 - En haut, les **cartes des types** (`TypesEcole` : Toutes les écoles, en bleu, puis IPES, CFP, Centres linguistiques, Auto-écoles, Autres, avec leur nombre) : chacune **mène à la liste de son type** ; sur téléphone, 3 par ligne, compactes (les six visibles d'un coup).
@@ -90,6 +90,6 @@ Un **type d'école** à part entière (`Centre linguistique`, adresse `/ecoles/c
 - Sur téléphone, le menu s'ouvre en tiroir ; le menu reste visible au défilement sur ordinateur.
 
 ## Compte école et navigation
-- L'espace de l'école est un **espace de travail fermé** (décision du 2026-12-14) : on y arrive sur le tableau de bord ; la barre du haut n'a plus d'univers (le nom de l'école ouvre « Mes espaces ») ; elle n'ouvre que l'aperçu de sa page publique et la Consultation (« Trouver un consultant ») ; le fil, les annuaires et l'Emploi se lisent dans l'espace personnel. Plus de « Mes favoris ».
+- L'espace de l'école est un **espace de travail fermé** (décision du 2026-12-14) : on y arrive sur le tableau de bord ; la barre du haut n'a plus d'univers ; elle n'ouvre que l'aperçu de sa page publique et la Consultation (« Trouver un consultant ») ; ni fil, ni annuaires, ni Emploi (gardé le 2026-12-26). Plus de « Mes favoris ».
 - Menu du compte : « Voir ma page publique », Profil de l'établissement, Statistiques, Consultations, Paramètres, Aide et contact, Se déconnecter. Pas de bouton « Espace pro » en plus.
 - `/notifications` et la cloche mènent une école à Paramètres › Notifications de son espace.

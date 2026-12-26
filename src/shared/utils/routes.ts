@@ -111,8 +111,6 @@ export const ROUTES = {
   /** La connexion, puis retour à la page demandée (un visiteur qui ouvre une page réservée aux comptes). */
   signInVers: (retour: string) => `/connexion?retour=${encodeURIComponent(retour)}`,
   signUp: '/inscription',
-  /** « Créer un espace » : devenir consultant, créer une école ou une entreprise, depuis son compte. */
-  creerEspace: (type?: 'consultant' | 'ecole' | 'entreprise') => withTab('/creer-un-espace', type),
   /** Mot de passe oublié : numéro, code reçu (OTP), nouveau mot de passe. */
   forgotPassword: '/mot-de-passe-oublie',
 
@@ -227,7 +225,6 @@ export const ROUTE_PATTERNS = {
   espace: 'mon-espace/{-$tab}',
   notifications: 'notifications',
   profil: 'profil',
-  creerEspace: 'creer-un-espace/{-$type}',
   offre: 'emploi/offres/$id/{-$tab}',
   entrepriseEmploi: 'emploi/entreprises/$id',
   entretienCandidature: 'candidatures/entretiens/$id',

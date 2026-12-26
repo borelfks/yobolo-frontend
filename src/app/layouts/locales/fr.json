@@ -135,7 +135,6 @@
   "espaces": {
     "titre": "Mes espaces",
     "personnel": "Espace personnel",
-    "creer": "Créer un espace",
     "changer": "Passer à {{nom}}",
     "nonLues_one": "{{count}} notification non lue",
     "nonLues_other": "{{count}} notifications non lues",

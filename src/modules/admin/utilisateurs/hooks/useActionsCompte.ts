@@ -33,15 +33,15 @@ export function useActionsCompte() {
 
 
   /**
-   * Un espace (école, entreprise, consultant) suspendu ou rouvert : la personne
-   * qui le possède est prévenue (il reste grisé dans « Mes espaces »). Une
-   * personne suspendue ne se connecte plus : rien à lui écrire.
+   * Un compte école, entreprise ou consultant suspendu ou rouvert : le compte
+   * est prévenu (il le lit à sa réouverture). Une personne suspendue ne se
+   * connecte plus : rien à lui écrire.
    */
-  const prevenirLeProprietaire = async (cible: CibleCompte, suspendu: boolean) => {
+  const prevenirLeCompte = async (cible: CibleCompte, suspendu: boolean) => {
     if (cible.type === 'personne') return
     const espaces = (await data.list('comptes')).filter((c) => (cible.type === 'entreprise' ? c.entrepriseId : cible.type === 'consultant' ? c.consultantId : c.ecoleId) === cible.id)
     const f = i18next.getFixedT('fr', 'common', suspendu ? 'notifications.suspension' : 'notifications.reactivation')
-    for (const e of espaces) if (e.proprietaireId) await notifier(e.proprietaireId, { type: 'info', titre: f('titre'), texte: f('texte', { nom: cible.nom }), vers: ROUTES.notifications })
+    for (const e of espaces) await notifier(e.id, { type: 'info', titre: f('titre'), texte: f('texte', { nom: cible.nom }), vers: ROUTES.notifications })
   }
 
   const essayer = async (faire: () => Promise<void>) => {
@@ -59,7 +59,7 @@ export function useActionsCompte() {
     suspendre: (cible: CibleCompte, choix: { motif: Motif; duree: Duree }) =>
       essayer(async () => {
         await data.put('statutsComptes', { id: cible.id, statut: 'Suspendu', motif: choix.motif, duree: choix.duree, le: new Date().toISOString(), par: moi?.nom })
-        await prevenirLeProprietaire(cible, true)
+        await prevenirLeCompte(cible, true)
         await ajouterAuJournal({ qui: moi?.nom ?? '', action: fr('journal.suspension'), objet: `${cible.nom} · ${fr(`duree.${choix.duree}`)} · ${fr(`motifs.${choix.motif}`).toLowerCase()}`, ton: 'red' })
         toast.success(t('suspension.faite', { nom: cible.nom }))
       }),
@@ -67,7 +67,7 @@ export function useActionsCompte() {
     reactiver: (cible: CibleCompte) =>
       essayer(async () => {
         await data.remove('statutsComptes', cible.id)
-        await prevenirLeProprietaire(cible, false)
+        await prevenirLeCompte(cible, false)
         await ajouterAuJournal({ qui: moi?.nom ?? '', action: fr('journal.reactivation'), objet: cible.nom, ton: 'green' })
         toast.success(t('reactivation.faite', { nom: cible.nom }))
       }),

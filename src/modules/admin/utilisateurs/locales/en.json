@@ -403,12 +403,11 @@
     },
     "espaces": {
       "titre": "Spaces",
-      "sous": "Those they created and those they are invited to.",
-      "aucun": "No space: they use YIBOLO as an individual.",
+      "sous": "Those a school or company has invited them to.",
+      "aucun": "No space: no school or company has invited them.",
       "ecole": "School",
       "entreprise": "Company",
       "consultant": "Consultant",
-      "creee": "Created by them",
       "invitee": "Invited: {{role}}"
     }
   },

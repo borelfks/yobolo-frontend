@@ -21,19 +21,23 @@ import { ROUTES, accueilDuCompte } from '@/shared/utils/routes'
 import { horodatage } from '@/shared/utils/dates'
 import type { Compte } from '@/shared/types'
 import { decrireAppareil } from '@/shared/utils/appareil'
-import { accueilEspace, estEspace, estSuspendu } from '@/modules/compte/auth/espaces'
+import { accueilEspace, estEspace, estSuspendu, organisationDe } from '@/modules/compte/auth/espaces'
+
+/** Le type d'un compte, dans le choix des comptes qui partagent un identifiant. */
+const typeDuCompteConnecte = (c: Compte) => (c.role === 'utilisateur' ? 'personne' : c.role === 'administrateur' ? 'equipe' : c.role === 'consultant' ? 'consultant' : c.role === 'entreprise' ? 'entreprise' : 'ecole')
 
 /** L'instant présent, en texte ISO (appelé hors du rendu). */
 const maintenant = () => new Date().toISOString()
 
 /**
- * La double authentification est activée : par l'école où la personne entre
- * (espace pro › Paramètres › Sécurité) ou par le membre de l'équipe YIBOLO
- * (administration › Paramètres › Sécurité). Un code est alors demandé à la connexion.
+ * La double authentification est activée : par l'école du compte, ou celle où
+ * une personne invitée était entrée (espace pro › Paramètres › Sécurité), ou
+ * par le membre de l'équipe YIBOLO (administration › Paramètres › Sécurité).
+ * Un code est alors demandé à la connexion.
  */
 async function deuxFacteursActive(compte: Compte, comptes: Compte[]) {
   if (compte.equipe) return compte.equipe.doubleAuthentification === true
-  const ecoleId = comptes.find((c) => c.id === compte.espaceActif)?.ecoleId
+  const ecoleId = compte.ecoleId ?? comptes.find((c) => c.id === compte.espaceActif)?.ecoleId
   if (!ecoleId) return false
   const reglages = (await data.list('parametres')).find((p) => p.id === ecoleId)?.valeurs ?? {}
   return reglages['securite.deuxFacteurs'] === true
@@ -56,6 +60,8 @@ export function Connexion() {
   // Un code à saisir avant d'entrer : le numéro jamais confirmé à l'inscription (`confirmer`),
   // ou la double authentification de l'école (`deuxFacteurs`, Paramètres › Sécurité).
   const [code, setCode] = useState<{ compte: Compte; raison: 'confirmer' | 'deuxFacteurs' } | null>(null)
+  // Plusieurs comptes avec le même identifiant et le même mot de passe (comptes créés avant le 2026-12-26 depuis « Créer un espace ») : on choisit lequel ouvrir.
+  const [choix, setChoix] = useState<Compte[] | null>(null)
   // Construit dans le composant : les messages suivent la langue.
   const schema = useMemo(
     () =>
@@ -72,19 +78,27 @@ export function Connexion() {
   const erreurs = formState.errors
   const refuse = !!erreurs.root
 
-  // La personne (ou le membre de l'équipe) est cherchée par e-mail ou par téléphone, puis le mot de passe est vérifié.
-  // Un espace (école, entreprise, consultant) n'a pas de connexion propre : on y entre par la personne.
+  // Le compte (personne, école, entreprise, consultant ou membre de l'équipe) est cherché par e-mail ou par téléphone, puis le mot de passe est vérifié.
   const connect = async ({ identifiant, motDePasse }: { identifiant: string; motDePasse: string }) => {
     const cle = normaliserIdentifiant(identifiant)
-    const compte = comptes.find((c) => !estEspace(c) && (normaliserIdentifiant(c.identifiant) === cle || normaliserIdentifiant(c.telephone) === cle))
+    const candidats = comptes.filter((c) => normaliserIdentifiant(c.identifiant) === cle || normaliserIdentifiant(c.telephone) === cle)
+    const bons: Compte[] = []
     // Un membre de l'équipe n'entre que s'il est actif (administration › Équipe) : ni invité, ni désactivé.
-    if (!compte || (compte.equipe && compte.equipe.statut !== 'Actif') || !(await verifierMotDePasse(compte.motDePasse, motDePasse))) {
+    for (const c of candidats) if (!(c.equipe && c.equipe.statut !== 'Actif') && (await verifierMotDePasse(c.motDePasse, motDePasse))) bons.push(c)
+    if (bons.length === 0) {
       // Une tentative échouée sur un compte existant figure dans son activité de sécurité.
-      if (compte) await data.create('activiteSecurite', { compteId: compte.id, evenement: 'echec', le: maintenant(), appareil: decrireAppareil(), ok: false }, 'activite')
+      if (candidats[0]) await data.create('activiteSecurite', { compteId: candidats[0].id, evenement: 'echec', le: maintenant(), appareil: decrireAppareil(), ok: false }, 'activite')
       setError('root', { message: t('connexion.errors.invalid') })
       return
     }
-    // La personne suspendue par l'équipe YIBOLO ne se connecte plus ; un espace suspendu ne lui est simplement plus proposé.
+    if (bons.length > 1) return setChoix(bons)
+    await continuer(bons[0]!)
+  }
+
+  /** Le compte trouvé : refusé s'il est suspendu, puis le code s'il en faut un, sinon il entre. */
+  const continuer = async (compte: Compte) => {
+    setChoix(null)
+    // Suspendu par l'équipe YIBOLO (le compte, ou l'établissement, l'entreprise ou la fiche qu'il gère) : la connexion est refusée.
     if (estSuspendu(compte, await data.list('statutsComptes'))) {
       setError('root', { message: t('connexion.errors.suspendu') })
       return
@@ -100,17 +114,25 @@ export function Connexion() {
     await ouvrir(compte)
   }
 
-  /** La personne entre, dans l'espace où elle était la dernière fois (`espaceActif`). */
+  /**
+   * Le compte entre : sur son tableau de bord (école, entreprise, consultant), l'accueil (personne) ou
+   * l'administration. Une organisation dont l'inscription s'est arrêtée avant les documents la reprend.
+   */
   const ouvrir = async (compte: Compte) => {
+    if (estEspace(compte) && !organisationDe(compte)) {
+      toast.success(t('connexion.confirmer.reprise'))
+      navigate({ href: ROUTES.signUp, state: { reprise: compte.id } })
+      return
+    }
     signIn(compte, retenir)
     // L'équipe YIBOLO : la dernière connexion s'affiche dans l'administration (Équipe).
     if (compte.equipe) await data.update('comptes', compte.id, { equipe: { ...compte.equipe, derniereConnexion: horodatage() } })
     await data.create('activiteSecurite', { compteId: compte.id, evenement: 'connexion', le: maintenant(), appareil: decrireAppareil(), ok: true }, 'activite')
     toast.success(t('connexion.welcome', { name: compte.prenom ?? compte.name }))
-    // Une redirection (la page de connexion quitte l'historique) : la page d'un autre espace ramène alors à l'espace actif sans rien demander, comme yibolo-client.
-    // Sans page demandée : la première page de l'espace où elle était (son tableau de bord), sinon l'accueil.
+    // Une redirection (la page de connexion quitte l'historique). Sans page demandée : le tableau de bord d'un espace
+    // (aussi celui où une personne invitée était entrée), sinon l'accueil.
     const suspensions = await data.list('statutsComptes')
-    const espace = comptes.find((c) => c.id === compte.espaceActif && estEspace(c) && !estSuspendu(c, suspensions))
+    const espace = estEspace(compte) ? compte : comptes.find((c) => c.id === compte.espaceActif && estEspace(c) && !estSuspendu(c, suspensions))
     navigate({ href: retourDemande() ?? (espace ? accueilEspace(espace) : accueilDuCompte(compte)), replace: true })
   }
 
@@ -120,6 +142,27 @@ export function Connexion() {
     const confirme = await data.update('comptes', code.compte.id, { telephoneVerifie: true })
     if (confirme) await ouvrir(confirme)
   }
+
+  if (choix)
+    return (
+      <AuthShell>
+        <TitreAuth titre={t('connexion.choix.titre')} texte={t('connexion.choix.texte')} />
+        <div className="mt-7 flex flex-col gap-3">
+          {choix.map((c) => (
+            <Button key={c.id} variant="outline" size="lg" className="h-auto min-h-[56px] w-full justify-start gap-3 py-2 text-left text-base" onClick={() => void continuer(c)}>
+              <span className="flex min-w-0 flex-col">
+                <b className="truncate">{c.name}</b>
+                <span className="text-meta font-normal text-muted-foreground">{t(`connexion.choix.types.${typeDuCompteConnecte(c)}`)}</span>
+              </span>
+            </Button>
+          ))}
+          <Button variant="link-muted" className="self-center" onClick={() => setChoix(null)}>
+            <ArrowLeft aria-hidden />
+            {t('connexion.confirmer.retour')}
+          </Button>
+        </div>
+      </AuthShell>
+    )
 
   if (code)
     return (

@@ -19,7 +19,7 @@ export type PageMonCompte = 'tableau' | 'profil' | 'profilPro' | 'publications' 
  */
 export function CadreMonCompte({ page, children }: { page: PageMonCompte; children: ReactNode }) {
   const { t } = useTranslation('auth', { keyPrefix: 'compte' })
-  const { account, personne, espaces, signOut } = useSession()
+  const { account, signOut } = useSession()
   const navigate = useNavigate()
   const nonLues = useNotificationsCompte(account?.id).filter((n) => !n.lu).length
   if (!account) return null
@@ -35,18 +35,15 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     { cle: 'notifications', vers: ROUTES.notifications, icone: Bell },
     { cle: 'parametres', vers: ROUTES.parametres(), icone: SlidersVertical },
   ]
-  // Dans l'espace consultant : ses publications et ses notifications ; le reste (consultations comme client,
-  // candidatures, favoris) se fait dans l'espace personnel (décision du 2026-12-14).
+  // Un consultant : ses publications et ses notifications (son espace de travail fait le reste).
   const consultant = account.role === 'consultant'
-  // Une personne qui a un espace consultant gère ses publications ici, comme avant (décision du 2026-12-15).
-  const aUnConsultant = espaces.some((e) => e.role === 'consultant' && e.proprietaireId === personne?.id)
   // Un consultant : son titre professionnel (comme sur l'accueil)
   const role = consultant ? account.titre || t('roleConsultant') : t('role')
   return (
     <CadreCompte
       compte={{ nom: account.name, photo: account.avatar || undefined, civilite: account.civilite, role: account.ville ? `${role} · ${account.ville}` : role }}
       titreMenu={t('menu')}
-      liens={(consultant ? liens.filter((l) => l.cle === 'publications' || l.cle === 'notifications') : liens.filter((l) => l.cle !== 'publications' || aUnConsultant)).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
+      liens={(consultant ? liens.filter((l) => l.cle === 'publications' || l.cle === 'notifications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'notifications' ? nonLues : undefined }))}
       sortie={{
         libelle: t('deconnexion'),
         onClick: () => {

@@ -8,7 +8,6 @@ import { toast } from 'sonner'
 import { ArrowLeft } from 'lucide-react'
 import { CadreAuth, CarteAuth } from '@/app/layouts/AuthLayout'
 import { data } from '@/data'
-import { estEspace } from '@/modules/compte/auth/espaces'
 import { useComptes } from '@/data/hooks'
 import { TitreAuth } from '@/modules/compte/auth/components/TitreAuth'
 import { VerificationCode } from '@/modules/compte/auth/components/VerificationCode'
@@ -47,15 +46,16 @@ export function MotDePasseOublie() {
   const { register: registerMdp, handleSubmit: soumettreMdp, formState: etatMdp, watch: watchMdp } = useForm({ resolver: zodResolver(schemaMotDePasse), defaultValues: { motDePasse: '', confirmation: '' } })
 
   const envoyer = soumettreNumero(({ telephone }) => {
-    // Un espace (école, entreprise, consultant) n'a pas de mot de passe : seule la personne en a un.
-    const trouve = comptes.find((c) => !estEspace(c) && chiffresDuNumero(c.telephone) === chiffresDuNumero(telephone))
+    const trouve = comptes.find((c) => chiffresDuNumero(c.telephone) === chiffresDuNumero(telephone))
     if (!trouve) return erreurNumero('telephone', { message: t('erreurs.inconnu') })
     setCompte(trouve)
   })
 
   const changer = soumettreMdp(async ({ motDePasse }) => {
     if (!compte) return
-    await data.update('comptes', compte.id, { motDePasse: await protegerMotDePasse(motDePasse) })
+    // Les comptes qui partagent ce numéro (créés avant le 2026-12-26 depuis « Créer un espace ») gardent le même mot de passe.
+    const protege = await protegerMotDePasse(motDePasse)
+    for (const c of comptes.filter((x) => chiffresDuNumero(x.telephone) === chiffresDuNumero(compte.telephone))) await data.update('comptes', c.id, { motDePasse: protege })
     toast.success(t('change'))
     navigate({ href: ROUTES.signIn })
   })

@@ -6,6 +6,7 @@ import { z } from 'zod'
 import { useDomainesActivite } from '@/data/hooks'
 import { FONCTIONS, type TypeEtablissement } from '@/modules/compte/auth/authInscription'
 import { ChoixTypeEtablissement, NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscription'
+import { NouveauMotDePasse } from '@/modules/compte/auth/components/NouveauMotDePasse'
 import { CaseACocher, Champ, ChampTelephone, ChampTexte, ListeDeroulante, ListeMultiple } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import type { Lieu } from '@/shared/types'
@@ -14,7 +15,7 @@ import { numeroValide } from '@/shared/utils/telephone'
 
 const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 
-/** Ce que l'étape « Infos » d'une école ou d'une entreprise transmet à la création de l'espace. */
+/** Ce que l'étape « Infos » d'une école ou d'une entreprise transmet à l'inscription. */
 export type InfosOrganisationSaisies = {
   nom: string
   sigle: string
@@ -26,20 +27,24 @@ export type InfosOrganisationSaisies = {
   adresse: string
   domaines: string[]
   taille: string
+  motDePasse: string
 } & Lieu
 
 /**
  * L'étape « Infos » d'une école (type d'établissement en liste) ou d'une
  * entreprise (domaines, taille) : nom, sigle, responsable et sa fonction,
- * téléphone, e-mail, lieu et adresse. Pas de mot de passe : on entre dans
- * l'espace par son compte (décision du 2026-12-14). `valeurs` : la saisie
- * gardée quand on revient des documents.
+ * téléphone, e-mail, lieu, adresse et le mot de passe du compte (chaque compte
+ * a ses identifiants, demande du 2026-12-26). `valeurs` : la saisie gardée
+ * quand on revient à cette étape ; `dejaPris` : le numéro ou l'e-mail déjà
+ * utilisé par un autre compte.
  */
 export function InfosOrganisation({
   entreprise,
   typeEtab,
   onTypeEtab,
   valeurs,
+  envoi,
+  dejaPris,
   onRetour,
   onValider,
 }: {
@@ -47,6 +52,8 @@ export function InfosOrganisation({
   typeEtab: TypeEtablissement
   onTypeEtab: (t: TypeEtablissement) => void
   valeurs: Partial<InfosOrganisationSaisies>
+  envoi: boolean
+  dejaPris: (v: { telephone: string; email: string }) => { telephone?: string; email?: string }
   onRetour: () => void
   onValider: (v: InfosOrganisationSaisies) => void
 }) {
@@ -71,12 +78,15 @@ export function InfosOrganisation({
           adresse: z.string().trim(),
           domaines: z.array(z.string()),
           taille: z.string(),
+          motDePasse: z.string().min(8, t('inscription.errors.passwordLength')),
+          confirmation: z.string(),
         })
+        .refine((v) => v.motDePasse === v.confirmation, { path: ['confirmation'], message: t('inscription.errors.passwordMatch') })
         .refine((v) => !entreprise || v.domaines.length > 0, { path: ['domaines'], message: t('inscription.entreprise.erreurs.domaine') })
         .refine((v) => !entreprise || !!v.taille, { path: ['taille'], message: t('inscription.entreprise.erreurs.taille') }),
     [t, tc, entreprise],
   )
-  const { register, watch, setValue, handleSubmit, formState } = useForm({
+  const { register, watch, setValue, handleSubmit, formState, setError } = useForm({
     resolver: zodResolver(schema),
     mode: 'onTouched',
     defaultValues: {
@@ -94,6 +104,8 @@ export function InfosOrganisation({
       adresse: valeurs.adresse ?? '',
       domaines: valeurs.domaines ?? [],
       taille: valeurs.taille ?? '',
+      motDePasse: '',
+      confirmation: '',
     },
   })
   const ee = formState.errors
@@ -101,7 +113,16 @@ export function InfosOrganisation({
   const lieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
 
   return (
-    <form noValidate className="flex flex-col gap-5" onSubmit={handleSubmit(onValider)}>
+    <form
+      noValidate
+      className="flex flex-col gap-5"
+      onSubmit={handleSubmit(({ confirmation: _c, ...v }) => {
+        const pris = dejaPris(v)
+        if (pris.telephone) return setError('telephone', { message: pris.telephone })
+        if (pris.email) return setError('email', { message: pris.email })
+        onValider(v)
+      })}
+    >
       {!entreprise && <ChoixTypeEtablissement valeur={typeEtab} onChange={onTypeEtab} />}
       <div className="grid gap-3.5 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Champ id="insc-etab" label={entreprise ? t('inscription.entreprise.nom') : t('inscription.infos.fields.nom')} requis={entreprise} erreur={ee.nom?.message}>
@@ -175,7 +196,8 @@ export function InfosOrganisation({
           <ChampTexte id="insc-adresse" placeholder={t('inscription.infos.exemples.adresse')} {...register('adresse')} />
         </Champ>
       </div>
-      <NavigationEtapes onRetour={onRetour} suivant={t('inscription.continue')} />
+      <NouveauMotDePasse id="insc-etab" motDePasse={register('motDePasse')} confirmation={register('confirmation')} valeur={watch('motDePasse')} erreurs={{ motDePasse: ee.motDePasse?.message, confirmation: ee.confirmation?.message }} />
+      <NavigationEtapes onRetour={onRetour} suivant={t('inscription.recevoirCode')} envoi={envoi} />
     </form>
   )
 }

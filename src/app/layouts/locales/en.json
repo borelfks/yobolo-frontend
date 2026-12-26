@@ -135,7 +135,6 @@
   "espaces": {
     "titre": "My spaces",
     "personnel": "Personal space",
-    "creer": "Create a space",
     "changer": "Switch to {{nom}}",
     "nonLues_one": "{{count}} unread notification",
     "nonLues_other": "{{count}} unread notifications",

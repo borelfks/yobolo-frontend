@@ -24,7 +24,19 @@
       "titre": "Confirm your number",
       "texte": "Your account has been created, but the code sent by SMS has not been entered yet. Enter the new code to finish.",
       "bouton": "Confirm and continue",
-      "retour": "Back to sign in"
+      "retour": "Back to sign in",
+      "reprise": "Number confirmed. You just need to attach your documents."
+    },
+    "choix": {
+      "titre": "Which account do you want to open?",
+      "texte": "Several accounts use this identifier and password: choose the one you want to enter.",
+      "types": {
+        "personne": "Individual",
+        "ecole": "School",
+        "entreprise": "Company",
+        "consultant": "Consultant",
+        "equipe": "YIBOLO team"
+      }
     },
     "deuxFacteurs": {
       "titre": "Sign-in code",
@@ -34,7 +46,7 @@
   },
   "inscription": {
     "steps": {
-      "genre": "Space",
+      "profil": "Profile",
       "infos": "Details",
       "verification": "Documents",
       "vous": "You",
@@ -44,16 +56,20 @@
     },
     "profiles": {
       "ecole": {
-        "title": "Create a school",
-        "desc": "IPES, CFP, language centre, driving school…: publish your programmes."
+        "title": "School",
+        "desc": "Training institute, centre, driving school, etc."
       },
       "consultant": {
-        "title": "Become a consultant",
-        "desc": "Offer your consultations and training; YIBOLO checks your credentials."
+        "title": "Consultant",
+        "desc": "Expert, trainer, adviser, etc."
       },
       "entreprise": {
-        "title": "Create a company",
-        "desc": "Post your job offers and find talent; YIBOLO validates your company."
+        "title": "Company",
+        "desc": "Company, organisation, employer, etc."
+      },
+      "personne": {
+        "title": "Individual",
+        "desc": "Candidate, student, jobseeker, etc."
       }
     },
     "continue": "Continue",
@@ -63,8 +79,6 @@
         "nom": "Institution name",
         "telephone": "Phone",
         "email": "Email",
-        "motDePasse": "Password",
-        "confirmation": "Confirm the password",
         "sigle": "Acronym (optional)",
         "responsable": "Name of the person in charge",
         "fonction": "Position",
@@ -97,9 +111,9 @@
     },
     "verification": {
       "title": "Your institution’s documents – {{profile}}",
-      "text": "Attach the required documents to create your space.",
+      "text": "Attach the required documents to create your account.",
       "confidential": "Your documents are confidential: only the YIBOLO team can see them.",
-      "submit": "Create my space",
+      "submit": "Create my account",
       "niuTitle": "Taxpayer number",
       "niu": "Taxpayer number (NIU)",
       "niuExample": "E.g. M123456789012",
@@ -138,12 +152,12 @@
     "cgu": "By creating an account, you accept the <lien>terms and conditions</lien>.",
     "bienvenue": "Welcome to YIBOLO, {{name}}!",
     "titres": {
-      "genre": {
-        "titre": "Create a space",
-        "texte": "Your account stays the same: one space of each kind, and you switch from one to another from your account menu."
+      "profil": {
+        "titre": "Create an account",
+        "texte": "Choose your profile. Select the type of account that suits you."
       },
       "vous": {
-        "titre": "Create an account",
+        "titre": "About you",
         "texte": "Welcome. A few details to get started."
       },
       "acces": {
@@ -152,7 +166,7 @@
       },
       "infos": {
         "titre": "General information",
-        "texte": "Enter the basic information for your space."
+        "texte": "Enter the basic information for your account."
       },
       "code": {
         "titre": "Phone verification",
@@ -214,7 +228,7 @@
       "rccmExemple": "E.g. RC/DLA/2024/B/1234",
       "dateRccm": "Registration date",
       "extrait": "RCCM extract",
-      "creee": "Your company space has been created. YIBOLO is checking your documents before you can post offers.",
+      "creee": "Your account has been created. YIBOLO is checking your documents before you can post offers.",
       "erreurs": {
         "domaine": "Choose at least one business sector.",
         "taille": "Give the size of your company.",
@@ -256,7 +270,7 @@
       "document": "Diploma or certification document",
       "ajouterDiplome": "Add a diploma or certification",
       "certifie": "I certify that the information provided is accurate and agree to its verification by YIBOLO.",
-      "cree": "Your consultant space has been created. YIBOLO is checking your credentials before showing your profile.",
+      "cree": "Your account has been created. YIBOLO is checking your credentials before showing your profile.",
       "erreurs": {
         "titre": "Enter your professional title.",
         "domaine": "Choose at least one area of expertise.",
@@ -291,10 +305,6 @@
       "experienceTitre": "Your experience",
       "experienceAide": "A certificate of employment or a reference letter: YIBOLO uses it to confirm your experience.",
       "attestation": "Certificate of employment or assignment"
-    },
-    "ecoleCreee": "The space of {{nom}} has been created.",
-    "fenetre": {
-      "annuler": "Cancel"
     }
   },
   "otp": {
