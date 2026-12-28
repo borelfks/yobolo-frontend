@@ -743,8 +743,10 @@ export type Talent = { profil: ProfilPro; compte: Compte; note: number; avis: nu
 
 /**
  * Les talents (espace entreprise › Talents) : les profils professionnels
- * validés, que la personne montre aux entreprises (Paramètres › Emploi), sans
- * les comptes suspendus. La note et le nombre d'avis sont calculés.
+ * validés, que la personne montre aux entreprises, sans les comptes
+ * suspendus ; seulement les informations qu'elle leur montre (Mon profil ›
+ * Confidentialité et visibilité : photo, poste ciblé, compétences, formation,
+ * expérience). La note et le nombre d'avis sont calculés.
  */
 export function useTalents(): Talent[] {
   const comptes = useCollection('comptes')
@@ -755,7 +757,18 @@ export function useTalents(): Talent[] {
     if (!compte || profil.statut !== 'Validé' || !profil.visibilite.profil || suspendus.has(compte.id)) return []
     const siens = avis.filter((a) => a.talentId === compte.id)
     const note = siens.length ? Math.round((siens.reduce((s, a) => s + a.note, 0) / siens.length) * 10) / 10 : 0
-    return [{ profil, compte, note, avis: siens.length }]
+    // Une information décochée n'est pas montrée aux entreprises.
+    const v = profil.visibilite
+    const montre: ProfilPro = {
+      ...profil,
+      photo: v.photo === false ? undefined : profil.photo,
+      metiers: v.poste === false ? [] : profil.metiers,
+      competences: v.competences === false ? [] : profil.competences,
+      outils: v.competences === false ? [] : profil.outils,
+      diplomes: v.formation === false ? [] : profil.diplomes,
+      experiences: v.experience === false ? [] : profil.experiences,
+    }
+    return [{ profil: montre, compte: v.photo === false ? { ...compte, avatar: '' } : compte, note, avis: siens.length }]
   })
 }
 

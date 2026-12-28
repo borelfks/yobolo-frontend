@@ -54,7 +54,7 @@ export const SuiviCandidature = page(() => import('@/modules/emploi/candidat/pag
 export const PreparerProfil = page(() => import('@/modules/emploi/candidat/pages/PreparerProfil'), 'PreparerProfil')
 export const DossierCandidat = page(() => import('@/modules/emploi/candidat/pages/DossierCandidat'), 'DossierCandidat')
 export const MesNotifications = page(() => import('@/modules/compte/mon-espace/pages/MesNotifications'), 'MesNotifications')
-export const MonProfil = page(() => import('@/modules/compte/mon-espace/pages/MonProfil'), 'MonProfil')
+export const MonProfil = page(() => import('@/modules/emploi/candidat/pages/MonProfil'), 'MonProfil')
 export const MesParametres = page(() => import('@/modules/compte/mon-espace/pages/MesParametres'), 'MesParametres')
 
 /* Espace professionnel École */

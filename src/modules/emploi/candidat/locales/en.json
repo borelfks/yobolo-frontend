@@ -386,8 +386,12 @@
           "texte": "Add your skills certificates, training attestations or other relevant attestations."
         },
         "experience": {
-          "titre": "Work experience",
+          "titre": "Proof of experience",
           "texte": "Add proof of your work experience (employment certificate, reference, etc.)."
+        },
+        "identite": {
+          "titre": "Identity document",
+          "texte": "Add your national identity card, passport or residence permit."
         }
       },
       "obligatoire": "Required",
@@ -411,7 +415,8 @@
       "erreurs": {
         "format": "Attach a PDF, JPG or PNG file.",
         "taille": "The file is over 3 MB: attach a smaller file.",
-        "diplome": "Add at least one diploma or training certificate."
+        "diplome": "Add at least one diploma or training certificate.",
+        "identite": "Add your identity document."
       },
       "voir": "View",
       "voirAria": "View {{nom}}"
@@ -421,7 +426,7 @@
       "texte": "Review your information and documents before sending your file to YIBOLO.",
       "infosOk": "Information completed",
       "infosKo": "To complete",
-      "documentOk": "Required document added",
+      "documentOk": "Required documents added",
       "documentKo": "Required document missing",
       "profil": "Candidate profile",
       "justificatifs": "Supporting documents",
@@ -435,7 +440,8 @@
       "categories": {
         "diplome": "Diploma",
         "certificat": "Certificates and attestations",
-        "experience": "Work experience"
+        "experience": "Work experience",
+        "identite": "Identity document"
       },
       "ajoute": "Added",
       "aucun": "No document added (optional)",
@@ -447,7 +453,7 @@
       "confidentialiteTexte": "your information and documents are handled securely and can only be seen by the YIBOLO team to verify your file.",
       "erreurs": {
         "certifier": "Tick the box to confirm that your file is accurate.",
-        "incomplet": "Complete your profile and add a diploma before submitting your file."
+        "incomplet": "Complete your profile and add your identity document and a diploma before submitting your file."
       }
     },
     "soumis": {
@@ -472,7 +478,8 @@
       "recus": {
         "diplome": "Diploma",
         "certificat": "Certificates (optional)",
-        "experience": "Experience (optional)"
+        "experience": "Experience (optional)",
+        "identite": "Identity document"
       },
       "recu_one": "{{count}} document received",
       "recu_other": "{{count}} documents received",
@@ -679,5 +686,328 @@
       "notifTitre": "New message from a candidate",
       "notifTexte": "{{nom}} wrote to you about “{{offre}}”."
     }
+  },
+  "monProfil": {
+    "titre": "My profile",
+    "texte": "The information that presents your background to companies.",
+    "apercu": "Preview my candidate profile",
+    "photoAlt": "Photo of {{nom}}",
+    "complete": "Profile {{pct}}% complete",
+    "modifier": {
+      "titre": "Edit my profile",
+      "texte": "Update your information to show companies an up-to-date, attractive profile.",
+      "personnelles": "Personal information",
+      "civilite": "Title",
+      "prenom": "First name",
+      "nom": "Last name",
+      "naissance": "Date of birth",
+      "nationalite": "Nationality",
+      "telephone": "Phone",
+      "telephoneAide": "A new number is confirmed by a code sent by SMS.",
+      "whatsapp": "This number is also my WhatsApp number",
+      "email": "Email",
+      "choisir": "Choose",
+      "localisation": "Location",
+      "pays": "Country",
+      "region": "Region",
+      "ville": "City",
+      "villeRecherche": "Search for a city",
+      "projet": "Career plan",
+      "metier": "Job sought",
+      "metierAide": "One or more: type a job then press Enter.",
+      "metierPlaceholder": "E.g. Network technician, Sales…",
+      "filiere": "Field of study",
+      "filierePlaceholder": "Select a field of study",
+      "domaine": "Sector",
+      "domainePlaceholder": "Select a sector",
+      "experience": "Experience level",
+      "disponibilite": "Availability",
+      "types": "Type of opportunity",
+      "competences": "Skills",
+      "competencesAide": "Type a skill then press Enter.",
+      "competencesPlaceholder": "E.g. Preventive maintenance, Excel…",
+      "apropos": "About me",
+      "aproposAide": "A few sentences companies will read on your profile.",
+      "aproposPlaceholder": "E.g. Industrial maintenance technician, thorough and safety-minded.",
+      "mobilite": "Mobility",
+      "cemac": "I can work anywhere in the CEMAC zone",
+      "villes": "Cities",
+      "villesAide": "The cities where you would like to work.",
+      "villesPlaceholder": "Choose cities",
+      "langues": "Languages",
+      "note": "Changing some information may require a new check.",
+      "annuler": "Cancel",
+      "enregistrer": "Save changes",
+      "enregistre": "Profile updated",
+      "revalider": "YIBOLO will check this change.",
+      "erreurs": {
+        "civilite": "Choose your title.",
+        "prenom": "Enter your first name.",
+        "nom": "Enter your last name.",
+        "telephone": "Enter a 9-digit Cameroonian number (e.g. 6 90 12 34 56).",
+        "telephonePris": "This number is already used by another account.",
+        "email": "Enter a valid email address.",
+        "emailPris": "This email address is already used by another account.",
+        "pays": "Choose your country.",
+        "region": "Choose your region.",
+        "ville": "Choose your city.",
+        "metiers": "Enter at least one job sought.",
+        "filiere": "Choose your field of study.",
+        "domaine": "Choose your sector.",
+        "contrats": "Tick at least one type of opportunity.",
+        "experience": "Choose your experience level.",
+        "disponibilite": "Choose your availability."
+      }
+    },
+    "refuse": "Your file was not approved by YIBOLO.",
+    "motif": "Reason: {{motif}}",
+    "commencer": {
+      "titre": "Prepare your candidate profile",
+      "texte": "Enter the job you are looking for, then attach your documents so that YIBOLO can check your file.",
+      "lien": "Complete my profile"
+    },
+    "personnelles": "Personal information",
+    "email": "Email",
+    "telephone": "Phone",
+    "langues": "Languages",
+    "localisation": "Location",
+    "parcours": "Background",
+    "formation": {
+      "titreAjouter": "Add a qualification",
+      "titreModifier": "Edit the qualification",
+      "sous": "A diploma or certification, as companies will read it.",
+      "type": "Type",
+      "intitule": "Title",
+      "intituleExemple": "E.g. Bachelor’s degree in Accounting and Finance",
+      "etablissement": "Institution or organisation",
+      "etablissementExemple": "E.g. University of Yaoundé II",
+      "niveau": "Level",
+      "niveauChoisir": "Choose a level",
+      "annee": "Year obtained",
+      "anneeChoisir": "Choose a year",
+      "annuler": "Cancel",
+      "ajouter": "Add",
+      "enregistrer": "Save",
+      "retirer": "Remove",
+      "erreurs": {
+        "intitule": "Enter the title.",
+        "etablissement": "Enter the institution or organisation.",
+        "annee": "Choose the year."
+      },
+      "document": "The document is attached in “Documents and profile check”: only YIBOLO sees it.",
+      "ajoutee": "Qualification added",
+      "modifiee": "Qualification updated",
+      "retiree": "Qualification removed"
+    },
+    "experience": {
+      "titreAjouter": "Add an experience",
+      "titreModifier": "Edit the experience",
+      "sous": "Jobs, internships or apprenticeships.",
+      "poste": "Position held",
+      "posteExemple": "E.g. Accountant",
+      "entreprise": "Company or organisation",
+      "entrepriseExemple": "E.g. Cabinet Fotso & Associés",
+      "ville": "City",
+      "villeChoisir": "Choose a city",
+      "contrat": "Type",
+      "contratChoisir": "Choose a type",
+      "debut": "Start",
+      "fin": "End",
+      "enCours": "I still hold this position",
+      "description": "Description",
+      "descriptionExemple": "E.g. Kept the books of 15 clients, monthly returns and annual accounts.",
+      "annuler": "Cancel",
+      "ajouter": "Add",
+      "enregistrer": "Save",
+      "retirer": "Remove",
+      "ajoutee": "Experience added",
+      "modifiee": "Experience updated",
+      "retiree": "Experience removed",
+      "erreurs": {
+        "poste": "Enter the position held.",
+        "entreprise": "Enter the company or organisation.",
+        "ville": "Choose the city.",
+        "debut": "Enter the start month.",
+        "fin": "Enter the end month, or tick “I still hold this position”.",
+        "finAvant": "The end must come after the start."
+      },
+      "villeRecherche": "Search for a city"
+    },
+    "ajouterFormation": "Add a qualification",
+    "ajouterExperience": "Add an experience",
+    "modifierElement": "Edit: {{nom}}",
+    "aucunElement": "Nothing added yet.",
+    "preferences": "Job preferences",
+    "types": "Opportunity types",
+    "metier": "Job sought",
+    "filiere": "Field of study",
+    "domaine": "Sector",
+    "disponibilite": "Availability",
+    "mobilite": "Mobility",
+    "cemac": "{{pays}} and the CEMAC zone",
+    "nonPrecise": "Not specified",
+    "revalider": "YIBOLO will check this change.",
+    "statut": {
+      "valide": "Profile checked and approved",
+      "attente": "Check in progress",
+      "refuse": "Profile not approved",
+      "aCompleter": "Profile to complete"
+    },
+    "pieces": {
+      "aFournir": "To provide",
+      "optionnel": "Optional",
+      "aEnvoyer": "Uploaded • To send",
+      "enVerification": "Uploaded • Being checked",
+      "verifiee": "Checked",
+      "verifiees": "Checked",
+      "actionRequise": "Action required"
+    },
+    "dossier": {
+      "verifie": "File checked",
+      "attente": "File being checked",
+      "refuse": "File not approved",
+      "aCompleter": "File to complete",
+      "identite": "Identity document",
+      "diplomes": "Diplomas",
+      "cv": "YIBOLO CV",
+      "cvAJour": "Up to date",
+      "cvApres": "After approval",
+      "gerer": "Manage my documents"
+    },
+    "visibiliteCarte": {
+      "titre": "Profile visible to companies",
+      "texte": "Visible after approval for the offers that match your profile.",
+      "texteMasque": "Your profile is hidden: companies cannot see it.",
+      "gerer": "Privacy and visibility",
+      "affiche": "Your profile is visible to companies again.",
+      "masque": "Your profile is hidden from companies."
+    },
+    "visibilite": {
+      "titre": "Profile visibility",
+      "visible": {
+        "titre": "Visible to companies after approval",
+        "texte": "Companies on YIBOLO will be able to view your profile once your file is approved."
+      },
+      "masque": {
+        "titre": "Hide my profile",
+        "texte": "Companies will not see your profile during this period."
+      }
+    },
+    "photo": {
+      "titre": "Profile photo",
+      "formats": "JPG or PNG, max. 2 MB.",
+      "changer": "Change the photo",
+      "changee": "Photo updated",
+      "alt": "Photo of {{nom}}",
+      "erreurs": {
+        "type": "Choose an image (JPG or PNG).",
+        "taille": "The photo is over 2 MB: choose a lighter image.",
+        "lecture": "The photo could not be read. Try another image."
+      }
+    },
+    "justificatifs": {
+      "titre": "Documents and profile check",
+      "texte": "Upload the documents needed to check your file.",
+      "dossier": "Verification file",
+      "aTraiter_one": "{{count}} document to handle",
+      "aTraiter_other": "{{count}} documents to handle",
+      "verifie": "file checked",
+      "aJour": "documents ready",
+      "etapes": {
+        "deposes": "Documents uploaded",
+        "verification": "YIBOLO check",
+        "resultat": "Result"
+      },
+      "refuse": "Your file was not approved by YIBOLO.",
+      "motif": "Reason: {{motif}}",
+      "projet": "First complete your career plan (job, field, sector, experience, location) to send your documents.",
+      "projetLien": "Edit my profile",
+      "categories": {
+        "identite": {
+          "titre": "Identity document",
+          "texte": "National identity card, passport or residence permit."
+        },
+        "diplome": {
+          "titre": "Diploma or certificate of completion",
+          "texte": "Diploma, certificate of success or equivalent."
+        },
+        "experience": {
+          "titre": "Work certificate / proof of experience",
+          "texte": "Work certificate, employment certificate or any relevant proof of your experience."
+        },
+        "certificat": {
+          "titre": "Professional certifications",
+          "texte": "Training certificate, licence, etc."
+        }
+      },
+      "facultatif": "(optional)",
+      "format": "Format: PDF, JPG or PNG, max. 3 MB.",
+      "actionRequise": "Add a clearer version or the right document, then send again.",
+      "ajouterDocument": "Add a document",
+      "ajouter": "Add",
+      "ajouterAutre": "Add another",
+      "ajouterAria": "Add: {{nom}}",
+      "prive": "Your documents are used to check your identity and the information you give. They are not shown publicly.",
+      "aide": "Need help?",
+      "plusTard": "Save for later",
+      "envoyer": "Send the documents for checking",
+      "enregistrees": "Documents saved",
+      "envoyees": "Documents sent to YIBOLO",
+      "revalider": "Your file goes back for checking."
+    },
+    "public": {
+      "titre": "Public professional profile",
+      "texte": "This is what companies can see.",
+      "apercu": "Company view",
+      "visible": "Visible to companies",
+      "visibleApres": "Visible to companies once the file is approved",
+      "cache": "Hidden from companies",
+      "masque": "Hidden from companies",
+      "formation": "Education",
+      "experience": "Work experience",
+      "competences": "Key skills",
+      "langues": "Languages and mobility",
+      "mobilite": "Mobility: {{lieu}}",
+      "mobiliteCemac": "Mobility: {{pays}} and CEMAC",
+      "aujourdhui": "Today",
+      "coordonnees": "Your contact details stay private until a recruitment step requires them.",
+      "modifier": "Edit my profile",
+      "gerer": "Manage visibility",
+      "verifiees": "Information marked as checked will appear once YIBOLO approves it."
+    },
+    "confidentialite": {
+      "titre": "Privacy and visibility",
+      "texte": "Choose what companies can see.",
+      "informations": "Visible information",
+      "informationsTexte": "Choose the information companies can see on your profile.",
+      "visibles": {
+        "photo": "Professional photo",
+        "poste": "Target job",
+        "competences": "Skills",
+        "formation": "Education",
+        "experience": "Work experience"
+      },
+      "privees": {
+        "coordonnees": "Private contact details (phone, email)",
+        "naissance": "Date of birth",
+        "identite": "Identity documents (ID card, passport, etc.)"
+      },
+      "prive": "Always private",
+      "candidatures": "Applications",
+      "partage": "Share my file only with the company I apply to",
+      "partageTexte": "Your information will only be sent to the company your application concerns.",
+      "controle": "Quick control",
+      "masquer": "Hide my profile temporarily",
+      "reactiver": "Reactivate my profile",
+      "reactivable": "You can make your profile visible again at any time.",
+      "masqueDepuis": "Your profile is hidden: companies cannot see it.",
+      "pieces": "Your supporting documents stay private and are only used for checking.",
+      "annuler": "Cancel",
+      "enregistrer": "Save my preferences",
+      "enregistre": "Preferences saved"
+    },
+    "boutonModifier": "Edit",
+    "libelleFormation": "Education",
+    "libelleExperience": "Experience"
   }
 }

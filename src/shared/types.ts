@@ -1368,11 +1368,26 @@ export type ExperiencePro = {
  * client, 2026-12-28) : un diplôme ou une formation (obligatoire), un
  * certificat ou une attestation, une preuve d'expérience. Vue seulement par YIBOLO.
  */
-export type CategorieJustificatif = 'diplome' | 'certificat' | 'experience'
+export type CategorieJustificatif = 'identite' | 'diplome' | 'certificat' | 'experience'
 export type JustificatifPro = { id: string; categorie: CategorieJustificatif; fichierId: string; nom: string; taille: number }
 
-/** Ce que la personne montre aux entreprises (Paramètres › Emploi). */
-export type VisibiliteProfilPro = { profil: boolean; salaire: boolean; ageNationalite: boolean; whatsapp: boolean }
+/**
+ * Ce que la personne montre aux entreprises (Mon profil › Confidentialité et
+ * visibilité, document du client, 2026-12-28) : le profil lui-même, puis les
+ * informations visibles (photo, poste ciblé, compétences, formation,
+ * expérience ; vues sans réglage). Le salaire, l'âge et WhatsApp : anciens réglages gardés.
+ */
+export type VisibiliteProfilPro = {
+  profil: boolean
+  salaire: boolean
+  ageNationalite: boolean
+  whatsapp: boolean
+  photo?: boolean
+  poste?: boolean
+  competences?: boolean
+  formation?: boolean
+  experience?: boolean
+}
 
 /** Le profil professionnel d'une personne (table `profilsPro`, un par compte, `id` = identifiant du compte). */
 export type ProfilPro = {
@@ -1395,6 +1410,8 @@ export type ProfilPro = {
   disponibilite: DisponibiliteEmploi
   contrats: TypeContrat[]
   villes: string[]
+  /** Mobile dans toute la zone CEMAC (Mon profil › Mobilité). */
+  mobiliteCemac?: boolean
   modes: ModeTravail[]
   salaireMin?: number
   salaireMax?: number

@@ -2,7 +2,7 @@ import { Navigate, useParams } from '@tanstack/react-router'
 import { useProfilPro } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { diplomeJoint, profilDossierComplet } from '@/modules/emploi/candidat/candidatProfil'
+import { piecesObligatoiresJointes, profilDossierComplet } from '@/modules/emploi/candidat/candidatProfil'
 import { DossierSoumis } from '@/modules/emploi/candidat/components/dossier/DossierSoumis'
 import { JustificatifsDossier } from '@/modules/emploi/candidat/components/dossier/JustificatifsDossier'
 import { ProfilDossier } from '@/modules/emploi/candidat/components/dossier/ProfilDossier'
@@ -17,7 +17,7 @@ type Etape = (typeof ETAPES)[number]
 /**
  * Le profil professionnel d'une personne : depuis le 2026-12-28, le dossier du
  * candidat (images du client), qui remplace l'ancienne page en deux onglets ;
- * rubrique « Profil professionnel » de « Mon compte » : 1. « Créer mon profil candidat », 2. « Ajouter mes justificatifs »,
+ * ouvert depuis « Préparer mon profil » et « Mon profil » (rubrique allumée) : 1. « Créer mon profil candidat », 2. « Ajouter mes justificatifs »,
  * 3. « Vérifier et soumettre mon dossier », puis « Dossier soumis à
  * vérification ». L'étape est dans l'adresse ; une étape dont la précédente
  * n'est pas remplie ramène à celle-ci.
@@ -26,7 +26,7 @@ export function DossierCandidat() {
   const { tab = '' } = useParams({ strict: false })
   if (!(ETAPES as readonly string[]).includes(tab)) return <Navigate to={ROUTES.profilPro()} replace />
   return (
-    <CadreMonCompte page="profilPro">
+    <CadreMonCompte page="profil">
       <ChargementDonnees
         fallback={
           <SkeletonZone>
@@ -50,6 +50,6 @@ function EtapeDuDossier({ etape }: { etape: Etape }) {
   if (etape === 'soumis') return profil?.statut ? <DossierSoumis compte={account} profil={profil} /> : <Navigate to={ROUTES.profilPro('verification')} replace />
   if (!profil || !profilDossierComplet(profil)) return <Navigate to={ROUTES.profilPro()} replace />
   if (etape === 'justificatifs') return <JustificatifsDossier compteId={account.id} profil={profil} />
-  return diplomeJoint(profil) ? <VerificationDossier compte={account} profil={profil} /> : <Navigate to={ROUTES.profilPro('justificatifs')} replace />
+  return piecesObligatoiresJointes(profil) ? <VerificationDossier compte={account} profil={profil} /> : <Navigate to={ROUTES.profilPro('justificatifs')} replace />
 }
 

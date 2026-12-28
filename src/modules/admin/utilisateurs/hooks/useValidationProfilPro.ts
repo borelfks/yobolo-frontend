@@ -25,7 +25,7 @@ export function useValidationProfilPro() {
         type: 'profilPro',
         titre: statut === 'Validé' ? fr('notification.valideTitre') : fr('notification.refuseTitre'),
         texte: statut === 'Validé' ? fr('notification.valideTexte') : fr('notification.refuseTexte', { motif: motif.trim() }),
-        vers: ROUTES.profilPro('soumis'),
+        vers: ROUTES.profil,
       })
       await ajouterAuJournal({ qui: moi?.nom ?? '', action: statut === 'Validé' ? fr('journal.valide') : fr('journal.refuse'), objet: nom, ton: statut === 'Validé' ? 'green' : 'red' })
       toast.success(statut === 'Validé' ? t('valide', { nom }) : t('refuse', { nom }))

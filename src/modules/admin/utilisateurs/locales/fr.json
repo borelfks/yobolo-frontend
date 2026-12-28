@@ -855,7 +855,8 @@
     "justificatifs": {
       "diplome": "Justificatif : diplôme ou formation",
       "certificat": "Justificatif : certificat ou attestation",
-      "experience": "Justificatif : expérience professionnelle"
+      "experience": "Justificatif : expérience professionnelle",
+      "identite": "Justificatif : pièce d’identité"
     },
     "photo": "Photo du profil professionnel de {{nom}}"
   },

@@ -31,8 +31,8 @@ const enTete = (v: string, liste: string[] = []) => (v ? [v, ...liste.slice(1).f
 
 /**
  * « Créer mon profil candidat », étape 1 du dossier (image du client,
- * 2026-12-28) : les informations personnelles (la photo du profil professionnel,
- * à lui, qui ne change pas celle du compte ; nom, prénom, date de
+ * 2026-12-28) : les informations personnelles (la photo, la même que celle
+ * du compte depuis que Mon profil et le profil professionnel sont réunis ; nom, prénom, date de
  * naissance, pays, ville, téléphone, e-mail : celles du compte) et le projet
  * professionnel (un ou plusieurs métiers recherchés, filière, domaine, niveau d'expérience,
  * disponibilité : le profil professionnel). « Enregistrer le brouillon » garde
@@ -85,8 +85,8 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
     nom: compte.nom ?? reste.join(' '),
     prenom: compte.prenom ?? prenomDeduit,
     naissance: compte.naissance ?? '',
-    // La photo du profil professionnel, à lui : elle ne change pas celle du compte (Mon profil).
-    photo: profil?.photo ?? '',
+    // Une seule photo depuis que Mon profil et le profil professionnel sont réunis (2026-12-28).
+    photo: profil?.photo || compte.avatar || '',
     pays: paysDepart,
     ville: villeDepart,
     telephone: chiffresDuNumero(compte.telephone),
@@ -122,6 +122,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
       nom,
       name: `${prenom} ${nom}`.trim(),
       naissance: v.naissance || undefined,
+      ...(v.photo ? { avatar: v.photo } : {}),
       ...(email && z.email().safeParse(email).success ? { identifiant: email } : {}),
       // Un nouveau numéro n'est enregistré qu'une fois confirmé par son code.
       ...(telephoneVerifie && v.telephone ? { telephone: formaterNumero(v.telephone), telephoneVerifie: true } : {}),

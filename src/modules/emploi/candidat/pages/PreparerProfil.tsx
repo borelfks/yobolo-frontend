@@ -97,7 +97,7 @@ function Actions() {
     : profil?.statut === 'En attente' || profil?.statut === 'Validé'
       ? { vers: ROUTES.profilPro('soumis'), libelle: t('voirDossier') }
       : profil?.statut === 'Refusé'
-          ? { vers: ROUTES.profilPro(), libelle: t('corriger') }
+          ? { vers: ROUTES.monProfil('justificatifs'), libelle: t('corriger') }
           : { vers: ROUTES.profilPro(), libelle: t('commencer') }
   // Les boutons collés en bas de l'écran, comme sur l'offre et les formulaires (`PiedFormulaire`, demande du 2026-12-28).
   return (

@@ -43,7 +43,7 @@ export function AideEmploi() {
       <p className="text-sm text-foreground-soft">{t('texte')}</p>
       {EMPLOI_ACTIONS_ACTIVES ? (
         <Button asChild className="w-full">
-          <Lien to={profil?.statut === 'Validé' ? ROUTES.profilPro() : ROUTES.preparerProfil}>
+          <Lien to={profil?.statut === 'Validé' ? ROUTES.profil : ROUTES.preparerProfil}>
             <UserRound className="size-[18px]" aria-hidden />
             {profil?.statut === 'Validé' ? t('voir') : t('preparer')}
           </Lien>
