@@ -1,11 +1,11 @@
 import { useCollection } from '@/data'
-import type { PermisCode, StatutCompte, StatutConsultant, TypeEcole } from '@/shared/types'
+import type { PermisCode, StatutCompte, StatutConsultant, TypeEcole, StatutProfilPro } from '@/shared/types'
 import { statutConsultant } from '@/shared/utils/consultation'
 import { moyenne, statutDe } from '@/modules/admin/utilisateurs/utilisateursRegles'
 import { nomsDesDomaines, useAutoEcoles, useEtablissements } from '@/data/hooks'
 import { usePersonnes } from '@/modules/admin/hooks/usePersonnes'
 
-export type LignePersonne = { id: string; nom: string; telephone: string; ville: string; region?: string; inscritLe: string; statut: StatutCompte; derniereActivite: string; email?: string; photo?: string; civilite?: string }
+export type LignePersonne = { id: string; nom: string; telephone: string; ville: string; region?: string; inscritLe: string; statut: StatutCompte; derniereActivite: string; email?: string; photo?: string; civilite?: string; /** L'état de son profil professionnel : « brouillon » s'il n'est pas encore envoyé, rien sans profil. */ profilPro?: StatutProfilPro | 'brouillon' }
 export type LigneEtablissement = { id: string; nom: string; sigle: string; type: TypeEcole; logo?: string; ville: string; quartier: string; region: string; formations: number; note?: number; avis: number; statut: StatutCompte }
 export type LigneAutoEcole = { id: string; nom: string; logo?: string; ville: string; quartier: string; region: string; permis: PermisCode[]; note?: number; avis: number; statut: StatutCompte }
 export type LigneConsultant = { id: string; nom: string; photo: string; civilite?: string; domaine: string; ville: string; publications: number; statut: StatutCompte; /** La vérification par YIBOLO (inscription). */ verification: StatutConsultant }
@@ -29,9 +29,19 @@ export function useListeComptes() {
   const comptes = useCollection('comptes')
   const regionDe = useRegionDeVille()
 
+  const profils = useCollection('profilsPro')
   const lignesPersonnes: LignePersonne[] = personnes.map((p) => {
-    const compte = comptes.find((c) => c.role === 'utilisateur' && c.name === p.nom)
-    return { ...p, region: regionDe(p.ville), email: compte?.identifiant.includes('@') ? compte.identifiant : undefined, photo: compte?.avatar || undefined, civilite: compte?.civilite }
+    // Le compte de la personne, par son identifiant (pas par son nom : deux personnes peuvent le partager).
+    const compte = comptes.find((c) => c.id === p.id)
+    const profil = profils.find((x) => x.compteId === p.id)
+    return {
+      ...p,
+      region: regionDe(p.ville),
+      email: compte?.identifiant.includes('@') ? compte.identifiant : undefined,
+      photo: compte?.avatar || undefined,
+      civilite: compte?.civilite,
+      profilPro: profil ? (profil.statut ?? (profil.metiers.length ? 'brouillon' : undefined)) : undefined,
+    }
   })
 
   const lignesEcoles: LigneEtablissement[] = etablissements.map((e) => {

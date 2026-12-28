@@ -54,7 +54,9 @@
     "filtrer": "Filtrer",
     "reinitialiser": "Réinitialiser les filtres",
     "videTexte": "Modifiez la recherche ou les filtres.",
-    "videTexteRecherche": "Modifiez la recherche."
+    "videTexteRecherche": "Modifiez la recherche.",
+    "profilPro": "Profil professionnel",
+    "tousProfils": "Tous les profils"
   },
   "csv": {
     "telephone": "Téléphone",
@@ -67,17 +69,26 @@
       "total": "Personnes physiques",
       "actives": "Actives",
       "suspendues": "Suspendues",
-      "nouvelles": "Nouvelles (30 jours)"
+      "nouvelles": "Nouvelles (30 jours)",
+      "profilsAValider": "Profils à valider"
     },
     "colonnes": {
       "personne": "Personne",
       "ville": "Ville",
       "inscrite": "Inscrite le",
       "statut": "Statut",
-      "connexion": "Dernière connexion"
+      "connexion": "Dernière connexion",
+      "profilPro": "Profil professionnel"
     },
     "vide": "Aucune personne ne correspond à ces critères.",
-    "unite": "personnes"
+    "unite": "personnes",
+    "profils": {
+      "En attente": "À valider",
+      "Validé": "Validé",
+      "Refusé": "Non validé",
+      "brouillon": "Pas envoyé",
+      "aucun": "Sans profil"
+    }
   },
   "etablissements": {
     "recherche": "Rechercher un établissement, une ville…",

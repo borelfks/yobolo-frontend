@@ -54,7 +54,9 @@
     "filtrer": "Filter",
     "reinitialiser": "Reset filters",
     "videTexte": "Change the search or the filters.",
-    "videTexteRecherche": "Change the search."
+    "videTexteRecherche": "Change the search.",
+    "profilPro": "Professional profile",
+    "tousProfils": "All profiles"
   },
   "csv": {
     "telephone": "Phone",
@@ -67,17 +69,26 @@
       "total": "Individuals",
       "actives": "Active",
       "suspendues": "Suspended",
-      "nouvelles": "New (30 days)"
+      "nouvelles": "New (30 days)",
+      "profilsAValider": "Profiles to validate"
     },
     "colonnes": {
       "personne": "Person",
       "ville": "City",
       "inscrite": "Signed up",
       "statut": "Status",
-      "connexion": "Last sign-in"
+      "connexion": "Last sign-in",
+      "profilPro": "Professional profile"
     },
     "vide": "No one matches these criteria.",
-    "unite": "people"
+    "unite": "people",
+    "profils": {
+      "En attente": "To validate",
+      "Validé": "Validated",
+      "Refusé": "Not validated",
+      "brouillon": "Not sent",
+      "aucun": "No profile"
+    }
   },
   "etablissements": {
     "recherche": "Search an institution, a city…",
