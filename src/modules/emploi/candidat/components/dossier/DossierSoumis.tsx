@@ -79,9 +79,12 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
                   {[profil.ville, profil.pays].filter(Boolean).join(', ')}
                 </span>
               )}
-              <span className="mt-1.5 flex flex-col text-sm">
-                <span className="text-muted-foreground">{t('metier')}</span>
-                <b className="[overflow-wrap:anywhere] text-foreground">{profil.metiers.join(', ')}</b>
+              <span className="mt-1.5 flex items-start gap-1.5 text-sm">
+                <BriefcaseBusiness className="mt-0.5 size-4 shrink-0 text-foreground-soft" aria-hidden />
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-muted-foreground">{t('metier')}</span>
+                  <b className="[overflow-wrap:anywhere] text-foreground">{profil.metiers.join(', ')}</b>
+                </span>
               </span>
             </div>
           </div>
