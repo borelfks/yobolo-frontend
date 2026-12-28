@@ -75,7 +75,7 @@ export function JustificatifsDossier({ compteId, profil }: { compteId: string; p
       }
       const { revalide } = await enregistrerProfil(compteId, profil, { justificatifs })
       if (revalide) toast.info(t('revalider'))
-      void navigate({ href: ROUTES.dossierCandidat('verification'), ignoreBlocker: true })
+      void navigate({ href: ROUTES.profilPro('verification'), ignoreBlocker: true })
     } catch (err) {
       console.error(err)
       toast.error(tc('errors.save'))
@@ -111,7 +111,7 @@ export function JustificatifsDossier({ compteId, profil }: { compteId: string; p
       <PiedFormulaire
         modifie={modifie}
         debut={
-          <Button type="button" variant="outline" className="w-full lg:w-auto" onClick={() => void navigate({ href: ROUTES.dossierCandidat() })}>
+          <Button type="button" variant="outline" className="w-full lg:w-auto" onClick={() => void navigate({ href: ROUTES.profilPro() })}>
             <ArrowLeft aria-hidden />
             {t('justificatifs.retour')}
           </Button>

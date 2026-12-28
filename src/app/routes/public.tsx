@@ -34,7 +34,6 @@ import {
   OffreEmploi, EntrepriseEmploi, EntretienCandidature,
   OffresEmploi,
   PermisDetail,
-  VersDossierCandidat,
   PreparerProfil,
   DossierCandidat,
   PublicationLue,
@@ -117,11 +116,10 @@ export const routesPubliques = cadre.addChildren([
   page(P.candidatures, MesCandidatures),
   // « Mes publications » : une page du compte (espace personnel), comme avant ; aussi dans l'espace consultant.
   page(P.mesPublications, MesPublications, ['consultant']),
-  // L'ancien profil professionnel : réuni à « Mon profil » (document du client, 2026-12-28), il mène au dossier du candidat.
-  page(P.profilPro, VersDossierCandidat),
+  // Le profil professionnel : le dossier du candidat (document du client, 2026-12-28), qui remplace l'ancienne page en deux onglets.
+  page(P.profilPro, DossierCandidat),
   // Le dossier du candidat (image du client, 2026-12-28) : « Préparez votre profil candidat » est aussi ouverte aux visiteurs (GardeConnexion).
   page(P.preparerProfil, PreparerProfil),
-  page(P.dossierCandidat, DossierCandidat),
   page(ROUTES.courses, HorsPerimetre),
   page(ROUTES.library, HorsPerimetre),
   page(ROUTES.help, Aide, TOUS),

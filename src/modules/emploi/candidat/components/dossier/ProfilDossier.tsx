@@ -141,7 +141,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
         const fait = await sauver(v)
         if (!fait) return
         if (fait.revalide) toast.info(t('revalider'))
-        void navigate({ href: ROUTES.dossierCandidat('justificatifs'), ignoreBlocker: true })
+        void navigate({ href: ROUTES.profilPro('justificatifs'), ignoreBlocker: true })
       } catch (err) {
         console.error(err)
         toast.error(tc('errors.save'))

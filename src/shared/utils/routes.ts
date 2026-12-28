@@ -61,12 +61,13 @@ export const ROUTES = {
   /** Les candidatures envoyées par une personne (menu du compte). */
   candidatures: '/candidatures',
   mesPublications: '/mes-publications',
-  /** L'ancienne adresse du profil professionnel : elle mène au dossier du candidat (son suivi une fois envoyé, sinon l'étape 1 ; 2026-12-28). */
-  profilPro: () => '/profil-professionnel',
+  /**
+   * Le profil professionnel d'une personne : depuis le 2026-12-28, le dossier du candidat, étape par étape :
+   * Profil (sans segment), « justificatifs », « verification », puis « soumis » (son suivi).
+   */
+  profilPro: (etape?: 'justificatifs' | 'verification' | 'soumis') => withTab('/profil-professionnel', etape),
   /** « Préparez votre profil candidat » (espace public de l'Emploi, image du client, 2026-12-28) : ce qu'il faut réunir et les trois étapes. */
   preparerProfil: '/emploi/preparer-mon-profil',
-  /** Le dossier du candidat, étape par étape : Profil (sans segment), « justificatifs », « verification », puis « soumis ». */
-  dossierCandidat: (etape?: 'justificatifs' | 'verification' | 'soumis') => withTab('/dossier-candidat', etape),
   /** Formations en ligne et bibliothèque (cartes de la landing) : pas encore réalisées. */
   courses: '/formations',
   library: '/bibliotheque',
@@ -236,7 +237,6 @@ export const ROUTE_PATTERNS = {
   mesPublications: 'mes-publications',
   profilPro: 'profil-professionnel/{-$tab}',
   preparerProfil: 'emploi/preparer-mon-profil',
-  dossierCandidat: 'dossier-candidat/{-$tab}',
   parametres: 'parametres',
   espacePreinscription: 'mon-espace/preinscriptions/$id',
   espaceInscription: 'mon-espace/auto-ecole/$id',

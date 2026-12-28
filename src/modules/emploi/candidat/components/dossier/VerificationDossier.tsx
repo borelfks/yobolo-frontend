@@ -72,7 +72,7 @@ export function VerificationDossier({ compte, profil }: { compte: Compte; profil
     setEnCours(true)
     try {
       await enregistrerProfil(compte.id, profil, { reference: profil.reference ?? nouvelleReference(profils) }, { envoyer: true })
-      void navigate({ href: ROUTES.dossierCandidat('soumis') })
+      void navigate({ href: ROUTES.profilPro('soumis') })
     } catch (err) {
       console.error(err)
       toast.error(tc('errors.save'))
@@ -93,14 +93,14 @@ export function VerificationDossier({ compte, profil }: { compte: Compte; profil
           </Encadre>
         </div>
       </EnTeteDossier>
-      <CarteRecap icone={UserRound} titre={t('verification.profil')} vers={ROUTES.dossierCandidat()}>
+      <CarteRecap icone={UserRound} titre={t('verification.profil')} vers={ROUTES.profilPro()}>
         <Ligne cle={t('verification.nom')}>{compte.name}</Ligne>
         <Ligne cle={t('verification.localisation')}>{[profil.ville, profil.pays].filter(Boolean).join(', ')}</Ligne>
         <Ligne cle={t('verification.metier')}>{profil.metiers.join(', ')}</Ligne>
         <Ligne cle={t('verification.filiere')}>{(profil.filieres ?? []).map((id) => nomenclature.find((e) => e.id === id)?.nom ?? id).join(', ')}</Ligne>
         <Ligne cle={t('verification.domaine')}>{profil.domaines.map((id) => domaines.find((d) => d.id === id)?.nom ?? id).join(', ')}</Ligne>
       </CarteRecap>
-      <CarteRecap icone={FileText} titre={t('verification.justificatifs')} vers={ROUTES.dossierCandidat('justificatifs')}>
+      <CarteRecap icone={FileText} titre={t('verification.justificatifs')} vers={ROUTES.profilPro('justificatifs')}>
         {CATEGORIES_JUSTIFICATIF.map((c) => {
           const pieces = piecesDe(profil, c)
           return (
@@ -141,7 +141,7 @@ export function VerificationDossier({ compte, profil }: { compte: Compte; profil
       </div>
       <PiedFormulaire
         debut={
-          <Button type="button" variant="outline" className="w-full lg:w-auto" onClick={() => void navigate({ href: ROUTES.dossierCandidat('justificatifs') })}>
+          <Button type="button" variant="outline" className="w-full lg:w-auto" onClick={() => void navigate({ href: ROUTES.profilPro('justificatifs') })}>
             <ArrowLeft aria-hidden />
             {t('verification.retour')}
           </Button>

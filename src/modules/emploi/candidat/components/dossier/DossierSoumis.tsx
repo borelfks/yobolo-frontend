@@ -33,7 +33,7 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
           <Encadre ton="erreur" icone={CircleAlert}>
             <b className="block">{t('refuse')}</b>
             {profil.motifRefus && t('motif', { motif: profil.motifRefus })}{' '}
-            <Lien to={ROUTES.dossierCandidat()} className="font-bold">
+            <Lien to={ROUTES.profilPro()} className="font-bold">
               {t('corriger')}
             </Lien>
           </Encadre>
@@ -57,7 +57,7 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
       </CarteCompte>
       {!decide && (
         <Encadre ton="info" icone={Info}>
-          <Trans t={t} i18nKey="informer" components={{ lien: <Lien to={ROUTES.dossierCandidat('justificatifs')} className="font-bold" /> }} />
+          <Trans t={t} i18nKey="informer" components={{ lien: <Lien to={ROUTES.profilPro('justificatifs')} className="font-bold" /> }} />
         </Encadre>
       )}
       <Carte className="gap-4">
@@ -113,7 +113,7 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
       )}
       <div className="flex flex-col gap-2 px-4 sm:flex-row sm:justify-center sm:gap-3 lg:px-0">
         <Button asChild size="lg">
-          <Lien to={ROUTES.profil}>
+          <Lien to={ROUTES.profilPro()}>
             <UserRound aria-hidden />
             {t('voirProfil')}
           </Lien>

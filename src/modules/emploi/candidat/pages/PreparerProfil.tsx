@@ -95,10 +95,10 @@ function Actions() {
   const principal = !account
     ? { vers: ROUTES.signUp, libelle: t('creerCompte') }
     : profil?.statut === 'En attente' || profil?.statut === 'Validé'
-      ? { vers: ROUTES.dossierCandidat('soumis'), libelle: t('voirDossier') }
+      ? { vers: ROUTES.profilPro('soumis'), libelle: t('voirDossier') }
       : profil?.statut === 'Refusé'
-          ? { vers: ROUTES.dossierCandidat(), libelle: t('corriger') }
-          : { vers: ROUTES.dossierCandidat(), libelle: t('commencer') }
+          ? { vers: ROUTES.profilPro(), libelle: t('corriger') }
+          : { vers: ROUTES.profilPro(), libelle: t('commencer') }
   return (
     <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
       <Button asChild size="lg">
@@ -106,7 +106,7 @@ function Actions() {
       </Button>
       {!account && (
         <Button asChild size="lg" variant="outline">
-          <Lien to={ROUTES.signInVers(ROUTES.dossierCandidat())}>{t('seConnecter')}</Lien>
+          <Lien to={ROUTES.signInVers(ROUTES.profilPro())}>{t('seConnecter')}</Lien>
         </Button>
       )}
       <Button asChild size="lg" variant="link">
