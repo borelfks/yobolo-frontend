@@ -508,5 +508,17 @@
       "voirProfil": "View my profile",
       "tableau": "Back to dashboard"
     }
+  },
+  "publier": {
+    "titre": "Post a job offer",
+    "texte": "To post offers, you need a Business account, separate from your personal account.",
+    "verification": "YIBOLO verifies your company before it can post.",
+    "deconnexion": "To create or open this account, you will be signed out of your personal account.",
+    "creer": "Create a business account",
+    "dejaCompte": "Already have a business account?",
+    "seConnecter": "Sign in",
+    "annuler": "Cancel",
+    "confirmerInscription": "You will leave your personal account to create your company's account.",
+    "confirmerConnexion": "You will leave your personal account to sign in to your company's account."
   }
 }

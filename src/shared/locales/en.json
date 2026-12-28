@@ -1029,5 +1029,11 @@
     "utiliser": "Use this photo",
     "apercu": "The photo taken",
     "indisponible": "No camera is available (or access was denied). Choose a saved photo instead."
+  },
+  "deconnexion": {
+    "titre": "Sign out?",
+    "texte": "You will need to enter your credentials again to come back to YIBOLO.",
+    "annuler": "Cancel",
+    "confirmer": "Sign out"
   }
 }

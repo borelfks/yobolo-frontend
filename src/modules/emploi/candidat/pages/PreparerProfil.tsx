@@ -5,7 +5,7 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
-import { Encadre } from '@/shared/blocs/Formulaire'
+import { Encadre, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { SkeletonList, SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
@@ -99,19 +99,20 @@ function Actions() {
       : profil?.statut === 'Refusé'
           ? { vers: ROUTES.profilPro(), libelle: t('corriger') }
           : { vers: ROUTES.profilPro(), libelle: t('commencer') }
+  // Les boutons collés en bas de l'écran, comme sur l'offre et les formulaires (`PiedFormulaire`, demande du 2026-12-28).
   return (
-    <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
-      <Button asChild size="lg">
-        <Lien to={principal.vers}>{principal.libelle}</Lien>
+    <PiedFormulaire>
+      <Button asChild size="lg" variant="link">
+        <Lien to={ROUTES.emploi}>{t('parcourir')}</Lien>
       </Button>
       {!account && (
         <Button asChild size="lg" variant="outline">
           <Lien to={ROUTES.signInVers(ROUTES.profilPro())}>{t('seConnecter')}</Lien>
         </Button>
       )}
-      <Button asChild size="lg" variant="link">
-        <Lien to={ROUTES.emploi}>{t('parcourir')}</Lien>
+      <Button asChild size="lg">
+        <Lien to={principal.vers}>{principal.libelle}</Lien>
       </Button>
-    </div>
+    </PiedFormulaire>
   )
 }

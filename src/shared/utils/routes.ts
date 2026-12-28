@@ -116,6 +116,8 @@ export const ROUTES = {
   /** La connexion, puis retour à la page demandée (un visiteur qui ouvre une page réservée aux comptes). */
   signInVers: (retour: string) => `/connexion?retour=${encodeURIComponent(retour)}`,
   signUp: '/inscription',
+  /** L'inscription avec le profil Entreprise déjà choisi (« Publier une offre » d'une personne, 2026-12-28). */
+  signUpEntreprise: '/inscription?profil=entreprise',
   /** Mot de passe oublié : numéro, code reçu (OTP), nouveau mot de passe. */
   forgotPassword: '/mot-de-passe-oublie',
 

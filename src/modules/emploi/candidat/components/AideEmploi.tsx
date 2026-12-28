@@ -1,8 +1,9 @@
 import { BriefcaseBusiness, Sparkles, SquareArrowOutUpRight, UserRound } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useProfilPro } from '@/data/hooks'
 import { genreEspace } from '@/modules/compte/auth/espaces'
+import { FenetrePublierOffre } from '@/modules/emploi/candidat/components/FenetrePublierOffre'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CarteVerte } from '@/shared/blocs/RubriquesPliables'
 import { Button } from '@/shared/shadcn/button'
@@ -26,7 +27,8 @@ function LienAction({ to, className, children }: { to: string; className: string
  * 2026-12-24) : le profil professionnel, que YIBOLO compare à chaque offre
  * (« Votre profil et cette offre » de la fiche), « Préparer mon profil » (la
  * page « Préparez votre profil candidat » ; « Voir mon profil » une fois validé) ; puis « Vous recrutez ? Publier une
- * offre » : l'espace entreprise où la personne est invitée, sinon la création d'un compte entreprise. Sur
+ * offre » : l'espace entreprise où la personne est invitée, sinon une fenêtre qui
+ * explique qu'il faut un compte Entreprise (`FenetrePublierOffre`). Sur
  * téléphone, pliable et fermée au départ (`CarteVerte`).
  */
 export function AideEmploi() {
@@ -34,7 +36,9 @@ export function AideEmploi() {
   const { account, espaces } = useSession()
   const profil = useProfilPro(account?.id)
   const entreprise = espaces.some((e) => genreEspace(e) === 'entreprise')
+  const [publier, setPublier] = useState(false)
   return (
+    <>
     <CarteVerte icone={Sparkles} titre={t('titre')}>
       <p className="text-sm text-foreground-soft">{t('texte')}</p>
       {EMPLOI_ACTIONS_ACTIVES ? (
@@ -54,12 +58,23 @@ export function AideEmploi() {
         <BriefcaseBusiness className="mt-0.5 size-6 shrink-0 text-foreground-soft" aria-hidden />
         <p className="flex flex-col text-sm">
           <b className="font-bold text-foreground">{t('recrutez')}</b>
-          <LienAction to={entreprise ? ROUTES.entreprise.nouvelleOffre : ROUTES.signUp} className="inline-flex items-center gap-1.5 font-semibold text-primary underline">
-            {t('publier')}
-            <SquareArrowOutUpRight className="size-4" aria-hidden />
-          </LienAction>
+          {entreprise ? (
+            <LienAction to={ROUTES.entreprise.nouvelleOffre} className="inline-flex items-center gap-1.5 font-semibold text-primary underline">
+              {t('publier')}
+              <SquareArrowOutUpRight className="size-4" aria-hidden />
+            </LienAction>
+          ) : (
+            // Une personne : la fenêtre dit qu'il faut un compte Entreprise, avant toute déconnexion.
+            <Button variant="link" className="h-auto justify-start gap-1.5 self-start p-0 text-sm font-semibold underline" disabled={!EMPLOI_ACTIONS_ACTIVES} onClick={() => setPublier(true)}>
+              {t('publier')}
+              <SquareArrowOutUpRight className="size-4" aria-hidden />
+            </Button>
+          )}
         </p>
       </div>
     </CarteVerte>
+    {/* Hors de la carte : sur téléphone, elle montre son contenu en deux exemplaires. */}
+    <FenetrePublierOffre ouverte={publier} onFermer={() => setPublier(false)} />
+    </>
   )
 }

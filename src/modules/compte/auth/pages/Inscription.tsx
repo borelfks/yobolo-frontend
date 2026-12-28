@@ -9,7 +9,8 @@ import { ArrowLeft } from 'lucide-react'
 import { CadreAuth, CarteAuth } from '@/app/layouts/AuthLayout'
 import { data } from '@/data'
 import { useComptes, useDecoupage } from '@/data/hooks'
-import { ETAPES, PAR_TYPE, typeDuCompte, type Etape, type Profil, type TypeEtablissement } from '@/modules/compte/auth/authInscription'
+import { ETAPES, PAR_TYPE, PROFILS, typeDuCompte, type Etape, type Profil, type TypeEtablissement } from '@/modules/compte/auth/authInscription'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { accueilEspace } from '@/modules/compte/auth/espaces'
 import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/telephone'
 import { ChoixProfil, NavigationEtapes } from '@/modules/compte/auth/components/ChoixInscription'
@@ -58,7 +59,10 @@ export function Inscription() {
   // Une organisation dont le numéro vient d'être confirmé à la connexion reprend ici, à l'étape des documents.
   const reprise = (useLocation().state as { reprise?: string } | null)?.reprise
   const [brouillon, setBrouillon] = useState<Compte | null>(() => comptes.find((c) => c.id === reprise) ?? null)
-  const [profil, setProfil] = useState<Profil>(profilDe(brouillon))
+  // `?profil=entreprise` : le profil choisi d'avance (« Publier une offre » d'une personne).
+  const [recherche] = useParametresRecherche()
+  const demande = PROFILS.find((p) => p === recherche.get('profil'))
+  const [profil, setProfil] = useState<Profil>(brouillon ? profilDe(brouillon) : (demande ?? 'personne'))
   const [etape, setEtape] = useState<Etape>(brouillon ? 'verification' : 'profil')
   const [typeEtab, setTypeEtab] = useState<TypeEtablissement>(typeDuCompte(brouillon?.typeEtablissement))
   // La saisie de « Infos » d'une école ou d'une entreprise, gardée pour y revenir (sans le mot de passe).

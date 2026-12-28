@@ -508,5 +508,17 @@
       "voirProfil": "Voir mon profil",
       "tableau": "Retour au tableau de bord"
     }
+  },
+  "publier": {
+    "titre": "Publier une offre",
+    "texte": "Pour publier des offres, il faut un compte Entreprise, distinct de votre compte personnel.",
+    "verification": "Votre entreprise est vérifiée par YIBOLO avant de publier.",
+    "deconnexion": "Pour créer ou ouvrir ce compte, vous serez déconnecté de votre compte personnel.",
+    "creer": "Créer un compte entreprise",
+    "dejaCompte": "Vous avez déjà un compte entreprise ?",
+    "seConnecter": "Se connecter",
+    "annuler": "Annuler",
+    "confirmerInscription": "Vous allez quitter votre compte personnel pour créer le compte de votre entreprise.",
+    "confirmerConnexion": "Vous allez quitter votre compte personnel pour vous connecter au compte de votre entreprise."
   }
 }

@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Bell, ChevronDown, CircleHelp, LogOut, SlidersVertical, type LucideIcon } from 'lucide-react'
 import { useCollectionWhenReady } from '@/data'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
+import { ConfirmerDeconnexion } from '@/shared/blocs/ConfirmerDeconnexion'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { Lien } from '@/shared/ui/Lien'
 import { LienActif } from '@/shared/ui/LienActif'
@@ -93,6 +95,8 @@ export function MenuCompte() {
   const { t } = useTranslation('layout')
   const { signOut } = useSession()
   const navigate = useNavigate()
+  // « Se déconnecter » demande confirmation (2026-12-28).
+  const [confirmer, setConfirmer] = useState(false)
   // « Mes espaces » (une personne seulement ; l'équipe YIBOLO n'en a pas) ; pastille : des non lues dans un autre espace.
   const { mesEspaces, ailleurs } = useMesEspaces()
   const r = useResumeCompte()
@@ -173,10 +177,7 @@ export function MenuCompte() {
           <DropdownMenuSeparator className="mx-1 my-1.5" />
           <DropdownMenuItem
             className={cn(entree, 'text-destructive-hover focus:text-destructive-hover [&_svg]:text-destructive-hover')}
-            onSelect={() => {
-              signOut()
-              navigate({ href: ROUTES.signIn })
-            }}
+            onSelect={() => setConfirmer(true)}
           >
             <LogOut aria-hidden />
             {t('compte.deconnexion')}
@@ -191,6 +192,14 @@ export function MenuCompte() {
           </div>
         </DropdownMenuContent>
       </DropdownMenu>
+      <ConfirmerDeconnexion
+        ouverte={confirmer}
+        onFermer={() => setConfirmer(false)}
+        onConfirmer={() => {
+          signOut()
+          void navigate({ href: ROUTES.signIn })
+        }}
+      />
     </>
   )
 }

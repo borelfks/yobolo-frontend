@@ -1029,5 +1029,11 @@
     "utiliser": "Utiliser cette photo",
     "apercu": "La photo prise",
     "indisponible": "Aucune caméra n’est disponible (ou l’accès a été refusé). Choisissez plutôt une photo enregistrée."
+  },
+  "deconnexion": {
+    "titre": "Se déconnecter ?",
+    "texte": "Vous devrez saisir de nouveau vos identifiants pour revenir sur YIBOLO.",
+    "annuler": "Annuler",
+    "confirmer": "Se déconnecter"
   }
 }

@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { toggleVariants } from '@/shared/shadcn/variants'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { ImageParDefaut } from './ImageParDefaut'
 import { CadreLateral, NavLaterale, type LienLateral } from './MenuLateral'
+import { ConfirmerDeconnexion } from './ConfirmerDeconnexion'
 import { LogOut } from 'lucide-react'
 
 export type LienCompte = { cle: string; vers: string; libelle: string; icone: LienLateral['icone']; actif: boolean; /** Allumé seulement sur son adresse exacte. */ end?: boolean; /** Pastille rouge (notifications non lues). */ badge?: number }
@@ -31,7 +32,10 @@ export function CadreCompte({
   children: ReactNode
 }) {
   const ouvert = liens.find((l) => l.actif)
+  // « Se déconnecter » demande confirmation (2026-12-28).
+  const [confirmer, setConfirmer] = useState(false)
   return (
+    <>
     <CadreLateral
       libelleMenu={titreMenu}
       rubrique={ouvert?.libelle ?? ''}
@@ -59,7 +63,7 @@ export function CadreCompte({
             pied={
               <button
                 type="button"
-                onClick={sortie.onClick}
+                onClick={() => setConfirmer(true)}
                 className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 border-l-[3px] border-transparent px-4 py-2 text-left text-sm font-semibold text-destructive-hover hover:bg-background"
               >
                 <LogOut className="size-[18px] shrink-0" aria-hidden />
@@ -72,6 +76,8 @@ export function CadreCompte({
     >
       {children}
     </CadreLateral>
+    <ConfirmerDeconnexion ouverte={confirmer} onFermer={() => setConfirmer(false)} onConfirmer={sortie.onClick} />
+    </>
   )
 }
 

@@ -1,8 +1,10 @@
 import { ChevronDown, ExternalLink, List, LogOut, Shield } from 'lucide-react'
+import { useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { ConfirmerDeconnexion } from '@/shared/blocs/ConfirmerDeconnexion'
 import { ROUTES } from '@/shared/utils/routes'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { ADRESSE_SITE } from './navigation'
@@ -15,6 +17,8 @@ export function MenuCompte({ moi, mobile }: { moi: Moi; mobile: boolean }) {
   const { t } = useTranslation('admin-cadre')
   const navigate = useNavigate()
   const { signOut } = useSession()
+  // « Se déconnecter » demande confirmation (2026-12-28).
+  const [confirmer, setConfirmer] = useState(false)
   const role = t(`roles.${moi.role}`)
   // La déconnexion du site : retour à la connexion, commune à tous les comptes.
   const sortir = () => {
@@ -23,6 +27,7 @@ export function MenuCompte({ moi, mobile }: { moi: Moi; mobile: boolean }) {
     void navigate({ href: ROUTES.signIn })
   }
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t('compte.aria', { nom: moi.nom, role })}
@@ -71,12 +76,14 @@ export function MenuCompte({ moi, mobile }: { moi: Moi; mobile: boolean }) {
           </a>
         </DropdownMenuItem>
         <DropdownMenuSeparator className="mx-1" />
-        <DropdownMenuItem onSelect={sortir} className="min-h-11 gap-3 rounded-md px-3 text-destructive-hover focus:text-destructive-hover">
+        <DropdownMenuItem onSelect={() => setConfirmer(true)} className="min-h-11 gap-3 rounded-md px-3 text-destructive-hover focus:text-destructive-hover">
           <LogOut className="size-5" aria-hidden />
           {t('compte.deconnexion')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    <ConfirmerDeconnexion ouverte={confirmer} onFermer={() => setConfirmer(false)} onConfirmer={sortir} />
+    </>
   )
 }
 

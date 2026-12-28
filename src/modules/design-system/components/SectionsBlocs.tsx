@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, XAxis } from 'recharts'
 import { Avatar, AvatarFallback } from '@/shared/shadcn/avatar'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
+import { ConfirmerDeconnexion } from '@/shared/blocs/ConfirmerDeconnexion'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/shared/shadcn/alert-dialog'
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/shared/shadcn/breadcrumb'
 import { Button } from '@/shared/shadcn/button'
@@ -127,6 +128,7 @@ export function SectionSurfaces() {
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
+        <DemoDeconnexion />
         <Tooltip>
           <TooltipTrigger asChild>
             <Button variant="ghost">Survolez-moi</Button>
@@ -291,5 +293,18 @@ export function SectionEtats() {
         ))}
       </div>
     </Section>
+  )
+}
+
+/** « Se déconnecter ? » : la confirmation commune à toutes les déconnexions. */
+function DemoDeconnexion() {
+  const [ouverte, setOuverte] = useState(false)
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOuverte(true)}>
+        Se déconnecter
+      </Button>
+      <ConfirmerDeconnexion ouverte={ouverte} onFermer={() => setOuverte(false)} onConfirmer={() => setOuverte(false)} />
+    </>
   )
 }

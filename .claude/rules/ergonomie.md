@@ -48,7 +48,7 @@ Les façons de faire décidées avec le porteur du projet, valables **sur tous l
 1. « Signaler » se trouve dans le menu **⋯** (trois points) d'une publication, aussi dans son détail ; Utile · Signaler sous chaque avis. Après un signalement, seul le message « Signalement transmis. » : la publication reste comme avant (ni bandeau « Publication signalée », ni « Annuler le signalement », décision du 2026-12-14) ; l'équipe YIBOLO la reçoit dans Signalements › À traiter ; la signaler de nouveau dit « Vous aviez déjà signalé ce contenu. ».
 2. Le menu du compte ne contient que des **lieux** (profil, favoris, espace, paramètres, aide, se déconnecter).
 3. « Partager » : la feuille de partage du téléphone, sinon le lien copié (« Lien copié »).
-4. Une confirmation (`AlertDialog`) avant une action qu'on ne peut pas défaire : supprimer, retirer, refuser, quitter sans enregistrer.
+4. Une confirmation (`AlertDialog`) avant une action qu'on ne peut pas défaire : supprimer, retirer, refuser, quitter sans enregistrer, **se déconnecter** (`ConfirmerDeconnexion`, 2026-12-28 ; « Publier une offre » d'une personne prévient de la déconnexion dans sa propre fenêtre).
 5. Retour : sur une page sans menu, un « Retour » qui revient à la **page précédente** (pas à un lieu fixe) ; dans un espace, le menu suffit.
 
 ## Photos et vidéos
