@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate, useParams } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { ArrowLeft, Bell, CalendarClock, CircleCheck, Clock, ExternalLink, Eye, FileText, Info, Layers, Lightbulb, Lock, MapPin, MessageSquare, Route, Send, ShieldCheck, Target, Trash2 } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, Bell, CalendarClock, CircleCheck, Clock, ExternalLink, Eye, FileText, Info, Layers, Lightbulb, Lock, MapPin, MessageSquare, Route, Send, ShieldCheck, Target, Trash2 } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useCandidaturesCompte, useOffresResumees, type OffreResumee } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
@@ -162,10 +162,10 @@ function Suivi({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
           <CarteTitre icone={Layers} titre={t('offreEntreprise')}>
             <span className="flex items-center gap-3">
               <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-12 shrink-0 rounded-md border border-border text-xs" />
-              <span className="flex min-w-0 flex-col">
-                <b className="text-sm [overflow-wrap:anywhere] text-foreground">{o.entreprise.nom}</b>
-                {o.entreprise.statut === 'Validée' && <span className="text-xs text-muted-foreground">{t('verifiee')}</span>}
-              </span>
+              <b className="flex min-w-0 items-center gap-1.5 text-sm [overflow-wrap:anywhere] text-foreground">
+                {o.entreprise.nom}
+                {o.entreprise.statut === 'Validée' && <BadgeCheck className="size-4 shrink-0 text-success" aria-label={t('verifiee')} />}
+              </b>
             </span>
             <b className="text-base [overflow-wrap:anywhere] text-foreground">{o.titre}</b>
             <span className="flex items-center gap-1.5 text-sm text-foreground-soft">

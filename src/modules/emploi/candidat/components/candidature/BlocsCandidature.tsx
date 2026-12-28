@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { lieuOffre } from '@/modules/emploi/candidat/candidatCandidature'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { BadgeCheck, Bell, CalendarDays, CircleCheck, FileText, MapPin, Paperclip, ShieldCheck } from 'lucide-react'
+import { BadgeCheck, Bell, CalendarDays, CircleCheck, FileText, MapPin, Paperclip } from 'lucide-react'
 import { data } from '@/data'
 import { useRegions, type OffreResumee } from '@/data/hooks'
 import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
@@ -25,12 +25,7 @@ export function CarteOffreMini({ offre: o, sansCadre = false, className }: { off
         <b className="text-base leading-snug [overflow-wrap:anywhere] text-foreground">{o.titre}</b>
         <span className="flex flex-wrap items-center gap-1.5 text-sm text-foreground">
           {o.entreprise.nom}
-          {o.entreprise.statut === 'Validée' && (
-            <>
-              <BadgeCheck className="size-4 text-success" aria-hidden />
-              <Badge variant="blue">{t('verifiee')}</Badge>
-            </>
-          )}
+          {o.entreprise.statut === 'Validée' && <BadgeCheck className="size-4 text-success" aria-label={t('verifiee')} />}
         </span>
         <span className="flex items-center gap-1.5 text-sm text-foreground-soft">
           <MapPin className="size-4 shrink-0" aria-hidden />
@@ -111,17 +106,9 @@ export function ResumeCandidature({ c, offre: o }: { c: Candidature; offre: Offr
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1 border-border lg:border-l lg:pl-5">
         <b className="text-lg leading-snug [overflow-wrap:anywhere] text-primary-strong">{o.titre}</b>
-        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground-soft">
-          <span className="inline-flex items-center gap-1.5">
-            <MapPin className="size-4" aria-hidden />
-            {lieuOffre(o)}
-          </span>
-          {o.entreprise.statut === 'Validée' && (
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="size-4 text-success" aria-hidden />
-              {t('verifiee')}
-            </span>
-          )}
+        <span className="inline-flex items-center gap-1.5 text-sm text-foreground-soft">
+          <MapPin className="size-4" aria-hidden />
+          {lieuOffre(o)}
         </span>
       </span>
       <span className="flex flex-col items-start gap-1.5 border-border text-sm lg:border-l lg:pl-5">
