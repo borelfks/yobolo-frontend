@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { CalendarClock, MapPin, MonitorPlay } from 'lucide-react'
 import { isToday, isTomorrow } from 'date-fns'
 import { useCollection } from '@/data'
+import { usePhotoPro } from '@/data/hooks'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 import { BadgeEntretien } from '@/shared/blocs/BadgesEmploi'
 import { BandeauChiffres, CartePro, EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
@@ -56,6 +57,8 @@ function Liste() {
   const tous = useCollection('entretiens').filter((e) => e.entrepriseId === entreprise?.id)
   const comptes = useCollection('comptes')
   const [maintenant] = useState(() => new Date())
+  // La photo du candidat : celle de son profil professionnel, sinon de son compte.
+  const photoPro = usePhotoPro()
   if (!entreprise) return <MessagePage type="404" />
   const vue: VueEntretiens = VUES_ENTRETIENS.find((v) => v === params.get('vue')) ?? 'aVenir'
   const nombre = (v: VueEntretiens) => tous.filter((e) => vueDe(e) === v).length
@@ -101,7 +104,7 @@ function Liste() {
                           <span className="text-xs font-semibold text-primary-strong">{jour(e)}</span>
                           <b className="text-lg text-foreground">{formaterDate(e.quand, 'heure')}</b>
                         </span>
-                        <Portrait src={c?.avatar || undefined} civilite={c?.civilite} taille="moyenne" />
+                        <Portrait src={photoPro(c)} civilite={c?.civilite} taille="moyenne" />
                       </>
                     }
                     titre={e.candidatNom}

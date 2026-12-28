@@ -33,9 +33,10 @@ function MentionDefinitive() {
 }
 
 /**
- * « Postuler » (canevas : Postuler, profil requis, postuler sans profil) :
- * sans profil professionnel vérifié, une fenêtre d'abord, qui propose de le
- * compléter ou de continuer. La candidature demande les pièces choisies par
+ * « Postuler » : seulement avec un profil professionnel vérifié par YIBOLO
+ * (demande du 2026-12-28 : « on ne peut plus postuler sans avoir fait vérifier
+ * son profil ») ; sinon, une fenêtre qui dit où en est le profil et mène au
+ * dossier, sans « Continuer ma candidature ». La candidature demande les pièces choisies par
  * l'entreprise, à joindre à chaque candidature, CV compris (jamais repris du
  * profil, demande du 2026-12-04) ; avec un profil vérifié, la candidature porte
  * la mention « Profil vérifié ». L'entreprise est prévenue.
@@ -48,22 +49,21 @@ export function FenetrePostuler({ offre: o, profil, consultant, ouverte, onFerme
   const verifie = profilVerifie(profil)
   // Un consultant vérifié par YIBOLO : sa candidature porte aussi la mention « Profil vérifié »
   const consultantVerifie = !!consultant && statutConsultant(consultant) === 'Validé'
-  const [suite, setSuite] = useState(false)
   const [fichiers, setFichiers] = useState<Partial<Record<PieceDemandee, File>>>({})
   const [message, setMessage] = useState('')
   const [erreur, setErreur] = useState('')
   const [envoi, setEnvoi] = useState(false)
 
   const fermer = () => {
-    setSuite(false)
     setFichiers({})
     setMessage('')
     setErreur('')
     onFermer()
   }
+  // Le dossier : son suivi une fois envoyé, sinon l'étape à faire.
   const allerAuProfil = () => {
     fermer()
-    void navigate({ href: ROUTES.profilPro() })
+    void navigate({ href: profil?.statut === 'En attente' ? ROUTES.profilPro('soumis') : ROUTES.profilPro() })
   }
 
   const pieces = piecesDemandees(o)
@@ -122,8 +122,8 @@ export function FenetrePostuler({ offre: o, profil, consultant, ouverte, onFerme
     }
   }
 
-  // 1. Sans profil vérifié : la fenêtre « profil requis » d'abord (pas pour un consultant, qui n'a pas de profil professionnel).
-  if (!verifie && !suite && !consultant) {
+  // 1. Sans profil vérifié : pas de candidature, la fenêtre « profil requis » (pas pour un consultant, qui n'a pas de profil professionnel).
+  if (!verifie && !consultant) {
     const cas = !profil?.metiers.length ? 'vide' : profil.statut === 'En attente' ? 'attente' : profil.statut === 'Refusé' ? 'refuse' : 'brouillon'
     const titre = cas === 'attente' ? t('postuler.requis.titreAttente') : cas === 'refuse' ? t('postuler.requis.titreRefuse') : t('postuler.requis.titreVide')
     const texte =
@@ -142,8 +142,8 @@ export function FenetrePostuler({ offre: o, profil, consultant, ouverte, onFerme
         sousTitre={t('postuler.requis.sous', { offre: o.titre })}
         pied={
           <>
-            <Button variant="outline" onClick={() => setSuite(true)}>
-              {t('postuler.requis.continuer')}
+            <Button variant="outline" onClick={fermer}>
+              {t('postuler.requis.fermer')}
             </Button>
             <Button onClick={allerAuProfil}>{cas === 'attente' ? t('postuler.requis.voir') : t('postuler.requis.completer')}</Button>
           </>

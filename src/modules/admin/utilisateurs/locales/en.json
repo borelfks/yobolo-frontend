@@ -845,7 +845,8 @@
       "diplome": "Supporting document: diploma or training",
       "certificat": "Supporting document: certificate or attestation",
       "experience": "Supporting document: work experience"
-    }
+    },
+    "photo": "Professional profile photo of {{nom}}"
   },
   "ecoleAdmin": {
     "documents": "Documents",

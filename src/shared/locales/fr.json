@@ -1042,5 +1042,15 @@
     "texte": "Vous devrez saisir de nouveau vos identifiants pour revenir sur YIBOLO.",
     "annuler": "Annuler",
     "confirmer": "Se déconnecter"
+  },
+  "cadrePhoto": {
+    "ajouter": "Ajouter une photo",
+    "changer": "Changer la photo",
+    "facultative": "Photo facultative",
+    "erreurs": {
+      "type": "Choisissez une image (JPG ou PNG).",
+      "taille": "Image trop lourde : 2 Mo au maximum.",
+      "lecture": "L’image n’a pas pu être lue."
+    }
   }
 }

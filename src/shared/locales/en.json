@@ -1042,5 +1042,15 @@
     "texte": "You will need to enter your credentials again to come back to YIBOLO.",
     "annuler": "Cancel",
     "confirmer": "Sign out"
+  },
+  "cadrePhoto": {
+    "ajouter": "Add a photo",
+    "changer": "Change photo",
+    "facultative": "Optional photo",
+    "erreurs": {
+      "type": "Choose an image (JPG or PNG).",
+      "taille": "Image too large: 2 MB maximum.",
+      "lecture": "The image could not be read."
+    }
   }
 }

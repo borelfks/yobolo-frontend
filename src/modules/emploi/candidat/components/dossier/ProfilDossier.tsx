@@ -10,9 +10,9 @@ import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { useMotsClesFilieres } from '@/shared/hooks/useMotsClesFilieres'
-import { PhotoDuCompte } from '@/modules/compte/mon-espace/components/PhotoDuCompte'
 import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
+import { CadrePhoto } from '@/shared/blocs/CadrePhoto'
 import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
 import { Champ, ChampTelephone, Encadre, ListeDeroulante, ListeEtiquettes, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
@@ -31,7 +31,8 @@ const enTete = (v: string, liste: string[] = []) => (v ? [v, ...liste.slice(1).f
 
 /**
  * « Créer mon profil candidat », étape 1 du dossier (image du client,
- * 2026-12-28) : les informations personnelles (photo, nom, prénom, date de
+ * 2026-12-28) : les informations personnelles (la photo du profil professionnel,
+ * à lui, qui ne change pas celle du compte ; nom, prénom, date de
  * naissance, pays, ville, téléphone, e-mail : celles du compte) et le projet
  * professionnel (un ou plusieurs métiers recherchés, filière, domaine, niveau d'expérience,
  * disponibilité : le profil professionnel). « Enregistrer le brouillon » garde
@@ -62,6 +63,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
         nom: z.string().trim().min(1, t('erreurs.nom')),
         prenom: z.string().trim().min(1, t('erreurs.prenom')),
         naissance: z.string(),
+        photo: z.string(),
         pays: z.string().min(1, t('erreurs.pays')),
         ville: z.string().min(1, t('erreurs.ville')),
         telephone: z.string().refine(numeroValide, t('erreurs.telephone')),
@@ -83,6 +85,8 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
     nom: compte.nom ?? reste.join(' '),
     prenom: compte.prenom ?? prenomDeduit,
     naissance: compte.naissance ?? '',
+    // La photo du profil professionnel, à lui : elle ne change pas celle du compte (Mon profil).
+    photo: profil?.photo ?? '',
     pays: paysDepart,
     ville: villeDepart,
     telephone: chiffresDuNumero(compte.telephone),
@@ -130,6 +134,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
       domaines: enTete(v.domaine ?? '', profil?.domaines),
       ...(experience ? { experience } : {}),
       ...(disponibilite ? { disponibilite } : {}),
+      ...(v.photo !== undefined ? { photo: v.photo || undefined } : {}),
       pays: v.pays || undefined,
       ville: v.ville || undefined,
     })
@@ -198,7 +203,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
       <Carte className="gap-4">
         <TitreCarte icone={UserRound}>{t('profil.personnelles')}</TitreCarte>
         <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
-          <PhotoDuCompte compte={compte} size={140} variante="cadre" />
+          <CadrePhoto photo={watch('photo') || undefined} onChange={(x) => setValue('photo', x, choix)} alt={t('profil.photoAlt', { nom: compte.name })} />
           <div className="grid min-w-0 flex-1 gap-3.5 lg:grid-cols-2">
             <Champ id="dossier-nom" label={t('profil.nom')} requis erreur={e.nom?.message}>
               <Input id="dossier-nom" autoComplete="family-name" placeholder={t('profil.nomPlaceholder')} aria-invalid={!!e.nom || undefined} {...register('nom')} />

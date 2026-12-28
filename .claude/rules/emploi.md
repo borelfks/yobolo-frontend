@@ -68,7 +68,7 @@ Un **type d'offre** de l'entreprise (« Contrat d’apprentissage »), à côté
 
 ## Postuler
 1. Fenêtre « Postuler » (**pleine page sur téléphone**). La personne **joint elle-même son CV à chaque candidature** : jamais prérempli depuis le profil (décision du 2026-12-04) ; plus les pièces que demande l'offre.
-2. Sans profil validé : d'abord une fenêtre (« Compléter mon profil » ou « Continuer ma candidature ») ; on peut postuler sans profil vérifié.
+2. **Seulement avec un profil professionnel vérifié par YIBOLO** (demande du 2026-12-28) : sans lui, une fenêtre dit où en est le profil (à préparer, en cours de validation, non validé avec le motif) et mène au dossier (« Préparer mon profil », « Voir mon profil professionnel », « Fermer ») ; plus de « Continuer ma candidature ».
 3. Avec un profil validé, la candidature porte la mention **« ✓ Profil vérifié »** chez l'entreprise.
 4. Petite mention : « Une fois envoyée, votre candidature ne peut plus être modifiée. »
 5. L'entreprise est prévenue (cloche). **Pas d'alertes emploi.**

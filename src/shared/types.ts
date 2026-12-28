@@ -1387,6 +1387,8 @@ export type ProfilPro = {
   specialites: string[]
   /** Les filières de la nomenclature des formations (identifiants), comme celles d'une offre (dossier du candidat, 2026-12-28). */
   filieres?: string[]
+  /** La photo du profil professionnel (data URL), distincte de celle du compte : sans elle, celle du compte (2026-12-28). */
+  photo?: string
   /** Où vit le candidat : son pays et sa ville (dossier du candidat). */
   pays?: string
   ville?: string

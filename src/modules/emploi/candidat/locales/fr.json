@@ -201,19 +201,19 @@
       "texte": "{{nom}} a postulé à « {{offre}} »."
     },
     "requis": {
-      "titreVide": "Complétez votre profil professionnel",
+      "titreVide": "Préparez votre profil professionnel",
       "titreAttente": "Votre profil professionnel est en cours de validation",
       "titreRefuse": "Votre profil professionnel n’est pas validé",
       "sous": "Avant de postuler à « {{offre}} »",
-      "plusTitre": "Plus de chances d’être recruté",
-      "plusTexte": "Les candidats au profil professionnel vérifié par YIBOLO portent la mention « Profil vérifié » chez le recruteur et apparaissent en premier dans sa liste.",
-      "texteVide": "Votre profil professionnel n’est pas encore rempli. Comptez une dizaine de minutes : poste recherché, diplômes / certifications, expérience et CV. YIBOLO le vérifie ensuite.",
+      "plusTitre": "Un profil vérifié pour postuler",
+      "plusTexte": "Pour postuler, votre profil professionnel et vos justificatifs doivent être vérifiés par YIBOLO. Vos candidatures portent ensuite la mention « Profil vérifié » chez le recruteur.",
+      "texteVide": "Votre profil professionnel n’est pas encore rempli : créez votre profil, ajoutez vos justificatifs et envoyez-le à YIBOLO pour vérification.",
       "texteBrouillon": "Votre profil professionnel n’est pas encore envoyé à YIBOLO. Terminez-le et envoyez-le pour qu’il soit vérifié.",
-      "texteAttente": "Envoyé le {{date}}. Dès qu’il sera validé, vos prochaines candidatures porteront la mention « Profil vérifié ». Vous pouvez déjà postuler.",
+      "texteAttente": "Envoyé le {{date}}. Vous pourrez postuler dès qu’il sera validé ; vous en serez prévenu.",
       "texteRefuse": "Motif de YIBOLO : « {{motif}} » Corrigez votre profil, puis renvoyez-le.",
-      "continuer": "Continuer ma candidature",
-      "completer": "Compléter mon profil",
-      "voir": "Voir mon profil professionnel"
+      "completer": "Préparer mon profil",
+      "voir": "Voir mon profil professionnel",
+      "fermer": "Fermer"
     },
     "facultatif": "Facultatif pour un apprentissage",
     "consultantVerifieTitre": "✓ Consultant vérifié par YIBOLO",
@@ -387,7 +387,8 @@
       "enregistrerBrouillon": "Enregistrer le brouillon",
       "brouillon": "Brouillon enregistré.",
       "villeRecherche": "Rechercher une ville",
-      "metierAide": "Tapez un métier puis Entrée ; vous pouvez en ajouter plusieurs."
+      "metierAide": "Tapez un métier puis Entrée ; vous pouvez en ajouter plusieurs.",
+      "photoAlt": "Photo du profil professionnel de {{nom}}"
     },
     "erreurs": {
       "nom": "Indiquez votre nom.",

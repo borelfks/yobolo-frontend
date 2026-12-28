@@ -5,7 +5,7 @@ import { ActionsRapides, CarteAFaire, CarteCompletude, type Tache } from '@/shar
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { Portrait, Rangee } from '@/shared/blocs/Rangees'
-import { useComptes } from '@/data/hooks'
+import { useComptes, usePhotoPro } from '@/data/hooks'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
@@ -45,6 +45,7 @@ function Tableau() {
   const entretiens = useCollection('entretiens')
   const etat = useEtatCandidature()
   const candidat = (compteId?: string) => comptes.find((x) => x.id === compteId)
+  const photoPro = usePhotoPro()
   if (!entreprise) return <MessagePage type="404" />
 
   const etats = offres.map((o) => ({ o, etat: etatOffre(o, aujourdhui) }))
@@ -145,7 +146,7 @@ function Tableau() {
               {prochains.map((e) => (
                 <li key={e.id}>
                   <Rangee
-                    debut={<Portrait src={candidat(e.compteId)?.avatar || undefined} civilite={candidat(e.compteId)?.civilite} taille="moyenne" />}
+                    debut={<Portrait src={photoPro(candidat(e.compteId))} civilite={candidat(e.compteId)?.civilite} taille="moyenne" />}
                     titre={e.candidatNom}
                     detail={`${formaterDate(e.quand, 'dateHeure')} · ${tc(`emploi.entretiens.formats.${e.format}`)}`}
                     fin={
@@ -179,7 +180,7 @@ function Tableau() {
             <ul>
               {candidatures.slice(0, 3).map((c) => (
                 <li key={c.id}>
-                  <Rangee debut={<Portrait src={candidat(c.compteId)?.avatar || undefined} civilite={candidat(c.compteId)?.civilite} taille="moyenne" />} titre={c.nom} detail={t('ilYA', { offre: titreOffre(c.offreId), quand: dateRelative(c.le) })} fin={<BadgeCandidature etat={etat(c)} />} />
+                  <Rangee debut={<Portrait src={photoPro(candidat(c.compteId))} civilite={candidat(c.compteId)?.civilite} taille="moyenne" />} titre={c.nom} detail={t('ilYA', { offre: titreOffre(c.offreId), quand: dateRelative(c.le) })} fin={<BadgeCandidature etat={etat(c)} />} />
                 </li>
               ))}
             </ul>

@@ -166,9 +166,7 @@
     "photoRetiree": "Photo removed",
     "telephoneAide": "A new number is confirmed with a code sent by text message.",
     "photoDe": "Photo of {{nom}}",
-    "sansPhoto": "No photo",
-    "ajouterPhoto": "Add a photo",
-    "photoFacultative": "Optional photo"
+    "sansPhoto": "No photo"
   },
   "parametres": {
     "motDePasse": {

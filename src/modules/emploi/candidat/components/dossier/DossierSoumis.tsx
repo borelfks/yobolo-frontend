@@ -64,8 +64,8 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
         <TitreCarte className="text-xl font-extrabold">{t('recap')}</TitreCarte>
         <div className="grid gap-5 lg:grid-cols-2 lg:gap-0">
           <div className="flex gap-4 lg:pr-6">
-            {compte.avatar ? (
-              <img src={compte.avatar} alt="" className="size-16 shrink-0 rounded-lg object-cover" />
+            {profil.photo || compte.avatar ? (
+              <img src={profil.photo || compte.avatar} alt="" className="size-16 shrink-0 rounded-lg object-cover" />
             ) : (
               <span className="grid size-16 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
                 <UserRound className="size-8" aria-hidden />

@@ -79,6 +79,8 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
         }
       >
         <div className="flex flex-wrap items-center gap-2">
+          {/* La photo du profil professionnel (à lui : elle ne change pas celle du compte). */}
+          {profil.photo && <img src={profil.photo} alt={t('photo', { nom })} className="size-12 rounded-lg object-cover" />}
           {profil.statut ? <Badge variant={TON_PROFIL_PRO[profil.statut]}>{tc(`emploi.profilPro.${CLE_STATUT_PROFIL_PRO[profil.statut]}`)}</Badge> : <Badge variant="gray">{tc('emploi.profilPro.brouillon')}</Badge>}
           {profil.statut === 'Validé' && <BadgeVerifie long />}
           {profil.le && <span className="text-meta text-muted-foreground">{t('envoye', { quand: dateRelative(profil.le) })}</span>}

@@ -845,7 +845,8 @@
       "diplome": "Justificatif : diplôme ou formation",
       "certificat": "Justificatif : certificat ou attestation",
       "experience": "Justificatif : expérience professionnelle"
-    }
+    },
+    "photo": "Photo du profil professionnel de {{nom}}"
   },
   "ecoleAdmin": {
     "documents": "Documents",

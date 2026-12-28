@@ -1,4 +1,4 @@
-import { useCandidatureVerifiee, useComptes } from '@/data/hooks'
+import { useCandidatureVerifiee, useComptes, usePhotoPro } from '@/data/hooks'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MessagePage } from '@/shared/blocs/Etats'
@@ -37,11 +37,12 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
   const [ouverte, setOuverte] = useState<string | null>(null)
   const [aRefuser, setARefuser] = useState<Candidature | null>(null)
   const verifiee = useCandidatureVerifiee()
-  // La photo du candidat (son compte) ; sans photo, sa silhouette selon sa civilité.
+  // La photo du candidat (celle de son profil professionnel, sinon de son compte) ; sans photo, sa silhouette selon sa civilité.
   const comptes = useComptes()
+  const photoPro = usePhotoPro()
   const photoDuCandidat = (compteId?: string) => {
     const c = comptes.find((x) => x.id === compteId)
-    return { src: c?.avatar || undefined, civilite: c?.civilite }
+    return { src: photoPro(c), civilite: c?.civilite }
   }
   const deciderSur = useDecisionCandidature()
   const etat = useEtatCandidature()

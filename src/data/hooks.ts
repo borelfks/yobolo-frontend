@@ -759,6 +759,16 @@ export function useTalents(): Talent[] {
   })
 }
 
+/**
+ * La photo d'une personne dans l'Emploi (talents, candidatures, entretiens) :
+ * celle de son profil professionnel, sinon celle de son compte (2026-12-28 :
+ * la photo du profil professionnel ne change pas celle du compte).
+ */
+export function usePhotoPro() {
+  const profils = useCollection('profilsPro')
+  return (compte?: { id: string; avatar?: string }) => (compte ? profils.find((p) => p.compteId === compte.id)?.photo || compte.avatar || undefined : undefined)
+}
+
 /** Les avis des entreprises sur un talent, du plus récent au plus ancien. */
 export function useAvisTalent(talentId?: string) {
   return useCollection('avisTalents')

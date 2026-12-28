@@ -166,9 +166,7 @@
     "photoRetiree": "Photo retirée",
     "telephoneAide": "Un nouveau numéro est confirmé par un code envoyé par SMS.",
     "photoDe": "Photo de {{nom}}",
-    "sansPhoto": "Pas de photo",
-    "ajouterPhoto": "Ajouter une photo",
-    "photoFacultative": "Photo facultative"
+    "sansPhoto": "Pas de photo"
   },
   "parametres": {
     "motDePasse": {

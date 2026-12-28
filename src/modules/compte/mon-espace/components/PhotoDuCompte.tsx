@@ -16,10 +16,9 @@ import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
  * La photo du compte, changée ou retirée sur-le-champ (enregistrée dans
  * `comptes`) : elle suit aussitôt partout (barre du haut, en-tête de Mon
  * espace, commentaires). `entete` : un bouton appareil photo posé sur la
- * photo ; `profil` : la photo de 88 px du canevas avec « Changer la photo » et « Retirer la photo » ;
- * `cadre` : un carré en pointillés « Ajouter une photo », « Photo facultative » dessous (dossier du candidat, 2026-12-28).
+ * photo ; `profil` : la photo de 88 px du canevas avec « Changer la photo » et « Retirer la photo ».
  */
-export function PhotoDuCompte({ compte, size, variante }: { compte: Compte; size: number; variante: 'entete' | 'profil' | 'cadre' }) {
+export function PhotoDuCompte({ compte, size, variante }: { compte: Compte; size: number; variante: 'entete' | 'profil' }) {
   const { t } = useTranslation('espace')
   const champ = useRef<HTMLInputElement>(null)
   const [enCours, setEnCours] = useState(false)
@@ -77,40 +76,6 @@ export function PhotoDuCompte({ compte, size, variante }: { compte: Compte; size
         >
           {enCours ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <Camera className="size-4" aria-hidden="true" />}
         </button>
-        {entree}
-      </div>
-    )
-
-  if (variante === 'cadre')
-    return (
-      <div className="flex shrink-0 flex-col items-center gap-2 self-center sm:self-start">
-        <ShadButton
-          type="button"
-          variant="ghost"
-          disabled={enCours}
-          onClick={() => champ.current?.click()}
-          style={{ width: size, height: size }}
-          className={cn(
-            'grid place-items-center overflow-hidden rounded-lg border-2 border-dashed border-input bg-muted p-0 text-sm font-semibold whitespace-normal text-foreground hover:border-primary hover:bg-muted',
-            compte.avatar && 'border-solid',
-          )}
-        >
-          {compte.avatar ? (
-            <img src={compte.avatar} alt={t('profil.photoDe', { nom: compte.name })} className="size-full object-cover" />
-          ) : (
-            <span className="flex flex-col items-center gap-2 px-2">
-              {enCours ? <LoaderCircle className="size-6 animate-spin motion-reduce:animate-none" aria-hidden /> : <Camera className="size-6" aria-hidden />}
-              {t('profil.ajouterPhoto')}
-            </span>
-          )}
-        </ShadButton>
-        {compte.avatar ? (
-          <ShadButton type="button" variant="link" className="h-auto p-0 text-xs" onClick={() => champ.current?.click()}>
-            {t('profil.changerPhoto')}
-          </ShadButton>
-        ) : (
-          <span className="text-xs font-medium text-muted-foreground">{t('profil.photoFacultative')}</span>
-        )}
         {entree}
       </div>
     )

@@ -201,19 +201,19 @@
       "texte": "{{nom}} applied for “{{offre}}”."
     },
     "requis": {
-      "titreVide": "Complete your professional profile",
+      "titreVide": "Prepare your professional profile",
       "titreAttente": "Your professional profile is being validated",
       "titreRefuse": "Your professional profile is not validated",
       "sous": "Before applying for “{{offre}}”",
-      "plusTitre": "A better chance of being hired",
-      "plusTexte": "Candidates whose professional profile is verified by YIBOLO carry the “Verified profile” label for the recruiter and appear first in their list.",
-      "texteVide": "Your professional profile is not filled in yet. Allow about ten minutes: job sought, diplomas / certifications, experience and CV. YIBOLO then checks it.",
+      "plusTitre": "A verified profile to apply",
+      "plusTexte": "To apply, your professional profile and supporting documents must be verified by YIBOLO. Your applications then carry the “Verified profile” label for the recruiter.",
+      "texteVide": "Your professional profile is not filled in yet: create your profile, add your supporting documents and send it to YIBOLO for verification.",
       "texteBrouillon": "Your professional profile has not been sent to YIBOLO yet. Finish it and send it so that it can be checked.",
-      "texteAttente": "Sent on {{date}}. Once it is validated, your next applications will carry the “Verified profile” label. You can already apply.",
+      "texteAttente": "Sent on {{date}}. You will be able to apply as soon as it is validated; you will be notified.",
       "texteRefuse": "YIBOLO’s reason: “{{motif}}” Correct your profile, then send it again.",
-      "continuer": "Continue my application",
-      "completer": "Complete my profile",
-      "voir": "See my professional profile"
+      "completer": "Prepare my profile",
+      "voir": "See my professional profile",
+      "fermer": "Close"
     },
     "facultatif": "Optional for an apprenticeship",
     "consultantVerifieTitre": "✓ Consultant verified by YIBOLO",
@@ -387,7 +387,8 @@
       "enregistrerBrouillon": "Save draft",
       "brouillon": "Draft saved.",
       "villeRecherche": "Search for a city",
-      "metierAide": "Type a job and press Enter; you can add several."
+      "metierAide": "Type a job and press Enter; you can add several.",
+      "photoAlt": "Professional profile photo of {{nom}}"
     },
     "erreurs": {
       "nom": "Enter your last name.",
