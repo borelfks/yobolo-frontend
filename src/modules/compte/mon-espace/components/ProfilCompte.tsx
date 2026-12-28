@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import { data } from '@/data'
 import { useComptes, useDecoupage } from '@/data/hooks'
 import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/telephone'
-import { VerificationCode } from '@/modules/compte/auth/components/VerificationCode'
+import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { PhotoDuCompte } from '@/modules/compte/mon-espace/components/PhotoDuCompte'
 import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
@@ -15,7 +15,6 @@ import { aChange } from '@/shared/utils/modifications'
 import { CaseACocher, Champ, ChampTelephone, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import { Button } from '@/shared/shadcn/button'
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/shared/shadcn/dialog'
 import { Input } from '@/shared/shadcn/input'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { Lieu } from '@/shared/types'
@@ -203,23 +202,15 @@ export function ProfilCompte() {
           </Button>
         </PiedFormulaire>
       </form>
-      <Dialog open={!!aConfirmer} onOpenChange={(o) => !o && setAConfirmer(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle className="text-lg font-extrabold">{t('profil.code.titre')}</DialogTitle>
-          </DialogHeader>
-          {aConfirmer && (
-            <VerificationCode
-              telephone={formaterNumero(aConfirmer.telephone)}
-              libelleBouton={t('profil.code.bouton')}
-              onVerifie={async () => {
-                await sauver(aConfirmer, true)
-                setAConfirmer(null)
-              }}
-            />
-          )}
-        </DialogContent>
-      </Dialog>
+      <ConfirmerNumero
+        telephone={aConfirmer ? formaterNumero(aConfirmer.telephone) : undefined}
+        onFermer={() => setAConfirmer(null)}
+        onVerifie={async () => {
+          if (!aConfirmer) return
+          await sauver(aConfirmer, true)
+          setAConfirmer(null)
+        }}
+      />
     </CarteCompte>
   )
 }

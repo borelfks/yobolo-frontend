@@ -169,7 +169,9 @@
         "description": "Ce que vous y avez fait",
         "descriptionAide": "Vos missions et vos résultats, en deux ou trois phrases.",
         "annuler": "Annuler",
-        "ajouter": "Ajouter l’expérience"
+        "ajouter": "Ajouter l’expérience",
+        "villeChoisir": "Choisir une ville",
+        "villeRecherche": "Rechercher une ville"
       },
       "erreurs": {
         "poste": "Indiquez le poste.",

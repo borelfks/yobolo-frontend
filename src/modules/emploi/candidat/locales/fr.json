@@ -370,7 +370,7 @@
       "ville": "Ville",
       "villePlaceholder": "Votre ville",
       "telephone": "Téléphone",
-      "telephoneAide": "Le numéro de votre compte ; il se change dans Mon profil.",
+      "telephoneAide": "Un nouveau numéro est confirmé par un code envoyé par SMS.",
       "email": "Email",
       "emailPlaceholder": "votre@email.com",
       "projet": "Projet professionnel",
@@ -385,7 +385,9 @@
       "disponibilite": "Disponibilité",
       "disponibilitePlaceholder": "Sélectionnez votre disponibilité",
       "enregistrerBrouillon": "Enregistrer le brouillon",
-      "brouillon": "Brouillon enregistré."
+      "brouillon": "Brouillon enregistré.",
+      "villeRecherche": "Rechercher une ville",
+      "metierAide": "Tapez un métier puis Entrée ; vous pouvez en ajouter plusieurs."
     },
     "erreurs": {
       "nom": "Indiquez votre nom.",
@@ -399,7 +401,9 @@
       "filiere": "Choisissez une filière.",
       "domaine": "Choisissez un domaine.",
       "experience": "Choisissez votre niveau d'expérience.",
-      "disponibilite": "Choisissez votre disponibilité."
+      "disponibilite": "Choisissez votre disponibilité.",
+      "telephone": "Le numéro doit compter 9 chiffres, sans 0 devant.",
+      "telephonePris": "Ce numéro est déjà utilisé par un autre compte."
     },
     "justificatifs": {
       "titre": "Ajouter mes justificatifs",

@@ -165,10 +165,6 @@
     "photoMiseAJour": "Photo mise à jour",
     "photoRetiree": "Photo retirée",
     "telephoneAide": "Un nouveau numéro est confirmé par un code envoyé par SMS.",
-    "code": {
-      "titre": "Confirmez votre nouveau numéro",
-      "bouton": "Confirmer et enregistrer"
-    },
     "photoDe": "Photo de {{nom}}",
     "sansPhoto": "Pas de photo",
     "ajouterPhoto": "Ajouter une photo",

@@ -358,5 +358,9 @@
     "consultations": "Mes consultations",
     "tableau": "Tableau de bord",
     "formations": "Mes formations"
+  },
+  "confirmerNumero": {
+    "titre": "Confirmez votre nouveau numéro",
+    "bouton": "Confirmer et enregistrer"
   }
 }

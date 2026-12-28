@@ -7,6 +7,7 @@ import { Button } from '@/shared/shadcn/button'
 import { Checkbox } from '@/shared/shadcn/checkbox'
 import { Input } from '@/shared/shadcn/input'
 import { Label } from '@/shared/shadcn/label'
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/shared/shadcn/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/shadcn/select'
 import { cn } from '@/shared/utils/cn'
@@ -239,6 +240,8 @@ function EtapesEnCercles({ nombre, courante, noms, etats }: { nombre: number; co
 /**
  * Une liste déroulante (brique Select) à partir d'une liste d'options.
  * `grand` : 48 px, comme les champs des écrans de connexion et d'inscription.
+ * `recherche` : une longue liste (les villes du découpage géographique) : un
+ * champ de recherche en tête (son texte d'aide), les options rangées par `groupe`.
  */
 export function ListeDeroulante({
   id,
@@ -250,18 +253,22 @@ export function ListeDeroulante({
   invalide,
   disabled,
   ariaLabel,
+  recherche,
 }: {
   id?: string
   valeur: string
   onChange: (valeur: string) => void
-  /** `icone` : une icône devant le libellé (icône d'un point clé). */
-  options: { value: string; label: string; icone?: LucideIcon }[]
+  /** `icone` : une icône devant le libellé (icône d'un point clé) ; `groupe` : son titre de groupe, avec `recherche`. */
+  options: { value: string; label: string; icone?: LucideIcon; groupe?: string }[]
   placeholder?: string
   grand?: boolean
   invalide?: boolean
   disabled?: boolean
   ariaLabel?: string
+  recherche?: string
 }) {
+  if (recherche)
+    return <ListeAvecRecherche id={id} valeur={valeur} onChange={onChange} options={options} placeholder={placeholder} grand={grand} invalide={invalide} disabled={disabled} ariaLabel={ariaLabel} recherche={recherche} />
   return (
     <Select value={valeur} onValueChange={onChange} disabled={disabled}>
       <SelectTrigger id={id} size={grand ? 'lg' : 'default'} aria-invalid={invalide || undefined} aria-label={ariaLabel} aria-describedby={invalide && id ? `${id}-erreur` : undefined}>
@@ -276,6 +283,90 @@ export function ListeDeroulante({
         ))}
       </SelectContent>
     </Select>
+  )
+}
+
+/** Un texte sans accents ni majuscules, pour chercher « ngaoundere » dans « Ngaoundéré ». */
+const simplifier = (texte: string) => texte.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim()
+
+/** La `ListeDeroulante` d'une longue liste : le même champ, qui ouvre une recherche et les options rangées par groupe. */
+function ListeAvecRecherche({
+  id,
+  valeur,
+  onChange,
+  options,
+  placeholder,
+  grand,
+  invalide,
+  disabled,
+  ariaLabel,
+  recherche,
+}: {
+  id?: string
+  valeur: string
+  onChange: (valeur: string) => void
+  options: { value: string; label: string; groupe?: string }[]
+  placeholder?: string
+  grand: boolean
+  invalide?: boolean
+  disabled?: boolean
+  ariaLabel?: string
+  recherche: string
+}) {
+  const { t } = useTranslation()
+  const [ouverte, setOuverte] = useState(false)
+  const choisie = options.find((o) => o.value === valeur)
+  const groupes = [...new Set(options.map((o) => o.groupe ?? ''))]
+  return (
+    <Popover open={ouverte} onOpenChange={setOuverte}>
+      <PopoverTrigger asChild>
+        <button
+          id={id}
+          type="button"
+          disabled={disabled}
+          aria-invalid={invalide || undefined}
+          aria-label={ariaLabel}
+          aria-describedby={invalide && id ? `${id}-erreur` : undefined}
+          className={cn(
+            'flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-sm border border-input bg-card px-3 text-left text-ui font-medium text-foreground transition-colors outline-none focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-60 aria-invalid:border-destructive',
+            grand && 'h-12',
+            !choisie && 'font-normal text-subtle-foreground',
+          )}
+        >
+          <span className="truncate">{choisie?.label ?? placeholder}</span>
+          <ChevronDown className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-64 p-0">
+        {/* Une recherche stricte : l'option contient le texte tapé, sans tenir compte des accents ni des majuscules. */}
+        <Command filter={(valeur, texte) => (simplifier(valeur).includes(simplifier(texte)) ? 1 : 0)}>
+          <CommandInput placeholder={recherche} />
+          <CommandList className="max-h-72">
+            <CommandEmpty>{t('tableau.aucun')}</CommandEmpty>
+            {groupes.map((g) => (
+              <CommandGroup key={g || 'sans-groupe'} heading={g || undefined}>
+                {options
+                  .filter((o) => (o.groupe ?? '') === g)
+                  .map((o) => (
+                    <CommandItem
+                      key={o.value}
+                      value={`${o.label} ${o.groupe ?? ''} ${o.value}`}
+                      onSelect={() => {
+                        onChange(o.value)
+                        setOuverte(false)
+                      }}
+                      className={cn('justify-between gap-2', o.value === valeur && 'font-bold')}
+                    >
+                      <span className="truncate">{o.label}</span>
+                      {o.value === valeur && <Check className="size-4 text-primary" aria-hidden />}
+                    </CommandItem>
+                  ))}
+              </CommandGroup>
+            ))}
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   )
 }
 

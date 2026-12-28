@@ -358,5 +358,9 @@
     "consultations": "My consultations",
     "tableau": "Dashboard",
     "formations": "My training"
+  },
+  "confirmerNumero": {
+    "titre": "Confirm your new number",
+    "bouton": "Confirm and save"
   }
 }

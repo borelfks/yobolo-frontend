@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { useVillesDuDecoupage } from '@/data/hooks'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -112,6 +113,8 @@ function FenetreExperience({ expertId, onFermer }: { expertId: string; onFermer:
   const { register, handleSubmit, watch, setValue, formState } = useForm({ resolver: zodResolver(schema), mode: 'onTouched', defaultValues: { poste: '', organisation: '', ville: '', debutMois: '', debutAnnee: '', actuel: false, finMois: '', finAnnee: '', description: '' } })
   const e = formState.errors
   const v = watch()
+  // La ville : une des villes du découpage géographique, cherchée dans la liste (2026-12-28).
+  const villes = useVillesDuDecoupage()
   const valider = formState.isSubmitted
   const ajouter = handleSubmit(async (x) => {
     try {
@@ -151,7 +154,7 @@ function FenetreExperience({ expertId, onFermer }: { expertId: string; onFermer:
           <ChampTexte id="xp-organisation" maxLength={120} aria-invalid={!!e.organisation || undefined} {...register('organisation')} />
         </Champ>
         <Champ id="xp-ville" label={t('fenetre.ville')} requis erreur={e.ville?.message}>
-          <ChampTexte id="xp-ville" maxLength={80} aria-invalid={!!e.ville || undefined} {...register('ville')} />
+          <ListeDeroulante id="xp-ville" valeur={v.ville} onChange={(x) => setValue('ville', x, { shouldValidate: valider })} options={villes} placeholder={t('fenetre.villeChoisir')} recherche={t('fenetre.villeRecherche')} invalide={!!e.ville} grand />
         </Champ>
         <Champ id="xp-debut" label={t('fenetre.debut')} requis erreur={e.debutMois?.message ?? e.debutAnnee?.message} className="sm:col-span-2">
           <div className="grid grid-cols-2 gap-2">

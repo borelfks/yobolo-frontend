@@ -169,7 +169,9 @@
         "description": "What you did there",
         "descriptionAide": "Your tasks and results, in two or three sentences.",
         "annuler": "Cancel",
-        "ajouter": "Add the experience"
+        "ajouter": "Add the experience",
+        "villeChoisir": "Choose a city",
+        "villeRecherche": "Search for a city"
       },
       "erreurs": {
         "poste": "Enter the job.",

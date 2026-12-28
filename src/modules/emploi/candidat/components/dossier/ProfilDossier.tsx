@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
@@ -7,12 +7,13 @@ import { z } from 'zod'
 import { toast } from 'sonner'
 import { ArrowRight, BriefcaseBusiness, CircleCheck, UserRound } from 'lucide-react'
 import { data, useCollection } from '@/data'
-import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVilles } from '@/data/hooks'
+import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
+import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { PhotoDuCompte } from '@/modules/compte/mon-espace/components/PhotoDuCompte'
 import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
 import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
-import { Champ, ChampTelephone, Encadre, ListeDeroulante, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { Champ, ChampTelephone, Encadre, ListeDeroulante, ListeEtiquettes, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import type { Compte, ProfilPro } from '@/shared/types'
@@ -22,7 +23,7 @@ import { aChange } from '@/shared/utils/modifications'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
 import { ROUTES } from '@/shared/utils/routes'
-import { chiffresDuNumero } from '@/shared/utils/telephone'
+import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/telephone'
 
 /** Une valeur choisie en tête de liste, les autres gardées derrière (un profil peut avoir plusieurs métiers, domaines, filières). */
 const enTete = (v: string, liste: string[] = []) => (v ? [v, ...liste.slice(1).filter((x) => x !== v)] : liste)
@@ -31,10 +32,11 @@ const enTete = (v: string, liste: string[] = []) => (v ? [v, ...liste.slice(1).f
  * « Créer mon profil candidat », étape 1 du dossier (image du client,
  * 2026-12-28) : les informations personnelles (photo, nom, prénom, date de
  * naissance, pays, ville, téléphone, e-mail : celles du compte) et le projet
- * professionnel (métier recherché, filière, domaine, niveau d'expérience,
+ * professionnel (un ou plusieurs métiers recherchés, filière, domaine, niveau d'expérience,
  * disponibilité : le profil professionnel). « Enregistrer le brouillon » garde
  * la saisie ; « Enregistrer et continuer » la vérifie et mène aux justificatifs.
- * Le téléphone, confirmé par un code, se change dans « Mon profil ».
+ * Un nouveau téléphone est confirmé par un code (`ConfirmerNumero`, comme Mon
+ * profil) ; la ville se cherche parmi celles du découpage géographique de l'admin.
  */
 export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: ProfilPro }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'dossier' })
@@ -42,7 +44,6 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
   const navigate = useNavigate()
   const comptes = useComptes()
   const regions = useRegions()
-  const villes = useVilles()
   // Les choix actifs, et ceux du profil désactivés depuis (ils restent choisis).
   const tousDomaines = useCollection('domainesExpertise')
   const actifs = useDomainesActivite()
@@ -60,8 +61,9 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
         naissance: z.string(),
         pays: z.string().min(1, t('erreurs.pays')),
         ville: z.string().min(1, t('erreurs.ville')),
+        telephone: z.string().refine(numeroValide, t('erreurs.telephone')),
         email: z.string().trim().min(1, t('erreurs.email')).refine((v) => z.email().safeParse(v).success, t('erreurs.emailInvalide')),
-        metier: z.string().trim().min(1, t('erreurs.metier')),
+        metiers: z.array(z.string()).min(1, t('erreurs.metier')),
         filiere: z.string().min(1, t('erreurs.filiere')),
         domaine: z.string().min(1, t('erreurs.domaine')),
         experience: z.string().min(1, t('erreurs.experience')),
@@ -80,8 +82,9 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
     naissance: compte.naissance ?? '',
     pays: paysDepart,
     ville: villeDepart,
+    telephone: chiffresDuNumero(compte.telephone),
     email: compte.identifiant.includes('@') ? compte.identifiant : '',
-    metier: profil?.metiers[0] ?? '',
+    metiers: profil?.metiers ?? [],
     filiere: profil?.filieres?.[0] ?? '',
     domaine: profil?.domaines[0] ?? '',
     experience: profil?.experience ?? '',
@@ -92,12 +95,14 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
   const e = formState.errors
   const choix = { shouldDirty: true, shouldValidate: formState.isSubmitted }
   const paysChoisi = watch('pays')
-  const villesDuPays = villes.filter((v) => regions.find((r) => r.nom === v.region || r.id === v.region)?.pays === paysChoisi)
-  // Une ville du compte absente de la liste reste proposée.
-  const optionsVilles = [...villesDuPays.map((v) => v.nom), ...(villeDepart && paysChoisi === paysDepart && !villesDuPays.some((v) => v.nom === villeDepart) ? [villeDepart] : [])]
+  const villesDuPays = useVillesDuDecoupage(paysChoisi)
+  // Une ville déjà enregistrée, absente du découpage, reste proposée.
+  const optionsVilles = villeDepart && paysChoisi === paysDepart && !villesDuPays.some((x) => x.value === villeDepart) ? [{ value: villeDepart, label: villeDepart, groupe: '' }, ...villesDuPays] : villesDuPays
+  // Un nouveau numéro attend son code : la saisie, et ce qu'il faut faire ensuite (rester ou continuer).
+  const [aConfirmer, setAConfirmer] = useState<{ v: Partial<Valeurs>; continuer: boolean } | null>(null)
 
   /** Enregistre ce qui est saisi : le compte (nom, naissance, e-mail) et le profil professionnel. Renvoie faux si l'e-mail est pris. */
-  const sauver = async (v: Partial<Valeurs>) => {
+  const sauver = async (v: Partial<Valeurs>, telephoneVerifie = false) => {
     const email = v.email?.trim() ?? ''
     if (email && normaliserIdentifiant(email) !== normaliserIdentifiant(compte.identifiant) && comptes.some((c) => c.id !== compte.id && normaliserIdentifiant(c.identifiant) === normaliserIdentifiant(email))) {
       setError('email', { message: t('erreurs.emailPris') })
@@ -111,11 +116,13 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
       name: `${prenom} ${nom}`.trim(),
       naissance: v.naissance || undefined,
       ...(email && z.email().safeParse(email).success ? { identifiant: email } : {}),
+      // Un nouveau numéro n'est enregistré qu'une fois confirmé par son code.
+      ...(telephoneVerifie && v.telephone ? { telephone: formaterNumero(v.telephone), telephoneVerifie: true } : {}),
     })
     const experience = EXPERIENCES.find((x) => x === v.experience)
     const disponibilite = DISPONIBILITES.find((x) => x === v.disponibilite)
     return enregistrerProfil(compte.id, profil, {
-      metiers: enTete(v.metier?.trim() ?? '', profil?.metiers),
+      ...(v.metiers?.length ? { metiers: v.metiers } : {}),
       filieres: enTete(v.filiere ?? '', profil?.filieres),
       domaines: enTete(v.domaine ?? '', profil?.domaines),
       ...(experience ? { experience } : {}),
@@ -125,8 +132,35 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
     })
   }
 
+  /** Un nouveau numéro : libre (pas celui d'un autre compte) ? Il attend alors son code. Renvoie vrai si la suite attend le code. */
+  const numeroAConfirmer = (v: Partial<Valeurs>, continuer: boolean) => {
+    if (!v.telephone || chiffresDuNumero(v.telephone) === chiffresDuNumero(compte.telephone)) return false
+    if (!numeroValide(v.telephone)) {
+      setError('telephone', { message: t('erreurs.telephone') })
+      return true
+    }
+    if (comptes.some((c) => c.id !== compte.id && chiffresDuNumero(c.telephone) === chiffresDuNumero(v.telephone ?? ''))) {
+      setError('telephone', { message: t('erreurs.telephonePris') })
+      return true
+    }
+    setAConfirmer({ v, continuer })
+    return true
+  }
+
+  /** Après le code : enregistrer avec le nouveau numéro, puis continuer si c'était demandé. */
+  const apresCode = async () => {
+    if (!aConfirmer) return
+    const { v, continuer: suite } = aConfirmer
+    const fait = await sauver(v, true)
+    setAConfirmer(null)
+    if (!fait) return
+    if (suite) void navigate({ href: ROUTES.profilPro('justificatifs'), ignoreBlocker: true })
+    else toast.success(t('profil.brouillon'))
+  }
+
   const brouillon = async () => {
     try {
+      if (numeroAConfirmer(getValues(), false)) return
       const fait = await sauver(getValues())
       if (fait) toast.success(t('profil.brouillon'), fait.revalide ? { description: t('revalider') } : undefined)
     } catch (err) {
@@ -138,6 +172,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
   const continuer = handleSubmit(
     async (v) => {
       try {
+        if (numeroAConfirmer(v, true)) return
         const fait = await sauver(v)
         if (!fait) return
         if (fait.revalide) toast.info(t('revalider'))
@@ -192,11 +227,12 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
                 placeholder={t('profil.villePlaceholder')}
                 invalide={!!e.ville}
                 disabled={!paysChoisi}
-                options={optionsVilles.map((v) => ({ value: v, label: v }))}
+                recherche={t('profil.villeRecherche')}
+                options={optionsVilles}
               />
             </Champ>
-            <Champ id="dossier-telephone" label={t('profil.telephone')} requis aide={t('profil.telephoneAide')}>
-              <ChampTelephone id="dossier-telephone" taille="md" value={chiffresDuNumero(compte.telephone)} disabled readOnly />
+            <Champ id="dossier-telephone" label={t('profil.telephone')} requis aide={t('profil.telephoneAide')} erreur={e.telephone?.message}>
+              <ChampTelephone id="dossier-telephone" taille="md" autoComplete="tel" aria-invalid={!!e.telephone || undefined} {...register('telephone')} />
             </Champ>
             <Champ id="dossier-email" label={t('profil.email')} requis erreur={e.email?.message} className="lg:col-span-2">
               <Input id="dossier-email" type="email" autoComplete="email" placeholder={t('profil.emailPlaceholder')} aria-invalid={!!e.email || undefined} {...register('email')} />
@@ -207,8 +243,8 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
       <Carte className="gap-4">
         <TitreCarte icone={BriefcaseBusiness}>{t('profil.projet')}</TitreCarte>
         <div className="grid gap-3.5 lg:grid-cols-2">
-          <Champ id="dossier-metier" label={t('profil.metier')} requis erreur={e.metier?.message}>
-            <Input id="dossier-metier" placeholder={t('profil.metierPlaceholder')} maxLength={80} aria-invalid={!!e.metier || undefined} {...register('metier')} />
+          <Champ id="dossier-metier" label={t('profil.metier')} requis aide={t('profil.metierAide')} erreur={e.metiers?.message}>
+            <ListeEtiquettes id="dossier-metier" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('profil.metierPlaceholder')} invalide={!!e.metiers} />
           </Champ>
           <Champ id="dossier-filiere" label={t('profil.filiere')} requis erreur={e.filiere?.message}>
             <ListeDeroulante id="dossier-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('profil.filierePlaceholder')} invalide={!!e.filiere} options={filieres.map((f) => ({ value: f.id, label: f.nom }))} />
@@ -247,6 +283,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
           <ArrowRight aria-hidden />
         </Button>
       </PiedFormulaire>
+      <ConfirmerNumero telephone={aConfirmer?.v.telephone ? formaterNumero(aConfirmer.v.telephone) : undefined} onFermer={() => setAConfirmer(null)} onVerifie={apresCode} />
     </form>
   )
 }

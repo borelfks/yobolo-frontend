@@ -328,6 +328,28 @@ export function useQuartiers() {
 }
 
 /** Le découpage officiel : départements et arrondissements (sélection géographique). */
+/**
+ * Les villes du découpage géographique de l'admin (celles de ses
+ * arrondissements, une fois chacune), rangées par région, pour choisir une
+ * ville seule avec une recherche (`ListeDeroulante recherche` ; demande du
+ * 2026-12-28 : « partout où on sélectionne la ville sans la région »).
+ * `pays` : seulement celles de ce pays.
+ */
+export function useVillesDuDecoupage(pays?: string) {
+  const regions = useCollection('regions')
+  const departements = useCollection('departements')
+  const arrondissements = useCollection('arrondissements')
+  const vues = new Set<string>()
+  const liste: { value: string; label: string; groupe: string }[] = []
+  for (const a of arrondissements) {
+    const region = regions.find((r) => r.nom === departements.find((d) => d.id === a.departement)?.region)
+    if (!a.ville || !region || (pays && region.pays !== pays) || vues.has(a.ville)) continue
+    vues.add(a.ville)
+    liste.push({ value: a.ville, label: a.ville, groupe: region.nom })
+  }
+  return liste.sort((x, y) => x.groupe.localeCompare(y.groupe, 'fr') || x.label.localeCompare(y.label, 'fr'))
+}
+
 export function useDecoupage() {
   return { regions: useCollection('regions'), departements: useCollection('departements'), arrondissements: useCollection('arrondissements') }
 }

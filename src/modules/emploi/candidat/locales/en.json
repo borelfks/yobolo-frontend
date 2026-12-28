@@ -370,7 +370,7 @@
       "ville": "City",
       "villePlaceholder": "Your city",
       "telephone": "Phone",
-      "telephoneAide": "Your account number; change it in My profile.",
+      "telephoneAide": "A new number is confirmed by a code sent by SMS.",
       "email": "Email",
       "emailPlaceholder": "your@email.com",
       "projet": "Career plan",
@@ -385,7 +385,9 @@
       "disponibilite": "Availability",
       "disponibilitePlaceholder": "Select your availability",
       "enregistrerBrouillon": "Save draft",
-      "brouillon": "Draft saved."
+      "brouillon": "Draft saved.",
+      "villeRecherche": "Search for a city",
+      "metierAide": "Type a job and press Enter; you can add several."
     },
     "erreurs": {
       "nom": "Enter your last name.",
@@ -399,7 +401,9 @@
       "filiere": "Choose a field of study.",
       "domaine": "Choose a sector.",
       "experience": "Choose your experience level.",
-      "disponibilite": "Choose your availability."
+      "disponibilite": "Choose your availability.",
+      "telephone": "The number must have 9 digits, without a leading 0.",
+      "telephonePris": "This number is already used by another account."
     },
     "justificatifs": {
       "titre": "Add my supporting documents",
