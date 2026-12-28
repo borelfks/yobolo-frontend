@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { ArrowLeft, CircleAlert, CircleCheck, FileText, Info, Lock, Pencil, UserRound, type LucideIcon } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useNomenclature, useProfilsPro } from '@/data/hooks'
-import { CATEGORIES_JUSTIFICATIF, piecesObligatoiresJointes, enregistrerProfil, nouvelleReference, piecesDe, profilDossierComplet } from '@/modules/emploi/candidat/candidatProfil'
+import { CATEGORIES_JUSTIFICATIF, diplomeJoint, enregistrerProfil, nouvelleReference, piecesDe, profilDossierComplet } from '@/modules/emploi/candidat/candidatProfil'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
 import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
 import { CaseACocher, Encadre, PiedFormulaire } from '@/shared/blocs/Formulaire'
@@ -69,7 +69,7 @@ export function VerificationDossier({ compte, profil }: { compte: Compte; profil
   const [erreur, setErreur] = useState('')
   const [enCours, setEnCours] = useState(false)
   const complet = profilDossierComplet(profil)
-  const joint = piecesObligatoiresJointes(profil)
+  const joint = diplomeJoint(profil)
 
   const soumettre = async () => {
     if (!complet || !joint) return void toast.error(t('verification.erreurs.incomplet'))

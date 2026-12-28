@@ -386,12 +386,8 @@
           "texte": "Ajoutez vos certificats de compétences, attestations de formation ou autres attestations pertinentes."
         },
         "experience": {
-          "titre": "Preuves d’expérience",
+          "titre": "Expériences professionnelles",
           "texte": "Ajoutez des justificatifs de vos expériences professionnelles (attestation de travail, référence, etc.)."
-        },
-        "identite": {
-          "titre": "Pièce d’identité",
-          "texte": "Ajoutez votre carte nationale d’identité, votre passeport ou votre titre de séjour."
         }
       },
       "obligatoire": "Obligatoire",
@@ -415,8 +411,7 @@
       "erreurs": {
         "format": "Joignez un fichier PDF, JPG ou PNG.",
         "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger.",
-        "diplome": "Ajoutez au moins un diplôme ou une attestation de formation.",
-        "identite": "Ajoutez votre pièce d’identité."
+        "diplome": "Ajoutez au moins un diplôme ou une attestation de formation."
       },
       "voir": "Voir",
       "voirAria": "Voir {{nom}}"
@@ -426,7 +421,7 @@
       "texte": "Relisez les informations et les pièces avant de transmettre votre dossier à YIBOLO.",
       "infosOk": "Informations renseignées",
       "infosKo": "À compléter",
-      "documentOk": "Documents obligatoires ajoutés",
+      "documentOk": "Document obligatoire ajouté",
       "documentKo": "Document obligatoire manquant",
       "profil": "Profil candidat",
       "justificatifs": "Justificatifs",
@@ -440,8 +435,7 @@
       "categories": {
         "diplome": "Diplôme",
         "certificat": "Certificats et attestations",
-        "experience": "Expériences professionnelles",
-        "identite": "Pièce d’identité"
+        "experience": "Expériences professionnelles"
       },
       "ajoute": "Ajouté",
       "aucun": "Aucun document ajouté (optionnel)",
@@ -453,7 +447,7 @@
       "confidentialiteTexte": "vos informations et documents sont traités de manière sécurisée et ne sont accessibles qu’à l’équipe YIBOLO dans le cadre de la vérification de votre dossier.",
       "erreurs": {
         "certifier": "Cochez la case pour confirmer l’exactitude de votre dossier.",
-        "incomplet": "Complétez votre profil et ajoutez votre pièce d’identité et un diplôme avant de soumettre votre dossier."
+        "incomplet": "Complétez votre profil et ajoutez un diplôme avant de soumettre votre dossier."
       }
     },
     "soumis": {
@@ -478,8 +472,7 @@
       "recus": {
         "diplome": "Diplôme",
         "certificat": "Certificats (optionnels)",
-        "experience": "Expériences (optionnelles)",
-        "identite": "Pièce d’identité"
+        "experience": "Expériences (optionnelles)"
       },
       "recu_one": "{{count}} document reçu",
       "recu_other": "{{count}} documents reçus",
@@ -686,328 +679,5 @@
       "notifTitre": "Nouveau message d’un candidat",
       "notifTexte": "{{nom}} vous a écrit au sujet de « {{offre}} »."
     }
-  },
-  "monProfil": {
-    "titre": "Mon profil",
-    "texte": "Les informations utiles pour présenter votre parcours aux entreprises.",
-    "apercu": "Aperçu de mon profil candidat",
-    "photoAlt": "Photo de {{nom}}",
-    "complete": "Profil complété à {{pct}} %",
-    "modifier": {
-      "titre": "Modifier mon profil",
-      "texte": "Mettez à jour vos informations pour présenter un profil à jour et attractif auprès des entreprises.",
-      "personnelles": "Informations personnelles",
-      "civilite": "Civilité",
-      "prenom": "Prénom",
-      "nom": "Nom",
-      "naissance": "Date de naissance",
-      "nationalite": "Nationalité",
-      "telephone": "Téléphone",
-      "telephoneAide": "Un nouveau numéro est confirmé par un code envoyé par SMS.",
-      "whatsapp": "Ce numéro est aussi mon numéro WhatsApp",
-      "email": "Email",
-      "choisir": "Choisir",
-      "localisation": "Localisation",
-      "pays": "Pays",
-      "region": "Région",
-      "ville": "Ville",
-      "villeRecherche": "Rechercher une ville",
-      "projet": "Projet professionnel",
-      "metier": "Métier recherché",
-      "metierAide": "Un ou plusieurs : tapez un métier puis Entrée.",
-      "metierPlaceholder": "Ex. : Technicien réseau, Commercial…",
-      "filiere": "Filière",
-      "filierePlaceholder": "Sélectionnez une filière",
-      "domaine": "Domaine",
-      "domainePlaceholder": "Sélectionnez un domaine",
-      "experience": "Niveau d’expérience",
-      "disponibilite": "Disponibilité",
-      "types": "Type de projet",
-      "competences": "Compétences",
-      "competencesAide": "Tapez une compétence puis Entrée.",
-      "competencesPlaceholder": "Ex. : Maintenance préventive, Excel…",
-      "apropos": "Présentation",
-      "aproposAide": "Quelques phrases que les entreprises liront sur votre profil.",
-      "aproposPlaceholder": "Ex. : Technicienne en maintenance industrielle, rigoureuse et orientée sécurité.",
-      "mobilite": "Mobilité",
-      "cemac": "Je peux travailler dans toute la zone CEMAC",
-      "villes": "Villes",
-      "villesAide": "Les villes où vous aimeriez travailler.",
-      "villesPlaceholder": "Choisir des villes",
-      "langues": "Langues",
-      "note": "La modification de certaines informations peut nécessiter une nouvelle vérification.",
-      "annuler": "Annuler",
-      "enregistrer": "Enregistrer les modifications",
-      "enregistre": "Profil mis à jour",
-      "revalider": "Ce changement sera vérifié par YIBOLO.",
-      "erreurs": {
-        "civilite": "Choisissez votre civilité.",
-        "prenom": "Indiquez votre prénom.",
-        "nom": "Indiquez votre nom.",
-        "telephone": "Saisissez un numéro camerounais à 9 chiffres (ex. 6 90 12 34 56).",
-        "telephonePris": "Ce numéro est déjà utilisé par un autre compte.",
-        "email": "Saisissez une adresse e-mail valide.",
-        "emailPris": "Cette adresse e-mail est déjà utilisée par un autre compte.",
-        "pays": "Choisissez votre pays.",
-        "region": "Choisissez votre région.",
-        "ville": "Choisissez votre ville.",
-        "metiers": "Indiquez au moins un métier recherché.",
-        "filiere": "Choisissez votre filière.",
-        "domaine": "Choisissez votre domaine.",
-        "contrats": "Cochez au moins un type de projet.",
-        "experience": "Choisissez votre niveau d’expérience.",
-        "disponibilite": "Choisissez votre disponibilité."
-      }
-    },
-    "refuse": "Votre dossier n’a pas été validé par YIBOLO.",
-    "motif": "Motif : {{motif}}",
-    "commencer": {
-      "titre": "Préparez votre profil candidat",
-      "texte": "Indiquez le métier que vous recherchez, puis joignez vos justificatifs pour que YIBOLO vérifie votre dossier.",
-      "lien": "Compléter mon profil"
-    },
-    "personnelles": "Informations personnelles",
-    "email": "Email",
-    "telephone": "Téléphone",
-    "langues": "Langues",
-    "localisation": "Localisation",
-    "parcours": "Parcours",
-    "formation": {
-      "titreAjouter": "Ajouter une formation",
-      "titreModifier": "Modifier la formation",
-      "sous": "Un diplôme ou une certification, tel que les entreprises le liront.",
-      "type": "Type",
-      "intitule": "Intitulé",
-      "intituleExemple": "Ex. : Licence en Comptabilité et Finance",
-      "etablissement": "Établissement ou organisme",
-      "etablissementExemple": "Ex. : Université de Yaoundé II",
-      "niveau": "Niveau",
-      "niveauChoisir": "Choisir un niveau",
-      "annee": "Année d’obtention",
-      "anneeChoisir": "Choisir une année",
-      "annuler": "Annuler",
-      "ajouter": "Ajouter",
-      "enregistrer": "Enregistrer",
-      "retirer": "Retirer",
-      "erreurs": {
-        "intitule": "Indiquez l’intitulé.",
-        "etablissement": "Indiquez l’établissement ou l’organisme.",
-        "annee": "Choisissez l’année."
-      },
-      "document": "Le document se joint dans « Justificatifs et vérification » : seul YIBOLO le voit.",
-      "ajoutee": "Formation ajoutée",
-      "modifiee": "Formation modifiée",
-      "retiree": "Formation retirée"
-    },
-    "experience": {
-      "titreAjouter": "Ajouter une expérience",
-      "titreModifier": "Modifier l’expérience",
-      "sous": "Emplois, stages ou apprentissages.",
-      "poste": "Poste occupé",
-      "posteExemple": "Ex. : Comptable",
-      "entreprise": "Entreprise ou organisation",
-      "entrepriseExemple": "Ex. : Cabinet Fotso & Associés",
-      "ville": "Ville",
-      "villeChoisir": "Choisir une ville",
-      "contrat": "Type",
-      "contratChoisir": "Choisir un type",
-      "debut": "Début",
-      "fin": "Fin",
-      "enCours": "J’occupe toujours ce poste",
-      "description": "Description",
-      "descriptionExemple": "Ex. : Tenue de 15 dossiers clients, déclarations mensuelles et bilans.",
-      "annuler": "Annuler",
-      "ajouter": "Ajouter",
-      "enregistrer": "Enregistrer",
-      "retirer": "Retirer",
-      "ajoutee": "Expérience ajoutée",
-      "modifiee": "Expérience modifiée",
-      "retiree": "Expérience retirée",
-      "erreurs": {
-        "poste": "Indiquez le poste occupé.",
-        "entreprise": "Indiquez l’entreprise ou l’organisation.",
-        "ville": "Choisissez la ville.",
-        "debut": "Indiquez le mois de début.",
-        "fin": "Indiquez le mois de fin, ou cochez « J’occupe toujours ce poste ».",
-        "finAvant": "La fin doit venir après le début."
-      },
-      "villeRecherche": "Rechercher une ville"
-    },
-    "ajouterFormation": "Ajouter une formation",
-    "ajouterExperience": "Ajouter une expérience",
-    "modifierElement": "Modifier : {{nom}}",
-    "aucunElement": "Rien d’ajouté pour le moment.",
-    "preferences": "Préférences professionnelles",
-    "types": "Types d’opportunités",
-    "metier": "Métier recherché",
-    "filiere": "Filière",
-    "domaine": "Domaine",
-    "disponibilite": "Disponibilité",
-    "mobilite": "Mobilité",
-    "cemac": "{{pays}} et zone CEMAC",
-    "nonPrecise": "Non précisé",
-    "revalider": "Ce changement sera vérifié par YIBOLO.",
-    "statut": {
-      "valide": "Profil vérifié et validé",
-      "attente": "Vérification en cours",
-      "refuse": "Profil non validé",
-      "aCompleter": "Profil à compléter"
-    },
-    "pieces": {
-      "aFournir": "À fournir",
-      "optionnel": "Optionnel",
-      "aEnvoyer": "Déposé • À envoyer",
-      "enVerification": "Déposé • En cours de vérification",
-      "verifiee": "Vérifiée",
-      "verifiees": "Vérifiés",
-      "actionRequise": "Action requise"
-    },
-    "dossier": {
-      "verifie": "Dossier vérifié",
-      "attente": "Dossier en cours de vérification",
-      "refuse": "Dossier non validé",
-      "aCompleter": "Dossier à compléter",
-      "identite": "Pièce d’identité",
-      "diplomes": "Diplômes",
-      "cv": "CV YIBOLO",
-      "cvAJour": "À jour",
-      "cvApres": "Après validation",
-      "gerer": "Gérer mes justificatifs"
-    },
-    "visibiliteCarte": {
-      "titre": "Profil visible par les entreprises",
-      "texte": "Visible après validation pour les offres correspondant à votre profil.",
-      "texteMasque": "Votre profil est masqué : les entreprises ne le voient pas.",
-      "gerer": "Confidentialité et visibilité",
-      "affiche": "Votre profil est de nouveau visible par les entreprises.",
-      "masque": "Votre profil est masqué aux entreprises."
-    },
-    "visibilite": {
-      "titre": "Visibilité du profil",
-      "visible": {
-        "titre": "Visible aux entreprises après validation",
-        "texte": "Votre profil sera consultable par les entreprises sur YIBOLO après validation du dossier."
-      },
-      "masque": {
-        "titre": "Masquer mon profil",
-        "texte": "Votre profil ne sera pas visible par les entreprises pendant cette période."
-      }
-    },
-    "photo": {
-      "titre": "Photo de profil",
-      "formats": "Format JPG ou PNG, max. 2 Mo.",
-      "changer": "Changer la photo",
-      "changee": "Photo mise à jour",
-      "alt": "Photo de {{nom}}",
-      "erreurs": {
-        "type": "Choisissez une image (JPG ou PNG).",
-        "taille": "La photo dépasse 2 Mo : choisissez une image plus légère.",
-        "lecture": "La photo n’a pas pu être lue. Réessayez avec une autre image."
-      }
-    },
-    "justificatifs": {
-      "titre": "Justificatifs et vérification du profil",
-      "texte": "Déposez les pièces utiles à la vérification de votre dossier.",
-      "dossier": "Dossier de vérification",
-      "aTraiter_one": "{{count}} pièce à traiter",
-      "aTraiter_other": "{{count}} pièces à traiter",
-      "verifie": "dossier vérifié",
-      "aJour": "pièces prêtes",
-      "etapes": {
-        "deposes": "Documents déposés",
-        "verification": "Vérification YIBOLO",
-        "resultat": "Résultat"
-      },
-      "refuse": "Votre dossier n’a pas été validé par YIBOLO.",
-      "motif": "Motif : {{motif}}",
-      "projet": "Complétez d’abord votre projet professionnel (métier, filière, domaine, expérience, localisation) pour envoyer vos pièces.",
-      "projetLien": "Modifier mon profil",
-      "categories": {
-        "identite": {
-          "titre": "Pièce d’identité",
-          "texte": "Carte nationale d’identité, passeport ou titre de séjour."
-        },
-        "diplome": {
-          "titre": "Diplôme ou attestation",
-          "texte": "Diplôme, attestation de réussite ou équivalent."
-        },
-        "experience": {
-          "titre": "Certificat de travail / preuve d’expérience",
-          "texte": "Attestation de travail, certificat d’emploi ou tout justificatif pertinent de votre expérience."
-        },
-        "certificat": {
-          "titre": "Certifications professionnelles",
-          "texte": "Certificat de formation, habilitation, etc."
-        }
-      },
-      "facultatif": "(facultatif)",
-      "format": "Format : PDF, JPG ou PNG, max. 3 Mo.",
-      "actionRequise": "Ajoutez une version plus nette ou la bonne pièce, puis renvoyez.",
-      "ajouterDocument": "Ajouter un document",
-      "ajouter": "Ajouter",
-      "ajouterAutre": "Ajouter un autre",
-      "ajouterAria": "Ajouter : {{nom}}",
-      "prive": "Vos pièces servent à vérifier l’identité et les informations déclarées. Elles ne sont pas affichées publiquement.",
-      "aide": "Besoin d’aide ?",
-      "plusTard": "Enregistrer pour plus tard",
-      "envoyer": "Envoyer les pièces à vérifier",
-      "enregistrees": "Pièces enregistrées",
-      "envoyees": "Pièces envoyées à YIBOLO",
-      "revalider": "Votre dossier repart en vérification."
-    },
-    "public": {
-      "titre": "Profil professionnel public",
-      "texte": "Voici ce que les entreprises peuvent consulter.",
-      "apercu": "Aperçu entreprise",
-      "visible": "Visible aux entreprises",
-      "visibleApres": "Visible aux entreprises après validation du dossier",
-      "cache": "Masqué aux entreprises",
-      "masque": "Masqué aux entreprises",
-      "formation": "Formation",
-      "experience": "Expérience professionnelle",
-      "competences": "Compétences clés",
-      "langues": "Langues et mobilité",
-      "mobilite": "Mobilité : {{lieu}}",
-      "mobiliteCemac": "Mobilité : {{pays}} et CEMAC",
-      "aujourdhui": "Aujourd’hui",
-      "coordonnees": "Vos coordonnées restent privées jusqu’à une étape de recrutement qui les nécessite.",
-      "modifier": "Modifier mon profil",
-      "gerer": "Gérer la visibilité",
-      "verifiees": "Les informations marquées comme vérifiées apparaîtront après validation par YIBOLO."
-    },
-    "confidentialite": {
-      "titre": "Confidentialité et visibilité",
-      "texte": "Choisissez ce que les entreprises peuvent consulter.",
-      "informations": "Informations visibles",
-      "informationsTexte": "Choisissez les informations que les entreprises peuvent consulter sur votre profil.",
-      "visibles": {
-        "photo": "Photo professionnelle",
-        "poste": "Poste ciblé",
-        "competences": "Compétences",
-        "formation": "Formation",
-        "experience": "Expérience professionnelle"
-      },
-      "privees": {
-        "coordonnees": "Coordonnées privées (téléphone, e-mail)",
-        "naissance": "Date de naissance",
-        "identite": "Pièces d’identité (CNI, passeport, etc.)"
-      },
-      "prive": "Toujours privé",
-      "candidatures": "Candidatures",
-      "partage": "Partager mon dossier uniquement avec l’entreprise auprès de laquelle je postule",
-      "partageTexte": "Vos informations seront transmises uniquement à l’entreprise concernée par votre candidature.",
-      "controle": "Contrôle rapide",
-      "masquer": "Masquer mon profil temporairement",
-      "reactiver": "Réactiver mon profil",
-      "reactivable": "Vous pouvez réactiver la visibilité de votre profil à tout moment.",
-      "masqueDepuis": "Votre profil est masqué : les entreprises ne le voient pas.",
-      "pieces": "Vos pièces justificatives restent privées et sont utilisées uniquement pour la vérification.",
-      "annuler": "Annuler",
-      "enregistrer": "Enregistrer mes préférences",
-      "enregistre": "Préférences enregistrées"
-    },
-    "boutonModifier": "Modifier",
-    "libelleFormation": "Formation",
-    "libelleExperience": "Expérience"
   }
 }

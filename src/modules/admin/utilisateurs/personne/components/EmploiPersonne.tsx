@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Award, BadgeCheck, BriefcaseBusiness, FileText, GraduationCap, IdCard } from 'lucide-react'
+import { Award, BadgeCheck, BriefcaseBusiness, FileText, GraduationCap } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useCandidaturesCompte, useCandidatureVerifiee, useNomenclature, useNomsDomaines, useProfilPro } from '@/data/hooks'
 import { BoutonsDecision } from '@/modules/admin/utilisateurs/components/BoutonsDecision'
@@ -111,7 +111,7 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
           {doc(profil.cvFichierId, profil.cvNom ?? t('cv'), t('cv'))}
           {profil.diplomes.map((d) => doc(d.fichierId, d.intitule, `${tc(`emploi.typesDiplome.${d.type}`)} · ${d.etablissement} · ${d.annee}`, d.type === 'diplome' ? GraduationCap : BadgeCheck))}
           {/* Les pièces du dossier du candidat (« Ajouter mes justificatifs », 2026-12-28). */}
-          {(profil.justificatifs ?? []).map((j) => doc(j.fichierId, j.nom, t(`justificatifs.${j.categorie}`), j.categorie === 'identite' ? IdCard : j.categorie === 'diplome' ? GraduationCap : j.categorie === 'certificat' ? Award : BriefcaseBusiness))}
+          {(profil.justificatifs ?? []).map((j) => doc(j.fichierId, j.nom, t(`justificatifs.${j.categorie}`), j.categorie === 'diplome' ? GraduationCap : j.categorie === 'certificat' ? Award : BriefcaseBusiness))}
         </div>
       </CarteSection>
     </>

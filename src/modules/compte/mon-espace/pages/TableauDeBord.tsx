@@ -238,7 +238,7 @@ function Tableau({ compte }: { compte: Compte }) {
                 ? t("aFaire.profilRefuseTexte", { motif: profil.motifRefus })
                 : t("aFaire.profilTexte"),
               action: t("aFaire.profilCorriger"),
-              to: ROUTES.monProfil("justificatifs"),
+              to: ROUTES.profilPro(),
             },
           ]
         : []),
@@ -446,7 +446,7 @@ function Tableau({ compte }: { compte: Compte }) {
               id: "profil",
               icone: IdCard,
               libelle: t("rapides.profil"),
-              to: ROUTES.profil,
+              to: ROUTES.profilPro(),
             },
             {
               id: "agenda",

@@ -2,9 +2,9 @@ import { useState, type DragEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { ArrowLeft, ArrowRight, Award, BriefcaseBusiness, CloudUpload, Eye, FileImage, FileText, GraduationCap, IdCard, Info, Lock, RefreshCw, Trash2, Upload, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Award, BriefcaseBusiness, CloudUpload, Eye, FileImage, FileText, GraduationCap, Info, Lock, RefreshCw, Trash2, Upload, type LucideIcon } from 'lucide-react'
 import { newId, useCollection } from '@/data'
-import { ACCEPTE, CATEGORIES_JUSTIFICATIF, enregistrerProfil, estObligatoire, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
+import { CATEGORIES_JUSTIFICATIF, enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
@@ -18,15 +18,17 @@ import { joindreFichier, tailleFichier, TAILLE_MAX_DOCUMENT, telecharger } from 
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Une pièce à l'écran : déjà enregistrée (`fichierId`) ou choisie et pas encore envoyée (`fichier`). */
-export type Piece = { id: string; categorie: CategorieJustificatif; nom: string; taille: number; fichierId?: string; fichier?: File }
+type Piece = { id: string; categorie: CategorieJustificatif; nom: string; taille: number; fichierId?: string; fichier?: File }
 
-const ICONES: Record<CategorieJustificatif, LucideIcon> = { identite: IdCard, diplome: GraduationCap, certificat: Award, experience: BriefcaseBusiness }
+const ACCEPTE = '.pdf,.jpg,.jpeg,.png'
+const TYPES_ACCEPTES = ['application/pdf', 'image/jpeg', 'image/png']
+const ICONES: Record<CategorieJustificatif, LucideIcon> = { diplome: GraduationCap, certificat: Award, experience: BriefcaseBusiness }
 const empreinte = (pieces: { id: string; fichierId?: string }[]) => pieces.map((p) => `${p.id}:${p.fichierId ?? 'nouveau'}`).join('|')
 
 /**
  * « Ajouter mes justificatifs », étape 2 du dossier (image du client,
- * 2026-12-28) : quatre cartes, Pièce d'identité et Diplômes et formations
- * (obligatoires), Preuves d'expérience, Certificats et attestations (facultatives) ;
+ * 2026-12-28) : trois cartes, Diplômes et formations (obligatoire),
+ * Certificats et attestations, Expériences professionnelles (facultatives) ;
  * dans chacune, ses formats, une zone où glisser le fichier ou « Ajouter un
  * document », puis les documents joints (Remplacer, Supprimer). Rien n'est
  * enregistré avant « Enregistrer et continuer » ; quitter avant le demande.
@@ -38,8 +40,7 @@ export function JustificatifsDossier({ compteId, profil }: { compteId: string; p
   const enregistrees: Piece[] = profil.justificatifs ?? []
   const [pieces, setPieces] = useState<Piece[]>(enregistrees)
   const [enCours, setEnCours] = useState(false)
-  // Les catégories obligatoires encore vides après un « Enregistrer et continuer ».
-  const [manque, setManque] = useState<CategorieJustificatif[]>([])
+  const [manque, setManque] = useState(false)
   const modifie = empreinte(pieces) !== empreinte(enregistrees)
 
   /** Un fichier accepté (PDF, JPG, PNG, 3 Mo au plus), sinon un message. */
@@ -51,7 +52,7 @@ export function JustificatifsDossier({ compteId, profil }: { compteId: string; p
   const ajouter = (categorie: CategorieJustificatif, f?: File) => {
     if (!f || !accepte(f)) return
     setPieces((p) => [...p, { id: newId('just'), categorie, nom: f.name, taille: f.size, fichier: f }])
-    setManque((m) => m.filter((c) => c !== categorie))
+    if (categorie === 'diplome') setManque(false)
   }
   const remplacer = (id: string, f?: File) => {
     if (!f || !accepte(f)) return
@@ -60,10 +61,9 @@ export function JustificatifsDossier({ compteId, profil }: { compteId: string; p
   const supprimer = (id: string) => setPieces((p) => p.filter((x) => x.id !== id))
 
   const continuer = async () => {
-    const vides = CATEGORIES_JUSTIFICATIF.filter((c) => estObligatoire(c) && !pieces.some((p) => p.categorie === c))
-    if (vides.length) {
-      setManque(vides)
-      document.getElementById(`justificatifs-${vides[0]}`)?.scrollIntoView({ block: 'center' })
+    if (!pieces.some((p) => p.categorie === 'diplome')) {
+      setManque(true)
+      document.getElementById('justificatifs-diplome')?.scrollIntoView({ block: 'center' })
       return
     }
     setEnCours(true)
@@ -88,13 +88,13 @@ export function JustificatifsDossier({ compteId, profil }: { compteId: string; p
   return (
     <div className="flex flex-col gap-2 lg:gap-4">
       <EnTeteDossier etape={1} titre={t('justificatifs.titre')} texte={t('justificatifs.texte')} />
-      <div className="grid gap-2 lg:grid-cols-2 lg:gap-3">
+      <div className="grid gap-2 lg:grid-cols-3 lg:gap-3">
         {CATEGORIES_JUSTIFICATIF.map((c) => (
           <CarteCategorie
             key={c}
             categorie={c}
             pieces={pieces.filter((p) => p.categorie === c)}
-            manque={manque.includes(c)}
+            manque={c === 'diplome' && manque}
             onAjouter={(f) => ajouter(c, f)}
             onRemplacer={remplacer}
             onSupprimer={supprimer}
@@ -146,7 +146,7 @@ function CarteCategorie({
   const { t } = useTranslation('candidat', { keyPrefix: 'dossier.justificatifs' })
   const [survol, setSurvol] = useState(false)
   const Icone = ICONES[categorie]
-  const obligatoire = estObligatoire(categorie)
+  const obligatoire = categorie === 'diplome'
   const deposer = (ev: DragEvent) => {
     ev.preventDefault()
     setSurvol(false)
@@ -200,7 +200,7 @@ function CarteCategorie({
           </label>
         </Button>
       </div>
-      {manque && <p className="text-xs font-semibold text-destructive">{t(`erreurs.${categorie === 'identite' ? 'identite' : 'diplome'}`)}</p>}
+      {manque && <p className="text-xs font-semibold text-destructive">{t('erreurs.diplome')}</p>}
       {pieces.length > 0 ? (
         <div className="flex flex-col">
           <b className="text-sm text-foreground">{t('televerses', { count: pieces.length })}</b>
@@ -224,7 +224,7 @@ function CarteCategorie({
  * deux lignes au plus (en entier au survol), le type et la taille ; puis
  * Voir, Remplacer et Supprimer en boutons-icônes (40 px sur téléphone).
  */
-export function LignePiece({ piece, onRemplacer, onSupprimer }: { piece: Piece; onRemplacer: (f?: File) => void; onSupprimer: () => void }) {
+function LignePiece({ piece, onRemplacer, onSupprimer }: { piece: Piece; onRemplacer: (f?: File) => void; onSupprimer: () => void }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'dossier.justificatifs' })
   const enregistre = useCollection('fichiers').find((f) => f.id === piece.fichierId)
   const pdf = /\.pdf$/i.test(piece.nom)

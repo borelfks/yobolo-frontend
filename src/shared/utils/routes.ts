@@ -83,12 +83,6 @@ export const ROUTES = {
   notifications: '/notifications',
   /** Le profil et les paramètres d'une personne physique : des pages à eux (menu du compte). */
   profil: '/profil',
-  /**
-   * « Mon profil » d'une personne, réuni au profil professionnel (document du client, 2026-12-28) :
-   * l'aperçu (sans segment), « modifier », « justificatifs » (et vérification), « public » (ce que voient
-   * les entreprises), « confidentialite » (visibilité).
-   */
-  monProfil: (vue?: 'modifier' | 'justificatifs' | 'public' | 'confidentialite') => withTab('/profil', vue),
   parametres: (section?: string) => (section ? `/parametres#${section}` : '/parametres'),
   /** L'espace d'une personne physique (onglets dans l'adresse). */
   espace: (tab?: string) => withTab('/mon-espace', tab),
@@ -241,7 +235,7 @@ export const ROUTE_PATTERNS = {
   publication: 'accueil/publications/$id',
   espace: 'mon-espace/{-$tab}',
   notifications: 'notifications',
-  profil: 'profil/{-$tab}',
+  profil: 'profil',
   offre: 'emploi/offres/$id/{-$tab}',
   entrepriseEmploi: 'emploi/entreprises/$id',
   entretienCandidature: 'candidatures/entretiens/$id',
