@@ -159,6 +159,7 @@ function FenetreRealisation({ expertId, onFermer }: { expertId: string; onFermer
         <Champ id="rea-domaine" label={t('fenetre.domaine')} requis erreur={e.domaine?.message} className="sm:col-span-2">
           <ListeDeroulante
             id="rea-domaine"
+            recherche={tc('formulaire.rechercherDomaine')}
             valeur={v.domaine}
             onChange={(x) => setValue('domaine', x, { shouldValidate: true })}
             options={domaines.map((d) => ({ value: d.id, label: d.nom }))}

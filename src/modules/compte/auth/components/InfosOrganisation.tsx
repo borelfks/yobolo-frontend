@@ -137,6 +137,7 @@ export function InfosOrganisation({
           <Champ id="insc-domaines" label={t('inscription.entreprise.domaine')} requis erreur={ee.domaines?.message}>
             <ListeMultiple
               id="insc-domaines"
+              recherche={tc('formulaire.rechercherDomaine')}
               grand
               valeurs={watch('domaines')}
               onChange={(v) => setValue('domaines', v, { shouldValidate: formState.isSubmitted })}

@@ -250,7 +250,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
             <ListeDeroulante id="dossier-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('profil.filierePlaceholder')} invalide={!!e.filiere} options={filieres.map((f) => ({ value: f.id, label: f.nom }))} />
           </Champ>
           <Champ id="dossier-domaine" label={t('profil.domaine')} requis erreur={e.domaine?.message}>
-            <ListeDeroulante id="dossier-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('profil.domainePlaceholder')} invalide={!!e.domaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+            <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="dossier-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('profil.domainePlaceholder')} invalide={!!e.domaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
           </Champ>
           <Champ id="dossier-experience" label={t('profil.experience')} requis erreur={e.experience?.message}>
             <ListeDeroulante

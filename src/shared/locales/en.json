@@ -394,7 +394,8 @@
       "texte": "Your changes are not saved. If you leave this page, they will be lost.",
       "rester": "Stay on the page",
       "quitter": "Leave without saving"
-    }
+    },
+    "rechercherDomaine": "Find a field"
   },
   "carte": {
     "titre": "Map: {{lieu}}",

@@ -263,7 +263,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
               </Champ>
             )}
             <Champ id="s-domaine" label={t('champs.domaine')} requis erreur={e.domaine?.message} className={v.type === 'pack' ? 'sm:col-span-2' : undefined}>
-              <ListeDeroulante id="s-domaine" valeur={v.domaine} onChange={choisir('domaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} invalide={!!e.domaine} grand />
+              <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="s-domaine" valeur={v.domaine} onChange={choisir('domaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} invalide={!!e.domaine} grand />
             </Champ>
             <Champ id="s-titre" label={t('champs.titre')} requis erreur={e.titre?.message} className="sm:col-span-2">
               <ChampTexte id="s-titre" maxLength={120} placeholder={t(`champs.titreExemple.${v.type}`)} aria-invalid={!!e.titre || undefined} {...register('titre')} />

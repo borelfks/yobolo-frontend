@@ -176,7 +176,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         </div>
         <div className="grid items-start gap-3.5 lg:grid-cols-3">
           <Champ id="p-domaines" label={t('infos.domaine')} requis erreur={e.domaines?.message}>
-            <ListeMultiple id="p-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: true })} placeholder={t('infos.choisirDomaines')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+            <ListeMultiple recherche={tc('formulaire.rechercherDomaine')} id="p-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: true })} placeholder={t('infos.choisirDomaines')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
           </Champ>
           <Champ id="p-taille" label={t('infos.taille')} requis>
             <ListeDeroulante id="p-taille" valeur={watch('taille')} onChange={(v) => setValue('taille', v)} options={TAILLES_ENTREPRISE.map((k) => ({ value: k, label: tc(`emploi.tailles.${k}`) }))} />

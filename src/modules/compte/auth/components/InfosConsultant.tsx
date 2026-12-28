@@ -239,6 +239,7 @@ export function InfosConsultant({
             <Champ id="insc-domaines" label={t('consultant.domaines')} requis erreur={e.domaines?.message}>
               <ListeMultiple
                 id="insc-domaines"
+                recherche={tc('formulaire.rechercherDomaine')}
                 grand
                 valeurs={watch('domaines')}
                 onChange={(v) => setValue('domaines', v, { shouldValidate: valider })}

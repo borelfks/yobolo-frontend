@@ -100,7 +100,7 @@ function Ajout() {
                 <ChampTexte id="x-titre" maxLength={120} placeholder={t('champs.titreExemple')} aria-invalid={!!e.titre || undefined} {...register('titre')} />
               </Champ>
               <Champ id="x-domaine" label={t('champs.domaine')} requis erreur={e.domaine?.message}>
-                <ListeDeroulante id="x-domaine" valeur={v.domaine} onChange={(x) => setValue('domaine', x, { shouldValidate: true })} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={tp('infos.choisir')} invalide={!!e.domaine} grand />
+                <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="x-domaine" valeur={v.domaine} onChange={(x) => setValue('domaine', x, { shouldValidate: true })} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={tp('infos.choisir')} invalide={!!e.domaine} grand />
               </Champ>
               <Champ id="x-niveau" label={t('champs.niveau')} requis erreur={e.niveau?.message}>
                 <ListeDeroulante id="x-niveau" valeur={v.niveau} onChange={(x) => setValue('niveau', x, { shouldValidate: true })} options={NIVEAUX_EXPERTISE.map((n) => ({ value: n, label: tc(`consultation.niveaux.${n}`) }))} placeholder={tp('infos.choisir')} invalide={!!e.niveau} grand />

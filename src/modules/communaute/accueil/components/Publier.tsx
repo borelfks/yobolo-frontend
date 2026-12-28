@@ -110,6 +110,7 @@ function VignetteMedia({ m, premiere, onRetirer }: { m: MediaPublication; premie
  */
 export function EditeurPublication({ fiche, publication, choisir, onFermer }: { fiche: Expert; publication?: Publication; choisir?: TypeMedia; onFermer: () => void }) {
   const { t } = useTranslation('accueil', { keyPrefix: 'publier' })
+  const { t: tc } = useTranslation()
   const { account } = useSession()
   const domaines = useDomainesExpertise()
   const sujets = useSujetsPublication()
@@ -286,6 +287,7 @@ export function EditeurPublication({ fiche, publication, choisir, onFermer }: { 
                 <Champ id="pub-domaines" label={t('champs.domaines')} requis erreur={e.domaines?.message}>
                   <ListeMultiple
                     id="pub-domaines"
+                    recherche={tc('formulaire.rechercherDomaine')}
                     valeurs={choixDomaines}
                     onChange={(v) => v.length <= DOMAINES_MAX && setValue('domaines', v, { shouldValidate: valider })}
                     options={domaines.map((d) => ({ value: d.id, label: d.nom }))}

@@ -16,6 +16,7 @@ import { ListeMultiple } from '@/shared/blocs/Formulaire'
 /** 8.1 Modération › Publications : chiffres, recherche, filtres (domaine, statut) et liste des publications de l'accueil. */
 export function ListePublications({ lignes }: { lignes: LignePublication[] }) {
   const { t } = useTranslation('admin-moderation')
+  const { t: tc } = useTranslation()
   const [choisis, setChoisis] = useState<string[]>([])
   const [statut, setStatut] = useState('tous')
   const filtrees = lignes.filter((l) => (choisis.length === 0 || l.domainesIds.some((d) => choisis.includes(d))) && (statut === 'tous' || (statut === 'masquee') === estMasque(l.statut)))
@@ -44,7 +45,7 @@ export function ListePublications({ lignes }: { lignes: LignePublication[] }) {
       recherche={{ placeholder: t('publications.recherche'), texte: (l) => `${l.extrait} ${l.auteur}` }}
       filtres={
         <>
-          <ListeMultiple ariaLabel={t('publications.domaine')} valeurs={choisis} onChange={setChoisis} placeholder={t('publications.tousDomaines')} options={domaines} className="md:w-56" />
+          <ListeMultiple recherche={tc('formulaire.rechercherDomaine')} ariaLabel={t('publications.domaine')} valeurs={choisis} onChange={setChoisis} placeholder={t('publications.tousDomaines')} options={domaines} className="md:w-56" />
           <FiltreDeroulant
             label={t('filtres.statut')}
             tous={{ valeur: 'tous', libelle: t('filtres.tousStatuts') }}

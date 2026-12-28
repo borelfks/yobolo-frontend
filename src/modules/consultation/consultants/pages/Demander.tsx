@@ -232,7 +232,7 @@ function Demande() {
             <div className="flex flex-col gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Champ id="d-domaine" label={t('domaine')} requis erreur={erreur('domaine')}>
-                  <ListeDeroulante id="d-domaine" invalide={!!erreur('domaine')} valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={t('domaineChoisir')} grand />
+                  <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="d-domaine" invalide={!!erreur('domaine')} valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={t('domaineChoisir')} grand />
                 </Champ>
                 <Champ id="d-prestation" label={t('prestation')} requis erreur={erreur('prestation')}>
                   <ListeDeroulante id="d-prestation" invalide={!!erreur('prestation')} valeur={prestation} onChange={setPrestation} options={PRESTATIONS_DEMANDE.map((p) => ({ value: p, label: tc(`consultation.prestationsService.${p}`) }))} placeholder={t('prestationChoisir')} grand />

@@ -385,6 +385,7 @@ export function ListeMultiple({
   grand = false,
   ariaLabel,
   className,
+  recherche,
 }: {
   id?: string
   valeurs: string[]
@@ -397,8 +398,12 @@ export function ListeMultiple({
   /** Le nom du champ quand il n'a pas d'étiquette (filtre d'une liste). */
   ariaLabel?: string
   className?: string
+  /** Une longue liste (les domaines) : un champ de recherche en tête (son texte d'aide). */
+  recherche?: string
 }) {
+  const { t } = useTranslation()
   const choisies = options.filter((o) => valeurs.includes(o.value))
+  const basculer = (valeur: string) => onChange(valeurs.includes(valeur) ? valeurs.filter((v) => v !== valeur) : [...valeurs, valeur])
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -419,17 +424,33 @@ export function ListeMultiple({
           <ChevronDown className="size-[18px] shrink-0 text-muted-foreground" aria-hidden />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="max-h-72 w-(--radix-popover-trigger-width) overflow-y-auto p-1.5">
-        {options.map((o) => {
-          const coche = valeurs.includes(o.value)
-          return (
+      {recherche ? (
+        <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-64 p-0">
+          <Command filter={(valeur, texte) => (simplifier(valeur).includes(simplifier(texte)) ? 1 : 0)}>
+            <CommandInput placeholder={recherche} />
+            <CommandList className="max-h-72">
+              <CommandEmpty>{t('tableau.aucun')}</CommandEmpty>
+              <CommandGroup>
+                {options.map((o) => (
+                  <CommandItem key={o.value} value={`${o.label} ${o.value}`} onSelect={() => basculer(o.value)} className="min-h-10 gap-2.5">
+                    <Checkbox checked={valeurs.includes(o.value)} tabIndex={-1} aria-hidden className="pointer-events-none" />
+                    {o.label}
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </PopoverContent>
+      ) : (
+        <PopoverContent align="start" className="max-h-72 w-(--radix-popover-trigger-width) overflow-y-auto p-1.5">
+          {options.map((o) => (
             <label key={o.value} className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-sm px-2 py-1.5 text-sm text-foreground hover:bg-accent">
-              <Checkbox checked={coche} onCheckedChange={() => onChange(coche ? valeurs.filter((v) => v !== o.value) : [...valeurs, o.value])} />
+              <Checkbox checked={valeurs.includes(o.value)} onCheckedChange={() => basculer(o.value)} />
               {o.label}
             </label>
-          )
-        })}
-      </PopoverContent>
+          ))}
+        </PopoverContent>
+      )}
     </Popover>
   )
 }

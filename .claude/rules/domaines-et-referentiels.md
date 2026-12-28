@@ -9,7 +9,7 @@
 | Expert (consultant) | `domaines` | données | accueil (domaines d'expertise), favoris, admin (liste, fiche), référentiels, statistiques, vue d'ensemble |
 | Filtres | — | listes des offres, des talents, Modération › Publications | choix multiple avec recherche (`ListeMultiple`, `ariaLabel`, `className`) |
 
-- Saisie : `ListeMultiple` (`grand` 48 px dans un formulaire) pour une liste connue ; `ListeEtiquettes` pour des valeurs libres (métiers, spécialités, compétences).
+- Saisie : `ListeMultiple` (`grand` 48 px dans un formulaire) pour une liste connue ; **tout champ « Domaine » a une recherche** (`recherche={tc('formulaire.rechercherDomaine')}`, sur `ListeMultiple` comme sur `ListeDeroulante` ; 2026-12-28) ; `ListeEtiquettes` pour des valeurs libres (métiers, spécialités, compétences).
 - Affichage des noms : **une seule fonction**, `nomsDesDomaines` / `useNomsDomaines` (`src/data/hooks.ts`) ; jamais une recopie.
 - Un changement de type (`string` → `string[]`) se répercute **partout** : types, données de départ (`VERSION_DONNEES` augmenté), lectures, filtres, admin, statistiques, référentiels, règles.
 

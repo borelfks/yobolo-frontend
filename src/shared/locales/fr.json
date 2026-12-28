@@ -394,7 +394,8 @@
       "texte": "Vos modifications ne sont pas enregistrées. Si vous quittez cette page, elles seront perdues.",
       "rester": "Rester sur la page",
       "quitter": "Quitter sans enregistrer"
-    }
+    },
+    "rechercherDomaine": "Rechercher un domaine"
   },
   "carte": {
     "titre": "Carte : {{lieu}}",

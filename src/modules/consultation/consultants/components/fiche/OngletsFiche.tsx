@@ -261,7 +261,7 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
     .map((d) => ({ valeur: d, libelle: domaines.find((x) => x.id === d)?.nom ?? d, nombre: c.services.filter((s) => s.domaine === d && (coches.length === 0 || coches.includes(s.type))).length }))
     .toSorted((a, b) => a.libelle.localeCompare(b.libelle))
   const choisirDomaine = (v: string) => setParams((p) => (v ? p.set('domaine', v) : p.delete('domaine'), p))
-  const champDomaine = optionsDomaine.length > 0 && <ChampFiltre icone={Briefcase} libelle={t('domaine')} tous={t('tousDomaines')} valeur={domaine} groupes={[{ options: optionsDomaine }]} onChange={choisirDomaine} />
+  const champDomaine = optionsDomaine.length > 0 && <ChampFiltre recherche={tc('formulaire.rechercherDomaine')} icone={Briefcase} libelle={t('domaine')} tous={t('tousDomaines')} valeur={domaine} groupes={[{ options: optionsDomaine }]} onChange={choisirDomaine} />
   const types = TYPES_SERVICE.filter((f) => nombre(f) > 0)
   const cocher = (valeurs: string[]) =>
     setParams((p) => {
@@ -432,7 +432,7 @@ export function OngletRealisations({ c }: { c: ConsultantResume }) {
       valeurs.forEach((v) => p.append('mission', v))
       return p
     })
-  const champDomaine = <ChampFiltre icone={Briefcase} libelle={t('realisationsFiltres.domaine')} tous={t('realisationsFiltres.tousDomaines')} valeur={domaine} groupes={[{ options: options('domaine') }]} onChange={choisir('domaine')} />
+  const champDomaine = <ChampFiltre recherche={tc('formulaire.rechercherDomaine')} icone={Briefcase} libelle={t('realisationsFiltres.domaine')} tous={t('realisationsFiltres.tousDomaines')} valeur={domaine} groupes={[{ options: options('domaine') }]} onChange={choisir('domaine')} />
   const champAnnee = <ChampFiltre icone={CalendarDays} libelle={t('realisationsFiltres.annee')} tous={t('realisationsFiltres.toutesAnnees')} valeur={annee} groupes={[{ options: options('annee') }]} onChange={choisir('annee')} />
   return (
     <div className="flex flex-col gap-2 lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start lg:gap-4">

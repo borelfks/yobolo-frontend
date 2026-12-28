@@ -245,7 +245,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
             </Champ>
           </div>
           <Champ id="o-domaines" label={t('domaine')} requis aide={e.domaines ? undefined : t('domaineAide')} erreur={e.domaines?.message} className="lg:max-w-[50%]">
-            <ListeMultiple id="o-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+            <ListeMultiple recherche={tc('formulaire.rechercherDomaine')} id="o-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
           </Champ>
           {/* Les filières de formation qui mènent au poste (le filtre « Filières » des offres) ; facultatives. */}
           <Champ id="o-filieres" label={t('filieres')} facultatif aide={t('filieresAide')} className="lg:max-w-[50%]">
