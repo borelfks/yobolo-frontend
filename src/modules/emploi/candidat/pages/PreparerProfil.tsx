@@ -25,7 +25,7 @@ const A_PREPARER = ['identite', 'formation', 'experiences', 'competences', 'piec
  * depuis « Préparer mon profil » de l'Emploi : les trois étapes du dossier, ce
  * qu'il faut réunir, puis, pour un visiteur, « Créer mon compte et préparer mon
  * profil » et « Se connecter » ; pour une personne connectée, le bouton qui
- * mène où en est son dossier (le commencer, le voir, le corriger, son profil).
+ * mène où en est son dossier (le commencer, le voir, le corriger).
  */
 export function PreparerProfil() {
   const { t } = useTranslation('candidat', { keyPrefix: 'preparer' })
@@ -94,11 +94,9 @@ function Actions() {
   const profil = useProfilPro(account?.id)
   const principal = !account
     ? { vers: ROUTES.signUp, libelle: t('creerCompte') }
-    : profil?.statut === 'En attente'
+    : profil?.statut === 'En attente' || profil?.statut === 'Validé'
       ? { vers: ROUTES.dossierCandidat('soumis'), libelle: t('voirDossier') }
-      : profil?.statut === 'Validé'
-        ? { vers: ROUTES.profilPro(), libelle: t('voirProfil') }
-        : profil?.statut === 'Refusé'
+      : profil?.statut === 'Refusé'
           ? { vers: ROUTES.dossierCandidat(), libelle: t('corriger') }
           : { vers: ROUTES.dossierCandidat(), libelle: t('commencer') }
   return (

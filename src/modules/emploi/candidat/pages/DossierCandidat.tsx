@@ -15,8 +15,9 @@ const ETAPES = ['', 'justificatifs', 'verification', 'soumis'] as const
 type Etape = (typeof ETAPES)[number]
 
 /**
- * Le dossier du candidat (images du client, 2026-12-28), dans « Mon compte » :
- * 1. « Créer mon profil candidat », 2. « Ajouter mes justificatifs »,
+ * Le dossier du candidat (images du client, 2026-12-28), dans la rubrique
+ * « Mon profil » de « Mon compte » (le profil professionnel y est réuni, plus
+ * de rubrique à part) : 1. « Créer mon profil candidat », 2. « Ajouter mes justificatifs »,
  * 3. « Vérifier et soumettre mon dossier », puis « Dossier soumis à
  * vérification ». L'étape est dans l'adresse ; une étape dont la précédente
  * n'est pas remplie ramène à celle-ci.
@@ -25,7 +26,7 @@ export function DossierCandidat() {
   const { tab = '' } = useParams({ strict: false })
   if (!(ETAPES as readonly string[]).includes(tab)) return <Navigate to={ROUTES.dossierCandidat()} replace />
   return (
-    <CadreMonCompte page="profilPro">
+    <CadreMonCompte page="profil">
       <ChargementDonnees
         fallback={
           <SkeletonZone>
@@ -50,4 +51,23 @@ function EtapeDuDossier({ etape }: { etape: Etape }) {
   if (!profil || !profilDossierComplet(profil)) return <Navigate to={ROUTES.dossierCandidat()} replace />
   if (etape === 'justificatifs') return <JustificatifsDossier compteId={account.id} profil={profil} />
   return diplomeJoint(profil) ? <VerificationDossier compte={account} profil={profil} /> : <Navigate to={ROUTES.dossierCandidat('justificatifs')} replace />
+}
+
+/**
+ * L'ancienne adresse du profil professionnel (`/profil-professionnel`, liens
+ * et notifications déjà envoyées) : le dossier du candidat, son suivi une fois
+ * envoyé à YIBOLO, sinon l'étape 1.
+ */
+export function VersDossierCandidat() {
+  return (
+    <ChargementDonnees fallback={<SkeletonZone><SkeletonList rows={2} /></SkeletonZone>}>
+      <RenvoiDossier />
+    </ChargementDonnees>
+  )
+}
+
+function RenvoiDossier() {
+  const { account } = useSession()
+  const statut = useProfilPro(account?.id)?.statut
+  return <Navigate to={statut === 'En attente' || statut === 'Validé' ? ROUTES.dossierCandidat('soumis') : ROUTES.dossierCandidat()} replace />
 }

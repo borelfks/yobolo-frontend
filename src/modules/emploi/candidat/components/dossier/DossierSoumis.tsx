@@ -90,7 +90,8 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
             {(['diplome', 'certificat', 'experience'] as const).map((c) => {
               const pieces = piecesDe(profil, c)
               const Icone = ICONES[c]
-              const formats = [...new Set(pieces.map((p) => p.nom.split('.').at(-1)?.toUpperCase()).filter(Boolean))].join(', ')
+              // Le format, pour le diplôme seulement (« Diplôme (PDF) », comme l'image).
+              const formats = c === 'diplome' ? [...new Set(pieces.map((p) => p.nom.split('.').at(-1)?.toUpperCase()).filter(Boolean))].join(', ') : ''
               return (
                 <div key={c} className="flex items-center gap-3 border-t border-border py-2.5 first-of-type:border-t-0">
                   <Icone className="size-5 shrink-0 text-foreground-soft" aria-hidden />
@@ -112,7 +113,7 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
       )}
       <div className="flex flex-col gap-2 px-4 sm:flex-row sm:justify-center sm:gap-3 lg:px-0">
         <Button asChild size="lg">
-          <Lien to={ROUTES.profilPro()}>
+          <Lien to={ROUTES.profil}>
             <UserRound aria-hidden />
             {t('voirProfil')}
           </Lien>

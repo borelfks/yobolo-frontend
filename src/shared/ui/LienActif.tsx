@@ -28,7 +28,7 @@ export function LienActif({ to, end = false, className, children, ...props }: Pr
     <Lien
       {...props}
       to={to}
-      aria-current={isActive ? 'page' : undefined}
+      aria-current={isActive ? 'page' : props['aria-current']}
       className={typeof className === 'function' ? className(etat) : className}
     >
       {typeof children === 'function' ? children(etat) : children}

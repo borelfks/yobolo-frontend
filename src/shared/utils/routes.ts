@@ -61,8 +61,8 @@ export const ROUTES = {
   /** Les candidatures envoyées par une personne (menu du compte). */
   candidatures: '/candidatures',
   mesPublications: '/mes-publications',
-  /** Le profil professionnel d'une personne, en deux onglets (« parcours » : Parcours, diplômes et CV). */
-  profilPro: (tab?: string) => withTab('/profil-professionnel', tab),
+  /** L'ancienne adresse du profil professionnel : elle mène au dossier du candidat (son suivi une fois envoyé, sinon l'étape 1 ; 2026-12-28). */
+  profilPro: () => '/profil-professionnel',
   /** « Préparez votre profil candidat » (espace public de l'Emploi, image du client, 2026-12-28) : ce qu'il faut réunir et les trois étapes. */
   preparerProfil: '/emploi/preparer-mon-profil',
   /** Le dossier du candidat, étape par étape : Profil (sans segment), « justificatifs », « verification », puis « soumis ». */

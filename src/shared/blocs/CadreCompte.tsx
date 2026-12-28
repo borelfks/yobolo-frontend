@@ -55,7 +55,7 @@ export function CadreCompte({
           <NavLaterale
             ariaLabel={titreMenu}
             onNavigate={onNavigate}
-            liens={liens.map((l) => ({ cle: l.cle, vers: l.vers, libelle: l.libelle, icone: l.icone, end: l.end, compteur: l.badge }))}
+            liens={liens.map((l) => ({ cle: l.cle, vers: l.vers, libelle: l.libelle, icone: l.icone, end: l.end, compteur: l.badge, actif: l.actif }))}
             pied={
               <button
                 type="button"

@@ -168,7 +168,7 @@ export function FenetrePostuler({ offre: o, profil, consultant, ouverte, onFerme
         debut={<Pastille icone={FileText} ton="bleu" carree />}
         titre={f?.name ?? nom}
         detail={f ? t('postuler.cvChoisi', { taille: tailleFichier(f.size) }) : p === 'cv' && cvFacultatif(o) ? t('postuler.facultatif') : p === 'cv' ? t('postuler.demande') : t('postuler.demandee')}
-        fin={<BoutonJoindre libelle={f ? t('profil.parcours.remplacer') : t('profil.parcours.joindre')} onFichier={(x) => choisir(p, x)} />}
+        fin={<BoutonJoindre libelle={f ? t('postuler.remplacer') : t('postuler.joindre')} onFichier={(x) => choisir(p, x)} />}
       />
     )
   }

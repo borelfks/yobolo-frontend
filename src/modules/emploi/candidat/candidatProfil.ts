@@ -29,21 +29,6 @@ export const profilVide = (compteId: string): ProfilPro => ({
   visibilite: { profil: true, salaire: false, ageNationalite: false, whatsapp: true },
 })
 
-/** Ce qui manque pour envoyer le profil à YIBOLO (clés de profil.manques). */
-export function manquesProfil(p: ProfilPro) {
-  return (
-    [
-      ['metier', !p.metiers.some((m) => m.trim())],
-      ['domaine', p.domaines.length === 0],
-      ['niveau', !p.niveau],
-      ['experience', !p.experience],
-      ['cv', !p.cvFichierId],
-    ] as const
-  )
-    .filter(([, manque]) => manque)
-    .map(([cle]) => cle)
-}
-
 /** Un changement que YIBOLO revérifie sur un profil validé (les pièces du dossier comprises). */
 const sensible = (avant: ProfilPro, apres: ProfilPro) =>
   JSON.stringify(avant.metiers) !== JSON.stringify(apres.metiers) ||
