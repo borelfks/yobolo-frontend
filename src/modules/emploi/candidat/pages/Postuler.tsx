@@ -7,7 +7,7 @@ import { useCandidaturesCompte, useOffresResumees, useProfilPro, type OffreResum
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
-import { envoyerCandidature, nomCourt } from '@/modules/emploi/candidat/candidatCandidature'
+import { envoyerCandidature, nomCourt, lieuOffre } from '@/modules/emploi/candidat/candidatCandidature'
 import { CarteCandidat, CarteOffreMini, CarteTitre, LigneDossier } from '@/modules/emploi/candidat/components/candidature/BlocsCandidature'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { BoutonCvYibolo } from '@/shared/blocs/CvYibolo'
@@ -49,7 +49,8 @@ export function Postuler() {
 
 function Contenu({ id, etape }: { id: string; etape: string }) {
   const { account } = useSession()
-  const o = useOffresResumees().find((x) => x.id === id)
+  // Toutes les offres, fermées comprises : une offre fermée ramène à sa page (pas « introuvable »).
+  const o = useOffresResumees({ fermees: true }).find((x) => x.id === id)
   const profil = useProfilPro(account?.id)
   const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === id)
   if (!o) return <MessagePage type="404" />
@@ -112,16 +113,17 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
     }
   }
 
+  // Le haut de la page, dans une carte : le titre et les trois étapes sur une ligne, puis l'offre sous un trait.
   const enTete = (
-    <div className="flex flex-col gap-4 px-4 pt-3 sm:px-0 sm:pt-0 lg:flex-row lg:items-end lg:justify-between">
-      <div className="flex min-w-0 flex-col gap-3 lg:max-w-[58%]">
+    <Carte className="gap-4">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
         <h1 className="text-titre-lg font-extrabold tracking-[-0.02em] sm:text-titre-xl">{verification ? t('titreVerification') : t('titre')}</h1>
-        <CarteOffreMini offre={o} />
+        <div className="lg:w-[440px] lg:shrink-0">
+          <BarreEtapes cercles nombre={3} courante={verification ? 1 : 0} noms={[verification ? t('etapes.dossierTermine') : t('etapes.dossier'), t('etapes.verification'), t('etapes.confirmation')]} />
+        </div>
       </div>
-      <div className="lg:w-[40%]">
-        <BarreEtapes cercles nombre={3} courante={verification ? 1 : 0} noms={[verification ? t('etapes.dossierTermine') : t('etapes.dossier'), t('etapes.verification'), t('etapes.confirmation')]} />
-      </div>
-    </div>
+      <CarteOffreMini offre={o} sansCadre className="border-t border-border pt-4" />
+    </Carte>
   )
 
   const aside = verification ? (
@@ -213,7 +215,7 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
                 <dt className="font-bold text-foreground">{t('resume.poste')}</dt>
                 <dd className="text-foreground-soft">{o.titre}</dd>
                 <dt className="font-bold text-foreground">{t('resume.lieu')}</dt>
-                <dd className="text-foreground-soft">{o.ville}</dd>
+                <dd className="text-foreground-soft">{lieuOffre(o)}</dd>
                 <dt className="font-bold text-foreground">{t('resume.type')}</dt>
                 <dd className="text-foreground-soft">{contrat(o)}</dd>
                 {o.competences.length > 0 && (

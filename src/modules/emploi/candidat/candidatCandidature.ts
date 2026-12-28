@@ -73,3 +73,6 @@ export async function retirerCandidature(c: Candidature, entretiens: { id: strin
   for (const x of entretiens.filter((x) => x.candidatureId === c.id)) await data.remove('entretiens', x.id)
   await data.remove('candidatures', c.id)
 }
+
+/** Le lieu d'une offre avec son pays, comme l'image du client : « Douala, Cameroun ». */
+export const lieuOffre = (o: { ville: string; pays?: string }) => [o.ville, o.pays].filter(Boolean).join(', ')

@@ -578,7 +578,6 @@
   "candidature": {
     "verifiee": "Verified company",
     "dossierValide": "YIBOLO file validated",
-    "competences": "Main skills",
     "enExamen": "Being reviewed by the company",
     "reference": "Ref.: {{reference}}",
     "envoyeeLe": "Application sent on {{date}}",

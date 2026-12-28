@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
+import { lieuOffre } from '@/modules/emploi/candidat/candidatCandidature'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { BadgeCheck, Bell, CalendarDays, CircleCheck, FileText, MapPin, Paperclip, ShieldCheck } from 'lucide-react'
 import { data } from '@/data'
-import type { OffreResumee } from '@/data/hooks'
+import { useRegions, type OffreResumee } from '@/data/hooks'
 import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
 import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
 import { Carte, LogoEcole, TitreCarte } from '@/shared/blocs/Fiche'
@@ -14,11 +15,11 @@ import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
 import { entretienDe } from '@/shared/utils/entretiens'
 
-/** Le poste en petit : le logo, le poste, l'entreprise (vérifiée) et son lieu. */
-export function CarteOffreMini({ offre: o, className }: { offre: OffreResumee; className?: string }) {
+/** Le poste en petit : le logo, le poste, l'entreprise (vérifiée) et son lieu. `sansCadre` : dans une carte (le haut de « Postuler »). */
+export function CarteOffreMini({ offre: o, sansCadre = false, className }: { offre: OffreResumee; sansCadre?: boolean; className?: string }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'candidature' })
   return (
-    <div className={cn('flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card p-3 sm:p-4', className)}>
+    <div className={cn('flex min-w-0 items-center gap-3', !sansCadre && 'rounded-lg border border-border bg-card p-3 sm:p-4', className)}>
       <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-14 shrink-0 rounded-md border border-border text-sm" />
       <span className="flex min-w-0 flex-col gap-0.5">
         <b className="text-base leading-snug [overflow-wrap:anywhere] text-foreground">{o.titre}</b>
@@ -33,19 +34,20 @@ export function CarteOffreMini({ offre: o, className }: { offre: OffreResumee; c
         </span>
         <span className="flex items-center gap-1.5 text-sm text-foreground-soft">
           <MapPin className="size-4 shrink-0" aria-hidden />
-          {o.ville}
+          {lieuOffre(o)}
         </span>
       </span>
     </div>
   )
 }
 
-/** Le candidat : sa photo (celle du profil professionnel), son nom, « Dossier YIBOLO validé », son lieu et ses compétences principales. */
+/** Le candidat : sa photo (celle du profil professionnel), son nom, « Dossier YIBOLO validé » et son lieu. */
 export function CarteCandidat({ compte, profil, children }: { compte: Compte; profil: ProfilPro; children?: ReactNode }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'candidature' })
   const photo = profil.photo || compte.avatar
-  // Une compétence aussi citée comme outil (« Excel ») ne paraît qu'une fois.
-  const competences = [...new Set([...profil.competences, ...(profil.outils ?? [])])].slice(0, 4)
+  // Le lieu avec son pays (« Yaoundé, Cameroun ») : celui du profil, sinon celui de la région du compte.
+  const regions = useRegions()
+  const pays = profil.pays ?? regions.find((r) => r.nom === compte.region || r.id === compte.region)?.pays
   return (
     <Carte className="gap-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
@@ -62,23 +64,11 @@ export function CarteCandidat({ compte, profil, children }: { compte: Compte; pr
             {(profil.ville || compte.ville) && (
               <span className="flex items-center gap-1.5 text-sm text-foreground-soft">
                 <MapPin className="size-4 shrink-0" aria-hidden />
-                {[profil.ville ?? compte.ville, profil.pays].filter(Boolean).join(', ')}
+                {[profil.ville ?? compte.ville, pays].filter(Boolean).join(', ')}
               </span>
             )}
           </span>
         </div>
-        {competences.length > 0 && (
-          <div className="flex min-w-0 flex-col gap-2 border-border lg:max-w-[50%] lg:border-l lg:pl-5">
-            <b className="text-sm text-foreground">{t('competences')}</b>
-            <span className="flex flex-wrap gap-1.5">
-              {competences.map((c) => (
-                <Badge key={c} variant="blue">
-                  {c}
-                </Badge>
-              ))}
-            </span>
-          </div>
-        )}
       </div>
       {children}
     </Carte>
@@ -124,7 +114,7 @@ export function ResumeCandidature({ c, offre: o }: { c: Candidature; offre: Offr
         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground-soft">
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="size-4" aria-hidden />
-            {o.ville}
+            {lieuOffre(o)}
           </span>
           {o.entreprise.statut === 'Validée' && (
             <span className="inline-flex items-center gap-1.5">

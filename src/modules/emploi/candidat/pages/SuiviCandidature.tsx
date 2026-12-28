@@ -7,7 +7,7 @@ import { useCollection } from '@/data'
 import { useCandidaturesCompte, useOffresResumees, type OffreResumee } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { retirerCandidature } from '@/modules/emploi/candidat/candidatCandidature'
+import { retirerCandidature, lieuOffre } from '@/modules/emploi/candidat/candidatCandidature'
 import { CarteTitre, DocumentsTransmis, EtapesCandidature, NotificationsCandidature, ResumeCandidature } from '@/modules/emploi/candidat/components/candidature/BlocsCandidature'
 import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -170,7 +170,7 @@ function Suivi({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
             <b className="text-base [overflow-wrap:anywhere] text-foreground">{o.titre}</b>
             <span className="flex items-center gap-1.5 text-sm text-foreground-soft">
               <MapPin className="size-4" aria-hidden />
-              {o.ville}
+              {lieuOffre(o)}
             </span>
             <Button asChild variant="outline" className="self-start">
               <Lien to={ROUTES.offre(o.id)}>
@@ -286,7 +286,7 @@ function Messages({ c, offre: o, compte }: { c: Candidature; offre: OffreResumee
               <span className="flex min-w-0 flex-col gap-0.5">
                 <b className="text-base [overflow-wrap:anywhere] text-foreground">{o.entreprise.nom}</b>
                 <span className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{o.titre}</span>
-                <span className="text-xs text-muted-foreground">{[o.ville, c.reference && t('reference', { reference: c.reference })].filter(Boolean).join(' · ')}</span>
+                <span className="text-xs text-muted-foreground">{[lieuOffre(o), c.reference && t('reference', { reference: c.reference })].filter(Boolean).join(' · ')}</span>
               </span>
             </span>
             <span className="flex flex-col items-start gap-1.5 sm:items-end">
@@ -322,7 +322,7 @@ function Messages({ c, offre: o, compte }: { c: Candidature; offre: OffreResumee
                 <MapPin className="mt-0.5 size-4 shrink-0 text-foreground-soft" aria-hidden />
                 <span className="flex flex-col">
                   <dt className="font-bold text-foreground">{t('messages.ville')}</dt>
-                  <dd className="text-foreground-soft">{o.ville}</dd>
+                  <dd className="text-foreground-soft">{lieuOffre(o)}</dd>
                 </span>
               </div>
               <div className="flex gap-2.5">

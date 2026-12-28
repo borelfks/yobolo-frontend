@@ -1,13 +1,15 @@
-import { useState, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Eye, Mail, MapPin, Phone } from 'lucide-react'
-import { useNomenclature, useNomsDomaines } from '@/data/hooks'
+import { Eye, FileText, Mail, MapPin, Phone } from 'lucide-react'
+import { useNomenclature, useNomsDomaines, useRegions } from '@/data/hooks'
 import { FenetrePleinePage } from '@/shared/blocs/FenetrePleinePage'
 import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
-import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import type { Compte, ProfilPro } from '@/shared/types'
+import type { CategorieJustificatif, Compte, ProfilPro } from '@/shared/types'
 import { formaterNumero } from '@/shared/utils/telephone'
+
+/** Les catégories de justificatifs, dans l'ordre du dossier. */
+const CATEGORIES: CategorieJustificatif[] = ['diplome', 'certificat', 'experience']
 
 /** Une rubrique du CV : un titre souligné, puis son contenu ; rien sans contenu. */
 function Rubrique({ titre, children }: { titre: string; children: ReactNode }) {
@@ -21,9 +23,10 @@ function Rubrique({ titre, children }: { titre: string; children: ReactNode }) {
 
 /**
  * Le CV YIBOLO (document du client, 2026-12-28) : tiré du profil
- * professionnel vérifié, jamais saisi à part. L'identité et les coordonnées,
- * le projet, les expériences, la formation, les compétences, les outils et les
- * langues. Le même pour le candidat et pour l'entreprise.
+ * professionnel vérifié, jamais saisi à part. Seulement ce que le dossier du
+ * candidat recueille (« les infos qu'on a, pas celles d'avant ») : l'identité
+ * et les coordonnées, le projet professionnel, les justificatifs fournis. Le
+ * même pour le candidat et pour l'entreprise.
  */
 export function CvYibolo({ compte, profil }: { compte: Compte; profil: ProfilPro }) {
   const { t } = useTranslation('common', { keyPrefix: 'cvYibolo' })
@@ -33,9 +36,10 @@ export function CvYibolo({ compte, profil }: { compte: Compte; profil: ProfilPro
   const filieres = (profil.filieres ?? []).map((id) => nomenclature.find((e) => e.id === id)?.nom).filter(Boolean)
   const photo = profil.photo || compte.avatar
   const email = compte.identifiant.includes('@') ? compte.identifiant : ''
-  const lieu = [profil.ville ?? compte.ville, profil.pays].filter(Boolean).join(', ')
-  // Une compétence aussi citée comme outil (« Excel ») ne paraît qu'une fois.
-  const competences = [...new Set([...profil.competences, ...(profil.outils ?? [])])]
+  // Le lieu avec son pays : celui du profil, sinon celui de la région du compte.
+  const regions = useRegions()
+  const pays = profil.pays ?? regions.find((r) => r.nom === compte.region || r.id === compte.region)?.pays
+  const lieu = [profil.ville ?? compte.ville, pays].filter(Boolean).join(', ')
   return (
     <article className="mx-auto flex w-full max-w-[720px] flex-col gap-5 bg-card p-5 sm:rounded-lg sm:border sm:border-border sm:p-8">
       <header className="flex flex-wrap items-center gap-4">
@@ -87,45 +91,29 @@ export function CvYibolo({ compte, profil }: { compte: Compte; profil: ProfilPro
           <dd className="text-foreground">{tc(`emploi.disponibilites.${profil.disponibilite}`)}</dd>
         </dl>
       </Rubrique>
-      {profil.experiences.length > 0 && (
-        <Rubrique titre={t('experiences')}>
-          <ul className="flex flex-col gap-3">
-            {profil.experiences.map((x) => (
-              <li key={x.id} className="flex flex-col gap-0.5 text-sm">
-                <b className="text-foreground">{x.poste}</b>
-                <span className="text-foreground-soft">{[x.entreprise, x.ville, [x.debut, x.fin ?? t('aujourdhui')].join(' – ')].filter(Boolean).join(' · ')}</span>
-                {x.description && <p className="whitespace-pre-line text-foreground">{x.description}</p>}
-              </li>
-            ))}
-          </ul>
-        </Rubrique>
-      )}
-      {profil.diplomes.length > 0 && (
-        <Rubrique titre={t('formation')}>
-          <ul className="flex flex-col gap-2 text-sm">
-            {profil.diplomes.map((d) => (
-              <li key={d.id} className="flex flex-col gap-0.5">
-                <b className="text-foreground">{d.intitule}</b>
-                <span className="text-foreground-soft">{[d.etablissement, d.annee].filter(Boolean).join(' · ')}</span>
-              </li>
-            ))}
-          </ul>
-        </Rubrique>
-      )}
-      {competences.length > 0 && (
-        <Rubrique titre={t('competences')}>
-          <span className="flex flex-wrap gap-1.5">
-            {competences.map((c) => (
-              <Badge key={c} variant="blue">
-                {c}
-              </Badge>
-            ))}
-          </span>
-        </Rubrique>
-      )}
-      {profil.langues.length > 0 && (
-        <Rubrique titre={t('langues')}>
-          <p className="text-sm text-foreground">{profil.langues.map((l) => `${l.langue} (${tc(`emploi.niveauxLangue.${l.niveau}`)})`).join(' · ')}</p>
+      {/* Les justificatifs fournis au dossier, par catégorie (leurs noms : les documents ne sont vus que par YIBOLO). */}
+      {(profil.justificatifs ?? []).length > 0 && (
+        <Rubrique titre={t('justificatifs')}>
+          <dl className="grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-[180px_minmax(0,1fr)]">
+            {CATEGORIES.map((c) => {
+              const pieces = (profil.justificatifs ?? []).filter((j) => j.categorie === c)
+              return (
+                pieces.length > 0 && (
+                  <Fragment key={c}>
+                    <dt className="text-muted-foreground">{t(`categories.${c}`)}</dt>
+                    <dd className="flex flex-col gap-0.5 text-foreground">
+                      {pieces.map((j) => (
+                        <span key={j.id} className="inline-flex items-center gap-1.5 [overflow-wrap:anywhere]">
+                          <FileText className="size-4 shrink-0 text-primary" aria-hidden />
+                          {j.nom}
+                        </span>
+                      ))}
+                    </dd>
+                  </Fragment>
+                )
+              )
+            })}
+          </dl>
         </Rubrique>
       )}
       <p className="border-t border-border pt-3 text-xs text-muted-foreground">{t('pied')}</p>

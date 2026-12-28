@@ -578,7 +578,6 @@
   "candidature": {
     "verifiee": "Entreprise vérifiée",
     "dossierValide": "Dossier YIBOLO validé",
-    "competences": "Compétences principales",
     "enExamen": "En cours d’examen par l’entreprise",
     "reference": "Réf. : {{reference}}",
     "envoyeeLe": "Candidature envoyée le {{date}}",
