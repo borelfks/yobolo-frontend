@@ -850,7 +850,7 @@ export type PaiementConsultation = {
 }
 /** Un message de la salle de consultation (conversation), avec un document partagé éventuel. */
 /** Un message de la salle de consultation (`rendezVousId`) ou d'une mission (`missionId`), avec un document partagé éventuel. */
-export type MessageConsultation = { id: string; rendezVousId?: string; missionId?: string; /** Les échanges d'un entretien d'embauche (Emploi). */ entretienId?: string; /** Les échanges d'une session de formation en ligne. */ sessionId?: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
+export type MessageConsultation = { id: string; rendezVousId?: string; missionId?: string; /** Les échanges d'un entretien d'embauche (Emploi). */ entretienId?: string; /** Les échanges d'une candidature (« Contacter l'entreprise », 2026-12-28). */ candidatureId?: string; /** Les échanges d'une session de formation en ligne. */ sessionId?: string; auteurCompteId: string; auteurNom: string; texte: string; piece?: PieceConsultant; le: string }
 
 /* --- Consultation : la mission, le devis comparatif, les retraits (lots 5 à 7, 2026-12-10) --- */
 
@@ -1508,4 +1508,14 @@ export type Candidature = {
   motif?: string
   /** Envoi (horodatage ISO). */
   le: string
+  /** La référence donnée à l'envoi (« YB-CAN-2026-00482 »), document du client (2026-12-28). */
+  reference?: string
+  /** La lettre de motivation (préremplie à partir du profil, modifiée par le candidat). */
+  lettre?: string
+  /** Envoyée avec le CV YIBOLO, tiré du profil professionnel vérifié (plus de CV joint à la main). */
+  cvYibolo?: boolean
+  /** Le jour où l'entreprise a ouvert le dossier (ISO) : l'étape « Dossier consulté » du suivi. */
+  vueLe?: string
+  /** Faux : le candidat ne veut plus être prévenu des nouvelles de cette candidature (« Notifications activées »). */
+  notifications?: boolean
 }

@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Navigate, useParams } from '@tanstack/react-router'
+import { Navigate, useNavigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { BriefcaseBusiness, CircleCheck } from 'lucide-react'
-import { useCollection } from '@/data'
 import { useCandidaturesCompte, useOffresResumees, useProfilPro, type OffreResumee } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane, BoutonFavori, CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
@@ -17,7 +16,7 @@ import { useMesureALaVue } from '@/shared/hooks/useMesureALaVue'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
-import { EMPLOI_ACTIONS_ACTIVES } from '@/shared/utils/emploi'
+import { EMPLOI_ACTIONS_ACTIVES, profilVerifie } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
 
 
@@ -62,17 +61,19 @@ function FicheOffre({ offre: o }: { offre: OffreResumee }) {
   // Une personne ou un consultant postule ; une école lit l'offre, la partage et la garde en favori (décision du 2026-12-04).
   const personne = account?.role === 'utilisateur'
   const candidat = personne || account?.role === 'consultant'
-  const consultant = useCollection('experts').find((e) => !!account?.consultantId && e.id === account.consultantId)
   // Une vue de l'offre, pour les statistiques de l'entreprise (celle d'une école ne compte pas).
   useMesureALaVue(candidat ? { type: 'vueOffre', etablissementId: o.entrepriseId, offreId: o.id } : null, `offre-${o.id}`)
   const ouverte = o.etat !== 'fermee'
   // Sur téléphone, une ligne : l'action principale en grand, le cœur et « Partager » en boutons ronds de 44 px (`w-11!` : le pied donne sa largeur à chaque bouton), au contour clair ; sur ordinateur, les trois boutons.
+  // Avec un profil vérifié, « Postuler » ouvre la page en trois étapes ; sinon, la fenêtre « profil requis » (2026-12-28).
+  const navigate = useNavigate()
+  const lancer = () => (personne && profilVerifie(profil) ? void navigate({ href: ROUTES.postuler(o.id) }) : setPostuler(true))
   const principal = envoi ? (
     <Button asChild variant="outline" size="lg" className="max-lg:min-w-0 max-lg:flex-1">
-      <Lien to={ROUTES.candidatures}>{t('offre.envoyee.voir')}</Lien>
+      <Lien to={ROUTES.candidature(envoi.id)}>{t('offre.envoyee.voir')}</Lien>
     </Button>
-  ) : candidat && ouverte ? (
-    <Button size="lg" className="max-lg:min-w-0 max-lg:flex-1" disabled={!EMPLOI_ACTIONS_ACTIVES} onClick={() => setPostuler(true)}>
+  ) : personne && ouverte ? (
+    <Button size="lg" className="max-lg:min-w-0 max-lg:flex-1" disabled={!EMPLOI_ACTIONS_ACTIVES} onClick={lancer}>
       <BriefcaseBusiness aria-hidden />
       {t(`offre.parType.${o.contrat}.postuler`)}
     </Button>
@@ -111,7 +112,7 @@ function FicheOffre({ offre: o }: { offre: OffreResumee }) {
       </GrilleFiche>
       {/* Les boutons restent visibles pendant le défilement, puis reprennent leur place en bas de l'offre (comme le pied des formulaires, demande du 2026-12-24). */}
       <PiedFormulaire className="flex-row items-center *:w-auto lg:justify-start">{boutons}</PiedFormulaire>
-      {candidat && ouverte && !envoi && <FenetrePostuler offre={o} profil={personne ? profil : undefined} consultant={consultant} ouverte={postuler} onFermer={() => setPostuler(false)} />}
+      {personne && ouverte && !envoi && <FenetrePostuler offre={o} profil={profil} ouverte={postuler} onFermer={() => setPostuler(false)} />}
     </>
   )
 }

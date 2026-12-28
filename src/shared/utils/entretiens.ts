@@ -103,7 +103,8 @@ export async function proposerEntretien(c: Candidature, entreprise: { nom: strin
   const t = fr()
   const champs = { format: p.format, adresse: p.format === 'presentiel' ? p.adresse : undefined, quand: p.quand, note: p.note || undefined, statut: 'propose' as const, proposeLe: new Date().toISOString(), confirmeLe: undefined }
   const e = ancien ? ((await data.update('entretiens', ancien.id, champs)) ?? { ...ancien, ...champs }) : await data.create('entretiens', { ...champs, candidatureId: c.id, offreId: c.offreId, entrepriseId: c.entrepriseId, compteId: c.compteId, candidatNom: c.nom }, 'entretien')
-  if (c.compteId)
+  // Le candidat est prévenu, s'il n'a pas coupé les notifications de cette candidature.
+  if (c.compteId && c.notifications !== false)
     await notifier(c.compteId, {
       type: 'candidature',
       titre: ancien ? t('modifieTitre') : t('proposeTitre'),
@@ -131,7 +132,8 @@ export async function declinerEntretien(e: Entretien, motif: string) {
 export async function annulerEntretien(e: Entretien, entreprise: { nom: string }, motif: string) {
   const t = fr()
   await data.update('entretiens', e.id, { statut: 'annule', annulePar: 'entreprise', annuleLe: new Date().toISOString(), motif: motif.trim() || undefined })
-  if (e.compteId) await notifier(e.compteId, { type: 'candidature', titre: t('annuleTitre'), texte: [t('annuleTexte', { entreprise: entreprise.nom, quand: jour(e.quand) }), motif.trim() && t('motif', { motif: motif.trim() })].filter(Boolean).join(' '), vers: ROUTES.entretienCandidature(e.id) })
+  const candidature = (await data.list('candidatures')).find((x) => x.id === e.candidatureId)
+  if (e.compteId && candidature?.notifications !== false) await notifier(e.compteId, { type: 'candidature', titre: t('annuleTitre'), texte: [t('annuleTexte', { entreprise: entreprise.nom, quand: jour(e.quand) }), motif.trim() && t('motif', { motif: motif.trim() })].filter(Boolean).join(' '), vers: ROUTES.entretienCandidature(e.id) })
 }
 
 /** L'entreprise marque l'entretien terminé (fin de l'appel, ou après un entretien en présentiel). */

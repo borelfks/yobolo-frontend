@@ -382,7 +382,14 @@
       "telephone": "Téléphone",
       "email": "E-mail",
       "aucunePiece": "Aucune pièce jointe",
-      "outils": "Outils maîtrisés"
+      "outils": "Outils maîtrisés",
+      "reference": "Référence",
+      "cv": "CV",
+      "voirCv": "Voir le CV YIBOLO",
+      "lettre": "Lettre de motivation",
+      "messages": "Messages avec le candidat",
+      "notifTitre": "Nouveau message d’une entreprise",
+      "notifTexte": "{{entreprise}} vous a répondu au sujet de « {{offre}} »."
     },
     "verifies": "Profils vérifiés ({{count}})",
     "tri": "Trier",

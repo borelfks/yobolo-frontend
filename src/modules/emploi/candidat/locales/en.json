@@ -172,34 +172,6 @@
     "organisationContrat": "set out in the contract."
   },
   "postuler": {
-    "titre": "Apply",
-    "sous": "{{offre}} · {{entreprise}}",
-    "verifieTitre": "✓ Profile verified by YIBOLO",
-    "verifieTexte": "Your application carries the “Verified profile” label for the recruiter and appears first in their list.",
-    "recoitProfil": "The company receives your professional profile, your contact details and the documents it asks for: {{pieces}}.",
-    "recoitCoordonnees": "The company receives your contact details (My profile) and the documents it asks for: {{pieces}}.",
-    "et": " and ",
-    "resumeProfil_one": "{{niveau}} · {{experience}} · {{count}} diploma / certification",
-    "resumeProfil_other": "{{niveau}} · {{experience}} · {{count}} diplomas / certifications",
-    "voir": "View",
-    "cvChoisi": "For this offer · {{taille}}",
-    "demande": "Requested by the company · PDF, JPG or PNG (max. 3 MB)",
-    "demandee": "Requested by the company · PDF, JPG or PNG (max. 3 MB)",
-    "message": "Message to the company",
-    "messageExemple": "E.g. I am available for an interview right away.",
-    "sansMention": "Without a verified professional profile, your application does not carry the “Verified profile” label.",
-    "completer": "Complete my profile →",
-    "definitive": "Once sent, your application can no longer be changed.",
-    "annuler": "Cancel",
-    "envoyer": "Send my application",
-    "manque": "Attach: {{piece}}.",
-    "tropLourd": "This file is larger than 3 MB. Choose a lighter file.",
-    "envoyeeToast": "Application sent",
-    "envoyeeTexte": "{{entreprise}} has been notified.",
-    "notifEntreprise": {
-      "titre": "New application",
-      "texte": "{{nom}} applied for “{{offre}}”."
-    },
     "requis": {
       "titreVide": "Prepare your professional profile",
       "titreAttente": "Your professional profile is being validated",
@@ -214,12 +186,7 @@
       "completer": "Prepare my profile",
       "voir": "See my professional profile",
       "fermer": "Close"
-    },
-    "facultatif": "Optional for an apprenticeship",
-    "consultantVerifieTitre": "✓ Consultant verified by YIBOLO",
-    "recoitConsultant": "The company receives your contact details, your consultant title and the documents it asks for: {{pieces}}.",
-    "remplacer": "Replace",
-    "joindre": "Attach"
+    }
   },
   "candidatures": {
     "titre": "My applications",
@@ -526,5 +493,191 @@
     "annuler": "Cancel",
     "confirmerInscription": "You will leave your personal account to create your company's account.",
     "confirmerConnexion": "You will leave your personal account to sign in to your company's account."
+  },
+  "postulerPage": {
+    "titre": "Apply for this offer",
+    "titreVerification": "Check my application",
+    "ariane": {
+      "emploi": "Jobs",
+      "offres": "Offers"
+    },
+    "etapes": {
+      "dossier": "File",
+      "dossierTermine": "File completed",
+      "verification": "Check",
+      "confirmation": "Confirmation"
+    },
+    "votre": {
+      "titre": "Your application",
+      "texte": "Complete the items of your application file."
+    },
+    "cvTitre": "CV (YIBOLO)",
+    "cvAide": "CV generated on the platform from your validated file.",
+    "cvNom": "YIBOLO CV – {{nom}}",
+    "apercu": "Preview",
+    "voirCv": "View the CV",
+    "lettreTitre": "Cover letter (YIBOLO)",
+    "lettreAide": "Prefilled from your profile. You can edit it before sending.",
+    "lettreModele": "Dear Sir or Madam,\n\nI am applying for the position of {{poste}} at {{entreprise}}. My background as {{metier}}, verified by YIBOLO, matches the duties of this position, and I would like to put my skills at the service of your team.\n\nI am available for an interview. Yours faithfully,\n\n{{nom}}",
+    "compte": "{{n}} / {{max}}",
+    "pieceTitre": "Relevant document",
+    "pieceAide": "Optional. E.g. certificate, attestation, project…",
+    "pieceAucune": "No file selected",
+    "joindre": "Attach a file",
+    "remplacer": "Replace",
+    "retirerPiece": "Remove the file",
+    "certifie": "I confirm that the information in my application is accurate and up to date.",
+    "aide": {
+      "titre": "YIBOLO help",
+      "recommandation": "YIBOLO help – Recommendation (non-blocking)",
+      "manque": "The offer asks for “{{competence}}”: show it in your cover letter and experience.",
+      "decrire": "Check that your experience in “{{competence}}” is clearly described in your cover letter.",
+      "general": "Read your cover letter again: a short, precise text catches the recruiter’s attention."
+    },
+    "retenir": {
+      "titre": "Good to know",
+      "envoi": "The company will receive your application file once it is sent.",
+      "verifier": "You can check your file (CV and letter) before confirming at the next step."
+    },
+    "recap": {
+      "titre": "Summary of my file",
+      "texte": "Check the items of your application before sending."
+    },
+    "modifier": "Edit",
+    "resume": {
+      "titre": "Offer summary",
+      "poste": "Position:",
+      "lieu": "Location:",
+      "type": "Type of job:",
+      "competences": "Expected skills:"
+    },
+    "controle": {
+      "titre": "Check before sending",
+      "complet": "Complete information (profile, CV, letter).",
+      "exactitude": "Accuracy of information confirmed.",
+      "competences": "Skills in my profile relevant to the offer."
+    },
+    "apres": {
+      "titre": "After sending",
+      "texte": "Your application will be sent to {{entreprise}}. You can follow its progress in My applications."
+    },
+    "retour": "Back",
+    "retourCandidature": "Back to my application",
+    "verifier": "Check my application",
+    "confirmerEnvoyer": "Confirm and send my application",
+    "erreurs": {
+      "lettre": "Write your cover letter (at least 30 characters).",
+      "certifie": "Tick the box to confirm that your information is accurate.",
+      "piece": "The file is over 3 MB: attach a smaller file."
+    },
+    "notifEntreprise": {
+      "titre": "New application",
+      "texte": "{{nom}} applied for “{{offre}}”."
+    }
+  },
+  "candidature": {
+    "verifiee": "Verified company",
+    "dossierValide": "YIBOLO file validated",
+    "competences": "Main skills",
+    "enExamen": "Being reviewed by the company",
+    "reference": "Ref.: {{reference}}",
+    "envoyeeLe": "Application sent on {{date}}",
+    "cvYibolo": "YIBOLO CV",
+    "cv": "CV",
+    "lettre": "Cover letter",
+    "pieceAucune": "Attachment (none)",
+    "transmis": "Sent",
+    "etapes": {
+      "envoyee": {
+        "titre": "Sent",
+        "texte": "Your application has been sent to the company."
+      },
+      "consulte": {
+        "titre": "File viewed",
+        "texte": "The company will look at your file."
+      },
+      "entretien": {
+        "titre": "Shortlist / interview",
+        "texte": "An interview may be offered to you if your application is shortlisted."
+      },
+      "decision": {
+        "titre": "Decision",
+        "texte": "A final answer will be sent to you.",
+        "recrutee": "Decision: hired",
+        "refusee": "Decision: application not selected"
+      },
+      "aVenir": "Upcoming"
+    },
+    "notificationsActives": "Notifications on",
+    "notificationsCoupees": "Notifications off",
+    "notificationsTexte": "You will be informed of updates to your application.",
+    "notificationsAria": "Be notified of news about this application",
+    "notificationsOn": "You will be notified of news about this application.",
+    "notificationsOff": "You will no longer be notified of news about this application.",
+    "echec": "Saving failed. Try again.",
+    "envoyee": {
+      "titre": "Application sent!",
+      "texte": "Your file has been sent to {{entreprise}}."
+    },
+    "dossierTransmis": "Your file sent",
+    "dossierTransmisCourt": "File sent",
+    "dossierTransmisTexte": "The following documents were sent to the company:",
+    "consulterDossier": "View my file",
+    "etapesTitre": "Steps of your application",
+    "etapesSuivi": "Steps of my application",
+    "ensuite": {
+      "titre": "What next?",
+      "texte": "Check My applications regularly. A notification will tell you as soon as the company answers."
+    },
+    "suivre": "Follow my application",
+    "revenirOffres": "Back to offers",
+    "aide": {
+      "titre": "YIBOLO help",
+      "texte": "Keep your skills up to date on YIBOLO to improve your chances. This application does not guarantee acceptance. No payment is required at any step."
+    },
+    "suivi": {
+      "titre": "Following my application",
+      "texte": "Follow the progress of your application and the next steps."
+    },
+    "offreEntreprise": "Offer and company",
+    "voirOffre": "View the offer",
+    "activite": {
+      "titre": "Latest activity",
+      "envoyee": "Your application was sent to the company.",
+      "consultee": "The company viewed your file.",
+      "entretien": "The company offered you an interview."
+    },
+    "conseils": {
+      "titre": "YIBOLO tips",
+      "texte": "Keep checking your messages on YIBOLO and keep your profile up to date (experience, skills, documents) to maximise your chances."
+    },
+    "contacter": "Contact the company",
+    "messagerieOuverte": "Messaging open. You can contact the company through YIBOLO.",
+    "retirer": "Withdraw my application",
+    "retirerAide": "You will be asked to confirm before withdrawing your application.",
+    "retiree": "Application withdrawn.",
+    "confirmerRetrait": {
+      "titre": "Withdraw your application?",
+      "texte": "Your application for “{{offre}}” will no longer be visible to the company.",
+      "garder": "Keep my application",
+      "retirer": "Confirm withdrawal"
+    },
+    "messages": {
+      "titre": "Contact the company",
+      "securisee": "Secure conversation through YIBOLO",
+      "retour": "Back to following my application",
+      "voirCandidature": "View my application",
+      "enAttente": "Waiting for the company’s answer",
+      "pratiquesTitre": "Good practice:",
+      "pratiquesTexte": "do not send sensitive data (ID, bank details, passwords, etc.). Communicate only through YIBOLO to stay safe.",
+      "aPropos": "About this application",
+      "offre": "Offer",
+      "ville": "City",
+      "envoyeeLe": "Application sent on",
+      "statut": "Application status",
+      "notificationsTexte": "You will be informed here of any new message from the company.",
+      "notifTitre": "New message from a candidate",
+      "notifTexte": "{{nom}} wrote to you about “{{offre}}”."
+    }
   }
 }

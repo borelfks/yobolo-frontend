@@ -60,6 +60,10 @@ export const ROUTES = {
   entretienCandidature: (id: string, rejoindre = false) => `/candidatures/entretiens/${encodeURIComponent(id)}${rejoindre ? '?rejoindre=1' : ''}`,
   /** Les candidatures envoyées par une personne (menu du compte). */
   candidatures: '/candidatures',
+  /** « Postuler à cette offre » (document du client, 2026-12-28) : le dossier, puis « verification ». */
+  postuler: (offre: string, etape?: 'verification') => withTab(`/emploi/offres/${encodeURIComponent(offre)}/postuler`, etape),
+  /** Le suivi d'une candidature ; « envoyee » : juste après l'envoi ; « messages » : la conversation avec l'entreprise. */
+  candidature: (id: string, vue?: 'envoyee' | 'messages') => withTab(`/candidatures/${encodeURIComponent(id)}`, vue),
   mesPublications: '/mes-publications',
   /**
    * Le profil professionnel d'une personne : depuis le 2026-12-28, le dossier du candidat, étape par étape :
@@ -235,6 +239,8 @@ export const ROUTE_PATTERNS = {
   offre: 'emploi/offres/$id/{-$tab}',
   entrepriseEmploi: 'emploi/entreprises/$id',
   entretienCandidature: 'candidatures/entretiens/$id',
+  postuler: 'emploi/offres/$id/postuler/{-$tab}',
+  candidature: 'candidatures/$id/{-$tab}',
   candidatures: 'candidatures',
   mesPublications: 'mes-publications',
   profilPro: 'profil-professionnel/{-$tab}',

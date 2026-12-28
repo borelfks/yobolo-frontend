@@ -36,6 +36,8 @@ import {
   PermisDetail,
   PreparerProfil,
   DossierCandidat,
+  Postuler,
+  SuiviCandidature,
   PublicationLue,
   TypeListing,
 } from './pages'
@@ -113,6 +115,9 @@ export const routesPubliques = cadre.addChildren([
   page(P.entrepriseEmploi, EntrepriseEmploi, ['entreprise']),
   // L'entretien d'une candidature, vu par le candidat : il le confirme et le rejoint ici.
   page(P.entretienCandidature, EntretienCandidature),
+  // Postuler en trois étapes, le suivi d'une candidature et la conversation avec l'entreprise (document du client, 2026-12-28).
+  page(P.postuler, Postuler),
+  page(P.candidature, SuiviCandidature),
   page(P.candidatures, MesCandidatures),
   // « Mes publications » : une page du compte (espace personnel), comme avant ; aussi dans l'espace consultant.
   page(P.mesPublications, MesPublications, ['consultant']),

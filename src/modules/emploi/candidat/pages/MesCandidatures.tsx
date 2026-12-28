@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BriefcaseBusiness } from 'lucide-react'
 import { toast } from 'sonner'
-import { data, useCollection } from '@/data'
+import { useCollection } from '@/data'
 import { useCandidaturesCompte, useCandidatureVerifiee, useOffresResumees } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
+import { retirerCandidature } from '@/modules/emploi/candidat/candidatCandidature'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { AstuceCompte, CarteCompte, EnTeteCompte, LigneCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -71,8 +72,7 @@ function ListeCandidatures() {
     if (!aRetirer) return
     try {
       // Ses entretiens partent avec elle : l'entreprise ne les voit plus.
-      for (const x of entretiens.filter((x) => x.candidatureId === aRetirer.id)) await data.remove('entretiens', x.id)
-      await data.remove('candidatures', aRetirer.id)
+      await retirerCandidature(aRetirer, entretiens)
       toast(t('candidatures.retiree'))
     } catch (e) {
       console.error(e)
@@ -119,6 +119,10 @@ function ListeCandidatures() {
                 }
                 actions={
                   <>
+                    {/* Le suivi de la candidature : ses étapes, la conversation avec l'entreprise (2026-12-28). */}
+                    <Button asChild size="md">
+                      <Lien to={ROUTES.candidature(c.id)}>{t('candidature.suivre')}</Lien>
+                    </Button>
                     {o && (
                       <Button asChild variant="secondary" size="md">
                         <Lien to={ROUTES.offre(o.id)}>{t('candidatures.voirOffre')}</Lien>

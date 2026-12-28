@@ -23,12 +23,12 @@ export function useDecisionCandidature() {
       await data.update('candidatures', c.id, { statut, motif: statut === 'refusee' ? motif : undefined })
       // Une décision clôt l'entretien proposé ou programmé : la candidature n'a qu'un état.
       if (statut !== 'nouvelle') await cloreEntretien(entretiens, c.id)
-      // Le candidat est prévenu d'une décision (pas d'un retour à « Nouvelle »).
-      if (c.compteId && statut !== 'nouvelle') {
+      // Le candidat est prévenu d'une décision (pas d'un retour à « Nouvelle »), s'il n'a pas coupé les notifications de cette candidature.
+      if (c.compteId && statut !== 'nouvelle' && c.notifications !== false) {
         const valeurs = { entreprise: entreprise?.nom ?? '', offre: offres.find((o) => o.id === c.offreId)?.titre ?? '' }
         await notifier(c.compteId, {
           type: 'candidature',
-          vers: ROUTES.candidatures,
+          vers: ROUTES.candidature(c.id),
           titre: t(`notification.${statut}Titre`),
           texte: statut === 'refusee' ? [t('notification.refuseeTexte', valeurs), motif && t('notification.motif', { motif }), message].filter(Boolean).join(' ') : t(`notification.${statut}Texte`, valeurs),
         })

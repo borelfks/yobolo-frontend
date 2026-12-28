@@ -58,15 +58,18 @@ export function TuileSalle({ nom, photo, civilite, sousTitre, muet, grande, remp
   )
 }
 
-/** Le fil d'une conversation : un rendez-vous (salle de consultation), une mission, un entretien d'embauche ou une session de formation. */
-export type FilConversation = { rendezVousId: string } | { missionId: string } | { entretienId: string } | { sessionId: string }
+/** Le fil d'une conversation : un rendez-vous (salle de consultation), une mission, un entretien d'embauche, une session de formation ou une candidature. */
+export type FilConversation = { rendezVousId: string } | { missionId: string } | { entretienId: string } | { sessionId: string } | { candidatureId: string }
 
-/** Une conversation et ses documents partagés, gardés avec leur fil. `ouvert` : on peut encore écrire. */
-export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false }: { fil: FilConversation; ouvert: boolean; moi: Compte; nomMoi: string; /** Dans le panneau de l'appel : la conversation prend toute la hauteur. */ remplir?: boolean }) {
+/**
+ * Une conversation et ses documents partagés, gardés avec leur fil. `ouvert` :
+ * on peut encore écrire ; `onEnvoye` : après chaque message (prévenir l'autre).
+ */
+export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false, onEnvoye }: { fil: FilConversation; ouvert: boolean; moi: Compte; nomMoi: string; /** Dans le panneau de l'appel : la conversation prend toute la hauteur. */ remplir?: boolean; onEnvoye?: () => Promise<void> | void }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const { t: tc } = useTranslation()
   const messages = useCollection('messagesConsultation')
-    .filter((m) => ('missionId' in fil ? m.missionId === fil.missionId : 'entretienId' in fil ? m.entretienId === fil.entretienId : 'sessionId' in fil ? m.sessionId === fil.sessionId : m.rendezVousId === fil.rendezVousId))
+    .filter((m) => ('missionId' in fil ? m.missionId === fil.missionId : 'entretienId' in fil ? m.entretienId === fil.entretienId : 'sessionId' in fil ? m.sessionId === fil.sessionId : 'candidatureId' in fil ? m.candidatureId === fil.candidatureId : m.rendezVousId === fil.rendezVousId))
     .sort((a, b) => a.le.localeCompare(b.le))
   const [texte, setTexte] = useState('')
   const [envoi, setEnvoi] = useState(false)
@@ -78,6 +81,7 @@ export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false }: { fi
       const joint = piece ? await joindreFichier(piece) : undefined
       await data.create('messagesConsultation', { ...fil, auteurCompteId: moi.id, auteurNom: nomMoi, texte: piece ? '' : texte.trim(), piece: joint && piece ? { nom: piece.name, fichierId: joint.id } : undefined, le: new Date().toISOString() }, 'msg')
       if (!piece) setTexte('')
+      await onEnvoye?.()
     } catch (e) {
       console.error(e)
       toast.error(tc('errors.save'))

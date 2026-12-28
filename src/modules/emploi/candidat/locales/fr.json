@@ -172,34 +172,6 @@
     "organisationContrat": "précisées dans le contrat."
   },
   "postuler": {
-    "titre": "Postuler",
-    "sous": "{{offre}} · {{entreprise}}",
-    "verifieTitre": "✓ Profil vérifié par YIBOLO",
-    "verifieTexte": "Votre candidature porte la mention « Profil vérifié » chez le recruteur et apparaît en premier dans sa liste.",
-    "recoitProfil": "L’entreprise reçoit votre profil professionnel, vos coordonnées et les pièces qu’elle demande : {{pieces}}.",
-    "recoitCoordonnees": "L’entreprise reçoit vos coordonnées (Mon profil) et les pièces qu’elle demande : {{pieces}}.",
-    "et": " et ",
-    "resumeProfil_one": "{{niveau}} · {{experience}} · {{count}} diplôme / certification",
-    "resumeProfil_other": "{{niveau}} · {{experience}} · {{count}} diplômes / certifications",
-    "voir": "Voir",
-    "cvChoisi": "Pour cette offre · {{taille}}",
-    "demande": "Demandé par l’entreprise · PDF, JPG ou PNG (max. 3 Mo)",
-    "demandee": "Demandée par l’entreprise · PDF, JPG ou PNG (max. 3 Mo)",
-    "message": "Message à l’entreprise",
-    "messageExemple": "Ex. : Je suis disponible tout de suite pour un entretien.",
-    "sansMention": "Sans profil professionnel vérifié, votre candidature n’a pas la mention « Profil vérifié ».",
-    "completer": "Compléter mon profil →",
-    "definitive": "Une fois envoyée, votre candidature ne peut plus être modifiée.",
-    "annuler": "Annuler",
-    "envoyer": "Envoyer ma candidature",
-    "manque": "Joignez : {{piece}}.",
-    "tropLourd": "Ce fichier dépasse 3 Mo. Choisissez un fichier plus léger.",
-    "envoyeeToast": "Candidature envoyée",
-    "envoyeeTexte": "{{entreprise}} est prévenue.",
-    "notifEntreprise": {
-      "titre": "Nouvelle candidature",
-      "texte": "{{nom}} a postulé à « {{offre}} »."
-    },
     "requis": {
       "titreVide": "Préparez votre profil professionnel",
       "titreAttente": "Votre profil professionnel est en cours de validation",
@@ -214,12 +186,7 @@
       "completer": "Préparer mon profil",
       "voir": "Voir mon profil professionnel",
       "fermer": "Fermer"
-    },
-    "facultatif": "Facultatif pour un apprentissage",
-    "consultantVerifieTitre": "✓ Consultant vérifié par YIBOLO",
-    "recoitConsultant": "L’entreprise reçoit vos coordonnées, votre titre de consultant et les pièces qu’elle demande : {{pieces}}.",
-    "remplacer": "Remplacer",
-    "joindre": "Joindre"
+    }
   },
   "candidatures": {
     "titre": "Mes candidatures",
@@ -526,5 +493,191 @@
     "annuler": "Annuler",
     "confirmerInscription": "Vous allez quitter votre compte personnel pour créer le compte de votre entreprise.",
     "confirmerConnexion": "Vous allez quitter votre compte personnel pour vous connecter au compte de votre entreprise."
+  },
+  "postulerPage": {
+    "titre": "Postuler à cette offre",
+    "titreVerification": "Vérifier ma candidature",
+    "ariane": {
+      "emploi": "Emploi",
+      "offres": "Offres"
+    },
+    "etapes": {
+      "dossier": "Dossier",
+      "dossierTermine": "Dossier terminé",
+      "verification": "Vérification",
+      "confirmation": "Confirmation"
+    },
+    "votre": {
+      "titre": "Votre candidature",
+      "texte": "Complétez les éléments de votre dossier de candidature."
+    },
+    "cvTitre": "CV (YIBOLO)",
+    "cvAide": "CV généré sur la plateforme à partir de votre dossier validé.",
+    "cvNom": "CV YIBOLO – {{nom}}",
+    "apercu": "Aperçu",
+    "voirCv": "Voir le CV",
+    "lettreTitre": "Lettre de motivation (YIBOLO)",
+    "lettreAide": "Préremplie à partir de votre profil. Vous pouvez la modifier avant l’envoi.",
+    "lettreModele": "Madame, Monsieur,\n\nJe vous adresse ma candidature pour le poste de {{poste}} au sein de {{entreprise}}. Mon parcours de {{metier}}, vérifié par YIBOLO, correspond aux missions de ce poste, et je souhaite mettre mes compétences au service de votre équipe.\n\nJe me tiens à votre disposition pour un entretien et vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.\n\n{{nom}}",
+    "compte": "{{n}} / {{max}}",
+    "pieceTitre": "Pièce pertinente",
+    "pieceAide": "Facultatif. Ex. : attestation, certificat, réalisation…",
+    "pieceAucune": "Aucun fichier sélectionné",
+    "joindre": "Joindre un fichier",
+    "remplacer": "Remplacer",
+    "retirerPiece": "Retirer le fichier",
+    "certifie": "Je confirme que les informations fournies dans ma candidature sont exactes et à jour.",
+    "aide": {
+      "titre": "Aide YIBOLO",
+      "recommandation": "Aide YIBOLO – Recommandation (non bloquante)",
+      "manque": "L’offre demande « {{competence}} » : montrez-la dans votre lettre de motivation et vos expériences.",
+      "decrire": "Vérifiez que votre expérience en « {{competence}} » est bien décrite dans votre lettre de motivation.",
+      "general": "Relisez votre lettre de motivation : un texte court et précis retient l’attention du recruteur."
+    },
+    "retenir": {
+      "titre": "À retenir",
+      "envoi": "L’entreprise recevra votre dossier de candidature après l’envoi.",
+      "verifier": "Vous pouvez vérifier votre dossier (CV et lettre) avant de confirmer l’envoi à l’étape suivante."
+    },
+    "recap": {
+      "titre": "Récapitulatif de mon dossier",
+      "texte": "Vérifiez les éléments de votre candidature avant l’envoi."
+    },
+    "modifier": "Modifier",
+    "resume": {
+      "titre": "Résumé de l’offre",
+      "poste": "Poste :",
+      "lieu": "Lieu :",
+      "type": "Type d’emploi :",
+      "competences": "Compétences attendues :"
+    },
+    "controle": {
+      "titre": "Contrôle avant envoi",
+      "complet": "Informations complètes (profil, CV, lettre).",
+      "exactitude": "Exactitude des informations confirmée.",
+      "competences": "Compétences de mon profil pertinentes pour l’offre."
+    },
+    "apres": {
+      "titre": "Après l’envoi",
+      "texte": "Votre candidature sera transmise à l’entreprise {{entreprise}}. Vous pourrez suivre son avancement dans Mes candidatures."
+    },
+    "retour": "Retour",
+    "retourCandidature": "Retour à ma candidature",
+    "verifier": "Vérifier ma candidature",
+    "confirmerEnvoyer": "Confirmer et envoyer ma candidature",
+    "erreurs": {
+      "lettre": "Écrivez votre lettre de motivation (30 caractères au moins).",
+      "certifie": "Cochez la case pour confirmer que vos informations sont exactes.",
+      "piece": "Le fichier dépasse 3 Mo : joignez un fichier plus léger."
+    },
+    "notifEntreprise": {
+      "titre": "Nouvelle candidature",
+      "texte": "{{nom}} a postulé à « {{offre}} »."
+    }
+  },
+  "candidature": {
+    "verifiee": "Entreprise vérifiée",
+    "dossierValide": "Dossier YIBOLO validé",
+    "competences": "Compétences principales",
+    "enExamen": "En cours d’examen par l’entreprise",
+    "reference": "Réf. : {{reference}}",
+    "envoyeeLe": "Candidature envoyée le {{date}}",
+    "cvYibolo": "CV YIBOLO",
+    "cv": "CV",
+    "lettre": "Lettre de motivation",
+    "pieceAucune": "Pièce jointe (aucune)",
+    "transmis": "Transmis",
+    "etapes": {
+      "envoyee": {
+        "titre": "Envoyée",
+        "texte": "Votre candidature a été transmise à l’entreprise."
+      },
+      "consulte": {
+        "titre": "Dossier consulté",
+        "texte": "L’entreprise consultera votre dossier."
+      },
+      "entretien": {
+        "titre": "Présélection / entretien",
+        "texte": "Un entretien pourra vous être proposé si votre candidature est retenue."
+      },
+      "decision": {
+        "titre": "Décision",
+        "texte": "Une réponse finale vous sera communiquée.",
+        "recrutee": "Décision : recruté(e)",
+        "refusee": "Décision : candidature non retenue"
+      },
+      "aVenir": "À venir"
+    },
+    "notificationsActives": "Notifications activées",
+    "notificationsCoupees": "Notifications désactivées",
+    "notificationsTexte": "Vous serez informé(e) des mises à jour de votre candidature.",
+    "notificationsAria": "Être prévenu(e) des nouvelles de cette candidature",
+    "notificationsOn": "Vous serez prévenu(e) des nouvelles de cette candidature.",
+    "notificationsOff": "Vous ne serez plus prévenu(e) des nouvelles de cette candidature.",
+    "echec": "L’enregistrement a échoué. Réessayez.",
+    "envoyee": {
+      "titre": "Candidature envoyée !",
+      "texte": "Votre dossier a été transmis à {{entreprise}}."
+    },
+    "dossierTransmis": "Votre dossier transmis",
+    "dossierTransmisCourt": "Dossier transmis",
+    "dossierTransmisTexte": "Les documents suivants ont été transmis à l’entreprise :",
+    "consulterDossier": "Consulter mon dossier",
+    "etapesTitre": "Étapes de votre candidature",
+    "etapesSuivi": "Étapes de ma candidature",
+    "ensuite": {
+      "titre": "Que faire ensuite ?",
+      "texte": "Vérifiez régulièrement la rubrique Mes candidatures. Une notification vous informera dès qu’une réponse de l’entreprise sera disponible."
+    },
+    "suivre": "Suivre ma candidature",
+    "revenirOffres": "Revenir aux offres",
+    "aide": {
+      "titre": "Aide YIBOLO",
+      "texte": "Continuez à mettre à jour vos compétences sur YIBOLO pour augmenter vos chances. Cette candidature ne garantit pas une acceptation. Aucun paiement n’est requis à aucune étape du processus."
+    },
+    "suivi": {
+      "titre": "Suivi de ma candidature",
+      "texte": "Suivez l’évolution de votre candidature et les prochaines étapes."
+    },
+    "offreEntreprise": "Offre et entreprise",
+    "voirOffre": "Voir l’offre",
+    "activite": {
+      "titre": "Dernière activité",
+      "envoyee": "Votre candidature a été transmise à l’entreprise.",
+      "consultee": "L’entreprise a consulté votre dossier.",
+      "entretien": "L’entreprise vous a proposé un entretien."
+    },
+    "conseils": {
+      "titre": "Conseils YIBOLO",
+      "texte": "Continuez à consulter vos messages sur YIBOLO et gardez votre profil à jour (expériences, compétences, documents) pour maximiser vos chances."
+    },
+    "contacter": "Contacter l’entreprise",
+    "messagerieOuverte": "Messagerie ouverte. Vous pouvez contacter l’entreprise via YIBOLO.",
+    "retirer": "Retirer ma candidature",
+    "retirerAide": "Une confirmation vous sera demandée avant de retirer votre candidature.",
+    "retiree": "Candidature retirée.",
+    "confirmerRetrait": {
+      "titre": "Retirer votre candidature ?",
+      "texte": "Votre candidature à « {{offre}} » ne sera plus visible par l’entreprise.",
+      "garder": "Garder ma candidature",
+      "retirer": "Confirmer le retrait"
+    },
+    "messages": {
+      "titre": "Contacter l’entreprise",
+      "securisee": "Conversation sécurisée via YIBOLO",
+      "retour": "Retour au suivi de ma candidature",
+      "voirCandidature": "Voir ma candidature",
+      "enAttente": "En attente de réponse de l’entreprise",
+      "pratiquesTitre": "Bonnes pratiques :",
+      "pratiquesTexte": "ne transmettez pas de données sensibles (pièce d’identité, données bancaires, mots de passe, etc.). Communiquez uniquement via YIBOLO pour rester en sécurité.",
+      "aPropos": "À propos de cette candidature",
+      "offre": "Offre",
+      "ville": "Ville",
+      "envoyeeLe": "Candidature envoyée le",
+      "statut": "Statut de la candidature",
+      "notificationsTexte": "Vous serez informé(e) ici de tout nouveau message de l’entreprise.",
+      "notifTitre": "Nouveau message d’un candidat",
+      "notifTexte": "{{nom}} vous a écrit au sujet de « {{offre}} »."
+    }
   }
 }

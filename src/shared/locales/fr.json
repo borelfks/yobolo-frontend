@@ -1052,5 +1052,20 @@
       "taille": "Image trop lourde : 2 Mo au maximum.",
       "lecture": "L’image n’a pas pu être lue."
     }
+  },
+  "cvYibolo": {
+    "titre": "CV YIBOLO de {{nom}}",
+    "description": "Le CV tiré du profil professionnel vérifié par YIBOLO.",
+    "projet": "Projet professionnel",
+    "filiere": "Filière",
+    "domaine": "Domaine",
+    "experience": "Niveau d’expérience",
+    "disponibilite": "Disponibilité",
+    "experiences": "Expériences",
+    "aujourdhui": "aujourd’hui",
+    "formation": "Formation",
+    "competences": "Compétences et outils",
+    "langues": "Langues",
+    "pied": "CV généré par YIBOLO à partir du profil professionnel vérifié."
   }
 }
