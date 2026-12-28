@@ -4,12 +4,16 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { PageSpinner } from '@/shared/blocs/Chargement'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** Les seules pages du cadre public ouvertes aux visiteurs (décision du 2026-11-30), avec la « page introuvable ». */
-const OUVERTES: string[] = [ROUTES.help, ROUTES.terms]
+/**
+ * Les seules pages du cadre public ouvertes aux visiteurs (décision du
+ * 2026-11-30), avec la « page introuvable » ; et « Préparez votre profil
+ * candidat », que l'image du client montre à un visiteur (2026-12-28).
+ */
+const OUVERTES: string[] = [ROUTES.help, ROUTES.terms, ROUTES.preparerProfil]
 
 /**
- * Le cadre public est réservé aux comptes connectés, sauf « Aide et contact »
- * et « Conditions générales » : un visiteur qui ouvre une autre page (une carte
+ * Le cadre public est réservé aux comptes connectés, sauf « Aide et contact »,
+ * « Conditions générales » et « Préparez votre profil candidat » : un visiteur qui ouvre une autre page (une carte
  * ou la recherche de la landing, un lien partagé) est mené à la connexion, qui
  * le ramène ensuite à la page demandée.
  */

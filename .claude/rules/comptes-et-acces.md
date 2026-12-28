@@ -57,7 +57,7 @@ Chaque compte de démo se connecte avec ses identifiants (mot de passe `yibolo20
 | Une page d'un espace (`/pro/ecole…`, `/pro/entreprise…`, `/pro/consultant…`) quand une personne y est invitée sans y être entrée | après un clic ou une adresse tapée : fenêtre « Passer à … ? » (« Changer d’espace » grisé pour le moment) ; après un retour arrière, un rechargement ou une redirection : sa première page |
 | La même page pour un autre compte | → première page du compte (visiteur : `/connexion?retour=…`) |
 | Un compte école, entreprise ou consultant sur une page de l'espace personnel | → son tableau de bord (sauf les pages qu'il garde, ci-dessus) |
-| Visiteur sur la landing, « Aide et contact », « Conditions générales », la connexion, l'inscription, le mot de passe oublié, une adresse inconnue | ouvertes, avec la navigation de la landing (en-tête et pied de page) |
+| Visiteur sur la landing, « Aide et contact », « Conditions générales », « Préparez votre profil candidat », la connexion, l'inscription, le mot de passe oublié, une adresse inconnue | ouvertes, avec la navigation de la landing (en-tête et pied de page) |
 | Visiteur sur toute autre page (annuaires, fiches, formations, auto-écoles, accueil connecté, favoris, Consultation, Emploi…), y compris depuis une carte ou la recherche de la landing | → `/connexion?retour=<page>`, puis la page demandée une fois connecté (`GardeConnexion`, décision du 2026-11-30) |
 | Compte qui n'est pas de l'équipe YIBOLO sur `/admin` | « Accès refusé » |
 | Administrateur sur une page du site | → `/admin` |

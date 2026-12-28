@@ -1,7 +1,7 @@
 import { createElement, useState, type ComponentProps, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useBlocker } from '@tanstack/react-router'
-import { ChevronDown, CircleAlert, Eye, FileText, Upload, X, type LucideIcon } from 'lucide-react'
+import { Check, ChevronDown, CircleAlert, Eye, FileText, Upload, X, type LucideIcon } from 'lucide-react'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Button } from '@/shared/shadcn/button'
 import { Checkbox } from '@/shared/shadcn/checkbox'
@@ -171,9 +171,11 @@ const COLONNES: Record<number, string> = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4
  * Les étapes d'un parcours : une barre de 6 px par étape (bleue jusqu'à
  * l'étape en cours) et, si `noms` est donné, « 1. Profil » dessous ; sur
  * téléphone, au-delà de 4 étapes, une seule ligne « Étape 4 sur 6 : Votre accès ».
+ * `cercles` : des cercles reliés, avec l'état de chaque étape (`etats`) dessous.
  */
-export function BarreEtapes({ nombre, courante, noms }: { nombre: number; courante: number; noms?: string[] }) {
+export function BarreEtapes({ nombre, courante, noms, cercles = false, etats }: { nombre: number; courante: number; noms?: string[]; cercles?: boolean; etats?: string[] }) {
   const { t } = useTranslation()
+  if (cercles && noms) return <EtapesEnCercles nombre={nombre} courante={courante} noms={noms} etats={etats} />
   const resume = !!noms && nombre > 4
   return (
     <div className="flex flex-col gap-2">
@@ -196,6 +198,41 @@ export function BarreEtapes({ nombre, courante, noms }: { nombre: number; couran
       </p>
     )}
     </div>
+  )
+}
+
+/**
+ * La variante en cercles de `BarreEtapes` (dossier du candidat, images du
+ * client, 2026-12-28) : un cercle par étape, relié au suivant par un trait ;
+ * étape faite en vert avec une coche, étape en cours en bleu, à venir en gris ;
+ * le nom dessous et, s'il est donné, son état (« Complété », « En cours », « À venir »).
+ * `courante` égal au nombre d'étapes : toutes sont faites.
+ */
+function EtapesEnCercles({ nombre, courante, noms, etats }: { nombre: number; courante: number; noms: string[]; etats?: string[] }) {
+  const { t } = useTranslation()
+  return (
+    <ol aria-label={t('formulaire.etapes.aria')} className={cn('grid', COLONNES[nombre] ?? 'grid-cols-3')}>
+      {Array.from({ length: nombre }, (_, k) => {
+        const faite = k < courante
+        const enCours = k === courante
+        return (
+          <li key={k} aria-current={enCours ? 'step' : undefined} className="relative flex flex-col items-center gap-1.5 px-1 text-center">
+            {k < nombre - 1 && <span aria-hidden className={cn('absolute top-4 left-1/2 h-0.5 w-full', faite ? 'bg-success' : 'bg-border')} />}
+            <span
+              className={cn(
+                'relative grid size-8 place-items-center rounded-full text-sm font-extrabold',
+                faite ? 'bg-success text-white' : enCours ? 'bg-primary text-white ring-4 ring-primary-soft' : 'border-2 border-border bg-card text-muted-foreground',
+              )}
+            >
+              {faite ? <Check className="size-4" strokeWidth={3} aria-hidden /> : k + 1}
+              <span className="sr-only">{t('formulaire.etapes.etape', { n: k + 1, total: nombre })}</span>
+            </span>
+            <span className={cn('text-sm leading-tight font-bold', faite || enCours ? 'text-foreground' : 'text-muted-foreground')}>{noms[k]}</span>
+            {etats?.[k] && <span className={cn('text-xs leading-tight font-semibold', faite ? 'text-success' : enCours ? 'text-primary' : 'text-muted-foreground')}>{etats[k]}</span>}
+          </li>
+        )
+      })}
+    </ol>
   )
 }
 

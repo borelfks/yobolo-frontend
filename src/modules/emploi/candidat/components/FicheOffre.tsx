@@ -23,15 +23,15 @@ function LienAction({ to, className, children }: { to: string; className: string
 
 /**
  * « Profil et compétences vérifiés », avec le texte de l'image du client
- * (demande du 2026-12-24) et « Comprendre la vérification » (le profil
- * professionnel, que YIBOLO vérifie).
+ * (demande du 2026-12-24) et « Comprendre la vérification » (« Préparez
+ * votre profil candidat » : le dossier et sa vérification).
  */
 function VerificationProfil() {
   const { t } = useTranslation('candidat', { keyPrefix: 'offre.verification' })
   return (
     <CarteVerte icone={ShieldCheck} titre={t('titre')}>
       <p className="text-sm text-foreground-soft">{t('texte')}</p>
-      <LienAction to={ROUTES.profilPro()} className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-primary underline">
+      <LienAction to={ROUTES.preparerProfil} className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-primary underline">
         {t('lien')}
         <SquareArrowOutUpRight className="size-4" aria-hidden />
       </LienAction>

@@ -283,7 +283,8 @@
       "refuseTexte": "Motif : « {{motif}} » Corrigez-le, puis renvoyez votre profil.",
       "valideCacheTitre": "Profil validé le {{date}} · caché aux entreprises",
       "valideCacheTexte": "Seules les entreprises où vous postulez le voient.",
-      "gerer": "Gérer la visibilité"
+      "gerer": "Gérer la visibilité",
+      "dossier": "Créer mon profil candidat"
     },
     "poste": {
       "titre": "Le poste recherché",
@@ -487,5 +488,206 @@
     "termine": "Entretien passé : {{entreprise}} prépare sa réponse. Vous serez prévenu.",
     "retour": "Mes candidatures",
     "proposeLe": "Proposé le {{quand}}"
+  },
+  "preparer": {
+    "ariane": "Emploi",
+    "arianePage": "Préparer mon profil",
+    "titre": "Préparez votre profil candidat",
+    "texte": "Un dossier clair et vérifié aide les entreprises à mieux comprendre vos compétences.",
+    "etapes": {
+      "profil": "Créer mon profil",
+      "justificatifs": "Ajouter mes justificatifs",
+      "verifier": "Faire vérifier mon dossier"
+    },
+    "aPreparer": "Les informations à préparer",
+    "informations": {
+      "identite": "Identité et coordonnées",
+      "formation": "Formation et diplômes",
+      "experiences": "Expériences",
+      "competences": "Compétences et métier visé",
+      "pieces": "Pièces justificatives (diplômes, certificats, attestations)"
+    },
+    "cv": "Votre CV et votre lettre de motivation pourront être générés dans YIBOLO à partir des informations de votre profil.",
+    "verification": "La vérification du dossier est nécessaire avant de postuler aux offres concernées.",
+    "creerCompte": "Créer mon compte et préparer mon profil",
+    "seConnecter": "Se connecter",
+    "commencer": "Préparer mon profil",
+    "voirDossier": "Voir mon dossier",
+    "voirProfil": "Voir mon profil",
+    "corriger": "Corriger mon dossier",
+    "parcourir": "Continuer à parcourir les offres",
+    "controle": "Vous gardez le contrôle de vos informations."
+  },
+  "dossier": {
+    "etapes": {
+      "noms": {
+        "profil": "Profil",
+        "justificatifs": "Justificatifs",
+        "verification": "Vérification"
+      },
+      "faites": {
+        "profil": "Complété",
+        "justificatifs": "Complétés",
+        "verification": "Complétée"
+      },
+      "enCours": "En cours",
+      "aVenir": "À venir"
+    },
+    "enregistrerContinuer": "Enregistrer et continuer",
+    "revalider": "Ce changement sera vérifié par YIBOLO.",
+    "profil": {
+      "titre": "Créer mon profil candidat",
+      "texte": "Commencez par vos informations essentielles. Vous pourrez compléter votre dossier ensuite.",
+      "cv": "Vos informations servent à générer votre CV YIBOLO.",
+      "cvSuite": "Vous pourrez les modifier.",
+      "personnelles": "Informations personnelles",
+      "nom": "Nom",
+      "nomPlaceholder": "Votre nom",
+      "prenom": "Prénom",
+      "prenomPlaceholder": "Votre prénom",
+      "naissance": "Date de naissance",
+      "pays": "Pays",
+      "paysPlaceholder": "Sélectionnez un pays",
+      "ville": "Ville",
+      "villePlaceholder": "Votre ville",
+      "telephone": "Téléphone",
+      "telephoneAide": "Le numéro de votre compte ; il se change dans Mon profil.",
+      "email": "Email",
+      "emailPlaceholder": "votre@email.com",
+      "projet": "Projet professionnel",
+      "metier": "Métier recherché",
+      "metierPlaceholder": "Ex. : Technicien réseau, Commercial…",
+      "filiere": "Filière",
+      "filierePlaceholder": "Sélectionnez une filière",
+      "domaine": "Domaine",
+      "domainePlaceholder": "Sélectionnez un domaine",
+      "experience": "Niveau d'expérience",
+      "experiencePlaceholder": "Sélectionnez un niveau",
+      "disponibilite": "Disponibilité",
+      "disponibilitePlaceholder": "Sélectionnez votre disponibilité",
+      "enregistrerBrouillon": "Enregistrer le brouillon",
+      "brouillon": "Brouillon enregistré."
+    },
+    "erreurs": {
+      "nom": "Indiquez votre nom.",
+      "prenom": "Indiquez votre prénom.",
+      "pays": "Choisissez votre pays.",
+      "ville": "Choisissez votre ville.",
+      "email": "Indiquez votre e-mail.",
+      "emailInvalide": "Indiquez un e-mail valide, par exemple nom@exemple.cm.",
+      "emailPris": "Cet e-mail est déjà utilisé par un autre compte.",
+      "metier": "Indiquez le métier recherché.",
+      "filiere": "Choisissez une filière.",
+      "domaine": "Choisissez un domaine.",
+      "experience": "Choisissez votre niveau d'expérience.",
+      "disponibilite": "Choisissez votre disponibilité."
+    },
+    "justificatifs": {
+      "titre": "Ajouter mes justificatifs",
+      "texte": "Ajoutez des documents lisibles pour appuyer les informations de votre profil.",
+      "categories": {
+        "diplome": {
+          "titre": "Diplômes et formations",
+          "texte": "Ajoutez vos diplômes, certificats de formation ou tout document attestant de vos formations."
+        },
+        "certificat": {
+          "titre": "Certificats et attestations",
+          "texte": "Ajoutez vos certificats de compétences, attestations de formation ou autres attestations pertinentes."
+        },
+        "experience": {
+          "titre": "Expériences professionnelles",
+          "texte": "Ajoutez des justificatifs de vos expériences professionnelles (attestation de travail, référence, etc.)."
+        }
+      },
+      "obligatoire": "Obligatoire",
+      "optionnel": "Optionnel",
+      "formats": "Formats acceptés : PDF, JPG, PNG",
+      "taille": "Taille maximale : 3 Mo par fichier",
+      "glisser": "Glissez-déposez votre fichier ici",
+      "ou": "ou",
+      "ajouter": "Ajouter un document",
+      "televerses_one": "Document téléversé ({{count}})",
+      "televerses_other": "Documents téléversés ({{count}})",
+      "televerse": "Téléversé",
+      "remplacer": "Remplacer",
+      "supprimer": "Supprimer",
+      "remplacerAria": "Remplacer {{nom}}",
+      "supprimerAria": "Supprimer {{nom}}",
+      "aucun": "Aucun document ajouté pour le moment.",
+      "coherence": "YIBOLO vérifie la cohérence des pièces avec les informations de votre profil.",
+      "coherenceSuite": "Les documents illisibles ou incomplets pourront être renvoyés.",
+      "acces": "Vos justificatifs sont accessibles aux équipes chargées de la vérification.",
+      "retour": "Retour au profil",
+      "erreurs": {
+        "format": "Joignez un fichier PDF, JPG ou PNG.",
+        "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger.",
+        "diplome": "Ajoutez au moins un diplôme ou une attestation de formation."
+      }
+    },
+    "verification": {
+      "titre": "Vérifier et soumettre mon dossier",
+      "texte": "Relisez les informations et les pièces avant de transmettre votre dossier à YIBOLO.",
+      "infosOk": "Informations essentielles renseignées",
+      "infosKo": "Informations essentielles à compléter",
+      "documentOk": "Document obligatoire ajouté",
+      "documentKo": "Document obligatoire manquant",
+      "profil": "Profil candidat",
+      "justificatifs": "Justificatifs",
+      "modifier": "Modifier",
+      "modifierAria": "Modifier : {{titre}}",
+      "nom": "Nom",
+      "localisation": "Localisation",
+      "metier": "Métier recherché",
+      "filiere": "Filière",
+      "domaine": "Domaine",
+      "categories": {
+        "diplome": "Diplôme",
+        "certificat": "Certificats et attestations",
+        "experience": "Expériences professionnelles"
+      },
+      "ajoute": "Ajouté",
+      "aucun": "Aucun document ajouté (optionnel)",
+      "equipe": "L’équipe YIBOLO vérifiera l’authenticité et la cohérence des pièces. La soumission ne signifie pas encore que le dossier est validé.",
+      "certifier": "Je confirme que les informations fournies sont exactes et que les documents transmis sont authentiques.",
+      "retour": "Retour aux justificatifs",
+      "soumettre": "Soumettre mon dossier à vérification",
+      "confidentialite": "Confidentialité :",
+      "confidentialiteTexte": "vos informations et documents sont traités de manière sécurisée et ne sont accessibles qu’à l’équipe YIBOLO dans le cadre de la vérification de votre dossier.",
+      "erreurs": {
+        "certifier": "Cochez la case pour confirmer l’exactitude de votre dossier.",
+        "incomplet": "Complétez votre profil et ajoutez un diplôme avant de soumettre votre dossier."
+      }
+    },
+    "soumis": {
+      "titre": "Dossier soumis à vérification",
+      "transmis": "Votre dossier a bien été transmis à l’équipe YIBOLO.",
+      "valide": "Votre dossier a été vérifié par YIBOLO.",
+      "refuse": "Votre dossier n’a pas été validé par YIBOLO.",
+      "motif": "Motif : {{motif}}",
+      "corriger": "Corriger mon dossier",
+      "reference": "Réf. dossier : {{reference}}",
+      "etatAttente": "En cours de vérification",
+      "etatValide": "Dossier vérifié",
+      "etapes": {
+        "transmis": "Dossier transmis",
+        "verification": "Vérification des informations et justificatifs",
+        "resultat": "Résultat communiqué"
+      },
+      "informer": "Nous vous informerons lorsque l’examen sera terminé. Si une pièce doit être corrigée, vous pourrez la remplacer depuis <lien>Mon profil</lien>.",
+      "recap": "Récapitulatif de votre dossier",
+      "metier": "Métier recherché",
+      "documents": "Documents reçus",
+      "recus": {
+        "diplome": "Diplôme",
+        "certificat": "Certificats (optionnels)",
+        "experience": "Expériences (optionnelles)"
+      },
+      "recu_one": "{{count}} document reçu",
+      "recu_other": "{{count}} documents reçus",
+      "aucun": "Aucun",
+      "enAttendant": "En attendant, complétez vos compétences et expériences pour préparer votre CV YIBOLO.",
+      "voirProfil": "Voir mon profil",
+      "tableau": "Retour au tableau de bord"
+    }
   }
 }

@@ -35,6 +35,8 @@ import {
   OffresEmploi,
   PermisDetail,
   ProfilProfessionnel,
+  PreparerProfil,
+  DossierCandidat,
   PublicationLue,
   TypeListing,
 } from './pages'
@@ -116,6 +118,9 @@ export const routesPubliques = cadre.addChildren([
   // « Mes publications » : une page du compte (espace personnel), comme avant ; aussi dans l'espace consultant.
   page(P.mesPublications, MesPublications, ['consultant']),
   page(P.profilPro, ProfilProfessionnel),
+  // Le dossier du candidat (image du client, 2026-12-28) : « Préparez votre profil candidat » est aussi ouverte aux visiteurs (GardeConnexion).
+  page(P.preparerProfil, PreparerProfil),
+  page(P.dossierCandidat, DossierCandidat),
   page(ROUTES.courses, HorsPerimetre),
   page(ROUTES.library, HorsPerimetre),
   page(ROUTES.help, Aide, TOUS),

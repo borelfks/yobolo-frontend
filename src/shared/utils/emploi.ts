@@ -17,9 +17,10 @@ export const CONTRATS: readonly TypeContrat[] = ['Emploi', 'Stage', 'Apprentissa
  * 2026-12-24 : « pour le moment », grisées et non cliquables) : « Postuler à
  * cette offre », « Préparer mon profil », « Publier une offre », « Préparer
  * mon dossier », « Comprendre la vérification ». « Enregistrer l’offre » et
- * « Partager » restent actifs. Mettre `true` pour tout rouvrir.
+ * « Partager » restent actifs. Mettre `true` pour tout rouvrir. Rouvertes le
+ * 2026-12-28 (« réactive les boutons de l'onglet Emploi »).
  */
-export const EMPLOI_ACTIONS_ACTIVES = false
+export const EMPLOI_ACTIONS_ACTIVES = true
 /** La photo d'un type d'offre (découpées des images du client) : en haut de la liste, et sur la page d'un stage ou d'un apprentissage. */
 export const PHOTOS_TYPE_OFFRE: Record<TypeContrat, string> = {
   Emploi: '/images/maquette/emploi-hero.jpg',

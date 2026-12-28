@@ -170,7 +170,9 @@
       "bouton": "Confirmer et enregistrer"
     },
     "photoDe": "Photo de {{nom}}",
-    "sansPhoto": "Pas de photo"
+    "sansPhoto": "Pas de photo",
+    "ajouterPhoto": "Ajouter une photo",
+    "photoFacultative": "Photo facultative"
   },
   "parametres": {
     "motDePasse": {

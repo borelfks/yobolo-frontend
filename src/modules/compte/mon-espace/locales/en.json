@@ -170,7 +170,9 @@
       "bouton": "Confirm and save"
     },
     "photoDe": "Photo of {{nom}}",
-    "sansPhoto": "No photo"
+    "sansPhoto": "No photo",
+    "ajouterPhoto": "Add a photo",
+    "photoFacultative": "Optional photo"
   },
   "parametres": {
     "motDePasse": {

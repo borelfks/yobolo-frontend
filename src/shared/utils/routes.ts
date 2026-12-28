@@ -63,6 +63,10 @@ export const ROUTES = {
   mesPublications: '/mes-publications',
   /** Le profil professionnel d'une personne, en deux onglets (« parcours » : Parcours, diplômes et CV). */
   profilPro: (tab?: string) => withTab('/profil-professionnel', tab),
+  /** « Préparez votre profil candidat » (espace public de l'Emploi, image du client, 2026-12-28) : ce qu'il faut réunir et les trois étapes. */
+  preparerProfil: '/emploi/preparer-mon-profil',
+  /** Le dossier du candidat, étape par étape : Profil (sans segment), « justificatifs », « verification », puis « soumis ». */
+  dossierCandidat: (etape?: 'justificatifs' | 'verification' | 'soumis') => withTab('/dossier-candidat', etape),
   /** Formations en ligne et bibliothèque (cartes de la landing) : pas encore réalisées. */
   courses: '/formations',
   library: '/bibliotheque',
@@ -231,6 +235,8 @@ export const ROUTE_PATTERNS = {
   candidatures: 'candidatures',
   mesPublications: 'mes-publications',
   profilPro: 'profil-professionnel/{-$tab}',
+  preparerProfil: 'emploi/preparer-mon-profil',
+  dossierCandidat: 'dossier-candidat/{-$tab}',
   parametres: 'parametres',
   espacePreinscription: 'mon-espace/preinscriptions/$id',
   espaceInscription: 'mon-espace/auto-ecole/$id',

@@ -50,6 +50,8 @@ export const EntrepriseEmploi = page(() => import('@/modules/emploi/candidat/pag
 export const MesPublications = page(() => import('@/modules/communaute/accueil/pages/MesPublications'), 'MesPublications')
 export const MesCandidatures = page(() => import('@/modules/emploi/candidat/pages/MesCandidatures'), 'MesCandidatures')
 export const ProfilProfessionnel = page(() => import('@/modules/emploi/candidat/pages/ProfilProfessionnel'), 'ProfilProfessionnel')
+export const PreparerProfil = page(() => import('@/modules/emploi/candidat/pages/PreparerProfil'), 'PreparerProfil')
+export const DossierCandidat = page(() => import('@/modules/emploi/candidat/pages/DossierCandidat'), 'DossierCandidat')
 export const MesNotifications = page(() => import('@/modules/compte/mon-espace/pages/MesNotifications'), 'MesNotifications')
 export const MonProfil = page(() => import('@/modules/compte/mon-espace/pages/MonProfil'), 'MonProfil')
 export const MesParametres = page(() => import('@/modules/compte/mon-espace/pages/MesParametres'), 'MesParametres')

@@ -1363,6 +1363,14 @@ export type ExperiencePro = {
   description?: string
 }
 
+/**
+ * Une pièce du dossier du candidat (« Ajouter mes justificatifs », image du
+ * client, 2026-12-28) : un diplôme ou une formation (obligatoire), un
+ * certificat ou une attestation, une preuve d'expérience. Vue seulement par YIBOLO.
+ */
+export type CategorieJustificatif = 'diplome' | 'certificat' | 'experience'
+export type JustificatifPro = { id: string; categorie: CategorieJustificatif; fichierId: string; nom: string; taille: number }
+
 /** Ce que la personne montre aux entreprises (Paramètres › Emploi). */
 export type VisibiliteProfilPro = { profil: boolean; salaire: boolean; ageNationalite: boolean; whatsapp: boolean }
 
@@ -1377,6 +1385,11 @@ export type ProfilPro = {
   domaines: string[]
   /** Les spécialités, s'il y en a. */
   specialites: string[]
+  /** Les filières de la nomenclature des formations (identifiants), comme celles d'une offre (dossier du candidat, 2026-12-28). */
+  filieres?: string[]
+  /** Où vit le candidat : son pays et sa ville (dossier du candidat). */
+  pays?: string
+  ville?: string
   disponibilite: DisponibiliteEmploi
   contrats: TypeContrat[]
   villes: string[]
@@ -1396,6 +1409,10 @@ export type ProfilPro = {
   langues: { langue: string; niveau: NiveauLangue }[]
   cvFichierId?: string
   cvNom?: string
+  /** Les pièces jointes au dossier (« Ajouter mes justificatifs »). */
+  justificatifs?: JustificatifPro[]
+  /** La référence du dossier, donnée au premier envoi à YIBOLO (« YB-PRO-2026-00158 »). */
+  reference?: string
   visibilite: VisibiliteProfilPro
   /** Sans statut : pas encore envoyé à YIBOLO (brouillon). */
   statut?: StatutProfilPro

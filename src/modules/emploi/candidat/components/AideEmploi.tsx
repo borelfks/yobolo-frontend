@@ -24,8 +24,8 @@ function LienAction({ to, className, children }: { to: string; className: string
 /**
  * « Aide YIBOLO », à droite de la liste des offres (image du client,
  * 2026-12-24) : le profil professionnel, que YIBOLO compare à chaque offre
- * (« Votre profil et cette offre » de la fiche), « Préparer mon profil » (ou
- * « Voir mon profil » une fois validé) ; puis « Vous recrutez ? Publier une
+ * (« Votre profil et cette offre » de la fiche), « Préparer mon profil » (la
+ * page « Préparez votre profil candidat » ; « Voir mon profil » une fois validé) ; puis « Vous recrutez ? Publier une
  * offre » : l'espace entreprise où la personne est invitée, sinon la création d'un compte entreprise. Sur
  * téléphone, pliable et fermée au départ (`CarteVerte`).
  */
@@ -39,7 +39,7 @@ export function AideEmploi() {
       <p className="text-sm text-foreground-soft">{t('texte')}</p>
       {EMPLOI_ACTIONS_ACTIVES ? (
         <Button asChild className="w-full">
-          <Lien to={ROUTES.profilPro()}>
+          <Lien to={profil?.statut === 'Validé' ? ROUTES.profilPro() : ROUTES.preparerProfil}>
             <UserRound className="size-[18px]" aria-hidden />
             {profil?.statut === 'Validé' ? t('voir') : t('preparer')}
           </Lien>

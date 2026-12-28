@@ -836,7 +836,16 @@
     },
     "domaines": "Fields",
     "specialites": "Specialities",
-    "outils": "Tools mastered"
+    "outils": "Tools mastered",
+    "reference": "File reference",
+    "filieres": "Fields of study",
+    "localisation": "Location",
+    "disponibilite": "Availability",
+    "justificatifs": {
+      "diplome": "Supporting document: diploma or training",
+      "certificat": "Supporting document: certificate or attestation",
+      "experience": "Supporting document: work experience"
+    }
   },
   "ecoleAdmin": {
     "documents": "Documents",

@@ -2,7 +2,9 @@
 
 > **Gelé jusqu'à nouvel ordre** (2026-12-08, « ne touche plus emploi jusqu'à nouvel ordre ») : aucun changement de l'Emploi sans nouvelle demande. Dernière demande faite : le 2026-12-24 (la liste des offres comme l'image du client, `Pictures/yibolo 2/images 3` ; « commençons par le listing » : les autres écrans suivront).
 
-> **Actions du candidat grisées pour le moment** (2026-12-24) : « Postuler à cette offre », « Préparer mon profil » / « Voir mon profil », « Publier une offre », « Préparer mon dossier », « Comprendre la vérification » sont gris et non cliquables ; « Enregistrer l’offre » et « Partager » restent actifs. Un seul réglage : `EMPLOI_ACTIONS_ACTIVES` (`shared/utils/emploi.ts`), à mettre à `true` pour tout rouvrir.
+> **Rouvert le 2026-12-28** (« on va revenir sur l'emploi, le client a fait des modifs ») : document du client `Pictures/yibolo 2/NOUVEAU DESIGN EMPLOI 1.docx` (71 écrans), **pas à pas** ; la liste et la page des trois types d'offre sont déjà bonnes. Fait : le dossier du candidat (pages 2 à 4, ci-dessous). Les boutons du candidat sont **réactivés** (`EMPLOI_ACTIONS_ACTIVES = true`, 2026-12-28).
+
+> Avant (2026-12-24) : **actions du candidat grisées** : « Postuler à cette offre », « Préparer mon profil » / « Voir mon profil », « Publier une offre », « Préparer mon dossier », « Comprendre la vérification » sont gris et non cliquables ; « Enregistrer l’offre » et « Partager » restent actifs. Un seul réglage : `EMPLOI_ACTIONS_ACTIVES` (`shared/utils/emploi.ts`), à mettre à `true` pour tout rouvrir.
 
 L'Emploi relie **quatre comptes** et l'**admin** : l'entreprise publie des offres et cherche des talents, la personne remplit son profil professionnel et postule, le consultant postule sans profil professionnel (2026-12-08), l'école lit les offres, l'équipe YIBOLO valide. Tout ce qui est saisi d'un côté se retrouve **à l'identique** de l'autre (décisions du 2026-12-02 au 2026-12-04).
 
@@ -51,6 +53,16 @@ Un **type d'offre** de l'entreprise (« Contrat d’apprentissage »), à côté
 4. En haut, **un seul encadré court** : l'état du profil (vide, en attente, validé, refusé) et sa visibilité (vu par les entreprises, qui peuvent proposer un poste, ou caché), avec « Gérer la visibilité » (Paramètres › Emploi).
 5. Les ajouts du parcours restent en attente jusqu'à « Enregistrer » ; quitter avec des modifications demande confirmation (voir [ergonomie.md](ergonomie.md)).
 6. Le **CV du profil** est vu par YIBOLO et par les entreprises (fiche du talent) ; il n'est **pas** joint aux candidatures.
+
+## Le dossier du candidat (document du client, pages 2 à 4 ; 2026-12-28)
+1. **« Préparez votre profil candidat »** (`/emploi/preparer-mon-profil`, `PreparerProfil`) : ouverte depuis « Préparer mon profil » (Aide YIBOLO), « Préparer mon dossier » (Parcours vérifié) et « Comprendre la vérification » (offre) ; **ouverte aux visiteurs** (`GardeConnexion`). Les trois étapes, « Les informations à préparer », la photo et l'encadré du CV, « La vérification du dossier est nécessaire… » ; visiteur : « Créer mon compte et préparer mon profil », « Se connecter » (qui ramène au dossier) ; connecté : « Préparer mon profil », « Voir mon dossier » (envoyé), « Voir mon profil » (validé) ou « Corriger mon dossier » (refusé) ; « Continuer à parcourir les offres ».
+2. **Le dossier** (`/dossier-candidat/{-$etape}`, `DossierCandidat`, dans « Mon compte », rubrique Profil professionnel), trois étapes en cercles (`BarreEtapes cercles`) :
+   - **Profil** (`ProfilDossier`) : photo (`PhotoDuCompte cadre`), nom, prénom, date de naissance, e-mail (le compte) ; pays et ville (`pays`, `ville` du profil) ; téléphone en lecture (il se change dans Mon profil, confirmé par code) ; métier recherché, **filière** (nomenclature, `filieres`), domaine, niveau d'expérience, disponibilité. « Enregistrer le brouillon », « Enregistrer et continuer ».
+   - **Justificatifs** (`JustificatifsDossier`) : Diplômes et formations (**obligatoire**), Certificats et attestations, Expériences professionnelles (facultatifs) ; PDF, JPG, PNG, 3 Mo ; glisser-déposer ou « Ajouter un document » ; Remplacer, Supprimer ; rien d'enregistré avant « Enregistrer et continuer » (`justificatifs`).
+   - **Vérification** (`VerificationDossier`) : ce qui est prêt, le récapitulatif (« Modifier » ramène à l'étape), la case d'exactitude (obligatoire), « Soumettre mon dossier à vérification » : le profil part à YIBOLO (« En attente ») avec sa **référence** (`reference`, « YB-PRO-2026-00107 », `nouvelleReference`).
+3. **« Dossier soumis à vérification »** (`…/soumis`, `DossierSoumis`) : la référence, l'état (en cours, vérifié, non validé avec le motif), les trois temps de l'examen, le récapitulatif et les documents reçus ; « Voir mon profil », « Retour au tableau de bord ». Aucun délai promis.
+4. L'admin valide le profil comme avant (fiche › Profil professionnel : référence, filière, lieu, disponibilité, pièces à ouvrir). Une pièce ajoutée ou retirée sur un profil validé le renvoie en vérification.
+5. Pas encore fait (étapes suivantes du document) : le menu « Espace candidat » à 7 rubriques, le CV YIBOLO généré, Postuler en 3 étapes.
 
 ## Postuler
 1. Fenêtre « Postuler » (**pleine page sur téléphone**). La personne **joint elle-même son CV à chaque candidature** : jamais prérempli depuis le profil (décision du 2026-12-04) ; plus les pièces que demande l'offre.

@@ -71,13 +71,19 @@ function EtatProfil({ profil }: { profil?: ProfilPro }) {
     return (
       <Encadre ton="erreur" icone={CircleAlert}>
         <b className="block">{t('refuseTitre')}</b>
-        {t('refuseTexte', { motif: profil.motifRefus ?? '' })}
+        {t('refuseTexte', { motif: profil.motifRefus ?? '' })}{' '}
+        <Lien to={ROUTES.dossierCandidat()} className="font-bold">
+          {t('dossier')}
+        </Lien>
       </Encadre>
     )
   return (
     <Encadre ton="info" icone={Info}>
       <b className="block">{t('brouillonTitre')}</b>
-      {t('brouillonTexte')}
+      {t('brouillonTexte')}{' '}
+      <Lien to={ROUTES.dossierCandidat()} className="font-bold">
+        {t('dossier')}
+      </Lien>
     </Encadre>
   )
 }

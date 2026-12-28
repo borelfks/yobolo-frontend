@@ -9,7 +9,7 @@ import { ROUTES } from '@/shared/utils/routes'
 /**
  * « Parcours vérifié », à droite de la liste des contrats d'apprentissage
  * (image du client, 2026-12-24) : son texte, et « Préparer mon dossier »
- * (le profil professionnel, que YIBOLO vérifie). Pliable sur téléphone.
+ * (« Préparez votre profil candidat » : le dossier que YIBOLO vérifie). Pliable sur téléphone.
  */
 export function ParcoursVerifie() {
   const { t } = useTranslation('candidat', { keyPrefix: 'liste.parcours' })
@@ -18,7 +18,7 @@ export function ParcoursVerifie() {
       <p className="text-sm text-foreground-soft">{t('texte')}</p>
       {EMPLOI_ACTIONS_ACTIVES ? (
         <Button asChild className="w-full">
-          <Lien to={ROUTES.profilPro()}>
+          <Lien to={ROUTES.preparerProfil}>
             <FileText className="size-[18px]" aria-hidden />
             {t('preparer')}
           </Lien>

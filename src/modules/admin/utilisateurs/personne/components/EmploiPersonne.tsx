@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap } from 'lucide-react'
+import { Award, BadgeCheck, BriefcaseBusiness, FileText, GraduationCap } from 'lucide-react'
 import { useCollection } from '@/data'
-import { useCandidaturesCompte, useCandidatureVerifiee, useNomsDomaines, useProfilPro } from '@/data/hooks'
+import { useCandidaturesCompte, useCandidatureVerifiee, useNomenclature, useNomsDomaines, useProfilPro } from '@/data/hooks'
 import { BoutonsDecision } from '@/modules/admin/utilisateurs/components/BoutonsDecision'
 import { useValidationProfilPro } from '@/modules/admin/utilisateurs/hooks/useValidationProfilPro'
 import { BadgeCandidature, BadgeVerifie } from '@/shared/blocs/BadgesEmploi'
@@ -28,8 +28,8 @@ function Ligne({ cle, valeur }: { cle: string; valeur?: string }) {
 
 /**
  * Personne › Profil professionnel (canevas « AdminPersonneProfilPro ») : son
- * état, ce qu'elle cherche et son parcours, puis le CV et le document de
- * chaque diplôme / certification à ouvrir avant de décider (les entreprises
+ * état, la référence de son dossier, ce qu'elle cherche et son parcours, puis le CV, le document de
+ * chaque diplôme / certification et les pièces de son dossier à ouvrir avant de décider (les entreprises
  * n'en voient que les noms) ; Valider ou Refuser avec un motif.
  */
 export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: string }) {
@@ -38,6 +38,7 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
   const profil = useProfilPro(compteId)
   const fichiers = useCollection('fichiers')
   const domaines = useNomsDomaines()(profil?.domaines).join(', ')
+  const nomenclature = useNomenclature()
   const { valider, refuser } = useValidationProfilPro()
   if (!profil?.metiers.length) return <p className="rounded-lg border border-border bg-card p-5 text-sm text-muted-foreground">{t('aucun')}</p>
   const doc = (id: string | undefined, titre: string, detail: string, icone = FileText) => {
@@ -84,8 +85,12 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
         </div>
         {profil.statut === 'Refusé' && profil.motifRefus && <Encadre ton="erreur">{t('motifActuel', { motif: profil.motifRefus })}</Encadre>}
         <dl>
+          <Ligne cle={t('reference')} valeur={profil.reference} />
           <Ligne cle={t('metier')} valeur={postesRecherches(profil)} />
+          <Ligne cle={t('filieres')} valeur={(profil.filieres ?? []).map((id) => nomenclature.find((e) => e.id === id)?.nom ?? id).join(', ')} />
           <Ligne cle={t('domaines')} valeur={domaines} />
+          <Ligne cle={t('localisation')} valeur={[profil.ville, profil.pays].filter(Boolean).join(', ')} />
+          <Ligne cle={t('disponibilite')} valeur={tc(`emploi.disponibilites.${profil.disponibilite}`)} />
           <Ligne cle={t('specialites')} valeur={profil.specialites.join(', ')} />
           <Ligne cle={t('niveau')} valeur={profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)} />
           <Ligne cle={t('experience')} valeur={profil.experience && tc(`emploi.experiences.${profil.experience}`)} />
@@ -103,6 +108,8 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
         <div>
           {doc(profil.cvFichierId, profil.cvNom ?? t('cv'), t('cv'))}
           {profil.diplomes.map((d) => doc(d.fichierId, d.intitule, `${tc(`emploi.typesDiplome.${d.type}`)} · ${d.etablissement} · ${d.annee}`, d.type === 'diplome' ? GraduationCap : BadgeCheck))}
+          {/* Les pièces du dossier du candidat (« Ajouter mes justificatifs », 2026-12-28). */}
+          {(profil.justificatifs ?? []).map((j) => doc(j.fichierId, j.nom, t(`justificatifs.${j.categorie}`), j.categorie === 'diplome' ? GraduationCap : j.categorie === 'certificat' ? Award : BriefcaseBusiness))}
         </div>
       </CarteSection>
     </>

@@ -836,7 +836,16 @@
     },
     "domaines": "Domaines",
     "specialites": "Spécialités",
-    "outils": "Outils maîtrisés"
+    "outils": "Outils maîtrisés",
+    "reference": "Référence du dossier",
+    "filieres": "Filières",
+    "localisation": "Localisation",
+    "disponibilite": "Disponibilité",
+    "justificatifs": {
+      "diplome": "Justificatif : diplôme ou formation",
+      "certificat": "Justificatif : certificat ou attestation",
+      "experience": "Justificatif : expérience professionnelle"
+    }
   },
   "ecoleAdmin": {
     "documents": "Documents",

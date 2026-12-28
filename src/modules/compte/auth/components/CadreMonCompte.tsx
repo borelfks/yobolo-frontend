@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
 import { Bell, FileText, GraduationCap, Handshake, Heart, IdCard, LayoutDashboard, Megaphone, SlidersVertical, UserRound, type LucideIcon } from 'lucide-react'
-import { useNotificationsCompte } from '@/data/hooks'
+import { useNotificationsCompte, useProfilPro } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CadreCompte } from '@/shared/blocs/CadreCompte'
 import { ROUTES } from '@/shared/utils/routes'
@@ -22,11 +22,13 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
   const { account, signOut } = useSession()
   const navigate = useNavigate()
   const nonLues = useNotificationsCompte(account?.id).filter((n) => !n.lu).length
+  // « Profil professionnel » ouvre le dossier du candidat (2026-12-28) : son suivi une fois envoyé, sinon l'étape 1.
+  const statutProfil = useProfilPro(account?.id)?.statut
   if (!account) return null
   const liens: { cle: PageMonCompte; vers: string; icone: LucideIcon; end?: boolean }[] = [
     { cle: 'tableau', vers: ROUTES.monCompte, icone: LayoutDashboard, end: true },
     { cle: 'profil', vers: ROUTES.profil, icone: UserRound, end: true },
-    { cle: 'profilPro', vers: ROUTES.profilPro(), icone: IdCard },
+    { cle: 'profilPro', vers: statutProfil === 'En attente' || statutProfil === 'Validé' ? ROUTES.dossierCandidat('soumis') : ROUTES.dossierCandidat(), icone: IdCard },
     { cle: 'publications', vers: ROUTES.mesPublications, icone: Megaphone },
     { cle: 'consultations', vers: ROUTES.mesConsultations, icone: Handshake },
     { cle: 'formations', vers: ROUTES.mesFormations, icone: GraduationCap },

@@ -283,7 +283,8 @@
       "refuseTexte": "Reason: “{{motif}}” Correct it, then send your profile again.",
       "valideCacheTitre": "Profile validated on {{date}} · hidden from companies",
       "valideCacheTexte": "Only the companies you apply to can see it.",
-      "gerer": "Manage visibility"
+      "gerer": "Manage visibility",
+      "dossier": "Create my candidate profile"
     },
     "poste": {
       "titre": "The job sought",
@@ -487,5 +488,206 @@
     "termine": "Interview done: {{entreprise}} is preparing its answer. You will be notified.",
     "retour": "My applications",
     "proposeLe": "Proposed on {{quand}}"
+  },
+  "preparer": {
+    "ariane": "Jobs",
+    "arianePage": "Prepare my profile",
+    "titre": "Prepare your candidate profile",
+    "texte": "A clear, verified file helps employers understand your skills better.",
+    "etapes": {
+      "profil": "Create my profile",
+      "justificatifs": "Add my supporting documents",
+      "verifier": "Have my file verified"
+    },
+    "aPreparer": "Information to prepare",
+    "informations": {
+      "identite": "Identity and contact details",
+      "formation": "Education and diplomas",
+      "experiences": "Experience",
+      "competences": "Skills and target job",
+      "pieces": "Supporting documents (diplomas, certificates, attestations)"
+    },
+    "cv": "Your CV and cover letter can be generated in YIBOLO from the information in your profile.",
+    "verification": "Your file must be verified before you apply to the offers concerned.",
+    "creerCompte": "Create my account and prepare my profile",
+    "seConnecter": "Sign in",
+    "commencer": "Prepare my profile",
+    "voirDossier": "View my file",
+    "voirProfil": "View my profile",
+    "corriger": "Correct my file",
+    "parcourir": "Keep browsing offers",
+    "controle": "You stay in control of your information."
+  },
+  "dossier": {
+    "etapes": {
+      "noms": {
+        "profil": "Profile",
+        "justificatifs": "Documents",
+        "verification": "Verification"
+      },
+      "faites": {
+        "profil": "Completed",
+        "justificatifs": "Completed",
+        "verification": "Completed"
+      },
+      "enCours": "In progress",
+      "aVenir": "Upcoming"
+    },
+    "enregistrerContinuer": "Save and continue",
+    "revalider": "This change will be checked by YIBOLO.",
+    "profil": {
+      "titre": "Create my candidate profile",
+      "texte": "Start with your essential information. You can complete your file afterwards.",
+      "cv": "Your information is used to generate your YIBOLO CV.",
+      "cvSuite": "You can change it later.",
+      "personnelles": "Personal information",
+      "nom": "Last name",
+      "nomPlaceholder": "Your last name",
+      "prenom": "First name",
+      "prenomPlaceholder": "Your first name",
+      "naissance": "Date of birth",
+      "pays": "Country",
+      "paysPlaceholder": "Select a country",
+      "ville": "City",
+      "villePlaceholder": "Your city",
+      "telephone": "Phone",
+      "telephoneAide": "Your account number; change it in My profile.",
+      "email": "Email",
+      "emailPlaceholder": "your@email.com",
+      "projet": "Career plan",
+      "metier": "Job sought",
+      "metierPlaceholder": "E.g. Network technician, Sales representative…",
+      "filiere": "Field of study",
+      "filierePlaceholder": "Select a field of study",
+      "domaine": "Sector",
+      "domainePlaceholder": "Select a sector",
+      "experience": "Experience level",
+      "experiencePlaceholder": "Select a level",
+      "disponibilite": "Availability",
+      "disponibilitePlaceholder": "Select your availability",
+      "enregistrerBrouillon": "Save draft",
+      "brouillon": "Draft saved."
+    },
+    "erreurs": {
+      "nom": "Enter your last name.",
+      "prenom": "Enter your first name.",
+      "pays": "Choose your country.",
+      "ville": "Choose your city.",
+      "email": "Enter your email.",
+      "emailInvalide": "Enter a valid email, for example name@example.cm.",
+      "emailPris": "This email is already used by another account.",
+      "metier": "Enter the job you are looking for.",
+      "filiere": "Choose a field of study.",
+      "domaine": "Choose a sector.",
+      "experience": "Choose your experience level.",
+      "disponibilite": "Choose your availability."
+    },
+    "justificatifs": {
+      "titre": "Add my supporting documents",
+      "texte": "Add legible documents to support the information in your profile.",
+      "categories": {
+        "diplome": {
+          "titre": "Diplomas and training",
+          "texte": "Add your diplomas, training certificates or any document proving your training."
+        },
+        "certificat": {
+          "titre": "Certificates and attestations",
+          "texte": "Add your skills certificates, training attestations or other relevant attestations."
+        },
+        "experience": {
+          "titre": "Work experience",
+          "texte": "Add proof of your work experience (employment certificate, reference, etc.)."
+        }
+      },
+      "obligatoire": "Required",
+      "optionnel": "Optional",
+      "formats": "Accepted formats: PDF, JPG, PNG",
+      "taille": "Maximum size: 3 MB per file",
+      "glisser": "Drag and drop your file here",
+      "ou": "or",
+      "ajouter": "Add a document",
+      "televerses_one": "Uploaded document ({{count}})",
+      "televerses_other": "Uploaded documents ({{count}})",
+      "televerse": "Uploaded",
+      "remplacer": "Replace",
+      "supprimer": "Delete",
+      "remplacerAria": "Replace {{nom}}",
+      "supprimerAria": "Delete {{nom}}",
+      "aucun": "No document added yet.",
+      "coherence": "YIBOLO checks that your documents match the information in your profile.",
+      "coherenceSuite": "Illegible or incomplete documents may be sent back.",
+      "acces": "Your documents can be seen by the teams in charge of verification.",
+      "retour": "Back to profile",
+      "erreurs": {
+        "format": "Attach a PDF, JPG or PNG file.",
+        "taille": "The file is over 3 MB: attach a smaller file.",
+        "diplome": "Add at least one diploma or training certificate."
+      }
+    },
+    "verification": {
+      "titre": "Check and submit my file",
+      "texte": "Review your information and documents before sending your file to YIBOLO.",
+      "infosOk": "Essential information completed",
+      "infosKo": "Essential information to complete",
+      "documentOk": "Required document added",
+      "documentKo": "Required document missing",
+      "profil": "Candidate profile",
+      "justificatifs": "Supporting documents",
+      "modifier": "Edit",
+      "modifierAria": "Edit: {{titre}}",
+      "nom": "Name",
+      "localisation": "Location",
+      "metier": "Job sought",
+      "filiere": "Field of study",
+      "domaine": "Sector",
+      "categories": {
+        "diplome": "Diploma",
+        "certificat": "Certificates and attestations",
+        "experience": "Work experience"
+      },
+      "ajoute": "Added",
+      "aucun": "No document added (optional)",
+      "equipe": "The YIBOLO team will check that the documents are authentic and consistent. Submitting does not yet mean your file is approved.",
+      "certifier": "I confirm that the information provided is accurate and that the documents sent are authentic.",
+      "retour": "Back to documents",
+      "soumettre": "Submit my file for verification",
+      "confidentialite": "Privacy:",
+      "confidentialiteTexte": "your information and documents are handled securely and can only be seen by the YIBOLO team to verify your file.",
+      "erreurs": {
+        "certifier": "Tick the box to confirm that your file is accurate.",
+        "incomplet": "Complete your profile and add a diploma before submitting your file."
+      }
+    },
+    "soumis": {
+      "titre": "File submitted for verification",
+      "transmis": "Your file has been sent to the YIBOLO team.",
+      "valide": "Your file has been verified by YIBOLO.",
+      "refuse": "Your file was not approved by YIBOLO.",
+      "motif": "Reason: {{motif}}",
+      "corriger": "Correct my file",
+      "reference": "File ref.: {{reference}}",
+      "etatAttente": "Being verified",
+      "etatValide": "File verified",
+      "etapes": {
+        "transmis": "File sent",
+        "verification": "Information and documents checked",
+        "resultat": "Result sent"
+      },
+      "informer": "We will let you know when the review is finished. If a document needs correcting, you can replace it from <lien>My profile</lien>.",
+      "recap": "Summary of your file",
+      "metier": "Job sought",
+      "documents": "Documents received",
+      "recus": {
+        "diplome": "Diploma",
+        "certificat": "Certificates (optional)",
+        "experience": "Experience (optional)"
+      },
+      "recu_one": "{{count}} document received",
+      "recu_other": "{{count}} documents received",
+      "aucun": "None",
+      "enAttendant": "Meanwhile, complete your skills and experience to prepare your YIBOLO CV.",
+      "voirProfil": "View my profile",
+      "tableau": "Back to dashboard"
+    }
   }
 }
