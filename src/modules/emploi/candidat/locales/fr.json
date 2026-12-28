@@ -520,12 +520,10 @@
     "lettreAide": "Préremplie à partir de votre profil. Vous pouvez la modifier avant l’envoi.",
     "lettreModele": "Madame, Monsieur,\n\nJe vous adresse ma candidature pour le poste de {{poste}} au sein de {{entreprise}}. Mon parcours de {{metier}}, vérifié par YIBOLO, correspond aux missions de ce poste, et je souhaite mettre mes compétences au service de votre équipe.\n\nJe me tiens à votre disposition pour un entretien et vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.\n\n{{nom}}",
     "compte": "{{n}} / {{max}}",
-    "pieceTitre": "Pièce pertinente",
+    "pieceTitre": "Pièces pertinentes",
     "pieceAide": "Facultatif. Ex. : attestation, certificat, réalisation…",
     "pieceAucune": "Aucun fichier sélectionné",
     "joindre": "Joindre un fichier",
-    "remplacer": "Remplacer",
-    "retirerPiece": "Retirer le fichier",
     "certifie": "Je confirme que les informations fournies dans ma candidature sont exactes et à jour.",
     "aide": {
       "titre": "Aide YIBOLO",
@@ -568,12 +566,15 @@
     "erreurs": {
       "lettre": "Écrivez votre lettre de motivation (30 caractères au moins).",
       "certifie": "Cochez la case pour confirmer que vos informations sont exactes.",
-      "piece": "Le fichier dépasse 3 Mo : joignez un fichier plus léger."
+      "piece": "Le fichier dépasse 3 Mo : joignez un fichier plus léger.",
+      "pieces": "{{max}} pièces au plus."
     },
     "notifEntreprise": {
       "titre": "Nouvelle candidature",
       "texte": "{{nom}} a postulé à « {{offre}} »."
-    }
+    },
+    "joindreAutre": "Joindre un autre fichier",
+    "retirerPieceNom": "Retirer {{nom}}"
   },
   "candidature": {
     "verifiee": "Entreprise vérifiée",

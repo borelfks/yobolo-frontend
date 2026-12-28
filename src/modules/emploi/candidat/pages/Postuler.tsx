@@ -20,12 +20,12 @@ import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { Compte, ProfilPro } from '@/shared/types'
-import { cn } from '@/shared/utils/cn'
 import { correspondance, postesRecherches, profilVerifie } from '@/shared/utils/emploi'
 import { TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 
 const LETTRE_MAX = 3000
+const PIECES_MAX = 5
 
 /**
  * « Postuler à cette offre » (document du client, pages 6 et 7, 2026-12-28),
@@ -68,11 +68,12 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
   const { contrat } = useLibellesEmploi()
   const lettreDepart = t('lettreModele', { poste: o.titre, entreprise: o.entreprise.nom, metier: profil.metiers[0] ?? o.titre, nom: compte.name })
   const [lettre, setLettre] = useState(lettreDepart)
-  const [piece, setPiece] = useState<File | null>(null)
+  // Plusieurs pièces pertinentes, facultatives (demande du 2026-12-28), 5 au plus.
+  const [pieces, setPieces] = useState<File[]>([])
   const [certifie, setCertifie] = useState(false)
   const [erreurs, setErreurs] = useState<{ lettre?: string; certifie?: string }>({})
   const [envoi, setEnvoi] = useState(false)
-  const modifie = lettre !== lettreDepart || !!piece || certifie
+  const modifie = lettre !== lettreDepart || pieces.length > 0 || certifie
   // Le conseil de YIBOLO, calculé (pas d'IA) : une compétence de l'offre absente du profil, sinon la première demandée.
   const corr = correspondance(o, profil)
   const manquante = corr.competences.manquantes[0]
@@ -92,7 +93,8 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
   const choisirPiece = (f?: File) => {
     if (!f) return
     if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('erreurs.piece'))
-    setPiece(f)
+    if (pieces.length >= PIECES_MAX) return void toast.error(t('erreurs.pieces', { max: PIECES_MAX }))
+    setPieces((x) => [...x, f])
   }
   const envoyer = async () => {
     setEnvoi(true)
@@ -102,7 +104,7 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
         compte,
         resume: [postesRecherches(profil), profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)].filter(Boolean).join(' · '),
         lettre,
-        piece: piece ?? undefined,
+        pieces,
         libelles: { cv, lettre: t('lettreTitre'), notifTitre: t('notifEntreprise.titre'), notifTexte: t('notifEntreprise.texte', { nom: compte.name, offre: o.titre }) },
       })
       void navigate({ href: ROUTES.candidature(c.id, 'envoyee'), ignoreBlocker: true })
@@ -200,7 +202,19 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
                   </>
                 }
               />
-              <LigneDossier icone={Paperclip} titre={t('pieceTitre')} detail={t('pieceAide')} fin={<span className="rounded-md border border-border px-3 py-2 text-sm text-foreground">{piece?.name ?? t('pieceAucune')}</span>} />
+              <LigneDossier icone={Paperclip} titre={t('pieceTitre')} detail={t('pieceAide')} fin={
+                  pieces.length ? (
+                    <span className="flex min-w-0 flex-col gap-1">
+                      {pieces.map((f, i) => (
+                        <span key={`${f.name}-${i}`} className="rounded-md border border-border px-3 py-2 text-sm [overflow-wrap:anywhere] text-foreground">
+                          {f.name}
+                        </span>
+                      ))}
+                    </span>
+                  ) : (
+                    <span className="rounded-md border border-border px-3 py-2 text-sm text-muted-foreground">{t('pieceAucune')}</span>
+                  )
+                } />
             </div>
           )}
         </CarteCandidat>
@@ -254,30 +268,36 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
               titre={t('pieceTitre')}
               detail={t('pieceAide')}
               fin={
-                <>
-                  <Button asChild variant="outline" size="md" className="cursor-pointer focus-within:outline-2 focus-within:outline-ring">
-                    <label>
-                      <Upload aria-hidden />
-                      {piece ? t('remplacer') : t('joindre')}
-                      <EntreeFichier
-                        accept=".pdf,.jpg,.jpeg,.png"
-                        className="sr-only"
-                        onChange={(ev) => {
-                          choisirPiece(ev.target.files?.[0])
-                          ev.target.value = ''
-                        }}
-                      />
-                    </label>
-                  </Button>
-                  <span className={cn('flex min-w-0 items-center gap-1 self-center text-sm', piece ? 'text-foreground' : 'text-muted-foreground')}>
-                    <span className="truncate">{piece?.name ?? t('pieceAucune')}</span>
-                    {piece && (
-                      <Button type="button" variant="ghost" size="icon-sm" onClick={() => setPiece(null)} aria-label={t('retirerPiece')}>
+                <div className="flex w-full flex-col gap-2">
+                  {pieces.map((f, i) => (
+                    <span key={`${f.name}-${i}`} className="flex min-w-0 items-center gap-2 rounded-md border border-border py-1 pr-1 pl-3 text-sm text-foreground">
+                      <Paperclip className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                      <span className="min-w-0 flex-1 truncate" title={f.name}>
+                        {f.name}
+                      </span>
+                      <Button type="button" variant="ghost" size="icon-sm" onClick={() => setPieces((x) => x.filter((_, k) => k !== i))} aria-label={t('retirerPieceNom', { nom: f.name })}>
                         <X aria-hidden />
                       </Button>
-                    )}
-                  </span>
-                </>
+                    </span>
+                  ))}
+                  {pieces.length === 0 && <span className="text-sm text-muted-foreground">{t('pieceAucune')}</span>}
+                  {pieces.length < PIECES_MAX && (
+                    <Button asChild variant="outline" size="md" className="cursor-pointer self-start focus-within:outline-2 focus-within:outline-ring">
+                      <label>
+                        <Upload aria-hidden />
+                        {pieces.length ? t('joindreAutre') : t('joindre')}
+                        <EntreeFichier
+                          accept=".pdf,.jpg,.jpeg,.png"
+                          className="sr-only"
+                          onChange={(ev) => {
+                            choisirPiece(ev.target.files?.[0])
+                            ev.target.value = ''
+                          }}
+                        />
+                      </label>
+                    </Button>
+                  )}
+                </div>
               }
             />
             <div id="postuler-certifie" className="border-t border-border pt-3.5">
@@ -293,29 +313,30 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
             </div>
           </Carte>
         )}
+        {/* Les boutons sous la colonne principale seulement, pas sous la colonne de droite (demande du 2026-12-28). */}
+        <PiedFormulaire
+          modifie={modifie && !envoi}
+          garderSur={ROUTES.postuler(o.id)}
+          debut={
+            <Button type="button" variant="outline" className="w-full lg:w-auto" onClick={() => void navigate({ href: verification ? ROUTES.postuler(o.id) : ROUTES.offre(o.id) })}>
+              <ArrowLeft aria-hidden />
+              {verification ? t('retourCandidature') : t('retour')}
+            </Button>
+          }
+        >
+          {verification ? (
+            <Button type="button" loading={envoi} onClick={() => void envoyer()}>
+              <ClipboardCheck aria-hidden />
+              {t('confirmerEnvoyer')}
+            </Button>
+          ) : (
+            <Button type="button" onClick={continuer}>
+              <ClipboardCheck aria-hidden />
+              {t('verifier')}
+            </Button>
+          )}
+        </PiedFormulaire>
       </GrilleFiche>
-      <PiedFormulaire
-        modifie={modifie && !envoi}
-        garderSur={ROUTES.postuler(o.id)}
-        debut={
-          <Button type="button" variant="outline" className="w-full lg:w-auto" onClick={() => void navigate({ href: verification ? ROUTES.postuler(o.id) : ROUTES.offre(o.id) })}>
-            <ArrowLeft aria-hidden />
-            {verification ? t('retourCandidature') : t('retour')}
-          </Button>
-        }
-      >
-        {verification ? (
-          <Button type="button" loading={envoi} onClick={() => void envoyer()}>
-            <ClipboardCheck aria-hidden />
-            {t('confirmerEnvoyer')}
-          </Button>
-        ) : (
-          <Button type="button" onClick={continuer}>
-            <ClipboardCheck aria-hidden />
-            {t('verifier')}
-          </Button>
-        )}
-      </PiedFormulaire>
     </>
   )
 }

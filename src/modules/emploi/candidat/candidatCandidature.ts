@@ -32,18 +32,20 @@ export type EnvoiCandidature = {
   /** Le poste, le niveau… en une ligne, pour la liste de l'entreprise. */
   resume?: string
   lettre: string
-  piece?: File
+  /** Les pièces pertinentes, facultatives (plusieurs possibles). */
+  pieces: File[]
   libelles: { cv: string; lettre: string; notifTitre: string; notifTexte: string }
 }
 
 /**
- * Envoie la candidature : le CV YIBOLO, la lettre et la pièce facultative ;
+ * Envoie la candidature : le CV YIBOLO, la lettre et les pièces facultatives ;
  * elle porte « Profil vérifié » (on ne postule qu'avec un profil vérifié) et sa
  * référence. L'entreprise est prévenue. Renvoie la candidature créée.
  */
-export async function envoyerCandidature({ offre, compte, resume, lettre, piece, libelles }: EnvoiCandidature) {
+export async function envoyerCandidature({ offre, compte, resume, lettre, pieces, libelles }: EnvoiCandidature) {
   const toutes = await data.list('candidatures')
-  const jointe = piece ? await joindreFichier(piece) : undefined
+  const jointes: { nom: string; fichierId: string }[] = []
+  for (const f of pieces) jointes.push({ nom: f.name, fichierId: (await joindreFichier(f)).id })
   const candidature = await data.create(
     'candidatures',
     {
@@ -55,7 +57,7 @@ export async function envoyerCandidature({ offre, compte, resume, lettre, piece,
       profil: resume,
       lettre: lettre.trim(),
       cvYibolo: true,
-      pieces: [{ nom: libelles.cv }, { nom: libelles.lettre }, ...(jointe && piece ? [{ nom: piece.name, fichierId: jointe.id }] : [])],
+      pieces: [{ nom: libelles.cv }, { nom: libelles.lettre }, ...jointes],
       profilVerifie: true,
       statut: 'nouvelle',
       reference: nouvelleReferenceCandidature(toutes),

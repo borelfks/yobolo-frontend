@@ -137,20 +137,21 @@ export function ResumeCandidature({ c, offre: o }: { c: Candidature; offre: Offr
   )
 }
 
-/** Les documents transmis à l'entreprise : le CV YIBOLO, la lettre, la pièce jointe s'il y en a une. */
+/** Les documents transmis à l'entreprise : le CV YIBOLO, la lettre, les pièces jointes s'il y en a. */
 export function DocumentsTransmis({ c }: { c: Candidature }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'candidature' })
-  const piece = c.pieces.find((p) => p.fichierId)
+  // Les pièces jointes (plusieurs possibles) ; sans elles, une ligne « aucune ».
+  const jointes = c.pieces.filter((p) => p.fichierId)
   const lignes = [
     { cle: 'cv', icone: FileText, libelle: c.cvYibolo ? t('cvYibolo') : (c.pieces[0]?.nom ?? t('cv')), ok: true },
     { cle: 'lettre', icone: FileText, libelle: t('lettre'), ok: !!(c.lettre || c.message) },
-    { cle: 'piece', icone: Paperclip, libelle: piece ? piece.nom : t('pieceAucune'), ok: !!piece },
+    ...(jointes.length ? jointes.map((p, i) => ({ cle: `piece-${i}`, icone: Paperclip, libelle: p.nom, ok: true })) : [{ cle: 'piece', icone: Paperclip, libelle: t('pieceAucune'), ok: false }]),
   ]
   return (
     <ul className="flex flex-col gap-2">
       {lignes.map(({ cle, icone: Icone, libelle, ok }) => (
         <li key={cle} className="flex items-center gap-3 rounded-md border border-border px-3 py-2.5 text-sm">
-          <Icone className={cn('size-5 shrink-0', cle === 'piece' ? 'text-muted-foreground' : 'text-destructive')} aria-hidden />
+          <Icone className={cn('size-5 shrink-0', cle.startsWith('piece') ? 'text-muted-foreground' : 'text-destructive')} aria-hidden />
           <span className="min-w-0 flex-1 [overflow-wrap:anywhere] text-foreground">{libelle}</span>
           {ok ? <CircleCheck className="size-5 shrink-0 fill-success text-white" aria-label={t('transmis')} /> : <span className="text-xs text-muted-foreground">—</span>}
         </li>

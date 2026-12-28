@@ -520,12 +520,10 @@
     "lettreAide": "Prefilled from your profile. You can edit it before sending.",
     "lettreModele": "Dear Sir or Madam,\n\nI am applying for the position of {{poste}} at {{entreprise}}. My background as {{metier}}, verified by YIBOLO, matches the duties of this position, and I would like to put my skills at the service of your team.\n\nI am available for an interview. Yours faithfully,\n\n{{nom}}",
     "compte": "{{n}} / {{max}}",
-    "pieceTitre": "Relevant document",
+    "pieceTitre": "Relevant documents",
     "pieceAide": "Optional. E.g. certificate, attestation, project…",
     "pieceAucune": "No file selected",
     "joindre": "Attach a file",
-    "remplacer": "Replace",
-    "retirerPiece": "Remove the file",
     "certifie": "I confirm that the information in my application is accurate and up to date.",
     "aide": {
       "titre": "YIBOLO help",
@@ -568,12 +566,15 @@
     "erreurs": {
       "lettre": "Write your cover letter (at least 30 characters).",
       "certifie": "Tick the box to confirm that your information is accurate.",
-      "piece": "The file is over 3 MB: attach a smaller file."
+      "piece": "The file is over 3 MB: attach a smaller file.",
+      "pieces": "{{max}} documents at most."
     },
     "notifEntreprise": {
       "titre": "New application",
       "texte": "{{nom}} applied for “{{offre}}”."
-    }
+    },
+    "joindreAutre": "Attach another file",
+    "retirerPieceNom": "Remove {{nom}}"
   },
   "candidature": {
     "verifiee": "Verified company",
