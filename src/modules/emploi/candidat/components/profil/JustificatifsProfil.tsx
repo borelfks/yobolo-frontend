@@ -1,0 +1,187 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from '@tanstack/react-router'
+import { toast } from 'sonner'
+import { Award, BriefcaseBusiness, CircleHelp, Folder, GraduationCap, IdCard, Info, Upload, type LucideIcon } from 'lucide-react'
+import { newId } from '@/data'
+import { useProfilsPro } from '@/data/hooks'
+import { ACCEPTE, CATEGORIES_JUSTIFICATIF, enregistrerProfil, estObligatoire, etatPieces, nouvelleReference, profilDossierComplet, TYPES_ACCEPTES, type EtatPieces } from '@/modules/emploi/candidat/candidatProfil'
+import { BadgePieces, EtapesVerification } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
+import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
+import { Carte } from '@/shared/blocs/Fiche'
+import { Encadre, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { Button } from '@/shared/shadcn/button'
+import { Lien } from '@/shared/ui/Lien'
+import type { CategorieJustificatif, Compte, JustificatifPro, ProfilPro } from '@/shared/types'
+import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { ROUTES } from '@/shared/utils/routes'
+
+/** Une pièce à l'écran : déjà enregistrée (`fichierId`) ou choisie et pas encore envoyée (`fichier`). */
+type Piece = { id: string; categorie: CategorieJustificatif; nom: string; taille: number; fichierId?: string; fichier?: File }
+
+const ICONES: Record<CategorieJustificatif, LucideIcon> = { identite: IdCard, diplome: GraduationCap, experience: BriefcaseBusiness, certificat: Award }
+const empreinte = (pieces: { id: string; fichierId?: string }[]) => pieces.map((p) => `${p.id}:${p.fichierId ?? 'nouveau'}`).join('|')
+/** Le bouton d'une pièce, selon son état, comme l'écran : rien pendant la vérification ni une fois vérifiée. */
+const ACTION: Record<EtatPieces, 'ajouterDocument' | 'ajouter' | 'remplacer' | null> = { aFournir: 'ajouterDocument', optionnel: 'ajouter', aEnvoyer: 'remplacer', actionRequise: 'remplacer', enVerification: null, verifiee: null }
+
+/**
+ * « Justificatifs et vérification du profil » (document du client, écran
+ * 2.2, 2026-12-28), une fois le dossier envoyé : où en est la vérification
+ * (les mêmes trois temps que « Dossier soumis ») et le nombre de pièces à
+ * traiter, puis une ligne par pièce (les mêmes que l'étape 2 du dossier :
+ * pièce d'identité et diplôme obligatoires, preuve d'expérience et
+ * certifications facultatives) avec son état et son bouton (« Ajouter un
+ * document », « Remplacer », « Ajouter »). « Envoyer les pièces à vérifier »
+ * renvoie le dossier à YIBOLO et ouvre « Dossier soumis » ; il reste gris tant
+ * que rien n'a changé ou que les pièces obligatoires manquent.
+ */
+export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil?: ProfilPro }) {
+  const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.justificatifs' })
+  const { t: tc } = useTranslation()
+  const navigate = useNavigate()
+  const profils = useProfilsPro()
+  const enregistrees: Piece[] = profil?.justificatifs ?? []
+  const [pieces, setPieces] = useState<Piece[]>(enregistrees)
+  const [enCours, setEnCours] = useState<'plusTard' | 'envoyer' | null>(null)
+  const modifie = empreinte(pieces) !== empreinte(enregistrees)
+  const statut = profil?.statut
+  const etats = CATEGORIES_JUSTIFICATIF.map((c) => ({ c, etat: etatPieces(c, pieces.filter((p) => p.categorie === c), statut) }))
+  const aTraiter = etats.filter((x) => x.etat === 'aFournir' || x.etat === 'actionRequise').length
+  const pretes = CATEGORIES_JUSTIFICATIF.every((c) => !estObligatoire(c) || pieces.some((p) => p.categorie === c))
+  const projetPret = profilDossierComplet(profil)
+  // Envoyer : les pièces obligatoires et le projet sont prêts, et il y a du nouveau (des pièces changées, ou un dossier non validé).
+  const peutEnvoyer = pretes && projetPret && (modifie || statut === 'Refusé')
+
+  /** Le fichier choisi pour une pièce : ajouté, ou à la place de ceux de sa catégorie (« Remplacer »). */
+  const choisir = (categorie: CategorieJustificatif, remplacer: boolean, f?: File) => {
+    if (!f) return
+    if (!TYPES_ACCEPTES.includes(f.type)) return void toast.error(t('erreurs.format'))
+    if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('erreurs.taille'))
+    const nouvelle: Piece = { id: newId('just'), categorie, nom: f.name, taille: f.size, fichier: f }
+    setPieces((p) => [...(remplacer ? p.filter((x) => x.categorie !== categorie) : p), nouvelle])
+  }
+
+  const enregistrer = async (envoyer: boolean) => {
+    setEnCours(envoyer ? 'envoyer' : 'plusTard')
+    try {
+      const justificatifs: JustificatifPro[] = []
+      for (const p of pieces) {
+        const fichierId = p.fichier ? (await joindreFichier(p.fichier)).id : p.fichierId
+        if (fichierId) justificatifs.push({ id: p.id, categorie: p.categorie, fichierId, nom: p.nom, taille: p.taille })
+      }
+      const { revalide } = await enregistrerProfil(compte.id, profil, { justificatifs, ...(envoyer ? { reference: profil?.reference ?? nouvelleReference(profils) } : {}) }, { envoyer })
+      if (envoyer || revalide) {
+        toast.success(t('envoyees'))
+        void navigate({ href: ROUTES.profilPro('soumis'), ignoreBlocker: true })
+      } else {
+        setPieces(justificatifs)
+        toast.success(t('enregistrees'))
+      }
+    } catch (err) {
+      console.error(err)
+      toast.error(tc('errors.save'))
+    } finally {
+      setEnCours(null)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2 lg:gap-4">
+      <CarteCompte className="gap-5">
+        <EnTeteCompte titre={t('titre')} texte={t('texte')} />
+        <div className="flex flex-col gap-4 rounded-lg bg-primary-wash p-4 lg:flex-row lg:items-center lg:gap-6 lg:p-5">
+          <div className="flex items-center gap-3 lg:flex-1">
+            <span className="grid size-12 shrink-0 place-items-center rounded-md bg-card text-primary">
+              <Folder className="size-6" aria-hidden />
+            </span>
+            <b className="text-base text-foreground lg:text-lg">
+              {t('dossier')} — <span className="text-primary">{aTraiter ? t('aTraiter', { count: aTraiter }) : statut === 'Validé' && !modifie ? t('verifie') : t('aJour')}</span>
+            </b>
+          </div>
+          <div className="lg:w-[420px]">
+            <EtapesVerification profil={profil} aEnvoyer={modifie} />
+          </div>
+        </div>
+        {!projetPret && (
+          <Encadre ton="attention">
+            {t('projet')}{' '}
+            <Lien to={ROUTES.profilPro('modifier')} className="font-bold">
+              {t('projetLien')}
+            </Lien>
+          </Encadre>
+        )}
+      </CarteCompte>
+
+      {etats.map(({ c, etat }) => {
+        const Icone = ICONES[c]
+        const action = ACTION[etat]
+        return (
+          <Carte key={c} id={`piece-${c}`} className="flex-row items-start gap-3.5 lg:items-center lg:gap-5">
+            <span className="grid size-12 shrink-0 place-items-center rounded-md bg-primary-wash text-primary">
+              <Icone className="size-6" aria-hidden />
+            </span>
+            <div className="flex min-w-0 flex-1 flex-col gap-2 lg:flex-row lg:items-center lg:gap-5">
+              <div className="flex min-w-0 flex-col gap-0.5 lg:flex-1">
+                <h2 className="text-base font-extrabold text-foreground lg:text-lg">
+                  {t(`categories.${c}.titre`)} {!estObligatoire(c) && <i className="text-sm font-normal text-muted-foreground">{t('facultatif')}</i>}
+                </h2>
+                <p className="text-sm text-foreground-soft max-lg:hidden">{t(`categories.${c}.texte`)}</p>
+                <p className="text-xs text-muted-foreground">{t('format')}</p>
+              </div>
+              <div className="flex min-w-0 flex-col items-start gap-1 lg:w-60">
+                <BadgePieces etat={etat} />
+                {etat === 'actionRequise' && <span className="text-xs text-foreground-soft">{profil?.motifRefus || t('actionRequise')}</span>}
+              </div>
+            </div>
+            <div className="shrink-0 lg:w-52 lg:text-right">
+              {action && (
+                <Button asChild variant="outline" size="md" className="cursor-pointer focus-within:outline-2 focus-within:outline-ring max-lg:size-10 max-lg:rounded-md max-lg:px-0">
+                  <label>
+                    <Upload aria-hidden />
+                    <span className="max-lg:sr-only">{t(action)}</span>
+                    <EntreeFichier
+                      accept={ACCEPTE}
+                      className="sr-only"
+                      aria-label={`${t(action)} : ${t(`categories.${c}.titre`)}`}
+                      onChange={(ev) => {
+                        const f = ev.target.files?.[0]
+                        ev.target.value = ''
+                        choisir(c, action === 'remplacer', f)
+                      }}
+                    />
+                  </label>
+                </Button>
+              )}
+            </div>
+          </Carte>
+        )
+      })}
+
+      <Encadre ton="info" icone={Info} className="mx-4 lg:mx-0">
+        {t('prive')}
+      </Encadre>
+      <PiedFormulaire
+        modifie={modifie}
+        debut={
+          <Lien to={ROUTES.help} className="inline-flex items-center gap-2 text-sm font-bold max-lg:hidden">
+            <CircleHelp className="size-5" aria-hidden />
+            {t('aide')}
+          </Lien>
+        }
+      >
+        <Button type="button" variant="outline" disabled={!modifie || !!enCours} loading={enCours === 'plusTard'} onClick={() => void enregistrer(false)}>
+          <span className="lg:hidden">{t('plusTardCourt')}</span>
+          <span className="max-lg:hidden">{t('plusTard')}</span>
+        </Button>
+        <Button type="button" disabled={!peutEnvoyer || !!enCours} loading={enCours === 'envoyer'} onClick={() => void enregistrer(true)}>
+          {t('envoyer')}
+        </Button>
+      </PiedFormulaire>
+      <Lien to={ROUTES.help} className="inline-flex items-center justify-center gap-2 pb-2 text-sm font-bold lg:hidden">
+        <CircleHelp className="size-5" aria-hidden />
+        {t('aide')}
+      </Lien>
+    </div>
+  )
+}

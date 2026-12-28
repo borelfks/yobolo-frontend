@@ -14,12 +14,12 @@ import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
 import { CadrePhoto } from '@/shared/blocs/CadrePhoto'
 import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
-import { Champ, ChampTelephone, Encadre, ListeDeroulante, ListeEtiquettes, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { CaseACocher, Champ, ChampTelephone, Encadre, ListeDeroulante, ListeEtiquettes, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import type { Compte, ProfilPro } from '@/shared/types'
 import { allerALErreur } from '@/shared/utils/erreurs'
-import { DISPONIBILITES, EXPERIENCES } from '@/shared/utils/emploi'
+import { CONTRATS, DISPONIBILITES, EXPERIENCES } from '@/shared/utils/emploi'
 import { aChange } from '@/shared/utils/modifications'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
@@ -35,7 +35,7 @@ const enTete = (v: string, liste: string[] = []) => (v ? [v, ...liste.slice(1).f
  * à lui, qui ne change pas celle du compte ; nom, prénom, date de
  * naissance, pays, ville, téléphone, e-mail : celles du compte) et le projet
  * professionnel (un ou plusieurs métiers recherchés, filière, domaine, niveau d'expérience,
- * disponibilité : le profil professionnel). « Enregistrer le brouillon » garde
+ * disponibilité, type de projet : le profil professionnel, les mêmes que « Modifier mon profil »). « Enregistrer le brouillon » garde
  * la saisie ; « Enregistrer et continuer » la vérifie et mène aux justificatifs.
  * Un nouveau téléphone est confirmé par un code (`ConfirmerNumero`, comme Mon
  * profil) ; la ville se cherche parmi celles du découpage géographique de l'admin.
@@ -73,6 +73,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
         domaine: z.string().min(1, t('erreurs.domaine')),
         experience: z.string().min(1, t('erreurs.experience')),
         disponibilite: z.string().min(1, t('erreurs.disponibilite')),
+        contrats: z.array(z.string()).min(1, t('erreurs.contrats')),
       }),
     [t],
   )
@@ -96,6 +97,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
     domaine: profil?.domaines[0] ?? '',
     experience: profil?.experience ?? '',
     disponibilite: profil?.disponibilite ?? '',
+    contrats: [...(profil?.contrats ?? [])] as string[],
   }
   const { register, handleSubmit, watch, setValue, getValues, setError, formState } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: depart })
   const change = aChange(watch(), depart)
@@ -134,6 +136,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
       domaines: enTete(v.domaine ?? '', profil?.domaines),
       ...(experience ? { experience } : {}),
       ...(disponibilite ? { disponibilite } : {}),
+      ...(v.contrats ? { contrats: CONTRATS.filter((c) => v.contrats?.includes(c)) } : {}),
       ...(v.photo !== undefined ? { photo: v.photo || undefined } : {}),
       pays: v.pays || undefined,
       ville: v.ville || undefined,
@@ -280,6 +283,24 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
               options={DISPONIBILITES.map((d) => ({ value: d, label: tc(`emploi.disponibilites.${d}`) }))}
             />
           </Champ>
+          {/* Le type de projet : les mêmes choix que « Modifier mon profil » (Emploi, Stage, Contrat d'apprentissage). */}
+          <fieldset id="dossier-contrats" className="flex flex-col gap-2 lg:col-span-2" aria-invalid={!!e.contrats || undefined}>
+            <legend className="mb-2 text-sm font-bold text-foreground">
+              {t('profil.types')} <span className="text-destructive">*</span>
+            </legend>
+            <div className="flex flex-wrap gap-2">
+              {CONTRATS.map((c) => (
+                <CaseACocher
+                  key={c}
+                  label={tc(`emploi.contrats.${c}`)}
+                  className="rounded-md border border-border px-3 py-2.5 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft"
+                  checked={watch('contrats').includes(c)}
+                  onCheckedChange={(x) => setValue('contrats', x === true ? [...watch('contrats'), c] : watch('contrats').filter((y) => y !== c), choix)}
+                />
+              ))}
+            </div>
+            {e.contrats?.message && <p className="text-xs font-semibold text-destructive">{e.contrats.message}</p>}
+          </fieldset>
         </div>
       </Carte>
       <PiedFormulaire modifie={change} className="lg:justify-between">

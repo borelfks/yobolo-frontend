@@ -66,10 +66,12 @@ export const ROUTES = {
   candidature: (id: string, vue?: 'envoyee' | 'messages') => withTab(`/candidatures/${encodeURIComponent(id)}`, vue),
   mesPublications: '/mes-publications',
   /**
-   * Le profil professionnel d'une personne : depuis le 2026-12-28, le dossier du candidat, étape par étape :
-   * Profil (sans segment), « justificatifs », « verification », puis « soumis » (son suivi).
+   * Le profil professionnel d'une personne (2026-12-28) : avant l'envoi à YIBOLO, le dossier du candidat,
+   * étape par étape : Profil (sans segment), « justificatifs », « verification » ; puis « soumis » (son suivi)
+   * et l'espace du profil (document du client, écrans 2 à 2.4) : l'aperçu (sans segment), « modifier »,
+   * « pieces » (justificatifs et vérification), « public » (ce que voient les entreprises), « confidentialite ».
    */
-  profilPro: (etape?: 'justificatifs' | 'verification' | 'soumis') => withTab('/profil-professionnel', etape),
+  profilPro: (etape?: 'justificatifs' | 'verification' | 'soumis' | 'modifier' | 'pieces' | 'public' | 'confidentialite') => withTab('/profil-professionnel', etape),
   /** « Préparez votre profil candidat » (espace public de l'Emploi, image du client, 2026-12-28) : ce qu'il faut réunir et les trois étapes. */
   preparerProfil: '/emploi/preparer-mon-profil',
   /** Formations en ligne et bibliothèque (cartes de la landing) : pas encore réalisées. */

@@ -1,19 +1,17 @@
 import { Trans, useTranslation } from 'react-i18next'
-import { Award, BadgeCheck, BriefcaseBusiness, CircleAlert, CircleCheck, FileText, GraduationCap, House, Info, MapPin, Target, UserRound } from 'lucide-react'
+import { Award, BadgeCheck, BriefcaseBusiness, CircleAlert, CircleCheck, FileText, GraduationCap, House, IdCard, Info, MapPin, Target, UserRound } from 'lucide-react'
 import { piecesDe } from '@/modules/emploi/candidat/candidatProfil'
 import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
 import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
-import { BarreEtapes, Encadre } from '@/shared/blocs/Formulaire'
+import { Encadre } from '@/shared/blocs/Formulaire'
+import { EtapesVerification } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { CategorieJustificatif, Compte, ProfilPro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { dateRelative } from '@/shared/utils/dates'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** « aujourd’hui » → « Aujourd’hui ». */
-const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-const ICONES: Record<CategorieJustificatif, typeof GraduationCap> = { diplome: FileText, certificat: Award, experience: BriefcaseBusiness }
+const ICONES: Record<CategorieJustificatif, typeof GraduationCap> = { identite: IdCard, diplome: FileText, certificat: Award, experience: BriefcaseBusiness }
 
 /**
  * « Dossier soumis à vérification » (image du client, 2026-12-28) : la
@@ -33,7 +31,7 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
           <Encadre ton="erreur" icone={CircleAlert}>
             <b className="block">{t('refuse')}</b>
             {profil.motifRefus && t('motif', { motif: profil.motifRefus })}{' '}
-            <Lien to={ROUTES.profilPro()} className="font-bold">
+            <Lien to={ROUTES.profilPro('pieces')} className="font-bold">
               {t('corriger')}
             </Lien>
           </Encadre>
@@ -47,17 +45,11 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
             <Badge variant="green" className="bg-success/15">{profil.statut === 'Validé' ? t('etatValide') : t('etatAttente')}</Badge>
           </div>
         )}
-        <BarreEtapes
-          cercles
-          nombre={3}
-          courante={decide ? 3 : 1}
-          noms={[t('etapes.transmis'), t('etapes.verification'), t('etapes.resultat')]}
-          etats={[profil.le ? majuscule(dateRelative(profil.le, { unite: 'day' })) : '', '', decide && profil.decideeLe ? majuscule(dateRelative(profil.decideeLe, { unite: 'day' })) : '']}
-        />
+        <EtapesVerification profil={profil} />
       </CarteCompte>
       {!decide && (
         <Encadre ton="info" icone={Info}>
-          <Trans t={t} i18nKey="informer" components={{ lien: <Lien to={ROUTES.profilPro('justificatifs')} className="font-bold" /> }} />
+          <Trans t={t} i18nKey="informer" components={{ lien: <Lien to={ROUTES.profilPro('pieces')} className="font-bold" /> }} />
         </Encadre>
       )}
       <Carte className="gap-4">
@@ -90,7 +82,7 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
           </div>
           <div className="flex flex-col gap-1 border-border lg:border-l lg:pl-6">
             <b className="text-base text-foreground">{t('documents')}</b>
-            {(['diplome', 'certificat', 'experience'] as const).map((c) => {
+            {(['identite', 'diplome', 'certificat', 'experience'] as const).map((c) => {
               const pieces = piecesDe(profil, c)
               const Icone = ICONES[c]
               // Le format, pour le diplôme seulement (« Diplôme (PDF) », comme l'image).

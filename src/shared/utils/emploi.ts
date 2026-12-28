@@ -111,3 +111,10 @@ export const piecesDemandees = (o: Pick<Offre, 'lettre' | 'diplomes'>): PieceDem
 /** Le CV d'une candidature à un apprentissage est facultatif : un apprenti n'en a souvent pas. */
 export const cvFacultatif = (o: Pick<Offre, 'contrat'>) => estApprentissage(o)
 
+
+/**
+ * Une information du profil professionnel montrée aux entreprises (Mon profil
+ * › Confidentialité et visibilité, 2026-12-28) : photo, poste ciblé,
+ * compétences, formation, expérience ; montrée tant que la personne ne l'a pas décochée.
+ */
+export const montreAuxEntreprises = (p: Pick<ProfilPro, 'visibilite'>, cle: keyof ProfilPro['visibilite']) => p.visibilite[cle] !== false

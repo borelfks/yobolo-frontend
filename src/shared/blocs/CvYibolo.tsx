@@ -5,11 +5,11 @@ import { useNomenclature, useNomsDomaines, useRegions } from '@/data/hooks'
 import { FenetrePleinePage } from '@/shared/blocs/FenetrePleinePage'
 import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 import { Button } from '@/shared/shadcn/button'
-import type { CategorieJustificatif, Compte, ProfilPro } from '@/shared/types'
+import type { Compte, ProfilPro } from '@/shared/types'
 import { formaterNumero } from '@/shared/utils/telephone'
 
 /** Les catégories de justificatifs, dans l'ordre du dossier. */
-const CATEGORIES: CategorieJustificatif[] = ['diplome', 'certificat', 'experience']
+const CATEGORIES = ['diplome', 'certificat', 'experience'] as const
 
 /** Une rubrique du CV : un titre souligné, puis son contenu ; rien sans contenu. */
 function Rubrique({ titre, children }: { titre: string; children: ReactNode }) {

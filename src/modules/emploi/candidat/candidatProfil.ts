@@ -1,6 +1,6 @@
 import { getYear } from 'date-fns'
 import { data } from '@/data'
-import type { CategorieJustificatif, ProfilPro } from '@/shared/types'
+import type { CategorieJustificatif, Compte, ProfilPro } from '@/shared/types'
 
 /*
  * L'enregistrement du profil professionnel (table `profilsPro`, un par compte).
@@ -38,17 +38,59 @@ const sensible = (avant: ProfilPro, apres: ProfilPro) =>
 
 /* --- Le dossier du candidat (image du client, 2026-12-28) : Profil, Justificatifs, Vérification --- */
 
-/** Les catégories de pièces, dans l'ordre de l'écran ; seul le diplôme est obligatoire. */
-export const CATEGORIES_JUSTIFICATIF: readonly CategorieJustificatif[] = ['diplome', 'certificat', 'experience']
+/**
+ * Les catégories de pièces, dans l'ordre de « Justificatifs et vérification du
+ * profil » (document du client, 2026-12-28) : la pièce d'identité et le
+ * diplôme sont obligatoires ; la preuve d'expérience et les certifications, non.
+ */
+export const CATEGORIES_JUSTIFICATIF: readonly CategorieJustificatif[] = ['identite', 'diplome', 'experience', 'certificat']
+/** Les fichiers acceptés pour une pièce : PDF, JPG, PNG. */
+export const ACCEPTE = '.pdf,.jpg,.jpeg,.png'
+export const TYPES_ACCEPTES = ['application/pdf', 'image/jpeg', 'image/png']
+const OBLIGATOIRES: readonly CategorieJustificatif[] = ['identite', 'diplome']
+export const estObligatoire = (c: CategorieJustificatif) => OBLIGATOIRES.includes(c)
 
 /** Les pièces d'une catégorie. */
 export const piecesDe = (p: ProfilPro | undefined, c: CategorieJustificatif) => (p?.justificatifs ?? []).filter((j) => j.categorie === c)
 
-/** Étape 1 remplie : le projet professionnel et la localisation (le nom vient du compte). */
-export const profilDossierComplet = (p?: ProfilPro) => !!p && !!p.metiers[0]?.trim() && !!p.filieres?.length && p.domaines.length > 0 && !!p.experience && !!p.pays && !!p.ville
+/** Étape 1 remplie (et « Modifier mon profil ») : le projet professionnel (dont le type de projet) et la localisation (le nom vient du compte). */
+export const profilDossierComplet = (p?: ProfilPro) => !!p && !!p.metiers[0]?.trim() && !!p.filieres?.length && p.domaines.length > 0 && !!p.experience && p.contrats.length > 0 && !!p.pays && !!p.ville
 
-/** Étape 2 remplie : au moins un diplôme ou une formation joint. */
-export const diplomeJoint = (p?: ProfilPro) => piecesDe(p, 'diplome').length > 0
+/** Étape 2 remplie : les pièces obligatoires jointes (pièce d'identité, diplôme). */
+export const piecesObligatoiresJointes = (p?: ProfilPro) => OBLIGATOIRES.every((c) => piecesDe(p, c).length > 0)
+
+/**
+ * L'état d'une catégorie de pièces, comme sur l'écran du client : à fournir
+ * (obligatoire, absente), optionnelle, prête à envoyer (pas encore envoyée à
+ * YIBOLO), en cours de vérification, vérifiée, ou action requise (dossier non validé).
+ */
+export type EtatPieces = 'aFournir' | 'optionnel' | 'aEnvoyer' | 'enVerification' | 'verifiee' | 'actionRequise'
+export function etatPieces(c: CategorieJustificatif, pieces: { fichierId?: string }[], statut?: ProfilPro['statut']): EtatPieces {
+  if (!pieces.length) return estObligatoire(c) ? 'aFournir' : 'optionnel'
+  if (!statut || pieces.some((x) => !x.fichierId)) return 'aEnvoyer'
+  if (statut === 'En attente') return 'enVerification'
+  return statut === 'Validé' ? 'verifiee' : 'actionRequise'
+}
+
+/** « Profil complété à 85 % » : la part des informations utiles remplies (la photo, le projet, le parcours, les pièces obligatoires). */
+export function completionProfil(compte: Compte, p?: ProfilPro) {
+  const points = [
+    !!(p?.photo || compte.avatar),
+    !!(p?.pays && p.ville),
+    !!p?.metiers.length,
+    !!p?.filieres?.length,
+    !!p?.domaines.length,
+    !!p?.experience,
+    !!p?.contrats.length,
+    !!p?.langues.length,
+    !!p?.diplomes.length,
+    !!p?.competences.length,
+    !!p?.apropos.trim(),
+    piecesDe(p, 'identite').length > 0,
+    piecesDe(p, 'diplome').length > 0,
+  ]
+  return Math.round((points.filter(Boolean).length * 100) / points.length)
+}
 
 /** La référence d'un nouveau dossier : « YB-PRO-2026-00158 », à la suite des références déjà données. */
 export function nouvelleReference(profils: ProfilPro[], maintenant = new Date()) {

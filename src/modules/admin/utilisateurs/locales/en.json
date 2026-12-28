@@ -855,7 +855,8 @@
     "justificatifs": {
       "diplome": "Supporting document: diploma or training",
       "certificat": "Supporting document: certificate or attestation",
-      "experience": "Supporting document: work experience"
+      "experience": "Supporting document: work experience",
+      "identite": "Supporting document: identity document"
     },
     "photo": "Professional profile photo of {{nom}}"
   },
