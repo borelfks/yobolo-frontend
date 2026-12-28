@@ -2,18 +2,19 @@ import { useState, type DragEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { ArrowLeft, ArrowRight, Award, BriefcaseBusiness, CircleCheck, CloudUpload, FileImage, FileText, GraduationCap, Info, Lock, RefreshCw, Trash2, Upload, type LucideIcon } from 'lucide-react'
-import { newId } from '@/data'
+import { ArrowLeft, ArrowRight, Award, BriefcaseBusiness, CloudUpload, Eye, FileImage, FileText, GraduationCap, Info, Lock, RefreshCw, Trash2, Upload, type LucideIcon } from 'lucide-react'
+import { newId, useCollection } from '@/data'
 import { CATEGORIES_JUSTIFICATIF, enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 import { Carte, TitreCarte } from '@/shared/blocs/Fiche'
 import { Encadre, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { CategorieJustificatif, JustificatifPro, ProfilPro } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
-import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { joindreFichier, tailleFichier, TAILLE_MAX_DOCUMENT, telecharger } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Une pièce à l'écran : déjà enregistrée (`fichierId`) ou choisie et pas encore envoyée (`fichier`). */
@@ -201,7 +202,7 @@ function CarteCategorie({
       </div>
       {manque && <p className="text-xs font-semibold text-destructive">{t('erreurs.diplome')}</p>}
       {pieces.length > 0 ? (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col">
           <b className="text-sm text-foreground">{t('televerses', { count: pieces.length })}</b>
           {pieces.map((p) => (
             <LignePiece key={p.id} piece={p} onRemplacer={(f) => onRemplacer(p.id, f)} onSupprimer={() => onSupprimer(p.id)} />
@@ -217,41 +218,63 @@ function CarteCategorie({
   )
 }
 
-/** Un document joint : son nom, « Téléversé », Remplacer, Supprimer. */
+/**
+ * Un document joint, comme les autres pièces de l'application (`Rangee`) : une
+ * pastille selon le type (rouge pour un PDF, bleue pour une photo), le nom sur
+ * deux lignes au plus (en entier au survol), le type et la taille ; puis
+ * Voir, Remplacer et Supprimer en boutons-icônes (40 px sur téléphone).
+ */
 function LignePiece({ piece, onRemplacer, onSupprimer }: { piece: Piece; onRemplacer: (f?: File) => void; onSupprimer: () => void }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'dossier.justificatifs' })
+  const enregistre = useCollection('fichiers').find((f) => f.id === piece.fichierId)
   const pdf = /\.pdf$/i.test(piece.nom)
-  const Icone = pdf ? FileText : FileImage
+  const extension = piece.nom.split('.').at(-1)?.toUpperCase()
+  // Ouvrir le fichier : celui de la base, ou celui qui vient d'être choisi (pas encore enregistré).
+  const voir = () => {
+    if (piece.fichier) {
+      const adresse = URL.createObjectURL(piece.fichier)
+      telecharger(adresse, piece.nom)
+      window.setTimeout(() => URL.revokeObjectURL(adresse), 1000)
+    } else if (enregistre) telecharger(enregistre.dataUrl, enregistre.nom)
+  }
+  // 40 px sur téléphone (zone de toucher), 32 px dans les cartes étroites de l'ordinateur.
+  const bouton = 'size-10 shrink-0 text-muted-foreground hover:text-foreground lg:size-8'
   return (
-    <div className="flex items-center gap-2.5 rounded-md bg-success-soft/60 px-3 py-2.5">
-      <Icone className={cn('size-7 shrink-0', pdf ? 'text-destructive' : 'text-primary')} aria-hidden />
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <b className="text-xs leading-snug [overflow-wrap:anywhere] text-foreground">{piece.nom}</b>
-        <span className="flex items-center gap-1 text-xs font-semibold text-success">
-          <CircleCheck className="size-3.5 fill-success text-white" aria-hidden />
-          {t('televerse')}
+    <Rangee
+      compacte
+      className="gap-2.5 py-2.5"
+      debut={<Pastille icone={pdf ? FileText : FileImage} ton={pdf ? 'rouge' : 'bleu'} carree />}
+      titre={
+        <span className="line-clamp-2 text-sm [overflow-wrap:anywhere]" title={piece.nom}>
+          {piece.nom}
         </span>
-      </span>
-      <span className="flex shrink-0 flex-col items-start gap-1">
-        <label className="inline-flex cursor-pointer items-center gap-1 text-xs font-bold text-primary hover:underline focus-within:outline-2 focus-within:outline-ring">
-          <RefreshCw className="size-3.5" aria-hidden />
-          {t('remplacer')}
-          <EntreeFichier
-            accept={ACCEPTE}
-            className="sr-only"
-            aria-label={t('remplacerAria', { nom: piece.nom })}
-            onChange={(ev) => {
-              const f = ev.target.files?.[0]
-              ev.target.value = ''
-              onRemplacer(f)
-            }}
-          />
-        </label>
-        <Button type="button" variant="link" onClick={onSupprimer} aria-label={t('supprimerAria', { nom: piece.nom })} className="h-auto gap-1 p-0 text-xs text-destructive">
-          <Trash2 className="size-3.5" aria-hidden />
-          {t('supprimer')}
-        </Button>
-      </span>
-    </div>
+      }
+      detail={[extension, tailleFichier(piece.taille)].filter(Boolean).join(' · ')}
+      fin={
+        <span className="flex shrink-0 items-center">
+          <Button type="button" variant="ghost" size="icon" className={bouton} onClick={voir} aria-label={t('voirAria', { nom: piece.nom })} title={t('voir')}>
+            <Eye className="size-[18px]" aria-hidden />
+          </Button>
+          <Button asChild variant="ghost" size="icon" className={cn(bouton, 'cursor-pointer focus-within:outline-2 focus-within:outline-ring')} title={t('remplacer')}>
+            <label>
+              <RefreshCw className="size-[18px]" aria-hidden />
+              <EntreeFichier
+                accept={ACCEPTE}
+                className="sr-only"
+                aria-label={t('remplacerAria', { nom: piece.nom })}
+                onChange={(ev) => {
+                  const f = ev.target.files?.[0]
+                  ev.target.value = ''
+                  onRemplacer(f)
+                }}
+              />
+            </label>
+          </Button>
+          <Button type="button" variant="ghost" size="icon" className={cn(bouton, 'hover:text-destructive')} onClick={onSupprimer} aria-label={t('supprimerAria', { nom: piece.nom })} title={t('supprimer')}>
+            <Trash2 className="size-[18px]" aria-hidden />
+          </Button>
+        </span>
+      }
+    />
   )
 }

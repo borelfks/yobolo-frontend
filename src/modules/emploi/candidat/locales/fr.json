@@ -431,7 +431,6 @@
       "ajouter": "Ajouter un document",
       "televerses_one": "Document téléversé ({{count}})",
       "televerses_other": "Documents téléversés ({{count}})",
-      "televerse": "Téléversé",
       "remplacer": "Remplacer",
       "supprimer": "Supprimer",
       "remplacerAria": "Remplacer {{nom}}",
@@ -445,7 +444,9 @@
         "format": "Joignez un fichier PDF, JPG ou PNG.",
         "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger.",
         "diplome": "Ajoutez au moins un diplôme ou une attestation de formation."
-      }
+      },
+      "voir": "Voir",
+      "voirAria": "Voir {{nom}}"
     },
     "verification": {
       "titre": "Vérifier et soumettre mon dossier",

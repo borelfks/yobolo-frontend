@@ -431,7 +431,6 @@
       "ajouter": "Add a document",
       "televerses_one": "Uploaded document ({{count}})",
       "televerses_other": "Uploaded documents ({{count}})",
-      "televerse": "Uploaded",
       "remplacer": "Replace",
       "supprimer": "Delete",
       "remplacerAria": "Replace {{nom}}",
@@ -445,7 +444,9 @@
         "format": "Attach a PDF, JPG or PNG file.",
         "taille": "The file is over 3 MB: attach a smaller file.",
         "diplome": "Add at least one diploma or training certificate."
-      }
+      },
+      "voir": "View",
+      "voirAria": "View {{nom}}"
     },
     "verification": {
       "titre": "Check and submit my file",
