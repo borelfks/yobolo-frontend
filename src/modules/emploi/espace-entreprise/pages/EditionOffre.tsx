@@ -26,6 +26,7 @@ import type { FinancementApprentissage, Lieu, ModeTravail, Offre, TypeContrat, T
 import { jourISO } from '@/shared/utils/dates'
 import { aUneDuree, CONTRATS, ICONE_CONTRAT, TYPES_EMPLOI, FINANCEMENTS, MODES_TRAVAIL } from '@/shared/utils/emploi'
 import { villeDuLieu } from '@/shared/utils/geographie'
+import { useMotsClesFilieres } from '@/shared/hooks/useMotsClesFilieres'
 import { ROUTES } from '@/shared/utils/routes'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
@@ -114,6 +115,8 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
   const domaines = [...actifs, ...anciens]
   // Les filières de la nomenclature de l'admin, actives et dans son ordre (et celles de l'offre désactivées depuis).
   const nomenclature = useCollection('nomenclatureFormations')
+  // Une filière se trouve aussi par ses spécialités, ses options et son domaine.
+  const motsCles = useMotsClesFilieres()
   const filieres = [...actifsDansLOrdre(nomenclature), ...nomenclature.filter((e) => modele?.filieres?.includes(e.id) && !estActif(e))].filter((e) => e.niveau === 'filiere')
   const { register, handleSubmit, watch, setValue, formState } = useForm({
     resolver: zodResolver(schema),
@@ -249,7 +252,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
           </Champ>
           {/* Les filières de formation qui mènent au poste (le filtre « Filières » des offres) ; facultatives. */}
           <Champ id="o-filieres" label={t('filieres')} facultatif aide={t('filieresAide')} className="lg:max-w-[50%]">
-            <ListeMultiple id="o-filieres" valeurs={watch('filieres')} onChange={(v) => setValue('filieres', v)} placeholder={t('choisirFilieres')} options={filieres.map((f) => ({ value: f.id, label: f.nom }))} />
+            <ListeMultiple id="o-filieres" valeurs={watch('filieres')} onChange={(v) => setValue('filieres', v)} placeholder={t('choisirFilieres')} recherche={tc('formulaire.rechercherFiliere')} options={filieres.map((f) => ({ value: f.id, label: f.nom, motsCles: motsCles(f.id) }))} />
           </Champ>
           {/* Un emploi : son contrat (« Type de contrat / d’emploi », CDI par défaut) ; un CDD a sa durée. */}
           {contrat === 'Emploi' && (

@@ -395,7 +395,13 @@
       "rester": "Stay on the page",
       "quitter": "Leave without saving"
     },
-    "rechercherDomaine": "Find a field"
+    "rechercherDomaine": "Find a field",
+    "rechercherFiliere": "Field of study, speciality or option",
+    "motsCles": {
+      "specialite": "Speciality: {{nom}}",
+      "option": "Option: {{nom}}",
+      "domaine": "Sector: {{nom}}"
+    }
   },
   "carte": {
     "titre": "Map: {{lieu}}",

@@ -6,10 +6,11 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Input } from '@/shared/shadcn/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover'
 import { cn } from '@/shared/utils/cn'
+import { filtreStrict, motCleTrouve, valeurCherchee, type MotCle } from '@/shared/utils/recherche'
 import { num } from '@/shared/utils/format'
 
 /** Une option d'un filtre : sa valeur (dans l'adresse), son libellé, s'il est connu le nombre d'écoles, et son icône (une filière). */
-export type OptionFiltre = { valeur: string; libelle: string; nombre?: number; icone?: LucideIcon; pastille?: string }
+export type OptionFiltre = { valeur: string; libelle: string; nombre?: number; icone?: LucideIcon; pastille?: string; /** D'autres mots qui trouvent l'option dans la recherche (les spécialités et options d'une filière). */ motsCles?: MotCle[] }
 /** Un groupe d'options (« Régions », « Villes »…) ; sans titre pour une liste simple. */
 export type GroupeFiltre = { titre?: string; options: OptionFiltre[] }
 
@@ -51,6 +52,7 @@ export function ChampFiltre({
 }) {
   const { t } = useTranslation('schools')
   const [ouvert, setOuvert] = useState(false)
+  const [texte, setTexte] = useState('')
   const trouvee = groupes.flatMap((g) => g.options).find((o) => o.valeur === valeur)
   const choisie = resume ? { valeur, libelle: resume } : trouvee
   const choisir = (v: string) => {
@@ -72,8 +74,9 @@ export function ChampFiltre({
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-64 p-0">
-        <Command>
-          {recherche && <CommandInput placeholder={recherche} />}
+        {/* Une recherche stricte (sans accents), qui trouve aussi une option par ses mots-clés. */}
+        <Command filter={filtreStrict}>
+          {recherche && <CommandInput placeholder={recherche} value={texte} onValueChange={setTexte} />}
           <CommandList>
             <CommandEmpty>{t('ui.filtre.aucun')}</CommandEmpty>
             <CommandItem value={tous} onSelect={() => choisir('')} className={cn('justify-between', !choisie && 'font-bold')}>
@@ -85,14 +88,17 @@ export function ChampFiltre({
                 g.options.length > 0 && (
                   <CommandGroup key={g.titre ?? i} heading={g.titre}>
                     {g.options.map((o) => (
-                      <CommandItem key={o.valeur} value={`${o.libelle} ${o.valeur}`} onSelect={() => choisir(o.valeur)} className={cn('justify-between gap-2', o.valeur === valeur && 'font-bold')}>
+                      <CommandItem key={o.valeur} value={valeurCherchee(o.libelle, o.valeur, o.motsCles)} onSelect={() => choisir(o.valeur)} className={cn('justify-between gap-2', o.valeur === valeur && 'font-bold')}>
                         <span className="flex min-w-0 items-center gap-2">
                           {o.icone && (
                             <span className={cn('grid size-7 shrink-0 place-items-center rounded-md', o.pastille)}>
                               <o.icone className="size-4" aria-hidden />
                             </span>
                           )}
-                          <span className="truncate">{o.libelle}</span>
+                          <span className="flex min-w-0 flex-col">
+                            <span className="truncate">{o.libelle}</span>
+                            {motCleTrouve(o.libelle, o.motsCles, texte) && <span className="truncate text-xs font-normal text-muted-foreground">{motCleTrouve(o.libelle, o.motsCles, texte)}</span>}
+                          </span>
                         </span>
                         <span className="flex items-center gap-2">
                           {o.nombre !== undefined && <span className="text-meta font-normal text-muted-foreground">{num(o.nombre)}</span>}

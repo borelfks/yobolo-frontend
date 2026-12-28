@@ -17,7 +17,7 @@
 | Liste | Table | Tenue par | Sert à |
 |---|---|---|---|
 | Domaines d'activité | `domainesExpertise` | admin (Référentiels) | experts, entreprises, offres, profils professionnels ; **une seule liste** (plus de « secteurs d'activité ») |
-| Nomenclature des formations | `nomenclatureFormations` | admin (Référentiels › Formations) | nom des formations (secteur › domaine › filière › spécialité › option), filières de la fiche ; **filières d'une offre d'emploi** (2026-12-24) ; **le domaine de chaque formation** (celui de sa filière : une seule liste de domaines de formation, 2026-12-21) ; **icône et couleur** d'un domaine ou d'une filière (`icone`, `couleur`), montrées sur le site |
+| Nomenclature des formations | `nomenclatureFormations` | admin (Référentiels › Formations) | nom des formations (secteur › domaine › filière › spécialité › option), filières de la fiche ; **choisir une filière** (profil professionnel, « Publier une offre », filtre « Filières » des offres) : une liste avec recherche où l'on peut taper une spécialité, une option ou le domaine ; elle propose la filière qui les contient, et c'est la filière qui est enregistrée (`useMotsClesFilieres`, 2026-12-28) ; **filières d'une offre d'emploi** (2026-12-24) ; **le domaine de chaque formation** (celui de sa filière : une seule liste de domaines de formation, 2026-12-21) ; **icône et couleur** d'un domaine ou d'une filière (`icone`, `couleur`), montrées sur le site |
 | Diplômes | `diplomes` | admin | formations des écoles ; **icône et couleur** (`icone`, `couleur`), sur la page « Diplômes » des écoles |
 | Permis | `permis` | admin | auto-écoles |
 | Langues de l'Emploi | `languesEmploi` | admin (Référentiels › Emploi) | offres, profils professionnels, langues de travail d'un consultant |

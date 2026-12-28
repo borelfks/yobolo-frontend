@@ -19,6 +19,7 @@ import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import type { TypeContrat } from '@/shared/types'
 import { useIconeFormation } from '@/shared/hooks/useIconeFormation'
+import { useMotsClesFilieres } from '@/shared/hooks/useMotsClesFilieres'
 import { CONTRATS } from '@/shared/utils/emploi'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
@@ -45,6 +46,8 @@ function ListeOffres() {
   const { t } = useTranslation('candidat', { keyPrefix: 'liste' })
   const offres = useOffresResumees()
   const iconeFiliere = useIconeFormation()
+  // Une filière se trouve aussi par ses spécialités, ses options et son domaine (2026-12-28).
+  const motsCles = useMotsClesFilieres()
   const [params, setParams] = useParametresRecherche()
   const choix = Object.fromEntries(FILTRES_OFFRES.map((f) => [f, params.get(f) ?? ''])) as ChoixOffres
   const contratParam = params.get('contrat')
@@ -92,7 +95,7 @@ function ListeOffres() {
     const parNombre = (f: FiltreOffre) => options(f).toSorted((a, b) => b.nombre - a.nombre || a.valeur.localeCompare(b.valeur))
     return [
       { cle: 'lieu', icone: MapPin, libelle: t('filtres.lieu'), tous: t('tous.lieu'), aide: t('aide.lieu'), valeur: c.lieu, groupes: lieux, recherche: t('chercher.lieu'), resume: cheminLieu(c.lieu) },
-      { cle: 'filiere', icone: Layers, libelle: t('filtres.filiere'), tous: t('tous.filiere'), valeur: c.filiere, groupes: [{ options: parNombre('filiere').map((o) => ({ ...o, libelle: o.valeur, ...iconeFiliere(o.valeur) })) }], recherche: t('chercher.filiere') },
+      { cle: 'filiere', icone: Layers, libelle: t('filtres.filiere'), tous: t('tous.filiere'), valeur: c.filiere, groupes: [{ options: parNombre('filiere').map((o) => ({ ...o, libelle: o.valeur, motsCles: motsCles(o.valeur), ...iconeFiliere(o.valeur) })) }], recherche: t('chercher.filiere') },
       { cle: 'domaine', icone: LayoutGrid, libelle: t('filtres.domaine'), tous: t('tous.domaine'), valeur: c.domaine, groupes: [{ options: parNombre('domaine').map((o) => ({ ...o, libelle: o.valeur })) }], recherche: t('chercher.domaine') },
       { cle: 'metier', icone: BriefcaseBusiness, libelle: t('filtres.metier'), tous: t('tous.metier'), valeur: c.metier, groupes: [{ options: parNombre('metier').map((o) => ({ ...o, libelle: o.valeur })) }], recherche: t('chercher.metier') },
     ]

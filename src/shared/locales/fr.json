@@ -395,7 +395,13 @@
       "rester": "Rester sur la page",
       "quitter": "Quitter sans enregistrer"
     },
-    "rechercherDomaine": "Rechercher un domaine"
+    "rechercherDomaine": "Rechercher un domaine",
+    "rechercherFiliere": "Filière, spécialité ou option",
+    "motsCles": {
+      "specialite": "Spécialité : {{nom}}",
+      "option": "Option : {{nom}}",
+      "domaine": "Domaine : {{nom}}"
+    }
   },
   "carte": {
     "titre": "Carte : {{lieu}}",

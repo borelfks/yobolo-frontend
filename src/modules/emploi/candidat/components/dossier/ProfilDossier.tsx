@@ -9,6 +9,7 @@ import { ArrowRight, BriefcaseBusiness, CircleCheck, UserRound } from 'lucide-re
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
+import { useMotsClesFilieres } from '@/shared/hooks/useMotsClesFilieres'
 import { PhotoDuCompte } from '@/modules/compte/mon-espace/components/PhotoDuCompte'
 import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
@@ -49,6 +50,8 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
   const actifs = useDomainesActivite()
   const domaines = [...actifs, ...tousDomaines.filter((d) => profil?.domaines.includes(d.id) && !actifs.some((a) => a.id === d.id))]
   const nomenclature = useNomenclature()
+  // La filière se trouve aussi par ses spécialités, ses options et son domaine ; c'est elle qui est choisie.
+  const motsCles = useMotsClesFilieres()
   const filieres = [...actifsDansLOrdre(nomenclature), ...nomenclature.filter((e) => profil?.filieres?.includes(e.id) && !actifsDansLOrdre(nomenclature).includes(e))].filter((e) => e.niveau === 'filiere')
   const pays = [...new Set(regions.map((r) => r.pays).filter((p): p is string => !!p))]
   const paysDuCompte = regions.find((r) => r.id === compte.region || r.nom === compte.region)?.pays
@@ -247,7 +250,7 @@ export function ProfilDossier({ compte, profil }: { compte: Compte; profil?: Pro
             <ListeEtiquettes id="dossier-metier" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('profil.metierPlaceholder')} invalide={!!e.metiers} />
           </Champ>
           <Champ id="dossier-filiere" label={t('profil.filiere')} requis erreur={e.filiere?.message}>
-            <ListeDeroulante id="dossier-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('profil.filierePlaceholder')} invalide={!!e.filiere} options={filieres.map((f) => ({ value: f.id, label: f.nom }))} />
+            <ListeDeroulante id="dossier-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('profil.filierePlaceholder')} invalide={!!e.filiere} recherche={tc('formulaire.rechercherFiliere')} options={filieres.map((f) => ({ value: f.id, label: f.nom, motsCles: motsCles(f.id) }))} />
           </Champ>
           <Champ id="dossier-domaine" label={t('profil.domaine')} requis erreur={e.domaine?.message}>
             <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="dossier-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('profil.domainePlaceholder')} invalide={!!e.domaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />

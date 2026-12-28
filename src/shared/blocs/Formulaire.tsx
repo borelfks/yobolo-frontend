@@ -11,6 +11,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/shadcn/popover'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/shadcn/select'
 import { cn } from '@/shared/utils/cn'
+import { filtreStrict, motCleTrouve, valeurCherchee, type MotCle } from '@/shared/utils/recherche'
 import { INDICATIF } from '@/shared/utils/telephone'
 import { forceDuMotDePasse, NIVEAUX_FORCE } from '@/shared/utils/motDePasse'
 import { useColleEnBas } from '@/shared/hooks/useColleEnBas'
@@ -258,8 +259,8 @@ export function ListeDeroulante({
   id?: string
   valeur: string
   onChange: (valeur: string) => void
-  /** `icone` : une icône devant le libellé (icône d'un point clé) ; `groupe` : son titre de groupe, avec `recherche`. */
-  options: { value: string; label: string; icone?: LucideIcon; groupe?: string }[]
+  /** `icone` : une icône devant le libellé (icône d'un point clé) ; avec `recherche` : `groupe`, son titre de groupe, et `motsCles`, d'autres mots qui la trouvent (les spécialités d'une filière). */
+  options: { value: string; label: string; icone?: LucideIcon; groupe?: string; motsCles?: MotCle[] }[]
   placeholder?: string
   grand?: boolean
   invalide?: boolean
@@ -286,8 +287,16 @@ export function ListeDeroulante({
   )
 }
 
-/** Un texte sans accents ni majuscules, pour chercher « ngaoundere » dans « Ngaoundéré ». */
-const simplifier = (texte: string) => texte.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim()
+/** Le nom d'une option trouvée et, dessous en petit, le mot-clé qui l'a fait trouver (« Spécialité : Banque et Finance »). */
+function NomTrouve({ libelle, motsCles, texte }: { libelle: string; motsCles?: MotCle[]; texte: string }) {
+  const trouve = motCleTrouve(libelle, motsCles, texte)
+  return (
+    <span className="flex min-w-0 flex-col">
+      <span className="truncate">{libelle}</span>
+      {trouve && <span className="truncate text-xs font-normal text-muted-foreground">{trouve}</span>}
+    </span>
+  )
+}
 
 /** La `ListeDeroulante` d'une longue liste : le même champ, qui ouvre une recherche et les options rangées par groupe. */
 function ListeAvecRecherche({
@@ -305,7 +314,7 @@ function ListeAvecRecherche({
   id?: string
   valeur: string
   onChange: (valeur: string) => void
-  options: { value: string; label: string; groupe?: string }[]
+  options: { value: string; label: string; groupe?: string; motsCles?: MotCle[] }[]
   placeholder?: string
   grand: boolean
   invalide?: boolean
@@ -315,6 +324,7 @@ function ListeAvecRecherche({
 }) {
   const { t } = useTranslation()
   const [ouverte, setOuverte] = useState(false)
+  const [texte, setTexte] = useState('')
   const choisie = options.find((o) => o.value === valeur)
   const groupes = [...new Set(options.map((o) => o.groupe ?? ''))]
   return (
@@ -339,8 +349,8 @@ function ListeAvecRecherche({
       </PopoverTrigger>
       <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-64 p-0">
         {/* Une recherche stricte : l'option contient le texte tapé, sans tenir compte des accents ni des majuscules. */}
-        <Command filter={(valeur, texte) => (simplifier(valeur).includes(simplifier(texte)) ? 1 : 0)}>
-          <CommandInput placeholder={recherche} />
+        <Command filter={filtreStrict}>
+          <CommandInput placeholder={recherche} value={texte} onValueChange={setTexte} />
           <CommandList className="max-h-72">
             <CommandEmpty>{t('tableau.aucun')}</CommandEmpty>
             {groupes.map((g) => (
@@ -350,14 +360,14 @@ function ListeAvecRecherche({
                   .map((o) => (
                     <CommandItem
                       key={o.value}
-                      value={`${o.label} ${o.groupe ?? ''} ${o.value}`}
+                      value={valeurCherchee(`${o.label} ${o.groupe ?? ''}`, o.value, o.motsCles)}
                       onSelect={() => {
                         onChange(o.value)
                         setOuverte(false)
                       }}
                       className={cn('justify-between gap-2', o.value === valeur && 'font-bold')}
                     >
-                      <span className="truncate">{o.label}</span>
+                      <NomTrouve libelle={o.label} motsCles={o.motsCles} texte={texte} />
                       {o.value === valeur && <Check className="size-4 text-primary" aria-hidden />}
                     </CommandItem>
                   ))}
@@ -390,7 +400,8 @@ export function ListeMultiple({
   id?: string
   valeurs: string[]
   onChange: (valeurs: string[]) => void
-  options: { value: string; label: string }[]
+  /** `motsCles`, avec `recherche` : d'autres mots qui trouvent l'option (les spécialités d'une filière). */
+  options: { value: string; label: string; motsCles?: MotCle[] }[]
   placeholder: string
   invalide?: boolean
   /** 48 px, comme les champs des écrans de connexion et d'inscription. */
@@ -398,10 +409,11 @@ export function ListeMultiple({
   /** Le nom du champ quand il n'a pas d'étiquette (filtre d'une liste). */
   ariaLabel?: string
   className?: string
-  /** Une longue liste (les domaines) : un champ de recherche en tête (son texte d'aide). */
+  /** Une longue liste (domaines, filières) : un champ de recherche en tête (son texte d'aide). */
   recherche?: string
 }) {
   const { t } = useTranslation()
+  const [texte, setTexte] = useState('')
   const choisies = options.filter((o) => valeurs.includes(o.value))
   const basculer = (valeur: string) => onChange(valeurs.includes(valeur) ? valeurs.filter((v) => v !== valeur) : [...valeurs, valeur])
   return (
@@ -426,15 +438,15 @@ export function ListeMultiple({
       </PopoverTrigger>
       {recherche ? (
         <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-64 p-0">
-          <Command filter={(valeur, texte) => (simplifier(valeur).includes(simplifier(texte)) ? 1 : 0)}>
-            <CommandInput placeholder={recherche} />
+          <Command filter={filtreStrict}>
+            <CommandInput placeholder={recherche} value={texte} onValueChange={setTexte} />
             <CommandList className="max-h-72">
               <CommandEmpty>{t('tableau.aucun')}</CommandEmpty>
               <CommandGroup>
                 {options.map((o) => (
-                  <CommandItem key={o.value} value={`${o.label} ${o.value}`} onSelect={() => basculer(o.value)} className="min-h-10 gap-2.5">
+                  <CommandItem key={o.value} value={valeurCherchee(o.label, o.value, o.motsCles)} onSelect={() => basculer(o.value)} className="min-h-10 gap-2.5">
                     <Checkbox checked={valeurs.includes(o.value)} tabIndex={-1} aria-hidden className="pointer-events-none" />
-                    {o.label}
+                    <NomTrouve libelle={o.label} motsCles={o.motsCles} texte={texte} />
                   </CommandItem>
                 ))}
               </CommandGroup>
