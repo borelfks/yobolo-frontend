@@ -40,7 +40,7 @@
     "Autre": "Autre"
   },
   "notifications": {
-    "aria_one": "Notifications ({{count}} non lues)",
+    "aria_one": "Notifications ({{count}} non lue)",
     "aria_other": "Notifications ({{count}} non lues)"
   },
   "authLayout": {
