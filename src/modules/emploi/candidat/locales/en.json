@@ -451,8 +451,8 @@
     "verification": {
       "titre": "Check and submit my file",
       "texte": "Review your information and documents before sending your file to YIBOLO.",
-      "infosOk": "Essential information completed",
-      "infosKo": "Essential information to complete",
+      "infosOk": "Information completed",
+      "infosKo": "To complete",
       "documentOk": "Required document added",
       "documentKo": "Required document missing",
       "profil": "Candidate profile",

@@ -451,8 +451,8 @@
     "verification": {
       "titre": "Vérifier et soumettre mon dossier",
       "texte": "Relisez les informations et les pièces avant de transmettre votre dossier à YIBOLO.",
-      "infosOk": "Informations essentielles renseignées",
-      "infosKo": "Informations essentielles à compléter",
+      "infosOk": "Informations renseignées",
+      "infosKo": "À compléter",
       "documentOk": "Document obligatoire ajouté",
       "documentKo": "Document obligatoire manquant",
       "profil": "Profil candidat",

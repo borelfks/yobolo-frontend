@@ -15,13 +15,22 @@ import type { Compte, ProfilPro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** Une carte du récapitulatif : son titre avec son icône, et « Modifier » qui ramène à l'étape. */
-function CarteRecap({ icone, titre, vers, children }: { icone: LucideIcon; titre: string; vers: string; children: ReactNode }) {
+/**
+ * Une carte du récapitulatif : son titre avec son icône, son état en badge
+ * (prêt en vert, à compléter en rouge), et « Modifier » qui ramène à l'étape.
+ */
+function CarteRecap({ icone, titre, vers, etat, children }: { icone: LucideIcon; titre: string; vers: string; etat: { pret: boolean; texte: string }; children: ReactNode }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'dossier' })
   return (
     <Carte className="gap-2">
-      <div className="flex items-center justify-between gap-3">
-        <TitreCarte icone={icone}>{titre}</TitreCarte>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5">
+          <TitreCarte icone={icone}>{titre}</TitreCarte>
+          <Badge variant={etat.pret ? 'green' : 'red'} className="gap-1">
+            {etat.pret ? <CircleCheck className="size-3.5" aria-hidden /> : <CircleAlert className="size-3.5" aria-hidden />}
+            {etat.texte}
+          </Badge>
+        </span>
         <Lien to={vers} className="inline-flex items-center gap-1.5 text-sm font-bold text-primary underline" aria-label={t('verification.modifierAria', { titre })}>
           <Pencil className="size-4" aria-hidden />
           {t('verification.modifier')}
@@ -44,8 +53,8 @@ function Ligne({ cle, children }: { cle: string; children: ReactNode }) {
 
 /**
  * « Vérifier et soumettre mon dossier », étape 3 (image du client,
- * 2026-12-28) : ce qui est prêt, le profil et les justificatifs à relire
- * (« Modifier » ramène à leur étape), la confirmation d'exactitude, puis
+ * 2026-12-28) : le profil et les justificatifs à relire, chacun avec son état
+ * en badge (« Modifier » ramène à leur étape), la confirmation d'exactitude, puis
  * « Soumettre mon dossier à vérification » : le profil part à YIBOLO
  * (« En attente »), avec sa référence, et la page de suivi s'ouvre.
  */
@@ -83,24 +92,15 @@ export function VerificationDossier({ compte, profil }: { compte: Compte; profil
 
   return (
     <div className="flex flex-col gap-2 lg:gap-4">
-      <EnTeteDossier etape={2} titre={t('verification.titre')} texte={t('verification.texte')}>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <Encadre ton={complet ? 'succes' : 'erreur'} icone={complet ? CircleCheck : CircleAlert}>
-            <b>{complet ? t('verification.infosOk') : t('verification.infosKo')}</b>
-          </Encadre>
-          <Encadre ton={joint ? 'succes' : 'erreur'} icone={joint ? CircleCheck : CircleAlert}>
-            <b>{joint ? t('verification.documentOk') : t('verification.documentKo')}</b>
-          </Encadre>
-        </div>
-      </EnTeteDossier>
-      <CarteRecap icone={UserRound} titre={t('verification.profil')} vers={ROUTES.profilPro()}>
+      <EnTeteDossier etape={2} titre={t('verification.titre')} texte={t('verification.texte')} />
+      <CarteRecap icone={UserRound} titre={t('verification.profil')} vers={ROUTES.profilPro()} etat={{ pret: complet, texte: complet ? t('verification.infosOk') : t('verification.infosKo') }}>
         <Ligne cle={t('verification.nom')}>{compte.name}</Ligne>
         <Ligne cle={t('verification.localisation')}>{[profil.ville, profil.pays].filter(Boolean).join(', ')}</Ligne>
         <Ligne cle={t('verification.metier')}>{profil.metiers.join(', ')}</Ligne>
         <Ligne cle={t('verification.filiere')}>{(profil.filieres ?? []).map((id) => nomenclature.find((e) => e.id === id)?.nom ?? id).join(', ')}</Ligne>
         <Ligne cle={t('verification.domaine')}>{profil.domaines.map((id) => domaines.find((d) => d.id === id)?.nom ?? id).join(', ')}</Ligne>
       </CarteRecap>
-      <CarteRecap icone={FileText} titre={t('verification.justificatifs')} vers={ROUTES.profilPro('justificatifs')}>
+      <CarteRecap icone={FileText} titre={t('verification.justificatifs')} vers={ROUTES.profilPro('justificatifs')} etat={{ pret: joint, texte: joint ? t('verification.documentOk') : t('verification.documentKo') }}>
         {CATEGORIES_JUSTIFICATIF.map((c) => {
           const pieces = piecesDe(profil, c)
           return (
