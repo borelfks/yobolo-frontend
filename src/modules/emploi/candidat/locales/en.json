@@ -990,15 +990,8 @@
       "candidatures": "Applications",
       "partage": "Share my file only with the company I apply to",
       "partageTexte": "Your information will only be sent to the company your application concerns.",
-      "controle": "Quick control",
-      "masquer": "Hide my profile temporarily",
-      "reactiver": "Reactivate my profile",
-      "reactivable": "You can make your profile visible again at any time.",
-      "masqueDepuis": "Your profile is hidden: companies cannot see it.",
       "pieces": "Your supporting documents stay private and are only used for checking.",
-      "annuler": "Cancel",
-      "enregistrer": "Save my preferences",
-      "enregistre": "Preferences saved"
+      "enregistre": "Preference saved"
     },
     "boutonModifier": "Edit",
     "libelleFormation": "Education",

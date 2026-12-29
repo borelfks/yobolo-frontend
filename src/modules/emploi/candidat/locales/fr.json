@@ -990,15 +990,8 @@
       "candidatures": "Candidatures",
       "partage": "Partager mon dossier uniquement avec l’entreprise auprès de laquelle je postule",
       "partageTexte": "Vos informations seront transmises uniquement à l’entreprise concernée par votre candidature.",
-      "controle": "Contrôle rapide",
-      "masquer": "Masquer mon profil temporairement",
-      "reactiver": "Réactiver mon profil",
-      "reactivable": "Vous pouvez réactiver la visibilité de votre profil à tout moment.",
-      "masqueDepuis": "Votre profil est masqué : les entreprises ne le voient pas.",
       "pieces": "Vos pièces justificatives restent privées et sont utilisées uniquement pour la vérification.",
-      "annuler": "Annuler",
-      "enregistrer": "Enregistrer mes préférences",
-      "enregistre": "Préférences enregistrées"
+      "enregistre": "Préférence enregistrée"
     },
     "boutonModifier": "Modifier",
     "libelleFormation": "Formation",
