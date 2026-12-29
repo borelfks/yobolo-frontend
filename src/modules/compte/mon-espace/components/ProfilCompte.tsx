@@ -18,7 +18,9 @@ import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { Lieu } from '@/shared/types'
-import { villeDuLieu } from '@/shared/utils/geographie'
+import { lieuEnTexte, villeDuLieu } from '@/shared/utils/geographie'
+import { formaterDate } from '@/shared/utils/dates'
+import { BoutonModifier, ListeLecture } from '@/shared/blocs/Lecture'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
 import { CIVILITES, NATIONALITES } from '@/shared/utils/personne'
 import { champCivilite, type CiviliteSaisie } from '@/shared/utils/civilite'
@@ -41,18 +43,20 @@ type Valeurs = {
 /**
  * « Mon profil » (canevas) : la photo, la civilité, le prénom, le nom, la
  * nationalité, la date de naissance, le téléphone (WhatsApp), l'e-mail et la
- * résidence, enregistrés dans `comptes`. Un nouveau numéro est d'abord
- * confirmé par un code ; « Profil mis à jour » s'affiche après l'enregistrement.
+ * résidence, enregistrés dans `comptes`. Lu par défaut ; « Modifier » ouvre les
+ * champs, « Annuler » ou « Enregistrer » y ramène (2026-12-28). Un nouveau numéro
+ * est d'abord confirmé par un code ; « Profil mis à jour » après l'enregistrement.
  */
 export function ProfilCompte() {
   const { t } = useTranslation('espace')
   const { t: tc } = useTranslation('common')
   const { account } = useSession()
   const comptes = useComptes()
-  const { arrondissements } = useDecoupage()
+  const { arrondissements, departements } = useDecoupage()
   // Les modifications en attente du code envoyé au nouveau numéro.
   const [aConfirmer, setAConfirmer] = useState<Valeurs | null>(null)
-  const [enregistre, setEnregistre] = useState(false)
+  // Lecture par défaut ; « Modifier » ouvre les champs (demande du 2026-12-28).
+  const [edition, setEdition] = useState(false)
 
   const schema = useMemo(
     () =>
@@ -89,7 +93,7 @@ export function ProfilCompte() {
     arrondissement: account?.arrondissement ?? '',
     quartier: account?.quartier ?? '',
   }
-  const { register, handleSubmit, formState, setError, watch, setValue } = useForm({ resolver: zodResolver(schema), defaultValues: depart })
+  const { register, handleSubmit, formState, setError, watch, setValue, reset } = useForm({ resolver: zodResolver(schema), defaultValues: depart })
   if (!account) return null
   const modifie = aChange(watch(), depart)
 
@@ -119,14 +123,15 @@ export function ProfilCompte() {
         ville: villeDuLieu(v, arrondissements),
         quartier: v.quartier.trim(),
       })
-      setEnregistre(true)
+      reset(v)
+      setEdition(false)
+      toast.success(t('profil.enregistre'))
     } catch {
       toast.error(t('profil.erreurs.enregistrement'))
     }
   }
 
   const enregistrer = handleSubmit(async (v) => {
-    setEnregistre(false)
     const autres = comptes.filter((c) => c.id !== account.id)
     const identifiant = v.email.trim() || formaterNumero(v.telephone)
     if (autres.some((c) => normaliserIdentifiant(c.identifiant) === normaliserIdentifiant(identifiant))) return setError('email', { message: t('profil.erreurs.emailPris') })
@@ -137,6 +142,25 @@ export function ProfilCompte() {
   })
 
   const e = formState.errors
+  if (!edition)
+    return (
+      <CarteCompte>
+        <EnTeteCompte titre={t('profil.titre')} texte={t('profil.texte')} action={<BoutonModifier onClick={() => setEdition(true)} />} />
+        <PhotoDuCompte compte={account} size={88} variante="profil" />
+        <ListeLecture
+          elements={[
+            { cle: 'civilite', libelle: t('profil.civilite'), valeur: depart.civilite && tc(`personne.civilites.${depart.civilite}`) },
+            { cle: 'prenom', libelle: t('profil.prenom'), valeur: depart.prenom },
+            { cle: 'nom', libelle: t('profil.nom'), valeur: depart.nom },
+            { cle: 'nationalite', libelle: t('profil.nationalite'), valeur: depart.nationalite && tc(`personne.nationalites.${depart.nationalite as (typeof NATIONALITES)[number]}`) },
+            { cle: 'naissance', libelle: t('profil.naissance'), valeur: depart.naissance && formaterDate(depart.naissance, 'longue') },
+            { cle: 'telephone', libelle: t('profil.telephone'), valeur: [account.telephone, depart.whatsapp && t('profil.aussiWhatsapp')].filter(Boolean).join(' · ') },
+            { cle: 'email', libelle: t('profil.email'), valeur: depart.email },
+            { cle: 'residence', libelle: t('profil.residence'), valeur: lieuEnTexte(depart, departements, arrondissements), large: true },
+          ]}
+        />
+      </CarteCompte>
+    )
   return (
     <CarteCompte>
       <EnTeteCompte titre={t('profil.titre')} texte={t('profil.texte')} />
@@ -186,17 +210,10 @@ export function ProfilCompte() {
           onChange={changerLieu}
           erreurs={{ region: e.region?.message, departement: e.departement?.message, arrondissement: e.arrondissement?.message, quartier: e.quartier?.message }}
         />
-        <PiedFormulaire
-          modifie={modifie}
-          debut={
-            enregistre &&
-            !modifie && (
-              <span role="status" className="text-sm font-bold text-success">
-                {t('profil.enregistre')}
-              </span>
-            )
-          }
-        >
+        <PiedFormulaire modifie={modifie}>
+          <Button type="button" variant="outline" onClick={() => (reset(depart), setEdition(false))}>
+            {tc('lecture.annuler')}
+          </Button>
           <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
             {t('profil.enregistrer')}
           </Button>

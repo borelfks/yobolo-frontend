@@ -85,6 +85,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     nom: compte.nom ?? reste.join(' '),
     naissance: compte.naissance ?? '',
     telephone: chiffresDuNumero(compte.telephone),
+    whatsapp: compte.whatsapp ?? false,
     email: compte.identifiant.includes('@') ? compte.identifiant : '',
     pays: profil?.pays ?? paysDuCompte ?? (listePays.length === 1 ? listePays[0] : ''),
     // La région de la ville du profil (le profil ne garde que le pays et la ville).
@@ -114,6 +115,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         nom: z.string().trim().min(1, t('erreurs.nom')),
         naissance: z.string(),
         telephone: z.string().refine(numeroValide, t('erreurs.telephone')),
+        whatsapp: z.boolean(),
         email: z.string().trim().min(1, t('erreurs.emailRequis')).refine((v) => z.email().safeParse(v).success, t('erreurs.email')),
         pays: z.string().min(1, t('erreurs.pays')),
         region: z.string().min(1, t('erreurs.region')),
@@ -158,6 +160,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       nom,
       name: `${prenom} ${nom}`,
       naissance: v.naissance || undefined,
+      whatsapp: v.whatsapp,
       ...(z.email().safeParse(v.email.trim()).success ? { identifiant: v.email.trim() } : {}),
       // Un nouveau numéro n'est enregistré qu'une fois confirmé par son code.
       ...(telephoneVerifie ? { telephone: formaterNumero(v.telephone), telephoneVerifie: true } : {}),
@@ -260,6 +263,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
             <div className="grid gap-3.5 sm:grid-cols-2">
               <Champ id="mp-telephone" label={t('telephone')} requis aide={t('telephoneAide')} erreur={e.telephone?.message}>
             <ChampTelephone id="mp-telephone" taille="md" autoComplete="tel" aria-invalid={!!e.telephone || undefined} {...register('telephone')} />
+            <CaseACocher label={tc('formulaire.whatsapp')} checked={watch('whatsapp')} onCheckedChange={(x) => setValue('whatsapp', x === true, { shouldDirty: true })} className="mt-1 text-meta" />
           </Champ>
               <Champ id="mp-email" label={t('email')} requis erreur={e.email?.message}>
             <Input id="mp-email" type="email" autoComplete="email" aria-invalid={!!e.email || undefined} {...register('email')} />

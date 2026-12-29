@@ -901,7 +901,8 @@
       "erreurs": {
         "nom": "Indiquez votre nom et votre prénom.",
         "telephone": "Indiquez un numéro à 9 chiffres, sans le 0 du début (ex. 690 12 34 56).",
-        "email": "Indiquez une adresse e-mail valide."
+        "email": "Indiquez une adresse e-mail valide.",
+        "telephonePris": "Ce numéro est déjà utilisé par un autre compte."
       },
       "securite": "Sécurité du compte",
       "motDePasse": "Modifier le mot de passe",

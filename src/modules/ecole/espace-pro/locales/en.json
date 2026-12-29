@@ -901,7 +901,8 @@
       "erreurs": {
         "nom": "Enter your full name.",
         "telephone": "Enter a 9-digit number without the leading 0 (e.g. 690 12 34 56).",
-        "email": "Enter a valid email address."
+        "email": "Enter a valid email address.",
+        "telephonePris": "This number is already used by another account."
       },
       "securite": "Account security",
       "motDePasse": "Change the password",

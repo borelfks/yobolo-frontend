@@ -3,7 +3,8 @@ import { useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useMonEcole, useSession } from '@/modules/compte/auth/hooks/useSession'
-import { numeroPropre, numeroValide } from '@/shared/utils/telephone'
+import { chiffresDuNumero, formaterNumero, numeroPropre, numeroValide } from '@/shared/utils/telephone'
+import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { ecoleUrl } from '@/modules/ecole/etablissements/schoolLinks'
 import { data } from '@/data'
 import { useParametres } from '@/data/hooks'
@@ -86,10 +87,17 @@ function ProfilEcole() {
     return e
   }
 
-  // Enregistrer : réglages `profil.*` et fiche publique (champs du type Etablissement), puis les accords de l'onglet Agrément.
+  // Un nouveau numéro principal : le code envoyé dessus le confirme avant l'enregistrement (2026-12-28).
+  const [aConfirmer, setAConfirmer] = useState<string | undefined>()
   const enregistrer = async () => {
     const e = verifier()
     if (Object.keys(e).length > 0) return void toast.error(t('erreurs.corriger'))
+    const nouveau = saisie.telephone
+    if (typeof nouveau === 'string' && chiffresDuNumero(nouveau) !== chiffresDuNumero(ecole.telephone)) return setAConfirmer(formaterNumero(nouveau))
+    await sauver()
+  }
+  // Enregistrer : réglages `profil.*` et fiche publique (champs du type Etablissement), puis les accords de l'onglet Agrément.
+  const sauver = async () => {
     setEnCours(true)
     try {
       if (accordsRef.current && !(await accordsRef.current.enregistrer())) return
@@ -156,6 +164,14 @@ function ProfilEcole() {
           </Button>
         </PiedFormulaire>
       )}
+      <ConfirmerNumero
+        telephone={aConfirmer}
+        onFermer={() => setAConfirmer(undefined)}
+        onVerifie={async () => {
+          await sauver()
+          setAConfirmer(undefined)
+        }}
+      />
       <ModaleSiteWeb compteId={account?.id} open={site.ouverte} onClose={site.fermer} />
     </div>
   )

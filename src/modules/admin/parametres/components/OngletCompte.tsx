@@ -8,7 +8,8 @@ import { z } from 'zod'
 import { majAdministrateur } from '@/modules/admin/equipe/equipeMembres'
 import { useEmailPris } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { Champ, ChampTelephone } from '@/shared/blocs/Formulaire'
-import { numeroValide, formaterNumero, numeroLocal } from '@/shared/utils/telephone'
+import { chiffresDuNumero, numeroValide, formaterNumero, numeroLocal } from '@/shared/utils/telephone'
+import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { CarteSection } from '@/shared/blocs/Cartes'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -59,12 +60,19 @@ export function OngletCompte({ moi }: { moi: Administrateur }) {
     setPhoto(await lireFichier(f))
   }
 
+  // Un nouveau numéro : le code envoyé dessus le confirme avant l'enregistrement (2026-12-28).
+  const [aConfirmer, setAConfirmer] = useState<Valeurs | null>(null)
   const enregistrer = handleSubmit(async (v) => {
     const email = normaliserIdentifiant(v.email)
     if (emailPris(email, moi.id)) {
       setError('email', { message: 'compte.erreurs.emailPris' })
       return
     }
+    if (chiffresDuNumero(v.telephone) !== chiffresDuNumero(moi.telephone)) return setAConfirmer(v)
+    await sauver(v)
+  })
+  const sauver = async (v: Valeurs) => {
+    const email = normaliserIdentifiant(v.email)
     setEnCours(true)
     try {
       await majAdministrateur(moi, { nom: v.nom.trim(), telephone: formaterNumero(v.telephone), email, photo })
@@ -76,7 +84,7 @@ export function OngletCompte({ moi }: { moi: Administrateur }) {
     } finally {
       setEnCours(false)
     }
-  })
+  }
 
   const annuler = () => {
     reset(depart)
@@ -118,6 +126,14 @@ export function OngletCompte({ moi }: { moi: Administrateur }) {
         </GrilleChamps>
       </CarteSection>
       <PiedParametres onAnnuler={annuler} enCours={enCours} modifie={photo !== moi.photo || aChange(watch(), depart)} />
+      <ConfirmerNumero
+        telephone={aConfirmer ? formaterNumero(aConfirmer.telephone) : undefined}
+        onFermer={() => setAConfirmer(null)}
+        onVerifie={async () => {
+          if (aConfirmer) await sauver(aConfirmer)
+          setAConfirmer(null)
+        }}
+      />
     </form>
   )
 }

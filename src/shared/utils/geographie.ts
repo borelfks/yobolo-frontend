@@ -49,3 +49,10 @@ export function lieuDe(x?: { region?: string; departement?: string; arrondisseme
 
 /** Le lieu est complet (région, département, arrondissement et quartier). */
 export const lieuComplet = (l: Lieu) => !!(l.region && l.departement && l.arrondissement && l.quartier.trim())
+
+/** Un lieu en clair, du plus précis au plus large : « Bastos, Yaoundé I, Mfoundi, Centre » (mode lecture d'un profil). */
+export function lieuEnTexte(lieu: Partial<Lieu>, departements: Departement[], arrondissements: Arrondissement[]) {
+  const arrondissement = arrondissements.find((a) => a.id === lieu.arrondissement)?.nom
+  const departement = departements.find((d) => d.id === lieu.departement)?.nom
+  return [lieu.quartier?.trim(), arrondissement, departement, lieu.region].filter(Boolean).join(', ')
+}

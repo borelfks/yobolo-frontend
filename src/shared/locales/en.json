@@ -402,7 +402,8 @@
       "option": "Option: {{nom}}",
       "domaine": "Sector: {{nom}}",
       "lie": "Related job or word: {{nom}}"
-    }
+    },
+    "whatsapp": "This number is also my WhatsApp number"
   },
   "carte": {
     "titre": "Map: {{lieu}}",
@@ -1091,5 +1092,10 @@
   "lecteurPdf": {
     "page": "Page {{n}} of {{total}} {{nom}}",
     "erreur": "This PDF cannot be shown: download it to open it."
+  },
+  "lecture": {
+    "nonRenseigne": "Not provided",
+    "modifier": "Edit",
+    "annuler": "Cancel"
   }
 }

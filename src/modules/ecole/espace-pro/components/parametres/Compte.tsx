@@ -2,9 +2,11 @@ import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { useOrganisation, useSession } from '@/modules/compte/auth/hooks/useSession'
-import { numeroPropre, numeroValide } from '@/shared/utils/telephone'
+import { chiffresDuNumero, formaterNumero, numeroPropre, numeroValide } from '@/shared/utils/telephone'
+import { useComptes } from '@/data/hooks'
+import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { data } from '@/data'
-import { Champ, ChampTelephone, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { CaseACocher, Champ, ChampTelephone, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
@@ -22,19 +24,24 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export function Compte() {
   const { t } = useTranslation('pro', { keyPrefix: 'parametres.compte' })
   const { t: tp } = useTranslation('pro')
+  const { t: tc } = useTranslation()
   const id = useId()
   const { account } = useSession()
   const organisation = useOrganisation()
   // Le nom d'un consultant est celui de sa pièce d'identité, vérifiée par YIBOLO : il ne se change pas ici.
   const consultant = organisation.genre === 'consultant'
-  const [saisie, setSaisie] = useState<{ nom?: string; telephone?: string; email?: string }>({})
+  const [saisie, setSaisie] = useState<{ nom?: string; telephone?: string; email?: string; whatsapp?: boolean }>({})
+  // Un nouveau numéro : le code envoyé dessus le confirme avant l'enregistrement (2026-12-28).
+  const [aConfirmer, setAConfirmer] = useState(false)
+  const comptes = useComptes()
   const [erreurs, setErreurs] = useState<{ nom?: string; telephone?: string; email?: string }>({})
   const [enCours, setEnCours] = useState(false)
   if (!account) return null
   const nom = saisie.nom ?? account.name
   const telephone = saisie.telephone ?? sansIndicatif(account.telephone)
   const email = saisie.email ?? account.identifiant
-  const modifie = aChange({ nom, telephone, email }, { nom: account.name, telephone: sansIndicatif(account.telephone), email: account.identifiant })
+  const whatsapp = saisie.whatsapp ?? account.whatsapp ?? false
+  const modifie = aChange({ nom, telephone, email, whatsapp }, { nom: account.name, telephone: sansIndicatif(account.telephone), email: account.identifiant, whatsapp: account.whatsapp ?? false })
 
   const changerPhoto = async (f: File) => {
     if (f.size > TAILLE_MAX_PHOTO) return void toast.error(t('photoTropLourde'))
@@ -45,9 +52,16 @@ export function Compte() {
     const e = { nom: nom.trim() ? undefined : t('erreurs.nom'), telephone: numeroValide(telephone) ? undefined : t('erreurs.telephone'), email: EMAIL.test(email.trim()) ? undefined : t('erreurs.email') }
     setErreurs(e)
     if (e.nom || e.telephone || e.email) return void toast.error(tp('profil.erreurs.corriger'))
+    if (chiffresDuNumero(telephone) !== chiffresDuNumero(account.telephone)) {
+      if (comptes.some((c) => c.id !== account.id && chiffresDuNumero(c.telephone) === chiffresDuNumero(telephone))) return void setErreurs({ telephone: t('erreurs.telephonePris') })
+      return void setAConfirmer(true)
+    }
+    await sauver()
+  }
+  const sauver = async (telephoneVerifie?: boolean) => {
     setEnCours(true)
     try {
-      await data.update('comptes', account.id, { name: nom.trim(), telephone: numeroPropre(telephone), identifiant: email.trim() })
+      await data.update('comptes', account.id, { name: nom.trim(), telephone: numeroPropre(telephone), identifiant: email.trim(), whatsapp, ...(telephoneVerifie ? { telephoneVerifie } : {}) })
       setSaisie({})
       toast.success(tp('commun.enregistre'))
     } finally {
@@ -80,6 +94,7 @@ export function Compte() {
           </Champ>
           <Champ id={`${id}-tel`} label={t('telephone')} erreur={erreurs.telephone}>
             <ChampTelephone taille="md" id={`${id}-tel`} value={telephone} onChange={(e) => setSaisie((s) => ({ ...s, telephone: e.target.value }))} aria-invalid={!!erreurs.telephone || undefined} />
+            <CaseACocher label={tc('formulaire.whatsapp')} checked={whatsapp} onCheckedChange={(v) => setSaisie((s) => ({ ...s, whatsapp: v === true }))} className="mt-1 text-meta" />
           </Champ>
           <Champ id={`${id}-email`} label={t('email')} erreur={erreurs.email}>
             <Input id={`${id}-email`} type="email" value={email} onChange={(e) => setSaisie((s) => ({ ...s, email: e.target.value }))} aria-invalid={!!erreurs.email || undefined} />
@@ -100,6 +115,14 @@ export function Compte() {
           </LigneReglage>
         </div>
       </CartePro>
+      <ConfirmerNumero
+        telephone={aConfirmer ? formaterNumero(telephone) : undefined}
+        onFermer={() => setAConfirmer(false)}
+        onVerifie={async () => {
+          await sauver(true)
+          setAConfirmer(false)
+        }}
+      />
       <PiedFormulaire modifie={modifie}>
         <Button variant="outline" disabled={!modifie} onClick={() => (setSaisie({}), setErreurs({}), toast(tp('commun.annule')))}>
           {tp('commun.annuler')}

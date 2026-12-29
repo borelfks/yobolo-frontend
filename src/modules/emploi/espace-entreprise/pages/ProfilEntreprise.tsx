@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useParams } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import { aChange } from '@/shared/utils/modifications'
@@ -9,6 +9,7 @@ import { toast } from 'sonner'
 import { FileText } from 'lucide-react'
 import { parseISO } from 'date-fns'
 import { data, useCollection } from '@/data'
+import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ModaleSiteWeb } from '@/shared/blocs/ModaleSiteWeb'
 import { useProposerSiteWeb } from '@/shared/hooks/useProposerSiteWeb'
@@ -256,18 +257,23 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
   const modifie = aChange(watch(), depart())
   const lieu: Lieu = { region: watch('region'), departement: watch('departement'), arrondissement: watch('arrondissement'), quartier: watch('quartier') }
   const autres = watch('autres')
-  return (
-    <form
-      noValidate
-      onSubmit={(ev) =>
-        void handleSubmit((v) =>
-          enregistrer(
+  const [aConfirmer, setAConfirmer] = useState<ReturnType<typeof depart>>()
+  const sauver = (v: ReturnType<typeof depart>) =>
+    enregistrer(
             entreprise.id,
             { responsable: v.responsable || undefined, fonction: v.fonction || undefined, telephone: formaterNumero(v.telephone), autresTelephones: v.autres.filter((n) => n.trim()).map(formaterNumero), whatsapp: v.whatsapp, email: v.email.trim(), region: v.region, departement: v.departement, arrondissement: v.arrondissement, ville: villeDuLieu(v, arrondissements), quartier: v.quartier.trim(), adresse: v.adresse || undefined },
             t('enregistre'),
             tc('errors.save'),
-          ),
-        )(ev)
+          )
+  return (
+    <form
+      noValidate
+      onSubmit={(ev) =>
+        void handleSubmit((v) => {
+          // Un nouveau numéro principal : le code envoyé dessus le confirme avant l'enregistrement (2026-12-28).
+          if (chiffresDuNumero(v.telephone) !== chiffresDuNumero(entreprise.telephone)) return setAConfirmer(v)
+          return sauver(v)
+        })(ev)
       }
       className="flex flex-col gap-2"
     >
@@ -308,6 +314,14 @@ function Coordonnees({ entreprise }: { entreprise: Entreprise }) {
           <PositionCarte genre="entreprise" position={entreprise.position} quartier={entreprise.quartier} onEnregistrer={(position) => data.update('entreprises', entreprise.id, { position })} />
         </div>
       </CartePro>
+      <ConfirmerNumero
+        telephone={aConfirmer ? formaterNumero(aConfirmer.telephone) : undefined}
+        onFermer={() => setAConfirmer(undefined)}
+        onVerifie={async () => {
+          if (aConfirmer) await sauver(aConfirmer)
+          setAConfirmer(undefined)
+        }}
+      />
       <PiedFormulaire modifie={modifie}>
         <Button type="button" variant="outline" disabled={!modifie} onClick={() => reset(depart())}>
           {t('annuler')}
