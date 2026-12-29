@@ -21,13 +21,18 @@ import {
   Save,
   Search,
   Send,
+  Paperclip,
+  Upload,
+  X,
 } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import type { OffreResumee } from '@/data/hooks'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { envoyerCandidature, lieuOffre, nomCourt } from '@/modules/emploi/candidat/candidatCandidature'
 import { BoutonCvYibolo } from '@/shared/blocs/CvYibolo'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 import { Carte, LogoEcole } from '@/shared/blocs/Fiche'
+import { LigneDossier } from '@/modules/emploi/candidat/components/candidature/BlocsCandidature'
 import { BarreEtapes, CaseACocher, Encadre, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import { Badge } from '@/shared/shadcn/badge'
@@ -38,9 +43,11 @@ import type { BrouillonCandidature, Candidature, Compte, ProfilPro } from '@/sha
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate, jourISO } from '@/shared/utils/dates'
 import { postesRecherches } from '@/shared/utils/emploi'
+import { TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 
 const LETTRE_MAX = 3000
+const PIECES_MAX = 5
 
 /** L'identifiant du brouillon d'une personne pour une offre. */
 const idBrouillon = (compteId: string, offreId: string) => `${compteId}:${offreId}`
@@ -49,8 +56,8 @@ const idBrouillon = (compteId: string, offreId: string) => `${compteId}:${offreI
  * L'offre en tête des écrans d'un contrat d'apprentissage (images du client,
  * 2026-12-29) : le logo, le poste, l'entreprise et sa coche, le lieu, « Contrat
  * payant » (ou « Contrat d’apprentissage ») ; `modalites` : « Voir les modalités
- * de paiement » ; `fin` : à droite (« Brouillon — non envoyé ») ; la bannière
- * de l'entreprise à droite sur ordinateur.
+ * de paiement » ; `fin` : à droite (« Brouillon — non envoyé ») ; sans photo
+ * de couverture (retirée à la demande, 2026-12-29).
  */
 function CarteOffreApprentissage({ offre: o, modalites = false, fin, children }: { offre: OffreResumee; modalites?: boolean; fin?: ReactNode; children?: ReactNode }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'apprentissage' })
@@ -83,29 +90,9 @@ function CarteOffreApprentissage({ offre: o, modalites = false, fin, children }:
           {fin && <div className="pt-1 sm:hidden">{fin}</div>}
         </div>
         {fin && <div className="shrink-0 max-sm:hidden">{fin}</div>}
-        {!fin && o.entreprise.banniere && <img src={o.entreprise.banniere} alt="" className="h-24 w-48 shrink-0 rounded-md object-cover max-md:hidden" />}
       </div>
       {children}
     </Carte>
-  )
-}
-
-/** Une ligne du dossier (images du client) : l'icône, le titre et son état, puis ce qui suit (texte, boutons). */
-function LigneApprentissage({ icone: Icone, titre, etat, children, actions }: { icone: typeof FileText; titre: string; etat: ReactNode; children?: ReactNode; actions?: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-3 border-t border-border py-3.5 first:border-t-0 sm:flex-row sm:items-center sm:gap-4">
-      <span className="flex min-w-0 items-center gap-3 sm:w-56 sm:shrink-0">
-        <span className="grid size-11 shrink-0 place-items-center rounded-md border border-border text-primary">
-          <Icone className="size-5" aria-hidden />
-        </span>
-        <span className="flex min-w-0 flex-col items-start gap-1">
-          <b className="text-sm text-foreground">{titre}</b>
-          {etat}
-        </span>
-      </span>
-      {children && <div className="min-w-0 flex-1 text-sm text-foreground-soft">{children}</div>}
-      {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
-    </div>
   )
 }
 
@@ -135,21 +122,27 @@ export function PostulerApprentissage({ offre: o, compte, profil }: { offre: Off
   const brouillon = useCollection('brouillonsCandidature').find((b) => b.id === idBrouillon(compte.id, o.id))
   const lettreDepart = brouillon?.lettre ?? tp('lettreModele', { poste: o.titre, entreprise: o.entreprise.nom, metier: profil.metiers[0] ?? o.titre, nom: compte.name })
   const [lettre, setLettre] = useState(lettreDepart)
-  const [edition, setEdition] = useState(false)
+  // Des pièces pertinentes, facultatives, comme pour une offre d'emploi (5 au plus).
+  const [pieces, setPieces] = useState<File[]>([])
   const [certifie, setCertifie] = useState(false)
   const [erreurs, setErreurs] = useState<{ lettre?: string; certifie?: string }>({})
   const [envoi, setEnvoi] = useState<'' | 'envoyer' | 'brouillon'>('')
-  const modifie = lettre !== lettreDepart || certifie
+  const modifie = lettre !== lettreDepart || certifie || pieces.length > 0
   const justificatifs = profil.justificatifs ?? []
-  const pieces = [
+  const verifiees = [
     { cle: 'identite', icone: IdCard, titre: t('pieces.identite'), etat: t('pieces.verifiee') },
     { cle: 'diplome', icone: GraduationCap, titre: t('pieces.diplomes'), etat: t('pieces.verifies') },
   ].filter((p) => justificatifs.some((j) => j.categorie === p.cle))
+  const choisirPiece = (f?: File) => {
+    if (!f) return
+    if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(tp('erreurs.piece'))
+    if (pieces.length >= PIECES_MAX) return void toast.error(tp('erreurs.pieces', { max: PIECES_MAX }))
+    setPieces((x) => [...x, f])
+  }
 
   const envoyer = async () => {
     const e = { lettre: lettre.trim().length < 30 ? tp('erreurs.lettre') : undefined, certifie: certifie ? undefined : tp('erreurs.certifie') }
     setErreurs(e)
-    if (e.lettre) setEdition(true)
     if (e.lettre || e.certifie) return void document.getElementById(e.lettre ? 'apprenti-lettre' : 'apprenti-certifie')?.scrollIntoView({ block: 'center' })
     setEnvoi('envoyer')
     try {
@@ -158,7 +151,7 @@ export function PostulerApprentissage({ offre: o, compte, profil }: { offre: Off
         compte,
         resume: [postesRecherches(profil), profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)].filter(Boolean).join(' · '),
         lettre,
-        pieces: [],
+        pieces,
         libelles: { cv: tp('cvNom', { nom: nomCourt(compte.name) }), lettre: tp('lettreTitre'), notifTitre: tp('notifEntreprise.titre'), notifTexte: tp('notifEntreprise.texte', { nom: compte.name, offre: o.titre }) },
       })
       if (brouillon) await data.remove('brouillonsCandidature', brouillon.id)
@@ -200,9 +193,9 @@ export function PostulerApprentissage({ offre: o, compte, profil }: { offre: Off
         <CircleCheck className="size-6 shrink-0 fill-success text-white" aria-hidden />
         {t('postuler.dossierValide')}
       </p>
-      {pieces.length > 0 && (
+      {verifiees.length > 0 && (
         <Carte className="grid gap-0 p-0 sm:grid-cols-2">
-          {pieces.map(({ cle, icone: Icone, titre, etat }) => (
+          {verifiees.map(({ cle, icone: Icone, titre, etat }) => (
             <div key={cle} className="flex items-center gap-3 border-border px-4 py-3 not-first:max-sm:border-t sm:not-first:border-l">
               <Icone className="size-6 shrink-0 text-primary" aria-hidden />
               <b className="min-w-0 flex-1 text-sm text-foreground">{titre}</b>
@@ -211,52 +204,75 @@ export function PostulerApprentissage({ offre: o, compte, profil }: { offre: Off
           ))}
         </Carte>
       )}
-      <Carte className="gap-0 py-1">
-        <LigneApprentissage
+      {/* Le CV et la lettre comme « Votre candidature » d'une offre d'emploi (demande du 2026-12-29). */}
+      <Carte className="gap-1">
+        <b className="flex items-center gap-2 text-lg font-extrabold text-foreground">
+          <FileText className="size-5 text-primary" aria-hidden />
+          {tp('votre.titre')}
+        </b>
+        <span className="text-sm text-muted-foreground">{tp('votre.texte')}</span>
+        <LigneDossier
           icone={FileText}
-          titre={t('cv.titre')}
-          etat={<Etat ton="vert">{t('cv.aJour')}</Etat>}
-          actions={
+          titre={tp('cvTitre')}
+          detail={tp('cvAide')}
+          fin={
             <>
+              <span className="rounded-md border border-border px-3 py-2 text-sm text-foreground">{tp('cvNom', { nom: nomCourt(compte.name) })}</span>
               <BoutonCvYibolo compte={compte} profil={profil} libelle={tp('apercu')} />
-              <Button asChild variant="outline" size="md">
-                <Lien to={ROUTES.profilPro('modifier')}>
-                  <Pencil aria-hidden />
-                  {t('cv.modifier')}
-                </Lien>
-              </Button>
             </>
           }
-        >
-          {t('cv.texte')}
-        </LigneApprentissage>
-        <LigneApprentissage
+        />
+        <LigneDossier
           icone={FileText}
           titre={tp('lettreTitre')}
-          etat={<Etat ton="bleu">{t('lettre.aRelire')}</Etat>}
-          actions={
-            !edition && (
-              <Button variant="outline" size="md" onClick={() => setEdition(true)}>
-                <Pencil aria-hidden />
-                {t('lettre.relire')}
-              </Button>
-            )
-          }
-        >
-          {edition ? (
-            <div className="flex flex-col gap-1">
+          detail={tp('lettreAide')}
+          fin={
+            <div className="flex w-full flex-col gap-1">
               <Textarea id="apprenti-lettre" aria-label={tp('lettreTitre')} rows={8} maxLength={LETTRE_MAX} value={lettre} onChange={(ev) => setLettre(ev.target.value)} aria-invalid={!!erreurs.lettre || undefined} />
               <span className="flex justify-between gap-2 text-xs">
                 <span className="font-semibold text-destructive">{erreurs.lettre}</span>
                 <span className="text-muted-foreground">{tp('compte', { n: lettre.length, max: LETTRE_MAX })}</span>
               </span>
             </div>
-          ) : (
-            <p className="rounded-md border border-border px-3 py-2 text-foreground">
-              <span className="line-clamp-3 whitespace-pre-line">{lettre}</span>
-            </p>
-          )}
-        </LigneApprentissage>
+          }
+        />
+        <LigneDossier
+          icone={Paperclip}
+          titre={tp('pieceTitre')}
+          detail={tp('pieceAide')}
+          fin={
+            <div className="flex w-full flex-col gap-2">
+              {pieces.map((f, i) => (
+                <span key={`${f.name}-${i}`} className="flex min-w-0 items-center gap-2 rounded-md border border-border py-1 pr-1 pl-3 text-sm text-foreground">
+                  <Paperclip className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                  <span className="min-w-0 flex-1 truncate" title={f.name}>
+                    {f.name}
+                  </span>
+                  <Button type="button" variant="ghost" size="icon-sm" onClick={() => setPieces((x) => x.filter((_, k) => k !== i))} aria-label={tp('retirerPieceNom', { nom: f.name })}>
+                    <X aria-hidden />
+                  </Button>
+                </span>
+              ))}
+              {pieces.length === 0 && <span className="text-sm text-muted-foreground">{tp('pieceAucune')}</span>}
+              {pieces.length < PIECES_MAX && (
+                <Button asChild variant="outline" size="md" className="cursor-pointer self-start focus-within:outline-2 focus-within:outline-ring">
+                  <label>
+                    <Upload aria-hidden />
+                    {pieces.length ? tp('joindreAutre') : tp('joindre')}
+                    <EntreeFichier
+                      accept=".pdf,.jpg,.jpeg,.png"
+                      className="sr-only"
+                      onChange={(ev) => {
+                        choisirPiece(ev.target.files?.[0])
+                        ev.target.value = ''
+                      }}
+                    />
+                  </label>
+                </Button>
+              )}
+            </div>
+          }
+        />
       </Carte>
       <div id="apprenti-certifie" className="border-y border-success-line bg-success-wash px-4 py-3 sm:rounded-lg sm:border">
         <CaseACocher
@@ -440,8 +456,8 @@ export function EnvoyeeApprentissage({ c, offre: o }: { c: Candidature; offre: O
             {t('envoyee.documents')}
           </h2>
           <ul className="flex flex-col gap-2">
-            {[t('cv.titre'), tp('lettreTitre')].map((nom) => (
-              <li key={nom} className="flex items-center gap-3 rounded-md border border-border px-3 py-2.5 text-sm text-foreground">
+            {[t('cv.titre'), tp('lettreTitre'), ...c.pieces.filter((x) => x.fichierId).map((x) => x.nom)].map((nom) => (
+              <li key={nom} className="flex min-w-0 items-center gap-3 rounded-md border border-border px-3 py-2.5 text-sm [overflow-wrap:anywhere] text-foreground">
                 <CircleCheck className="size-5 shrink-0 fill-success text-white" aria-hidden />
                 <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                 {nom}

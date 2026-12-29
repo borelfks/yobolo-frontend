@@ -1024,13 +1024,10 @@
     },
     "cv": {
       "titre": "YIBOLO CV",
-      "aJour": "Up to date",
-      "texte": "Your up-to-date YIBOLO CV, generated from your profile.",
-      "modifier": "Edit"
+      "aJour": "Up to date"
     },
     "lettre": {
-      "aRelire": "To review",
-      "relire": "Review and edit"
+      "aRelire": "To review"
     },
     "postuler": {
       "titre": "Apply for the apprenticeship",

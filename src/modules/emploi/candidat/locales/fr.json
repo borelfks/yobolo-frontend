@@ -1024,13 +1024,10 @@
     },
     "cv": {
       "titre": "CV YIBOLO",
-      "aJour": "À jour",
-      "texte": "Votre CV YIBOLO à jour, généré à partir de votre profil.",
-      "modifier": "Modifier"
+      "aJour": "À jour"
     },
     "lettre": {
-      "aRelire": "À relire",
-      "relire": "Relire et modifier"
+      "aRelire": "À relire"
     },
     "postuler": {
       "titre": "Postuler au contrat d’apprentissage",
