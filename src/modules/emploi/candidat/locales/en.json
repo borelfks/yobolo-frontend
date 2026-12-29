@@ -169,7 +169,17 @@
       }
     },
     "nonPrecisee": "not specified by the company",
-    "organisationContrat": "set out in the contract."
+    "organisationContrat": "set out in the contract.",
+    "cout": {
+      "titre": "Cost and payment",
+      "payant": "This apprenticeship has a fee.",
+      "gratuit": "This apprenticeship is free.",
+      "montant": "Amount to pay:",
+      "montantOffre": "shown in the offer",
+      "paiement": "Payment made on YIBOLO before the contract starts.",
+      "reverse": "YIBOLO passes the payment on to the company after deducting its commission.",
+      "visible": "The amount and terms are shown before you confirm anything."
+    }
   },
   "postuler": {
     "requis": {

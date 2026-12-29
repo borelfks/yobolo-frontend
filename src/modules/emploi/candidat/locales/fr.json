@@ -169,7 +169,17 @@
       }
     },
     "nonPrecisee": "non précisée par l’entreprise",
-    "organisationContrat": "précisées dans le contrat."
+    "organisationContrat": "précisées dans le contrat.",
+    "cout": {
+      "titre": "Coût et paiement",
+      "payant": "Le contrat d’apprentissage est payant.",
+      "gratuit": "Le contrat d’apprentissage est gratuit.",
+      "montant": "Montant à régler :",
+      "montantOffre": "indiqué dans l’offre",
+      "paiement": "Paiement effectué sur YIBOLO avant le démarrage du contrat.",
+      "reverse": "YIBOLO reverse le paiement à l’entreprise après déduction de sa commission.",
+      "visible": "Le montant et les modalités sont visibles avant toute confirmation."
+    }
   },
   "postuler": {
     "requis": {
