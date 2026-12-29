@@ -60,10 +60,10 @@ export const ROUTES = {
   entretienCandidature: (id: string, rejoindre = false) => `/candidatures/entretiens/${encodeURIComponent(id)}${rejoindre ? '?rejoindre=1' : ''}`,
   /** Les candidatures envoyées par une personne (menu du compte). */
   candidatures: '/candidatures',
-  /** « Postuler à cette offre » (document du client, 2026-12-28) : le dossier, puis « verification ». */
-  postuler: (offre: string, etape?: 'verification') => withTab(`/emploi/offres/${encodeURIComponent(offre)}/postuler`, etape),
-  /** Le suivi d'une candidature ; « envoyee » : juste après l'envoi ; « messages » : la conversation avec l'entreprise. */
-  candidature: (id: string, vue?: 'envoyee' | 'messages') => withTab(`/candidatures/${encodeURIComponent(id)}`, vue),
+  /** « Postuler à cette offre » (document du client, 2026-12-28) : le dossier, puis « verification », puis « envoyee » (« Candidature envoyée ! »). */
+  postuler: (offre: string, etape?: 'verification' | 'envoyee') => withTab(`/emploi/offres/${encodeURIComponent(offre)}/postuler`, etape),
+  /** Le suivi d'une candidature (« Mon compte ») ; « messages » : la conversation avec l'entreprise. */
+  candidature: (id: string, vue?: 'messages') => withTab(`/candidatures/${encodeURIComponent(id)}`, vue),
   mesPublications: '/mes-publications',
   /**
    * Le profil professionnel d'une personne (2026-12-28) : avant l'envoi à YIBOLO, le dossier du candidat,

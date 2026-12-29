@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronLeft, ChevronRight, Download, Eye, FileText } from 'lucide-react'
+import { Download, Eye, FileText } from 'lucide-react'
 import { FenetrePleinePage } from '@/shared/blocs/FenetrePleinePage'
 import { LecteurPdf } from '@/shared/blocs/LecteurPdf'
 import { Button } from '@/shared/shadcn/button'
@@ -20,27 +20,15 @@ const genreDe = (f: FichierAVoir) => {
 }
 
 /**
- * Un ou plusieurs documents montrés dans YIBOLO, en pleine page, sans les
- * télécharger (demande du 2026-12-28) : un PDF lu page par page (`LecteurPdf`,
- * le même rendu sur téléphone), une image en grand (un clic l'agrandit) ;
- * plusieurs documents : « 2 / 4 » et les flèches (clavier ← →). « Télécharger »
- * reste en bas. `fichier` : un seul document ; `fichiers` et `index` : une liste
- * ouverte sur l'un d'eux (`index` null : fermée). Un seul code pour le site et l'admin.
+ * Le document sur lequel on a cliqué, montré dans YIBOLO en pleine page, sans
+ * le télécharger (demande du 2026-12-28) : un PDF lu page par page
+ * (`LecteurPdf`, le même rendu sur téléphone), une image en grand (un clic
+ * l'agrandit). Seulement ce document : pas de navigation vers les autres
+ * (« il voit ce sur quoi il clique »). « Télécharger » reste en bas. Un seul code pour le site et l'admin.
  */
-export function ApercuFichier({ fichier, fichiers, index, onFermer }: { fichier?: FichierAVoir | null; fichiers?: FichierAVoir[]; index?: number | null; onFermer: () => void }) {
+export function ApercuFichier({ fichier, onFermer }: { fichier: FichierAVoir | null; onFermer: () => void }) {
   const { t } = useTranslation()
-  const liste = fichiers ?? (fichier ? [fichier] : [])
-  const ouverte = fichiers ? index != null : !!fichier
-  const [courant, setCourant] = useState(index ?? 0)
-  const [ouvertSur, setOuvertSur] = useState(index)
-  // Rouverte sur un autre document : on repart de celui-ci.
-  if (index !== ouvertSur) {
-    setOuvertSur(index)
-    if (index != null) setCourant(index)
-  }
-  const n = liste.length
-  const actuel = ouverte && n ? liste[Math.min(courant, n - 1)] : undefined
-  const aller = (pas: number) => setCourant((c) => (c + pas + n) % n)
+  const actuel = fichier ?? undefined
 
   // Le contenu du document : le fichier choisi, ou celui de la base (data URL) lu en Blob.
   const choisi = actuel?.fichier
@@ -65,28 +53,8 @@ export function ApercuFichier({ fichier, fichiers, index, onFermer }: { fichier?
   const [agrandie, setAgrandie] = useState(false)
 
   return (
-    <FenetrePleinePage ouverte={ouverte} onOpenChange={(o) => !o && onFermer()} titre={actuel?.nom ?? ''} description={t('apercuFichier.description')} largeur="document">
-      <div
-        className="flex flex-col gap-3 outline-none"
-        onKeyDown={(e) => {
-          if (n < 2) return
-          if (e.key === 'ArrowRight') aller(1)
-          if (e.key === 'ArrowLeft') aller(-1)
-        }}
-      >
-        {n > 1 && (
-          <div className="flex items-center justify-center gap-3 px-4 sm:px-0">
-            <Button variant="outline" size="icon" className="size-10 rounded-full" onClick={() => aller(-1)} aria-label={t('apercuFichier.precedent')}>
-              <ChevronLeft aria-hidden />
-            </Button>
-            <span className="min-w-14 text-center text-ui font-bold text-foreground tabular-nums" aria-live="polite">
-              {Math.min(courant, n - 1) + 1} / {n}
-            </span>
-            <Button variant="outline" size="icon" className="size-10 rounded-full" onClick={() => aller(1)} aria-label={t('apercuFichier.suivant')}>
-              <ChevronRight aria-hidden />
-            </Button>
-          </div>
-        )}
+    <FenetrePleinePage ouverte={!!fichier} onOpenChange={(o) => !o && onFermer()} titre={actuel?.nom ?? ''} description={t('apercuFichier.description')} largeur="document">
+      <div className="flex flex-col gap-3">
         {genre === 'pdf' && (pret ? <LecteurPdf key={pret.adresse} donnees={pret.blob} nom={actuel?.nom ?? ''} /> : <Skeleton className="aspect-[1/1.414] w-full rounded-md" />)}
         {genre === 'image' &&
           (pret ? (

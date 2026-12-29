@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate, useParams } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { ArrowLeft, BadgeCheck, Bell, CalendarClock, CircleCheck, Clock, ExternalLink, Eye, FileText, Info, Layers, Lightbulb, Lock, MapPin, MessageSquare, Route, Send, ShieldCheck, Target, Trash2 } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, CalendarClock, CircleCheck, Clock, ExternalLink, Eye, FileText, Layers, Lightbulb, Lock, MapPin, MessageSquare, Route, Send, ShieldCheck, Trash2 } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useCandidaturesCompte, useOffresResumees, type OffreResumee } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
@@ -26,18 +26,19 @@ import { entretienDe } from '@/shared/utils/entretiens'
 import { notifierEntreprise } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
-const VUES = ['', 'envoyee', 'messages'] as const
+const VUES = ['', 'messages'] as const
 type Vue = (typeof VUES)[number]
 
 /**
- * Une candidature, vue par le candidat (document du client, pages 6 et 7,
- * 2026-12-28) : « Candidature envoyée » juste après l'envoi, « Suivi de ma
+ * Une candidature, vue par le candidat dans « Mon compte » (document du client,
+ * pages 6 et 7, 2026-12-28 ; « Candidature envoyée » est au bout de « Postuler ») : « Suivi de ma
  * candidature » (les étapes, le dossier transmis, la dernière activité, les
  * notifications, contacter l'entreprise, retirer), et « Contacter
  * l'entreprise » (la conversation, gardée dans YIBOLO). Rien n'y est promis.
  */
 export function SuiviCandidature() {
   const { id = '', tab = '' } = useParams({ strict: false })
+  // L'ancienne adresse « …/envoyee » : la confirmation est maintenant au bout de « Postuler » ; ici, le suivi.
   if (!(VUES as readonly string[]).includes(tab)) return <Navigate to={ROUTES.candidature(id)} replace />
   return (
     <CadreMonCompte page="candidatures">
@@ -60,63 +61,8 @@ function Contenu({ id, vue }: { id: string; vue: Vue }) {
   const c = useCandidaturesCompte(account?.id).find((x) => x.id === id)
   const o = useOffresResumees({ fermees: true }).find((x) => x.id === c?.offreId)
   if (!account || !c || !o) return <MessagePage type="404" />
-  if (vue === 'envoyee') return <Envoyee c={c} offre={o} />
   if (vue === 'messages') return <Messages c={c} offre={o} compte={account} />
   return <Suivi c={c} offre={o} />
-}
-
-/** « Candidature envoyée ! » : la transmission, le dossier envoyé, les étapes à venir, que faire ensuite. */
-function Envoyee({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
-  const { t } = useTranslation('candidat', { keyPrefix: 'candidature' })
-  const entretiens = useCollection('entretiens')
-  return (
-    <div className="flex flex-col gap-2 lg:gap-4">
-      <div className="flex flex-col items-center gap-2 px-4 pt-2 text-center">
-        <span className="grid size-16 place-items-center rounded-full bg-success-soft text-success">
-          <CircleCheck className="size-9" aria-hidden />
-        </span>
-        <h1 className="text-titre-lg font-extrabold tracking-[-0.02em] sm:text-titre-xl">{t('envoyee.titre')}</h1>
-        <p className="text-base text-foreground-soft">{t('envoyee.texte', { entreprise: o.entreprise.nom })}</p>
-      </div>
-      <ResumeCandidature c={c} offre={o} />
-      <div className="grid gap-2 lg:grid-cols-2 lg:gap-4">
-        <CarteTitre icone={FileText} titre={t('dossierTransmis')}>
-          <p className="text-sm text-foreground-soft">{t('dossierTransmisTexte')}</p>
-          <DocumentsTransmis c={c} />
-          <Button asChild variant="outline" className="self-center">
-            <Lien to={ROUTES.profilPro('soumis')}>
-              <Eye aria-hidden />
-              {t('consulterDossier')}
-            </Lien>
-          </Button>
-        </CarteTitre>
-        <CarteTitre icone={Route} titre={t('etapesTitre')}>
-          <EtapesCandidature c={c} entretiens={entretiens} />
-        </CarteTitre>
-      </div>
-      <Encadre ton="succes" icone={Target}>
-        <b className="block">{t('ensuite.titre')}</b>
-        {t('ensuite.texte')}
-      </Encadre>
-      <div className="flex flex-col gap-2 px-4 sm:flex-row sm:justify-center sm:gap-3 lg:px-0">
-        <Button asChild size="lg">
-          <Lien to={ROUTES.candidature(c.id)}>
-            <Bell aria-hidden />
-            {t('suivre')}
-          </Lien>
-        </Button>
-        <Button asChild size="lg" variant="outline">
-          <Lien to={ROUTES.emploi}>
-            <ArrowLeft aria-hidden />
-            {t('revenirOffres')}
-          </Lien>
-        </Button>
-      </div>
-      <Encadre ton="info" icone={Info}>
-        <b>{t('aide.titre')}</b> {t('aide.texte')}
-      </Encadre>
-    </div>
-  )
 }
 
 /** « Suivi de ma candidature » : son état, l'offre, le dossier transmis, les étapes, la dernière activité ; contacter, retirer. */

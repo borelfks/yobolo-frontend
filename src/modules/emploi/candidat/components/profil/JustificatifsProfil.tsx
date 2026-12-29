@@ -3,13 +3,12 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { ArrowLeft, ArrowRight, Award, BadgeCheck, BriefcaseBusiness, CircleAlert, CircleCheck, CircleHelp, Clock, Lock, Folder, GraduationCap, IdCard, Info, Upload, type LucideIcon } from 'lucide-react'
-import { newId, useCollection } from '@/data'
+import { newId } from '@/data'
 import { useProfilsPro } from '@/data/hooks'
 import { ACCEPTE, CATEGORIES_JUSTIFICATIF, enregistrerProfil, enVerification, estObligatoire, etatPieces, nouvelleReference, profilDossierComplet, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
 import { LignePiece, type Piece } from '@/modules/emploi/candidat/components/profil/LignePiece'
 import { BadgePieces, EtapesVerification } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
-import { ApercuFichier, type FichierAVoir } from '@/shared/blocs/ApercuFichier'
 import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 import { Carte } from '@/shared/blocs/Fiche'
@@ -86,11 +85,6 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
    * Un document vérifié, ou envoyé et en cours de vérification, ne se retire ni
    * ne se remplace (demande du 2026-12-28) ; seul un refus de l'admin le retire du dossier.
    */
-  // Voir un document : tous ceux de la page, dans l'ordre, avec les flèches (« 2 / 5 »).
-  const fichiers = useCollection('fichiers')
-  const ordonnees = CATEGORIES_JUSTIFICATIF.flatMap((c) => pieces.filter((p) => p.categorie === c))
-  const aVoir: FichierAVoir[] = ordonnees.map((p) => (p.fichier ? { nom: p.nom, fichier: p.fichier } : (fichiers.find((f) => f.id === p.fichierId) ?? { nom: p.nom })))
-  const [indexVu, setIndexVu] = useState<number | null>(null)
   const verrouDe = (p: Piece) => (p.verifie ? 'verifie' : lecture || (statut === 'En attente' && !p.fichier && enregistrees.some((x) => x.id === p.id)) ? 'envoye' : undefined)
 
   /**
@@ -228,7 +222,7 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
             {siennes.length > 0 && (
               <div className="flex flex-col border-t border-border lg:ml-[62px]">
                 {siennes.map((p) => (
-                  <LignePiece key={p.id} piece={p} verrou={verrouDe(p)} onVoir={() => setIndexVu(ordonnees.findIndex((x) => x.id === p.id))} onRemplacer={(f) => remplacer(p.id, f)} onSupprimer={() => setPieces((x) => x.filter((y) => y.id !== p.id))} />
+                  <LignePiece key={p.id} piece={p} verrou={verrouDe(p)} onRemplacer={(f) => remplacer(p.id, f)} onSupprimer={() => setPieces((x) => x.filter((y) => y.id !== p.id))} />
                 ))}
               </div>
             )}
@@ -236,7 +230,6 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
         )
       })}
 
-      <ApercuFichier fichiers={aVoir} index={indexVu} onFermer={() => setIndexVu(null)} />
       <Encadre ton="info" icone={Info} className="mx-4 lg:mx-0">
         {t('prive')}
       </Encadre>

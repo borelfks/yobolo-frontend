@@ -23,6 +23,7 @@ import type { Compte, ProfilPro } from '@/shared/types'
 import { correspondance, postesRecherches, profilVerifie } from '@/shared/utils/emploi'
 import { TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
+import { CandidatureEnvoyee } from '@/modules/emploi/candidat/components/candidature/CandidatureEnvoyee'
 
 const LETTRE_MAX = 3000
 const PIECES_MAX = 5
@@ -54,7 +55,11 @@ function Contenu({ id, etape }: { id: string; etape: string }) {
   const profil = useProfilPro(account?.id)
   const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === id)
   if (!o) return <MessagePage type="404" />
+  // La fin du parcours : « Candidature envoyée ! », ici dans l'Emploi (le suivi, lui, est dans « Mon compte »).
+  if (etape === 'envoyee') return envoi ? <CandidatureEnvoyee c={envoi} offre={o} /> : <Navigate to={ROUTES.postuler(id)} replace />
   if (etape && etape !== 'verification') return <Navigate to={ROUTES.postuler(id)} replace />
+  // Juste envoyée depuis la vérification : la confirmation (la base peut se relire avant la navigation).
+  if (envoi && etape === 'verification') return <Navigate to={ROUTES.postuler(id, 'envoyee')} replace />
   // Déjà envoyée : son suivi. Une personne seulement, une offre en ligne, un profil vérifié (sinon l'offre et sa fenêtre « profil requis »).
   if (envoi) return <Navigate to={ROUTES.candidature(envoi.id)} replace />
   if (!account || account.role !== 'utilisateur' || o.etat === 'fermee' || !profil || !profilVerifie(profil)) return <Navigate to={ROUTES.offre(id)} replace />
@@ -99,7 +104,7 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
   const envoyer = async () => {
     setEnvoi(true)
     try {
-      const c = await envoyerCandidature({
+      await envoyerCandidature({
         offre: o,
         compte,
         resume: [postesRecherches(profil), profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)].filter(Boolean).join(' · '),
@@ -107,7 +112,7 @@ function Formulaire({ offre: o, compte, profil, verification }: { offre: OffreRe
         pieces,
         libelles: { cv, lettre: t('lettreTitre'), notifTitre: t('notifEntreprise.titre'), notifTexte: t('notifEntreprise.texte', { nom: compte.name, offre: o.titre }) },
       })
-      void navigate({ href: ROUTES.candidature(c.id, 'envoyee'), ignoreBlocker: true })
+      void navigate({ href: ROUTES.postuler(o.id, 'envoyee'), ignoreBlocker: true })
     } catch (err) {
       console.error(err)
       toast.error(tc('errors.save'))

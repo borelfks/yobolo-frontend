@@ -23,14 +23,14 @@ export type Piece = { id: string; categorie: CategorieJustificatif; nom: string;
  * document vérifié par YIBOLO, ou envoyé et en vérification : Voir et « Vérifié »
  * ou « Envoyé · En vérification », sans Remplacer ni Supprimer.
  */
-export function LignePiece({ piece, verrou, onRemplacer, onSupprimer, onVoir }: { piece: Piece; /** Vérifié, ou envoyé et en vérification : ni Remplacer ni Supprimer. */ verrou?: 'verifie' | 'envoye'; onRemplacer: (f?: File) => void; onSupprimer: () => void; /** Ouvrir le document dans une liste (flèches) ; sans lui, seul. */ onVoir?: () => void }) {
+export function LignePiece({ piece, verrou, onRemplacer, onSupprimer }: { piece: Piece; /** Vérifié, ou envoyé et en vérification : ni Remplacer ni Supprimer. */ verrou?: 'verifie' | 'envoye'; onRemplacer: (f?: File) => void; onSupprimer: () => void }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'dossier.justificatifs' })
   const enregistre = useCollection('fichiers').find((f) => f.id === piece.fichierId)
   const pdf = /\.pdf$/i.test(piece.nom)
   const extension = piece.nom.split('.').at(-1)?.toUpperCase()
   // Ouvrir le fichier dans l'application : celui de la base, ou celui qui vient d'être choisi (pas encore enregistré).
   const [aVoir, setAVoir] = useState<FichierAVoir | null>(null)
-  const voir = () => (onVoir ? onVoir() : setAVoir(piece.fichier ? { nom: piece.nom, fichier: piece.fichier } : enregistre ?? null))
+  const voir = () => setAVoir(piece.fichier ? { nom: piece.nom, fichier: piece.fichier } : (enregistre ?? null))
   // 40 px sur téléphone (zone de toucher), 32 px dans les cartes étroites de l'ordinateur.
   const bouton = 'size-10 shrink-0 text-muted-foreground hover:text-foreground lg:size-8'
   return (
