@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeftRight, BadgeCheck, Banknote, CircleCheck, Eye, ShieldCheck, Smartphone, SquareArrowOutUpRight, Tag } from 'lucide-react'
+import { ArrowLeftRight, BadgeCheck, Banknote, Eye, Laptop, ReceiptText, ShieldCheck, SquareArrowOutUpRight, Tag } from 'lucide-react'
 import type { OffreResumee } from '@/data/hooks'
 import { AideEmploi } from '@/modules/emploi/candidat/components/AideEmploi'
 import { Carte, LogoEcole, TitreCarte } from '@/shared/blocs/Fiche'
@@ -52,30 +52,34 @@ function CoutApprentissage({ offre: o }: { offre: OffreResumee }) {
   if (!o.financement) return null
   const payant = o.financement === 'payant'
   const montant = argent(o).find((a) => a.genre === 'cout')?.libelle
-  const lignes = [
-    { cle: 'montant', icone: Tag, texte: <><b className="font-bold text-foreground">{t('montant')}</b> {montant ?? t('montantOffre')}</> },
-    { cle: 'paiement', icone: Smartphone, texte: t('paiement') },
-    { cle: 'reverse', icone: ArrowLeftRight, texte: t('reverse') },
-  ]
   return (
     <CarteVerte icone={Banknote} titre={t('titre')}>
-      <p className="flex items-center gap-2 rounded-sm border border-success-line bg-success-soft px-3 py-2 text-sm font-bold text-success">
-        <CircleCheck className="size-[18px] shrink-0" aria-hidden />
+      <p className="flex items-center gap-2.5 rounded-sm border border-success-line bg-success-soft px-3 py-2.5 text-sm font-bold text-foreground">
+        <ReceiptText className="size-[18px] shrink-0 text-success" aria-hidden />
         {payant ? t('payant') : t('gratuit')}
       </p>
       {payant && (
         <>
-          <ul className="flex flex-col gap-2.5 text-sm text-foreground-soft">
-            {lignes.map(({ cle, icone: Icone, texte }) => (
-              <li key={cle} className="flex min-w-0 items-start gap-2.5">
-                <Icone className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
-                <span className="min-w-0 [overflow-wrap:anywhere]">{texte}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="flex items-start gap-2.5 border-t border-success-line pt-3 text-meta text-muted-foreground">
+          {/* Comme l'image : le montant et le moment du paiement dans des cases blanches, puis deux phrases. */}
+          <div className="flex flex-col gap-2">
+            <p className="flex min-w-0 items-center gap-2.5 rounded-sm border border-border bg-card px-3 py-2 text-sm text-foreground">
+              <Tag className="size-4 shrink-0 text-primary" aria-hidden />
+              <span className="min-w-0 [overflow-wrap:anywhere]">
+                <b className="font-bold">{t('montant')}</b> {montant ?? t('montantOffre')}
+              </span>
+            </p>
+            <p className="flex min-w-0 items-center gap-2.5 rounded-sm border border-border bg-card px-3 py-2 text-sm font-semibold text-foreground">
+              <Laptop className="size-4 shrink-0 text-primary" aria-hidden />
+              <span className="min-w-0 [overflow-wrap:anywhere]">{t('paiement')}</span>
+            </p>
+          </div>
+          <p className="flex min-w-0 items-start gap-2.5 text-sm text-foreground-soft">
+            <ArrowLeftRight className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+            <span className="min-w-0">{t('reverse')}</span>
+          </p>
+          <p className="flex min-w-0 items-start gap-2.5 text-meta text-muted-foreground">
             <Eye className="mt-0.5 size-4 shrink-0" aria-hidden />
-            {t('visible')}
+            <span className="min-w-0">{t('visible')}</span>
           </p>
         </>
       )}
