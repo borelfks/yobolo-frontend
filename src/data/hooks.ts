@@ -659,8 +659,9 @@ export function useOffresEntreprise(entrepriseId?: string) {
 
 /** Les candidatures reçues par une entreprise, de la plus récente à la plus ancienne. */
 export function useCandidaturesEntreprise(entrepriseId?: string) {
+  // Une candidature retirée par le candidat : l'entreprise en est prévenue et ne la voit plus.
   return useCollection('candidatures')
-    .filter((c) => c.entrepriseId === entrepriseId)
+    .filter((c) => c.entrepriseId === entrepriseId && c.statut !== 'retiree')
     .sort((a, b) => b.le.localeCompare(a.le))
 }
 

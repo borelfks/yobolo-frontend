@@ -1,6 +1,6 @@
 import { getYear } from 'date-fns'
 import { data } from '@/data'
-import type { Candidature, Compte, Offre } from '@/shared/types'
+import type { Candidature, Compte, MotifRetrait, Offre } from '@/shared/types'
 import { joindreFichier } from '@/shared/utils/fichiers'
 import { notifierEntreprise } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
@@ -70,10 +70,19 @@ export async function envoyerCandidature({ offre, compte, resume, lettre, pieces
   return candidature
 }
 
-/** Retirer sa candidature : ses entretiens partent avec elle, l'entreprise ne la voit plus. */
-export async function retirerCandidature(c: Candidature, entretiens: { id: string; candidatureId?: string }[]) {
+/**
+ * Retirer sa candidature (document du client, pages 8 et 9 ; 2026-12-29) : elle reste dans
+ * « Mes candidatures », « Retirée », avec son motif ; ses messages restent lisibles ; ses
+ * entretiens partent ; l'entreprise est prévenue et ne la voit plus.
+ */
+export async function retirerCandidature(
+  c: Candidature,
+  entretiens: { id: string; candidatureId?: string }[],
+  { motif, commentaire, notification }: { motif?: MotifRetrait; commentaire?: string; notification: { titre: string; texte: string } },
+) {
   for (const x of entretiens.filter((x) => x.candidatureId === c.id)) await data.remove('entretiens', x.id)
-  await data.remove('candidatures', c.id)
+  await data.update('candidatures', c.id, { statut: 'retiree', retireeLe: new Date().toISOString(), motifRetrait: motif, commentaireRetrait: commentaire?.trim() || undefined })
+  await notifierEntreprise(c.entrepriseId, { type: 'candidature', titre: notification.titre, texte: notification.texte, vers: ROUTES.entreprise.candidatures(c.offreId) })
 }
 
 /** Le lieu d'une offre avec son pays, comme l'image du client : « Douala, Cameroun ». */

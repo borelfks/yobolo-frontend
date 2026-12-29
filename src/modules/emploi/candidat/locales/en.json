@@ -199,7 +199,8 @@
       "attente": "On hold ({{count}})",
       "entretien": "Interviews ({{count}})",
       "acceptee": "Accepted ({{count}})",
-      "recrutee": "Hired ({{count}})"
+      "recrutee": "Hired ({{count}})",
+      "retiree": "Withdrawn ({{count}})"
     },
     "envoyee": "Sent {{quand}}",
     "envoyeeVerifie": "Sent {{quand}} with the “Verified profile” label",
@@ -212,17 +213,11 @@
       "entretienProgramme": "your interview is scheduled",
       "entretienPasse": "the company is preparing its answer",
       "acceptee": "your application is accepted: the company will offer you an interview",
-      "recrutee": "congratulations, the company is hiring you: it will contact you"
+      "recrutee": "congratulations, the company is hiring you: it will contact you",
+      "retiree": "you withdrew your application"
     },
     "voirOffre": "See the offer",
     "retirer": "Withdraw my application",
-    "confirmer": {
-      "titre": "Withdraw your application?",
-      "texte": "“{{offre}}”: the company will no longer see it. You can apply again while the offer is online.",
-      "annuler": "Cancel",
-      "retirer": "Withdraw"
-    },
-    "retiree": "Application withdrawn",
     "vide": {
       "titre": "No applications yet",
       "texte": "Browse the job offers and apply for the ones you like.",
@@ -587,13 +582,6 @@
     },
     "contacter": "Contact the company",
     "retirer": "Withdraw my application",
-    "retiree": "Application withdrawn.",
-    "confirmerRetrait": {
-      "titre": "Withdraw your application?",
-      "texte": "Your application for “{{offre}}” will no longer be visible to the company.",
-      "garder": "Keep my application",
-      "retirer": "Confirm withdrawal"
-    },
     "messages": {
       "titre": "Contact the company",
       "securisee": "Secure conversation through YIBOLO",
@@ -612,7 +600,58 @@
       "pratiquesCarte": "Good practice"
     },
     "messagerieOuverte": "Messaging open. You can contact the company through YIBOLO.",
-    "retirerAide": "You will be asked to confirm before withdrawing your application."
+    "retirerAide": "You will be asked to confirm before withdrawing your application.",
+    "retrait": {
+      "fil": "My applications",
+      "titreCourt": "Withdraw my application",
+      "titre": "Withdraw my application?",
+      "texte": "You will no longer be considered for this offer if you confirm.",
+      "pourquoi": "Why do you want to withdraw your application?",
+      "facultatif": "(optional)",
+      "motifs": {
+        "autreOpportunite": "I have accepted another opportunity",
+        "projet": "The offer no longer matches my plans",
+        "indisponible": "I am no longer available",
+        "autre": "Other",
+        "nePasPreciser": "I prefer not to say"
+      },
+      "commentaire": "Comment (optional, if “Other” is chosen)",
+      "commentaireAide": "{{n}} / {{max}}",
+      "commentaireExemple": "Tell us more (optional)…",
+      "information": "Your withdrawal will be sent to the company and recorded in your application history. You can still read the messages already exchanged.",
+      "garder": "Keep my application",
+      "confirmer": "Confirm withdrawal",
+      "notifTitre": "Application withdrawn",
+      "notifTexte": "{{nom}} withdrew their application for “{{offre}}”.",
+      "voirCandidatures": "View my applications",
+      "conservee": {
+        "titre": "Your application is kept",
+        "texte": "Nothing has changed. Your application is still active.",
+        "progression": "My application progress",
+        "notifications": "Notifications on",
+        "notificationsCoupees": "Notifications off",
+        "notificationsTexte": "You can change them from your application tracking page.",
+        "messages": "Messages",
+        "messagesTexte": "You can read the messages about this application at any time.",
+        "revenir": "Back to my application tracking"
+      },
+      "retiree": {
+        "confirmationTitre": "Confirmation received in YIBOLO",
+        "confirmationTexte": "Your application has been withdrawn.",
+        "fermer": "Close",
+        "titre": "Application withdrawn",
+        "texte": "Your application for the {{offre}} position has been withdrawn.",
+        "motif": "Reason:",
+        "suite": "What happens now",
+        "suites": {
+          "entreprise": "The company is informed that you withdrew your application.",
+          "historique": "This action is recorded in your application history.",
+          "messages": "The messages already exchanged with the company can still be read.",
+          "offre": "Your application will no longer be considered for this offer."
+        },
+        "autresOffres": "Look for other offers"
+      }
+    }
   },
   "profilPro": {
     "titre": "Professional profile",

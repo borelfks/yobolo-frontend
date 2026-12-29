@@ -67,7 +67,7 @@ function Detail() {
   const etat = etatOffre(o, aujourdhui)
   const siennes = candidatures.filter((c) => c.offreId === o.id)
   // La répartition suit l'état de chaque candidature (avec son entretien), le même que chez le candidat.
-  const nombre = { nouvelle: 0, acceptee: 0, entretien: 0, attente: 0, recrutee: 0, refusee: 0 }
+  const nombre = { nouvelle: 0, acceptee: 0, entretien: 0, attente: 0, recrutee: 0, refusee: 0, retiree: 0 }
   for (const c of siennes) nombre[filtreDeLEtat(etatDe(c))] += 1
   const vues = evenements.filter((e) => e.type === 'vueOffre' && e.offreId === o.id).length
   const serie = serieCandidatures(siennes, parseISO(o.le), aujourdhui, true)

@@ -53,7 +53,7 @@ function Contenu({ id, etape }: { id: string; etape: string }) {
   // Toutes les offres, fermées comprises : une offre fermée ramène à sa page (pas « introuvable »).
   const o = useOffresResumees({ fermees: true }).find((x) => x.id === id)
   const profil = useProfilPro(account?.id)
-  const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === id)
+  const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === id && c.statut !== 'retiree')
   if (!o) return <MessagePage type="404" />
   // La fin du parcours : « Candidature envoyée ! », ici dans l'Emploi (le suivi, lui, est dans « Mon compte »).
   if (etape === 'envoyee') return envoi ? <CandidatureEnvoyee c={envoi} offre={o} /> : <Navigate to={ROUTES.postuler(id)} replace />

@@ -1,12 +1,9 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BriefcaseBusiness } from 'lucide-react'
-import { toast } from 'sonner'
 import { useCollection } from '@/data'
 import { useCandidaturesCompte, useCandidatureVerifiee, useOffresResumees } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { retirerCandidature } from '@/modules/emploi/candidat/candidatCandidature'
 import { LogoEcole } from '@/modules/ecole/etablissements/components/Vignette'
 import { AstuceCompte, CarteCompte, EnTeteCompte, LigneCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
@@ -14,7 +11,6 @@ import { EmptyState } from '@/shared/blocs/Etats'
 import { SkeletonList, SkeletonZone } from '@/shared/blocs/Squelettes'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { Candidature } from '@/shared/types'
@@ -27,7 +23,7 @@ import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
 import { EntretienCandidat } from '@/modules/emploi/candidat/components/EntretienCandidat'
 
 type Filtre = 'toutes' | FiltreEtat
-const FILTRES: Filtre[] = ['toutes', ...FILTRES_ETAT]
+const FILTRES: Filtre[] = ['toutes', ...FILTRES_ETAT, 'retiree']
 
 /**
  * « Mes candidatures » (canevas, menu du compte) : la page « Mes favoris »,
@@ -59,7 +55,6 @@ function ListeCandidatures() {
   const candidatures = useCandidaturesCompte(account?.id)
   const verifiee = useCandidatureVerifiee()
   const offres = useOffresResumees({ fermees: true })
-  const [aRetirer, setARetirer] = useState<Candidature | null>(null)
   const entretiens = useCollection('entretiens')
   const etatDe = useEtatCandidature()
   const filtre: Filtre = FILTRES.find((f) => f === parametres.get('statut')) ?? 'toutes'
@@ -68,18 +63,7 @@ function ListeCandidatures() {
   const affichees = candidatures.filter((c) => filtre === 'toutes' || filtreDeLEtat(etatDe(c)) === filtre)
   const offreDe = (c: Candidature) => offres.find((o) => o.id === c.offreId)
 
-  const retirer = async () => {
-    if (!aRetirer) return
-    try {
-      // Ses entretiens partent avec elle : l'entreprise ne les voit plus.
-      await retirerCandidature(aRetirer, entretiens)
-      toast(t('candidatures.retiree'))
-    } catch (e) {
-      console.error(e)
-      toast.error(t('echec'))
-    }
-    setARetirer(null)
-  }
+
 
   const etat = (c: Candidature) => {
     const x = etatDe(c)
@@ -129,9 +113,9 @@ function ListeCandidatures() {
                       </Button>
                     )}
                     {/* Retirer sa candidature : tant que l'entreprise n'a pas recruté ni refusé. */}
-                    {c.statut !== 'recrutee' && c.statut !== 'refusee' && (
-                      <Button variant="outline" size="md" onClick={() => setARetirer(c)}>
-                        {t('candidatures.retirer')}
+                    {c.statut !== 'recrutee' && c.statut !== 'refusee' && c.statut !== 'retiree' && (
+                      <Button asChild variant="outline" size="md">
+                        <Lien to={ROUTES.candidature(c.id, 'retirer')}>{t('candidatures.retirer')}</Lien>
                       </Button>
                     )}
                   </>
@@ -154,18 +138,6 @@ function ListeCandidatures() {
         />
       )}
       <AstuceCompte titre={t('candidatures.astuce.titre')} texte={t('candidatures.astuce.texte')} />
-      <AlertDialog open={!!aRetirer} onOpenChange={(o) => !o && setARetirer(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('candidatures.confirmer.titre')}</AlertDialogTitle>
-            <AlertDialogDescription>{t('candidatures.confirmer.texte', { offre: aRetirer ? (offreDe(aRetirer)?.titre ?? '') : '' })}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('candidatures.confirmer.annuler')}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => void retirer()}>{t('candidatures.confirmer.retirer')}</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </CarteCompte>
   )
 }

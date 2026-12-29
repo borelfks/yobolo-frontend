@@ -608,7 +608,8 @@
       "attente": "On hold",
       "acceptee": "Accepted",
       "refusee": "Declined",
-      "recrutee": "Hired"
+      "recrutee": "Hired",
+      "retiree": "Withdrawn"
     }
   },
   "siteWeb": {

@@ -57,7 +57,7 @@ function ListeOffres() {
   // La liste s'ouvre sur les emplois (image du client) ; `?contrat=Stage` ou `Apprentissage` pour les autres.
   const contrat: TypeContrat = estContrat(contratParam, CONTRATS) ? contratParam : 'Emploi'
   const { account } = useSession()
-  const envoyees = new Set(useCandidaturesCompte(account?.id).map((c) => c.offreId))
+  const envoyees = new Set(useCandidaturesCompte(account?.id).filter((c) => c.statut !== 'retiree').map((c) => c.offreId))
 
   const enSelection = (c: ChoixOffres) => Object.fromEntries(FILTRES_OFFRES.map((f) => [f, c[f] ? [c[f]] : []])) as Record<FiltreOffre, string[]>
   const passe = (o: OffreResumee, c: ChoixOffres, sauf?: FiltreOffre) => passeFiltres((f) => valeursOffre(o, f), enSelection(c), FILTRES_OFFRES, sauf)

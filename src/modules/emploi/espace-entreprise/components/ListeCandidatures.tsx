@@ -8,7 +8,7 @@ import { TableauDonnees } from '@/shared/blocs/TableauDonnees'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
-import type { Candidature, StatutCandidature } from '@/shared/types'
+import type { Candidature, DecisionCandidature } from '@/shared/types'
 import { dateRelative } from '@/shared/utils/dates'
 import { BadgeCandidature, BadgeVerifie } from '@/shared/blocs/BadgesEmploi'
 import { FenetreRefus } from '@/modules/emploi/espace-entreprise/components/FenetreRefus'
@@ -59,7 +59,7 @@ export function ListeCandidatures({ offreFixe }: { offreFixe?: string }) {
     .sort((a, b) => (tri === 'verifies' ? Number(verifiee(b)) - Number(verifiee(a)) : 0) || b.le.localeCompare(a.le))
   const choisirOffre = (v: string) => setRecherche(v === 'toutes' ? new URLSearchParams() : new URLSearchParams({ offre: v }), { replace: true })
 
-  const decider = async (c: Candidature, statut: StatutCandidature, motif?: string, message?: string) => {
+  const decider = async (c: Candidature, statut: DecisionCandidature, motif?: string, message?: string) => {
     if (await deciderSur(c, statut, motif, message)) setOuverte(null)
   }
   const dossier = candidatures.find((c) => c.id === ouverte) ?? null

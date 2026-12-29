@@ -199,7 +199,8 @@
       "attente": "En attente ({{count}})",
       "entretien": "Entretiens ({{count}})",
       "acceptee": "Acceptées ({{count}})",
-      "recrutee": "Recrutées ({{count}})"
+      "recrutee": "Recrutées ({{count}})",
+      "retiree": "Retirées ({{count}})"
     },
     "envoyee": "Envoyée {{quand}}",
     "envoyeeVerifie": "Envoyée {{quand}} avec la mention « Profil vérifié »",
@@ -212,17 +213,11 @@
       "entretienProgramme": "votre entretien est programmé",
       "entretienPasse": "l’entreprise prépare sa réponse",
       "acceptee": "votre dossier est accepté : l’entreprise va vous proposer un entretien",
-      "recrutee": "félicitations, l’entreprise vous recrute : elle va vous contacter"
+      "recrutee": "félicitations, l’entreprise vous recrute : elle va vous contacter",
+      "retiree": "vous avez retiré votre candidature"
     },
     "voirOffre": "Voir l’offre",
     "retirer": "Retirer ma candidature",
-    "confirmer": {
-      "titre": "Retirer votre candidature ?",
-      "texte": "« {{offre}} » : l’entreprise ne la verra plus. Vous pourrez postuler à nouveau tant que l’offre est en ligne.",
-      "annuler": "Annuler",
-      "retirer": "Retirer"
-    },
-    "retiree": "Candidature retirée",
     "vide": {
       "titre": "Aucune candidature pour le moment",
       "texte": "Parcourez les offres d’emploi et postulez à celles qui vous intéressent.",
@@ -587,13 +582,6 @@
     },
     "contacter": "Contacter l’entreprise",
     "retirer": "Retirer ma candidature",
-    "retiree": "Candidature retirée.",
-    "confirmerRetrait": {
-      "titre": "Retirer votre candidature ?",
-      "texte": "Votre candidature à « {{offre}} » ne sera plus visible par l’entreprise.",
-      "garder": "Garder ma candidature",
-      "retirer": "Confirmer le retrait"
-    },
     "messages": {
       "titre": "Contacter l’entreprise",
       "securisee": "Conversation sécurisée via YIBOLO",
@@ -612,7 +600,58 @@
       "pratiquesCarte": "Bonnes pratiques"
     },
     "messagerieOuverte": "Messagerie ouverte. Vous pouvez contacter l’entreprise via YIBOLO.",
-    "retirerAide": "Une confirmation vous sera demandée avant de retirer votre candidature."
+    "retirerAide": "Une confirmation vous sera demandée avant de retirer votre candidature.",
+    "retrait": {
+      "fil": "Mes candidatures",
+      "titreCourt": "Retirer ma candidature",
+      "titre": "Retirer ma candidature ?",
+      "texte": "Vous ne serez plus pris en compte pour cette offre si vous confirmez.",
+      "pourquoi": "Pourquoi souhaitez-vous retirer votre candidature ?",
+      "facultatif": "(facultatif)",
+      "motifs": {
+        "autreOpportunite": "J’ai accepté une autre opportunité",
+        "projet": "L’offre ne correspond plus à mon projet",
+        "indisponible": "Je ne suis plus disponible",
+        "autre": "Autre",
+        "nePasPreciser": "Je préfère ne pas préciser"
+      },
+      "commentaire": "Commentaire (facultatif, si « Autre » est choisi)",
+      "commentaireAide": "{{n}} / {{max}}",
+      "commentaireExemple": "Précisez votre motif (facultatif)…",
+      "information": "Votre retrait sera transmis à l’entreprise et enregistré dans l’historique de votre candidature. Vous pourrez toujours consulter les messages déjà échangés.",
+      "garder": "Garder ma candidature",
+      "confirmer": "Confirmer le retrait",
+      "notifTitre": "Candidature retirée",
+      "notifTexte": "{{nom}} a retiré sa candidature à « {{offre}} ».",
+      "voirCandidatures": "Voir mes candidatures",
+      "conservee": {
+        "titre": "Votre candidature est conservée",
+        "texte": "Aucune modification n’a été apportée. Votre candidature reste active.",
+        "progression": "Progression de ma candidature",
+        "notifications": "Notifications activées",
+        "notificationsCoupees": "Notifications désactivées",
+        "notificationsTexte": "Vous pouvez les changer depuis le suivi de votre candidature.",
+        "messages": "Messages",
+        "messagesTexte": "Vous pouvez consulter à tout moment les messages liés à cette candidature.",
+        "revenir": "Revenir au suivi de ma candidature"
+      },
+      "retiree": {
+        "confirmationTitre": "Confirmation reçue dans YIBOLO",
+        "confirmationTexte": "Le retrait de votre candidature a bien été pris en compte.",
+        "fermer": "Fermer",
+        "titre": "Candidature retirée",
+        "texte": "Votre candidature au poste de {{offre}} a été retirée.",
+        "motif": "Motif du retrait :",
+        "suite": "Ce qui se passe maintenant",
+        "suites": {
+          "entreprise": "L’entreprise est informée du retrait de votre candidature.",
+          "historique": "Cette action est inscrite dans l’historique de vos candidatures.",
+          "messages": "Les messages déjà échangés avec l’entreprise restent consultables.",
+          "offre": "Votre candidature ne sera plus considérée pour cette offre."
+        },
+        "autresOffres": "Rechercher d’autres offres"
+      }
+    }
   },
   "profilPro": {
     "titre": "Profil professionnel",

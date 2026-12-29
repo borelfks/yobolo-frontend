@@ -51,6 +51,7 @@ Chaque espace (école, entreprise, consultant) est un compte : ses notifications
 | Correction d'un accord demandée par l'admin | l'école | Profil › Agrément & documents |
 | Invitation dans un espace | la personne invitée | l'espace |
 | Candidature reçue | l'entreprise | la page de l'offre |
+| Candidature retirée par le candidat (2026-12-29) | l'entreprise | ses candidatures pour l'offre |
 | Candidature acceptée / mise en attente / recrutée / refusée (avec le motif) | le candidat | Mes candidatures |
 | Entretien proposé, nouveau créneau, entretien annulé par l'entreprise | le candidat | la page de l'entretien |
 | Entretien confirmé ou décliné par le candidat | l'entreprise | l'entretien |

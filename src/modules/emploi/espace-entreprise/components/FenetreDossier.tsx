@@ -11,7 +11,7 @@ import { Conversation } from '@/shared/blocs/Salle'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { notifier } from '@/shared/utils/notifications'
 import { Button } from '@/shared/shadcn/button'
-import type { Candidature, Offre, StatutCandidature } from '@/shared/types'
+import type { Candidature, Offre, DecisionCandidature } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
 import { correspondance, postesRecherches, profilVerifie } from '@/shared/utils/emploi'
@@ -38,7 +38,7 @@ function Info({ nom, children }: { nom: string; children: ReactNode }) {
  * de son compte), son message et ses pièces, puis Refuser / Retenir. Les
  * documents des diplômes ne sont jamais montrés (seulement à YIBOLO).
  */
-export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { candidature: Candidature | null; offre?: Offre; onFermer: () => void; onDecider: (c: Candidature, statut: StatutCandidature) => void }) {
+export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { candidature: Candidature | null; offre?: Offre; onFermer: () => void; onDecider: (c: Candidature, statut: DecisionCandidature) => void }) {
   const { t } = useTranslation('entreprise', { keyPrefix: 'candidatures' })
   const { t: tc } = useTranslation()
   const compte = useCollection('comptes').find((c) => c.id === candidature?.compteId)

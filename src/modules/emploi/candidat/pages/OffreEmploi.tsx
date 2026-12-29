@@ -56,7 +56,7 @@ function FicheOffre({ offre: o }: { offre: OffreResumee }) {
   const { t: tc } = useTranslation()
   const { account } = useSession()
   const profil = useProfilPro(account?.id)
-  const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === o.id)
+  const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === o.id && c.statut !== 'retiree')
   const [postuler, setPostuler] = useState(false)
   // Une personne ou un consultant postule ; une école lit l'offre, la partage et la garde en favori (décision du 2026-12-04).
   const personne = account?.role === 'utilisateur'

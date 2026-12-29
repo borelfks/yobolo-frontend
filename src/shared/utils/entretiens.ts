@@ -41,19 +41,20 @@ export const enRetard = (e: Pick<Entretien, 'statut' | 'quand'>, maintenant: Dat
  * Refusée. Une décision (recrutée, en attente, refusée) l'emporte ; sinon
  * l'entretien en cours ; sinon un entretien passé ; sinon nouvelle ou acceptée.
  */
-export type EtatCandidature = 'nouvelle' | 'acceptee' | 'entretienPropose' | 'entretienProgramme' | 'entretienPasse' | 'attente' | 'recrutee' | 'refusee'
+export type EtatCandidature = 'nouvelle' | 'acceptee' | 'entretienPropose' | 'entretienProgramme' | 'entretienPasse' | 'attente' | 'recrutee' | 'refusee' | 'retiree'
 export function etatCandidature(c: Pick<Candidature, 'id' | 'statut'>, entretiens: Entretien[]): EtatCandidature {
-  if (c.statut === 'refusee' || c.statut === 'recrutee' || c.statut === 'attente') return c.statut
+  if (c.statut === 'refusee' || c.statut === 'recrutee' || c.statut === 'attente' || c.statut === 'retiree') return c.statut
   const e = entretienDe(entretiens, c.id)
   if (e?.statut === 'propose') return 'entretienPropose'
   if (e?.statut === 'confirme') return 'entretienProgramme'
   if (e?.statut === 'termine') return 'entretienPasse'
   return c.statut
 }
-export const TON_ETAT_CANDIDATURE = { nouvelle: 'blue', acceptee: 'green', entretienPropose: 'outline', entretienProgramme: 'violet', entretienPasse: 'gray', attente: 'amber', recrutee: 'solid-green', refusee: 'red' } as const satisfies Record<EtatCandidature, string>
+export const TON_ETAT_CANDIDATURE = { nouvelle: 'blue', acceptee: 'green', entretienPropose: 'outline', entretienProgramme: 'violet', entretienPasse: 'gray', attente: 'amber', recrutee: 'solid-green', refusee: 'red', retiree: 'gray' } as const satisfies Record<EtatCandidature, string>
 /** Les filtres des listes de candidatures : les trois états d'un entretien sont réunis. */
 export const FILTRES_ETAT = ['nouvelle', 'acceptee', 'entretien', 'attente', 'recrutee', 'refusee'] as const
-export type FiltreEtat = (typeof FILTRES_ETAT)[number]
+/** « Retirée » : seulement chez le candidat (l'entreprise ne voit plus une candidature retirée). */
+export type FiltreEtat = (typeof FILTRES_ETAT)[number] | 'retiree'
 export const filtreDeLEtat = (e: EtatCandidature): FiltreEtat => (e === 'entretienPropose' || e === 'entretienProgramme' || e === 'entretienPasse' ? 'entretien' : e)
 /** On programme un entretien pour une candidature acceptée, qui n'en a pas en cours. */
 export const peutProposer = (e: EtatCandidature) => e === 'acceptee'
@@ -76,6 +77,8 @@ export function actionsCandidature(c: Pick<Candidature, 'id' | 'statut'>, entret
     case 'attente':
       // Mise en attente après l'entretien : on recrute ; avant : on accepte le dossier.
       return apresEntretien ? ['recruter', 'refuser', 'voirEntretien'] : ['accepter', 'refuser']
+    case 'retiree':
+      return []
     default:
       return ['annuler']
   }

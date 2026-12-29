@@ -1479,7 +1479,9 @@ export type LangueEmploi = { id: string; nom: string }
  * attente, recrutée (après l'entretien), refusée. L'état affiché tient aussi
  * compte de l'entretien (`etatCandidature`).
  */
-export type StatutCandidature = 'nouvelle' | 'acceptee' | 'attente' | 'recrutee' | 'refusee'
+export type StatutCandidature = 'nouvelle' | 'acceptee' | 'attente' | 'recrutee' | 'refusee' | 'retiree'
+/** Une décision de l'entreprise sur une candidature (« Retirée » est le fait du candidat). */
+export type DecisionCandidature = Exclude<StatutCandidature, 'retiree'>
 
 /* --- Entretiens d'embauche (images du client, 2026-12-15) --- */
 
@@ -1544,4 +1546,10 @@ export type Candidature = {
   vueLe?: string
   /** Faux : le candidat ne veut plus être prévenu des nouvelles de cette candidature (« Notifications activées »). */
   notifications?: boolean
+  /** Retirée par le candidat (document du client, pages 8 et 9 ; 2026-12-29) : quand, son motif (facultatif) et son commentaire. */
+  retireeLe?: string
+  motifRetrait?: MotifRetrait
+  commentaireRetrait?: string
 }
+/** Pourquoi le candidat retire sa candidature (« Retirer ma candidature ? »). */
+export type MotifRetrait = 'autreOpportunite' | 'projet' | 'indisponible' | 'autre' | 'nePasPreciser'

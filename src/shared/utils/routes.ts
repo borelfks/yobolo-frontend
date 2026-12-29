@@ -63,7 +63,8 @@ export const ROUTES = {
   /** « Postuler à cette offre » (document du client, 2026-12-28) : le dossier, puis « verification », puis « envoyee » (« Candidature envoyée ! »). */
   postuler: (offre: string, etape?: 'verification' | 'envoyee') => withTab(`/emploi/offres/${encodeURIComponent(offre)}/postuler`, etape),
   /** Le suivi d'une candidature (« Mon compte ») ; « messages » : la conversation avec l'entreprise. */
-  candidature: (id: string, vue?: 'messages') => withTab(`/candidatures/${encodeURIComponent(id)}`, vue),
+  /** Le suivi d'une candidature ; `messages` (contacter l'entreprise), `retirer`, puis `conservee` ou `retiree` (document du client, pages 8 et 9). */
+  candidature: (id: string, vue?: 'messages' | 'retirer' | 'conservee' | 'retiree') => withTab(`/candidatures/${encodeURIComponent(id)}`, vue),
   mesPublications: '/mes-publications',
   /**
    * Le profil professionnel d'une personne (2026-12-28) : avant l'envoi à YIBOLO, le dossier du candidat,
