@@ -5,7 +5,8 @@ import { toast } from 'sonner'
 import { Award, BriefcaseBusiness, CircleHelp, Folder, GraduationCap, IdCard, Info, Upload, type LucideIcon } from 'lucide-react'
 import { newId } from '@/data'
 import { useProfilsPro } from '@/data/hooks'
-import { ACCEPTE, CATEGORIES_JUSTIFICATIF, enregistrerProfil, estObligatoire, etatPieces, nouvelleReference, profilDossierComplet, TYPES_ACCEPTES, type EtatPieces } from '@/modules/emploi/candidat/candidatProfil'
+import { ACCEPTE, CATEGORIES_JUSTIFICATIF, enregistrerProfil, estObligatoire, etatPieces, nouvelleReference, profilDossierComplet, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
+import { LignePiece, type Piece } from '@/modules/emploi/candidat/components/dossier/JustificatifsDossier'
 import { BadgePieces, EtapesVerification } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
@@ -17,13 +18,9 @@ import type { CategorieJustificatif, Compte, JustificatifPro, ProfilPro } from '
 import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 
-/** Une pièce à l'écran : déjà enregistrée (`fichierId`) ou choisie et pas encore envoyée (`fichier`). */
-type Piece = { id: string; categorie: CategorieJustificatif; nom: string; taille: number; fichierId?: string; fichier?: File }
 
 const ICONES: Record<CategorieJustificatif, LucideIcon> = { identite: IdCard, diplome: GraduationCap, experience: BriefcaseBusiness, certificat: Award }
 const empreinte = (pieces: { id: string; fichierId?: string }[]) => pieces.map((p) => `${p.id}:${p.fichierId ?? 'nouveau'}`).join('|')
-/** Le bouton d'une pièce, selon son état, comme l'écran : rien pendant la vérification ni une fois vérifiée. */
-const ACTION: Record<EtatPieces, 'ajouterDocument' | 'ajouter' | 'remplacer' | null> = { aFournir: 'ajouterDocument', optionnel: 'ajouter', aEnvoyer: 'remplacer', actionRequise: 'remplacer', enVerification: null, verifiee: null }
 
 /**
  * « Justificatifs et vérification du profil » (document du client, écran
@@ -31,8 +28,9 @@ const ACTION: Record<EtatPieces, 'ajouterDocument' | 'ajouter' | 'remplacer' | n
  * (les mêmes trois temps que « Dossier soumis ») et le nombre de pièces à
  * traiter, puis une ligne par pièce (les mêmes que l'étape 2 du dossier :
  * pièce d'identité et diplôme obligatoires, preuve d'expérience et
- * certifications facultatives) avec son état et son bouton (« Ajouter un
- * document », « Remplacer », « Ajouter »). « Envoyer les pièces à vérifier »
+ * certifications facultatives) avec son état, « Ajouter un document » et ses
+ * documents dessous (Voir, Remplacer, Supprimer) : plusieurs diplômes, preuves
+ * d'expérience ou certifications ; une seule pièce d'identité. « Envoyer les pièces à vérifier »
  * renvoie le dossier à YIBOLO et ouvre « Dossier soumis » ; il reste gris tant
  * que rien n'a changé ou que les pièces obligatoires manquent.
  */
@@ -53,13 +51,19 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
   // Envoyer : les pièces obligatoires et le projet sont prêts, et il y a du nouveau (des pièces changées, ou un dossier non validé).
   const peutEnvoyer = pretes && projetPret && (modifie || statut === 'Refusé')
 
-  /** Le fichier choisi pour une pièce : ajouté, ou à la place de ceux de sa catégorie (« Remplacer »). */
-  const choisir = (categorie: CategorieJustificatif, remplacer: boolean, f?: File) => {
-    if (!f) return
+  /** Un fichier accepté (PDF, JPG, PNG, 3 Mo au plus), sinon un message. */
+  const accepte = (f: File) => {
     if (!TYPES_ACCEPTES.includes(f.type)) return void toast.error(t('erreurs.format'))
     if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('erreurs.taille'))
-    const nouvelle: Piece = { id: newId('just'), categorie, nom: f.name, taille: f.size, fichier: f }
-    setPieces((p) => [...(remplacer ? p.filter((x) => x.categorie !== categorie) : p), nouvelle])
+    return true
+  }
+  const ajouter = (categorie: CategorieJustificatif, f?: File) => {
+    if (!f || !accepte(f)) return
+    setPieces((p) => [...p, { id: newId('just'), categorie, nom: f.name, taille: f.size, fichier: f }])
+  }
+  const remplacer = (id: string, f?: File) => {
+    if (!f || !accepte(f)) return
+    setPieces((p) => p.map((x) => (x.id === id ? { ...x, nom: f.name, taille: f.size, fichier: f, fichierId: undefined } : x)))
   }
 
   const enregistrer = async (envoyer: boolean) => {
@@ -115,45 +119,57 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
 
       {etats.map(({ c, etat }) => {
         const Icone = ICONES[c]
-        const action = ACTION[etat]
+        const siennes = pieces.filter((p) => p.categorie === c)
+        // Plusieurs documents par pièce (diplômes, preuves d'expérience, certifications) ; une seule pièce d'identité.
+        const action = !siennes.length ? (estObligatoire(c) ? 'ajouterDocument' : 'ajouter') : c !== 'identite' ? 'ajouterAutre' : null
         return (
-          <Carte key={c} id={`piece-${c}`} className="flex-row items-start gap-3.5 lg:items-center lg:gap-5">
-            <span className="grid size-12 shrink-0 place-items-center rounded-md bg-primary-wash text-primary">
-              <Icone className="size-6" aria-hidden />
-            </span>
-            <div className="flex min-w-0 flex-1 flex-col gap-2 lg:flex-row lg:items-center lg:gap-5">
-              <div className="flex min-w-0 flex-col gap-0.5 lg:flex-1">
-                <h2 className="text-base font-extrabold text-foreground lg:text-lg">
-                  {t(`categories.${c}.titre`)} {!estObligatoire(c) && <i className="text-sm font-normal text-muted-foreground">{t('facultatif')}</i>}
-                </h2>
-                <p className="text-sm text-foreground-soft max-lg:hidden">{t(`categories.${c}.texte`)}</p>
-                <p className="text-xs text-muted-foreground">{t('format')}</p>
+          <Carte key={c} id={`piece-${c}`} className="gap-3">
+            <div className="flex items-start gap-3.5 lg:items-center lg:gap-5">
+              <span className="grid size-12 shrink-0 place-items-center rounded-md bg-primary-wash text-primary">
+                <Icone className="size-6" aria-hidden />
+              </span>
+              <div className="flex min-w-0 flex-1 flex-col gap-2 lg:flex-row lg:items-center lg:gap-5">
+                <div className="flex min-w-0 flex-col gap-0.5 lg:flex-1">
+                  <h2 className="text-base font-extrabold text-foreground lg:text-lg">
+                    {t(`categories.${c}.titre`)} {!estObligatoire(c) && <i className="text-sm font-normal text-muted-foreground">{t('facultatif')}</i>}
+                  </h2>
+                  <p className="text-sm text-foreground-soft max-lg:hidden">{t(`categories.${c}.texte`)}</p>
+                  <p className="text-xs text-muted-foreground">{t('format')}</p>
+                </div>
+                <div className="flex min-w-0 flex-col items-start gap-1 lg:w-60">
+                  <BadgePieces etat={etat} />
+                  {etat === 'actionRequise' && <span className="text-xs text-foreground-soft">{profil?.motifRefus || t('actionRequise')}</span>}
+                </div>
               </div>
-              <div className="flex min-w-0 flex-col items-start gap-1 lg:w-60">
-                <BadgePieces etat={etat} />
-                {etat === 'actionRequise' && <span className="text-xs text-foreground-soft">{profil?.motifRefus || t('actionRequise')}</span>}
+              <div className="flex shrink-0 justify-end lg:min-w-52">
+                {action && (
+                  <Button asChild variant="outline" size="md" className="cursor-pointer focus-within:outline-2 focus-within:outline-ring max-lg:size-10 max-lg:rounded-md max-lg:px-0">
+                    <label>
+                      <Upload aria-hidden />
+                      <span className="max-lg:sr-only">{t(action)}</span>
+                      <EntreeFichier
+                        accept={ACCEPTE}
+                        className="sr-only"
+                        aria-label={`${t(action)} : ${t(`categories.${c}.titre`)}`}
+                        onChange={(ev) => {
+                          const f = ev.target.files?.[0]
+                          ev.target.value = ''
+                          ajouter(c, f)
+                        }}
+                      />
+                    </label>
+                  </Button>
+                )}
               </div>
             </div>
-            <div className="shrink-0 lg:w-52 lg:text-right">
-              {action && (
-                <Button asChild variant="outline" size="md" className="cursor-pointer focus-within:outline-2 focus-within:outline-ring max-lg:size-10 max-lg:rounded-md max-lg:px-0">
-                  <label>
-                    <Upload aria-hidden />
-                    <span className="max-lg:sr-only">{t(action)}</span>
-                    <EntreeFichier
-                      accept={ACCEPTE}
-                      className="sr-only"
-                      aria-label={`${t(action)} : ${t(`categories.${c}.titre`)}`}
-                      onChange={(ev) => {
-                        const f = ev.target.files?.[0]
-                        ev.target.value = ''
-                        choisir(c, action === 'remplacer', f)
-                      }}
-                    />
-                  </label>
-                </Button>
-              )}
-            </div>
+            {/* Les documents joints : Voir, Remplacer, Supprimer (comme à l'étape 2 du dossier). */}
+            {siennes.length > 0 && (
+              <div className="flex flex-col border-t border-border lg:ml-[62px]">
+                {siennes.map((p) => (
+                  <LignePiece key={p.id} piece={p} onRemplacer={(f) => remplacer(p.id, f)} onSupprimer={() => setPieces((x) => x.filter((y) => y.id !== p.id))} />
+                ))}
+              </div>
+            )}
           </Carte>
         )
       })}

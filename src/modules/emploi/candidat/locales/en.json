@@ -935,8 +935,8 @@
         "format": "Attach a PDF, JPG or PNG file.",
         "taille": "The file is over 3 MB: attach a lighter file."
       },
-      "remplacer": "Replace",
-      "plusTardCourt": "Later"
+      "plusTardCourt": "Later",
+      "ajouterAutre": "Add another document"
     },
     "public": {
       "titre": "Public professional profile",

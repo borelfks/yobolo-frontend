@@ -935,8 +935,8 @@
         "format": "Joignez un fichier PDF, JPG ou PNG.",
         "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger."
       },
-      "remplacer": "Remplacer",
-      "plusTardCourt": "Plus tard"
+      "plusTardCourt": "Plus tard",
+      "ajouterAutre": "Ajouter un autre document"
     },
     "public": {
       "titre": "Profil professionnel public",
