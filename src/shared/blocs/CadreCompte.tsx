@@ -1,39 +1,34 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { toggleVariants } from '@/shared/shadcn/variants'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { ImageParDefaut } from './ImageParDefaut'
 import { CadreLateral, NavLaterale, type LienLateral } from './MenuLateral'
-import { ConfirmerDeconnexion } from './ConfirmerDeconnexion'
-import { LogOut } from 'lucide-react'
 
 export type LienCompte = { cle: string; vers: string; libelle: string; icone: LienLateral['icone']; actif: boolean; /** Allumé seulement sur son adresse exacte. */ end?: boolean; /** Pastille rouge (notifications non lues). */ badge?: number }
 
 /**
  * Le cadre des pages « Mon compte » d'une personne : le même que les espaces
  * pro (`CadreLateral`, demande du 2026-12-15) : sur ordinateur, une carte de
- * 240 px à gauche (photo, nom, rôle, rubriques avec leur icône, « Se
- * déconnecter ») ; sur téléphone, le bouton « ☰ » et la rubrique ouverte, qui
- * ouvrent le menu en tiroir. Il ne connaît ni la session ni les textes : la
- * page lui donne le compte, les liens et « Se déconnecter ».
+ * 240 px à gauche (photo, nom, rôle, rubriques avec leur icône ; plus de « Se
+ * déconnecter », retiré le 2026-12-29 : il reste dans le menu du compte) ; sur
+ * téléphone, le bouton « ☰ » et la rubrique ouverte, qui ouvrent le menu en
+ * tiroir. Il ne connaît ni la session ni les textes : la page lui donne le
+ * compte et les liens.
  */
 export function CadreCompte({
   compte,
   titreMenu,
   liens,
-  sortie,
   children,
 }: {
   compte: { nom: string; photo?: string; role: string; /** Sans photo : la silhouette selon la civilité. */ civilite?: string }
   titreMenu: string
   liens: LienCompte[]
-  sortie: { libelle: string; onClick: () => void }
   children: ReactNode
 }) {
   const ouvert = liens.find((l) => l.actif)
-  // « Se déconnecter » demande confirmation (2026-12-28).
-  const [confirmer, setConfirmer] = useState(false)
   return (
     <>
     <CadreLateral
@@ -60,23 +55,12 @@ export function CadreCompte({
             ariaLabel={titreMenu}
             onNavigate={onNavigate}
             liens={liens.map((l) => ({ cle: l.cle, vers: l.vers, libelle: l.libelle, icone: l.icone, end: l.end, compteur: l.badge, actif: l.actif }))}
-            pied={
-              <button
-                type="button"
-                onClick={() => setConfirmer(true)}
-                className="flex min-h-[42px] w-full cursor-pointer items-center gap-2.5 border-l-[3px] border-transparent px-4 py-2 text-left text-sm font-semibold text-destructive-hover hover:bg-background"
-              >
-                <LogOut className="size-[18px] shrink-0" aria-hidden />
-                {sortie.libelle}
-              </button>
-            }
           />
         </>
       )}
     >
       {children}
     </CadreLateral>
-    <ConfirmerDeconnexion ouverte={confirmer} onFermer={() => setConfirmer(false)} onConfirmer={sortie.onClick} />
     </>
   )
 }

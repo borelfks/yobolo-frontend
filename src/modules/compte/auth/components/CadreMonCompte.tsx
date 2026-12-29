@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from '@tanstack/react-router'
 import { Award, FileText, GraduationCap, Heart, IdCard, LayoutDashboard, Megaphone, SlidersVertical, UserRound, Video, type LucideIcon } from 'lucide-react'
 import { useNotificationsCompte } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
@@ -19,8 +18,7 @@ export type PageMonCompte = 'tableau' | 'profil' | 'profilPro' | 'publications' 
  */
 export function CadreMonCompte({ page, children }: { page: PageMonCompte; children: ReactNode }) {
   const { t } = useTranslation('auth', { keyPrefix: 'compte' })
-  const { account, signOut } = useSession()
-  const navigate = useNavigate()
+  const { account } = useSession()
   const nonLues = useNotificationsCompte(account?.id).filter((n) => !n.lu).length
   if (!account) return null
   const liens: { cle: PageMonCompte; vers: string; icone: LucideIcon; end?: boolean }[] = [
@@ -48,13 +46,6 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
       compte={{ nom: account.name, photo: account.avatar || undefined, civilite: account.civilite, role: account.ville ? `${role} · ${account.ville}` : role }}
       titreMenu={t('menu')}
       liens={(consultant ? liens.filter((l) => l.cle === 'publications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'parametres' ? nonLues : undefined }))}
-      sortie={{
-        libelle: t('deconnexion'),
-        onClick: () => {
-          signOut()
-          void navigate({ href: ROUTES.signIn })
-        },
-      }}
     >
       {children}
     </CadreCompte>
