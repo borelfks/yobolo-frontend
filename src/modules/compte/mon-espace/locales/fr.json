@@ -377,7 +377,7 @@
     "dossier": {
       "valide": {
         "titre": "Dossier vérifié et validé",
-        "texte": "Votre profil peut être présenté aux entreprises (ce n’est pas une garantie d’embauche).",
+        "texte": "Votre profil peut être présenté aux entreprises.",
         "lien": "Voir mon profil"
       },
       "attente": {
@@ -399,7 +399,7 @@
     },
     "conseil": {
       "titre": "Conseil carrière YIBOLO",
-      "texte": "Des recommandations de formations et d’offres basées sur votre profil et les exigences des offres (ce n’est pas une garantie d’embauche).",
+      "texte": "Des recommandations de formations et d’offres basées sur votre profil et les exigences des offres.",
       "formations": "Voir les formations recommandées",
       "offres": "Repérer des offres adaptées"
     },

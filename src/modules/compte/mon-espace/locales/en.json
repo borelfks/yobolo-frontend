@@ -377,7 +377,7 @@
     "dossier": {
       "valide": {
         "titre": "File checked and approved",
-        "texte": "Your profile can be shown to companies (this is not a guarantee of being hired).",
+        "texte": "Your profile can be shown to companies.",
         "lien": "View my profile"
       },
       "attente": {
@@ -399,7 +399,7 @@
     },
     "conseil": {
       "titre": "YIBOLO career advice",
-      "texte": "Training and job suggestions based on your profile and the requirements of the offers (this is not a guarantee of being hired).",
+      "texte": "Training and job suggestions based on your profile and the requirements of the offers.",
       "formations": "See recommended training",
       "offres": "Find suitable opportunities"
     },
