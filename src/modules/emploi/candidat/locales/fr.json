@@ -650,7 +650,7 @@
       "apropos": "Présentation",
       "aproposPlaceholder": "Ex. : Technicienne en maintenance industrielle, rigoureuse et orientée sécurité.",
       "mobilite": "Mobilité",
-      "villes": "Villes",
+      "villes": "Villes où vous aimeriez travailler",
       "villesPlaceholder": "Choisir des villes",
       "langues": "Langues",
       "note": "La modification de certaines informations peut nécessiter une nouvelle vérification.",
@@ -674,16 +674,19 @@
         "contrats": "Cochez au moins un type d’opportunité.",
         "experience": "Choisissez votre niveau d’expérience.",
         "disponibilite": "Choisissez votre disponibilité.",
-        "emailRequis": "Indiquez votre adresse e-mail."
+        "emailRequis": "Indiquez votre adresse e-mail.",
+        "apropos": "Présentez-vous en quelques phrases (20 caractères au moins)."
       },
-      "cemacAide": "La Communauté économique et monétaire de l’Afrique centrale : Cameroun, Congo, Gabon, Guinée équatoriale, République centrafricaine, Tchad.",
       "photoAlt": "Photo du profil professionnel de {{nom}}",
       "metierAide": "Un ou plusieurs : tapez un métier puis Entrée.",
       "competencesAide": "Tapez une compétence puis Entrée.",
       "aproposAide": "Quelques phrases que les entreprises liront sur votre profil.",
-      "cemacLong": "Mobile dans toute la zone CEMAC",
+      "cemacLong": "J’accepte de travailler dans toute la zone CEMAC",
       "localisationMobilite": "Localisation et mobilité",
-      "competencesLangues": "Compétences et langues"
+      "competencesLangues": "Compétences et langues",
+      "mobiliteQuestion": "Où acceptez-vous de travailler ?",
+      "villesAide": "Une ou plusieurs ; laissez vide si votre ville vous suffit.",
+      "cemacPays": "Cameroun, Congo, Gabon, Guinée équatoriale, République centrafricaine et Tchad."
     },
     "refuse": "Votre dossier n’a pas été validé par YIBOLO.",
     "motif": "Motif : {{motif}}",
@@ -830,7 +833,7 @@
       "aTraiter_other": "{{count}} pièces à traiter",
       "verifie": "Dossier vérifié",
       "aJour": "Pièces prêtes à envoyer",
-      "projet": "Complétez d’abord votre projet professionnel (métier, filière, domaine, types d’opportunités, expérience, disponibilité, localisation) pour envoyer vos pièces.",
+      "projet": "Complétez d’abord votre projet professionnel (métier, filière, domaine, types d’opportunités, expérience, disponibilité, présentation, localisation) pour envoyer vos pièces.",
       "projetLien": "Modifier mon profil",
       "categories": {
         "identite": {

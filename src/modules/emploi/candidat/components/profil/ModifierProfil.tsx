@@ -19,9 +19,9 @@ import { CadrePhoto } from '@/shared/blocs/CadrePhoto'
 import { CaseACocher, Champ, ChampTelephone, Encadre, ListeDeroulante, ListeEtiquettes, ListeMultiple, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { useMotsClesFilieres } from '@/shared/hooks/useMotsClesFilieres'
 import { Button } from '@/shared/shadcn/button'
+import { Checkbox } from '@/shared/shadcn/checkbox'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/shadcn/tooltip'
 import type { Compte, DiplomePro, ExperiencePro, ProfilPro } from '@/shared/types'
 import { CONTRATS, DISPONIBILITES, EXPERIENCES } from '@/shared/utils/emploi'
 import { allerALErreur } from '@/shared/utils/erreurs'
@@ -125,7 +125,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         experience: z.string().min(1, t('erreurs.experience')),
         disponibilite: z.string().min(1, t('erreurs.disponibilite')),
         competences: z.array(z.string()),
-        apropos: z.string(),
+        apropos: z.string().trim().min(20, t('erreurs.apropos')),
         cemac: z.boolean(),
         villes: z.array(z.string()),
         langues: z.array(z.string()),
@@ -303,25 +303,26 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
             <ListeDeroulante id="mp-ville" valeur={watch('ville')} onChange={(v) => setValue('ville', v, choix)} placeholder={t('choisir')} invalide={!!e.ville} disabled={!region} recherche={t('villeRecherche')} options={optionsVilles} />
           </Champ>
         </div>
-        <div className="grid gap-3.5 border-t border-border pt-3.5 sm:grid-cols-2 sm:items-end">
-          <span className="flex min-h-12 items-center gap-2 rounded-md border border-border px-3.5 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft">
-            <CaseACocher label={t('cemacLong')} checked={watch('cemac')} onCheckedChange={(v) => setValue('cemac', v === true, choix)} />
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button type="button" className="ml-auto grid size-8 shrink-0 place-items-center rounded-full text-primary" aria-label={t('cemacAide')}>
-                  <Info className="size-4" aria-hidden />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-72">{t('cemacAide')}</TooltipContent>
-            </Tooltip>
-          </span>
-          <Champ id="mp-villes" label={t('villes')} facultatif>
+        {/* La mobilité, dite clairement : la question, les villes souhaitées, puis la zone CEMAC avec ses pays écrits. */}
+        <div className="flex flex-col gap-3.5 border-t border-border pt-4">
+          <div className="flex flex-col gap-0.5">
+            <h3 className="text-base font-bold text-foreground">{t('mobilite')}</h3>
+            <p className="text-sm text-foreground-soft">{t('mobiliteQuestion')}</p>
+          </div>
+          <Champ id="mp-villes" label={t('villes')} facultatif aide={t('villesAide')}>
             <ListeMultiple id="mp-villes" valeurs={watch('villes')} onChange={(v) => setValue('villes', v, choix)} placeholder={t('villesPlaceholder')} recherche={t('villeRecherche')} options={toutesVilles.map((v) => ({ value: v.value, label: v.label }))} />
           </Champ>
+          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft">
+            <Checkbox className="mt-0.5" checked={watch('cemac')} onCheckedChange={(v) => setValue('cemac', v === true, choix)} />
+            <span className="flex flex-col gap-0.5">
+              <b className="text-sm text-foreground">{t('cemacLong')}</b>
+              <span className="text-sm text-foreground-soft">{t('cemacPays')}</span>
+            </span>
+          </label>
         </div>
       </RubriqueProfil>
 
-      <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.experience || e.disponibilite)}>
+      <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.experience || e.disponibilite || e.apropos)}>
         <Champ id="mp-metier" label={t('metier')} requis aide={t('metierAide')} erreur={e.metiers?.message}>
           <ListeEtiquettes id="mp-metier" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('metierPlaceholder')} invalide={!!e.metiers} />
         </Champ>
@@ -356,8 +357,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
             <ListeDeroulante id="mp-disponibilite" valeur={watch('disponibilite')} onChange={(v) => setValue('disponibilite', v, choix)} placeholder={t('choisir')} invalide={!!e.disponibilite} options={DISPONIBILITES.map((d) => ({ value: d, label: tc(`emploi.disponibilites.${d}`) }))} />
           </Champ>
         </div>
-        <Champ id="mp-apropos" label={t('apropos')} facultatif aide={t('aproposAide')}>
-          <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={t('aproposPlaceholder')} {...register('apropos')} />
+        <Champ id="mp-apropos" label={t('apropos')} requis aide={t('aproposAide')} erreur={e.apropos?.message}>
+          <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={t('aproposPlaceholder')} aria-invalid={!!e.apropos || undefined} {...register('apropos')} />
         </Champ>
       </RubriqueProfil>
 

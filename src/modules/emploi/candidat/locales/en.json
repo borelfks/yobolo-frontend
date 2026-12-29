@@ -650,7 +650,7 @@
       "apropos": "About me",
       "aproposPlaceholder": "E.g. Industrial maintenance technician, thorough and safety-minded.",
       "mobilite": "Mobility",
-      "villes": "Cities",
+      "villes": "Cities where you would like to work",
       "villesPlaceholder": "Choose cities",
       "langues": "Languages",
       "note": "Changing some information may require a new check.",
@@ -674,16 +674,19 @@
         "contrats": "Tick at least one opportunity type.",
         "experience": "Choose your experience level.",
         "disponibilite": "Choose your availability.",
-        "emailRequis": "Enter your email address."
+        "emailRequis": "Enter your email address.",
+        "apropos": "Introduce yourself in a few sentences (at least 20 characters)."
       },
-      "cemacAide": "The Economic and Monetary Community of Central Africa: Cameroon, Congo, Gabon, Equatorial Guinea, Central African Republic, Chad.",
       "photoAlt": "Professional profile photo of {{nom}}",
       "metierAide": "One or more: type a job then press Enter.",
       "competencesAide": "Type a skill then press Enter.",
       "aproposAide": "A few sentences companies will read on your profile.",
-      "cemacLong": "Mobile across the CEMAC zone",
+      "cemacLong": "I am willing to work anywhere in the CEMAC zone",
       "localisationMobilite": "Location and mobility",
-      "competencesLangues": "Skills and languages"
+      "competencesLangues": "Skills and languages",
+      "mobiliteQuestion": "Where are you willing to work?",
+      "villesAide": "One or more; leave empty if your own city is enough.",
+      "cemacPays": "Cameroon, Congo, Gabon, Equatorial Guinea, Central African Republic and Chad."
     },
     "refuse": "Your file was not approved by YIBOLO.",
     "motif": "Reason: {{motif}}",
@@ -830,7 +833,7 @@
       "aTraiter_other": "{{count}} documents to handle",
       "verifie": "File checked",
       "aJour": "Documents ready to send",
-      "projet": "First complete your career plan (job, field, sector, opportunity types, experience, availability, location) to send your documents.",
+      "projet": "First complete your career plan (job, field, sector, opportunity types, experience, availability, presentation, location) to send your documents.",
       "projetLien": "Edit my profile",
       "categories": {
         "identite": {
