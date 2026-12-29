@@ -26,10 +26,6 @@
         "q": "I forgot my password. What should I do?",
         "r": "On the sign-in page, tap “Forgot your password?” and enter your account’s number: a code is sent to you to choose a new password."
       },
-      "supprimer": {
-        "q": "How do I delete my account?",
-        "r": "Open Settings, then “Delete my account”. Your password is requested to confirm."
-      },
       "trouverFormation": {
         "q": "How do I find a programme?",
         "r": "Open School, search for an institution or a programme and a city, then refine with the filters: field, diploma, schedule."

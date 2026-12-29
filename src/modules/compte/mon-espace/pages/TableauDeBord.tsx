@@ -269,7 +269,7 @@ function Tableau({ compte }: { compte: Compte }) {
             titre: t("aFaire.notifications"),
             texte: t("aFaire.notificationsTexte", { count: nonLues }),
             action: t("aFaire.voir"),
-            to: ROUTES.parametres(),
+            to: ROUTES.parametres('notifications'),
           },
         ]
       : []),

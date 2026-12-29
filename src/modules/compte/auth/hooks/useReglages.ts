@@ -2,18 +2,19 @@ import { useState } from 'react'
 import { useOrganisation } from '@/modules/compte/auth/hooks/useSession'
 import { data } from '@/data'
 import { useParametres } from '@/data/hooks'
-import { oui, prefixer, sousCles, texte, type Valeurs } from '@/modules/ecole/espace-pro/proData'
+import { oui, prefixer, sousCles, texte, type Valeurs } from '@/shared/utils/reglages'
 
 /**
- * Les réglages d'une rubrique des paramètres de l'organisation (école ou entreprise) (`compte`, `securite`,
+ * Les réglages d'une rubrique des paramètres de l'organisation (école, entreprise, consultant ; une personne : `id`, son compte) (`compte`, `securite`,
  * `notifications`, `preferences`) : valeurs saisies, relues depuis la base,
  * et enregistrement (tout de suite avec `immediat`). `changer(cle, v, defaut)` :
  * revenir à la valeur enregistrée (ou au défaut) annule le changement ; `modifie`
  * dit s'il reste quelque chose à enregistrer.
  */
-export function useReglages(rubrique: string) {
+export function useReglages(rubrique: string, id?: string) {
   const organisation = useOrganisation()
-  const reglages = useParametres(organisation.id)
+  const cible = id ?? organisation.id
+  const reglages = useParametres(cible)
   const enregistres = sousCles(rubrique, reglages)
   const [saisie, setSaisie] = useState<Valeurs>({})
   const valeurs = { ...enregistres, ...saisie }
@@ -28,7 +29,7 @@ export function useReglages(rubrique: string) {
       }),
     annuler: () => setSaisie({}),
     enregistrer: async (immediat: Valeurs = {}) => {
-      await data.put('parametres', { id: organisation.id, valeurs: { ...reglages, ...prefixer(rubrique, { ...valeurs, ...immediat }) } })
+      await data.put('parametres', { id: cible, valeurs: { ...reglages, ...prefixer(rubrique, { ...valeurs, ...immediat }) } })
       setSaisie({})
     },
   }

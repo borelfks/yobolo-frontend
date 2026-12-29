@@ -26,10 +26,6 @@
         "q": "J’ai oublié mon mot de passe. Que faire ?",
         "r": "Sur la page de connexion, touchez « Mot de passe oublié ? » et saisissez le numéro de votre compte : un code vous est envoyé pour choisir un nouveau mot de passe."
       },
-      "supprimer": {
-        "q": "Comment supprimer mon compte ?",
-        "r": "Ouvrez Paramètres, puis « Supprimer mon compte ». Votre mot de passe est demandé pour confirmer."
-      },
       "trouverFormation": {
         "q": "Comment trouver une formation ?",
         "r": "Ouvrez École, cherchez un établissement ou une formation et une ville, puis affinez avec les filtres : domaine, diplôme, horaires."

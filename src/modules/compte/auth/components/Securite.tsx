@@ -14,7 +14,7 @@ import { decrireAppareil } from '@/shared/utils/appareil'
 import { protegerMotDePasse, verifierMotDePasse } from '@/shared/utils/motDePasse'
 import { cn } from '@/shared/utils/cn'
 import { CartePro, LigneReglage } from '@/shared/blocs/BlocsPro'
-import { useReglages } from '@/modules/ecole/espace-pro/hooks/useReglages'
+import { useReglages } from '@/modules/compte/auth/hooks/useReglages'
 import { formaterDate } from '@/shared/utils/dates'
 import { Pastille } from '@/shared/blocs/Rangees'
 
@@ -22,16 +22,18 @@ const EVENEMENTS = { connexion: { icone: CircleCheck, ton: 'vert' }, echec: { ic
 const DATE_HEURE = 'dateHeure' as const
 
 /**
- * 7.2 Sécurité : changer le mot de passe (vérifié), double authentification, session actuelle, activité récente.
- * Le mot de passe et l'activité sont ceux du compte connecté (le compte de l'école, ou la personne
- * invitée qui y est entrée) ; la double authentification est un réglage de l'espace.
+ * Sécurité (canevas 7.2), la même pour tous les comptes (école, entreprise, consultant, personne ;
+ * demande du 2026-12-28) : changer le mot de passe (vérifié), double authentification, session actuelle,
+ * activité récente. Le mot de passe et l'activité sont ceux du compte connecté ; la double
+ * authentification est un réglage de l'espace (ou du compte d'une personne), demandée à la connexion.
  */
 export function Securite() {
-  const { t } = useTranslation('pro', { keyPrefix: 'parametres.securite' })
+  const { t } = useTranslation('auth', { keyPrefix: 'securite' })
   const id = useId()
   const { account, personne } = useSession()
   const activite = useActiviteSecurite(personne?.id)
-  const reglages = useReglages('securite')
+  // La double authentification : un réglage de l'espace (école, entreprise, consultant), ou du compte d'une personne.
+  const reglages = useReglages('securite', account?.role === 'utilisateur' ? account.id : undefined)
   const [actuel, setActuel] = useState('')
   const [nouveau, setNouveau] = useState('')
   const [confirmation, setConfirmation] = useState('')

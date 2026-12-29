@@ -169,26 +169,6 @@
     "sansPhoto": "No photo"
   },
   "parametres": {
-    "motDePasse": {
-      "titre": "Change my password",
-      "actuel": "Current password",
-      "nouveau": "New password",
-      "confirmation": "Confirm the new password",
-      "enregistrer": "Change password",
-      "change": "Password changed",
-      "regles": {
-        "longueur": "At least 8 characters",
-        "majuscule": "One capital letter",
-        "chiffre": "One number",
-        "special": "One special character"
-      },
-      "erreurs": {
-        "actuel": "Enter your current password.",
-        "faux": "The current password is incorrect.",
-        "regles": "The new password does not meet all the rules.",
-        "different": "The two passwords do not match."
-      }
-    },
     "langue": {
       "titre": "Language",
       "texte": "The app language, kept in this browser.",
@@ -198,24 +178,7 @@
       },
       "changee": "Language changed"
     },
-    "suppression": {
-      "titre": "Delete my account",
-      "texte": "Your account and notifications will be deleted. Applications already sent stay with the institutions.",
-      "bouton": "Delete my account",
-      "confirmerTitre": "Permanently delete your account?",
-      "confirmerTexte": "Enter your password to confirm. This cannot be undone.",
-      "motDePasse": "Password",
-      "annuler": "Cancel",
-      "confirmer": "Delete permanently",
-      "faite": "Your account has been deleted",
-      "faux": "Incorrect password.",
-      "erreurs": {
-        "vide": "Enter your password."
-      }
-    },
     "notifications": {
-      "titre": "Notifications",
-      "texte": "Choose, for each topic, how YIBOLO lets you know.",
       "sujet": "Topic",
       "canaux": {
         "sms": "Text",
@@ -256,7 +219,7 @@
         },
         "consultation": {
           "titre": "Consultations",
-          "texte": "Your consultant profile, expertise and documents, and later your appointments and assignments."
+          "texte": "The verification of your consultant profile, your expertise and documents, your requests, appointments, assignments and training sessions."
         }
       },
       "smsA": "Text messages are sent to {{numero}}.",
@@ -281,7 +244,9 @@
           "titre": "Replies from YIBOLO support",
           "texte": "When the YIBOLO team answers your requests."
         }
-      }
+      },
+      "reglages": "Notification settings",
+      "reglagesAide": "Your notifications always arrive in the app. Choose whether you also receive them by text message or email."
     },
     "titre": "Settings",
     "emploi": {
@@ -313,9 +278,24 @@
       "notifications": "Notifications",
       "securite": "Security",
       "preferences": "Preferences",
-      "compte": "Account"
+      "compte": "Account and access"
     },
-    "sousTitre": "Your notifications, password, language and account."
+    "sousTitre": "Manage your account, security, notifications and preferences.",
+    "compte": {
+      "titre": "Account and access",
+      "description": "Sign-in details and account management.",
+      "modifier": "Edit my profile",
+      "modifierCourt": "Edit",
+      "photoAlt": "Photo of {{nom}}",
+      "role": "Individual",
+      "nom": "Full name",
+      "telephone": "Phone",
+      "email": "Email",
+      "sansEmail": "No email",
+      "securite": "Account security",
+      "motDePasse": "Change password",
+      "motDePasseAide": "Update your password regularly."
+    }
   },
   "pages": {
     "profil": "My profile",

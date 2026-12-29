@@ -14,6 +14,6 @@ export function MesNotifications() {
   if (account.ecoleId) return <Navigate to={ROUTES.pro.settings('notifications')} replace />
   if (account.role === 'entreprise') return <Navigate to={ROUTES.entreprise.parametres('notifications')} replace />
   if (account.role === 'consultant') return <Navigate to={ROUTES.espaceConsultant.parametres('notifications')} replace />
-  if (account.role === 'utilisateur') return <Navigate to={ROUTES.parametres()} replace />
+  if (account.role === 'utilisateur') return <Navigate to={ROUTES.parametres('notifications')} replace />
   return <Navigate to={account.home} replace />
 }

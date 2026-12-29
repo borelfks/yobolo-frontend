@@ -30,16 +30,19 @@ const typeDuCompteConnecte = (c: Compte) => (c.role === 'utilisateur' ? 'personn
 const maintenant = () => new Date().toISOString()
 
 /**
- * La double authentification est activée : par l'école du compte, ou celle où
- * une personne invitée était entrée (espace pro › Paramètres › Sécurité), ou
- * par le membre de l'équipe YIBOLO (administration › Paramètres › Sécurité).
+ * La double authentification est activée : dans Paramètres › Sécurité de l'espace
+ * (école, entreprise, consultant ; ou celui où une personne invitée était entrée),
+ * dans ceux d'une personne, ou par le membre de l'équipe YIBOLO (administration › Paramètres › Sécurité).
  * Un code est alors demandé à la connexion.
  */
 async function deuxFacteursActive(compte: Compte, comptes: Compte[]) {
   if (compte.equipe) return compte.equipe.doubleAuthentification === true
-  const ecoleId = compte.ecoleId ?? comptes.find((c) => c.id === compte.espaceActif)?.ecoleId
-  if (!ecoleId) return false
-  const reglages = (await data.list('parametres')).find((p) => p.id === ecoleId)?.valeurs ?? {}
+  // Les réglages de l'espace où l'on entre (celui où une personne invitée était entrée, sinon le compte lui-même) :
+  // école, entreprise, consultant (sa fiche), ou le compte d'une personne (2026-12-28 ; avant, seule l'école était lue).
+  const cible = comptes.find((c) => c.id === compte.espaceActif) ?? compte
+  const id = cible.ecoleId ?? cible.entrepriseId ?? (cible.role === 'consultant' ? (cible.consultantId ?? cible.id) : cible.role === 'utilisateur' ? cible.id : undefined)
+  if (!id) return false
+  const reglages = (await data.list('parametres')).find((p) => p.id === id)?.valeurs ?? {}
   return reglages['securite.deuxFacteurs'] === true
 }
 

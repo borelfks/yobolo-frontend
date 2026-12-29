@@ -2,15 +2,16 @@ import { dateDesDonnees } from '@/shared/utils/dates'
 import { formaterNumero } from '@/shared/utils/telephone'
 import type { Etablissement, ModeCours, PointCle, SemestreProgramme, TypeEcole } from '@/shared/types'
 import { MAX_POINTS_CLES } from '@/shared/utils/pointsCles'
+import type { Valeurs } from '@/shared/utils/reglages'
+
+// Les réglages simples (valeurs rangées par clé) sont communs à tous les comptes : `shared/utils/reglages.ts`.
+export { oui, prefixer, sousCles, texte, type Valeurs } from '@/shared/utils/reglages'
 
 /**
  * Écritures de l'espace pro : mise en forme des valeurs enregistrées dans la
  * base de test. Elles restent en français, au même format que les données de
  * la maquette (les données ne se traduisent pas).
  */
-
-/** Réglages de l'espace pro : valeurs simples rangées par clé (`profil.nom`, `compte.email`…). */
-export type Valeurs = Record<string, string | boolean>
 
 /** Date du jour au format des données de démo : « 23 nov. 2026 ». */
 export const dateDuJour = (d = new Date()) => dateDesDonnees(d)
@@ -21,29 +22,6 @@ export const dateDuJour = (d = new Date()) => dateDesDonnees(d)
 export function decoupeFichier(fichier: string) {
   const m = /^(.*)\.([a-z0-9]+)$/i.exec(fichier)
   return m ? { nom: m[1] || fichier, type: (m[2] ?? '').toUpperCase() } : { nom: fichier, type: '—' }
-}
-
-/** Valeur lue dans les réglages : texte enregistré, sinon la valeur de la maquette. */
-export function texte(valeurs: Valeurs, cle: string, defaut: string) {
-  const v = valeurs[cle]
-  return typeof v === 'string' ? v : defaut
-}
-
-/** Interrupteur lu dans les réglages : valeur enregistrée, sinon celle de la maquette. */
-export function oui(valeurs: Valeurs, cle: string, defaut: boolean) {
-  const v = valeurs[cle]
-  return typeof v === 'boolean' ? v : defaut
-}
-
-/** Ajoute un préfixe aux clés (`nom` → `profil.nom`). */
-export function prefixer(prefixe: string, valeurs: Valeurs): Valeurs {
-  return Object.fromEntries(Object.entries(valeurs).map(([k, v]) => [`${prefixe}.${k}`, v]))
-}
-
-/** Les valeurs d'un préfixe, sans le préfixe (`profil.nom` → `nom`). */
-export function sousCles(prefixe: string, valeurs: Valeurs): Valeurs {
-  const debut = `${prefixe}.`
-  return Object.fromEntries(Object.entries(valeurs).filter(([k]) => k.startsWith(debut)).map(([k, v]) => [k.slice(debut.length), v]))
 }
 
 /* --- Profil de l'établissement -------------------------------------------- */

@@ -126,7 +126,7 @@ export function SectionCadres() {
             <AstuceCompte titre="Astuce" texte="Un profil professionnel complet augmente vos chances (AstuceCompte)." />
           </CarteCompte>
           <CarteCompte danger>
-            <EnTeteCompte titre="Supprimer mon compte" texte="Carte « danger » : bordure rouge." />
+            <EnTeteCompte titre="Action définitive" texte="Carte « danger » : bordure rouge." />
           </CarteCompte>
         </div>
       </Rangee>

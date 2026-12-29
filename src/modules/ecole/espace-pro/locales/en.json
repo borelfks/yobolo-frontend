@@ -907,43 +907,6 @@
       "motDePasse": "Change the password",
       "motDePasseAide": "Update your password regularly."
     },
-    "securite": {
-      "motDePasse": "Change the password",
-      "actuel": "Current password",
-      "nouveau": "New password",
-      "confirmation": "Confirm the password",
-      "regles": {
-        "longueur": "At least 8 characters",
-        "majuscule": "One capital letter",
-        "chiffre": "One number",
-        "special": "One special character"
-      },
-      "mettreAJour": "Update",
-      "erreurs": {
-        "actuel": "Enter your current password.",
-        "nouveau": "The new password must meet the 4 rules below.",
-        "confirmation": "The two passwords do not match.",
-        "incorrect": "The current password is incorrect."
-      },
-      "motDePasseChange": "Your password has been changed.",
-      "deuxFacteursTitre": "Two-step verification (2FA)",
-      "codeTelephone": "Code by phone",
-      "codeTelephoneAide": "A code is sent to {{numero}} at each sign-in.",
-      "activee": "On",
-      "desactivee": "Off",
-      "deuxFacteursActive": "Two-step verification is on.",
-      "deuxFacteursDesactive": "Two-step verification is off.",
-      "sessions": "Active sessions",
-      "cetAppareil": "This device, this browser",
-      "sessionActuelle": "Current session",
-      "activite": "Recent security activity",
-      "aucuneActivite": "No activity recorded yet.",
-      "evenements": {
-        "connexion": "Successful sign-in",
-        "echec": "Failed attempt",
-        "motDePasse": "Password changed"
-      }
-    },
     "notifications": {
       "titre": "Notifications",
       "toutLire": "Mark all as read",

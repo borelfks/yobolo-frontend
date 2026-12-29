@@ -2,22 +2,24 @@ import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
-import { ChangerMotDePasse, ChoixLangueCompte, ReglagesNotifications, SuppressionCompte } from '@/modules/compte/mon-espace/components/ParametresCompte'
+import { Securite } from '@/modules/compte/auth/components/Securite'
+import { ChoixLangueCompte, CompteEtAcces, ReglagesNotifications } from '@/modules/compte/mon-espace/components/ParametresCompte'
 import { EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { ListeNotifications } from '@/shared/blocs/Notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
-const SECTIONS = ['', 'securite', 'preferences', 'compte'] as const
+const SECTIONS = ['', 'securite', 'notifications', 'preferences'] as const
 type Section = (typeof SECTIONS)[number]
-const CLES = { '': 'notifications', securite: 'securite', preferences: 'preferences', compte: 'compte' } as const
+const CLES = { '': 'compte', securite: 'securite', notifications: 'notifications', preferences: 'preferences' } as const
 
 /**
- * « Paramètres » d'une personne, organisés comme ceux de l'entreprise (demande
- * du 2026-12-28 : « mélangé, avec les onglets ») : Notifications (la liste et
- * ses réglages SMS / e-mail ; la cloche y mène), Sécurité (mot de passe),
- * Préférences (langue), Compte (suppression). Ce que voient les entreprises :
- * Profil professionnel › Confidentialité et visibilité.
+ * « Paramètres » d'une personne, sur le modèle de ceux de l'école (demande du
+ * 2026-12-28) : Compte et accès (son compte, la sécurité ; pas de suppression du compte) ·
+ * Sécurité (celle de l'école : mot de passe, double authentification, session, activité) ·
+ * Notifications (la liste, la cloche y mène ; un lien vers leurs réglages) · Préférences
+ * (paramètres de notifications SMS / e-mail, langue). Ce que voient les
+ * entreprises : Profil professionnel › Confidentialité et visibilité.
  */
 export function MesParametres() {
   const { t } = useTranslation('espace', { keyPrefix: 'parametres' })
@@ -35,18 +37,22 @@ export function MesParametres() {
         miettes={[{ label: t('titre'), to: ROUTES.parametres() }, ...(ouverte ? [{ label: libelle(ouverte) }] : [])]}
         titre={t('titre')}
         sousTitre={t('sousTitre')}
-        onglets={SECTIONS.map((s) => ({ label: libelle(s), to: ROUTES.parametres(s || undefined), end: s === '' }))}
+        onglets={SECTIONS.map((s) => ({ label: libelle(s), to: ROUTES.parametres(s || undefined) }))}
       />
       <ChargementDonnees fallback={<SquelettePro cartes={2} entete={false} />}>
-        {ouverte === '' && (
+        {ouverte === '' && <CompteEtAcces />}
+        {ouverte === 'securite' && <Securite />}
+        {ouverte === 'notifications' && (
           <>
-            <ListeNotifications compteId={account.id} adresse={ROUTES.parametres()} />
-            <ReglagesNotifications />
+            <ListeNotifications compteId={account.id} adresse={ROUTES.parametres('notifications')} reglages={ROUTES.parametres('preferences')} />
           </>
         )}
-        {ouverte === 'securite' && <ChangerMotDePasse />}
-        {ouverte === 'preferences' && <ChoixLangueCompte />}
-        {ouverte === 'compte' && <SuppressionCompte />}
+        {ouverte === 'preferences' && (
+          <>
+            <ReglagesNotifications />
+            <ChoixLangueCompte />
+          </>
+        )}
       </ChargementDonnees>
     </CadreMonCompte>
   )

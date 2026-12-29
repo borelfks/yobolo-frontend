@@ -8,7 +8,7 @@ import { ReglagesNotifications } from '@/modules/compte/mon-espace/components/Pa
 import { BandeauVerification, EnteteEspace } from '@/modules/consultation/espace-consultant/components/BlocsEspace'
 import { useMoiConsultant } from '@/modules/consultation/espace-consultant/hooks/useMoiConsultant'
 import { Compte } from '@/modules/ecole/espace-pro/components/parametres/Compte'
-import { Securite } from '@/modules/ecole/espace-pro/components/parametres/Securite'
+import { Securite } from '@/modules/compte/auth/components/Securite'
 import { CartePro, SquelettePro } from '@/shared/blocs/BlocsPro'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
@@ -31,8 +31,8 @@ const MOYENS = ['mtn', 'orange'] as const
 
 /**
  * Paramètres du consultant (canevas, page 5) : Compte et Sécurité (ceux de
- * l'espace pro, un seul code), Notifications (la liste et ses réglages SMS /
- * e-mail, comme l'entreprise ; la cloche y mène, 2026-12-28), Encaissement (où YIBOLO verse ses gains) et
+ * l'espace pro, un seul code), Notifications (la liste, la cloche y mène ; un lien vers
+ * leurs réglages SMS / e-mail, rangés dans Préférences, 2026-12-28), Encaissement (où YIBOLO verse ses gains) et
  * Préférences (la durée et les modes proposés quand il crée un service).
  */
 export function ParametresConsultant() {
@@ -61,14 +61,14 @@ function Page() {
       />
       {onglet === 'compte' && <Compte />}
       {onglet === 'securite' && <Securite />}
-      {onglet === 'notifications' && account && (
+      {onglet === 'notifications' && account && <ListeNotifications compteId={account.id} adresse={ROUTES.espaceConsultant.parametres('notifications')} reglages={ROUTES.espaceConsultant.parametres('preferences')} />}
+      {onglet === 'encaissement' && <Encaissement key={moi.encaissement?.compte ?? ''} moi={moi} />}
+      {onglet === 'preferences' && (
         <>
-          <ListeNotifications compteId={account.id} adresse={ROUTES.espaceConsultant.parametres('notifications')} />
           <ReglagesNotifications sujets={SUJETS_NOTIFICATION_CONSULTANT} />
+          <Preferences key={JSON.stringify(moi.preferences ?? {})} moi={moi} />
         </>
       )}
-      {onglet === 'encaissement' && <Encaissement key={moi.encaissement?.compte ?? ''} moi={moi} />}
-      {onglet === 'preferences' && <Preferences key={JSON.stringify(moi.preferences ?? {})} moi={moi} />}
     </div>
   )
 }

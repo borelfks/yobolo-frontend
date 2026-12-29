@@ -162,7 +162,7 @@ En-tête : couverture, logo, nom, lieu, « Agréée » (si un agrément est enre
 ## 8. Compte de la personne physique
 
 - **Mon profil** (`/profil`) : civilité, prénom, nom, nationalité, date de naissance, téléphone (WhatsApp ; un nouveau numéro est confirmé par code), e-mail, résidence, photo (enregistrée dès qu'elle est choisie).
-- **Paramètres** (`/parametres/:onglet?`, en onglets comme ceux de l'entreprise, 2026-12-28) : **Notifications** (la liste, puis les réglages par sujet, **SMS** et **E-mail** ; une notification arrive toujours dans l'application) · Sécurité (mot de passe : 8 caractères, une majuscule, un chiffre, un caractère spécial) · Préférences (langue) · Compte (supprimer mon compte). Ce que voient les entreprises : Profil professionnel › Confidentialité et visibilité.
+- **Paramètres** (`/parametres/:onglet?`, sur le modèle de ceux de l'école, 2026-12-28) : Compte et accès (son compte, modifié dans Mon profil ; pas de suppression du compte) · Sécurité (celle de l'école : mot de passe de 8 caractères avec une majuscule, un chiffre et un caractère spécial, double authentification, session, activité) · **Notifications** (la liste ; un lien vers leurs réglages) · Préférences (paramètres de notifications par sujet, **SMS** et **E-mail** ; une notification arrive toujours dans l'application ; langue). Ce que voient les entreprises : Profil professionnel › Confidentialité et visibilité.
 - **Notifications** (Paramètres › Notifications ; `/notifications` y mène) : Toutes / Non lues, « Nouvelles » puis « Plus tôt » ; un clic la marque lue et ouvre ce dont elle parle ; « Tout marquer comme lu » ; pas de bouton par notification.
 - **Mes favoris** (`/favoris`) : filtres Tous · Formations · Établissements · Offres · Publications avec leur nombre ; retirer, tout supprimer ; astuce selon le compte.
 - **Profil professionnel**, **Mes candidatures** : § 10.
@@ -184,7 +184,7 @@ Un seul espace pour les IPES, CFP, Autres et auto-écoles, menu adapté au type.
 | **Permis & tarifs** (auto-école) | `/pro/ecole/permis` | permis proposés, prix de chacun, ce que comprend le tarif |
 | **Planning** (auto-école) | `/pro/ecole/planning` | sessions : permis, date, jours, horaires, durée, places |
 | **Statistiques** | `/pro/ecole/statistiques` | période, vues, provenance, téléchargements, formations (ou permis) les plus consultées, activités, export PDF ; tout est mesuré |
-| **Paramètres** | `/pro/ecole/parametres/:onglet?` | Compte · Sécurité (`securite` : mot de passe, double authentification, sessions, activité) · Notifications (la liste et les réglages SMS / E-mail) · Préférences (visibilité des contacts, de l'adresse, des avis) · Utilisateurs (`utilisateurs`, « Inviter un utilisateur ») · À propos (`a-propos`) |
+| **Paramètres** | `/pro/ecole/parametres/:onglet?` | Compte · Sécurité (`securite` : mot de passe, double authentification, sessions, activité) · Notifications (la liste, un lien vers leurs réglages) · Préférences (visibilité des contacts, de l'adresse, des avis ; paramètres de notifications SMS / E-mail ; langue) · Utilisateurs (`utilisateurs`, « Inviter un utilisateur ») · À propos (`a-propos`) |
 
 Une école garde ses favoris (2026-12-28), comme une entreprise et un consultant : dans « Mes favoris » du menu de son espace.
 

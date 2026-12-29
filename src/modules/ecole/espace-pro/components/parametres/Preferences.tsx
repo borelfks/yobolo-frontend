@@ -6,12 +6,13 @@ import { Button } from '@/shared/shadcn/button'
 import { Switch } from '@/shared/shadcn/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import { CartePro, LigneReglage } from '@/shared/blocs/BlocsPro'
-import { useReglages } from '@/modules/ecole/espace-pro/hooks/useReglages'
+import { useReglages } from '@/modules/compte/auth/hooks/useReglages'
 import { PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { ReglagesNotificationsEcole } from '@/modules/ecole/espace-pro/components/parametres/Notifications'
 
 const VISIBILITE = ['contacts', 'adresse', 'avis'] as const
 
-/** 7.4 Préférences : visibilité de la fiche (Enregistrer), langue (tout de suite). */
+/** 7.4 Préférences : visibilité de la fiche (Enregistrer), paramètres de notifications et langue (tout de suite). */
 export function Preferences() {
   const { t, i18n } = useTranslation('pro', { keyPrefix: 'parametres.preferences' })
   const { t: tp } = useTranslation('pro')
@@ -29,6 +30,7 @@ export function Preferences() {
           ))}
         </div>
       </CartePro>
+      <ReglagesNotificationsEcole />
       <CartePro titre={t('langue')}>
         <ToggleGroup type="single" variant="outline" size="lg" value={langueActive(i18n.language)} onValueChange={(v) => v && void i18n.changeLanguage(v)} aria-label={t('langue')} className="flex-wrap">
           {LANGUES.map((l) => (

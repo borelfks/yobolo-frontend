@@ -169,26 +169,6 @@
     "sansPhoto": "Pas de photo"
   },
   "parametres": {
-    "motDePasse": {
-      "titre": "Changer mon mot de passe",
-      "actuel": "Mot de passe actuel",
-      "nouveau": "Nouveau mot de passe",
-      "confirmation": "Confirmer le nouveau mot de passe",
-      "enregistrer": "Changer le mot de passe",
-      "change": "Mot de passe changé",
-      "regles": {
-        "longueur": "8 caractères au moins",
-        "majuscule": "Une majuscule",
-        "chiffre": "Un chiffre",
-        "special": "Un caractère spécial"
-      },
-      "erreurs": {
-        "actuel": "Indiquez votre mot de passe actuel.",
-        "faux": "Le mot de passe actuel est incorrect.",
-        "regles": "Le nouveau mot de passe ne respecte pas toutes les règles.",
-        "different": "Les deux mots de passe ne sont pas identiques."
-      }
-    },
     "langue": {
       "titre": "Langue",
       "texte": "La langue de l’application, gardée dans ce navigateur.",
@@ -198,24 +178,7 @@
       },
       "changee": "Langue changée"
     },
-    "suppression": {
-      "titre": "Supprimer mon compte",
-      "texte": "Votre compte et vos notifications seront supprimés. Les dossiers déjà envoyés restent chez les établissements.",
-      "bouton": "Supprimer mon compte",
-      "confirmerTitre": "Supprimer définitivement votre compte ?",
-      "confirmerTexte": "Saisissez votre mot de passe pour confirmer. Cette action est définitive.",
-      "motDePasse": "Mot de passe",
-      "annuler": "Annuler",
-      "confirmer": "Supprimer définitivement",
-      "faite": "Votre compte a été supprimé",
-      "faux": "Mot de passe incorrect.",
-      "erreurs": {
-        "vide": "Saisissez votre mot de passe."
-      }
-    },
     "notifications": {
-      "titre": "Notifications",
-      "texte": "Choisissez, pour chaque sujet, comment YIBOLO vous prévient.",
       "sujet": "Sujet",
       "canaux": {
         "sms": "SMS",
@@ -256,7 +219,7 @@
         },
         "consultation": {
           "titre": "Consultations",
-          "texte": "Votre profil de consultant, vos expertises, vos documents, et plus tard vos rendez-vous et vos missions."
+          "texte": "La vérification de votre profil de consultant, vos expertises et vos documents, vos demandes, vos rendez-vous, vos missions et vos formations."
         }
       },
       "smsA": "Les SMS sont envoyés au {{numero}}.",
@@ -281,7 +244,9 @@
           "titre": "Réponses de l’assistance YIBOLO",
           "texte": "Quand l’équipe YIBOLO répond à vos demandes."
         }
-      }
+      },
+      "reglages": "Paramètres de notifications",
+      "reglagesAide": "Vos notifications arrivent toujours dans l’application. Choisissez si vous les recevez aussi par SMS ou par e-mail."
     },
     "titre": "Paramètres",
     "emploi": {
@@ -313,9 +278,24 @@
       "notifications": "Notifications",
       "securite": "Sécurité",
       "preferences": "Préférences",
-      "compte": "Compte"
+      "compte": "Compte et accès"
     },
-    "sousTitre": "Vos notifications, votre mot de passe, votre langue et votre compte."
+    "sousTitre": "Gérez votre compte, la sécurité, vos notifications et vos préférences.",
+    "compte": {
+      "titre": "Compte et accès",
+      "description": "Informations de connexion et gestion de votre compte.",
+      "modifier": "Modifier mon profil",
+      "modifierCourt": "Modifier",
+      "photoAlt": "Photo de {{nom}}",
+      "role": "Personne physique",
+      "nom": "Nom et prénom",
+      "telephone": "Téléphone",
+      "email": "E-mail",
+      "sansEmail": "Aucun e-mail",
+      "securite": "Sécurité du compte",
+      "motDePasse": "Modifier le mot de passe",
+      "motDePasseAide": "Mettez à jour votre mot de passe régulièrement."
+    }
   },
   "pages": {
     "profil": "Mon profil",

@@ -26,7 +26,7 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 **Une seule table** (`notificationsCompte`) et **une seule liste** (`ListeNotifications`, `shared/blocs/Notifications.tsx`) pour tous les comptes (décision du 2026-12-15 ; avant, les écoles avaient une table à part dont les notifications ne menaient nulle part).
 | Compte | Page | Cloche |
 |---|---|---|
-| Personne | Paramètres › Notifications (`/parametres`, onglet par défaut ; `/notifications` y mène, 2026-12-28) | idem |
+| Personne | Paramètres › Notifications (`/parametres/notifications` ; `/notifications` y mène ; leurs réglages dans Préférences, 2026-12-28) | idem |
 | Consultant | Paramètres › Notifications de son espace (`/notifications` y mène, 2026-12-28) | idem |
 | École (et auto-école) | Paramètres › Notifications de l'espace pro (`/notifications` y mène) | idem |
 | Entreprise | Paramètres › Notifications de son espace (`/notifications` y mène) | idem |

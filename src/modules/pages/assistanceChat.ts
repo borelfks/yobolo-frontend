@@ -26,7 +26,7 @@ const SYNONYMES: Record<string, string> = {
   chercher: 'trouver', recherche: 'trouver', rechercher: 'trouver', find: 'trouver', cursu: 'formation', filiere: 'formation', diplome: 'formation',
   appeler: 'contacter', joindre: 'contacter', telephoner: 'contacter', ecrire: 'contacter', contact: 'contacter',
   sauvegarder: 'favori', garder: 'favori', enregistrer: 'favori', enregistre: 'favori', favourite: 'favori',
-  inscrire: 'creer', inscription: 'creer', ouvrir: 'creer', create: 'creer', effacer: 'supprimer', fermer: 'supprimer', delete: 'supprimer',
+  inscrire: 'creer', inscription: 'creer', ouvrir: 'creer', create: 'creer',
   permi: 'auto', conduite: 'auto', conduire: 'auto', driving: 'auto', licence: 'auto', license: 'auto',
 }
 

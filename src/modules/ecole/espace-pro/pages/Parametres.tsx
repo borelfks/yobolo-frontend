@@ -7,7 +7,7 @@ import { APropos } from '@/modules/ecole/espace-pro/components/parametres/APropo
 import { Compte } from '@/modules/ecole/espace-pro/components/parametres/Compte'
 import { Notifications } from '@/modules/ecole/espace-pro/components/parametres/Notifications'
 import { Preferences } from '@/modules/ecole/espace-pro/components/parametres/Preferences'
-import { Securite } from '@/modules/ecole/espace-pro/components/parametres/Securite'
+import { Securite } from '@/modules/compte/auth/components/Securite'
 import { Utilisateurs } from '@/modules/ecole/espace-pro/components/parametres/Utilisateurs'
 
 const SECTIONS = ['', 'securite', 'notifications', 'preferences', 'utilisateurs', 'a-propos'] as const

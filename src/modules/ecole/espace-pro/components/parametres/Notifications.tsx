@@ -7,23 +7,31 @@ import { cn } from '@/shared/utils/cn'
 import { CartePro } from '@/shared/blocs/BlocsPro'
 import { ListeNotifications } from '@/shared/blocs/Notifications'
 import { ROUTES } from '@/shared/utils/routes'
-import { useReglages } from '@/modules/ecole/espace-pro/hooks/useReglages'
+import { useReglages } from '@/modules/compte/auth/hooks/useReglages'
 import { sousCles } from '@/modules/ecole/espace-pro/proData'
 import { CANAUX_NOTIFICATION, SUJETS_NOTIFICATION_ECOLE, cleNotificationEcole, preferenceEcole } from '@/shared/utils/notifications'
 
 /** Le tableau des réglages : le sujet, puis une colonne par canal. */
 const COLONNES = 'grid grid-cols-[minmax(0,1fr)_repeat(2,56px)] items-center gap-x-1 sm:grid-cols-[minmax(0,1fr)_repeat(2,72px)]'
 
-/** 7.3 Notifications : la liste (la même que celle des autres comptes), puis les réglages par sujet et par canal (enregistrés tout de suite). */
+/**
+ * 7.3 Notifications : la liste (la même que celle des autres comptes) et un petit lien vers leurs
+ * réglages, rangés dans Préférences (demande du 2026-12-28).
+ */
 export function Notifications() {
+  const { account } = useSession()
+  if (!account) return null
+  return <ListeNotifications compteId={account.id} adresse={ROUTES.pro.settings('notifications')} reglages={ROUTES.pro.settings('preferences')} />
+}
+
+/** « Paramètres de notifications » de l'école (onglet Préférences) : par sujet et par canal, enregistrés tout de suite. */
+export function ReglagesNotificationsEcole() {
   const { t } = useTranslation('pro', { keyPrefix: 'parametres.notifications' })
   const { ecole } = useMonEcole()
-  const { account } = useSession()
   const reglages = useReglages('notifications')
   const valeurs = sousCles('notifications', useParametres(ecole.id))
   return (
     <>
-      {account && <ListeNotifications compteId={account.id} adresse={ROUTES.pro.settings('notifications')} />}
       <CartePro titre={t('reglages')} description={t('reglagesAide')}>
         <div role="table" aria-label={t('reglages')}>
           <div role="row" className={cn(COLONNES, 'pb-1 text-xs font-bold text-muted-foreground')}>

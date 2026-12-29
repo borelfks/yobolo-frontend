@@ -14,7 +14,6 @@ export type ThemeAide = (typeof THEMES_AIDE)[number]
 export const QUESTIONS_AIDE = [
   { id: 'creerCompte', theme: 'compte' },
   { id: 'motDePasse', theme: 'compte' },
-  { id: 'supprimer', theme: 'compte' },
   { id: 'trouverFormation', theme: 'ecoles' },
   { id: 'verifie', theme: 'ecoles' },
   { id: 'contacter', theme: 'ecoles' },
