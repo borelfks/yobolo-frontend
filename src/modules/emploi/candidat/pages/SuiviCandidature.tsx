@@ -24,6 +24,7 @@ import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
 import { entretienDe } from '@/shared/utils/entretiens'
 import { notifierEntreprise } from '@/shared/utils/notifications'
+import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
 
 const VUES = ['', 'messages'] as const
@@ -105,7 +106,7 @@ function Suivi({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
       <ResumeCandidature c={c} offre={o} />
       <div className="grid gap-2 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-4">
         <div className="flex flex-col gap-2 lg:gap-4">
-          <CarteTitre icone={Layers} titre={t('offreEntreprise')}>
+          <CarteTitre icone={Layers} titre={t('offreEntreprise')} pliable>
             <span className="flex items-center gap-3">
               <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-12 shrink-0 rounded-md border border-border text-xs" />
               <b className="flex min-w-0 items-center gap-1.5 text-sm [overflow-wrap:anywhere] text-foreground">
@@ -125,7 +126,7 @@ function Suivi({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
               </Lien>
             </Button>
           </CarteTitre>
-          <CarteTitre icone={FileText} titre={t('dossierTransmisCourt')}>
+          <CarteTitre icone={FileText} titre={t('dossierTransmisCourt')} pliable>
             <p className="text-sm text-foreground-soft">{t('dossierTransmisTexte')}</p>
             <DocumentsTransmis c={c} />
             <Button asChild variant="outline" className="self-start">
@@ -156,25 +157,23 @@ function Suivi({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
           </CarteTitre>
         </div>
       </div>
-      <div className="grid gap-2 lg:grid-cols-3 lg:items-start lg:gap-4">
-        <Encadre ton="info" icone={Lightbulb}>
-          <b>{t('conseils.titre')}</b> {t('conseils.texte')}
-        </Encadre>
-        <div className="flex flex-col gap-1.5 px-4 lg:px-0">
-          <Button asChild variant="outline">
+      {/* Les deux actions toujours côte à côte (aussi sur téléphone), chacune avec sa petite explication dessous. */}
+      <div className={cn('grid items-start gap-2 px-4 lg:gap-4 lg:px-0', peutRetirer && 'grid-cols-2')}>
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Button asChild variant="outline" className="h-auto min-h-10 w-full py-2 whitespace-normal">
             <Lien to={ROUTES.candidature(c.id, 'messages')}>
               <MessageSquare aria-hidden />
               {t('contacter')}
             </Lien>
           </Button>
-          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span className="size-2 rounded-full bg-success" aria-hidden />
+          <span className="flex items-start gap-1.5 text-xs text-muted-foreground">
+            <span className="mt-1 size-2 shrink-0 rounded-full bg-success" aria-hidden />
             {t('messagerieOuverte')}
           </span>
         </div>
         {peutRetirer && (
-          <div className="flex flex-col gap-1.5 px-4 lg:px-0">
-            <Button variant="outline" className="border-destructive text-destructive hover:bg-destructive-soft hover:text-destructive" onClick={() => setARetirer(true)}>
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <Button variant="outline" className="h-auto min-h-10 w-full border-destructive py-2 whitespace-normal text-destructive hover:bg-destructive-soft hover:text-destructive" onClick={() => setARetirer(true)}>
               <Trash2 aria-hidden />
               {t('retirer')}
             </Button>
@@ -182,6 +181,9 @@ function Suivi({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
           </div>
         )}
       </div>
+      <Encadre ton="info" icone={Lightbulb} className="max-lg:mx-4">
+        <b>{t('conseils.titre')}</b> {t('conseils.texte')}
+      </Encadre>
       <AlertDialog open={aRetirer} onOpenChange={setARetirer}>
         <AlertDialogContent>
           <AlertDialogHeader>

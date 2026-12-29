@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { lieuOffre } from '@/modules/emploi/candidat/candidatCandidature'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { BadgeCheck, Bell, CalendarDays, CircleCheck, FileText, MapPin, Paperclip } from 'lucide-react'
+import { BadgeCheck, Bell, CalendarDays, ChevronDown, CircleCheck, FileText, MapPin, Paperclip } from 'lucide-react'
 import { data } from '@/data'
 import { useRegions, type OffreResumee } from '@/data/hooks'
 import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
@@ -204,12 +204,32 @@ export function NotificationsCandidature({ c, texte }: { c: Candidature; texte?:
   )
 }
 
-/** Une carte au titre avec icône (pages de candidature). */
-export function CarteTitre({ icone, titre, children, className }: { icone: typeof FileText; titre: string; children: ReactNode; className?: string }) {
+/**
+ * Une carte au titre avec icône (pages de candidature). `pliable` : sur téléphone,
+ * le titre plie et déplie la carte, fermée au départ (suivi d'une candidature, 2026-12-29).
+ */
+export function CarteTitre({ icone: Icone, titre, children, className, pliable = false }: { icone: typeof FileText; titre: string; children: ReactNode; className?: string; pliable?: boolean }) {
+  const [ouverte, setOuverte] = useState(false)
+  if (!pliable)
+    return (
+      <Carte className={cn('gap-3', className)}>
+        <TitreCarte icone={Icone}>{titre}</TitreCarte>
+        {children}
+      </Carte>
+    )
   return (
-    <Carte className={cn('gap-3', className)}>
-      <TitreCarte icone={icone}>{titre}</TitreCarte>
-      {children}
+    <Carte className={cn('gap-3', !ouverte && 'max-sm:gap-0', className)}>
+      <TitreCarte icone={Icone} className="max-sm:hidden">
+        {titre}
+      </TitreCarte>
+      <h2 className="sm:hidden">
+        <button type="button" aria-expanded={ouverte} onClick={() => setOuverte(!ouverte)} className="flex min-h-10 w-full items-center gap-2 text-left text-base font-bold text-foreground">
+          <Icone className="size-5 shrink-0 text-primary" aria-hidden />
+          <span className="min-w-0 flex-1">{titre}</span>
+          <ChevronDown className={cn('size-5 shrink-0 text-foreground-soft transition-transform motion-reduce:transition-none', ouverte && 'rotate-180')} aria-hidden />
+        </button>
+      </h2>
+      <div className={cn('flex flex-col gap-3', !ouverte && 'max-sm:hidden')}>{children}</div>
     </Carte>
   )
 }
