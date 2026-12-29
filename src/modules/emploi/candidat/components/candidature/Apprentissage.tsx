@@ -377,7 +377,7 @@ export function BrouillonApprentissage({ offre: o, brouillon: b }: { offre: Offr
         </span>
         <Input type="date" min={aujourdhui} aria-label={t('brouillon.rappelDate')} value={b.rappel ?? ''} onChange={(ev) => void changerRappel(ev.target.value)} className="sm:w-56" />
       </Carte>
-      <div className="flex flex-col gap-2 px-4 sm:flex-row sm:items-center sm:gap-3 sm:px-0">
+      <div className="flex flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3 sm:px-0">
         <Button asChild size="lg">
           <Lien to={ROUTES.postuler(o.id)}>
             <ArrowRight aria-hidden />
