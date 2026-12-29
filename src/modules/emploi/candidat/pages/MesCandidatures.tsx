@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { BriefcaseBusiness } from 'lucide-react'
 import { useCollection } from '@/data'
@@ -15,7 +16,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { Candidature } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
-import { dateRelative } from '@/shared/utils/dates'
+import { dateRelative, formaterDate, jourISO } from '@/shared/utils/dates'
 import { ROUTES } from '@/shared/utils/routes'
 import { entretienDe, FILTRES_ETAT, filtreDeLEtat, type FiltreEtat } from '@/shared/utils/entretiens'
 import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
@@ -62,8 +63,10 @@ function ListeCandidatures() {
   const nombre = (f: Filtre) => candidatures.filter((c) => f === 'toutes' || filtreDeLEtat(etatDe(c)) === f).length
   const affichees = candidatures.filter((c) => filtre === 'toutes' || filtreDeLEtat(etatDe(c)) === filtre)
   const offreDe = (c: Candidature) => offres.find((o) => o.id === c.offreId)
-
-
+  // Les candidatures commencées et pas encore envoyées (« Enregistrer et terminer plus tard », 2026-12-29), sous « Toutes ».
+  const brouillons = useCollection('brouillonsCandidature').filter((b) => b.compteId === account?.id && !candidatures.some((c) => c.offreId === b.offreId && c.statut !== 'retiree'))
+  const [aujourdhui] = useState(() => jourISO(new Date()))
+  const brouillonsVus = filtre === 'toutes' ? brouillons : []
 
   const etat = (c: Candidature) => {
     const x = etatDe(c)
@@ -77,8 +80,39 @@ function ListeCandidatures() {
         titre={t('candidatures.filtresAria')}
         puces={FILTRES.map((f) => ({ cle: f, vers: f === 'toutes' ? ROUTES.candidatures : `${ROUTES.candidatures}?statut=${f}`, libelle: t(`candidatures.filtres.${f}`, { count: nombre(f) }), actif: f === filtre }))}
       />
-      {affichees.length > 0 ? (
+      {affichees.length + brouillonsVus.length > 0 ? (
         <div>
+          {brouillonsVus.map((b) => {
+            const o = offres.find((x) => x.id === b.offreId)
+            if (!o) return null
+            // Le jour du rappel choisi est arrivé : la ligne le dit (« Me rappeler de reprendre »).
+            const rappel = b.rappel && (b.rappel <= aujourdhui ? t('candidatures.brouillon.rappelArrive') : t('candidatures.brouillon.rappel', { date: formaterDate(b.rappel, 'moyenne') }))
+            return (
+              <LigneCompte
+                key={b.id}
+                image={<LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-full text-2xl" />}
+                badges={
+                  <>
+                    <Badge variant="green">{t('apprentissage.brouillon.badge')}</Badge>
+                    <Badge variant="gray">{contrat(o)}</Badge>
+                  </>
+                }
+                titre={o.titre}
+                sous={`${o.entreprise.nom} · ${o.ville}`}
+                details={[t('candidatures.brouillon.enregistre', { quand: dateRelative(b.le) }), rappel].filter(Boolean).join(' · ')}
+                actions={
+                  <>
+                    <Button asChild size="md">
+                      <Lien to={ROUTES.postuler(o.id)}>{t('apprentissage.brouillon.reprendre')}</Lien>
+                    </Button>
+                    <Button asChild variant="secondary" size="md">
+                      <Lien to={ROUTES.offre(o.id)}>{t('candidatures.voirOffre')}</Lien>
+                    </Button>
+                  </>
+                }
+              />
+            )
+          })}
           {affichees.map((c) => {
             const o = offreDe(c)
             const envoyee = verifiee(c) ? t('candidatures.envoyeeVerifie', { quand: dateRelative(c.le) }) : t('candidatures.envoyee', { quand: dateRelative(c.le) })

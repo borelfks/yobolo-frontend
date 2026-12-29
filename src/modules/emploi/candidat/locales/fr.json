@@ -178,7 +178,8 @@
       "montantOffre": "indiqué dans l’offre",
       "paiement": "Paiement effectué sur YIBOLO avant le démarrage du contrat.",
       "reverse": "YIBOLO reverse le paiement à l’entreprise après déduction de sa commission.",
-      "visible": "Le montant et les modalités sont visibles avant toute confirmation."
+      "visible": "Le montant et les modalités sont visibles avant toute confirmation.",
+      "voirModalites": "Voir les modalités de paiement"
     }
   },
   "postuler": {
@@ -236,6 +237,11 @@
     "astuce": {
       "titre": "Astuce",
       "texte": "Un profil professionnel complet et validé augmente vos chances d’être recruté."
+    },
+    "brouillon": {
+      "enregistre": "Brouillon enregistré {{quand}}",
+      "rappel": "Rappel le {{date}}",
+      "rappelArrive": "Pensez à reprendre votre candidature"
     }
   },
   "echec": "Le changement n’a pas pu être enregistré. Réessayez.",
@@ -999,5 +1005,121 @@
     "completeLibelle": "Profil complété",
     "pourcentage": "{{pct}} %",
     "verrouille": "Dossier en cours de vérification : vous pourrez le modifier après la décision de YIBOLO."
+  },
+  "apprentissage": {
+    "verifiee": "Entreprise vérifiée",
+    "contratPayant": "Contrat payant",
+    "contrat": "Contrat d’apprentissage",
+    "voirModalites": "Voir les modalités de paiement",
+    "ariane": {
+      "candidatures": "Candidatures",
+      "detail": "Détail du contrat d’apprentissage",
+      "postuler": "Postuler"
+    },
+    "pieces": {
+      "identite": "Pièce d’identité",
+      "diplomes": "Diplômes",
+      "verifiee": "Vérifiée",
+      "verifies": "Vérifiés"
+    },
+    "cv": {
+      "titre": "CV YIBOLO",
+      "aJour": "À jour",
+      "texte": "Votre CV YIBOLO à jour, généré à partir de votre profil.",
+      "modifier": "Modifier"
+    },
+    "lettre": {
+      "aRelire": "À relire",
+      "relire": "Relire et modifier"
+    },
+    "postuler": {
+      "titre": "Postuler au contrat d’apprentissage",
+      "texte": "Vérifiez votre dossier et vos documents avant l’envoi.",
+      "dossierValide": "Dossier vérifié et validé — vous pouvez postuler",
+      "certifie": "Je confirme que les informations sont exactes et j’autorise leur transmission à l’entreprise.",
+      "envoyer": "Envoyer ma candidature",
+      "plusTard": "Enregistrer et terminer plus tard",
+      "information": "Cette action envoie votre candidature à l’entreprise. Elle ne vaut pas acceptation du contrat et ne déclenche pas le paiement du contrat. Les modalités de paiement du contrat d’apprentissage sont à consulter et à valider séparément sur YIBOLO avant tout paiement."
+    },
+    "brouillon": {
+      "toast": "Brouillon enregistré",
+      "toastTexte": "Votre progression a été sauvegardée.",
+      "titre": "Candidature enregistrée en brouillon",
+      "texte": "Votre progression est conservée. Vous pourrez reprendre la candidature quand vous serez prêt·e.",
+      "badge": "Brouillon — non envoyé",
+      "etapes": {
+        "dossier": "Dossier validé",
+        "preparation": "Préparation en cours",
+        "envoi": "Envoyer candidature",
+        "termine": "Terminé",
+        "actuelle": "Étape actuelle",
+        "aVenir": "À venir"
+      },
+      "aReprendre": "À reprendre",
+      "rienTransmis": "Aucune candidature n’a été transmise à l’entreprise. Aucun paiement n’est demandé à cette étape.",
+      "rappel": "Me rappeler de reprendre",
+      "rappelTexte": "Recevez un rappel pour continuer votre candidature (facultatif).",
+      "rappelDate": "Choisir une date (facultatif)",
+      "rappelOk": "Rappel prévu le {{date}}",
+      "rappelRetire": "Rappel retiré",
+      "reprendre": "Reprendre ma candidature",
+      "mesCandidatures": "Retour à mes candidatures",
+      "offres": "Retour aux offres"
+    },
+    "envoyee": {
+      "titre": "Candidature envoyée",
+      "texte": "Votre dossier a été transmis à l’entreprise.",
+      "reference": "Référence de candidature : {{reference}}",
+      "statut": "Statut : Transmise à l’entreprise",
+      "etapes": {
+        "envoyee": "Envoyée",
+        "etude": "Étude par l’entreprise",
+        "suite": "Suite communiquée"
+      },
+      "maintenant": "Que se passe-t-il maintenant ?",
+      "suites": {
+        "etude": "L’entreprise étudie votre profil et vos documents vérifiés.",
+        "demande": "Une demande d’information ou une réponse apparaîtra dans",
+        "contrat": "Si la candidature avance, les étapes du contrat et ses modalités de paiement seront présentées dans YIBOLO avant toute confirmation."
+      },
+      "mesCandidatures": "Mes candidatures",
+      "important": "Important :",
+      "importantTexte": "votre contrat n’est pas encore accepté et le paiement n’a pas encore été confirmé. Votre candidature a seulement été transmise à l’entreprise.",
+      "documents": "Documents transmis",
+      "suivre": "Suivre ma candidature",
+      "offres": "Revenir aux offres"
+    },
+    "modalites": {
+      "fil": "Modalités de paiement",
+      "titre": "Modalités de paiement du contrat d’apprentissage",
+      "charge": "Le paiement est à la charge de l’apprenti.",
+      "chargeTexte": "Vous paierez uniquement après acceptation de votre candidature et validation du contrat.",
+      "montant": "Montant indiqué dans l’offre : {{montant}}",
+      "comment": "Comment ça fonctionne ?",
+      "commentTexte": "YIBOLO collecte votre paiement, puis le transfère à l’entreprise après déduction de la commission applicable.",
+      "tranches": "Paiement par tranches",
+      "exemple": "Exemple à confirmer dans le contrat",
+      "tranchesTexte": "Le paiement peut être réparti en plusieurs tranches, selon les modalités définies dans le contrat. À titre illustratif :",
+      "tranche": {
+        "premiere": {
+          "nom": "Tranche 1 :",
+          "quand": "à la signature du contrat."
+        },
+        "deuxieme": {
+          "nom": "Tranche 2 :",
+          "quand": "selon l’échéancier convenu dans le contrat."
+        },
+        "derniere": {
+          "nom": "Dernière tranche :",
+          "quand": "selon l’échéancier convenu dans le contrat."
+        }
+      },
+      "fixe": "Montant fixé au contrat",
+      "precision": "Le montant exact, les dates de paiement et le nombre de tranches seront définis dans le contrat et vous seront clairement présentés avant tout paiement.",
+      "aucunPaiement": "Aucun paiement n’est demandé au dépôt de candidature.",
+      "retourCandidature": "Retour à ma candidature",
+      "retour": "Retour",
+      "telecharger": "Télécharger les modalités"
+    }
   }
 }

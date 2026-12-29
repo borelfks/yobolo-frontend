@@ -178,7 +178,8 @@
       "montantOffre": "shown in the offer",
       "paiement": "Payment made on YIBOLO before the contract starts.",
       "reverse": "YIBOLO passes the payment on to the company after deducting its commission.",
-      "visible": "The amount and terms are shown before you confirm anything."
+      "visible": "The amount and terms are shown before you confirm anything.",
+      "voirModalites": "See payment terms"
     }
   },
   "postuler": {
@@ -236,6 +237,11 @@
     "astuce": {
       "titre": "Tip",
       "texte": "A complete, validated professional profile improves your chance of being hired."
+    },
+    "brouillon": {
+      "enregistre": "Draft saved {{quand}}",
+      "rappel": "Reminder on {{date}}",
+      "rappelArrive": "Remember to pick up your application"
     }
   },
   "echec": "The change could not be saved. Try again.",
@@ -999,5 +1005,121 @@
     "completeLibelle": "Profile completed",
     "pourcentage": "{{pct}}%",
     "verrouille": "File being checked: you can edit it once YIBOLO has decided."
+  },
+  "apprentissage": {
+    "verifiee": "Verified company",
+    "contratPayant": "Fee-paying contract",
+    "contrat": "Apprenticeship",
+    "voirModalites": "See payment terms",
+    "ariane": {
+      "candidatures": "Applications",
+      "detail": "Apprenticeship details",
+      "postuler": "Apply"
+    },
+    "pieces": {
+      "identite": "Identity document",
+      "diplomes": "Diplomas",
+      "verifiee": "Verified",
+      "verifies": "Verified"
+    },
+    "cv": {
+      "titre": "YIBOLO CV",
+      "aJour": "Up to date",
+      "texte": "Your up-to-date YIBOLO CV, generated from your profile.",
+      "modifier": "Edit"
+    },
+    "lettre": {
+      "aRelire": "To review",
+      "relire": "Review and edit"
+    },
+    "postuler": {
+      "titre": "Apply for the apprenticeship",
+      "texte": "Check your file and documents before sending.",
+      "dossierValide": "File checked and approved — you can apply",
+      "certifie": "I confirm the information is accurate and I authorise it to be sent to the company.",
+      "envoyer": "Send my application",
+      "plusTard": "Save and finish later",
+      "information": "This sends your application to the company. It is not acceptance of the contract and does not trigger any payment. The apprenticeship payment terms are to be read and approved separately on YIBOLO before any payment."
+    },
+    "brouillon": {
+      "toast": "Draft saved",
+      "toastTexte": "Your progress has been saved.",
+      "titre": "Application saved as a draft",
+      "texte": "Your progress is kept. You can pick up your application whenever you are ready.",
+      "badge": "Draft — not sent",
+      "etapes": {
+        "dossier": "File approved",
+        "preparation": "In preparation",
+        "envoi": "Send application",
+        "termine": "Done",
+        "actuelle": "Current step",
+        "aVenir": "To come"
+      },
+      "aReprendre": "To pick up",
+      "rienTransmis": "No application has been sent to the company. No payment is requested at this stage.",
+      "rappel": "Remind me to pick it up",
+      "rappelTexte": "Get a reminder to continue your application (optional).",
+      "rappelDate": "Choose a date (optional)",
+      "rappelOk": "Reminder set for {{date}}",
+      "rappelRetire": "Reminder removed",
+      "reprendre": "Resume my application",
+      "mesCandidatures": "Back to my applications",
+      "offres": "Back to opportunities"
+    },
+    "envoyee": {
+      "titre": "Application sent",
+      "texte": "Your file has been sent to the company.",
+      "reference": "Application reference: {{reference}}",
+      "statut": "Status: Sent to the company",
+      "etapes": {
+        "envoyee": "Sent",
+        "etude": "Review by the company",
+        "suite": "Outcome shared"
+      },
+      "maintenant": "What happens now?",
+      "suites": {
+        "etude": "The company reviews your profile and verified documents.",
+        "demande": "A request for information or a reply will appear in",
+        "contrat": "If the application moves forward, the contract steps and payment terms will be shown in YIBOLO before anything is confirmed."
+      },
+      "mesCandidatures": "My applications",
+      "important": "Important:",
+      "importantTexte": "your contract has not been accepted yet and no payment has been confirmed. Your application has only been sent to the company.",
+      "documents": "Documents sent",
+      "suivre": "Track my application",
+      "offres": "Back to opportunities"
+    },
+    "modalites": {
+      "fil": "Payment terms",
+      "titre": "Apprenticeship payment terms",
+      "charge": "The apprentice pays the fee.",
+      "chargeTexte": "You only pay once your application is accepted and the contract is approved.",
+      "montant": "Amount shown in the offer: {{montant}}",
+      "comment": "How does it work?",
+      "commentTexte": "YIBOLO collects your payment, then passes it on to the company after deducting the applicable commission.",
+      "tranches": "Payment in instalments",
+      "exemple": "Example to be confirmed in the contract",
+      "tranchesTexte": "Payment can be split into several instalments, as set out in the contract. For example:",
+      "tranche": {
+        "premiere": {
+          "nom": "Instalment 1:",
+          "quand": "when the contract is signed."
+        },
+        "deuxieme": {
+          "nom": "Instalment 2:",
+          "quand": "according to the schedule agreed in the contract."
+        },
+        "derniere": {
+          "nom": "Final instalment:",
+          "quand": "according to the schedule agreed in the contract."
+        }
+      },
+      "fixe": "Amount set in the contract",
+      "precision": "The exact amount, payment dates and number of instalments will be set in the contract and clearly shown to you before any payment.",
+      "aucunPaiement": "No payment is requested when you apply.",
+      "retourCandidature": "Back to my application",
+      "retour": "Back",
+      "telecharger": "Download the terms"
+    }
   }
 }

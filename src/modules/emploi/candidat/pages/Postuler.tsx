@@ -24,6 +24,8 @@ import { correspondance, postesRecherches, profilVerifie } from '@/shared/utils/
 import { TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 import { CandidatureEnvoyee } from '@/modules/emploi/candidat/components/candidature/CandidatureEnvoyee'
+import { BrouillonApprentissage, EnvoyeeApprentissage, PostulerApprentissage } from '@/modules/emploi/candidat/components/candidature/Apprentissage'
+import { useCollection } from '@/data'
 
 const LETTRE_MAX = 3000
 const PIECES_MAX = 5
@@ -36,6 +38,8 @@ const PIECES_MAX = 5
  * récapitulatif, le contrôle avant envoi, le résumé de l'offre), 3. la
  * confirmation : « Candidature envoyée ». Seulement avec un profil vérifié ;
  * l'étape est dans l'adresse, la saisie est gardée d'une étape à l'autre.
+ * Un contrat d'apprentissage a ses propres écrans (images du client,
+ * 2026-12-29) : une seule page, le brouillon, sa « Candidature envoyée ».
  */
 export function Postuler() {
   const { id = '', tab = '' } = useParams({ strict: false })
@@ -54,15 +58,22 @@ function Contenu({ id, etape }: { id: string; etape: string }) {
   const o = useOffresResumees({ fermees: true }).find((x) => x.id === id)
   const profil = useProfilPro(account?.id)
   const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === id && c.statut !== 'retiree')
+  const brouillon = useCollection('brouillonsCandidature').find((b) => b.compteId === account?.id && b.offreId === id)
   if (!o) return <MessagePage type="404" />
+  const apprentissage = o.contrat === 'Apprentissage'
   // La fin du parcours : « Candidature envoyée ! », ici dans l'Emploi (le suivi, lui, est dans « Mon compte »).
-  if (etape === 'envoyee') return envoi ? <CandidatureEnvoyee c={envoi} offre={o} /> : <Navigate to={ROUTES.postuler(id)} replace />
+  if (etape === 'envoyee') return envoi ? apprentissage ? <EnvoyeeApprentissage c={envoi} offre={o} /> : <CandidatureEnvoyee c={envoi} offre={o} /> : <Navigate to={ROUTES.postuler(id)} replace />
+  // « Candidature enregistrée en brouillon » (un apprentissage, 2026-12-29) ; envoyée entre-temps : son suivi.
+  if (etape === 'brouillon') return envoi ? <Navigate to={ROUTES.candidature(envoi.id)} replace /> : brouillon ? <BrouillonApprentissage offre={o} brouillon={brouillon} /> : <Navigate to={ROUTES.postuler(id)} replace />
+  // Un contrat d'apprentissage se prépare sur une seule page (image du client, 2026-12-29).
+  if (apprentissage && etape) return <Navigate to={ROUTES.postuler(id)} replace />
   if (etape && etape !== 'verification') return <Navigate to={ROUTES.postuler(id)} replace />
   // Juste envoyée depuis la vérification : la confirmation (la base peut se relire avant la navigation).
   if (envoi && etape === 'verification') return <Navigate to={ROUTES.postuler(id, 'envoyee')} replace />
   // Déjà envoyée : son suivi. Une personne seulement, une offre en ligne, un profil vérifié (sinon l'offre et sa fenêtre « profil requis »).
   if (envoi) return <Navigate to={ROUTES.candidature(envoi.id)} replace />
   if (!account || account.role !== 'utilisateur' || o.etat === 'fermee' || !profil || !profilVerifie(profil)) return <Navigate to={ROUTES.offre(id)} replace />
+  if (apprentissage) return <PostulerApprentissage offre={o} compte={account} profil={profil} />
   return <Formulaire offre={o} compte={account} profil={profil} verification={etape === 'verification'} />
 }
 

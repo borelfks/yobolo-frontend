@@ -52,8 +52,8 @@ export const ROUTES = {
   devisComparatif: (ids: string[] = []) => `/consultation/devis${ids.length ? `?ids=${ids.map(encodeURIComponent).join(',')}` : ''}`,
   /** L'univers Emploi : la liste des offres pour une personne (l'espace entreprise pour une entreprise). */
   emploi: '/emploi',
-  /** La fiche d'une offre d'emploi, avec son onglet (« profil » : Profil recherché). */
-  offre: (id: string, tab?: string) => withTab(`/emploi/offres/${encodeURIComponent(id)}`, tab),
+  /** La fiche d'une offre d'emploi ; `modalites` : « Modalités de paiement » d'un contrat d'apprentissage payant (2026-12-29). */
+  offre: (id: string, tab?: 'modalites') => withTab(`/emploi/offres/${encodeURIComponent(id)}`, tab),
   /** La page publique d'une entreprise : ce qu'elle est et ses offres en cours (images du client, 2026-12-15). */
   entrepriseEmploi: (id: string) => `/emploi/entreprises/${encodeURIComponent(id)}`,
   /** L'entretien d'une candidature, vu par le candidat (`rejoindre` : ouvrir l'appel tout de suite). */
@@ -61,7 +61,7 @@ export const ROUTES = {
   /** Les candidatures envoyées par une personne (menu du compte). */
   candidatures: '/candidatures',
   /** « Postuler à cette offre » (document du client, 2026-12-28) : le dossier, puis « verification », puis « envoyee » (« Candidature envoyée ! »). */
-  postuler: (offre: string, etape?: 'verification' | 'envoyee') => withTab(`/emploi/offres/${encodeURIComponent(offre)}/postuler`, etape),
+  postuler: (offre: string, etape?: 'verification' | 'envoyee' | 'brouillon') => withTab(`/emploi/offres/${encodeURIComponent(offre)}/postuler`, etape),
   /** Le suivi d'une candidature (« Mon compte ») ; « messages » : la conversation avec l'entreprise. */
   /** Le suivi d'une candidature ; `messages` (contacter l'entreprise), `retirer`, puis `conservee` ou `retiree` (document du client, pages 8 et 9). */
   candidature: (id: string, vue?: 'messages' | 'retirer' | 'conservee' | 'retiree') => withTab(`/candidatures/${encodeURIComponent(id)}`, vue),

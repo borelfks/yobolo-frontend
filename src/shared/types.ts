@@ -1272,6 +1272,15 @@ export type Entreprise = {
   le: string
 }
 
+/**
+ * Une candidature commencée et pas encore envoyée (« Enregistrer et terminer
+ * plus tard », image du client, 2026-12-29 ; table `brouillonsCandidature`,
+ * ligne `<compte>:<offre>`) : sa lettre, l'heure de l'enregistrement et, si la
+ * personne l'a choisi, le jour où elle veut qu'on lui rappelle de la reprendre.
+ * Rien n'est transmis à l'entreprise.
+ */
+export type BrouillonCandidature = { id: string; compteId: string; offreId: string; lettre: string; /** Horodatage ISO. */ le: string; /** « Me rappeler de reprendre » (AAAA-MM-JJ). */ rappel?: string }
+
 /** Les trois types d'offre de YIBOLO (images du client, demande du 2026-12-15) : un emploi, un stage, un contrat d'apprentissage. */
 export type TypeContrat = 'Emploi' | 'Stage' | 'Apprentissage'
 /** Le contrat d'une offre « Emploi » (« Type de contrat / d’emploi », image du client) : CDI ou CDD (avec sa durée) ; rien d'autre (2026-12-15). */

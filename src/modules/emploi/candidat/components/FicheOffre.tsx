@@ -81,6 +81,10 @@ function CoutApprentissage({ offre: o }: { offre: OffreResumee }) {
             <Eye className="mt-0.5 size-4 shrink-0" aria-hidden />
             <span className="min-w-0">{t('visible')}</span>
           </p>
+          <Lien to={ROUTES.offre(o.id, 'modalites')} className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-primary underline">
+            {t('voirModalites')}
+            <SquareArrowOutUpRight className="size-4" aria-hidden />
+          </Lien>
         </>
       )}
     </CarteVerte>

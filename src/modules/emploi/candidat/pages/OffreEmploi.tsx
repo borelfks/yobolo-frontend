@@ -7,6 +7,7 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane, BoutonFavori, CoeurFavori } from '@/modules/ecole/etablissements/components/Bases'
 import { BoutonPartager, GrilleFiche, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { AsideOffre } from '@/modules/emploi/candidat/components/FicheOffre'
+import { ModalitesApprentissage } from '@/modules/emploi/candidat/components/candidature/Apprentissage'
 import { FenetrePostuler } from '@/modules/emploi/candidat/components/FenetrePostuler'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
@@ -46,9 +47,18 @@ function OffreOuIntrouvable({ id, tab }: { id: string; tab: string }) {
   const offres = useOffresResumees({ fermees: true })
   const o = offres.find((x) => x.id === id)
   if (!o) return <MessagePage type="404" />
+  // « Modalités de paiement » d'un contrat d'apprentissage payant (2026-12-29).
+  if (tab === 'modalites' && o.contrat === 'Apprentissage' && o.financement === 'payant') return <Modalites offre={o} />
   // Plus d'onglets : une ancienne adresse (« …/profil ») ramène à l'offre.
   if (tab) return <Navigate to={ROUTES.offre(id)} replace />
   return <FicheOffre offre={o} />
+}
+
+/** Les modalités de paiement d'un apprentissage ; « Retour à ma candidature » si la personne y a postulé. */
+function Modalites({ offre: o }: { offre: OffreResumee }) {
+  const { account } = useSession()
+  const envoi = useCandidaturesCompte(account?.id).find((c) => c.offreId === o.id && c.statut !== 'retiree')
+  return <ModalitesApprentissage offre={o} candidature={envoi} />
 }
 
 function FicheOffre({ offre: o }: { offre: OffreResumee }) {
