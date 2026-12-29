@@ -340,12 +340,13 @@ function Tableau({ compte }: { compte: Compte }) {
 
   return (
     <div className="flex flex-col gap-2 lg:gap-3">
-      <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-3">
-        <section className="flex items-center gap-4 border-y border-border bg-card p-4 sm:rounded-lg sm:border sm:p-5">
+      {/* Le bonjour et l'état du dossier dans une seule carte (demande du 2026-12-29 : « affiche mieux ça »). */}
+      <section className="flex flex-col gap-4 border-y border-border bg-card p-4 sm:rounded-lg sm:border sm:p-5 lg:flex-row lg:items-stretch lg:gap-6">
+        <span className="flex min-w-0 flex-1 items-center gap-4">
           {compte.avatar ? (
-            <img src={compte.avatar} alt="" className="size-16 shrink-0 rounded-lg object-cover sm:size-20" />
+            <img src={compte.avatar} alt="" className="size-16 shrink-0 rounded-full object-cover ring-4 ring-primary-soft sm:size-20" />
           ) : (
-            <LogoEcole nom={compte.name} genre="personne" civilite={compte.civilite} className="size-16 shrink-0 rounded-lg sm:size-20" />
+            <LogoEcole nom={compte.name} genre="personne" civilite={compte.civilite} className="size-16 shrink-0 rounded-full ring-4 ring-primary-soft sm:size-20" />
           )}
           <span className="flex min-w-0 flex-col gap-1">
             <h1 className="text-titre-sm font-extrabold tracking-[-0.02em] text-foreground sm:text-titre">
@@ -353,9 +354,9 @@ function Tableau({ compte }: { compte: Compte }) {
             </h1>
             <span className="text-sm text-foreground-soft">{t("texte")}</span>
           </span>
-        </section>
+        </span>
         <EtatDossier profil={profil} />
-      </div>
+      </section>
       <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3 max-sm:px-3">
         {tuiles.map((x) => (
           <li key={x.cle} className="min-w-0">
@@ -439,7 +440,8 @@ function Tableau({ compte }: { compte: Compte }) {
 }
 
 /**
- * L'état de son dossier de candidat, à droite du « Bonjour » (image du client) :
+ * L'état de son dossier de candidat, dans la carte du « Bonjour », à droite
+ * (dessous sur téléphone ; image du client) :
  * vérifié et validé (vert), en cours de vérification, non validé (avec le
  * motif), ou à préparer ; avec le lien qui convient.
  */
@@ -459,15 +461,17 @@ function EtatDossier({ profil }: { profil?: ProfilPro }) {
     </Lien>
   );
   return (
-    <section className={cn("flex items-start gap-3 border-y p-4 sm:rounded-lg sm:border sm:p-5", cadre)}>
-      <Icone className={cn("size-9 shrink-0", icone)} aria-hidden />
-      <span className="flex min-w-0 flex-col gap-1">
+    <div className={cn("flex items-center gap-3 rounded-md border p-3.5 lg:w-[420px] lg:shrink-0", cadre)}>
+      <span className={cn("grid size-12 shrink-0 place-items-center rounded-full bg-card", icone)}>
+        <Icone className="size-7" aria-hidden />
+      </span>
+      <span className="flex min-w-0 flex-col gap-0.5">
         <h2 className="text-base font-extrabold text-foreground">{t(`${etat}.titre`)}</h2>
         <span className="text-sm text-foreground-soft">
           {etat === "refuse" && profil?.motifRefus ? t("refuse.motif", { motif: profil.motifRefus }) : t(`${etat}.texte`)}
         </span>
         {lien}
       </span>
-    </section>
+    </div>
   );
 }
