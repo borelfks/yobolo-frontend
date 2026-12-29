@@ -681,7 +681,9 @@
       "metierAide": "Un ou plusieurs : tapez un métier puis Entrée.",
       "competencesAide": "Tapez une compétence puis Entrée.",
       "aproposAide": "Quelques phrases que les entreprises liront sur votre profil.",
-      "cemacLong": "Mobile dans toute la zone CEMAC"
+      "cemacLong": "Mobile dans toute la zone CEMAC",
+      "localisationMobilite": "Localisation et mobilité",
+      "competencesLangues": "Compétences et langues"
     },
     "refuse": "Votre dossier n’a pas été validé par YIBOLO.",
     "motif": "Motif : {{motif}}",

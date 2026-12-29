@@ -6,20 +6,20 @@ import type { PermisCode, TypeSlug } from '@/shared/types'
 import { ChampFenetre, FenetreSaisie } from '@/modules/admin/referentiels/components/Fenetres'
 import { sansAccent, type OngletListe } from '@/modules/admin/referentiels/referentiels'
 import { CODES_PERMIS, type ElementReferentiel } from '@/modules/admin/referentiels/listes/hooks/useReferentiel'
-import { Conseil } from '@/shared/blocs/Formulaire'
+import { Champ, Conseil, ListeEtiquettes } from '@/shared/blocs/Formulaire'
 import { ChoixApparence, type Apparence } from '@/modules/admin/referentiels/components/ChoixApparence'
 import { suggestionDiplome } from '@/shared/utils/iconesFormations'
 
 const TYPES: TypeSlug[] = ['ipes', 'cfp', 'centres-linguistiques', 'autres']
 
-export type ValeursElement = { nom: string; types: TypeSlug[]; code?: PermisCode; apparence?: Apparence }
+export type ValeursElement = { nom: string; types: TypeSlug[]; code?: PermisCode; apparence?: Apparence; motsCles?: string[] }
 
 /**
  * La fenêtre « Ajouter » ou « Renommer » d'un élément de liste (le canevas ne
  * la dessine pas : même forme que « Renommer un lieu »). Domaines de formation
  * et diplômes : à quels types d'établissement les proposer. Permis : la
  * catégorie (A à E) encore libre. Diplômes : leur icône et sa couleur (montrées sur
- * la page « Diplômes » des écoles).
+ * la page « Diplômes » des écoles). Domaines d'activité : leurs métiers et mots liés.
  */
 export function FenetreElement({
   onglet,
@@ -45,6 +45,9 @@ export function FenetreElement({
   // L'icône et la couleur d'un diplôme ; tant que l'admin n'en a pas choisi, celles que le nom suggère.
   const [apparence, setApparence] = useState<Apparence | null>(element?.icone ? { icone: element.icone, couleur: element.couleur ?? suggestionDiplome(element.nom).couleur } : null)
   const avecApparence = onglet === 'diplomes'
+  // Un domaine d'activité : ses métiers et mots liés, qui le trouvent dans les recherches (« Comptable » → Comptabilité).
+  const avecMotsCles = onglet === 'expertise'
+  const [motsCles, setMotsCles] = useState<string[]>(element?.motsCles ?? [])
   const ajout = !element
   const avecTypes = ajout && onglet === 'diplomes'
   const avecCode = ajout && onglet === 'permis'
@@ -57,7 +60,7 @@ export function FenetreElement({
     if (avecCode && !code) return setErreur(t('listes.erreurs.categorie'))
     setEnCours(true)
     try {
-      await onValider({ nom: propre, types, code, apparence: avecApparence ? (apparence ?? suggestionDiplome(propre)) : undefined })
+      await onValider({ nom: propre, types, code, apparence: avecApparence ? (apparence ?? suggestionDiplome(propre)) : undefined, motsCles: avecMotsCles ? motsCles : undefined })
     } finally {
       setEnCours(false)
     }
@@ -122,6 +125,11 @@ export function FenetreElement({
             ))}
           </ToggleGroup>
         </div>
+      )}
+      {avecMotsCles && (
+        <Champ id="ref-mots" label={t('listes.motsCles')} aide={t('listes.motsClesAide')} facultatif>
+          <ListeEtiquettes id="ref-mots" valeurs={motsCles} onChange={setMotsCles} placeholder={t('listes.motsClesExemple')} />
+        </Champ>
       )}
       {avecApparence && <ChoixApparence valeur={apparence ?? suggestionDiplome(nom)} nom={nom.trim()} aide={t('apparence.aideDiplome')} onChange={setApparence} />}
       <p className="text-sm text-foreground-soft">{t(ajout ? 'listes.fenetreAjout.aide' : 'listes.fenetreRenommer.texte')}</p>

@@ -32,6 +32,7 @@ import { Button } from '@/shared/shadcn/button'
 import { FORMATS_FORMATION, MODES_INTERVENTION, TYPES_SERVICE } from '@/shared/utils/consultation'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 /**
  * « Consultation » (canevas, page 4) : trouver un consultant vérifié par YIBOLO
@@ -109,11 +110,12 @@ function Liste() {
           ? tc(`consultation.modesCourts.${v as (typeof MODES_INTERVENTION)[number]}`)
           : v
   const ORDRES: Partial<Record<FiltreConsultant | FiltreFormation, readonly string[]>> = { type: TYPES_SERVICE, format: FORMATS_FORMATION, mode: MODES_INTERVENTION }
+  const motsDomaine = useMotsClesDomaines()
   const options = (f: FiltreConsultant | FiltreFormation) => {
     const brutes =
       vue === 'formations' ? optionsDuFiltre(formations, f as FiltreFormation, valeursFormation, (x) => passeF(x, f as FiltreFormation)) : optionsDuFiltre(consultants, f as FiltreConsultant, valeursConsultant, (c) => passeC(c, f as FiltreConsultant))
     const ordre = ORDRES[f]
-    return brutes.map((o) => ({ ...o, libelle: libelle(f, o.valeur) })).sort((a, b) => (ordre ? ordre.indexOf(a.valeur) - ordre.indexOf(b.valeur) : b.nombre - a.nombre || a.libelle.localeCompare(b.libelle)))
+    return brutes.map((o) => ({ ...o, libelle: libelle(f, o.valeur), motsCles: f === 'domaine' ? motsDomaine(o.valeur) : undefined })).sort((a, b) => (ordre ? ordre.indexOf(a.valeur) - ordre.indexOf(b.valeur) : b.nombre - a.nombre || a.libelle.localeCompare(b.libelle)))
   }
   const versVue = (v: 'consultants' | 'formations') => (v === 'formations' ? ROUTES.consultationFormations : ROUTES.consultation)
 

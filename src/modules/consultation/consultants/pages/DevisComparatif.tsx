@@ -29,6 +29,7 @@ import { demanderDevis } from '@/shared/utils/missions'
 import { mesConsultationsDe } from '@/shared/utils/rendezVous'
 import { BUDGETS_DEVIS, DELAIS_DEVIS } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 /**
  * « Demander un devis comparatif » (canevas, page 4) : la même demande à 2 ou
@@ -55,6 +56,7 @@ function Demande() {
   const navigate = useNavigate()
   const client = useClient()
   const domaines = useDomainesActivite()
+ const motsDomaine = useMotsClesDomaines()
   const tous = useConsultants().filter((c) => c.id !== client?.compte.consultantId)
   const [etape, setEtape] = useState(0)
   const [ids, setIds] = useState<string[]>(() => (params.get('ids') ?? '').split(',').filter((id) => tous.some((c) => c.id === id)).slice(0, MAX_DEVIS))
@@ -127,7 +129,7 @@ function Demande() {
             <div className="flex flex-col gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Champ id="dv-domaine" label={t('domaine')} requis erreur={erreurs.domaine}>
-                  <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="dv-domaine" valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={t('choisir')} grand />
+                  <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="dv-domaine" valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} placeholder={t('choisir')} grand />
                 </Champ>
                 <Champ id="dv-prestation" label={t('prestation')} requis erreur={erreurs.prestation}>
                   <ListeDeroulante id="dv-prestation" valeur={prestation} onChange={setPrestation} options={PRESTATIONS_DEMANDE.map((p) => ({ value: p, label: tc(`consultation.prestationsService.${p}`) }))} placeholder={t('choisir')} grand />

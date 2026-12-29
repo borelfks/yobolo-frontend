@@ -15,6 +15,7 @@ import type { Expert, ModeIntervention, PrestationConsultant } from '@/shared/ty
 import { EXPERIENCES_CONSULTANT, MODES_INTERVENTION, PRESTATIONS_CONSULTANT } from '@/shared/utils/consultation'
 import { lireFichier, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { aChange } from '@/shared/utils/modifications'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 const MAX_APROPOS = 600
 
@@ -30,6 +31,7 @@ export function InfosProfil({ moi }: { moi: Expert }) {
   // Ses domaines désactivés depuis restent choisis et affichés.
   const anciens = useCollection('domainesExpertise').filter((d) => moi.domaines.includes(d.id) && !actifs.some((a) => a.id === d.id))
   const domaines = [...actifs, ...anciens]
+ const motsDomaine = useMotsClesDomaines()
   const langues = [...new Set([...useLanguesEmploi(), ...(moi.langues ?? [])])]
   const compte = useCollection('comptes').find((c) => c.consultantId === moi.id)
   const schema = useMemo(
@@ -119,7 +121,7 @@ export function InfosProfil({ moi }: { moi: Expert }) {
             />
           </Champ>
           <Champ id="p-domaines" label={t('domaines')} requis erreur={e.domaines?.message} className="sm:col-span-2">
-            <ListeMultiple recherche={tc('formulaire.rechercherDomaine')} id="p-domaines" valeurs={v.domaines} onChange={(x) => setValue('domaines', x, { shouldValidate: valider, shouldDirty: true })} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={t('choisir')} invalide={!!e.domaines} grand />
+            <ListeMultiple recherche={tc('formulaire.rechercherDomaine')} id="p-domaines" valeurs={v.domaines} onChange={(x) => setValue('domaines', x, { shouldValidate: valider, shouldDirty: true })} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} placeholder={t('choisir')} invalide={!!e.domaines} grand />
           </Champ>
         </div>
         <fieldset className="flex flex-col gap-1.5">

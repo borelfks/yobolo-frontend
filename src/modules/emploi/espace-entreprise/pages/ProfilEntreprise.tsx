@@ -35,6 +35,7 @@ import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/t
 import { LogoEntreprise } from '@/modules/emploi/espace-entreprise/components/BlocsEntreprise'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 const ONGLETS = ['coordonnees', 'documents'] as const
 type Onglet = (typeof ONGLETS)[number] | 'infos'
@@ -106,6 +107,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
   const actifs = useDomainesActivite()
   const anciens = useCollection('domainesExpertise').filter((d) => entreprise.domaines.includes(d.id) && !actifs.some((a) => a.id === d.id))
   const domaines = [...actifs, ...anciens]
+ const motsDomaine = useMotsClesDomaines()
   const { account } = useSession()
   // Sans site web : « Vous n’avez pas encore de site web ? » (comme pour une école).
   const site = useProposerSiteWeb(account?.id)
@@ -176,7 +178,7 @@ function Infos({ entreprise }: { entreprise: Entreprise }) {
         </div>
         <div className="grid items-start gap-3.5 lg:grid-cols-3">
           <Champ id="p-domaines" label={t('infos.domaine')} requis erreur={e.domaines?.message}>
-            <ListeMultiple recherche={tc('formulaire.rechercherDomaine')} id="p-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: true })} placeholder={t('infos.choisirDomaines')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+            <ListeMultiple recherche={tc('formulaire.rechercherDomaine')} id="p-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: true })} placeholder={t('infos.choisirDomaines')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} />
           </Champ>
           <Champ id="p-taille" label={t('infos.taille')} requis>
             <ListeDeroulante id="p-taille" valeur={watch('taille')} onChange={(v) => setValue('taille', v)} options={TAILLES_ENTREPRISE.map((k) => ({ value: k, label: tc(`emploi.tailles.${k}`) }))} />

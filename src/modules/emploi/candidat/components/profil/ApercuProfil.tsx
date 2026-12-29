@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Award, Briefcase, BriefcaseBusiness, Check, Eye, FileText, GraduationCap, IdCard, Languages, Mail, MapPin, Pencil, Phone, Plus, SlidersHorizontal, UserRound } from 'lucide-react'
+import { Award, Briefcase, BriefcaseBusiness, Check, Eye, FileText, GraduationCap, IdCard, Languages, Mail, MapPin, Pencil, Phone, SlidersHorizontal, UserRound } from 'lucide-react'
 import { useVillesDuDecoupage } from '@/data/hooks'
 import { CATEGORIES_JUSTIFICATIF, completionProfil, enregistrerProfil, etatPieces, piecesDe } from '@/modules/emploi/candidat/candidatProfil'
-import { BadgePieces, InfoProfil, RubriqueProfil, StatutProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
+import { BadgePieces, ElementParcours, InfoProfil, LigneParcours, RubriqueProfil, StatutProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { FenetreExperience } from '@/modules/emploi/candidat/components/profil/FenetreExperience'
 import { FenetreFormation } from '@/modules/emploi/candidat/components/profil/FenetreFormation'
 import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
@@ -257,41 +257,6 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
           onRetirer={(id) => enregistrer({ experiences: (profil?.experiences ?? []).filter((y) => y.id !== id) })}
         />
       )}
-    </div>
-  )
-}
-
-/** Une ligne du parcours : le libellé (Formation, Expérience), ses éléments, puis « Ajouter… ». */
-function LigneParcours({ libelle, icone: Icone, ajouter, onAjouter, children }: { libelle: string; icone: typeof Briefcase; ajouter: string; onAjouter: () => void; children?: React.ReactNode[] }) {
-  const { t } = useTranslation('candidat', { keyPrefix: 'profilPro' })
-  return (
-    <div className="flex flex-col gap-2 border-t border-border pt-3 first:border-t-0 first:pt-0 sm:flex-row sm:gap-4">
-      <span className="flex w-36 shrink-0 items-center gap-2 self-start text-sm font-bold text-foreground">
-        <Icone className="size-5 text-primary" aria-hidden />
-        {libelle}
-      </span>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:border-l sm:border-border sm:pl-4">
-        {children?.length ? children : <span className="text-sm text-muted-foreground">{t('aucunElement')}</span>}
-        <Button type="button" variant="link" className="h-auto self-start p-0 text-sm" onClick={onAjouter}>
-          <Plus aria-hidden />
-          {ajouter}
-        </Button>
-      </div>
-    </div>
-  )
-}
-
-/** Un élément du parcours : son titre, son détail, et le crayon qui le modifie. */
-function ElementParcours({ titre, detail, onModifier, libelle }: { titre: string; detail: string; onModifier: () => void; libelle: string }) {
-  return (
-    <div className="flex items-start gap-2">
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="text-sm font-semibold [overflow-wrap:anywhere] text-foreground">{titre}</span>
-        {detail && <span className="text-xs [overflow-wrap:anywhere] text-muted-foreground">{detail}</span>}
-      </div>
-      <Button type="button" variant="ghost" size="icon" className="size-10 shrink-0 text-muted-foreground lg:size-8" onClick={onModifier} aria-label={libelle}>
-        <Pencil className="size-4" aria-hidden />
-      </Button>
     </div>
   )
 }

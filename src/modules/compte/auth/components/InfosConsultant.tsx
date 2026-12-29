@@ -15,6 +15,7 @@ import { EXPERIENCES_CONSULTANT, MODES_INTERVENTION, PRESTATIONS_CONSULTANT } fr
 import { CIVILITES, NATIONALITES } from '@/shared/utils/personne'
 import { chiffresDuNumero, numeroValide } from '@/shared/utils/telephone'
 import { champCivilite, type CiviliteSaisie } from '@/shared/utils/civilite'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 /** Les deux étapes que couvre ce formulaire ; les champs de « Infos » sont vérifiés avant de passer à « Activité ». */
@@ -72,6 +73,7 @@ export function InfosConsultant({
   const { t } = useTranslation('auth', { keyPrefix: 'inscription' })
   const { t: tc } = useTranslation()
   const domaines = useDomainesActivite()
+ const motsDomaine = useMotsClesDomaines()
   const langues = useLanguesEmploi()
   const schema = useMemo(
     () =>
@@ -245,7 +247,7 @@ export function InfosConsultant({
                 onChange={(v) => setValue('domaines', v, { shouldValidate: valider })}
                 placeholder={t('entreprise.choisirDomaine')}
                 invalide={!!e.domaines}
-                options={domaines.map((d) => ({ value: d.id, label: d.nom }))}
+                options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))}
               />
             </Champ>
             <Champ id="insc-experience" label={t('consultant.experience')} requis erreur={e.experience?.message}>

@@ -14,6 +14,7 @@ import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { PrestationDemande, RealisationConsultant } from '@/shared/types'
 import { PRESTATIONS_DEMANDE } from '@/shared/utils/consultation'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 const ANNEE = new Date().getFullYear()
 const ANNEES = Array.from({ length: 30 }, (_, i) => String(ANNEE - i))
@@ -97,6 +98,7 @@ function FenetreRealisation({ expertId, onFermer }: { expertId: string; onFermer
   const { t: tc } = useTranslation()
   const moi = useCollection('experts').find((x) => x.id === expertId)
   const domaines = useCollection('domainesExpertise').filter((d) => moi?.domaines.includes(d.id))
+ const motsDomaine = useMotsClesDomaines()
   const schema = useMemo(
     () =>
       z.object({
@@ -162,7 +164,7 @@ function FenetreRealisation({ expertId, onFermer }: { expertId: string; onFermer
             recherche={tc('formulaire.rechercherDomaine')}
             valeur={v.domaine}
             onChange={(x) => setValue('domaine', x, { shouldValidate: true })}
-            options={domaines.map((d) => ({ value: d.id, label: d.nom }))}
+            options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))}
             placeholder={t('fenetre.domaineChoisir')}
             invalide={!!e.domaine}
             grand

@@ -523,7 +523,8 @@ export type FormationPopulaire = { id: string; typeSlug: TypeSlug; titre: string
 /* --- Accueil de l'utilisateur connecté (copie de l'accueil de yibolo-client) --- */
 
 /** Un domaine d'expertise (colonne de gauche, filtre du fil). `id` = slug (« conseil-juridique »). */
-export type DomaineExpertise = { id: string; nom: string }
+/** Un domaine d'activité ; `motsCles` : des métiers et des mots qui le trouvent dans une recherche (« Comptable » → Comptabilité), tenus par l'admin. */
+export type DomaineExpertise = { id: string; nom: string; motsCles?: string[] }
 
 /** Ce qu'un consultant propose : des consultations (conseil, audit, accompagnement), des formations (séminaires, conférences, ateliers). */
 export type PrestationConsultant = 'consultation' | 'formation'

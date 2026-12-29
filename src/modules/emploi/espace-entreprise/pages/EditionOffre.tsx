@@ -30,6 +30,7 @@ import { useMotsClesFilieres } from '@/shared/hooks/useMotsClesFilieres'
 import { ROUTES } from '@/shared/utils/routes'
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 /** Une nouvelle offre reste ouverte 30 jours par défaut. */
@@ -113,6 +114,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
   const actifs = useDomainesActivite()
   const anciens = useCollection('domainesExpertise').filter((d) => modele?.domaines.includes(d.id) && !actifs.some((a) => a.id === d.id))
   const domaines = [...actifs, ...anciens]
+ const motsDomaine = useMotsClesDomaines()
   // Les filières de la nomenclature de l'admin, actives et dans son ordre (et celles de l'offre désactivées depuis).
   const nomenclature = useCollection('nomenclatureFormations')
   // Une filière se trouve aussi par ses spécialités, ses options et son domaine.
@@ -248,7 +250,7 @@ function Formulaire({ entrepriseId, lieuSiege, domainesEntreprise, offre, modele
             </Champ>
           </div>
           <Champ id="o-domaines" label={t('domaine')} requis aide={e.domaines ? undefined : t('domaineAide')} erreur={e.domaines?.message} className="lg:max-w-[50%]">
-            <ListeMultiple recherche={tc('formulaire.rechercherDomaine')} id="o-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+            <ListeMultiple recherche={tc('formulaire.rechercherDomaine')} id="o-domaines" valeurs={watch('domaines')} onChange={(v) => setValue('domaines', v, { shouldValidate: valider })} placeholder={t('choisirDomaine')} invalide={!!e.domaines} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} />
           </Champ>
           {/* Les filières de formation qui mènent au poste (le filtre « Filières » des offres) ; facultatives. */}
           <Champ id="o-filieres" label={t('filieres')} facultatif aide={t('filieresAide')} className="lg:max-w-[50%]">

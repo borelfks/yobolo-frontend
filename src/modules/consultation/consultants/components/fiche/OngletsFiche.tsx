@@ -49,6 +49,7 @@ import type { ServiceConsultant, TypeService } from '@/shared/types'
 import { MODES_INTERVENTION, PRESTATIONS_DEMANDE, TYPES_SERVICE, type AnneesExperience } from '@/shared/utils/consultation'
 import { dateRelative, formaterDate, dateReponse } from '@/shared/utils/dates'
 import { fcfa, num } from '@/shared/utils/format'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 /** Un mois des données (« 2016-01 ») écrit dans la langue choisie (« janv. 2016 »). */
 const mois = (m: string) => formaterDate(parseISO(`${m}-01`), 'moisAnnee')
@@ -251,6 +252,7 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
   const { t: tc } = useTranslation()
   const [params, setParams] = useParametresRecherche()
   const domaines = useCollection('domainesExpertise')
+  const motsDomaine = useMotsClesDomaines()
   const coches = params.getAll('type').filter((v): v is TypeService => (TYPES_SERVICE as readonly string[]).includes(v))
   const domaine = params.get('domaine') ?? ''
   if (c.services.length === 0) return <Vide texte={t('vide.services')} />
@@ -258,7 +260,7 @@ export function OngletServices({ c, apercu = false }: { c: ConsultantResume; ape
   const duDomaine = c.services.filter((s) => !domaine || s.domaine === domaine)
   const nombre = (f: (typeof FILTRES_SERVICES)[number]) => (f === 'tous' ? duDomaine.length : duDomaine.filter((s) => s.type === f).length)
   const optionsDomaine = [...new Set(c.services.map((s) => s.domaine).filter((d): d is string => !!d))]
-    .map((d) => ({ valeur: d, libelle: domaines.find((x) => x.id === d)?.nom ?? d, nombre: c.services.filter((s) => s.domaine === d && (coches.length === 0 || coches.includes(s.type))).length }))
+    .map((d) => ({ valeur: d, libelle: domaines.find((x) => x.id === d)?.nom ?? d, motsCles: motsDomaine(d), nombre: c.services.filter((s) => s.domaine === d && (coches.length === 0 || coches.includes(s.type))).length }))
     .toSorted((a, b) => a.libelle.localeCompare(b.libelle))
   const choisirDomaine = (v: string) => setParams((p) => (v ? p.set('domaine', v) : p.delete('domaine'), p))
   const champDomaine = optionsDomaine.length > 0 && <ChampFiltre recherche={tc('formulaire.rechercherDomaine')} icone={Briefcase} libelle={t('domaine')} tous={t('tousDomaines')} valeur={domaine} groupes={[{ options: optionsDomaine }]} onChange={choisirDomaine} />
@@ -398,6 +400,7 @@ export function OngletRealisations({ c }: { c: ConsultantResume }) {
   const [params, setParams] = useParametresRecherche()
   const toutes = useCollection('realisationsConsultant').filter((x) => x.expertId === c.id)
   const domaines = useCollection('domainesExpertise')
+  const motsDomaine = useMotsClesDomaines()
   const nomDomaine = (id?: string) => domaines.find((d) => d.id === id)?.nom
   if (toutes.length === 0) return <Vide texte={t('vide.realisations')} />
   const domaine = params.get('domaine') ?? ''
@@ -410,7 +413,7 @@ export function OngletRealisations({ c }: { c: ConsultantResume }) {
   // Les choix et leur nombre (chacun suit l'autre filtre).
   const options = (cle: 'domaine' | 'annee') =>
     [...new Set(toutes.map((r) => r[cle]).filter((v): v is string => !!v))]
-      .map((v) => ({ valeur: v, libelle: (cle === 'domaine' ? nomDomaine(v) : undefined) ?? v, nombre: toutes.filter((r) => r[cle] === v && (cle === 'domaine' ? !annee || r.annee === annee : !domaine || r.domaine === domaine)).length }))
+      .map((v) => ({ valeur: v, libelle: (cle === 'domaine' ? nomDomaine(v) : undefined) ?? v, motsCles: cle === 'domaine' ? motsDomaine(v) : undefined, nombre: toutes.filter((r) => r[cle] === v && (cle === 'domaine' ? !annee || r.annee === annee : !domaine || r.domaine === domaine)).length }))
       .toSorted((x, y) => (cle === 'annee' ? y.valeur.localeCompare(x.valeur) : x.libelle.localeCompare(y.libelle)))
   const choisir = (cle: string) => (v: string) => setParams((p) => (v ? p.set(cle, v) : p.delete(cle), p))
   const reinitialiser = () =>

@@ -400,7 +400,8 @@
     "motsCles": {
       "specialite": "Spécialité : {{nom}}",
       "option": "Option : {{nom}}",
-      "domaine": "Domaine : {{nom}}"
+      "domaine": "Domaine : {{nom}}",
+      "lie": "Métier ou mot lié : {{nom}}"
     }
   },
   "carte": {

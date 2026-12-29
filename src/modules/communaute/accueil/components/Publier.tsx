@@ -21,6 +21,7 @@ import type { Expert, MediaPublication, Publication } from '@/shared/types'
 import { statutConsultant } from '@/shared/utils/consultation'
 import { lireFichier, tailleFichier } from '@/shared/utils/fichiers'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 type TypeMedia = MediaPublication['type']
 
@@ -113,6 +114,7 @@ export function EditeurPublication({ fiche, publication, choisir, onFermer }: { 
   const { t: tc } = useTranslation()
   const { account } = useSession()
   const domaines = useDomainesExpertise()
+ const motsDomaine = useMotsClesDomaines()
   const sujets = useSujetsPublication()
   const enLigne = publication?.statut === 'publiee'
   const schema = useMemo(
@@ -290,7 +292,7 @@ export function EditeurPublication({ fiche, publication, choisir, onFermer }: { 
                     recherche={tc('formulaire.rechercherDomaine')}
                     valeurs={choixDomaines}
                     onChange={(v) => v.length <= DOMAINES_MAX && setValue('domaines', v, { shouldValidate: valider })}
-                    options={domaines.map((d) => ({ value: d.id, label: d.nom }))}
+                    options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))}
                     placeholder={t('champs.domainesPlaceholder')}
                     invalide={!!e.domaines}
                   />

@@ -11,6 +11,7 @@ export type ActionJournal =
   | 'elementSupprime'
   | 'elementDeplace'
   | 'iconeChangee'
+  | 'motsClesChanges'
   | 'lieuAjoute'
   | 'lieuRenomme'
   | 'lieuDesactive'

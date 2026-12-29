@@ -31,6 +31,7 @@ import { creerSession, etatSession, resumerSessions } from '@/shared/utils/forma
 import { Lien } from '@/shared/ui/Lien'
 import { aChange } from '@/shared/utils/modifications'
 import { ROUTES } from '@/shared/utils/routes'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 /** Un montant tapé (« 40 000 ») en nombre ; vide ou invalide : NaN. */
 const montant = (v: string) => (v.replace(/\s/g, '') === '' ? NaN : Number(v.replace(/\s/g, '')))
@@ -74,6 +75,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
   const { t: tc } = useTranslation()
   const navigate = useNavigate()
   const domaines = useDomainesActivite()
+ const motsDomaine = useMotsClesDomaines()
   const inscritsTexte = useInscritsTexte()
   const [maintenant] = useState(() => new Date())
   // Les sessions à venir déjà publiées (elles se gèrent sur leur page), et celles saisies ici, publiées avec la formation.
@@ -263,7 +265,7 @@ function Formulaire({ moi, service, typeDepart }: { moi: Expert; service?: Servi
               </Champ>
             )}
             <Champ id="s-domaine" label={t('champs.domaine')} requis erreur={e.domaine?.message} className={v.type === 'pack' ? 'sm:col-span-2' : undefined}>
-              <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="s-domaine" valeur={v.domaine} onChange={choisir('domaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} invalide={!!e.domaine} grand />
+              <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="s-domaine" valeur={v.domaine} onChange={choisir('domaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} invalide={!!e.domaine} grand />
             </Champ>
             <Champ id="s-titre" label={t('champs.titre')} requis erreur={e.titre?.message} className="sm:col-span-2">
               <ChampTexte id="s-titre" maxLength={120} placeholder={t(`champs.titreExemple.${v.type}`)} aria-invalid={!!e.titre || undefined} {...register('titre')} />

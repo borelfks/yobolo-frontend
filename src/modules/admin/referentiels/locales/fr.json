@@ -133,8 +133,12 @@
       "desactive": "« {{nom}} » est désactivé : il n’est plus proposé.",
       "active": "« {{nom}} » est de nouveau proposé.",
       "supprime": "« {{nom}} » a été supprimé.",
-      "deplace": "« {{nom}} » a été déplacé."
-    }
+      "deplace": "« {{nom}} » a été déplacé.",
+      "motsCles": "Les mots liés de « {{nom}} » sont enregistrés."
+    },
+    "motsCles": "Métiers et mots liés",
+    "motsClesAide": "Ils trouvent le domaine dans les recherches : « Comptable » propose « Comptabilité ». Tapez un mot puis Entrée.",
+    "motsClesExemple": "Ex. : Comptable, Audit, Bilan…"
   },
   "geo": {
     "titre": "Découpage géographique",
@@ -313,7 +317,8 @@
       "lieuRenomme": "Lieu renommé",
       "lieuDesactive": "Lieu désactivé",
       "lieuReactive": "Lieu réactivé",
-      "iconeChangee": "Icône changée"
+      "iconeChangee": "Icône changée",
+      "motsClesChanges": "Mots liés changés"
     },
     "objet": "« {{nom}} » · {{liste}}",
     "objetRenomme": "« {{ancien}} » → « {{nom}} » · {{liste}}"

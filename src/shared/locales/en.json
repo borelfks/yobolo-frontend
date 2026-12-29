@@ -400,7 +400,8 @@
     "motsCles": {
       "specialite": "Speciality: {{nom}}",
       "option": "Option: {{nom}}",
-      "domaine": "Sector: {{nom}}"
+      "domaine": "Sector: {{nom}}",
+      "lie": "Related job or word: {{nom}}"
     }
   },
   "carte": {

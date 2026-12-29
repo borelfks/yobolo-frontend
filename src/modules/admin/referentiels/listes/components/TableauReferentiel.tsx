@@ -53,6 +53,10 @@ export function TableauReferentiel({ onglet, titreVisible = false }: { onglet: O
       await actions.renommer(element, v.nom)
       toast.success(t('listes.toasts.renomme', { ancien: element.nom, nom: v.nom }))
     }
+    if (v.motsCles && JSON.stringify(v.motsCles) !== JSON.stringify(element.motsCles ?? [])) {
+      await actions.changerMotsCles(element, v.motsCles)
+      if (v.nom === element.nom) toast.success(t('listes.toasts.motsCles', { nom: v.nom }))
+    }
     if (v.apparence && (v.apparence.icone !== element.icone || v.apparence.couleur !== element.couleur)) {
       await actions.changerApparence(element, v.apparence)
       if (v.nom === element.nom) toast.success(t('apparence.change', { nom: v.nom }))

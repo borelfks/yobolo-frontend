@@ -9,7 +9,7 @@
 | Expert (consultant) | `domaines` | données | accueil (domaines d'expertise), favoris, admin (liste, fiche), référentiels, statistiques, vue d'ensemble |
 | Filtres | — | listes des offres, des talents, Modération › Publications | choix multiple avec recherche (`ListeMultiple`, `ariaLabel`, `className`) |
 
-- Saisie : `ListeMultiple` (`grand` 48 px dans un formulaire) pour une liste connue ; **tout champ « Domaine » a une recherche** (`recherche={tc('formulaire.rechercherDomaine')}`, sur `ListeMultiple` comme sur `ListeDeroulante` ; 2026-12-28) ; `ListeEtiquettes` pour des valeurs libres (métiers, spécialités, compétences).
+- Saisie : `ListeMultiple` (`grand` 48 px dans un formulaire) pour une liste connue ; **tout champ « Domaine » a une recherche** (`recherche={tc('formulaire.rechercherDomaine')}`, sur `ListeMultiple` comme sur `ListeDeroulante` ; 2026-12-28) qui **se comporte comme celle des filières** : chaque domaine a ses **métiers et mots liés** (`motsCles` de `domainesExpertise`, tenus par l'admin dans Référentiels › Domaines d'activité, fenêtre « Renommer » ou « Ajouter ») ; on tape « Comptable », la liste propose « Comptabilité » avec « Métier ou mot lié : Comptable » dessous (`useMotsClesDomaines`, `shared/hooks/`) ; partout : formulaires, filtres des offres, des talents, des consultants, de la page d'un consultant, Modération ; `ListeEtiquettes` pour des valeurs libres (métiers, spécialités, compétences).
 - Affichage des noms : **une seule fonction**, `nomsDesDomaines` / `useNomsDomaines` (`src/data/hooks.ts`) ; jamais une recopie.
 - Un changement de type (`string` → `string[]`) se répercute **partout** : types, données de départ (`VERSION_DONNEES` augmenté), lectures, filtres, admin, statistiques, référentiels, règles.
 

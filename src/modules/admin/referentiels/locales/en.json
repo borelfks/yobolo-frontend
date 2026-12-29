@@ -133,8 +133,12 @@
       "desactive": "“{{nom}}” is deactivated: it is no longer offered.",
       "active": "“{{nom}}” is offered again.",
       "supprime": "“{{nom}}” has been deleted.",
-      "deplace": "“{{nom}}” has been moved."
-    }
+      "deplace": "“{{nom}}” has been moved.",
+      "motsCles": "The related words of “{{nom}}” are saved."
+    },
+    "motsCles": "Related jobs and words",
+    "motsClesAide": "They find the sector in searches: “Accountant” suggests “Accounting”. Type a word then press Enter.",
+    "motsClesExemple": "E.g. Accountant, Audit, Balance sheet…"
   },
   "geo": {
     "titre": "Administrative divisions",
@@ -313,7 +317,8 @@
       "lieuRenomme": "Place renamed",
       "lieuDesactive": "Place deactivated",
       "lieuReactive": "Place reactivated",
-      "iconeChangee": "Icon changed"
+      "iconeChangee": "Icon changed",
+      "motsClesChanges": "Related words changed"
     },
     "objet": "“{{nom}}” · {{liste}}",
     "objetRenomme": "“{{ancien}}” → “{{nom}}” · {{liste}}"

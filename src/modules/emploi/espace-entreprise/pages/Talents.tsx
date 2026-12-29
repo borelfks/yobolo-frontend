@@ -19,6 +19,7 @@ import { Button } from '@/shared/shadcn/button'
 import { CONTRATS, EXPERIENCES, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 /**
  * Les talents (canevas « Talents ») : les profils professionnels validés par
@@ -76,10 +77,11 @@ function ListeTalents() {
   const aFiltres = FILTRES_TALENTS.some((f) => selection[f].length > 0) || permis || !!q
   const libelle = (f: FiltreTalent, v: string) =>
     f === 'niveau' ? tc(`emploi.niveaux.${v as (typeof NIVEAUX_ETUDES)[number]}`) : f === 'experience' ? tc(`emploi.experiences.${v as (typeof EXPERIENCES)[number]}`) : f === 'contrat' ? tc(`emploi.contrats.${v as (typeof CONTRATS)[number]}`) : v
+  const motsDomaine = useMotsClesDomaines()
   const options = (f: FiltreTalent) => {
     const ordre = ORDRES[f]
     return optionsDuFiltre(deLaDispo, f, valeursTalent, (x) => passe(x, f))
-      .map((o) => ({ ...o, libelle: libelle(f, o.valeur) }))
+      .map((o) => ({ ...o, libelle: libelle(f, o.valeur), motsCles: f === 'domaine' ? motsDomaine(o.valeur) : undefined }))
       .sort((a, b) => (ordre ? ordre.indexOf(a.valeur) - ordre.indexOf(b.valeur) : b.nombre - a.nombre || a.libelle.localeCompare(b.libelle)))
   }
   const versDispo = (d?: string) => {

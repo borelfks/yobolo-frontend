@@ -28,6 +28,7 @@ import { joindreFichier, TAILLE_MAX_DOCUMENT, tailleFichier } from '@/shared/uti
 import { demander, mesConsultationsDe } from '@/shared/utils/rendezVous'
 import { BUDGETS_DEMANDE, creneauxLibres } from '@/shared/utils/reservations'
 import { ROUTES } from '@/shared/utils/routes'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 const ETAPES = ['besoin', 'modalites', 'documents', 'confirmation'] as const
 const AUCUN = 'aucun'
@@ -61,6 +62,7 @@ function Demande() {
   const client = useClient(id)
   const c = useConsultantPublic(id)
   const domainesExpertise = useDomainesExpertise()
+  const motsDomaine = useMotsClesDomaines()
   const dispo = useCollection('disponibilitesConsultant').find((d) => d.id === id)
   const rendezVous = useCollection('rendezVous').filter((r) => r.expertId === id)
   const navigate = useNavigate()
@@ -232,7 +234,7 @@ function Demande() {
             <div className="flex flex-col gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Champ id="d-domaine" label={t('domaine')} requis erreur={erreur('domaine')}>
-                  <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="d-domaine" invalide={!!erreur('domaine')} valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={t('domaineChoisir')} grand />
+                  <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="d-domaine" invalide={!!erreur('domaine')} valeur={domaine} onChange={setDomaine} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} placeholder={t('domaineChoisir')} grand />
                 </Champ>
                 <Champ id="d-prestation" label={t('prestation')} requis erreur={erreur('prestation')}>
                   <ListeDeroulante id="d-prestation" invalide={!!erreur('prestation')} valeur={prestation} onChange={setPrestation} options={PRESTATIONS_DEMANDE.map((p) => ({ value: p, label: tc(`consultation.prestationsService.${p}`) }))} placeholder={t('prestationChoisir')} grand />

@@ -25,13 +25,15 @@ export type ElementReferentiel = {
   /** L'icône et la couleur d'un diplôme, choisies par l'admin. */
   icone?: CleIconeFormation
   couleur?: CleCouleurIcone
+  /** Les métiers et mots liés d'un domaine d'activité (ils le trouvent dans les recherches). */
+  motsCles?: string[]
 }
 
 const VIDE: Usage = { experts: 0, entreprises: 0, publications: 0, formations: 0, autoEcoles: 0, etablissements: 0, offres: 0, profils: 0 }
 export const CODES_PERMIS: PermisCode[] = ['A', 'B', 'C', 'D', 'E']
 
 /** Regroupe les lignes (par nom pour les domaines de formation et les diplômes), dans l'ordre choisi. */
-function construire<T extends { id: string; nom: string; icone?: CleIconeFormation; couleur?: CleCouleurIcone }>(lignes: T[], parNom: boolean, usage: (x: T) => Usage, code?: (x: T) => PermisCode) {
+function construire<T extends { id: string; nom: string; icone?: CleIconeFormation; couleur?: CleCouleurIcone; motsCles?: string[] }>(lignes: T[], parNom: boolean, usage: (x: T) => Usage, code?: (x: T) => PermisCode) {
   const groupes = new Map<string, ElementReferentiel>()
   lignes.forEach((x, i) => {
     const cle = parNom ? sansAccent(x.nom) : x.id
@@ -46,7 +48,7 @@ function construire<T extends { id: string; nom: string; icone?: CleIconeFormati
       return
     }
     const u = usage(x)
-    groupes.set(cle, { cle, nom: x.nom, code: code?.(x), ids: [x.id], actif: estActif(x), usage: u, total: u.experts + u.entreprises + u.publications + u.formations + u.autoEcoles + u.etablissements + u.offres + u.profils, rang, icone: x.icone, couleur: x.couleur })
+    groupes.set(cle, { cle, nom: x.nom, code: code?.(x), ids: [x.id], actif: estActif(x), usage: u, total: u.experts + u.entreprises + u.publications + u.formations + u.autoEcoles + u.etablissements + u.offres + u.profils, rang, icone: x.icone, couleur: x.couleur, motsCles: x.motsCles })
   })
   return [...groupes.values()].sort((a, b) => a.rang - b.rang)
 }
@@ -119,12 +121,12 @@ export function useActionsReferentiel(onglet: OngletListe) {
   const objet = (nom: string) => fr('journal.objet', { nom, liste })
 
   return {
-    async ajouter({ nom, types, code, rang, apparence }: { nom: string; types: TypeSlug[]; code?: PermisCode; rang: number; apparence?: { icone: CleIconeFormation; couleur: CleCouleurIcone } }) {
+    async ajouter({ nom, types, code, rang, apparence, motsCles }: { nom: string; types: TypeSlug[]; code?: PermisCode; rang: number; apparence?: { icone: CleIconeFormation; couleur: CleCouleurIcone }; motsCles?: string[] }) {
       const ordre = rang
       switch (onglet) {
         case 'expertise': {
           const pris = new Set((await data.list('domainesExpertise')).map((x) => x.id))
-          const el: { id: string; nom: string } & Supplement = { id: idLibre(enSlug(nom), pris, 'domaine'), nom, ordre }
+          const el: { id: string; nom: string; motsCles?: string[] } & Supplement = { id: idLibre(enSlug(nom), pris, 'domaine'), nom, ordre, ...(motsCles?.length ? { motsCles } : {}) }
           await data.create('domainesExpertise', el)
           break
         }
@@ -169,6 +171,12 @@ export function useActionsReferentiel(onglet: OngletListe) {
         for (const p of await data.list('profilsPro')) if (p.langues.some((x) => x.langue === el.nom)) await data.update('profilsPro', p.id, { langues: p.langues.map((x) => (x.langue === el.nom ? { ...x, langue: nom } : x)) })
       }
       await noter('elementRenomme', fr('journal.objetRenomme', { ancien: el.nom, nom, liste }), 'blue')
+    },
+
+    /** Les métiers et mots liés d'un domaine d'activité. */
+    async changerMotsCles(el: ElementReferentiel, motsCles: string[]) {
+      for (const id of el.ids) await mettreAJour('domainesExpertise', id, { motsCles })
+      await noter('motsClesChanges', objet(el.nom), 'blue')
     },
 
     /** L'icône et la couleur d'un diplôme (toutes ses lignes, une par type d'école). */

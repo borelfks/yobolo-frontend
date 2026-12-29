@@ -12,6 +12,7 @@ import { ChampsLieu } from '@/shared/forms/ChampsLieu'
 import type { Lieu } from '@/shared/types'
 import { FONCTIONS_ENTREPRISE, TAILLES_ENTREPRISE } from '@/shared/utils/emploi'
 import { numeroValide } from '@/shared/utils/telephone'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 const LIEU = ['region', 'departement', 'arrondissement', 'quartier'] as const
 
@@ -60,6 +61,7 @@ export function InfosOrganisation({
   const { t } = useTranslation('auth')
   const { t: tc } = useTranslation('common')
   const domaines = useDomainesActivite()
+ const motsDomaine = useMotsClesDomaines()
   const schema = useMemo(
     () =>
       z
@@ -143,7 +145,7 @@ export function InfosOrganisation({
               onChange={(v) => setValue('domaines', v, { shouldValidate: formState.isSubmitted })}
               placeholder={t('inscription.entreprise.choisirDomaine')}
               invalide={!!ee.domaines}
-              options={domaines.map((d) => ({ value: d.id, label: d.nom }))}
+              options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))}
             />
           </Champ>
           <Champ id="insc-taille" label={t('inscription.entreprise.taille')} requis erreur={ee.taille?.message}>

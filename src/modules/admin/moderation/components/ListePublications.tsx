@@ -12,6 +12,7 @@ import { CelluleContenu, CelluleTexte } from './CelluleContenu'
 import { FiltreDeroulant } from '@/shared/blocs/FiltreDeroulant'
 import { useNomsDomaines } from '@/data/hooks'
 import { ListeMultiple } from '@/shared/blocs/Formulaire'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 /** 8.1 Modération › Publications : chiffres, recherche, filtres (domaine, statut) et liste des publications de l'accueil. */
 export function ListePublications({ lignes }: { lignes: LignePublication[] }) {
@@ -22,7 +23,8 @@ export function ListePublications({ lignes }: { lignes: LignePublication[] }) {
   const filtrees = lignes.filter((l) => (choisis.length === 0 || l.domainesIds.some((d) => choisis.includes(d))) && (statut === 'tous' || (statut === 'masquee') === estMasque(l.statut)))
   // Les domaines des auteurs des publications, un ou plusieurs à la fois.
   const nomsDomaines = useNomsDomaines()
-  const domaines = [...new Set(lignes.flatMap((l) => l.domainesIds))].map((id) => ({ value: id, label: nomsDomaines([id])[0] ?? id }))
+  const motsDomaine = useMotsClesDomaines()
+  const domaines = [...new Set(lignes.flatMap((l) => l.domainesIds))].map((id) => ({ value: id, label: nomsDomaines([id])[0] ?? id, motsCles: motsDomaine(id) }))
   const filtre = choisis.length > 0 || statut !== 'tous'
   const reinitialiser = () => {
     setChoisis([])

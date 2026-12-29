@@ -20,6 +20,7 @@ import type { NiveauExpertise } from '@/shared/types'
 import { NIVEAUX_EXPERTISE } from '@/shared/utils/consultation'
 import { joindreFichier, TAILLE_MAX_DOCUMENT, tailleFichier } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
+import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
 
 const ETAPES = ['detail', 'competences', 'justificatifs', 'validation'] as const
 const CHAMPS_ETAPE = [['titre', 'domaine', 'niveau', 'annees', 'description'], ['competences'], ['justificatifs'], []] as const
@@ -43,6 +44,7 @@ function Ajout() {
   const { t: tc } = useTranslation()
   const moi = useMoiConsultant()
   const domaines = useDomainesActivite()
+ const motsDomaine = useMotsClesDomaines()
   const navigate = useNavigate()
   const [etape, setEtape] = useState(0)
   const schema = useMemo(
@@ -100,7 +102,7 @@ function Ajout() {
                 <ChampTexte id="x-titre" maxLength={120} placeholder={t('champs.titreExemple')} aria-invalid={!!e.titre || undefined} {...register('titre')} />
               </Champ>
               <Champ id="x-domaine" label={t('champs.domaine')} requis erreur={e.domaine?.message}>
-                <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="x-domaine" valeur={v.domaine} onChange={(x) => setValue('domaine', x, { shouldValidate: true })} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} placeholder={tp('infos.choisir')} invalide={!!e.domaine} grand />
+                <ListeDeroulante recherche={tc('formulaire.rechercherDomaine')} id="x-domaine" valeur={v.domaine} onChange={(x) => setValue('domaine', x, { shouldValidate: true })} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} placeholder={tp('infos.choisir')} invalide={!!e.domaine} grand />
               </Champ>
               <Champ id="x-niveau" label={t('champs.niveau')} requis erreur={e.niveau?.message}>
                 <ListeDeroulante id="x-niveau" valeur={v.niveau} onChange={(x) => setValue('niveau', x, { shouldValidate: true })} options={NIVEAUX_EXPERTISE.map((n) => ({ value: n, label: tc(`consultation.niveaux.${n}`) }))} placeholder={tp('infos.choisir')} invalide={!!e.niveau} grand />
