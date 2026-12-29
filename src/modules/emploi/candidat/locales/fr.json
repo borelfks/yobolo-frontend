@@ -905,8 +905,8 @@
       "dossier": "Dossier de vérification",
       "aTraiter_one": "{{count}} pièce à traiter",
       "aTraiter_other": "{{count}} pièces à traiter",
-      "verifie": "dossier vérifié",
-      "aJour": "pièces prêtes",
+      "verifie": "Dossier vérifié",
+      "aJour": "Pièces prêtes à envoyer",
       "projet": "Complétez d’abord votre projet professionnel (métier, filière, domaine, type de projet, expérience, disponibilité, localisation) pour envoyer vos pièces.",
       "projetLien": "Modifier mon profil",
       "categories": {
@@ -943,7 +943,8 @@
         "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger."
       },
       "plusTardCourt": "Plus tard",
-      "ajouterAutre": "Ajouter un autre document"
+      "ajouterAutre": "Ajouter un autre document",
+      "enCours": "En cours de vérification"
     },
     "public": {
       "titre": "Profil professionnel public",

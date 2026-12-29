@@ -905,8 +905,8 @@
       "dossier": "Verification file",
       "aTraiter_one": "{{count}} document to handle",
       "aTraiter_other": "{{count}} documents to handle",
-      "verifie": "file checked",
-      "aJour": "documents ready",
+      "verifie": "File checked",
+      "aJour": "Documents ready to send",
       "projet": "First complete your career plan (job, field, sector, type of opportunity, experience, availability, location) to send your documents.",
       "projetLien": "Edit my profile",
       "categories": {
@@ -943,7 +943,8 @@
         "taille": "The file is over 3 MB: attach a lighter file."
       },
       "plusTardCourt": "Later",
-      "ajouterAutre": "Add another document"
+      "ajouterAutre": "Add another document",
+      "enCours": "Being checked"
     },
     "public": {
       "titre": "Public professional profile",

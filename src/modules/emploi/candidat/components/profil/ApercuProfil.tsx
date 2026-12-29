@@ -71,10 +71,13 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
           titre={t('titre')}
           texte={t('texte')}
           action={
-            <Lien to={ROUTES.profilPro('public')} className="inline-flex items-center gap-2 text-sm font-bold">
-              <Eye className="size-5" aria-hidden />
-              {t('apercu')}
-            </Lien>
+            // Un vrai bouton : ce que voient les entreprises, bien visible en haut de la page.
+            <Button asChild variant="outline" size="md" className="max-sm:w-full">
+              <Lien to={ROUTES.profilPro('public')}>
+                <Eye aria-hidden />
+                {t('apercu')}
+              </Lien>
+            </Button>
           }
         />
         {/* L'identité et l'état du profil à gauche ; à droite, sa complétude et « Modifier », sur un fond léger. */}

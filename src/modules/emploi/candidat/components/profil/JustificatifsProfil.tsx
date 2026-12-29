@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { Award, BriefcaseBusiness, CircleHelp, Folder, GraduationCap, IdCard, Info, Upload, type LucideIcon } from 'lucide-react'
+import { Award, BadgeCheck, BriefcaseBusiness, CircleAlert, CircleCheck, CircleHelp, Clock, Folder, GraduationCap, IdCard, Info, Upload, type LucideIcon } from 'lucide-react'
 import { newId } from '@/data'
 import { useProfilsPro } from '@/data/hooks'
 import { ACCEPTE, CATEGORIES_JUSTIFICATIF, enregistrerProfil, estObligatoire, etatPieces, nouvelleReference, profilDossierComplet, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
@@ -12,6 +12,7 @@ import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 import { Carte } from '@/shared/blocs/Fiche'
 import { Encadre, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import type { CategorieJustificatif, Compte, JustificatifPro, ProfilPro } from '@/shared/types'
@@ -48,6 +49,14 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
   const aTraiter = etats.filter((x) => x.etat === 'aFournir' || x.etat === 'actionRequise').length
   const pretes = CATEGORIES_JUSTIFICATIF.every((c) => !estObligatoire(c) || pieces.some((p) => p.categorie === c))
   const projetPret = profilDossierComplet(profil)
+  // L'état du dossier en un badge : des pièces à traiter, prêtes à envoyer, en cours de vérification, ou vérifié.
+  const resume = aTraiter
+    ? { variante: 'amber' as const, icone: CircleAlert, texte: t('aTraiter', { count: aTraiter }) }
+    : modifie || !statut
+      ? { variante: 'blue' as const, icone: CircleCheck, texte: t('aJour') }
+      : statut === 'Validé'
+        ? { variante: 'green' as const, icone: BadgeCheck, texte: t('verifie') }
+        : { variante: 'amber' as const, icone: Clock, texte: t('enCours') }
   // Envoyer : les pièces obligatoires et le projet sont prêts, et il y a du nouveau (des pièces changées, ou un dossier non validé).
   const peutEnvoyer = pretes && projetPret && (modifie || statut === 'Refusé')
 
@@ -94,16 +103,19 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
     <div className="flex flex-col gap-2 lg:gap-4">
       <CarteCompte className="gap-5">
         <EnTeteCompte titre={t('titre')} texte={t('texte')} />
-        <div className="flex flex-col gap-4 rounded-lg bg-primary-wash p-4 lg:flex-row lg:items-center lg:gap-6 lg:p-5">
-          <div className="flex items-center gap-3 lg:flex-1">
-            <span className="grid size-12 shrink-0 place-items-center rounded-md bg-card text-primary">
+        {/* Où en est le dossier : le titre et son état en badge, puis les trois temps sur toute la largeur. */}
+        <div className="flex flex-col gap-5 rounded-lg bg-primary-wash p-4 lg:p-5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="grid size-11 shrink-0 place-items-center rounded-md bg-card text-primary">
               <Folder className="size-6" aria-hidden />
             </span>
-            <b className="text-base text-foreground lg:text-lg">
-              {t('dossier')} — <span className="text-primary">{aTraiter ? t('aTraiter', { count: aTraiter }) : statut === 'Validé' && !modifie ? t('verifie') : t('aJour')}</span>
-            </b>
+            <b className="text-base text-foreground lg:text-lg">{t('dossier')}</b>
+            <Badge variant={resume.variante} className="h-7 gap-1.5 px-3 text-meta [&>svg]:size-4">
+              <resume.icone aria-hidden />
+              {resume.texte}
+            </Badge>
           </div>
-          <div className="lg:w-[420px]">
+          <div className="rounded-lg bg-card px-2 py-4 sm:px-4">
             <EtapesVerification profil={profil} aEnvoyer={modifie} />
           </div>
         </div>
