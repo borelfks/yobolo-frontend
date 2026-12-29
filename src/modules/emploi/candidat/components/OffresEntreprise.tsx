@@ -1,13 +1,10 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowUpDown, BriefcaseBusiness, ChevronDown, Layers, MapPin, RotateCcw, Search, SlidersHorizontal } from 'lucide-react'
+import { ArrowUpDown, ChevronDown, Layers, MapPin, RotateCcw, Search, SlidersHorizontal } from 'lucide-react'
 import { useCandidaturesCompte, useNomsDomaines, type OffreResumee } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
-import { BandeauApercu } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { ChampFiltre } from '@/modules/ecole/etablissements/components/liste/ChampFiltre'
 import { PaginationListe } from '@/modules/ecole/etablissements/components/liste/Resultats'
-import { BandeauEntreprise, ColonneEntreprise } from '@/modules/emploi/candidat/components/BlocsEntreprise'
 import { VignetteOffre } from '@/modules/emploi/candidat/components/VignetteOffre'
 import { PAR_PAGE_OFFRES } from '@/modules/emploi/candidat/candidatListing'
 import { EmptyState } from '@/shared/blocs/Etats'
@@ -15,25 +12,24 @@ import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { tabTriggerClasses } from '@/shared/shadcn/tabs'
-import type { Entreprise, TypeContrat } from '@/shared/types'
+import type { TypeContrat } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { CONTRATS } from '@/shared/utils/emploi'
 import { pageDe } from '@/shared/utils/pages'
 import { simplifier } from '@/shared/utils/recherche'
-import { ROUTES } from '@/shared/utils/routes'
 
 /** Les filtres de la page, gardés dans l'adresse. */
 const FILTRES = ['metier', 'ville', 'domaine', 'tri'] as const
 
 /**
- * « Toutes les opportunités de l’entreprise » (image du client, 2026-12-29) :
- * l'entreprise en bandeau, ses offres en cours par type (Toutes, Emplois,
- * Stages, Contrats d’apprentissage, avec leur nombre), les filtres Métier
- * recherché, Localisation, Domaine et « Trier par » (dans un panneau « Filtres »
- * sur téléphone), les offres en lignes (celles de la liste des offres), 10 par
- * page ; à droite « À propos de l’entreprise » et « Bon à savoir ».
+ * Les offres en cours d'une entreprise, sur sa page, comme l'image « Toutes
+ * les opportunités de l’entreprise » (2026-12-29) : les types (Toutes,
+ * Emplois, Stages, Contrats d’apprentissage, avec leur nombre ; `?type=`),
+ * les filtres Métier recherché, Localisation, Domaine et « Trier par » (dans
+ * un panneau « Filtres » sur téléphone), le nombre d'opportunités, puis les
+ * offres en lignes (celles de la liste des offres), 10 par page.
  */
-export function OpportunitesEntreprise({ entreprise: e, offres, pays, apercu }: { entreprise: Entreprise; offres: OffreResumee[]; pays?: string; apercu: boolean }) {
+export function OffresEntreprise({ offres }: { offres: OffreResumee[] }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'pageEntreprise' })
   const { t: tl } = useTranslation('candidat', { keyPrefix: 'liste' })
   const { account } = useSession()
@@ -84,20 +80,7 @@ export function OpportunitesEntreprise({ entreprise: e, offres, pays, apercu }: 
   ]
 
   return (
-    <>
-      {apercu && <BandeauApercu retour={ROUTES.entreprise.root} />}
-      <Ariane className="px-4 pt-3 sm:px-0 sm:pt-0" items={[{ label: tl('ariane'), to: apercu ? undefined : ROUTES.emploi }, { label: e.nom, to: ROUTES.entrepriseEmploi(e.id) }, { label: t('opportunites.fil') }]} />
-      <div className="flex items-center gap-3 px-4 sm:px-0">
-        <span className="grid size-11 shrink-0 place-items-center rounded-md bg-primary-tint text-primary">
-          <BriefcaseBusiness className="size-6" aria-hidden />
-        </span>
-        <h1 className="text-titre-sm leading-tight font-extrabold tracking-[-0.01em] text-foreground lg:text-titre">{t('opportunites.titre')}</h1>
-      </div>
-
-      <div className="grid gap-2 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
-        <div className="flex min-w-0 flex-col gap-2 sm:gap-3">
-          <BandeauEntreprise entreprise={e} pays={pays} />
-
+    <section id="offres-entreprise" aria-labelledby="titre-offres-entreprise" className="flex min-w-0 scroll-mt-24 flex-col gap-2 sm:gap-3">
           {/* Les types d'offre, avec leur nombre (`?type=`) ; ils défilent de côté sur téléphone. */}
           <nav aria-label={t('typesAria')} className="flex gap-6 overflow-x-auto border-b border-border px-4 [scrollbar-width:none] sm:px-1">
             {onglets.map((o) => {
@@ -136,6 +119,9 @@ export function OpportunitesEntreprise({ entreprise: e, offres, pays, apercu }: 
             )}
           </div>
 
+          <h2 id="titre-offres-entreprise" className="px-4 pt-1 text-lg font-extrabold text-foreground sm:px-0.5">
+            {t('opportunites.resultats', { count: liste.length })}
+          </h2>
           {liste.length === 0 ? (
             <EmptyState
               titre={offres.length === 0 ? t('aucune') : t('opportunites.aucune')}
@@ -150,7 +136,6 @@ export function OpportunitesEntreprise({ entreprise: e, offres, pays, apercu }: 
             />
           ) : (
             <>
-              <h2 className="sr-only">{t('opportunites.resultats', { count: liste.length })}</h2>
               <div className="flex flex-col gap-2.5 px-3 sm:px-0">
                 {elements.map((o) => (
                   <VignetteOffre key={o.id} offre={o} envoyee={envoyees.has(o.id)} />
@@ -159,9 +144,6 @@ export function OpportunitesEntreprise({ entreprise: e, offres, pays, apercu }: 
               <PaginationListe page={page} pages={pages} total={liste.length} parPage={PAR_PAGE_OFFRES} unite={tl('unite', { count: liste.length })} onPage={(n) => changer('page', n > 1 ? String(n) : '')} />
             </>
           )}
-        </div>
-        <ColonneEntreprise entreprise={e} pays={pays} apercu={apercu} />
-      </div>
-    </>
+    </section>
   )
 }

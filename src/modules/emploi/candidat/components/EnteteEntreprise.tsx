@@ -10,14 +10,12 @@ import type { Entreprise } from '@/shared/types'
  * (« Énergie Verte Cameroun », 2026-12-24) : la bannière sur toute la
  * largeur ; dessous, le logo dans un carré et un trait, le nom avec
  * « Entreprise vérifiée », son lieu (ville, région, pays), sa description
- * courte (Profil › Informations générales), sa taille et son année de création (ses domaines sont dans leur carte, pas ici : pas de
- * doublon) ; `actions` à droite (dessous sur
- * téléphone).
+ * courte (Profil › Informations générales) ; sa taille est dans « À propos de
+ * l’entreprise » (plus de taille ni d'année ici, 2026-12-29) ; `actions` à
+ * droite (dessous sur téléphone).
  */
 export function EnteteEntreprise({ entreprise: e, pays, actions }: { entreprise: Entreprise; pays?: string; actions: ReactNode }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'pageEntreprise' })
-  const { t: tc } = useTranslation()
-  const details = [tc(`emploi.tailles.${e.taille}`), e.anneeCreation && t('creee', { annee: e.anneeCreation })].filter(Boolean).join(' · ')
   return (
     <section className="flex flex-col gap-4 border-b border-border bg-card sm:rounded-lg sm:border sm:p-4">
       {e.banniere ? (
@@ -47,7 +45,6 @@ export function EnteteEntreprise({ entreprise: e, pays, actions }: { entreprise:
               </span>
             </p>
             {e.description && <p className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{e.description}</p>}
-            {details && <p className="text-sm text-muted-foreground">{details}</p>}
           </div>
         </div>
         <div className="flex shrink-0 gap-2.5">{actions}</div>
