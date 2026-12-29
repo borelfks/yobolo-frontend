@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
-import { FileText, GraduationCap, Handshake, Heart, IdCard, LayoutDashboard, Megaphone, SlidersVertical, UserRound, type LucideIcon } from 'lucide-react'
+import { FileText, GraduationCap, Heart, IdCard, LayoutDashboard, Megaphone, SlidersVertical, UserRound, type LucideIcon } from 'lucide-react'
 import { useNotificationsCompte } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CadreCompte } from '@/shared/blocs/CadreCompte'
@@ -29,7 +29,8 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     // « Profil professionnel » : le dossier du candidat avant l'envoi, l'aperçu du profil ensuite (2026-12-28).
     { cle: 'profilPro', vers: ROUTES.profilPro(), icone: IdCard },
     { cle: 'publications', vers: ROUTES.mesPublications, icone: Megaphone },
-    { cle: 'consultations', vers: ROUTES.mesConsultations, icone: Handshake },
+    // « Mes consultations » masqué à la demande (2026-12-29) : la page reste, sans lien dans le menu.
+    // { cle: 'consultations', vers: ROUTES.mesConsultations, icone: Handshake },
     { cle: 'formations', vers: ROUTES.mesFormations, icone: GraduationCap },
     { cle: 'candidatures', vers: ROUTES.candidatures, icone: FileText },
     { cle: 'favoris', vers: ROUTES.favorites, icone: Heart },

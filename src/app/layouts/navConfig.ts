@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import type { ParseKeys } from 'i18next'
-import { CalendarClock, Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Handshake, Heart, House, Inbox, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Star, Users, Video, Wallet } from 'lucide-react'
+import { CalendarClock, Briefcase, Building2, CalendarDays, CarFront, ChartColumn, FileText, GraduationCap, Heart, House, Inbox, Languages, LayoutDashboard, MessagesSquare, SlidersVertical, UserCheck, UserRound, Star, Users, Video, Wallet } from 'lucide-react'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -36,7 +36,8 @@ export const proNav: ProNavItem[] = [
   { labelKey: 'pro.nav.trainings', to: ROUTES.pro.trainings, icon: GraduationCap },
   { labelKey: 'pro.nav.contents', to: ROUTES.pro.contents(), icon: FileText },
   { labelKey: 'pro.nav.statistics', to: ROUTES.pro.statistics, icon: ChartColumn },
-  { labelKey: 'pro.nav.consultations', to: ROUTES.pro.consultations, icon: Handshake },
+  // « Consultations » masqué à la demande (2026-12-29) : la page reste, sans lien dans le menu.
+  // { labelKey: 'pro.nav.consultations', to: ROUTES.pro.consultations, icon: Handshake },
   { labelKey: 'pro.nav.favoris', to: ROUTES.pro.favoris, icon: Heart },
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
 ]
@@ -48,7 +49,8 @@ export const proNavAutoEcole: ProNavItem[] = [
   { labelKey: 'pro.nav.permis', to: ROUTES.pro.permis, icon: CarFront },
   { labelKey: 'pro.nav.planning', to: ROUTES.pro.planning, icon: CalendarDays },
   { labelKey: 'pro.nav.statistics', to: ROUTES.pro.statistics, icon: ChartColumn },
-  { labelKey: 'pro.nav.consultations', to: ROUTES.pro.consultations, icon: Handshake },
+  // « Consultations » masqué à la demande (2026-12-29) : la page reste, sans lien dans le menu.
+  // { labelKey: 'pro.nav.consultations', to: ROUTES.pro.consultations, icon: Handshake },
   { labelKey: 'pro.nav.favoris', to: ROUTES.pro.favoris, icon: Heart },
   { labelKey: 'pro.nav.settings', to: ROUTES.pro.settings(), icon: SlidersVertical },
 ]
@@ -72,7 +74,8 @@ export const entrepriseNav: ProNavItem[] = [
   { labelKey: 'entreprise.nav.entretiens', to: ROUTES.entreprise.entretiens(), icon: CalendarClock },
   { labelKey: 'entreprise.nav.talents', to: ROUTES.entreprise.talents, icon: Users },
   { labelKey: 'entreprise.nav.statistiques', to: ROUTES.entreprise.statistiques, icon: ChartColumn },
-  { labelKey: 'entreprise.nav.consultations', to: ROUTES.entreprise.consultations, icon: Handshake },
+  // « Consultations » masqué à la demande (2026-12-29) : la page reste, sans lien dans le menu.
+  // { labelKey: 'entreprise.nav.consultations', to: ROUTES.entreprise.consultations, icon: Handshake },
   { labelKey: 'entreprise.nav.favoris', to: ROUTES.entreprise.favoris, icon: Heart },
   { labelKey: 'entreprise.nav.parametres', to: ROUTES.entreprise.parametres(), icon: SlidersVertical },
 ]
