@@ -6,7 +6,7 @@ import { Bell, CircleCheck, Check, Info, LayoutList, ListChecks, Mail, MessageSq
 import { useCollection } from '@/data'
 import type { OffreResumee } from '@/data/hooks'
 import { retirerCandidature } from '@/modules/emploi/candidat/candidatCandidature'
-import { CarteTitre, EtapesCandidature, ResumeCandidature } from '@/modules/emploi/candidat/components/candidature/BlocsCandidature'
+import { CarteCandidature, CarteTitre, EtapesCandidature } from '@/modules/emploi/candidat/components/candidature/BlocsCandidature'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { Carte } from '@/shared/blocs/Fiche'
 import { Champ, Encadre, PiedFormulaire } from '@/shared/blocs/Formulaire'
@@ -69,7 +69,7 @@ export function RetirerCandidature({ c, offre: o }: { c: Candidature; offre: Off
     <div className="flex flex-col gap-2 lg:gap-4">
       <Ariane className="px-4 pt-3 lg:px-0 lg:pt-0" items={[{ label: t('fil'), to: ROUTES.candidatures }, { label: t('titreCourt') }]} />
       <EnTeteRetrait icone={TriangleAlert} ton="attention" titre={t('titre')} texte={t('texte')} />
-      <ResumeCandidature c={c} offre={o} />
+      <CarteCandidature c={c} offre={o} />
       <Carte className="gap-4">
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-3 text-base font-bold text-foreground">
@@ -112,7 +112,7 @@ export function CandidatureConservee({ c, offre: o }: { c: Candidature; offre: O
   return (
     <div className="flex flex-col gap-2 lg:gap-4">
       <EnTeteRetrait icone={Check} ton="succes" titre={t('conservee.titre')} texte={t('conservee.texte')} centre />
-      <ResumeCandidature c={c} offre={o} />
+      <CarteCandidature c={c} offre={o} />
       <CarteTitre icone={LayoutList} titre={t('conservee.progression')}>
         <EtapesCandidature c={c} entretiens={entretiens} compacte />
       </CarteTitre>
@@ -170,7 +170,7 @@ export function CandidatureRetiree({ c, offre: o }: { c: Candidature; offre: Off
         </div>
       )}
       <EnTeteRetrait icone={Check} ton="succes" titre={t('retiree.titre')} texte={t('retiree.texte', { offre: o.titre })} />
-      <ResumeCandidature c={c} offre={o} />
+      <CarteCandidature c={c} offre={o} />
       {c.motifRetrait && c.motifRetrait !== 'nePasPreciser' && (
         <Encadre ton="info" icone={Info} className="max-lg:mx-4">
           <b>{t('retiree.motif')}</b> {c.motifRetrait === 'autre' && c.commentaireRetrait ? c.commentaireRetrait : t(`motifs.${c.motifRetrait}`)}

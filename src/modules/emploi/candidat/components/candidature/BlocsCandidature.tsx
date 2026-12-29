@@ -36,6 +36,48 @@ export function CarteOffreMini({ offre: o, sansCadre = false, className }: { off
   )
 }
 
+/**
+ * Une candidature en une carte, comme l'image du client (« Retirer ma candidature ? », page 8) :
+ * le logo, l'entreprise et sa coche bleue, le poste, le lieu et la référence, l'état à droite.
+ */
+export function CarteCandidature({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
+  const { t } = useTranslation('candidat', { keyPrefix: 'candidature' })
+  const etat = useEtatCandidature()(c)
+  return (
+    <Carte className="flex-row items-start gap-3 sm:items-center">
+      <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-14 shrink-0 rounded-md border border-border text-sm" />
+      <span className="flex min-w-0 flex-col gap-1">
+        <b className="text-base [overflow-wrap:anywhere] text-foreground">
+          {o.entreprise.nom}
+          {/* Validée par YIBOLO : la coche bleue seule, collée au nom même s'il passe à la ligne (2026-12-29). */}
+          {o.entreprise.statut === 'Validée' && <BadgeCheck className="ml-1.5 inline-block size-[18px] align-text-bottom text-primary" aria-label={t('verifiee')} />}
+        </b>
+        <b className="text-sm [overflow-wrap:anywhere] text-primary-strong">{o.titre}</b>
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground-soft">
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="size-4 shrink-0" aria-hidden />
+            {lieuOffre(o)}
+          </span>
+          {c.reference && (
+            <span className="inline-flex items-center gap-1.5 border-border sm:border-l sm:pl-3">
+              <FileText className="size-4 shrink-0" aria-hidden />
+              {t('reference', { reference: c.reference })}
+            </span>
+          )}
+        </span>
+        {/* Sur téléphone, l'état sous le texte. */}
+        <span className="mt-1 sm:hidden">
+          <BadgeCandidature etat={etat} candidat />
+        </span>
+      </span>
+      {/* L'état juste après le texte, pas au bord de la carte (2026-12-29). */}
+      <span className="ml-4 hidden sm:block">
+        <BadgeCandidature etat={etat} candidat />
+      </span>
+    </Carte>
+  )
+}
+
 /** Le candidat : sa photo (celle du profil professionnel), son nom, « Dossier YIBOLO validé » et son lieu. */
 export function CarteCandidat({ compte, profil, children }: { compte: Compte; profil: ProfilPro; children?: ReactNode }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'candidature' })
