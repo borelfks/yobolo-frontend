@@ -284,14 +284,6 @@
       }
     },
     "titre": "Paramètres",
-    "ancres": {
-      "titre": "Rubriques des paramètres",
-      "notifications": "Notifications",
-      "emploi": "Emploi",
-      "motDePasse": "Mot de passe",
-      "langue": "Langue",
-      "suppression": "Supprimer mon compte"
-    },
     "emploi": {
       "titre": "Emploi",
       "texte": "Ce que les entreprises voient de vous.",
@@ -316,7 +308,14 @@
           "texte": "Le bouton WhatsApp apparaît sur votre fiche de talent."
         }
       }
-    }
+    },
+    "onglets": {
+      "notifications": "Notifications",
+      "securite": "Sécurité",
+      "preferences": "Préférences",
+      "compte": "Compte"
+    },
+    "sousTitre": "Vos notifications, votre mot de passe, votre langue et votre compte."
   },
   "pages": {
     "profil": "Mon profil",

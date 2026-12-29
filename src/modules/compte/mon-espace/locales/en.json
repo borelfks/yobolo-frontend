@@ -284,14 +284,6 @@
       }
     },
     "titre": "Settings",
-    "ancres": {
-      "titre": "Settings sections",
-      "notifications": "Notifications",
-      "emploi": "Jobs",
-      "motDePasse": "Password",
-      "langue": "Language",
-      "suppression": "Delete my account"
-    },
     "emploi": {
       "titre": "Jobs",
       "texte": "What companies see about you.",
@@ -316,7 +308,14 @@
           "texte": "The WhatsApp button appears on your talent page."
         }
       }
-    }
+    },
+    "onglets": {
+      "notifications": "Notifications",
+      "securite": "Security",
+      "preferences": "Preferences",
+      "compte": "Account"
+    },
+    "sousTitre": "Your notifications, password, language and account."
   },
   "pages": {
     "profil": "My profile",

@@ -85,7 +85,8 @@ export const ROUTES = {
   notifications: '/notifications',
   /** Le profil et les paramètres d'une personne physique : des pages à eux (menu du compte). */
   profil: '/profil',
-  parametres: (section?: string) => (section ? `/parametres#${section}` : '/parametres'),
+  /** Les paramètres d'une personne, en onglets (`securite`, `preferences`, `compte` ; les notifications d'abord). */
+  parametres: (section?: string) => withTab('/parametres', section),
   /** L'espace d'une personne physique (onglets dans l'adresse). */
   espace: (tab?: string) => withTab('/mon-espace', tab),
   /** Le détail d'une préinscription envoyée, dans l'espace personnel. */
@@ -251,7 +252,7 @@ export const ROUTE_PATTERNS = {
   mesPublications: 'mes-publications',
   profilPro: 'profil-professionnel/{-$tab}',
   preparerProfil: 'emploi/preparer-mon-profil',
-  parametres: 'parametres',
+  parametres: 'parametres/{-$section}',
   espacePreinscription: 'mon-espace/preinscriptions/$id',
   espaceInscription: 'mon-espace/auto-ecole/$id',
   schoolType: 'ecoles/$type/{-$tab}',

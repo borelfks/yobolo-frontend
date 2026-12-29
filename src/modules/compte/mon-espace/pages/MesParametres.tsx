@@ -1,38 +1,53 @@
-import { Navigate } from '@tanstack/react-router'
+import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { ChangerMotDePasse, ChoixLangueCompte, ReglagesNotifications, SuppressionCompte } from '@/modules/compte/mon-espace/components/ParametresCompte'
-import { RUBRIQUES_PARAMETRES } from '@/modules/compte/mon-espace/espaceParametres'
-import { useAncre } from '@/modules/compte/mon-espace/hooks/useAncre'
-import { CarteCompte, EnTeteCompte, PucesCompte } from '@/shared/blocs/CadreCompte'
+import { EntetePro, SquelettePro } from '@/shared/blocs/BlocsPro'
+import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
+import { ListeNotifications } from '@/shared/blocs/Notifications'
 import { ROUTES } from '@/shared/utils/routes'
 
+const SECTIONS = ['', 'securite', 'preferences', 'compte'] as const
+type Section = (typeof SECTIONS)[number]
+const CLES = { '': 'notifications', securite: 'securite', preferences: 'preferences', compte: 'compte' } as const
+
 /**
- * « Paramètres » d'une personne physique (canevas : 1. Toutes les rubriques,
- * 2. Confirmer la suppression du compte) : notifications, mot de passe,
- * langue, suppression du compte, sur une seule page avec ses ancres. Ce que
- * voient les entreprises : Mon profil › Confidentialité et visibilité (2026-12-28).
+ * « Paramètres » d'une personne, organisés comme ceux de l'entreprise (demande
+ * du 2026-12-28 : « mélangé, avec les onglets ») : Notifications (la liste et
+ * ses réglages SMS / e-mail ; la cloche y mène), Sécurité (mot de passe),
+ * Préférences (langue), Compte (suppression). Ce que voient les entreprises :
+ * Profil professionnel › Confidentialité et visibilité.
  */
 export function MesParametres() {
-  const { t } = useTranslation('espace')
+  const { t } = useTranslation('espace', { keyPrefix: 'parametres' })
+  const { t: ta } = useTranslation('auth', { keyPrefix: 'compte' })
   const { account } = useSession()
-  useAncre()
+  const { section = '' } = useParams({ strict: false }) as { section?: string }
   if (!account) return <Navigate to={ROUTES.signIn} replace />
   if (account.role !== 'utilisateur') return <Navigate to={account.home} replace />
+  const ouverte: Section = SECTIONS.find((s) => s === section) ?? ''
+  const libelle = (s: Section) => t(`onglets.${CLES[s]}`)
   return (
     <CadreMonCompte page="parametres">
-      <CarteCompte>
-        <EnTeteCompte titre={t('parametres.titre')} />
-        <PucesCompte
-          titre={t('parametres.ancres.titre')}
-          puces={RUBRIQUES_PARAMETRES.map((r) => ({ cle: r.cle, vers: ROUTES.parametres(r.ancre), libelle: t(`parametres.ancres.${r.cle}`) }))}
-        />
-      </CarteCompte>
-      <ReglagesNotifications />
-      <ChangerMotDePasse />
-      <ChoixLangueCompte />
-      <SuppressionCompte />
+      <EntetePro
+        racine={{ label: ta('menu'), to: ROUTES.monCompte }}
+        miettes={[{ label: t('titre'), to: ROUTES.parametres() }, ...(ouverte ? [{ label: libelle(ouverte) }] : [])]}
+        titre={t('titre')}
+        sousTitre={t('sousTitre')}
+        onglets={SECTIONS.map((s) => ({ label: libelle(s), to: ROUTES.parametres(s || undefined), end: s === '' }))}
+      />
+      <ChargementDonnees fallback={<SquelettePro cartes={2} entete={false} />}>
+        {ouverte === '' && (
+          <>
+            <ListeNotifications compteId={account.id} adresse={ROUTES.parametres()} />
+            <ReglagesNotifications />
+          </>
+        )}
+        {ouverte === 'securite' && <ChangerMotDePasse />}
+        {ouverte === 'preferences' && <ChoixLangueCompte />}
+        {ouverte === 'compte' && <SuppressionCompte />}
+      </ChargementDonnees>
     </CadreMonCompte>
   )
 }

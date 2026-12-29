@@ -13,7 +13,7 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 ## Aide et contact (`/aide`)
 - Page gardée (même avec la bulle) : thèmes, questions, formulaire (sujet, message, e-mail ou téléphone ; dès qu'un numéro est tapé, la case « +237 » apparaît).
 - Une demande s'enregistre dans `demandesAssistance` (avec le compte s'il est connecté) ; le formulaire reste affiché après l'envoi (message éphémère, message vidé).
-- L'admin la traite (Assistance) ; sa **réponse arrive dans les notifications** de qui a écrit (personne : `/notifications` ; école : cloche de son espace pro).
+- L'admin la traite (Assistance) ; sa **réponse arrive dans les notifications** de qui a écrit (personne : Paramètres › Notifications ; école : cloche de son espace pro).
 - « Assistance YIBOLO » et « Contacter le support » de l'espace pro enregistrent aussi une demande.
 
 ## « Vous n’avez pas encore de site web ? » (école, entreprise)
@@ -26,7 +26,8 @@ Décisions du 2026-11-30. Code : `modules/pages/components/assistance/` (`BulleA
 **Une seule table** (`notificationsCompte`) et **une seule liste** (`ListeNotifications`, `shared/blocs/Notifications.tsx`) pour tous les comptes (décision du 2026-12-15 ; avant, les écoles avaient une table à part dont les notifications ne menaient nulle part).
 | Compte | Page | Cloche |
 |---|---|---|
-| Personne, consultant | `/notifications` | lien vers `/notifications` |
+| Personne | Paramètres › Notifications (`/parametres`, onglet par défaut ; `/notifications` y mène, 2026-12-28) | idem |
+| Consultant | Paramètres › Notifications de son espace (`/notifications` y mène, 2026-12-28) | idem |
 | École (et auto-école) | Paramètres › Notifications de l'espace pro (`/notifications` y mène) | idem |
 | Entreprise | Paramètres › Notifications de son espace (`/notifications` y mène) | idem |
 | Admin | sa cloche dans l'admin (signalements à traiter) | — |

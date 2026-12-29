@@ -162,8 +162,8 @@ En-tête : couverture, logo, nom, lieu, « Agréée » (si un agrément est enre
 ## 8. Compte de la personne physique
 
 - **Mon profil** (`/profil`) : civilité, prénom, nom, nationalité, date de naissance, téléphone (WhatsApp ; un nouveau numéro est confirmé par code), e-mail, résidence, photo (enregistrée dès qu'elle est choisie).
-- **Paramètres** (`/parametres`) : Notifications (par sujet, **SMS** et **E-mail** ; une notification arrive toujours dans l'application) · **Emploi** (profil visible, salaire, âge et nationalité, WhatsApp) · Mot de passe (8 caractères, une majuscule, un chiffre, un caractère spécial) · Langue · Supprimer mon compte.
-- **Notifications** (`/notifications`) : Toutes / Non lues, « Nouvelles » puis « Plus tôt » ; un clic la marque lue et ouvre ce dont elle parle ; « Tout marquer comme lu » ; pas de bouton par notification.
+- **Paramètres** (`/parametres/:onglet?`, en onglets comme ceux de l'entreprise, 2026-12-28) : **Notifications** (la liste, puis les réglages par sujet, **SMS** et **E-mail** ; une notification arrive toujours dans l'application) · Sécurité (mot de passe : 8 caractères, une majuscule, un chiffre, un caractère spécial) · Préférences (langue) · Compte (supprimer mon compte). Ce que voient les entreprises : Profil professionnel › Confidentialité et visibilité.
+- **Notifications** (Paramètres › Notifications ; `/notifications` y mène) : Toutes / Non lues, « Nouvelles » puis « Plus tôt » ; un clic la marque lue et ouvre ce dont elle parle ; « Tout marquer comme lu » ; pas de bouton par notification.
 - **Mes favoris** (`/favoris`) : filtres Tous · Formations · Établissements · Offres · Publications avec leur nombre ; retirer, tout supprimer ; astuce selon le compte.
 - **Profil professionnel**, **Mes candidatures** : § 10.
 - Tous ces écrans partagent le cadre « Mon compte » (`CadreMonCompte`) ; boutons de formulaire collés en bas, « Enregistrer » gris tant que rien n'a changé, confirmation avant de quitter sans enregistrer.

@@ -82,7 +82,7 @@ export function CarteMoi() {
             {moi.estEcole ? t('moi.espacePro') : moi.estConsultant ? t('moi.espaceConsultant') : t('moi.espaceEntreprise')}
           </LigneRaccourci>
         ) : (
-          <LigneRaccourci vers={ROUTES.notifications} chiffre={moi.nbNonLues}>
+          <LigneRaccourci vers={ROUTES.parametres()} chiffre={moi.nbNonLues}>
             {t('moi.nonLues')}
           </LigneRaccourci>
         )}
