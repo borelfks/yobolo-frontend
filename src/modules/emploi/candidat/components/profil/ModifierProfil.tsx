@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
@@ -32,27 +32,6 @@ import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/t
 /** Une valeur choisie en tête de liste, les autres gardées derrière (un profil peut avoir plusieurs domaines, filières). */
 const enTete = (v: string, liste: string[] = []) => (v ? [v, ...liste.slice(1).filter((x) => x !== v)] : liste)
 
-/** Un champ dont le libellé est à gauche sur ordinateur (localisation, projet professionnel, comme l'écran), au-dessus sur téléphone. */
-function LigneChamp({ id, libelle, requis, facultatif, erreur, children }: { id: string; libelle: string; requis?: boolean; facultatif?: string; erreur?: string; children: ReactNode }) {
-  return (
-    <div className="grid gap-1.5 lg:grid-cols-[140px_minmax(0,1fr)] lg:items-start lg:gap-3">
-      <label htmlFor={id} className="text-sm font-bold text-foreground lg:pt-3">
-        {libelle}
-        {requis && <span className="text-destructive"> *</span>}
-        {facultatif && <span className="font-normal text-muted-foreground"> {facultatif}</span>}
-      </label>
-      <div className="flex min-w-0 flex-col gap-1">
-        {children}
-        {erreur && (
-          <p id={`${id}-erreur`} className="text-xs font-semibold text-destructive">
-            {erreur}
-          </p>
-        )}
-      </div>
-    </div>
-  )
-}
-
 /**
  * « Modifier mon profil » du profil professionnel (document du client, écran
  * 2.1, 2026-12-28) : les informations personnelles dans la forme de l'étape
@@ -62,7 +41,9 @@ function LigneChamp({ id, libelle, requis, facultatif, erreur, children }: { id:
  * champs obligatoires que l'étape 1 : métiers, filière, domaine, type de
  * projet, expérience, disponibilité ; puis compétences et présentation,
  * lues sur le profil public), la mobilité (zone CEMAC, villes) et les
- * langues ; sur téléphone, des rubriques qui se déplient. Un nouveau numéro
+ * langues ; des rubriques pleine largeur, dans l'ordre de l'écran, les
+ * libellés au-dessus des champs (demande du 2026-12-28 : « très mal organisés ») ;
+ * sur téléphone, des rubriques qui se déplient. Un nouveau numéro
  * est confirmé par un code ; un changement de métier remet un profil validé en vérification.
  * `creation` : le même formulaire sert d'étape 1 du dossier (« Créer mon profil
  * candidat », demande du 2026-12-28 : « à la création, les champs se présentent
@@ -267,111 +248,111 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         </div>
       </RubriqueProfil>
 
-      <div className="grid gap-2 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start lg:gap-4">
-        <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
-          <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.experience || e.disponibilite)}>
-            <LigneChamp id="mp-metier" libelle={t('metier')} requis erreur={e.metiers?.message}>
-              <ListeEtiquettes id="mp-metier" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('metierPlaceholder')} invalide={!!e.metiers} />
-            </LigneChamp>
-            <LigneChamp id="mp-filiere" libelle={t('filiere')} requis erreur={e.filiere?.message}>
-              <ListeDeroulante id="mp-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('filierePlaceholder')} invalide={!!e.filiere} recherche={tc('formulaire.rechercherFiliere')} options={filieres.map((f) => ({ value: f.id, label: f.nom, motsCles: motsCles(f.id) }))} />
-            </LigneChamp>
-            <LigneChamp id="mp-domaine" libelle={t('domaine')} requis erreur={e.domaine?.message}>
-              <ListeDeroulante id="mp-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('domainePlaceholder')} invalide={!!e.domaine} recherche={tc('formulaire.rechercherDomaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
-            </LigneChamp>
-            <LigneChamp id="mp-experience" libelle={t('experience')} requis erreur={e.experience?.message}>
-              <ListeDeroulante id="mp-experience" valeur={watch('experience')} onChange={(v) => setValue('experience', v, choix)} placeholder={t('choisir')} invalide={!!e.experience} options={EXPERIENCES.map((x) => ({ value: x, label: tc(`emploi.experiences.${x}`) }))} />
-            </LigneChamp>
-            <LigneChamp id="mp-disponibilite" libelle={t('disponibilite')} requis erreur={e.disponibilite?.message}>
-              <ListeDeroulante id="mp-disponibilite" valeur={watch('disponibilite')} onChange={(v) => setValue('disponibilite', v, choix)} placeholder={t('choisir')} invalide={!!e.disponibilite} options={DISPONIBILITES.map((d) => ({ value: d, label: tc(`emploi.disponibilites.${d}`) }))} />
-            </LigneChamp>
-            <fieldset id="mp-contrats" className="flex flex-col gap-2" aria-invalid={!!e.contrats || undefined}>
-              <legend className="mb-2 text-sm font-bold text-foreground">
-                {t('types')} <span className="text-destructive">*</span>
-              </legend>
-              <div className="flex flex-wrap gap-2">
-                {CONTRATS.map((c) => (
-                  <CaseACocher
-                    key={c}
-                    label={tc(`emploi.contrats.${c}`)}
-                    className="rounded-md border border-border px-3 py-2.5 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft"
-                    checked={watch('contrats').includes(c)}
-                    onCheckedChange={(x) => basculer('contrats', c, x === true)}
-                  />
-                ))}
-              </div>
-              {e.contrats?.message && <p className="text-xs font-semibold text-destructive">{e.contrats.message}</p>}
-            </fieldset>
-            <LigneChamp id="mp-competences" libelle={t('competences')} facultatif={t('facultatif')}>
-              <ListeEtiquettes id="mp-competences" valeurs={watch('competences')} onChange={(v) => setValue('competences', v, choix)} placeholder={t('competencesPlaceholder')} />
-            </LigneChamp>
-            <LigneChamp id="mp-apropos" libelle={t('apropos')} facultatif={t('facultatif')}>
-              <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={t('aproposPlaceholder')} {...register('apropos')} />
-            </LigneChamp>
-          </RubriqueProfil>
+      <RubriqueProfil icone={MapPin} titre={t('localisation')} forcee={!!(e.pays || e.region || e.ville)}>
+        <div className="grid gap-3.5 sm:grid-cols-3">
+          <Champ id="mp-pays" label={t('pays')} requis erreur={e.pays?.message}>
+            <ListeDeroulante
+              id="mp-pays"
+              valeur={pays}
+              onChange={(v) => {
+                setValue('pays', v, choix)
+                setValue('region', '', choix)
+                setValue('ville', '', choix)
+              }}
+              placeholder={t('choisir')}
+              invalide={!!e.pays}
+              options={listePays.map((p) => ({ value: p, label: p }))}
+            />
+          </Champ>
+          <Champ id="mp-region" label={t('region')} requis erreur={e.region?.message}>
+            <ListeDeroulante
+              id="mp-region"
+              valeur={region}
+              onChange={(v) => {
+                setValue('region', v, choix)
+                setValue('ville', '', choix)
+              }}
+              placeholder={t('choisir')}
+              invalide={!!e.region}
+              disabled={!pays}
+              options={regions.filter((r) => r.pays === pays).map((r) => ({ value: r.nom, label: r.nom }))}
+            />
+          </Champ>
+          <Champ id="mp-ville" label={t('ville')} requis erreur={e.ville?.message}>
+            <ListeDeroulante id="mp-ville" valeur={watch('ville')} onChange={(v) => setValue('ville', v, choix)} placeholder={t('choisir')} invalide={!!e.ville} disabled={!region} recherche={t('villeRecherche')} options={optionsVilles} />
+          </Champ>
         </div>
+      </RubriqueProfil>
 
-        <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
-          <RubriqueProfil icone={MapPin} titre={t('localisation')} forcee={!!(e.pays || e.region || e.ville)}>
-            <LigneChamp id="mp-pays" libelle={t('pays')} requis erreur={e.pays?.message}>
-              <ListeDeroulante
-                id="mp-pays"
-                valeur={pays}
-                onChange={(v) => {
-                  setValue('pays', v, choix)
-                  setValue('region', '', choix)
-                  setValue('ville', '', choix)
-                }}
-                placeholder={t('choisir')}
-                invalide={!!e.pays}
-                options={listePays.map((p) => ({ value: p, label: p }))}
-              />
-            </LigneChamp>
-            <LigneChamp id="mp-region" libelle={t('region')} requis erreur={e.region?.message}>
-              <ListeDeroulante
-                id="mp-region"
-                valeur={region}
-                onChange={(v) => {
-                  setValue('region', v, choix)
-                  setValue('ville', '', choix)
-                }}
-                placeholder={t('choisir')}
-                invalide={!!e.region}
-                disabled={!pays}
-                options={regions.filter((r) => r.pays === pays).map((r) => ({ value: r.nom, label: r.nom }))}
-              />
-            </LigneChamp>
-            <LigneChamp id="mp-ville" libelle={t('ville')} requis erreur={e.ville?.message}>
-              <ListeDeroulante id="mp-ville" valeur={watch('ville')} onChange={(v) => setValue('ville', v, choix)} placeholder={t('choisir')} invalide={!!e.ville} disabled={!region} recherche={t('villeRecherche')} options={optionsVilles} />
-            </LigneChamp>
-          </RubriqueProfil>
-
-          <RubriqueProfil icone={Bus} titre={t('mobilite')}>
-            <span className="flex items-center gap-2">
-              <CaseACocher label={t('cemac')} checked={watch('cemac')} onCheckedChange={(v) => setValue('cemac', v === true, choix)} />
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button type="button" className="grid size-8 place-items-center rounded-full text-primary" aria-label={t('cemacAide')}>
-                    <Info className="size-4" aria-hidden />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent className="max-w-72">{t('cemacAide')}</TooltipContent>
-              </Tooltip>
-            </span>
-            <Champ id="mp-villes" label={t('villes')} facultatif>
-              <ListeMultiple id="mp-villes" valeurs={watch('villes')} onChange={(v) => setValue('villes', v, choix)} placeholder={t('villesPlaceholder')} recherche={t('villeRecherche')} options={toutesVilles.map((v) => ({ value: v.value, label: v.label }))} />
-            </Champ>
-          </RubriqueProfil>
-
-          <RubriqueProfil icone={Globe} titre={t('langues')}>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
-              {[...langues, ...depart.langues.filter((l) => !langues.includes(l))].map((l) => (
-                <CaseACocher key={l} label={l} checked={watch('langues').includes(l)} onCheckedChange={(x) => basculer('langues', l, x === true)} />
-              ))}
-            </div>
-          </RubriqueProfil>
+      <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.experience || e.disponibilite)}>
+        <Champ id="mp-metier" label={t('metier')} requis aide={t('metierAide')} erreur={e.metiers?.message}>
+          <ListeEtiquettes id="mp-metier" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('metierPlaceholder')} invalide={!!e.metiers} />
+        </Champ>
+        <div className="grid gap-3.5 sm:grid-cols-2">
+          <Champ id="mp-filiere" label={t('filiere')} requis erreur={e.filiere?.message}>
+            <ListeDeroulante id="mp-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('filierePlaceholder')} invalide={!!e.filiere} recherche={tc('formulaire.rechercherFiliere')} options={filieres.map((f) => ({ value: f.id, label: f.nom, motsCles: motsCles(f.id) }))} />
+          </Champ>
+          <Champ id="mp-domaine" label={t('domaine')} requis erreur={e.domaine?.message}>
+            <ListeDeroulante id="mp-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('domainePlaceholder')} invalide={!!e.domaine} recherche={tc('formulaire.rechercherDomaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom }))} />
+          </Champ>
+          <Champ id="mp-experience" label={t('experience')} requis erreur={e.experience?.message}>
+            <ListeDeroulante id="mp-experience" valeur={watch('experience')} onChange={(v) => setValue('experience', v, choix)} placeholder={t('choisir')} invalide={!!e.experience} options={EXPERIENCES.map((x) => ({ value: x, label: tc(`emploi.experiences.${x}`) }))} />
+          </Champ>
+          <Champ id="mp-disponibilite" label={t('disponibilite')} requis erreur={e.disponibilite?.message}>
+            <ListeDeroulante id="mp-disponibilite" valeur={watch('disponibilite')} onChange={(v) => setValue('disponibilite', v, choix)} placeholder={t('choisir')} invalide={!!e.disponibilite} options={DISPONIBILITES.map((d) => ({ value: d, label: tc(`emploi.disponibilites.${d}`) }))} />
+          </Champ>
         </div>
-      </div>
+        <fieldset id="mp-contrats" className="flex flex-col gap-2" aria-invalid={!!e.contrats || undefined}>
+          <legend className="mb-2 text-sm font-bold text-foreground">
+            {t('types')} <span className="text-destructive">*</span>
+          </legend>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {CONTRATS.map((c) => (
+              <CaseACocher
+                key={c}
+                label={tc(`emploi.contrats.${c}`)}
+                className="rounded-md border border-border px-3.5 py-3 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft"
+                checked={watch('contrats').includes(c)}
+                onCheckedChange={(x) => basculer('contrats', c, x === true)}
+              />
+            ))}
+          </div>
+          {e.contrats?.message && <p className="text-xs font-semibold text-destructive">{e.contrats.message}</p>}
+        </fieldset>
+        <Champ id="mp-competences" label={t('competences')} facultatif aide={t('competencesAide')}>
+          <ListeEtiquettes id="mp-competences" valeurs={watch('competences')} onChange={(v) => setValue('competences', v, choix)} placeholder={t('competencesPlaceholder')} />
+        </Champ>
+        <Champ id="mp-apropos" label={t('apropos')} facultatif aide={t('aproposAide')}>
+          <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={t('aproposPlaceholder')} {...register('apropos')} />
+        </Champ>
+      </RubriqueProfil>
+
+      <RubriqueProfil icone={Bus} titre={t('mobilite')}>
+        <div className="grid gap-3.5 sm:grid-cols-2 sm:items-end">
+          <span className="flex min-h-12 items-center gap-2 rounded-md border border-border px-3.5 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft">
+            <CaseACocher label={t('cemacLong')} checked={watch('cemac')} onCheckedChange={(v) => setValue('cemac', v === true, choix)} />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button type="button" className="ml-auto grid size-8 shrink-0 place-items-center rounded-full text-primary" aria-label={t('cemacAide')}>
+                  <Info className="size-4" aria-hidden />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent className="max-w-72">{t('cemacAide')}</TooltipContent>
+            </Tooltip>
+          </span>
+          <Champ id="mp-villes" label={t('villes')} facultatif>
+            <ListeMultiple id="mp-villes" valeurs={watch('villes')} onChange={(v) => setValue('villes', v, choix)} placeholder={t('villesPlaceholder')} recherche={t('villeRecherche')} options={toutesVilles.map((v) => ({ value: v.value, label: v.label }))} />
+          </Champ>
+        </div>
+      </RubriqueProfil>
+
+      <RubriqueProfil icone={Globe} titre={t('langues')}>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
+          {[...langues, ...depart.langues.filter((l) => !langues.includes(l))].map((l) => (
+            <CaseACocher key={l} label={l} checked={watch('langues').includes(l)} onCheckedChange={(x) => basculer('langues', l, x === true)} />
+          ))}
+        </div>
+      </RubriqueProfil>
 
       {!creation && (
         <Encadre ton="info" icone={Info} className="mx-4 lg:hidden">

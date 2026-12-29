@@ -650,7 +650,6 @@
       "apropos": "Présentation",
       "aproposPlaceholder": "Ex. : Technicienne en maintenance industrielle, rigoureuse et orientée sécurité.",
       "mobilite": "Mobilité",
-      "cemac": "CEMAC",
       "villes": "Villes",
       "villesPlaceholder": "Choisir des villes",
       "langues": "Langues",
@@ -678,8 +677,11 @@
         "emailRequis": "Indiquez votre adresse e-mail."
       },
       "cemacAide": "La Communauté économique et monétaire de l’Afrique centrale : Cameroun, Congo, Gabon, Guinée équatoriale, République centrafricaine, Tchad.",
-      "facultatif": "(facultatif)",
-      "photoAlt": "Photo du profil professionnel de {{nom}}"
+      "photoAlt": "Photo du profil professionnel de {{nom}}",
+      "metierAide": "Un ou plusieurs : tapez un métier puis Entrée.",
+      "competencesAide": "Tapez une compétence puis Entrée.",
+      "aproposAide": "Quelques phrases que les entreprises liront sur votre profil.",
+      "cemacLong": "Mobile dans toute la zone CEMAC"
     },
     "refuse": "Votre dossier n’a pas été validé par YIBOLO.",
     "motif": "Motif : {{motif}}",

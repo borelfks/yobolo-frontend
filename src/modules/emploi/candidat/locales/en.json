@@ -650,7 +650,6 @@
       "apropos": "About me",
       "aproposPlaceholder": "E.g. Industrial maintenance technician, thorough and safety-minded.",
       "mobilite": "Mobility",
-      "cemac": "CEMAC",
       "villes": "Cities",
       "villesPlaceholder": "Choose cities",
       "langues": "Languages",
@@ -678,8 +677,11 @@
         "emailRequis": "Enter your email address."
       },
       "cemacAide": "The Economic and Monetary Community of Central Africa: Cameroon, Congo, Gabon, Equatorial Guinea, Central African Republic, Chad.",
-      "facultatif": "(optional)",
-      "photoAlt": "Professional profile photo of {{nom}}"
+      "photoAlt": "Professional profile photo of {{nom}}",
+      "metierAide": "One or more: type a job then press Enter.",
+      "competencesAide": "Type a skill then press Enter.",
+      "aproposAide": "A few sentences companies will read on your profile.",
+      "cemacLong": "Mobile across the CEMAC zone"
     },
     "refuse": "Your file was not approved by YIBOLO.",
     "motif": "Reason: {{motif}}",
