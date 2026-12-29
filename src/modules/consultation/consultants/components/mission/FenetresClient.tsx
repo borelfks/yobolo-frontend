@@ -10,10 +10,10 @@ import { Button } from '@/shared/shadcn/button'
 import { RadioGroup, RadioGroupOption } from '@/shared/shadcn/radio-group'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { EtapeMission, LivrableMission, Mission } from '@/shared/types'
-import { telecharger } from '@/shared/utils/fichiers'
 import { allerALErreur } from '@/shared/utils/erreurs'
 import { fcfa } from '@/shared/utils/format'
 import { accepterMission, confirmerFin, deciderLivrable, demanderModification, payerEtapeMission, refuserMission, totalMission } from '@/shared/utils/missions'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 /** Les points qu'un client peut demander de modifier (canevas, page 8). */
 const POINTS = ['tarif', 'delai', 'contenu', 'autre'] as const
@@ -233,9 +233,7 @@ export function FenetreExaminer({ m, l, onFermer }: { m: Mission; l: LivrableMis
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted px-3 py-2.5 text-sm">
         <b className="[overflow-wrap:anywhere]">{l.fichier.nom}</b>
         {f ? (
-          <Button variant="outline" size="sm" onClick={() => telecharger(f.dataUrl, f.nom)}>
-            {t('ouvrir')}
-          </Button>
+          <BoutonVoirFichier fichier={f}>{t('ouvrir')}</BoutonVoirFichier>
         ) : (
           <span className="text-xs text-muted-foreground">{tc('piece.sansDocument')}</span>
         )}

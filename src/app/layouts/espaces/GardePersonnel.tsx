@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate, useRouter } from '@tanstack/react-router'
 import { accueilEspace, estEspace, genreEspace, type GenreEspace } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { PageSpinner } from '@/shared/blocs/Chargement'
+import { SqueletteContenu } from '@/shared/blocs/Squelettes'
 import { chargementSansClic, derniereAction } from './historique'
 import { useBasculeEspace } from './useEspaces'
 
@@ -44,5 +44,5 @@ export function GardePersonnel({ espaces, children }: { espaces: readonly GenreE
     demanderBascule({ cible: null, vers: adresse, onAnnuler: initial ? versActif : () => router.history.back() })
   }, [permis, account, personne, attente, ici, enCours, adresse, navigate, router, demanderBascule])
 
-  return permis ? children : <PageSpinner />
+  return permis ? children : <SqueletteContenu />
 }

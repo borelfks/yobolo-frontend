@@ -270,7 +270,8 @@
         "noDocuments": "No documents published yet.",
         "noFaq": "No questions yet.",
         "download": "Download",
-        "noFile": "This document is not yet available for download."
+        "noFile": "This document is not yet available for download.",
+        "voir": "View"
       },
       "formations": "Programmes",
       "admissionNote": "Each programme gives its own requirements on its page.",

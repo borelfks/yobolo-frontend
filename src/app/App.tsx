@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import { RouterProvider } from '@tanstack/react-router'
 import { ErrorBoundary } from '@/shared/errors/ErrorBoundary'
 import { BandeauHorsLigne } from '@/shared/blocs/BandeauHorsLigne'
-import { PageSpinner } from '@/shared/blocs/Chargement'
+import { SqueletteContenu } from '@/shared/blocs/Squelettes'
 import { Toaster } from '@/shared/shadcn/sonner'
 import { TooltipProvider } from '@/shared/shadcn/tooltip'
 import { router } from './routes'
@@ -16,7 +16,7 @@ export function App() {
     <TooltipProvider delayDuration={300}>
       <ErrorBoundary>
         {/* Un cadre qui lit la base (ex. l'espace pro) attend ici qu'elle soit prête. */}
-        <Suspense fallback={<PageSpinner />}>
+        <Suspense fallback={<SqueletteContenu className="mx-auto max-w-page py-6" />}>
           <RouterProvider router={router} />
         </Suspense>
       </ErrorBoundary>

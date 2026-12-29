@@ -111,3 +111,22 @@ export function SkeletonStats({ count = 4 }: { count?: number }) {
     </div>
   )
 }
+
+/**
+ * Le squelette d'une page en chargement (demande du 2026-12-28 : « le skeleton,
+ * pas le spinner, quand les données chargent ») : un en-tête et des cartes
+ * grises à la forme d'un contenu. Sert pendant le chargement d'une page, de
+ * ses données et des gardes d'accès, dans tous les cadres (site, espaces, admin).
+ */
+export function SqueletteContenu({ className }: { className?: string }) {
+  return (
+    <SkeletonZone className={cn('w-full p-4 sm:p-0', className)}>
+      <SkeletonPageHeader />
+      <SkeletonCard className="min-h-40" />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <SkeletonCard className="min-h-56" />
+        <SkeletonCard className="min-h-56" />
+      </div>
+    </SkeletonZone>
+  )
+}

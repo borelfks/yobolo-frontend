@@ -1,6 +1,6 @@
 import { Navigate, useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Download, Phone } from 'lucide-react'
+import { Eye, Phone } from 'lucide-react'
 import { useCollection } from '@/data'
 import { useNomsDomaines, useTalents } from '@/data/hooks'
 import { NoteCourte } from '@/modules/ecole/etablissements/components/Bases'
@@ -17,9 +17,9 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import { dateRelative } from '@/shared/utils/dates'
-import { telecharger } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 import { postesRecherches } from '@/shared/utils/emploi'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 const ONGLETS = ['', 'parcours', 'avis'] as const
 type Onglet = (typeof ONGLETS)[number]
@@ -76,10 +76,10 @@ function Fiche({ id, tab }: { id: string; tab: string }) {
               </Button>
             )}
             {cv && (
-              <Button variant="outline" onClick={() => telecharger(cv.dataUrl, cv.nom)}>
-                <Download aria-hidden />
+              <BoutonVoirFichier fichier={cv} size="default">
+                <Eye aria-hidden />
                 {t('fiche.cv')}
-              </Button>
+              </BoutonVoirFichier>
             )}
             <BoutonPartager titre={c.name} />
           </>

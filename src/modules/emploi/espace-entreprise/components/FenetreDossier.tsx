@@ -19,6 +19,7 @@ import { tailleFichier } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 import { etatCandidature } from '@/shared/utils/entretiens'
 import { ActionsCandidature } from '@/modules/emploi/espace-entreprise/components/ActionsCandidature'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 /** Une ligne du dossier : intitulé à gauche, valeur à droite. */
 function Info({ nom, children }: { nom: string; children: ReactNode }) {
@@ -136,9 +137,9 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
                     <li key={p.nom} className="flex items-center gap-2">
                       <FileText className="size-4 shrink-0 text-primary" aria-hidden />
                       {f ? (
-                        <a href={f.dataUrl} target="_blank" rel="noreferrer" className="font-semibold">
+                        <BoutonVoirFichier fichier={f} variant="link" className="h-auto p-0 text-left font-semibold whitespace-normal">
                           {f.nom} · {tailleFichier(f.taille)} · {t('dossier.ouvrir')}
-                        </a>
+                        </BoutonVoirFichier>
                       ) : (
                         <span>
                           {p.nom} <span className="text-muted-foreground">({t('dossier.nonJointe')})</span>

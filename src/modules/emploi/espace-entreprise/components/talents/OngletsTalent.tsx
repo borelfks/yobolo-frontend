@@ -16,11 +16,12 @@ import { Button } from '@/shared/shadcn/button'
 import type { ExperiencePro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
-import { tailleFichier, telecharger } from '@/shared/utils/fichiers'
+import { tailleFichier } from '@/shared/utils/fichiers'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import { lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
 import { ROUTES } from '@/shared/utils/routes'
 import { postesRecherches } from '@/shared/utils/emploi'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 /** Une ligne « intitulé : valeur » d'une carte de la fiche. */
 function Ligne({ cle, children }: { cle: string; children: ReactNode }) {
@@ -119,9 +120,7 @@ export function ApercuTalent({ talent, domaines }: { talent: Talent; domaines: s
             titre={cv.nom}
             detail={t('cvInfos', { taille: tailleFichier(cv.taille) })}
             fin={
-              <Button variant="outline" size="sm" onClick={() => telecharger(cv.dataUrl, cv.nom)}>
-                {t('telecharger')}
-              </Button>
+              <BoutonVoirFichier fichier={cv} />
             }
           />
         </CartePro>

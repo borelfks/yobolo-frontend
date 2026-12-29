@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Outlet, useLocation } from '@tanstack/react-router'
-import { PageSpinner } from '@/shared/blocs/Chargement'
+import { SqueletteContenu } from '@/shared/blocs/Squelettes'
 import { ErrorBoundary } from '@/shared/errors/ErrorBoundary'
 
 /**
@@ -12,7 +12,7 @@ export function RouteOutlet() {
   const { pathname } = useLocation()
   return (
     <ErrorBoundary resetKey={pathname} inline>
-      <Suspense fallback={<PageSpinner />}>
+      <Suspense fallback={<SqueletteContenu />}>
         <Outlet />
       </Suspense>
     </ErrorBoundary>

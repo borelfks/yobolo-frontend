@@ -4,7 +4,7 @@ Chaque écran prévoit **tous** ses états. Les blocs sont dans `src/shared/bloc
 
 ## Chargement
 1. **Squelette de la même forme** que le contenu (`SkeletonZone` + `SkeletonCard`, `SkeletonList`, `SkeletonTable`, `SkeletonStats`…) : la page ne saute pas à l'arrivée des données.
-2. Indicateur (`Spinner`, `PageSpinner`) seulement quand la forme est inconnue (téléchargement d'une page).
+2. **Jamais de spinner pendant le chargement d'une page ou de ses données** (demande du 2026-12-28) : le squelette `SqueletteContenu` (en-tête et cartes grises) pendant le téléchargement d'une page, l'attente des données et les gardes d'accès, dans tous les cadres ; une page qui a sa forme propre garde son squelette de la même forme. `Spinner` ne sert plus que dans un bouton ou un petit bloc en cours.
 3. Action en cours : `Button loading` ; bloc en cours d'enregistrement : `SpinnerOverlay`.
 
 ## Erreurs

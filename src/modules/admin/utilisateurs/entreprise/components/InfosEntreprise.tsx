@@ -2,13 +2,13 @@ import { useTranslation } from 'react-i18next'
 import { FileText } from 'lucide-react'
 import { parseISO } from 'date-fns'
 import { CarteSection, Grille } from '@/shared/blocs/Cartes'
-import { Button } from '@/shared/shadcn/button'
 import type { Fichier } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
 import { SectionInfos } from '@/modules/admin/utilisateurs/components/Blocs'
 import { TuilesChiffres, type Tuile } from '@/modules/admin/utilisateurs/components/OngletsEtablissement'
 import { useSanction } from '@/modules/admin/utilisateurs/hooks/useSanction'
 import type { FicheEntrepriseDonnees } from '@/modules/admin/utilisateurs/entreprise/hooks/useFicheEntreprise'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 /** Un document joint à l'inscription : son nom, son détail, et « Voir le document » s'il est joint. */
 function Piece({ nom, detail, fichier }: { nom: string; detail: string; fichier?: Fichier }) {
@@ -21,11 +21,9 @@ function Piece({ nom, detail, fichier }: { nom: string; detail: string; fichier?
         <span className="text-meta text-muted-foreground">{detail}</span>
       </span>
       {fichier ? (
-        <Button asChild variant="secondary" size="sm" className="text-meta">
-          <a href={fichier.dataUrl} target="_blank" rel="noreferrer">
-            {t('voirDocument')}
-          </a>
-        </Button>
+        <BoutonVoirFichier fichier={fichier} variant="secondary" className="text-meta">
+          {t('voirDocument')}
+        </BoutonVoirFichier>
       ) : (
         <span className="text-meta text-muted-foreground">{t('sansDocument')}</span>
       )}

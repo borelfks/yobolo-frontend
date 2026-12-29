@@ -1,5 +1,5 @@
 import { createRouter } from '@tanstack/react-router'
-import { PageSpinner } from '@/shared/blocs/Chargement'
+import { SqueletteContenu } from '@/shared/blocs/Squelettes'
 import { ecrireRecherche, lireRecherche } from '@/shared/utils/cible'
 import { routesAdmin } from './admin'
 import { routesAuth } from './auth'
@@ -29,7 +29,7 @@ export const router = createRouter({
   routeTree: arbre,
   // Le défilement revient en haut à chaque page (et retrouve sa place au retour arrière).
   scrollRestoration: true,
-  defaultPendingComponent: PageSpinner,
+  defaultPendingComponent: SqueletteContenu,
   // La recherche reste du texte simple (« ?domaine=a&domaine=b »), lue et écrite sans conversion.
   parseSearch: (texte) => lireRecherche(texte.replace(/^\?/, '')),
   stringifySearch: ecrireRecherche,

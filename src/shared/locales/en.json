@@ -1069,5 +1069,11 @@
       "certificat": "Certificates and attestations",
       "experience": "Work experience"
     }
+  },
+  "apercuFichier": {
+    "description": "The document opened in YIBOLO.",
+    "impossible": "This format cannot be shown in YIBOLO: download the file to open it.",
+    "telecharger": "Download",
+    "voir": "View"
   }
 }

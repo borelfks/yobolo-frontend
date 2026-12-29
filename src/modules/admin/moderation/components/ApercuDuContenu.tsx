@@ -6,12 +6,11 @@ import { cleCible, type Cible } from '@/modules/admin/moderation/moderationRegle
 import { CorpsOffre, EnTeteOffre } from '@/shared/blocs/Offre'
 import { ApercuPublication } from '@/shared/blocs/Publication'
 import { Badge } from '@/shared/shadcn/badge'
-import { Button } from '@/shared/shadcn/button'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
-import { telecharger } from '@/shared/utils/fichiers'
 import { cn } from '@/shared/utils/cn'
 import { nombreDeVues, titreDe } from '@/shared/utils/publications'
 import { photoDePersonne } from '@/shared/utils/photos'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 /** Une note en étoiles pleines et vides (5). */
 function Etoiles({ note }: { note: number }) {
@@ -109,9 +108,7 @@ export function ApercuDuContenu({ cible, texte }: { cible: Cible; texte?: string
               <span className="text-xs text-muted-foreground">{[d.categorie, d.type, d.taille, demoDate(d.date)].filter(Boolean).join(' · ')}</span>
             </span>
             {fichier ? (
-              <Button variant="outline" size="sm" onClick={() => telecharger(fichier.dataUrl, fichier.nom)}>
-                {t('ouvrirDocument')}
-              </Button>
+              <BoutonVoirFichier fichier={fichier}>{t('ouvrirDocument')}</BoutonVoirFichier>
             ) : (
               <span className="text-xs font-semibold text-muted-foreground">{t('sansFichier')}</span>
             )}

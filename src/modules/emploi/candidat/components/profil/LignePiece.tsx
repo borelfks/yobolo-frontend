@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Clock, Eye, FileImage, FileText, Lock, RefreshCw, Trash2 } from 'lucide-react'
 import { useCollection } from '@/data'
@@ -8,7 +9,8 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { CategorieJustificatif } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
-import { tailleFichier, telecharger } from '@/shared/utils/fichiers'
+import { tailleFichier } from '@/shared/utils/fichiers'
+import { ApercuFichier, type FichierAVoir } from '@/shared/blocs/ApercuFichier'
 
 /** Une pièce à l'écran : déjà enregistrée (`fichierId`) ou choisie et pas encore envoyée (`fichier`). */
 export type Piece = { id: string; categorie: CategorieJustificatif; nom: string; taille: number; fichierId?: string; fichier?: File; verifie?: boolean }
@@ -26,17 +28,14 @@ export function LignePiece({ piece, verrou, onRemplacer, onSupprimer }: { piece:
   const enregistre = useCollection('fichiers').find((f) => f.id === piece.fichierId)
   const pdf = /\.pdf$/i.test(piece.nom)
   const extension = piece.nom.split('.').at(-1)?.toUpperCase()
-  // Ouvrir le fichier : celui de la base, ou celui qui vient d'être choisi (pas encore enregistré).
-  const voir = () => {
-    if (piece.fichier) {
-      const adresse = URL.createObjectURL(piece.fichier)
-      telecharger(adresse, piece.nom)
-      window.setTimeout(() => URL.revokeObjectURL(adresse), 1000)
-    } else if (enregistre) telecharger(enregistre.dataUrl, enregistre.nom)
-  }
+  // Ouvrir le fichier dans l'application : celui de la base, ou celui qui vient d'être choisi (pas encore enregistré).
+  const [aVoir, setAVoir] = useState<FichierAVoir | null>(null)
+  const voir = () => setAVoir(piece.fichier ? { nom: piece.nom, fichier: piece.fichier } : enregistre ?? null)
   // 40 px sur téléphone (zone de toucher), 32 px dans les cartes étroites de l'ordinateur.
   const bouton = 'size-10 shrink-0 text-muted-foreground hover:text-foreground lg:size-8'
   return (
+    <>
+    <ApercuFichier fichier={aVoir} onFermer={() => setAVoir(null)} />
     <Rangee
       compacte
       className="gap-2.5 py-2.5"
@@ -83,5 +82,6 @@ export function LignePiece({ piece, verrou, onRemplacer, onSupprimer }: { piece:
         </span>
       }
     />
+    </>
   )
 }

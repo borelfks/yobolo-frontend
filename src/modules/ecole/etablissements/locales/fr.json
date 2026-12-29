@@ -270,7 +270,8 @@
         "noDocuments": "Aucun document publié pour le moment.",
         "noFaq": "Aucune question pour le moment.",
         "download": "Télécharger",
-        "noFile": "Ce document n’est pas encore disponible au téléchargement."
+        "noFile": "Ce document n’est pas encore disponible au téléchargement.",
+        "voir": "Voir"
       },
       "formations": "Formations",
       "admissionNote": "Chaque formation précise ses propres conditions sur sa page.",

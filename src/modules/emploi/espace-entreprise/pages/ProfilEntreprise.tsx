@@ -36,6 +36,7 @@ import { LogoEntreprise } from '@/modules/emploi/espace-entreprise/components/Bl
 import { BandeauValidation } from '@/modules/emploi/espace-entreprise/components/BandeauValidation'
 import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMonEntreprise'
 import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 const ONGLETS = ['coordonnees', 'documents'] as const
 type Onglet = (typeof ONGLETS)[number] | 'infos'
@@ -345,11 +346,7 @@ function Documents({ entreprise }: { entreprise: Entreprise }) {
           <span className="text-meta text-muted-foreground">{f ? `${detail} · ${f.nom}` : detail}</span>
         </span>
         {f ? (
-          <Button asChild variant="outline" size="sm">
-            <a href={f.dataUrl} target="_blank" rel="noreferrer">
-              {t('voir')}
-            </a>
-          </Button>
+          <BoutonVoirFichier fichier={f}>{t('voir')}</BoutonVoirFichier>
         ) : (
           <span className="text-meta text-muted-foreground">{t('absent')}</span>
         )}

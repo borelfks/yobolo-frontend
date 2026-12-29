@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Navigate } from '@tanstack/react-router'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { PageSpinner } from '@/shared/blocs/Chargement'
+import { SqueletteContenu } from '@/shared/blocs/Squelettes'
 
 /**
  * La landing ne s'ouvre qu'aux visiteurs (comme dans yibolo-client) : un compte
@@ -15,6 +15,6 @@ import { PageSpinner } from '@/shared/blocs/Chargement'
 export function GardeAccueil({ children }: { children: ReactNode }) {
   const { account, pret, compteId } = useSession()
   if (account) return <Navigate to={account.home} replace />
-  if (compteId && !pret) return <PageSpinner />
+  if (compteId && !pret) return <SqueletteContenu className="mx-auto max-w-page py-6" />
   return children
 }

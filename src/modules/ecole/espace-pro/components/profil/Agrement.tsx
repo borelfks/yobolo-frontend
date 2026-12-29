@@ -14,10 +14,11 @@ import { Input } from '@/shared/shadcn/input'
 import { Champ, PieceAJoindre } from '@/shared/blocs/Formulaire'
 import { ListeAccords } from '@/shared/forms/Accords'
 import { accordEnSaisie, accordVide, accordVierge, enregistrerAccord, erreursAccord, etatAccord, NATURES, schemaAccord, supprimerAccord, type AccordSaisi } from '@/shared/utils/accords'
-import { joindreFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { joindreFichier, tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import type { AccordEtablissement, NatureAccord } from '@/shared/types'
 import { CartePro } from '@/shared/blocs/BlocsPro'
 import { allerALErreur } from '@/shared/utils/erreurs'
+import { ApercuFichier, type FichierAVoir } from '@/shared/blocs/ApercuFichier'
 
 const TON_ETAT = { enCours: 'green', bientot: 'amber', expire: 'red' } as const
 
@@ -83,9 +84,11 @@ export function Agrement({ niu, changerNiu, erreurNiu, onModifie, ref }: { niu: 
     },
   }))
 
+  // Une pièce s'ouvre dans l'application (PDF ou image), sans la télécharger.
+  const [aVoir, setAVoir] = useState<FichierAVoir | null>(null)
   const voir = (fichierId?: string) => {
     const f = fichiers.find((x) => x.id === fichierId)
-    if (f) telecharger(f.dataUrl, f.nom)
+    if (f) setAVoir(f)
     else toast(t('pasDeFichier'))
   }
   // Certificat du NIU : enregistré tout de suite, il remplace le précédent.
@@ -103,6 +106,7 @@ export function Agrement({ niu, changerNiu, erreurNiu, onModifie, ref }: { niu: 
 
   return (
     <>
+      <ApercuFichier fichier={aVoir} onFermer={() => setAVoir(null)} />
       <CartePro titre={t('titre')} description={t('intro')}>
         {NATURES.map((n) => (
           <ListeAccords

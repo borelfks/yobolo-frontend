@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { useLocation, useMatches, useNavigate } from '@tanstack/react-router'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { PageSpinner } from '@/shared/blocs/Chargement'
+import { SqueletteContenu } from '@/shared/blocs/Squelettes'
 import { ROUTES } from '@/shared/utils/routes'
 
 /**
@@ -36,6 +36,6 @@ export function GardeConnexion({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (vers) void navigate({ href: vers, replace: true })
   }, [vers, navigate])
-  if (attente || vers) return <PageSpinner />
+  if (attente || vers) return <SqueletteContenu />
   return children
 }

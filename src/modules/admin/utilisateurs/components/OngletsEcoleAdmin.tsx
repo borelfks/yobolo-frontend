@@ -18,12 +18,12 @@ import { Button } from '@/shared/shadcn/button'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { AccordEtablissement, Etablissement, PermisCode } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
-import { telecharger } from '@/shared/utils/fichiers'
 import { fcfa, num } from '@/shared/utils/format'
 import { notifierEcole } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
 import { Lien } from '@/shared/ui/Lien'
 import { saveSession } from '@/shared/utils/storage'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 /** Masquer ou rétablir un contenu d'une école (formation, avis) ; l'action est notée au journal de l'équipe. */
 function useMasquer() {
@@ -47,9 +47,7 @@ function VoirFichier({ fichierId }: { fichierId?: string }) {
   const f = useCollection('fichiers').find((x) => x.id === fichierId)
   if (!f) return <span className="text-xs text-muted-foreground">{t('sansDocument')}</span>
   return (
-    <Button variant="outline" size="sm" onClick={() => telecharger(f.dataUrl, f.nom)}>
-      {t('voir')}
-    </Button>
+    <BoutonVoirFichier fichier={f}>{t('voir')}</BoutonVoirFichier>
   )
 }
 

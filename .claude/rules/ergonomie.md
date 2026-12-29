@@ -15,7 +15,8 @@ Les façons de faire décidées avec le porteur du projet, valables **sur tous l
    - Une navigation faite **après** l'enregistrement passe `ignoreBlocker`.
    - Les ajouts d'une sous-liste (diplôme, expérience, langue, CV) restent **en attente** jusqu'à « Enregistrer » ; ils ne sont jamais enregistrés à moitié.
 4. **Champs à choix multiples partout où il y a un domaine** (voir [domaines-et-referentiels.md](domaines-et-referentiels.md)) : `ListeMultiple` ; valeurs libres (métiers, spécialités, compétences) : `ListeEtiquettes` (Entrée ou sortie du champ pour ajouter, croix pour retirer).
-5. **Listes au lieu de saisies libres** quand la valeur est connue : année de création (de l'année en cours à 1950), fonction du responsable, titre d'un album de la galerie, autorité d'un accord. Le **quartier** reste un champ libre.
+5. **Espaces en trop** (demande du 2026-12-28) : en quittant un champ de texte ou une zone de texte, les espaces du début et de la fin sont retirés et les espaces doubles n'en font plus qu'un (une zone de texte garde ses retours à la ligne) ; fait une fois dans les briques `Input` et `Textarea` (`shared/utils/espaces.ts`), jamais pour un mot de passe, une date, un nombre ou un fichier.
+6. **Listes au lieu de saisies libres** quand la valeur est connue : année de création (de l'année en cours à 1950), fonction du responsable, titre d'un album de la galerie, autorité d'un accord. Le **quartier** reste un champ libre.
 6. Un formulaire long se **découpe en onglets** (profil de l'école, « Créer une formation », profil professionnel), peu nombreux ; une erreur dans un autre onglet l'ouvre.
 7. Téléphone : `ChampTelephone`, case « +237 » qui ne s'ouvre pas, numéro mis en forme « +237 690 12 34 56 ».
 8. Fenêtre de formulaire court : `Fenetre` (560 px). Sur téléphone, un formulaire important s'ouvre **en pleine page** (`pleinEcranMobile`, boutons collés en bas) : « Postuler ».

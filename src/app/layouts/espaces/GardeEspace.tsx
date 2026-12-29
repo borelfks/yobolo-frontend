@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { useLocation, useNavigate, useRouter } from '@tanstack/react-router'
 import { accueilEspace, estEspace, genreEspace, organisationDe, racineEspace, type GenreEspace } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { PageSpinner } from '@/shared/blocs/Chargement'
+import { SqueletteContenu } from '@/shared/blocs/Squelettes'
 import { ROUTES } from '@/shared/utils/routes'
 import { chargementSansClic, derniereAction } from './historique'
 import { useBasculeEspace } from './useEspaces'
@@ -45,5 +45,5 @@ export function GardeEspace({ genre, children }: { genre: GenreEspace; children:
     demanderBascule({ cible, vers: adresse, onAnnuler: initial ? versActif : () => router.history.back() })
   }, [dedans, attente, ici, enCours, adresse, account, espaces, genre, navigate, router, demanderBascule])
 
-  return dedans ? children : <PageSpinner />
+  return dedans ? children : <SqueletteContenu />
 }

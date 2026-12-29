@@ -5,7 +5,7 @@ import { RouteOutlet } from '@/app/routes/RouteOutlet'
 import { useTranslation } from 'react-i18next'
 import { useAdministrateur } from '@/modules/admin/equipe/hooks/useAdministrateur'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { PageSpinner } from '@/shared/blocs/Chargement'
+import { SqueletteContenu } from '@/shared/blocs/Squelettes'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { ChoixLangue } from '@/shared/blocs/ChoixLangue'
 import { MarqueYibolo } from '@/shared/blocs/Marque'
@@ -30,7 +30,7 @@ export function AdminLayout() {
   const aTraiter = useContenusDuSite().signalements.filter((s) => s.statut === 'a-traiter').length
   const { pret } = useSession()
   // Un compte qui n'est pas de l'équipe YIBOLO n'entre pas (on attend la base pour le savoir).
-  if (!moi) return pret ? <MessagePage type="acces" /> : <PageSpinner />
+  if (!moi) return pret ? <MessagePage type="acces" /> : <SqueletteContenu className="mx-auto max-w-pro py-6" />
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">

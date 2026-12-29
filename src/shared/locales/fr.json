@@ -1069,5 +1069,11 @@
       "certificat": "Certificats et attestations",
       "experience": "Expériences professionnelles"
     }
+  },
+  "apercuFichier": {
+    "description": "Le document ouvert dans YIBOLO.",
+    "impossible": "Ce format ne s’affiche pas dans YIBOLO : téléchargez le fichier pour l’ouvrir.",
+    "telecharger": "Télécharger",
+    "voir": "Voir"
   }
 }

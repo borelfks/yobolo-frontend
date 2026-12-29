@@ -12,9 +12,9 @@ import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import type { EtapeMission, LivrableMission, Mission } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
-import { telecharger } from '@/shared/utils/fichiers'
 import { fcfa } from '@/shared/utils/format'
 import { etatEtape, historiqueDe, totalMission, versionDe } from '@/shared/utils/missions'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 /*
  * Les blocs d'une mission, communs au client (« Mes consultations ») et au
@@ -107,9 +107,7 @@ export function LivrablesMission({ m, action, vide }: { m: Pick<Mission, 'livres
               <span className="flex flex-wrap items-center gap-2">
                 <Badge variant={TON_LIVRABLE[l.statut]}>{tc(`consultation.statutsLivrable.${l.statut}`)}</Badge>
                 {f && (
-                  <Button variant="outline" size="sm" onClick={() => telecharger(f.dataUrl, f.nom)}>
-                    {t('ouvrir')}
-                  </Button>
+                  <BoutonVoirFichier fichier={f}>{t('ouvrir')}</BoutonVoirFichier>
                 )}
                 {action?.(l)}
               </span>

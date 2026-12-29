@@ -1,7 +1,7 @@
 import { createElement, useState, type ComponentType, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Award, BadgeCheck, Building2, CalendarDays, ChartColumn, Clock, CircleCheck, CircleHelp, Download, FileText, Globe, GraduationCap, Info, Languages, Layers, Mail, MapPin, Moon, Newspaper, Phone, Search, Sun, Target, X, type LucideIcon } from 'lucide-react'
+import { Award, BadgeCheck, Building2, CalendarDays, ChartColumn, Clock, CircleCheck, CircleHelp, Eye, FileText, Globe, GraduationCap, Info, Languages, Layers, Mail, MapPin, Moon, Newspaper, Phone, Search, Sun, Target, X, type LucideIcon } from 'lucide-react'
 import { useAccords, useActualites, useDocuments, useFaq, useFichiers } from '@/data/hooks'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/shadcn/accordion'
 import { Badge } from '@/shared/shadcn/badge'
@@ -17,7 +17,6 @@ import { iconePointCle } from '@/shared/utils/pointsCles'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import type { Actualite as ActualiteType, Etablissement, Formation, PointCle } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
-import { telecharger } from '@/shared/utils/fichiers'
 import { mesurer } from '@/shared/utils/mesures'
 import { Carte, TitreCarte } from '@/modules/ecole/etablissements/components/Bases'
 import { useIconeFormation } from '@/shared/hooks/useIconeFormation'
@@ -35,6 +34,7 @@ import { iconeAlbum } from '@/modules/ecole/etablissements/schoolGalerie'
 import type { VisibiliteFiche } from '@/modules/ecole/etablissements/hooks/useVisibilite'
 import { parseISO, startOfDay } from 'date-fns'
 import { demoDate, formaterDate } from '@/shared/utils/dates'
+import { ApercuFichier, type FichierAVoir } from '@/shared/blocs/ApercuFichier'
 
 /** Une ligne « libellé … valeur » des rubriques (gris à gauche, en gras à droite) ; `icone` devant le libellé (onglet Informations, maquette). */
 export function LigneInfo({ cle, valeur, icone: Icone }: { cle: string; valeur: ReactNode; icone?: LucideIcon | ComponentType<{ className?: string; 'aria-hidden'?: boolean }> }) {
@@ -683,8 +683,10 @@ function DocumentsPublies({ id, apercu = false }: { id: string; apercu?: boolean
   const { t } = useTranslation('schools')
   const documents = useDocuments(id).filter((d) => d.statut === 'Publié')
   const fichiers = useFichiers()
+  const [aVoir, setAVoir] = useState<FichierAVoir | null>(null)
   if (documents.length === 0) return <p className="text-sm text-muted-foreground">{t('ecoleProfil.informations.contenus.noDocuments')}</p>
   return (
+    <>
     <ul>
       {documents.map((d) => {
         const f = fichiers.find((x) => x.id === d.fichierId)
@@ -703,18 +705,20 @@ function DocumentsPublies({ id, apercu = false }: { id: string; apercu?: boolean
                 size="sm"
                 onClick={() => {
                   if (!f) return void toast(t('ecoleProfil.informations.contenus.noFile'))
-                  telecharger(f.dataUrl, f.nom)
+                  setAVoir(f)
                   void mesurer({ type: 'telechargement', etablissementId: id, documentId: d.id })
                 }}
               >
-                <Download aria-hidden />
-                {t('ecoleProfil.informations.contenus.download')}
+                <Eye aria-hidden />
+                {t('ecoleProfil.informations.contenus.voir')}
               </Button>
             )}
           </li>
         )
       })}
     </ul>
+    <ApercuFichier fichier={aVoir} onFermer={() => setAVoir(null)} />
+    </>
   )
 }
 

@@ -9,11 +9,11 @@ import { CarteSection } from '@/shared/blocs/Cartes'
 import { Encadre } from '@/shared/blocs/Formulaire'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
-import { Button } from '@/shared/shadcn/button'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
 import { CLE_STATUT_PROFIL_PRO, postesRecherches, TON_PROFIL_PRO } from '@/shared/utils/emploi'
-import { tailleFichier, telecharger } from '@/shared/utils/fichiers'
+import { tailleFichier } from '@/shared/utils/fichiers'
 import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
+import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 /** Une ligne « intitulé : valeur ». */
 function Ligne({ cle, valeur }: { cle: string; valeur?: string }) {
@@ -51,9 +51,7 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
         detail={[detail, f && `${f.nom} · ${tailleFichier(f.taille)}`].filter(Boolean).join(' · ')}
         fin={
           f ? (
-            <Button variant="outline" size="sm" onClick={() => telecharger(f.dataUrl, f.nom)}>
-              {t('voir')}
-            </Button>
+            <BoutonVoirFichier fichier={f}>{t('voir')}</BoutonVoirFichier>
           ) : (
             <span className="text-xs text-muted-foreground">{t('sansDocument')}</span>
           )
