@@ -339,7 +339,8 @@
       "retour": "Retour au profil",
       "voir": "Voir",
       "voirAria": "Voir {{nom}}",
-      "verifie": "Vérifié"
+      "verifie": "Vérifié",
+      "envoye": "Envoyé · En vérification"
     },
     "verification": {
       "titre": "Vérifier et soumettre mon dossier",
@@ -802,7 +803,8 @@
         "certificat": "Certifications"
       },
       "documents_one": "{{count}} document",
-      "documents_other": "{{count}} documents"
+      "documents_other": "{{count}} documents",
+      "voir": "Voir mes justificatifs"
     },
     "visibiliteCarte": {
       "titre": "Profil visible par les entreprises",
@@ -867,11 +869,15 @@
       "erreurs": {
         "format": "Joignez un fichier PDF, JPG ou PNG.",
         "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger.",
-        "obligatoire": "Ajoutez : {{piece}}."
+        "manque": {
+          "identite": "Ajoutez votre pièce d’identité.",
+          "diplome": "Ajoutez au moins un diplôme ou une attestation."
+        }
       },
       "plusTardCourt": "Plus tard",
       "ajouterAutre": "Ajouter un autre document",
-      "enCours": "En cours de vérification"
+      "enCours": "En cours de vérification",
+      "verrouille": "Votre dossier est en cours de vérification : rien ne peut être ajouté, remplacé ni retiré avant la décision de YIBOLO."
     },
     "public": {
       "titre": "Profil professionnel public",
@@ -925,6 +931,7 @@
     "reference": "Réf. dossier : {{reference}}",
     "suivre": "Suivre la vérification",
     "completeLibelle": "Profil complété",
-    "pourcentage": "{{pct}} %"
+    "pourcentage": "{{pct}} %",
+    "verrouille": "Dossier en cours de vérification : vous pourrez le modifier après la décision de YIBOLO."
   }
 }

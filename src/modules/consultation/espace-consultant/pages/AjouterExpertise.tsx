@@ -21,6 +21,7 @@ import { NIVEAUX_EXPERTISE } from '@/shared/utils/consultation'
 import { joindreFichier, TAILLE_MAX_DOCUMENT, tailleFichier } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
+import { allerALErreur } from '@/shared/utils/erreurs'
 
 const ETAPES = ['detail', 'competences', 'justificatifs', 'validation'] as const
 const CHAMPS_ETAPE = [['titre', 'domaine', 'niveau', 'annees', 'description'], ['competences'], ['justificatifs'], []] as const
@@ -87,7 +88,7 @@ function Ajout() {
       console.error(err)
       toast.error(tc('errors.save'))
     }
-  })
+  }, () => allerALErreur())
   const nomDomaine = domaines.find((d) => d.id === v.domaine)?.nom ?? ''
 
   return (
@@ -137,7 +138,7 @@ function Ajout() {
                   </Button>
                 </span>
               ))}
-              <BoutonFichier label={t('champs.ajouterJustificatif')} accept=".pdf,.jpg,.jpeg,.png" onFichier={ajouterFichier} className="self-start" />
+              <BoutonFichier label={t('champs.ajouterJustificatif')} accept=".pdf,.jpg,.jpeg,.png" onFichier={ajouterFichier} className="self-start" invalide={!!e.justificatifs} />
               {e.justificatifs && <p className="text-xs font-semibold text-destructive">{e.justificatifs.message}</p>}
             </div>
           )}

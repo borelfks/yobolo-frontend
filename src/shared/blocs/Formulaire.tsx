@@ -568,9 +568,11 @@ export function PieceAJoindre({
           <label>
             <Upload aria-hidden />
             {nomFichier ? t('formulaire.pieces.remplacer') : t('formulaire.pieces.importer')}
+            {/* En erreur, le champ est marqué : un envoi refusé descend jusqu'à lui (`allerALErreur`). */}
             <EntreeFichier
               accept={accept}
               className="sr-only"
+              aria-invalid={erreur ? true : undefined}
               onChange={(e) => {
                 const f = e.target.files?.[0]
                 e.target.value = ''

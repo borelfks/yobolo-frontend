@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Eye, FileImage, FileText, Lock, RefreshCw, Trash2 } from 'lucide-react'
+import { Clock, Eye, FileImage, FileText, Lock, RefreshCw, Trash2 } from 'lucide-react'
 import { useCollection } from '@/data'
 import { ACCEPTE } from '@/modules/emploi/candidat/candidatProfil'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
@@ -18,9 +18,10 @@ export type Piece = { id: string; categorie: CategorieJustificatif; nom: string;
  * pastille selon le type (rouge pour un PDF, bleue pour une photo), le nom sur
  * deux lignes au plus (en entier au survol), le type et la taille ; puis
  * Voir, Remplacer et Supprimer en boutons-icônes (40 px sur téléphone). Un
- * document vérifié par YIBOLO : Voir et « Vérifié », sans Remplacer ni Supprimer.
+ * document vérifié par YIBOLO, ou envoyé et en vérification : Voir et « Vérifié »
+ * ou « Envoyé · En vérification », sans Remplacer ni Supprimer.
  */
-export function LignePiece({ piece, onRemplacer, onSupprimer }: { piece: Piece; onRemplacer: (f?: File) => void; onSupprimer: () => void }) {
+export function LignePiece({ piece, verrou, onRemplacer, onSupprimer }: { piece: Piece; /** Vérifié, ou envoyé et en vérification : ni Remplacer ni Supprimer. */ verrou?: 'verifie' | 'envoye'; onRemplacer: (f?: File) => void; onSupprimer: () => void }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'dossier.justificatifs' })
   const enregistre = useCollection('fichiers').find((f) => f.id === piece.fichierId)
   const pdf = /\.pdf$/i.test(piece.nom)
@@ -52,10 +53,10 @@ export function LignePiece({ piece, onRemplacer, onSupprimer }: { piece: Piece; 
             <Eye className="size-[18px]" aria-hidden />
           </Button>
           {/* Vérifié par YIBOLO : il ne se retire ni ne se remplace plus. */}
-          {piece.verifie ? (
-            <Badge variant="green" className="ml-1">
-              <Lock aria-hidden />
-              {t('verifie')}
+          {verrou ? (
+            <Badge variant={verrou === 'verifie' ? 'green' : 'blue'} className="ml-1">
+              {verrou === 'verifie' ? <Lock aria-hidden /> : <Clock aria-hidden />}
+              {t(verrou === 'verifie' ? 'verifie' : 'envoye')}
             </Badge>
           ) : (
             <>

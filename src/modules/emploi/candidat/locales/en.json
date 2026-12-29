@@ -339,7 +339,8 @@
       "retour": "Back to profile",
       "voir": "View",
       "voirAria": "View {{nom}}",
-      "verifie": "Checked"
+      "verifie": "Checked",
+      "envoye": "Sent · Being checked"
     },
     "verification": {
       "titre": "Check and submit my file",
@@ -802,7 +803,8 @@
         "certificat": "Certifications"
       },
       "documents_one": "{{count}} document",
-      "documents_other": "{{count}} documents"
+      "documents_other": "{{count}} documents",
+      "voir": "View my documents"
     },
     "visibiliteCarte": {
       "titre": "Profile visible to companies",
@@ -867,11 +869,15 @@
       "erreurs": {
         "format": "Attach a PDF, JPG or PNG file.",
         "taille": "The file is over 3 MB: attach a lighter file.",
-        "obligatoire": "Add: {{piece}}."
+        "manque": {
+          "identite": "Add your identity document.",
+          "diplome": "Add at least one diploma or certificate."
+        }
       },
       "plusTardCourt": "Later",
       "ajouterAutre": "Add another document",
-      "enCours": "Being checked"
+      "enCours": "Being checked",
+      "verrouille": "Your file is being checked: nothing can be added, replaced or removed until YIBOLO has decided."
     },
     "public": {
       "titre": "Public professional profile",
@@ -925,6 +931,7 @@
     "reference": "File ref.: {{reference}}",
     "suivre": "Follow the check",
     "completeLibelle": "Profile completed",
-    "pourcentage": "{{pct}}%"
+    "pourcentage": "{{pct}}%",
+    "verrouille": "File being checked: you can edit it once YIBOLO has decided."
   }
 }

@@ -17,6 +17,7 @@ import { accordEnSaisie, accordVide, accordVierge, enregistrerAccord, erreursAcc
 import { joindreFichier, tailleFichier, telecharger, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import type { AccordEtablissement, NatureAccord } from '@/shared/types'
 import { CartePro } from '@/shared/blocs/BlocsPro'
+import { allerALErreur } from '@/shared/utils/erreurs'
 
 const TON_ETAT = { enCours: 'green', bientot: 'amber', expire: 'red' } as const
 
@@ -58,7 +59,8 @@ export function Agrement({ niu, changerNiu, erreurNiu, onModifie, ref }: { niu: 
       // Un bloc laissé vide est ignoré ; les autres doivent être complets.
       for (const n of NATURES) setValue(n, getValues(n).filter((a) => !accordVierge(a)))
       if (!(await trigger())) {
-        toast.error(t('erreurs'))
+        // Comme un champ : la page descend jusqu'à la première pièce ou au premier champ en erreur, pas de message éphémère.
+        allerALErreur()
         return false
       }
       const enregistres: AccordEtablissement[] = []

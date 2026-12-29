@@ -12,6 +12,7 @@ import { Encadre } from '@/shared/blocs/Formulaire'
 import { ListeAccords } from '@/shared/forms/Accords'
 import { accordVide, erreursAccord, NATURES, schemaAccord } from '@/shared/utils/accords'
 import { TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { allerALErreur } from '@/shared/utils/erreurs'
 
 /**
  * Étape « Documents » d'une école (canevas « École · 4. Vérification ») : au
@@ -41,7 +42,7 @@ export function DocumentsEcole({ typeEtab, envoi, onRetour, onValider }: { typeE
   const e = formState.errors
   const saisis = { creation: watch('creation'), ouverture: watch('ouverture') }
   return (
-    <form noValidate onSubmit={(ev) => void handleSubmit(onValider)(ev)} className="flex flex-col gap-5">
+    <form noValidate onSubmit={(ev) => void handleSubmit(onValider, () => allerALErreur())(ev)} className="flex flex-col gap-5">
       <div className="flex flex-col gap-3.5">
         {NATURES.map((n, k) => (
           <ListeAccords

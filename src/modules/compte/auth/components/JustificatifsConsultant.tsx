@@ -15,6 +15,7 @@ import type { PieceIdentite } from '@/shared/types'
 import { PIECES_IDENTITE } from '@/shared/utils/consultation'
 import { jourISO } from '@/shared/utils/dates'
 import { tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { allerALErreur } from '@/shared/utils/erreurs'
 
 type Diplome = { intitule: string; organisme: string; annee: string; document: File | null }
 const diplomeVide = (): Diplome => ({ intitule: '', organisme: '', annee: '', document: null })
@@ -91,7 +92,7 @@ export function JustificatifsConsultant({ envoi, onRetour, onValider }: { envoi:
           niu: v.niu.trim(),
           certificat: v.certificat,
         })
-      })}
+      }, () => allerALErreur())}
     >
       <SectionInscription id="titre-identite" titre={t('consultant.identiteTitre')} aide={t('consultant.identiteAide')} premiere>
         <div className="grid items-start gap-3.5 sm:grid-cols-3">

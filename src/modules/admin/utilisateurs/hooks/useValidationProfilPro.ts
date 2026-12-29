@@ -11,7 +11,8 @@ import { ROUTES } from '@/shared/utils/routes'
 /**
  * Valider ou refuser le profil professionnel d'une personne (décisions du
  * 2026-12-03) : validé, ses candidatures portent la mention « Profil vérifié » ;
- * refusé, elle voit le motif. Validé, ses documents sont vérifiés (verrouillés). Elle en est prévenue (cloche) ; la décision est
+ * refusé, elle voit le motif et ses documents non vérifiés sont retirés. Validé,
+ * ses documents sont vérifiés (verrouillés). Elle en est prévenue (cloche) ; la décision est
  * notée au journal de l'équipe.
  */
 export function useValidationProfilPro() {
@@ -26,7 +27,8 @@ export function useValidationProfilPro() {
         decideePar: moi?.nom,
         motifRefus: statut === 'Refusé' ? motif.trim() : undefined,
         // Validé : chaque document du dossier est vérifié ; il ne se retire ni ne se remplace plus.
-        ...(statut === 'Validé' ? { justificatifs: (p.justificatifs ?? []).map((j) => ({ ...j, verifie: true })) } : {}),
+        // Refusé : les documents non vérifiés sont retirés du dossier ; la personne les joint de nouveau (demande du 2026-12-28).
+        justificatifs: statut === 'Validé' ? (p.justificatifs ?? []).map((j) => ({ ...j, verifie: true })) : (p.justificatifs ?? []).filter((j) => j.verifie),
       })
       await notifier(p.compteId, {
         type: 'profilPro',

@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { ArrowLeft, ArrowRight, Award, BadgeCheck, BriefcaseBusiness, CircleAlert, CircleCheck, CircleHelp, Clock, Folder, GraduationCap, IdCard, Info, Upload, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Award, BadgeCheck, BriefcaseBusiness, CircleAlert, CircleCheck, CircleHelp, Clock, Lock, Folder, GraduationCap, IdCard, Info, Upload, type LucideIcon } from 'lucide-react'
 import { newId } from '@/data'
 import { useProfilsPro } from '@/data/hooks'
-import { ACCEPTE, CATEGORIES_JUSTIFICATIF, enregistrerProfil, estObligatoire, etatPieces, nouvelleReference, profilDossierComplet, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
+import { ACCEPTE, CATEGORIES_JUSTIFICATIF, enregistrerProfil, enVerification, estObligatoire, etatPieces, nouvelleReference, profilDossierComplet, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
 import { LignePiece, type Piece } from '@/modules/emploi/candidat/components/profil/LignePiece'
 import { BadgePieces, EtapesVerification } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
@@ -17,6 +17,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
 import type { CategorieJustificatif, Compte, JustificatifPro, ProfilPro } from '@/shared/types'
+import { cn } from '@/shared/utils/cn'
 import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
 
@@ -48,11 +49,14 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
   const enregistrees: Piece[] = profil?.justificatifs ?? []
   const [pieces, setPieces] = useState<Piece[]>(enregistrees)
   const [enCours, setEnCours] = useState<'plusTard' | 'envoyer' | null>(null)
+  // Les pièces obligatoires encore vides après un envoi refusé : en rouge, avec leur message dessous.
+  const [manque, setManque] = useState<CategorieJustificatif[]>([])
   const modifie = empreinte(pieces) !== empreinte(enregistrees)
   const statut = profil?.statut
+  // En vérification : la page se lit seulement ; rien ne s'ajoute, ne se remplace ni ne se retire avant la décision de YIBOLO.
+  const lecture = !creation && enVerification(profil)
   const etats = CATEGORIES_JUSTIFICATIF.map((c) => ({ c, etat: etatPieces(c, pieces.filter((p) => p.categorie === c), statut) }))
   const aTraiter = etats.filter((x) => x.etat === 'aFournir' || x.etat === 'actionRequise').length
-  const pretes = CATEGORIES_JUSTIFICATIF.every((c) => !estObligatoire(c) || pieces.some((p) => p.categorie === c))
   const projetPret = profilDossierComplet(profil)
   // L'état du dossier en un badge : des pièces à traiter, prêtes à envoyer, en cours de vérification, ou vérifié.
   const resume = aTraiter
@@ -63,7 +67,7 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
         ? { variante: 'green' as const, icone: BadgeCheck, texte: t('verifie') }
         : { variante: 'amber' as const, icone: Clock, texte: t('enCours') }
   // Envoyer : les pièces obligatoires et le projet sont prêts, et il y a du nouveau (des pièces changées, ou un dossier non validé).
-  const peutEnvoyer = pretes && projetPret && (modifie || statut === 'Refusé')
+  const peutEnvoyer = projetPret && (modifie || statut === 'Refusé')
 
   /** Un fichier accepté (PDF, JPG, PNG, 3 Mo au plus), sinon un message. */
   const accepte = (f: File) => {
@@ -74,6 +78,28 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
   const ajouter = (categorie: CategorieJustificatif, f?: File) => {
     if (!f || !accepte(f)) return
     setPieces((p) => [...p, { id: newId('just'), categorie, nom: f.name, taille: f.size, fichier: f }])
+    setManque((m) => m.filter((c) => c !== categorie))
+  }
+
+  /**
+   * Un document vérifié, ou envoyé et en cours de vérification, ne se retire ni
+   * ne se remplace (demande du 2026-12-28) ; seul un refus de l'admin le retire du dossier.
+   */
+  const verrouDe = (p: Piece) => (p.verifie ? 'verifie' : lecture || (statut === 'En attente' && !p.fichier && enregistrees.some((x) => x.id === p.id)) ? 'envoye' : undefined)
+
+  /**
+   * Les pièces obligatoires sont-elles là ? Sinon, comme un champ de formulaire
+   * (pas de message éphémère) : chaque pièce manquante en rouge avec son message,
+   * la page descend jusqu'à la première et son bouton reçoit le focus.
+   */
+  const piecesPretes = () => {
+    const vides = CATEGORIES_JUSTIFICATIF.filter((c) => estObligatoire(c) && !pieces.some((p) => p.categorie === c))
+    setManque(vides)
+    if (!vides.length) return true
+    const carte = document.getElementById(`piece-${vides[0]}`)
+    carte?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    carte?.querySelector<HTMLInputElement>('input[type=file]')?.focus({ preventScroll: true })
+    return false
   }
   const remplacer = (id: string, f?: File) => {
     if (!f || !accepte(f)) return
@@ -82,12 +108,7 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
 
   /** À la création (étape 2 du dossier) : les pièces obligatoires, puis la vérification (étape 3). */
   const continuer = async () => {
-    const vide = CATEGORIES_JUSTIFICATIF.find((c) => estObligatoire(c) && !pieces.some((p) => p.categorie === c))
-    if (vide) {
-      toast.error(t('erreurs.obligatoire', { piece: t(`categories.${vide}.titre`) }))
-      document.getElementById(`piece-${vide}`)?.scrollIntoView({ block: 'center' })
-      return
-    }
+    if (!piecesPretes()) return
     await enregistrer(false)
     void navigate({ href: ROUTES.profilPro('verification'), ignoreBlocker: true })
   }
@@ -155,9 +176,9 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
         const Icone = ICONES[c]
         const siennes = pieces.filter((p) => p.categorie === c)
         // Plusieurs documents par pièce (diplômes, preuves d'expérience, certifications) ; une seule pièce d'identité.
-        const action = !siennes.length ? (estObligatoire(c) ? 'ajouterDocument' : 'ajouter') : c !== 'identite' ? 'ajouterAutre' : null
+        const action = lecture ? null : !siennes.length ? (estObligatoire(c) ? 'ajouterDocument' : 'ajouter') : c !== 'identite' ? 'ajouterAutre' : null
         return (
-          <Carte key={c} id={`piece-${c}`} className="gap-3">
+          <Carte key={c} id={`piece-${c}`} className={cn('gap-3', manque.includes(c) && 'border-destructive sm:border-destructive')}>
             <div className="flex items-start gap-3.5 lg:items-center lg:gap-5">
               <span className="grid size-12 shrink-0 place-items-center rounded-md bg-primary-wash text-primary">
                 <Icone className="size-6" aria-hidden />
@@ -172,6 +193,7 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
                 </div>
                 <div className="flex min-w-0 flex-col items-start gap-1 lg:w-60">
                   <BadgePieces etat={etat} />
+                  {manque.includes(c) && <span className="text-xs font-semibold text-destructive">{t(`erreurs.manque.${c === 'identite' ? 'identite' : 'diplome'}`)}</span>}
                   {etat === 'actionRequise' && <span className="text-xs text-foreground-soft">{profil?.motifRefus || t('actionRequise')}</span>}
                 </div>
               </div>
@@ -200,7 +222,7 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
             {siennes.length > 0 && (
               <div className="flex flex-col border-t border-border lg:ml-[62px]">
                 {siennes.map((p) => (
-                  <LignePiece key={p.id} piece={p} onRemplacer={(f) => remplacer(p.id, f)} onSupprimer={() => setPieces((x) => x.filter((y) => y.id !== p.id))} />
+                  <LignePiece key={p.id} piece={p} verrou={verrouDe(p)} onRemplacer={(f) => remplacer(p.id, f)} onSupprimer={() => setPieces((x) => x.filter((y) => y.id !== p.id))} />
                 ))}
               </div>
             )}
@@ -211,7 +233,11 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
       <Encadre ton="info" icone={Info} className="mx-4 lg:mx-0">
         {t('prive')}
       </Encadre>
-      {creation ? (
+      {lecture ? (
+        <Encadre ton="attention" icone={Lock} className="mx-4 lg:mx-0">
+          {t('verrouille')}
+        </Encadre>
+      ) : creation ? (
         <PiedFormulaire
           modifie={modifie}
           debut={
@@ -240,7 +266,7 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
           <span className="lg:hidden">{t('plusTardCourt')}</span>
           <span className="max-lg:hidden">{t('plusTard')}</span>
         </Button>
-        <Button type="button" disabled={!peutEnvoyer || !!enCours} loading={enCours === 'envoyer'} onClick={() => void enregistrer(true)}>
+        <Button type="button" disabled={!peutEnvoyer || !!enCours} loading={enCours === 'envoyer'} onClick={() => piecesPretes() && void enregistrer(true)}>
           {t('envoyer')}
         </Button>
       </PiedFormulaire>

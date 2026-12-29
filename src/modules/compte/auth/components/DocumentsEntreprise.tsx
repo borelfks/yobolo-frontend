@@ -11,6 +11,7 @@ import type { DocumentsEntrepriseSaisis } from '@/modules/compte/auth/inscriptio
 import { SectionInscription } from '@/modules/compte/auth/components/SectionInscription'
 import { Encadre, PieceAJoindre } from '@/shared/blocs/Formulaire'
 import { tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { allerALErreur } from '@/shared/utils/erreurs'
 
 /**
  * Étape « Documents » d'une entreprise : le registre du commerce (numéro, date
@@ -41,7 +42,7 @@ export function DocumentsEntreprise({ envoi, onRetour, onValider }: { envoi: boo
       className="flex flex-col gap-5"
       onSubmit={handleSubmit((v) => {
         if (v.extrait && v.certificat && v.adresse && v.representant) onValider({ rccm: v.rccm.trim(), dateRccm: v.dateRccm, extrait: v.extrait, niu: v.niu.trim(), certificat: v.certificat, adresse: v.adresse, representant: v.representant })
-      })}
+      }, () => allerALErreur())}
     >
       <SectionRccm
         numero={register('rccm')}

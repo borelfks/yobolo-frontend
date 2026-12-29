@@ -146,7 +146,7 @@ export function EtapesVerification({ profil, aEnvoyer = false }: { profil?: Prof
 }
 
 /** Une ligne du parcours : le libellé (Formation, Expérience), ses éléments, puis « Ajouter… ». */
-export function LigneParcours({ libelle, icone: Icone, ajouter, onAjouter, children }: { libelle: string; icone: LucideIcon; ajouter: string; onAjouter: () => void; children?: ReactNode[] }) {
+export function LigneParcours({ libelle, icone: Icone, ajouter, onAjouter, children }: { libelle: string; icone: LucideIcon; ajouter: string; /** Absent : en lecture seule (dossier en vérification). */ onAjouter?: () => void; children?: ReactNode[] }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro' })
   return (
     <div className="flex flex-col gap-2 border-t border-border pt-3 first:border-t-0 first:pt-0 sm:flex-row sm:gap-4">
@@ -156,26 +156,30 @@ export function LigneParcours({ libelle, icone: Icone, ajouter, onAjouter, child
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:border-l sm:border-border sm:pl-4">
         {children?.length ? children : <span className="text-sm text-muted-foreground">{t('aucunElement')}</span>}
-        <Button type="button" variant="link" className="h-auto self-start p-0 text-sm" onClick={onAjouter}>
-          <Plus aria-hidden />
-          {ajouter}
-        </Button>
+        {onAjouter && (
+          <Button type="button" variant="link" className="h-auto self-start p-0 text-sm" onClick={onAjouter}>
+            <Plus aria-hidden />
+            {ajouter}
+          </Button>
+        )}
       </div>
     </div>
   )
 }
 
 /** Un élément du parcours : son titre, son détail, et le crayon qui le modifie. */
-export function ElementParcours({ titre, detail, onModifier, libelle }: { titre: string; detail: string; onModifier: () => void; libelle: string }) {
+export function ElementParcours({ titre, detail, onModifier, libelle }: { titre: string; detail: string; /** Absent : en lecture seule (dossier en vérification). */ onModifier?: () => void; libelle: string }) {
   return (
     <div className="flex items-start gap-2">
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="text-sm font-semibold [overflow-wrap:anywhere] text-foreground">{titre}</span>
         {detail && <span className="text-xs [overflow-wrap:anywhere] text-muted-foreground">{detail}</span>}
       </div>
-      <Button type="button" variant="ghost" size="icon" className="size-10 shrink-0 text-muted-foreground lg:size-8" onClick={onModifier} aria-label={libelle}>
-        <Pencil className="size-4" aria-hidden />
-      </Button>
+      {onModifier && (
+        <Button type="button" variant="ghost" size="icon" className="size-10 shrink-0 text-muted-foreground lg:size-8" onClick={onModifier} aria-label={libelle}>
+          <Pencil className="size-4" aria-hidden />
+        </Button>
+      )}
     </div>
   )
 }

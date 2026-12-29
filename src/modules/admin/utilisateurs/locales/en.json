@@ -810,7 +810,7 @@
     "valider": "Validate the profile",
     "refuser": "Decline",
     "refusTitre": "Decline {{nom}}’s professional profile",
-    "refusTexte": "The reason is sent to the person: they correct their profile and send it again.",
+    "refusTexte": "The reason is sent to the person. Unchecked documents are removed from their file: they attach them again, then send it back.",
     "envoye": "Sent {{quand}}",
     "motifActuel": "Reason for declining: {{motif}}",
     "metier": "Positions sought",
@@ -839,7 +839,7 @@
       "valideTitre": "Professional profile validated",
       "valideTexte": "YIBOLO has validated your profile: your applications carry the “Verified profile” label.",
       "refuseTitre": "Professional profile not validated",
-      "refuseTexte": "YIBOLO’s reason: “{{motif}}”. Correct your profile, then send it again."
+      "refuseTexte": "YIBOLO’s reason: “{{motif}}”. Attach the requested documents again, then send your file back."
     },
     "journal": {
       "valide": "validated the professional profile of",

@@ -44,6 +44,9 @@ const sensible = (avant: ProfilPro, apres: ProfilPro) =>
  * diplôme sont obligatoires ; la preuve d'expérience et les certifications, non.
  */
 export const CATEGORIES_JUSTIFICATIF: readonly CategorieJustificatif[] = ['identite', 'diplome', 'experience', 'certificat']
+/** Le dossier est en cours de vérification par YIBOLO : rien ne se modifie ni ne s'ajoute (profil, parcours, documents) avant la décision (demande du 2026-12-28). */
+export const enVerification = (p?: ProfilPro) => p?.statut === 'En attente'
+
 /** Les fichiers acceptés pour une pièce : PDF, JPG, PNG. */
 export const ACCEPTE = '.pdf,.jpg,.jpeg,.png'
 export const TYPES_ACCEPTES = ['application/pdf', 'image/jpeg', 'image/png']

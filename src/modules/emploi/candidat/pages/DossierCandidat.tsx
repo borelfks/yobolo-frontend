@@ -3,7 +3,7 @@ import { Navigate, useParams } from '@tanstack/react-router'
 import { useProfilPro } from '@/data/hooks'
 import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { piecesObligatoiresJointes, profilDossierComplet } from '@/modules/emploi/candidat/candidatProfil'
+import { enVerification, piecesObligatoiresJointes, profilDossierComplet } from '@/modules/emploi/candidat/candidatProfil'
 import { DossierSoumis } from '@/modules/emploi/candidat/components/dossier/DossierSoumis'
 import { VerificationDossier } from '@/modules/emploi/candidat/components/dossier/VerificationDossier'
 import { ApercuProfil } from '@/modules/emploi/candidat/components/profil/ApercuProfil'
@@ -62,6 +62,8 @@ function EtapeDuDossier({ etape }: { etape: Etape }) {
     if (etape === 'justificatifs') return <Navigate to={ROUTES.profilPro('pieces')} replace />
     if (etape === 'verification') return <Navigate to={ROUTES.profilPro()} replace />
     if (etape === '') return <ApercuProfil compte={account} profil={profil} />
+    // En vérification : rien ne se modifie avant la décision de YIBOLO.
+    if (etape === 'modifier' && enVerification(profil)) return <Navigate to={ROUTES.profilPro()} replace />
     // Chaque page de l'espace du profil a son fil d'Ariane : « Profil professionnel › la page ».
     const vues = {
       soumis: { titre: td('soumis.titre'), vue: <DossierSoumis compte={account} profil={profil} /> },

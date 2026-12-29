@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Award, Briefcase, BriefcaseBusiness, Check, Eye, FileText, GraduationCap, IdCard, Languages, Mail, MapPin, Pencil, Phone, SlidersHorizontal, UserRound } from 'lucide-react'
+import { Award, Briefcase, BriefcaseBusiness, Check, Eye, FileText, GraduationCap, IdCard, Languages, Lock, Mail, MapPin, Pencil, Phone, SlidersHorizontal, UserRound } from 'lucide-react'
 import { useVillesDuDecoupage } from '@/data/hooks'
-import { CATEGORIES_JUSTIFICATIF, completionProfil, enregistrerProfil, etatPieces, piecesDe } from '@/modules/emploi/candidat/candidatProfil'
+import { CATEGORIES_JUSTIFICATIF, completionProfil, enregistrerProfil, enVerification, etatPieces, piecesDe } from '@/modules/emploi/candidat/candidatProfil'
 import { BadgePieces, ElementParcours, InfoProfil, LigneParcours, RubriqueProfil, StatutProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { FenetreExperience } from '@/modules/emploi/candidat/components/profil/FenetreExperience'
 import { FenetreFormation } from '@/modules/emploi/candidat/components/profil/FenetreFormation'
@@ -46,6 +46,7 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
   const email = compte.identifiant.includes('@') ? compte.identifiant : ''
   const complet = completionProfil(compte, profil)
   const statut = profil?.statut
+  const verrouille = enVerification(profil)
   const visible = profil?.visibilite.profil ?? true
 
   /** Enregistre un changement du parcours ou de la visibilité ; prévient si un profil validé repart en vérification. */
@@ -123,12 +124,20 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
               </span>
               <Progress value={complet} aria-label={t('complete', { pct: complet })} className="h-2" />
             </div>
-            <Button asChild>
-              <Lien to={ROUTES.profilPro('modifier')}>
-                <Pencil aria-hidden />
-                {t('boutonModifier')}
-              </Lien>
-            </Button>
+            {/* En vérification : rien ne se modifie avant la décision de YIBOLO. */}
+            {verrouille ? (
+              <p className="flex items-start gap-2 rounded-md bg-warning-soft px-3 py-2.5 text-sm font-semibold text-warning-strong">
+                <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
+                {t('verrouille')}
+              </p>
+            ) : (
+              <Button asChild>
+                <Lien to={ROUTES.profilPro('modifier')}>
+                  <Pencil aria-hidden />
+                  {t('boutonModifier')}
+                </Lien>
+              </Button>
+            )}
           </div>
         </div>
         {statut === 'Refusé' && (
@@ -162,14 +171,14 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
           </RubriqueProfil>
 
           <RubriqueProfil icone={GraduationCap} titre={t('parcours')}>
-            <LigneParcours libelle={t('libelleFormation')} icone={GraduationCap} ajouter={t('ajouterFormation')} onAjouter={() => setFormation({})}>
+            <LigneParcours libelle={t('libelleFormation')} icone={GraduationCap} ajouter={t('ajouterFormation')} onAjouter={verrouille ? undefined : () => setFormation({})}>
               {profil?.diplomes.map((d) => (
-                <ElementParcours key={d.id} titre={d.intitule} detail={[d.etablissement, d.annee].filter(Boolean).join(' · ')} onModifier={() => setFormation({ diplome: d })} libelle={t('modifierElement', { nom: d.intitule })} />
+                <ElementParcours key={d.id} titre={d.intitule} detail={[d.etablissement, d.annee].filter(Boolean).join(' · ')} onModifier={verrouille ? undefined : () => setFormation({ diplome: d })} libelle={t('modifierElement', { nom: d.intitule })} />
               ))}
             </LigneParcours>
-            <LigneParcours libelle={t('libelleExperience')} icone={Briefcase} ajouter={t('ajouterExperience')} onAjouter={() => setExperience({})}>
+            <LigneParcours libelle={t('libelleExperience')} icone={Briefcase} ajouter={t('ajouterExperience')} onAjouter={verrouille ? undefined : () => setExperience({})}>
               {profil?.experiences.map((x) => (
-                <ElementParcours key={x.id} titre={x.poste} detail={[x.entreprise, x.ville].filter(Boolean).join(' · ')} onModifier={() => setExperience({ experience: x })} libelle={t('modifierElement', { nom: x.poste })} />
+                <ElementParcours key={x.id} titre={x.poste} detail={[x.entreprise, x.ville].filter(Boolean).join(' · ')} onModifier={verrouille ? undefined : () => setExperience({ experience: x })} libelle={t('modifierElement', { nom: x.poste })} />
               ))}
             </LigneParcours>
           </RubriqueProfil>
@@ -215,7 +224,7 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
               </LigneDossier>
             </ul>
             <Lien to={ROUTES.profilPro('pieces')} className="px-5 py-4 text-center text-sm font-bold">
-              {t('dossier.gerer')}
+              {verrouille ? t('dossier.voir') : t('dossier.gerer')}
             </Lien>
           </Carte>
           {/* La visibilité : le titre, la phrase, la bascule et son état, puis « Gérer la visibilité ». */}

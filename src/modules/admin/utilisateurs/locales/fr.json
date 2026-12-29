@@ -810,7 +810,7 @@
     "valider": "Valider le profil",
     "refuser": "Refuser",
     "refusTitre": "Refuser le profil professionnel de {{nom}}",
-    "refusTexte": "Le motif est envoyé à la personne : elle corrige son profil puis le renvoie.",
+    "refusTexte": "Le motif est envoyé à la personne. Les documents non vérifiés sont retirés de son dossier : elle les joint de nouveau, puis le renvoie.",
     "envoye": "Envoyé {{quand}}",
     "motifActuel": "Motif du refus : {{motif}}",
     "metier": "Métiers recherchés",
@@ -839,7 +839,7 @@
       "valideTitre": "Profil professionnel validé",
       "valideTexte": "YIBOLO a validé votre profil : vos candidatures portent la mention « Profil vérifié ».",
       "refuseTitre": "Profil professionnel non validé",
-      "refuseTexte": "Motif de YIBOLO : « {{motif}} ». Corrigez votre profil, puis renvoyez-le."
+      "refuseTexte": "Motif de YIBOLO : « {{motif}} ». Joignez de nouveau les documents demandés, puis renvoyez votre dossier."
     },
     "journal": {
       "valide": "a validé le profil professionnel de",

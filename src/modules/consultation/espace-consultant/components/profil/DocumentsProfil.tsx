@@ -15,6 +15,7 @@ import { Button } from '@/shared/shadcn/button'
 import type { DocumentConsultant, Expert } from '@/shared/types'
 import { CLE_STATUT_CONSULTANT, statutConsultant, TON_CONSULTANT, TYPES_DOCUMENT } from '@/shared/utils/consultation'
 import { joindreFichier, TAILLE_MAX_DOCUMENT, tailleFichier } from '@/shared/utils/fichiers'
+import { allerALErreur } from '@/shared/utils/erreurs'
 
 const ANNEE = new Date().getFullYear()
 const ANNEES = Array.from({ length: 50 }, (_, i) => String(ANNEE - i))
@@ -105,7 +106,7 @@ function FenetreDocument({ expertId, onFermer }: { expertId: string; onFermer: (
       console.error(err)
       toast.error(tc('errors.save'))
     }
-  })
+  }, () => allerALErreur())
   return (
     <Fenetre
       ouverte
