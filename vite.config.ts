@@ -22,6 +22,7 @@ export default defineConfig({
   optimizeDeps: {
     include: [
       'libphonenumber-js/min',
+      'pdfjs-dist',
       'react',
       'react-dom',
       'react-dom/client',

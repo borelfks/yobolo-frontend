@@ -1062,18 +1062,36 @@
     "domaine": "Domaine",
     "experience": "Niveau d’expérience",
     "disponibilite": "Disponibilité",
-    "pied": "CV généré par YIBOLO à partir du profil professionnel vérifié.",
+    "pied": "CV généré par YIBOLO à partir du profil professionnel.",
     "justificatifs": "Justificatifs fournis",
     "categories": {
       "diplome": "Diplômes et formations",
       "certificat": "Certificats et attestations",
       "experience": "Expériences professionnelles"
-    }
+    },
+    "presentation": "Présentation",
+    "types": "Types d’opportunités",
+    "mobilite": "Mobilité",
+    "cemac": "Toute la zone CEMAC",
+    "villes": "Villes : {{villes}}",
+    "experiences": "Expérience professionnelle",
+    "formations": "Formation",
+    "competences": "Compétences",
+    "langues": "Langues",
+    "aujourdhui": "Aujourd’hui"
   },
   "apercuFichier": {
     "description": "Le document ouvert dans YIBOLO.",
     "impossible": "Ce format ne s’affiche pas dans YIBOLO : téléchargez le fichier pour l’ouvrir.",
     "telecharger": "Télécharger",
-    "voir": "Voir"
+    "voir": "Voir",
+    "precedent": "Document précédent",
+    "suivant": "Document suivant",
+    "agrandir": "Agrandir l’image",
+    "reduire": "Ajuster l’image à l’écran"
+  },
+  "lecteurPdf": {
+    "page": "Page {{n}} sur {{total}} {{nom}}",
+    "erreur": "Ce PDF ne peut pas s’afficher : téléchargez-le pour l’ouvrir."
   }
 }
