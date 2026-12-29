@@ -75,7 +75,6 @@ export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false, onEnvo
   const { t: tc } = useTranslation()
   const messages = useCollection('messagesConsultation')
     .filter((m) => ('missionId' in fil ? m.missionId === fil.missionId : 'entretienId' in fil ? m.entretienId === fil.entretienId : 'sessionId' in fil ? m.sessionId === fil.sessionId : 'candidatureId' in fil ? m.candidatureId === fil.candidatureId : m.rendezVousId === fil.rendezVousId))
-    .filter((m) => !m.masquePour?.includes(moi.id))
     .sort((a, b) => a.le.localeCompare(b.le))
   const [texte, setTexte] = useState('')
   const [envoi, setEnvoi] = useState(false)
@@ -196,7 +195,7 @@ function allerAuMessage(id: string) {
  * la ligne du texte quand il est court. Un document : un bloc (l'icône de son
  * type, son nom, « PDF · 340 Ko ») ; une photo : son aperçu. Un appui les ouvre dans l'application.
  * La flèche du menu (au survol ; en touchant le message sur téléphone) : Répondre,
- * Supprimer (pour tout le monde, ses messages ; pour moi, tous) ; une réponse montre le message cité.
+ * Supprimer (ses messages seulement, chez les deux, sans choix) ; une réponse montre le message cité.
  */
 function BulleMessage({ message: m, mien, pointe, moiId, cite, onRepondre }: { message: MessageConversation; mien: boolean; pointe: boolean; moiId: string; /** Le message auquel il répond (absent : il n'est plus là). */ cite?: MessageConversation | null; onRepondre: () => void }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
@@ -218,10 +217,8 @@ function BulleMessage({ message: m, mien, pointe, moiId, cite, onRepondre }: { m
       toast.error(tc('errors.save'))
     }
   }
-  // Pour tout le monde : le message reste à sa place, vidé, comme WhatsApp ; son document n'est plus partagé.
-  const pourTous = () => enregistrer({ texte: '', piece: undefined, supprimeLe: new Date().toISOString() }, t('supprime'))
-  // Pour moi : il disparaît de ma conversation seulement.
-  const pourMoi = () => enregistrer({ masquePour: [...(m.masquePour ?? []), moiId] }, t('supprime'))
+  // Supprimer (ses messages seulement, sans choix) : le message reste à sa place, vidé, chez les deux ; son document n'est plus partagé.
+  const supprimer = () => enregistrer({ texte: '', piece: undefined, supprimeLe: new Date().toISOString() }, t('supprime'))
   const heure = (
     <span className={cn('flex items-center gap-0.5 text-legende whitespace-nowrap not-italic', image ? 'rounded-full bg-noir/40 px-1.5 py-0.5 text-primary-foreground' : 'text-muted-foreground')}>
       {formaterDate(m.le, 'heure')}
@@ -292,6 +289,7 @@ function BulleMessage({ message: m, mien, pointe, moiId, cite, onRepondre }: { m
         </>
       )}
       {fichier && <ApercuFichier fichier={vu ? { nom, type: fichier.type, dataUrl: fichier.dataUrl } : null} onFermer={() => setVu(false)} />}
+      {!m.supprimeLe && (
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger
           aria-label={t('actionsMessage')}
@@ -304,35 +302,30 @@ function BulleMessage({ message: m, mien, pointe, moiId, cite, onRepondre }: { m
           <ChevronDown className="size-4" aria-hidden />
         </DropdownMenuTrigger>
         <DropdownMenuContent align={mien ? 'end' : 'start'}>
-          {!m.supprimeLe && (
-            <DropdownMenuItem onSelect={onRepondre}>
-              <Reply aria-hidden />
-              {t('repondre')}
+          <DropdownMenuItem onSelect={onRepondre}>
+            <Reply aria-hidden />
+            {t('repondre')}
+          </DropdownMenuItem>
+          {mien && !m.supprimeLe && (
+            <DropdownMenuItem className="text-destructive-hover focus:text-destructive-hover [&_svg]:text-destructive-hover" onSelect={() => setASupprimer(true)}>
+              <Trash2 aria-hidden />
+              {t('supprimerMessage')}
             </DropdownMenuItem>
           )}
-          <DropdownMenuItem className="text-destructive-hover focus:text-destructive-hover [&_svg]:text-destructive-hover" onSelect={() => setASupprimer(true)}>
-            <Trash2 aria-hidden />
-            {t('supprimerMessage')}
-          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      {/* Comme WhatsApp : pour tout le monde (ses messages pas encore supprimés), pour moi, annuler. */}
+      )}
       <AlertDialog open={aSupprimer} onOpenChange={setASupprimer}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('supprimerTitre')}</AlertDialogTitle>
-            <AlertDialogDescription>{mien && !m.supprimeLe ? t('supprimerTexte') : t('supprimerTexteMoi')}</AlertDialogDescription>
+            <AlertDialogDescription>{t('supprimerTexte')}</AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="flex-col gap-2 sm:flex-col sm:items-stretch">
-            {mien && !m.supprimeLe && (
-              <AlertDialogAction variant="destructive-solid" onClick={() => void pourTous()}>
-                {t('supprimerPourTous')}
-              </AlertDialogAction>
-            )}
-            <AlertDialogAction variant="outline" className="border-destructive text-destructive hover:bg-destructive-soft hover:text-destructive" onClick={() => void pourMoi()}>
-              {t('supprimerPourMoi')}
-            </AlertDialogAction>
+          <AlertDialogFooter>
             <AlertDialogCancel>{t('garder')}</AlertDialogCancel>
+            <AlertDialogAction variant="destructive-solid" onClick={() => void supprimer()}>
+              {t('supprimerMessage')}
+            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

@@ -1015,17 +1015,14 @@
     "ouvrir": "Open {{nom}}",
     "actionsMessage": "Message actions",
     "supprimerMessage": "Delete",
-    "supprimerTitre": "Delete message?",
-    "supprimerTexte": "“For everyone”: “This message was deleted” will appear in its place for you and the other person. “For me”: it disappears from your conversation only.",
+    "supprimerTitre": "Delete this message?",
+    "supprimerTexte": "It will be deleted for you and the other person. “This message was deleted” will appear in its place.",
     "garder": "Cancel",
     "supprime": "Message deleted",
     "supprimeParMoi": "You deleted this message",
     "supprimeParAutre": "This message was deleted",
     "repondre": "Reply",
-    "annulerReponse": "Cancel reply",
-    "supprimerPourTous": "Delete for everyone",
-    "supprimerPourMoi": "Delete for me",
-    "supprimerTexteMoi": "It will no longer appear in your conversation. The other person will still see it."
+    "annulerReponse": "Cancel reply"
   },
   "creneau": {
     "aucun": "No free slot in the next 3 weeks.",
