@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Ban, CalendarClock, CheckCheck, ChevronDown, CircleCheck, FileText, Mic, MicOff, MonitorUp, Paperclip, PhoneOff, Send, Trash2, Video, VideoOff, X, type LucideIcon } from 'lucide-react'
+import { Ban, CalendarClock, CheckCheck, ChevronDown, CircleCheck, FileText, Mic, MicOff, MonitorUp, Paperclip, PhoneOff, Reply, Send, Trash2, Video, VideoOff, X, type LucideIcon } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 import { data, useCollection } from '@/data'
 import { BoutonFichier } from '@/shared/blocs/BlocsPro'
@@ -75,17 +75,21 @@ export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false, onEnvo
   const { t: tc } = useTranslation()
   const messages = useCollection('messagesConsultation')
     .filter((m) => ('missionId' in fil ? m.missionId === fil.missionId : 'entretienId' in fil ? m.entretienId === fil.entretienId : 'sessionId' in fil ? m.sessionId === fil.sessionId : 'candidatureId' in fil ? m.candidatureId === fil.candidatureId : m.rendezVousId === fil.rendezVousId))
+    .filter((m) => !m.masquePour?.includes(moi.id))
     .sort((a, b) => a.le.localeCompare(b.le))
   const [texte, setTexte] = useState('')
   const [envoi, setEnvoi] = useState(false)
+  // Le message auquel on répond (citation, comme WhatsApp) : montré au-dessus du champ, gardé avec la réponse.
+  const [reponse, setReponse] = useState<MessageConversation | null>(null)
   const envoyer = async (piece?: File) => {
     if (!piece && !texte.trim()) return
     if (piece && piece.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('tropLourd'))
     setEnvoi(true)
     try {
       const joint = piece ? await joindreFichier(piece) : undefined
-      await data.create('messagesConsultation', { ...fil, auteurCompteId: moi.id, auteurNom: nomMoi, texte: piece ? '' : texte.trim(), piece: joint && piece ? { nom: piece.name, fichierId: joint.id } : undefined, le: new Date().toISOString() }, 'msg')
+      await data.create('messagesConsultation', { ...fil, auteurCompteId: moi.id, auteurNom: nomMoi, texte: piece ? '' : texte.trim(), piece: joint && piece ? { nom: piece.name, fichierId: joint.id } : undefined, reponseA: reponse?.id, le: new Date().toISOString() }, 'msg')
       if (!piece) setTexte('')
+      setReponse(null)
       await onEnvoye?.()
     } catch (e) {
       console.error(e)
@@ -95,7 +99,7 @@ export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false, onEnvo
     }
   }
   const pieces = messages.filter((m) => m.piece)
-  if (messagerie) return <Messagerie messages={messages} moi={moi} ouvert={ouvert} entete={messagerie.entete} texte={texte} setTexte={setTexte} envoi={envoi} envoyer={envoyer} />
+  if (messagerie) return <Messagerie messages={messages} moi={moi} ouvert={ouvert} entete={messagerie.entete} texte={texte} setTexte={setTexte} envoi={envoi} envoyer={envoyer} reponse={reponse} setReponse={setReponse} />
   return (
     <div className={cn('flex min-h-0 flex-1 flex-col gap-3', remplir && 'h-full')}>
       <ol aria-label={t('conversation')} className={cn('flex min-h-[160px] flex-1 flex-col gap-2 overflow-y-auto', !remplir && 'max-h-[360px]')}>
@@ -154,61 +158,110 @@ function useJourMessage() {
   return (le: string) => (isToday(new Date(le)) ? t('aujourdhui') : isYesterday(new Date(le)) ? t('hier') : formaterDate(le, 'longue'))
 }
 
+/** Ce que cite une réponse : l'auteur (« Vous » ou son nom) et un extrait (le texte, le document, ou « Ce message a été supprimé »). */
+function ExtraitMessage({ message: m, moiId }: { message?: MessageConversation; moiId: string }) {
+  const { t } = useTranslation('common', { keyPrefix: 'salle' })
+  if (!m) return <span className="text-xs text-muted-foreground italic">{t('supprimeParAutre')}</span>
+  return (
+    <>
+      <b className="text-xs text-primary">{m.auteurCompteId === moiId ? t('vous') : m.auteurNom}</b>
+      <span className="line-clamp-2 text-xs [overflow-wrap:anywhere] text-foreground-soft">
+        {m.supprimeLe ? (
+          <i>{t('supprimeParAutre')}</i>
+        ) : m.piece ? (
+          <span className="inline-flex items-center gap-1">
+            <FileText className="size-3.5 shrink-0" aria-hidden />
+            {m.piece.nom}
+          </span>
+        ) : (
+          m.texte
+        )}
+      </span>
+    </>
+  )
+}
+
+/** Ramène au message cité et le fait ressortir un instant (comme WhatsApp). */
+function allerAuMessage(id: string) {
+  const el = document.getElementById(`message-${id}`)
+  if (!el) return
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  el.dataset.ressort = 'oui'
+  window.setTimeout(() => delete el.dataset.ressort, 1200)
+}
+
 /**
  * Une bulle de la conversation, comme WhatsApp : sans bordure, une ombre légère,
  * la pointe en haut (premier message d'une suite) ; l'heure en bas à droite, sur
- * la ligne du texte quand il est court. Un document : un bloc gris (l'icône de son
+ * la ligne du texte quand il est court. Un document : un bloc (l'icône de son
  * type, son nom, « PDF · 340 Ko ») ; une photo : son aperçu. Un appui les ouvre dans l'application.
+ * La flèche du menu (au survol ; en touchant le message sur téléphone) : Répondre,
+ * Supprimer (pour tout le monde, ses messages ; pour moi, tous) ; une réponse montre le message cité.
  */
-function BulleMessage({ message: m, mien, pointe }: { message: MessageConversation; mien: boolean; pointe: boolean }) {
+function BulleMessage({ message: m, mien, pointe, moiId, cite, onRepondre }: { message: MessageConversation; mien: boolean; pointe: boolean; moiId: string; /** Le message auquel il répond (absent : il n'est plus là). */ cite?: MessageConversation | null; onRepondre: () => void }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const { t: tc } = useTranslation()
   const fichier = useCollection('fichiers').find((f) => f.id === m.piece?.fichierId)
   const [vu, setVu] = useState(false)
+  const [aSupprimer, setASupprimer] = useState(false)
+  // Sur téléphone (pas de survol au doigt), toucher le message fait apparaître la flèche du menu.
+  const [touche, setTouche] = useState(false)
   const nom = m.piece?.nom ?? ''
   const extension = nom.includes('.') ? nom.split('.').pop()!.toUpperCase() : ''
-  const image = !!fichier && (fichier.type.startsWith('image/') || /^(JPE?G|PNG|WEBP)$/.test(extension))
-  const heure = (
-    <span className={cn('flex items-center gap-0.5 text-legende whitespace-nowrap', image ? 'rounded-full bg-noir/40 px-1.5 py-0.5 text-primary-foreground' : 'text-muted-foreground')}>
-      {formaterDate(m.le, 'heure')}
-      {mien && <CheckCheck className={cn('size-4', image ? 'text-primary-foreground' : 'text-primary')} aria-label={t('envoye')} />}
-    </span>
-  )
-  const [aSupprimer, setASupprimer] = useState(false)
-  // Sur téléphone (pas de survol au doigt), toucher son message fait apparaître la flèche du menu.
-  const [touche, setTouche] = useState(false)
-  const supprimer = async () => {
+  const image = !m.supprimeLe && !!fichier && (fichier.type.startsWith('image/') || /^(JPE?G|PNG|WEBP)$/.test(extension))
+  const enregistrer = async (champs: Partial<MessageConversation>, message: string) => {
     try {
-      // Le message reste à sa place, vidé, comme WhatsApp ; son document n'est plus partagé.
-      await data.update('messagesConsultation', m.id, { texte: '', piece: undefined, supprimeLe: new Date().toISOString() })
-      toast.success(t('supprime'))
+      await data.update('messagesConsultation', m.id, champs)
+      toast.success(message)
     } catch (e) {
       console.error(e)
       toast.error(tc('errors.save'))
     }
   }
-  if (m.supprimeLe)
-    return (
-      <div className={cn('relative flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-muted-foreground italic shadow-bulle', mien ? 'bg-primary-line' : 'bg-card')}>
-        <Ban className="size-4 shrink-0" aria-hidden />
-        <span>{mien ? t('supprimeParMoi') : t('supprimeParAutre')}</span>
-        <span className="ml-2 self-end text-legende not-italic">{formaterDate(m.le, 'heure')}</span>
-      </div>
-    )
+  // Pour tout le monde : le message reste à sa place, vidé, comme WhatsApp ; son document n'est plus partagé.
+  const pourTous = () => enregistrer({ texte: '', piece: undefined, supprimeLe: new Date().toISOString() }, t('supprime'))
+  // Pour moi : il disparaît de ma conversation seulement.
+  const pourMoi = () => enregistrer({ masquePour: [...(m.masquePour ?? []), moiId] }, t('supprime'))
+  const heure = (
+    <span className={cn('flex items-center gap-0.5 text-legende whitespace-nowrap not-italic', image ? 'rounded-full bg-noir/40 px-1.5 py-0.5 text-primary-foreground' : 'text-muted-foreground')}>
+      {formaterDate(m.le, 'heure')}
+      {mien && !m.supprimeLe && <CheckCheck className={cn('size-4', image ? 'text-primary-foreground' : 'text-primary')} aria-label={t('envoye')} />}
+    </span>
+  )
+  const fond = mien ? 'bg-primary-line' : 'bg-card'
   return (
     <div
-      data-touche={(mien && touche) || undefined}
-      onClick={() => mien && setTouche(!touche)}
+      data-touche={touche || undefined}
+      onPointerUp={(e) => e.pointerType !== 'mouse' && setTouche(!touche)}
       className={cn(
         'group/bulle relative rounded-lg px-2 py-1.5 text-sm leading-snug text-foreground shadow-bulle',
-        mien ? 'bg-primary-line' : 'bg-card',
+        fond,
         pointe && (mien ? 'rounded-tr-none' : 'rounded-tl-none'),
         // La pointe : un petit triangle de la couleur de la bulle, collé au coin du haut.
         pointe && "before:absolute before:top-0 before:size-2 before:content-['']",
         pointe && (mien ? 'before:-right-2 before:bg-primary-line before:[clip-path:polygon(0_0,100%_0,0_100%)]' : 'before:-left-2 before:bg-card before:[clip-path:polygon(0_0,100%_0,100%_100%)]'),
       )}
     >
-      {m.piece ? (
+      {/* Le message cité : un appui y ramène. */}
+      {m.reponseA && !m.supprimeLe && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            if (cite) allerAuMessage(cite.id)
+          }}
+          className={cn('-mx-1 mb-1 flex w-[calc(100%+0.5rem)] min-w-48 cursor-pointer flex-col items-start gap-0.5 rounded-md border-l-4 border-primary px-2 py-1.5 text-left', mien ? 'bg-primary-soft' : 'bg-muted')}
+        >
+          <ExtraitMessage message={cite ?? undefined} moiId={moiId} />
+        </button>
+      )}
+      {m.supprimeLe ? (
+        <span className="flex items-center gap-1.5 pr-1 text-muted-foreground italic">
+          <Ban className="size-4 shrink-0" aria-hidden />
+          <span>{mien ? t('supprimeParMoi') : t('supprimeParAutre')}</span>
+          <span className="ml-2 self-end">{heure}</span>
+        </span>
+      ) : m.piece ? (
         image ? (
           <button type="button" onClick={() => setVu(true)} aria-label={t('ouvrir', { nom })} className="relative -mx-1 -my-0.5 block cursor-pointer overflow-hidden rounded-md">
             <img src={fichier.dataUrl} alt={nom} className="block max-h-72 w-64 max-w-full object-cover" />
@@ -239,34 +292,47 @@ function BulleMessage({ message: m, mien, pointe }: { message: MessageConversati
         </>
       )}
       {fichier && <ApercuFichier fichier={vu ? { nom, type: fichier.type, dataUrl: fichier.dataUrl } : null} onFermer={() => setVu(false)} />}
-      {/* Ses messages : la flèche du menu en haut à droite, au survol (en touchant le message sur téléphone), « Supprimer le message ». */}
-      {mien && (
-        <DropdownMenu modal={false}>
-          <DropdownMenuTrigger
-            aria-label={t('actionsMessage')}
-            className="absolute top-0.5 right-0.5 grid size-7 cursor-pointer place-items-center rounded-full bg-primary-line text-foreground-soft opacity-0 outline-none group-hover/bulle:opacity-100 group-data-touche/bulle:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring data-[state=open]:opacity-100"
-          >
-            <ChevronDown className="size-4" aria-hidden />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem className="text-destructive-hover focus:text-destructive-hover [&_svg]:text-destructive-hover" onSelect={() => setASupprimer(true)}>
-              <Trash2 aria-hidden />
-              {t('supprimerMessage')}
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger
+          aria-label={t('actionsMessage')}
+          onClick={(e) => e.stopPropagation()}
+          className={cn(
+            'absolute top-0.5 right-0.5 grid size-7 cursor-pointer place-items-center rounded-full text-foreground-soft opacity-0 outline-none group-hover/bulle:opacity-100 group-data-touche/bulle:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring data-[state=open]:opacity-100',
+            fond,
+          )}
+        >
+          <ChevronDown className="size-4" aria-hidden />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align={mien ? 'end' : 'start'}>
+          {!m.supprimeLe && (
+            <DropdownMenuItem onSelect={onRepondre}>
+              <Reply aria-hidden />
+              {t('repondre')}
             </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      )}
+          )}
+          <DropdownMenuItem className="text-destructive-hover focus:text-destructive-hover [&_svg]:text-destructive-hover" onSelect={() => setASupprimer(true)}>
+            <Trash2 aria-hidden />
+            {t('supprimerMessage')}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {/* Comme WhatsApp : pour tout le monde (ses messages pas encore supprimés), pour moi, annuler. */}
       <AlertDialog open={aSupprimer} onOpenChange={setASupprimer}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t('supprimerTitre')}</AlertDialogTitle>
-            <AlertDialogDescription>{t('supprimerTexte')}</AlertDialogDescription>
+            <AlertDialogDescription>{mien && !m.supprimeLe ? t('supprimerTexte') : t('supprimerTexteMoi')}</AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('garder')}</AlertDialogCancel>
-            <AlertDialogAction variant="destructive-solid" onClick={() => void supprimer()}>
-              {t('supprimerMessage')}
+          <AlertDialogFooter className="flex-col gap-2 sm:flex-col sm:items-stretch">
+            {mien && !m.supprimeLe && (
+              <AlertDialogAction variant="destructive-solid" onClick={() => void pourTous()}>
+                {t('supprimerPourTous')}
+              </AlertDialogAction>
+            )}
+            <AlertDialogAction variant="outline" className="border-destructive text-destructive hover:bg-destructive-soft hover:text-destructive" onClick={() => void pourMoi()}>
+              {t('supprimerPourMoi')}
             </AlertDialogAction>
+            <AlertDialogCancel>{t('garder')}</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -280,7 +346,8 @@ function BulleMessage({ message: m, mien, pointe }: { message: MessageConversati
  * bulle), les jours séparés, les documents dans les bulles ; en bas, le
  * trombone, le champ arrondi et le bouton rond d'envoi (Entrée envoie, Maj+Entrée va à la ligne).
  */
-function Messagerie({ messages, moi, ouvert, entete, texte, setTexte, envoi, envoyer }: { messages: MessageConversation[]; moi: Compte; ouvert: boolean; entete?: ReactNode; texte: string; setTexte: (v: string) => void; envoi: boolean; envoyer: (piece?: File) => Promise<void> }) {
+function Messagerie({ messages, moi, ouvert, entete, texte, setTexte, envoi, envoyer, reponse, setReponse }: { messages: MessageConversation[]; moi: Compte; ouvert: boolean; entete?: ReactNode; texte: string; setTexte: (v: string) => void; envoi: boolean; envoyer: (piece?: File) => Promise<void>; reponse: MessageConversation | null; setReponse: (m: MessageConversation | null) => void }) {
+  const champ = useRef<HTMLTextAreaElement>(null)
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const jour = useJourMessage()
   const fil = useRef<HTMLOListElement>(null)
@@ -302,10 +369,20 @@ function Messagerie({ messages, moi, ouvert, entete, texte, setTexte, envoi, env
           return (
             <Fragment key={m.id}>
               {nouveauJour && (
-                <li className="my-2 self-center rounded-md bg-card px-3 py-1 text-xs font-medium text-foreground-soft uppercase shadow-bulle">{jour(m.le)}</li>
+                <li className="my-2 self-center rounded-md bg-card px-3 py-1 text-xs font-medium text-foreground-soft shadow-bulle">{jour(m.le)}</li>
               )}
-              <li className={cn('flex max-w-[85%] sm:max-w-[65%]', mien ? 'self-end' : 'self-start', debutSuite ? 'mt-2' : 'mt-0.5')}>
-                <BulleMessage message={m} mien={mien} pointe={debutSuite} />
+              <li id={`message-${m.id}`} className={cn('flex max-w-[85%] rounded-lg transition-shadow sm:max-w-[65%] data-[ressort=oui]:ring-4 data-[ressort=oui]:ring-primary-line', mien ? 'self-end' : 'self-start', debutSuite ? 'mt-2' : 'mt-0.5')}>
+                <BulleMessage
+                  message={m}
+                  mien={mien}
+                  pointe={debutSuite}
+                  moiId={moi.id}
+                  cite={m.reponseA ? (messages.find((x) => x.id === m.reponseA) ?? null) : undefined}
+                  onRepondre={() => {
+                    setReponse(m)
+                    champ.current?.focus()
+                  }}
+                />
               </li>
             </Fragment>
           )
@@ -315,12 +392,23 @@ function Messagerie({ messages, moi, ouvert, entete, texte, setTexte, envoi, env
         <form
           // La barre d'envoi compte comme un pied de formulaire : la bulle d'aide remonte au-dessus d'elle.
           data-pied-formulaire=""
-          className="flex items-end gap-2 border-t border-border bg-card px-3 py-2.5"
+          className="flex flex-wrap items-end gap-2 border-t border-border bg-card px-3 py-2.5"
           onSubmit={(e) => {
             e.preventDefault()
             void envoyer()
           }}
         >
+          {/* La réponse en cours : le message cité au-dessus du champ, avec sa croix (comme WhatsApp). */}
+          {reponse && (
+            <div className="flex w-full items-start gap-2 rounded-md border-l-4 border-primary bg-muted px-3 py-2">
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <ExtraitMessage message={reponse} moiId={moi.id} />
+              </span>
+              <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 rounded-full" aria-label={t('annulerReponse')} onClick={() => setReponse(null)}>
+                <X aria-hidden />
+              </Button>
+            </div>
+          )}
           <Button asChild variant="ghost" size="icon" className="size-10 shrink-0 cursor-pointer rounded-full text-foreground-soft focus-within:outline-2 focus-within:outline-ring" title={t('partager')}>
             <label aria-label={t('partager')}>
               <Paperclip aria-hidden />
@@ -336,6 +424,7 @@ function Messagerie({ messages, moi, ouvert, entete, texte, setTexte, envoi, env
             </label>
           </Button>
           <Textarea
+            ref={champ}
             aria-label={t('ecrire')}
             placeholder={t('ecrire')}
             rows={1}

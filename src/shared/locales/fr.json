@@ -1014,13 +1014,18 @@
     "envoye": "Envoyé",
     "ouvrir": "Ouvrir {{nom}}",
     "actionsMessage": "Actions du message",
-    "supprimerMessage": "Supprimer le message",
-    "supprimerTitre": "Supprimer ce message ?",
-    "supprimerTexte": "Il sera supprimé pour vous et pour votre interlocuteur. « Ce message a été supprimé » s’affichera à sa place.",
-    "garder": "Garder",
+    "supprimerMessage": "Supprimer",
+    "supprimerTitre": "Supprimer le message ?",
+    "supprimerTexte": "« Pour tout le monde » : « Ce message a été supprimé » s’affichera à sa place chez vous et chez votre interlocuteur. « Pour moi » : il disparaît de votre conversation seulement.",
+    "garder": "Annuler",
     "supprime": "Message supprimé",
     "supprimeParMoi": "Vous avez supprimé ce message",
-    "supprimeParAutre": "Ce message a été supprimé"
+    "supprimeParAutre": "Ce message a été supprimé",
+    "repondre": "Répondre",
+    "annulerReponse": "Annuler la réponse",
+    "supprimerPourTous": "Supprimer pour tout le monde",
+    "supprimerPourMoi": "Supprimer pour moi",
+    "supprimerTexteMoi": "Il ne sera plus visible dans votre conversation. Votre interlocuteur le verra toujours."
   },
   "creneau": {
     "aucun": "Aucun créneau libre dans les 3 prochaines semaines.",
