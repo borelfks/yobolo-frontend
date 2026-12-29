@@ -600,7 +600,6 @@
       "retour": "Retour au suivi de ma candidature",
       "voirCandidature": "Voir ma candidature",
       "enAttente": "En attente de réponse de l’entreprise",
-      "pratiquesTitre": "Bonnes pratiques :",
       "pratiquesTexte": "ne transmettez pas de données sensibles (pièce d’identité, données bancaires, mots de passe, etc.). Communiquez uniquement via YIBOLO pour rester en sécurité.",
       "aPropos": "À propos de cette candidature",
       "offre": "Offre",
@@ -609,7 +608,8 @@
       "statut": "Statut de la candidature",
       "notificationsTexte": "Vous serez informé(e) ici de tout nouveau message de l’entreprise.",
       "notifTitre": "Nouveau message d’un candidat",
-      "notifTexte": "{{nom}} vous a écrit au sujet de « {{offre}} »."
+      "notifTexte": "{{nom}} vous a écrit au sujet de « {{offre}} ».",
+      "pratiquesCarte": "Bonnes pratiques"
     }
   },
   "profilPro": {

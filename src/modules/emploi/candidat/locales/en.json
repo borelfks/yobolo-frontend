@@ -600,7 +600,6 @@
       "retour": "Back to following my application",
       "voirCandidature": "View my application",
       "enAttente": "Waiting for the company’s answer",
-      "pratiquesTitre": "Good practice:",
       "pratiquesTexte": "do not send sensitive data (ID, bank details, passwords, etc.). Communicate only through YIBOLO to stay safe.",
       "aPropos": "About this application",
       "offre": "Offer",
@@ -609,7 +608,8 @@
       "statut": "Application status",
       "notificationsTexte": "You will be informed here of any new message from the company.",
       "notifTitre": "New message from a candidate",
-      "notifTexte": "{{nom}} wrote to you about “{{offre}}”."
+      "notifTexte": "{{nom}} wrote to you about “{{offre}}”.",
+      "pratiquesCarte": "Good practice"
     }
   },
   "profilPro": {

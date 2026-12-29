@@ -14,6 +14,7 @@ import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { Carte, LogoEcole } from '@/shared/blocs/Fiche'
 import { Encadre, PiedFormulaire } from '@/shared/blocs/Formulaire'
+import { CarteVerte } from '@/shared/blocs/RubriquesPliables'
 import { Conversation } from '@/shared/blocs/Salle'
 import { SkeletonList, SkeletonPageHeader, SkeletonZone } from '@/shared/blocs/Squelettes'
 import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
@@ -248,11 +249,13 @@ function Messages({ c, offre: o, compte }: { c: Candidature; offre: OffreResumee
               {t('messages.enAttente')}
             </p>
           )}
-          <Encadre ton="succes" icone={ShieldCheck} className="max-lg:mx-4">
-            <b>{t('messages.pratiquesTitre')}</b> {t('messages.pratiquesTexte')}
-          </Encadre>
+          {/* Pliable sur téléphone, fermée au départ (2026-12-29), comme les autres cartes de la page. */}
+          <CarteVerte icone={ShieldCheck} titre={t('messages.pratiquesCarte')}>
+            <p className="text-sm text-foreground-soft">{t('messages.pratiquesTexte')}</p>
+          </CarteVerte>
         </div>
-        <div className="flex flex-col gap-2 lg:gap-4">
+        {/* Sur téléphone, ni « À propos de cette candidature » ni les notifications (2026-12-29) : la conversation seule. */}
+        <div className="flex flex-col gap-2 max-sm:hidden lg:gap-4">
           <CarteTitre icone={FileText} titre={t('messages.aPropos')}>
             <dl className="flex flex-col gap-3 text-sm">
               <div className="flex gap-2.5">
