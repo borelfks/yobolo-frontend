@@ -38,7 +38,7 @@ function LigneRaccourci({ vers, onClick, actif, children, chiffre }: { vers?: st
  * La carte du compte (colonne de gauche) : bandeau bleu, photo, nom et rôle
  * (qui mènent au profil), puis les raccourcis : « Publications enregistrées »
  * filtre le fil ; « Mes favoris » et « Notifications non lues » (personne
- * physique), « Mes publications » (consultant), le lien vers son espace (école, entreprise, consultant).
+ * physique), « Mes favoris » (tous ; ceux d'un espace dans son espace), « Mes publications » (consultant), le lien vers son espace.
  */
 export function CarteMoi() {
   const { t } = useTranslation('accueil')
@@ -74,19 +74,17 @@ export function CarteMoi() {
             {t('moi.mesPublications')}
           </LigneRaccourci>
         )}
+        <LigneRaccourci vers={moi.favoris} chiffre={moi.nbFavoris}>
+          {t('moi.favoris')}
+        </LigneRaccourci>
         {moi.espace ? (
           <LigneRaccourci vers={moi.espace} chiffre="→">
             {moi.estEcole ? t('moi.espacePro') : moi.estConsultant ? t('moi.espaceConsultant') : t('moi.espaceEntreprise')}
           </LigneRaccourci>
         ) : (
-          <>
-            <LigneRaccourci vers={ROUTES.favorites} chiffre={moi.nbFavoris}>
-              {t('moi.favoris')}
-            </LigneRaccourci>
-            <LigneRaccourci vers={ROUTES.notifications} chiffre={moi.nbNonLues}>
-              {t('moi.nonLues')}
-            </LigneRaccourci>
-          </>
+          <LigneRaccourci vers={ROUTES.notifications} chiffre={moi.nbNonLues}>
+            {t('moi.nonLues')}
+          </LigneRaccourci>
         )}
       </div>
     </Carte>

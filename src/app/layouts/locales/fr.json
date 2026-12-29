@@ -112,7 +112,8 @@
       "statistiques": "Statistiques",
       "parametres": "Paramètres",
       "consultations": "Consultations",
-      "entretiens": "Entretiens"
+      "entretiens": "Entretiens",
+      "favoris": "Mes favoris"
     }
   },
   "consultant": {
@@ -129,7 +130,8 @@
       "avis": "Avis & Réputation",
       "statistiques": "Statistiques",
       "parametres": "Paramètres",
-      "sessions": "Sessions de formation"
+      "sessions": "Sessions de formation",
+      "favoris": "Mes favoris"
     }
   },
   "espaces": {

@@ -80,6 +80,8 @@ Un **type d'école** à part entière (`Centre linguistique`, adresse `/ecoles/c
 | Formations (la liste et son bouton « Créer une formation ») | **Permis & tarifs** |
 | Contenus et informations (Actualités, Documents, FAQ) | **Planning** |
 | Statistiques | Statistiques |
+| Consultations | Consultations |
+| Mes favoris (2026-12-28) | Mes favoris |
 | Paramètres | Paramètres |
 
 - **Tableau de bord** léger : chiffres clés, « À faire », complétude, informations à gérer, actions rapides ; les statistiques détaillées sont dans **Statistiques** (plus de « Derniers avis reçus » ni « Vues de votre page » au tableau de bord, le lien « Voir les statistiques » reste).
@@ -90,6 +92,6 @@ Un **type d'école** à part entière (`Centre linguistique`, adresse `/ecoles/c
 - Sur téléphone, le menu s'ouvre en tiroir ; le menu reste visible au défilement sur ordinateur.
 
 ## Compte école et navigation
-- L'école **voit tout ce que voit une personne** (demande du 2026-12-28) : on arrive sur le tableau de bord, mais la barre du haut a les univers (Accueil, École, Consultation, Emploi) ; elle lit le fil, les annuaires, les fiches des autres écoles et les offres (sans postuler) ; elle revient à son espace par « Gérer mon espace » (en-tête du menu du compte). Plus de « Mes favoris ».
+- L'école **voit tout ce que voit une personne** (demande du 2026-12-28) : on arrive sur le tableau de bord, mais la barre du haut a les univers (Accueil, École, Consultation, Emploi) ; elle lit le fil, les annuaires, les fiches des autres écoles et les offres (sans postuler) ; elle revient à son espace par « Gérer mon espace » (en-tête du menu du compte). Elle garde des favoris, dans « Mes favoris » de son menu (2026-12-28).
 - Menu du compte : l'en-tête « Gérer mon espace » (le tableau de bord), Paramètres, Aide et contact, Se déconnecter ; « Voir ma page publique → » est sous son nom, dans le menu de gauche de l'espace.
 - `/notifications` et la cloche mènent une école à Paramètres › Notifications de son espace.

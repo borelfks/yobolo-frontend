@@ -15,7 +15,7 @@ Code : `modules/emploi/candidat/` (namespace `candidat` : offres, Postuler, prof
 |---|---|
 | **Personne physique** | lit les offres, les garde en favori, les partage, **postule** ; remplit son **profil professionnel** ; suit **Mes candidatures** |
 | **Consultant** | depuis le 2026-12-28, lit les offres comme une personne, **sans postuler** (le profil professionnel est celui d'une personne). Du 2026-12-14 au 2026-12-28, l'espace consultant n'ouvrait pas l'Emploi ; avant (décision du 2026-12-08), il postulait sans profil professionnel |
-| **École** (IPES, CFP, Autre, auto-école) | depuis le 2026-12-28, **lit** les offres et les pages des entreprises comme une personne (l'univers Emploi dans sa barre du haut) ; **ne postule pas** (« Seules les personnes peuvent postuler aux offres. ») ; pas de profil professionnel ni de favori. Du 2026-12-14 au 2026-12-28, son espace n'ouvrait pas l'Emploi |
+| **École** (IPES, CFP, Autre, auto-école) | depuis le 2026-12-28, **lit** les offres et les pages des entreprises comme une personne (l'univers Emploi dans sa barre du haut) ; **ne postule pas** (« Seules les personnes peuvent postuler aux offres. ») ; pas de profil professionnel ; « Enregistrer l’offre » la garde dans « Mes favoris » de son espace. Du 2026-12-14 au 2026-12-28, son espace n'ouvrait pas l'Emploi |
 | **Entreprise** | son espace (`/pro/entreprise`, espace de travail) ; publie les offres, reçoit les candidatures, cherche des talents ; sa **page publique** (`/emploi/entreprises/:id`) ; elle lit aussi les offres des autres entreprises (univers Emploi, sans postuler, 2026-12-28) |
 | **Admin** | valide les **entreprises** et les **profils professionnels**, modère les offres, voit les statistiques de l'Emploi |
 

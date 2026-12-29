@@ -81,7 +81,8 @@ export const routesPubliques = cadre.addChildren([
   // Une publication : aussi pour le consultant qui relit la sienne (« Mes publications » › Voir).
   page(P.publication, PublicationLue, TOUS),
   page(ROUTES.schools, EcolesHub, TOUS),
-  page(ROUTES.favorites, Favoris),
+  // « Mes favoris » d'une personne ; une école, une entreprise, un consultant y est mené à ceux de son espace.
+  page(ROUTES.favorites, Favoris, TOUS),
   // Les notifications : la page mène une école et une entreprise à celles de leur espace ; le consultant lit les siennes ici.
   page(P.notifications, MesNotifications, TOUS),
   page(P.profil, MonProfil),

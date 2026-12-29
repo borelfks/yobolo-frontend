@@ -31,6 +31,13 @@ export function accueilEspace(c: Pick<Compte, 'role'> | null): string {
   return racineEspace(genreEspace(c))
 }
 
+/** La page « Mes favoris » d'un compte : celle de son espace (école, entreprise, consultant), sinon celle de la personne. */
+export function favorisDe(c: Pick<Compte, 'role'>): string {
+  if (!estEspace(c)) return ROUTES.favorites
+  const genre = genreEspace(c)
+  return genre === 'consultant' ? ROUTES.espaceConsultant.favoris : genre === 'entreprise' ? ROUTES.entreprise.favoris : ROUTES.pro.favoris
+}
+
 /** L'organisation que porte un espace (établissement, entreprise, fiche du consultant). */
 export const organisationDe = (c: Pick<Compte, 'ecoleId' | 'entrepriseId' | 'consultantId'>) => c.ecoleId ?? c.entrepriseId ?? c.consultantId
 

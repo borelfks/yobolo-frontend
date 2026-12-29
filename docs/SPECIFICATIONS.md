@@ -186,7 +186,7 @@ Un seul espace pour les IPES, CFP, Autres et auto-écoles, menu adapté au type.
 | **Statistiques** | `/pro/ecole/statistiques` | période, vues, provenance, téléchargements, formations (ou permis) les plus consultées, activités, export PDF ; tout est mesuré |
 | **Paramètres** | `/pro/ecole/parametres/:onglet?` | Compte · Sécurité (`securite` : mot de passe, double authentification, sessions, activité) · Notifications (la liste et les réglages SMS / E-mail) · Préférences (visibilité des contacts, de l'adresse, des avis) · Utilisateurs (`utilisateurs`, « Inviter un utilisateur ») · À propos (`a-propos`) |
 
-Une école ne garde **pas de favoris** (espace de travail, 2026-12-14) : c'est la personne qui garde, dans son espace personnel.
+Une école garde ses favoris (2026-12-28), comme une entreprise et un consultant : dans « Mes favoris » du menu de son espace.
 
 ---
 

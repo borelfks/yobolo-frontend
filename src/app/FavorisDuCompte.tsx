@@ -3,15 +3,14 @@ import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { FavoritesProvider } from '@/shared/hooks/useFavorites'
 
 /**
- * Les favoris de la personne connectée, dans son espace personnel : chaque
- * personne a les siens, même dans un navigateur partagé. Un espace (école,
- * entreprise, consultant) est un espace de travail : il ne garde rien
- * (décision du 2026-12-14) ; l'équipe YIBOLO non plus.
+ * Les favoris du compte connecté : chacun a les siens, même dans un
+ * navigateur partagé. Une école, une entreprise, un consultant en garde aussi
+ * (demande du 2026-12-28, dans « Mes favoris » de son espace) ; l'équipe YIBOLO non.
  */
 export function FavorisDuCompte({ children }: { children: ReactNode }) {
   const { account } = useSession()
   return (
-    <FavoritesProvider compteId={account?.id} genres={account && account.role !== 'utilisateur' ? [] : undefined}>
+    <FavoritesProvider compteId={account?.id} genres={account?.role === 'administrateur' ? [] : undefined}>
       {children}
     </FavoritesProvider>
   )

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { useEnregistrements, useEntreprise, useEtablissements, useNotificationsCompte } from '@/data/hooks'
 import { usePublicationsDuFil } from '@/modules/communaute/accueil/hooks/useFilDAccueil'
+import { favorisDe } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { useFavorites } from '@/shared/hooks/useFavorites'
 import { ROUTES } from '@/shared/utils/routes'
@@ -43,6 +44,8 @@ export function useMoi() {
     role: ville ? `${role} · ${ville}` : role,
     // Un consultant : sa page publique (son aperçu).
     profil: estConsultant ? (account.consultantId ? ROUTES.consultant(account.consultantId) : undefined) : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? ROUTES.pro.profile() : ROUTES.profil,
+    /** « Mes favoris » : ceux de la personne, ou ceux de son espace. */
+    favoris: favorisDe(account),
     nbEnregistrees: enregistrees.length,
     nbFavoris: favorites.length,
     nbNonLues: notifications.filter((n) => !n.lu).length,

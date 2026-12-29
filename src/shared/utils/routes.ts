@@ -146,6 +146,8 @@ export const ROUTES = {
     inviteUser: '/pro/ecole/parametres/utilisateurs/inviter',
     /** Les consultations de l'école, comme cliente d'un consultant. */
     consultations: '/pro/ecole/consultations',
+    /** Ses favoris (formations, établissements, offres, consultants…), dans son espace (2026-12-28). */
+    favoris: '/pro/ecole/favoris',
   },
 
   // -- Espace entreprise (univers Emploi) --------------------------------------
@@ -174,6 +176,7 @@ export const ROUTES = {
     inviter: '/pro/entreprise/parametres/utilisateurs/inviter',
     /** Les consultations de l'entreprise, comme cliente d'un consultant. */
     consultations: '/pro/entreprise/consultations',
+    favoris: '/pro/entreprise/favoris',
   },
 
   // -- Espace du consultant (univers Consultation) ----------------------------
@@ -223,6 +226,7 @@ export const ROUTES = {
     facture: (paiement: string) => `/pro/consultant/revenus/facture/${encodeURIComponent(paiement)}`,
     avis: '/pro/consultant/avis',
     statistiques: '/pro/consultant/statistiques',
+    favoris: '/pro/consultant/favoris',
     /** Paramètres (« notifications », « encaissement », « preferences »). */
     parametres: (tab?: string) => withTab('/pro/consultant/parametres', tab),
   },
@@ -307,6 +311,8 @@ export const ROUTE_PATTERNS = {
   /** Les consultations d'une école ou d'une entreprise, dans son espace. */
   consultations: 'consultations/{-$tab}',
   consultationsDetail: 'consultations/$tab/$id',
+  /** Les favoris d'une école, d'une entreprise ou d'un consultant, dans son espace. */
+  favorisEspace: 'favoris',
   espaceConsultant: {
     root: '/pro/consultant',
     profil: 'profil/{-$tab}',
