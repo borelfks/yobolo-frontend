@@ -13,7 +13,7 @@ import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { MessagePage } from '@/shared/blocs/Etats'
 import { Carte, LogoEcole } from '@/shared/blocs/Fiche'
-import { Encadre } from '@/shared/blocs/Formulaire'
+import { Encadre, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { Conversation } from '@/shared/blocs/Salle'
 import { SkeletonList, SkeletonPageHeader, SkeletonZone } from '@/shared/blocs/Squelettes'
 import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
@@ -24,7 +24,6 @@ import { Lien } from '@/shared/ui/Lien'
 import { formaterDate } from '@/shared/utils/dates'
 import { entretienDe } from '@/shared/utils/entretiens'
 import { notifierEntreprise } from '@/shared/utils/notifications'
-import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
 
 const VUES = ['', 'messages'] as const
@@ -157,33 +156,25 @@ function Suivi({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
           </CarteTitre>
         </div>
       </div>
-      {/* Les deux actions toujours côte à côte (aussi sur téléphone), chacune avec sa petite explication dessous. */}
-      <div className={cn('grid items-start gap-2 px-4 lg:gap-4 lg:px-0', peutRetirer && 'grid-cols-2')}>
-        <div className="flex min-w-0 flex-col gap-1.5">
-          <Button asChild variant="outline" className="h-auto min-h-10 w-full py-2 whitespace-normal">
-            <Lien to={ROUTES.candidature(c.id, 'messages')}>
-              <MessageSquare aria-hidden />
-              {t('contacter')}
-            </Lien>
-          </Button>
-          <span className="flex items-start gap-1.5 text-xs text-muted-foreground">
-            <span className="mt-1 size-2 shrink-0 rounded-full bg-success" aria-hidden />
-            {t('messagerieOuverte')}
-          </span>
-        </div>
-        {peutRetirer && (
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <Button variant="outline" className="h-auto min-h-10 w-full border-destructive py-2 whitespace-normal text-destructive hover:bg-destructive-soft hover:text-destructive" onClick={() => setARetirer(true)}>
-              <Trash2 aria-hidden />
-              {t('retirer')}
-            </Button>
-            <span className="text-xs text-muted-foreground">{t('retirerAide')}</span>
-          </div>
-        )}
-      </div>
       <Encadre ton="info" icone={Lightbulb} className="max-lg:mx-4">
         <b>{t('conseils.titre')}</b> {t('conseils.texte')}
       </Encadre>
+      {/* Les deux actions dans le pied collé en bas de l'écran, comme les autres pages : l'une au-dessus de l'autre sur téléphone
+          (« Contacter l'entreprise » en haut), côte à côte à droite sur ordinateur ; sans texte dessous. */}
+      <PiedFormulaire>
+        {peutRetirer && (
+          <Button variant="outline" className="border-destructive bg-card text-destructive hover:bg-destructive-soft hover:text-destructive" onClick={() => setARetirer(true)}>
+            <Trash2 aria-hidden />
+            {t('retirer')}
+          </Button>
+        )}
+        <Button asChild variant="outline" className="bg-card">
+          <Lien to={ROUTES.candidature(c.id, 'messages')}>
+            <MessageSquare aria-hidden />
+            {t('contacter')}
+          </Lien>
+        </Button>
+      </PiedFormulaire>
       <AlertDialog open={aRetirer} onOpenChange={setARetirer}>
         <AlertDialogContent>
           <AlertDialogHeader>
