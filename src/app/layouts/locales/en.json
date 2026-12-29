@@ -83,14 +83,14 @@
     "aria": "My account: {{nom}}",
     "menu": "Account menu",
     "gererCompte": "Manage my account",
-    "voirPagePublique": "View my public page",
     "parametres": "Settings",
     "aide": "Help and contact",
     "deconnexion": "Sign out",
     "rolePersonne": "Individual",
     "roleEcole": "School – {{type}}",
     "roleEntreprise": "Company",
-    "roleConsultant": "Consultant"
+    "roleConsultant": "Consultant",
+    "gererEspace": "Manage my space"
   },
   "pied": {
     "aideLegal": "Help and legal",

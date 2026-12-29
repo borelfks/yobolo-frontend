@@ -59,10 +59,11 @@ const CLIENTS: GenreEspace[] = ['ecole', 'entreprise']
 const TOUS: GenreEspace[] = ['ecole', 'entreprise', 'consultant']
 
 /**
- * Une page du cadre public. Ce sont les pages de l'espace personnel : un
- * espace de travail n'y entre pas (GardePersonnel, décision du 2026-12-14),
- * sauf ceux de `espaces` (l'aperçu de sa fiche pour une école, la Consultation
- * pour ses clients, l'aide pour tous…).
+ * Une page du cadre public. Les univers (Accueil, École, Consultation, Emploi)
+ * sont ouverts à tous les comptes : une école, une entreprise, un consultant
+ * voient ce que voient les personnes (demande du 2026-12-28). Les pages du
+ * compte d'une personne (profil, favoris, candidatures, profil professionnel…)
+ * restent à elle (GardePersonnel) : un espace va à son tableau de bord.
  */
 const page = (path: string, Page: RouteComponent, espaces: readonly GenreEspace[] = []) =>
   createRoute({
@@ -76,22 +77,22 @@ const page = (path: string, Page: RouteComponent, espaces: readonly GenreEspace[
   })
 
 export const routesPubliques = cadre.addChildren([
-  page(P.accueil, Accueil),
+  page(P.accueil, Accueil, TOUS),
   // Une publication : aussi pour le consultant qui relit la sienne (« Mes publications » › Voir).
-  page(P.publication, PublicationLue, ['consultant']),
-  page(ROUTES.schools, EcolesHub),
+  page(P.publication, PublicationLue, TOUS),
+  page(ROUTES.schools, EcolesHub, TOUS),
   page(ROUTES.favorites, Favoris),
   // Les notifications : la page mène une école et une entreprise à celles de leur espace ; le consultant lit les siennes ici.
   page(P.notifications, MesNotifications, TOUS),
   page(P.profil, MonProfil),
   page(P.parametres, MesParametres),
   // L'aperçu de sa page publique (« Voir ma page publique ») : sa fiche, ses formations, ses permis.
-  page(P.training, FormationDetail, ['ecole']),
-  page(P.drivingSchools, AutoEcoles),
-  page(P.license, PermisDetail, ['ecole']),
-  page(P.drivingSchool, AutoEcoleProfil, ['ecole']),
-  page(P.school, EcoleProfil, ['ecole']),
-  page(P.schoolType, TypeListing),
+  page(P.training, FormationDetail, TOUS),
+  page(P.drivingSchools, AutoEcoles, TOUS),
+  page(P.license, PermisDetail, TOUS),
+  page(P.drivingSchool, AutoEcoleProfil, TOUS),
+  page(P.school, EcoleProfil, TOUS),
+  page(P.schoolType, TypeListing, TOUS),
   // La Consultation : une école ou une entreprise y cherche un consultant et le demande, en son nom ; un consultant y trouve les formations qu'il veut suivre (2026-12-16).
   page(ROUTES.consultation, Consultants, TOUS),
   page(P.demander, Demander, CLIENTS),
@@ -109,10 +110,10 @@ export const routesPubliques = cadre.addChildren([
   page(P.mesFormations, MesFormations, CLIENTS),
   page(P.recuFormation, MesFormations, CLIENTS),
   page(P.monCompte, TableauDeBord),
-  page(ROUTES.emploi, OffresEmploi),
-  page(P.offre, OffreEmploi),
+  page(ROUTES.emploi, OffresEmploi, TOUS),
+  page(P.offre, OffreEmploi, TOUS),
   // La page d'une entreprise ; l'entreprise y voit l'aperçu de la sienne (« Voir ma page publique »).
-  page(P.entrepriseEmploi, EntrepriseEmploi, ['entreprise']),
+  page(P.entrepriseEmploi, EntrepriseEmploi, TOUS),
   // L'entretien d'une candidature, vu par le candidat : il le confirme et le rejoint ici.
   page(P.entretienCandidature, EntretienCandidature),
   // Postuler en trois étapes, le suivi d'une candidature et la conversation avec l'entreprise (document du client, 2026-12-28).
@@ -125,8 +126,8 @@ export const routesPubliques = cadre.addChildren([
   page(P.profilPro, DossierCandidat),
   // Le dossier du candidat (image du client, 2026-12-28) : « Préparez votre profil candidat » est aussi ouverte aux visiteurs (GardeConnexion).
   page(P.preparerProfil, PreparerProfil),
-  page(ROUTES.courses, HorsPerimetre),
-  page(ROUTES.library, HorsPerimetre),
+  page(ROUTES.courses, HorsPerimetre, TOUS),
+  page(ROUTES.library, HorsPerimetre, TOUS),
   page(ROUTES.help, Aide, TOUS),
   page(ROUTES.terms, Conditions, TOUS),
   // Adresse inconnue : la 404 reste dans le cadre public.

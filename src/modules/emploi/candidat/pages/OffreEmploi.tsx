@@ -60,7 +60,7 @@ function FicheOffre({ offre: o }: { offre: OffreResumee }) {
   const [postuler, setPostuler] = useState(false)
   // Une personne ou un consultant postule ; une école lit l'offre, la partage et la garde en favori (décision du 2026-12-04).
   const personne = account?.role === 'utilisateur'
-  const candidat = personne || account?.role === 'consultant'
+  const candidat = personne
   // Une vue de l'offre, pour les statistiques de l'entreprise (celle d'une école ne compte pas).
   useMesureALaVue(candidat ? { type: 'vueOffre', etablissementId: o.entrepriseId, offreId: o.id } : null, `offre-${o.id}`)
   const ouverte = o.etat !== 'fermee'

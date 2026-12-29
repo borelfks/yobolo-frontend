@@ -17,6 +17,7 @@ const COULEURS_STATUT = { enAttente: 'text-warning-strong', valide: 'text-succes
 /** Le menu de l'espace du consultant : sa photo, son nom, son titre et sa ville, sa vérification par YIBOLO, puis ses rubriques. */
 function MenuConsultant({ onNavigate, enTete }: { onNavigate?: () => void; enTete?: ReactNode }) {
   const { t } = useTranslation()
+  const { t: tl } = useTranslation('layout')
   const { account } = useSession()
   const moi = useCollectionWhenReady('experts')?.find((e) => e.id === account?.consultantId)
   // Les demandes de consultation à traiter, en pastille rouge sur « Demandes de prestations ».
@@ -35,6 +36,7 @@ function MenuConsultant({ onNavigate, enTete }: { onNavigate?: () => void; enTet
         civilite={moi.civilite}
         nom={moi.nom}
         detail={[moi.titre, moi.ville].filter(Boolean).join(' · ')}
+        lien={{ to: ROUTES.consultant(moi.id), label: tl('pro.pagePublique') }}
         badge={
           <span className={`inline-flex items-center gap-1 text-xs font-bold ${COULEURS_STATUT[cle]}`}>
             <Icone className="size-3.5" strokeWidth={2.4} aria-hidden />

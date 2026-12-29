@@ -14,7 +14,8 @@
     "espacePro": "Mon espace professionnel",
     "mesDomaines": "Mes domaines",
     "espaceEntreprise": "Mon espace entreprise",
-    "mesPublications": "Mes publications"
+    "mesPublications": "Mes publications",
+    "espaceConsultant": "Mon espace consultant"
   },
   "experts": {
     "titre": "Experts",

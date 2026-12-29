@@ -1,6 +1,4 @@
-import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { estEspace } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { ChoixLangue } from '@/shared/blocs/ChoixLangue'
 import { MarqueYibolo } from '@/shared/blocs/Marque'
@@ -16,19 +14,14 @@ import { RechercheEntete, RechercheEnteteMobile } from './RechercheEntete'
 /** Les univers du menu principal, avec leur adresse pour ce compte. */
 function useUnivers() {
   const { account } = useSession()
-  // Connecté, « Accueil » et le logo mènent à l'accueil connecté (la landing est réservée aux visiteurs) ;
-  // pour une école, « École » mène à son espace professionnel ; pour une entreprise, « Emploi » est le sien ;
-  // pour une personne, « Emploi » mène aux offres.
-  const accueil = account ? account.home : ROUTES.home
-  const ecole = !!account?.ecoleId
-  const entreprise = account?.role === 'entreprise'
-  const personne = account?.role === 'utilisateur'
-  const consultant = account?.role === 'consultant'
-  const vers = (to: string) => (to === ROUTES.home ? accueil : ecole && to === ROUTES.schools ? ROUTES.pro.root : entreprise && to === ROUTES.emploi ? ROUTES.entreprise.root : to)
+  // Connecté, « Accueil » et le logo mènent au fil (la landing est réservée aux visiteurs). Une école,
+  // une entreprise ou un consultant voit les mêmes univers qu'une personne (demande du 2026-12-28) ;
+  // il gère son espace par le menu du compte (« Gérer mon espace »).
+  const accueil = account ? ROUTES.accueil : ROUTES.home
   // Consultation et Emploi (« Bientôt ») ne sont montrés qu'aux comptes connectés.
   const univers = publicNav
     .filter((l) => !l.bientot || !!account)
-    .map((l) => ({ ...l, to: vers(l.to), bientot: l.bientot && !((entreprise || personne || ecole || consultant) && l.to === ROUTES.emploi) }))
+    .map((l) => ({ ...l, to: l.to === ROUTES.home ? accueil : l.to, bientot: l.bientot && !(account && l.to === ROUTES.emploi) }))
   return { accueil, univers }
 }
 
@@ -74,8 +67,6 @@ export function Entete() {
       <MarqueYibolo devise={t('accueil.entete.devise')} />
     </Lien>
   )
-  // Dans un espace de travail (école, entreprise, consultant) : la barre de l'espace (décision du 2026-12-14).
-  if (account && estEspace(account)) return <EnteteEspace logo={logo} />
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-card text-foreground shadow-bar">
       {/* Ordinateur */}
@@ -130,30 +121,6 @@ export function Entete() {
           <Univers key={u.labelKey} item={u} mobile />
         ))}
       </nav>
-    </header>
-  )
-}
-
-/**
- * La barre du haut d'un espace de travail (école, entreprise, consultant) :
- * le logo (vers son tableau de bord), la langue, la cloche et le compte (qui
- * porte « Mes espaces »). Pas d'univers ni de
- * recherche : on agit au nom de l'espace, tout le reste se fait dans
- * l'espace personnel (décision du 2026-12-14).
- */
-function EnteteEspace({ logo }: { logo: ReactNode }) {
-  return (
-    <header className="sticky top-0 z-30 border-b border-border bg-card text-foreground shadow-bar">
-      <div className="mx-auto flex h-14 max-w-bar items-center gap-2 pr-2 pl-3.5 lg:h-[68px] lg:gap-4 lg:px-5">
-        {/* Le logo seul : « Mes espaces » est dans le menu du compte, à droite (pas de doublon, demande du 2026-12-15). */}
-        <div className="flex min-w-0 flex-1 items-center">{logo}</div>
-        <div className="flex items-center justify-end gap-1 lg:gap-1.5">
-          <ChoixLangue className="max-lg:hidden" />
-          <ChoixLangue compact className="lg:hidden" />
-          <ClocheNotifications />
-          <MenuCompte />
-        </div>
-      </div>
     </header>
   )
 }

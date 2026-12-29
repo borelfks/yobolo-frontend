@@ -3,8 +3,8 @@ import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Bell, ChevronDown, CircleHelp, LogOut, SlidersVertical, type LucideIcon } from 'lucide-react'
 import { useCollectionWhenReady } from '@/data'
+import { accueilEspace, estEspace } from '@/modules/compte/auth/espaces'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
-import { slugOfType } from '@/modules/ecole/etablissements/schoolTypes'
 import { ConfirmerDeconnexion } from '@/shared/blocs/ConfirmerDeconnexion'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { Lien } from '@/shared/ui/Lien'
@@ -35,8 +35,6 @@ function useResumeCompte() {
   const estEcole = account.role !== 'utilisateur' && !estEntreprise && !estConsultant
   const ville = ecole?.ville ?? entreprise?.ville ?? account.ville
   const role = estEntreprise ? t('compte.roleEntreprise') : estConsultant ? account.titre || t('compte.roleConsultant') : estEcole ? t('compte.roleEcole', { type: t(`schoolType.${ecole?.type ?? 'IPES'}`) }) : t('compte.rolePersonne')
-  // Une auto-école inscrite n'a pas encore de fiche d'auto-école : sa page publique est celle d'un établissement « Autres ».
-  const slug = ecole ? slugOfType(ecole.type) : 'ipes'
   return {
     estEcole,
     estEntreprise,
@@ -45,8 +43,9 @@ function useResumeCompte() {
     court: account.prenom ?? (ecole?.sigle || entreprise?.sigle || account.name.split(' ')[0] || account.name),
     role: ville ? `${role} · ${ville}` : role,
     resume,
-    // Un consultant, une entreprise : leur page publique (leur aperçu, même avant leur vérification).
-    voir: estConsultant ? (account.consultantId ? ROUTES.consultant(account.consultantId) : undefined) : estEntreprise ? (account.entrepriseId ? ROUTES.entrepriseEmploi(account.entrepriseId) : ROUTES.entreprise.profil()) : estEcole ? (ecole ? ROUTES.school(slug === 'auto-ecoles' ? 'autres' : slug, ecole.id) : ROUTES.pro.profile()) : ROUTES.monCompte,
+    // Une personne : « Mon compte » ; une école, une entreprise, un consultant : le tableau de bord de son espace
+    // (« Gérer mon espace », au même endroit que « Gérer mon compte », demande du 2026-12-28).
+    voir: estEspace(account) ? accueilEspace(account) : ROUTES.monCompte,
   }
 }
 
@@ -145,7 +144,7 @@ export function MenuCompte() {
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <b className="text-ui text-foreground">{r.nom}</b>
                   <span className="text-xs text-muted-foreground">{r.role}</span>
-                  <span className="text-xs font-bold text-primary">{r.estEntreprise || r.estEcole || r.estConsultant ? t('compte.voirPagePublique') : t('compte.gererCompte')}</span>
+                  <span className="text-xs font-bold text-primary">{r.estEntreprise || r.estEcole || r.estConsultant ? t('compte.gererEspace') : t('compte.gererCompte')}</span>
                 </span>
               </Lien>
             </DropdownMenuItem>

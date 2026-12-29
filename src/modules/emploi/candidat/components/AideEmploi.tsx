@@ -35,13 +35,15 @@ export function AideEmploi() {
   const { t } = useTranslation('candidat', { keyPrefix: 'liste.aideYibolo' })
   const { account, espaces } = useSession()
   const profil = useProfilPro(account?.id)
-  const entreprise = espaces.some((e) => genreEspace(e) === 'entreprise')
+  const entreprise = account?.role === 'entreprise' || espaces.some((e) => genreEspace(e) === 'entreprise')
+  // Le profil professionnel est celui d'une personne : une école, une entreprise ou un consultant ne le voit pas.
+  const candidat = account?.role === 'utilisateur'
   const [publier, setPublier] = useState(false)
   return (
     <>
     <CarteVerte icone={Sparkles} titre={t('titre')}>
       <p className="text-sm text-foreground-soft">{t('texte')}</p>
-      {EMPLOI_ACTIONS_ACTIVES ? (
+      {!candidat ? null : EMPLOI_ACTIONS_ACTIVES ? (
         <Button asChild className="w-full">
           <Lien to={profil?.statut === 'Validé' ? ROUTES.profilPro() : ROUTES.preparerProfil}>
             <UserRound className="size-[18px]" aria-hidden />

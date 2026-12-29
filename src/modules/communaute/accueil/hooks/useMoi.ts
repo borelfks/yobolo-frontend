@@ -35,14 +35,14 @@ export function useMoi() {
     id: account.id,
     estEcole,
     estConsultant,
-    /** L'espace d'une organisation (école ou entreprise) : le raccourci de la colonne. */
-    espace: estEntreprise ? ROUTES.entreprise.root : estEcole ? ROUTES.pro.root : undefined,
+    /** L'espace d'une école, d'une entreprise ou d'un consultant : le raccourci de la colonne. */
+    espace: estEntreprise ? ROUTES.entreprise.root : estConsultant ? ROUTES.espaceConsultant.root : estEcole ? ROUTES.pro.root : undefined,
     nom: entreprise?.nom ?? account.name,
     // Sans photo ni logo : l'image par défaut (silhouette selon la civilité, école, entreprise).
     photo: account.avatar || ecole?.vignette || ecole?.image || entreprise?.logo || (estEntreprise ? imageParDefaut('entreprise') : estEcole ? imageParDefaut('ecole') : photoDePersonne(undefined, account.civilite)),
     role: ville ? `${role} · ${ville}` : role,
-    // Un consultant n'a pas encore de profil à ouvrir (Consultation, lot suivant).
-    profil: estConsultant ? undefined : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? ROUTES.pro.profile() : ROUTES.profil,
+    // Un consultant : sa page publique (son aperçu).
+    profil: estConsultant ? (account.consultantId ? ROUTES.consultant(account.consultantId) : undefined) : estEntreprise ? ROUTES.entreprise.profil() : estEcole ? ROUTES.pro.profile() : ROUTES.profil,
     nbEnregistrees: enregistrees.length,
     nbFavoris: favorites.length,
     nbNonLues: notifications.filter((n) => !n.lu).length,

@@ -1,5 +1,6 @@
 import { FileText, ShieldCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CarteVerte } from '@/shared/blocs/RubriquesPliables'
 import { Button } from '@/shared/shadcn/button'
 import { Lien } from '@/shared/ui/Lien'
@@ -13,10 +14,12 @@ import { ROUTES } from '@/shared/utils/routes'
  */
 export function ParcoursVerifie() {
   const { t } = useTranslation('candidat', { keyPrefix: 'liste.parcours' })
+  // Le dossier est celui d'une personne : une école, une entreprise ou un consultant lit le texte, sans le bouton.
+  const candidat = useSession().account?.role === 'utilisateur'
   return (
     <CarteVerte icone={ShieldCheck} titre={t('titre')}>
       <p className="text-sm text-foreground-soft">{t('texte')}</p>
-      {EMPLOI_ACTIONS_ACTIVES ? (
+      {!candidat ? null : EMPLOI_ACTIONS_ACTIVES ? (
         <Button asChild className="w-full">
           <Lien to={ROUTES.preparerProfil}>
             <FileText className="size-[18px]" aria-hidden />

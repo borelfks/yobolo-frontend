@@ -90,6 +90,6 @@ Un **type d'école** à part entière (`Centre linguistique`, adresse `/ecoles/c
 - Sur téléphone, le menu s'ouvre en tiroir ; le menu reste visible au défilement sur ordinateur.
 
 ## Compte école et navigation
-- L'espace de l'école est un **espace de travail fermé** (décision du 2026-12-14) : on y arrive sur le tableau de bord ; la barre du haut n'a plus d'univers ; elle n'ouvre que l'aperçu de sa page publique et la Consultation (« Trouver un consultant ») ; ni fil, ni annuaires, ni Emploi (gardé le 2026-12-26). Plus de « Mes favoris ».
-- Menu du compte : « Voir ma page publique », Profil de l'établissement, Statistiques, Consultations, Paramètres, Aide et contact, Se déconnecter. Pas de bouton « Espace pro » en plus.
+- L'école **voit tout ce que voit une personne** (demande du 2026-12-28) : on arrive sur le tableau de bord, mais la barre du haut a les univers (Accueil, École, Consultation, Emploi) ; elle lit le fil, les annuaires, les fiches des autres écoles et les offres (sans postuler) ; elle revient à son espace par « Gérer mon espace » (en-tête du menu du compte). Plus de « Mes favoris ».
+- Menu du compte : l'en-tête « Gérer mon espace » (le tableau de bord), Paramètres, Aide et contact, Se déconnecter ; « Voir ma page publique → » est sous son nom, dans le menu de gauche de l'espace.
 - `/notifications` et la cloche mènent une école à Paramètres › Notifications de son espace.
