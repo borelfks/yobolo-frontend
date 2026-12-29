@@ -29,7 +29,7 @@
 | Besoin | Composant |
 |---|---|
 | Indicateur de chargement | `Spinner` (sm, md, lg), `PageSpinner`, `SpinnerOverlay` (voile sur un bloc) |
-| Squelettes | `SkeletonZone` (annonce le chargement), `SkeletonText`, `SkeletonPageHeader`, `SkeletonStats`, `SkeletonCard`, `SkeletonList`, `SkeletonTable` ; une page en chargement (page, données, gardes d'accès ; jamais de spinner) : `SqueletteContenu` (deux `SquelettePublication`, le squelette d'une publication du fil, un seul code) |
+| Squelettes | `SkeletonZone` (annonce le chargement), `SkeletonText`, `SkeletonPageHeader`, `SkeletonStats`, `SkeletonCard`, `SkeletonList`, `SkeletonTable` ; une page en chargement (page, données, gardes d'accès ; jamais de spinner) : `SqueletteContenu` (à la forme de la page qui arrive, d'après son adresse : fil, liste, fiche, formulaire, Mon compte, espace ; dans le style de `SquelettePublication`, le squelette d'une publication du fil) |
 | Attendre des données et attraper leurs erreurs | `ChargementDonnees` (fallback = squelette) |
 | Liste vide · bloc en erreur | `EmptyState` · `ErrorState` (« Réessayer ») |
 | Page message (404, erreur, hors connexion, accès refusé) | `MessagePage` |
