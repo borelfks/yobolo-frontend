@@ -467,7 +467,6 @@
       "corriger": "Correct my file",
       "reference": "File ref.: {{reference}}",
       "etatAttente": "Being verified",
-      "etatValide": "File verified",
       "etapes": {
         "transmis": "File sent",
         "verification": "Information and documents checked",

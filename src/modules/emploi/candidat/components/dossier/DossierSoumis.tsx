@@ -42,7 +42,12 @@ export function DossierSoumis({ compte, profil }: { compte: Compte; profil: Prof
               <b className="text-base text-success sm:text-lg">{profil.statut === 'Validé' ? t('valide') : t('transmis')}</b>
               {profil.reference && <span className="text-sm text-foreground">{t('reference', { reference: profil.reference })}</span>}
             </span>
-            <Badge variant="green" className="bg-success/15">{profil.statut === 'Validé' ? t('etatValide') : t('etatAttente')}</Badge>
+            {/* Vérifié : la phrase du bandeau suffit ; en attente, l'état en badge. */}
+            {profil.statut !== 'Validé' && (
+              <Badge variant="green" className="bg-success/15">
+                {t('etatAttente')}
+              </Badge>
+            )}
           </div>
         )}
         <EtapesVerification profil={profil} />

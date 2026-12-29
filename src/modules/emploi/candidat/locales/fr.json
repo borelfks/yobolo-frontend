@@ -467,7 +467,6 @@
       "corriger": "Corriger mon dossier",
       "reference": "Réf. dossier : {{reference}}",
       "etatAttente": "En cours de vérification",
-      "etatValide": "Dossier vérifié",
       "etapes": {
         "transmis": "Dossier transmis",
         "verification": "Vérification des informations et justificatifs",
