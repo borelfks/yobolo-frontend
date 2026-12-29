@@ -5,12 +5,13 @@ import { useNavigate } from '@tanstack/react-router'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { Bus, GraduationCap, Globe, Info, MapPin, UserRound } from 'lucide-react'
+import { ArrowRight, Bus, CircleCheck, GraduationCap, Globe, Info, MapPin, UserRound } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useLanguesEmploi, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { RubriqueProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
+import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
 import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
 import { CadrePhoto } from '@/shared/blocs/CadrePhoto'
 import { CaseACocher, Champ, ChampTelephone, Encadre, ListeDeroulante, ListeEtiquettes, ListeMultiple, PiedFormulaire } from '@/shared/blocs/Formulaire'
@@ -63,9 +64,14 @@ function LigneChamp({ id, libelle, requis, facultatif, erreur, children }: { id:
  * lues sur le profil public), la mobilité (zone CEMAC, villes) et les
  * langues ; sur téléphone, des rubriques qui se déplient. Un nouveau numéro
  * est confirmé par un code ; un changement de métier remet un profil validé en vérification.
+ * `creation` : le même formulaire sert d'étape 1 du dossier (« Créer mon profil
+ * candidat », demande du 2026-12-28 : « à la création, les champs se présentent
+ * comme lors de la modification ») : les étapes en haut, « Enregistrer le
+ * brouillon » et « Enregistrer et continuer » (vers les justificatifs) en bas.
  */
-export function ModifierProfil({ compte, profil }: { compte: Compte; profil?: ProfilPro }) {
+export function ModifierProfil({ compte, profil, creation = false }: { compte: Compte; profil?: ProfilPro; creation?: boolean }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.modifier' })
+  const { t: td } = useTranslation('candidat', { keyPrefix: 'dossier' })
   const { t: tc } = useTranslation()
   const navigate = useNavigate()
   const comptes = useComptes()
@@ -135,7 +141,7 @@ export function ModifierProfil({ compte, profil }: { compte: Compte; profil?: Pr
       }),
     [t],
   )
-  const { register, handleSubmit, watch, setValue, setError, formState, reset } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: depart })
+  const { register, handleSubmit, watch, setValue, setError, formState, reset, getValues } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: depart })
   const modifie = aChange(watch(), depart)
   const e = formState.errors
   const choix = { shouldDirty: true, shouldValidate: formState.isSubmitted }
@@ -148,14 +154,15 @@ export function ModifierProfil({ compte, profil }: { compte: Compte; profil?: Pr
 
   /** Enregistre l'identité et le contact (le compte, comme l'étape 1 du dossier), puis le profil professionnel. */
   const sauver = async (v: Valeurs, telephoneVerifie = false) => {
-    const prenom = v.prenom.trim()
-    const nom = v.nom.trim()
+    // Un brouillon peut être incomplet : ce qui manque garde la valeur du compte.
+    const prenom = v.prenom.trim() || compte.prenom || prenomDeduit
+    const nom = v.nom.trim() || compte.nom || reste.join(' ')
     await data.update('comptes', compte.id, {
       prenom,
       nom,
       name: `${prenom} ${nom}`,
       naissance: v.naissance || undefined,
-      identifiant: v.email.trim(),
+      ...(z.email().safeParse(v.email.trim()).success ? { identifiant: v.email.trim() } : {}),
       // Un nouveau numéro n'est enregistré qu'une fois confirmé par son code.
       ...(telephoneVerifie ? { telephone: formaterNumero(v.telephone), telephoneVerifie: true } : {}),
     })
@@ -167,7 +174,7 @@ export function ModifierProfil({ compte, profil }: { compte: Compte; profil?: Pr
       domaines: enTete(v.domaine, profil?.domaines),
       contrats: CONTRATS.filter((c) => v.contrats.includes(c)),
       experience: EXPERIENCES.find((x) => x === v.experience),
-      disponibilite: DISPONIBILITES.find((x) => x === v.disponibilite) ?? 'immediate',
+      disponibilite: DISPONIBILITES.find((x) => x === v.disponibilite) ?? profil?.disponibilite ?? 'immediate',
       competences: v.competences,
       apropos: v.apropos.trim(),
       pays: v.pays,
@@ -180,8 +187,23 @@ export function ModifierProfil({ compte, profil }: { compte: Compte; profil?: Pr
   }
 
   const apres = (revalide: boolean) => {
+    // À la création (étape 1 du dossier) : les justificatifs ; sinon, l'aperçu du profil.
+    if (creation) return void navigate({ href: ROUTES.profilPro('justificatifs'), ignoreBlocker: true })
     toast.success(t('enregistre'), revalide ? { description: t('revalider') } : undefined)
     void navigate({ href: ROUTES.profilPro(), ignoreBlocker: true })
+  }
+
+  /** « Enregistrer le brouillon » (création) : ce qui est saisi, sans rien exiger ; un nouveau numéro attend son code. */
+  const brouillon = async () => {
+    const v = getValues()
+    if (chiffresDuNumero(v.telephone) !== chiffresDuNumero(compte.telephone) && numeroValide(v.telephone)) return setAConfirmer(v)
+    try {
+      await sauver(v)
+      toast.success(td('profil.brouillon'))
+    } catch (err) {
+      console.error(err)
+      toast.error(tc('errors.save'))
+    }
   }
 
   const enregistrer = handleSubmit(
@@ -208,9 +230,18 @@ export function ModifierProfil({ compte, profil }: { compte: Compte; profil?: Pr
 
   return (
     <form noValidate onSubmit={(ev) => void enregistrer(ev)} className="flex flex-col gap-2 lg:gap-4">
-      <CarteCompte>
-        <EnTeteCompte titre={t('titre')} texte={t('texte')} />
-      </CarteCompte>
+      {creation ? (
+        // La création : l'étape 1 du dossier, avec ses trois étapes en haut.
+        <EnTeteDossier etape={0} titre={td('profil.titre')} texte={td('profil.texte')}>
+          <Encadre ton="succes" icone={CircleCheck}>
+            <b>{td('profil.cv')}</b> {td('profil.cvSuite')}
+          </Encadre>
+        </EnTeteDossier>
+      ) : (
+        <CarteCompte>
+          <EnTeteCompte titre={t('titre')} texte={t('texte')} />
+        </CarteCompte>
+      )}
 
       <RubriqueProfil icone={UserRound} titre={t('personnelles')} ouverte forcee={!!(e.prenom || e.nom || e.telephone || e.email)}>
         {/* Comme à l'étape 1 du dossier : la photo du profil professionnel à gauche, les champs à côté. */}
@@ -342,9 +373,22 @@ export function ModifierProfil({ compte, profil }: { compte: Compte; profil?: Pr
         </div>
       </div>
 
-      <Encadre ton="info" icone={Info} className="mx-4 lg:hidden">
-        {t('note')}
-      </Encadre>
+      {!creation && (
+        <Encadre ton="info" icone={Info} className="mx-4 lg:hidden">
+          {t('note')}
+        </Encadre>
+      )}
+      {creation ? (
+        <PiedFormulaire modifie={modifie} className="lg:justify-between">
+          <Button type="button" variant="outline" disabled={!modifie || formState.isSubmitting} onClick={() => void brouillon()}>
+            {td('profil.enregistrerBrouillon')}
+          </Button>
+          <Button type="submit" loading={formState.isSubmitting}>
+            {td('enregistrerContinuer')}
+            <ArrowRight aria-hidden />
+          </Button>
+        </PiedFormulaire>
+      ) : (
       <PiedFormulaire
         modifie={modifie}
         debut={
@@ -368,6 +412,7 @@ export function ModifierProfil({ compte, profil }: { compte: Compte; profil?: Pr
           {t('enregistrer')}
         </Button>
       </PiedFormulaire>
+      )}
       <ConfirmerNumero
         telephone={aConfirmer ? formaterNumero(aConfirmer.telephone) : undefined}
         onFermer={() => setAConfirmer(null)}

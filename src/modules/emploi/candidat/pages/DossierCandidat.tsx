@@ -5,8 +5,6 @@ import { CadreMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { piecesObligatoiresJointes, profilDossierComplet } from '@/modules/emploi/candidat/candidatProfil'
 import { DossierSoumis } from '@/modules/emploi/candidat/components/dossier/DossierSoumis'
-import { JustificatifsDossier } from '@/modules/emploi/candidat/components/dossier/JustificatifsDossier'
-import { ProfilDossier } from '@/modules/emploi/candidat/components/dossier/ProfilDossier'
 import { VerificationDossier } from '@/modules/emploi/candidat/components/dossier/VerificationDossier'
 import { ApercuProfil } from '@/modules/emploi/candidat/components/profil/ApercuProfil'
 import { ConfidentialiteProfil } from '@/modules/emploi/candidat/components/profil/ConfidentialiteProfil'
@@ -83,8 +81,9 @@ function EtapeDuDossier({ etape }: { etape: Etape }) {
   }
   // Avant l'envoi : les étapes du dossier, dans l'ordre.
   if (APRES_ENVOI.includes(etape)) return <Navigate to={etape === 'soumis' ? ROUTES.profilPro('verification') : ROUTES.profilPro()} replace />
-  if (etape === '') return <ProfilDossier compte={account} profil={profil} />
+  // Les étapes 1 et 2 : les mêmes formulaires que « Modifier mon profil » et « Justificatifs et vérification ».
+  if (etape === '') return <ModifierProfil creation compte={account} profil={profil} />
   if (!profil || !profilDossierComplet(profil)) return <Navigate to={ROUTES.profilPro()} replace />
-  if (etape === 'justificatifs') return <JustificatifsDossier compteId={account.id} profil={profil} />
+  if (etape === 'justificatifs') return <JustificatifsProfil creation compte={account} profil={profil} />
   return piecesObligatoiresJointes(profil) ? <VerificationDossier compte={account} profil={profil} /> : <Navigate to={ROUTES.profilPro('justificatifs')} replace />
 }

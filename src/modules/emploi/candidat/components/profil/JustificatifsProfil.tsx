@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
-import { Award, BadgeCheck, BriefcaseBusiness, CircleAlert, CircleCheck, CircleHelp, Clock, Folder, GraduationCap, IdCard, Info, Upload, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Award, BadgeCheck, BriefcaseBusiness, CircleAlert, CircleCheck, CircleHelp, Clock, Folder, GraduationCap, IdCard, Info, Upload, type LucideIcon } from 'lucide-react'
 import { newId } from '@/data'
 import { useProfilsPro } from '@/data/hooks'
 import { ACCEPTE, CATEGORIES_JUSTIFICATIF, enregistrerProfil, estObligatoire, etatPieces, nouvelleReference, profilDossierComplet, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
-import { LignePiece, type Piece } from '@/modules/emploi/candidat/components/dossier/JustificatifsDossier'
+import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
+import { LignePiece, type Piece } from '@/modules/emploi/candidat/components/profil/LignePiece'
 import { BadgePieces, EtapesVerification } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
@@ -33,10 +34,14 @@ const empreinte = (pieces: { id: string; fichierId?: string }[]) => pieces.map((
  * documents dessous (Voir, Remplacer, Supprimer) : plusieurs diplômes, preuves
  * d'expérience ou certifications ; une seule pièce d'identité. « Envoyer les pièces à vérifier »
  * renvoie le dossier à YIBOLO et ouvre « Dossier soumis » ; il reste gris tant
- * que rien n'a changé ou que les pièces obligatoires manquent.
+ * que rien n'a changé ou que les pièces obligatoires manquent. `creation` : la
+ * même page sert d'étape 2 du dossier (« Ajouter mes justificatifs », comme lors
+ * de la modification) : les étapes en haut, « Retour au profil » et « Enregistrer
+ * et continuer » (vers la vérification) en bas.
  */
-export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil?: ProfilPro }) {
+export function JustificatifsProfil({ compte, profil, creation = false }: { compte: Compte; profil?: ProfilPro; creation?: boolean }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.justificatifs' })
+  const { t: td } = useTranslation('candidat', { keyPrefix: 'dossier' })
   const { t: tc } = useTranslation()
   const navigate = useNavigate()
   const profils = useProfilsPro()
@@ -75,6 +80,18 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
     setPieces((p) => p.map((x) => (x.id === id ? { ...x, nom: f.name, taille: f.size, fichier: f, fichierId: undefined } : x)))
   }
 
+  /** À la création (étape 2 du dossier) : les pièces obligatoires, puis la vérification (étape 3). */
+  const continuer = async () => {
+    const vide = CATEGORIES_JUSTIFICATIF.find((c) => estObligatoire(c) && !pieces.some((p) => p.categorie === c))
+    if (vide) {
+      toast.error(t('erreurs.obligatoire', { piece: t(`categories.${vide}.titre`) }))
+      document.getElementById(`piece-${vide}`)?.scrollIntoView({ block: 'center' })
+      return
+    }
+    await enregistrer(false)
+    void navigate({ href: ROUTES.profilPro('verification'), ignoreBlocker: true })
+  }
+
   const enregistrer = async (envoyer: boolean) => {
     setEnCours(envoyer ? 'envoyer' : 'plusTard')
     try {
@@ -89,7 +106,7 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
         void navigate({ href: ROUTES.profilPro('soumis'), ignoreBlocker: true })
       } else {
         setPieces(justificatifs)
-        toast.success(t('enregistrees'))
+        if (!creation) toast.success(t('enregistrees'))
       }
     } catch (err) {
       console.error(err)
@@ -101,6 +118,10 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
 
   return (
     <div className="flex flex-col gap-2 lg:gap-4">
+      {creation ? (
+        // La création : l'étape 2 du dossier, avec ses trois étapes en haut.
+        <EnTeteDossier etape={1} titre={td('justificatifs.titre')} texte={td('justificatifs.texte')} />
+      ) : (
       <CarteCompte className="gap-5">
         <EnTeteCompte titre={t('titre')} texte={t('texte')} />
         {/* Où en est le dossier : le titre et son état en badge, puis les trois temps sur toute la largeur. */}
@@ -128,6 +149,7 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
           </Encadre>
         )}
       </CarteCompte>
+      )}
 
       {etats.map(({ c, etat }) => {
         const Icone = ICONES[c]
@@ -189,6 +211,22 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
       <Encadre ton="info" icone={Info} className="mx-4 lg:mx-0">
         {t('prive')}
       </Encadre>
+      {creation ? (
+        <PiedFormulaire
+          modifie={modifie}
+          debut={
+            <Button type="button" variant="outline" className="w-full lg:w-auto" onClick={() => void navigate({ href: ROUTES.profilPro() })}>
+              <ArrowLeft aria-hidden />
+              {td('justificatifs.retour')}
+            </Button>
+          }
+        >
+          <Button type="button" loading={enCours === 'plusTard'} onClick={() => void continuer()}>
+            {td('enregistrerContinuer')}
+            <ArrowRight aria-hidden />
+          </Button>
+        </PiedFormulaire>
+      ) : (
       <PiedFormulaire
         modifie={modifie}
         debut={
@@ -206,6 +244,7 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
           {t('envoyer')}
         </Button>
       </PiedFormulaire>
+      )}
       <Lien to={ROUTES.help} className="inline-flex items-center justify-center gap-2 pb-2 text-sm font-bold lg:hidden">
         <CircleHelp className="size-5" aria-hidden />
         {t('aide')}

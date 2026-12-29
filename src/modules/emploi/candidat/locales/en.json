@@ -326,100 +326,17 @@
       "texte": "Start with your essential information. You can complete your file afterwards.",
       "cv": "Your information is used to generate your YIBOLO CV.",
       "cvSuite": "You can change it later.",
-      "personnelles": "Personal information",
-      "nom": "Last name",
-      "nomPlaceholder": "Your last name",
-      "prenom": "First name",
-      "prenomPlaceholder": "Your first name",
-      "naissance": "Date of birth",
-      "pays": "Country",
-      "paysPlaceholder": "Select a country",
-      "ville": "City",
-      "villePlaceholder": "Your city",
-      "telephone": "Phone",
-      "telephoneAide": "A new number is confirmed by a code sent by SMS.",
-      "email": "Email",
-      "emailPlaceholder": "your@email.com",
-      "projet": "Career plan",
-      "metier": "Job sought",
-      "metierPlaceholder": "E.g. Network technician, Sales representative…",
-      "filiere": "Field of study",
-      "filierePlaceholder": "Select a field of study",
-      "domaine": "Sector",
-      "domainePlaceholder": "Select a sector",
-      "experience": "Experience level",
-      "experiencePlaceholder": "Select a level",
-      "disponibilite": "Availability",
-      "disponibilitePlaceholder": "Select your availability",
       "enregistrerBrouillon": "Save draft",
-      "brouillon": "Draft saved.",
-      "villeRecherche": "Search for a city",
-      "metierAide": "Type a job and press Enter; you can add several.",
-      "photoAlt": "Professional profile photo of {{nom}}",
-      "types": "Type of opportunity"
-    },
-    "erreurs": {
-      "nom": "Enter your last name.",
-      "prenom": "Enter your first name.",
-      "pays": "Choose your country.",
-      "ville": "Choose your city.",
-      "email": "Enter your email.",
-      "emailInvalide": "Enter a valid email, for example name@example.cm.",
-      "emailPris": "This email is already used by another account.",
-      "metier": "Enter the job you are looking for.",
-      "filiere": "Choose a field of study.",
-      "domaine": "Choose a sector.",
-      "experience": "Choose your experience level.",
-      "disponibilite": "Choose your availability.",
-      "telephone": "The number must have 9 digits, without a leading 0.",
-      "telephonePris": "This number is already used by another account.",
-      "contrats": "Tick at least one type of opportunity."
+      "brouillon": "Draft saved."
     },
     "justificatifs": {
       "titre": "Add my supporting documents",
       "texte": "Add legible documents to support the information in your profile.",
-      "categories": {
-        "diplome": {
-          "titre": "Diplomas and training",
-          "texte": "Add your diplomas, training certificates or any document proving your training."
-        },
-        "certificat": {
-          "titre": "Certificates and attestations",
-          "texte": "Add your skills certificates, training attestations or other relevant attestations."
-        },
-        "experience": {
-          "titre": "Proof of experience",
-          "texte": "Add proof of your work experience (employment certificate, reference, etc.)."
-        },
-        "identite": {
-          "titre": "Identity document",
-          "texte": "Add your national identity card, passport or residence permit."
-        }
-      },
-      "obligatoire": "Required",
-      "optionnel": "Optional",
-      "formats": "Accepted formats: PDF, JPG, PNG",
-      "taille": "Maximum size: 3 MB per file",
-      "glisser": "Drag and drop your file here",
-      "ou": "or",
-      "ajouter": "Add a document",
-      "televerses_one": "Uploaded document ({{count}})",
-      "televerses_other": "Uploaded documents ({{count}})",
       "remplacer": "Replace",
       "supprimer": "Delete",
       "remplacerAria": "Replace {{nom}}",
       "supprimerAria": "Delete {{nom}}",
-      "aucun": "No document added yet.",
-      "coherence": "YIBOLO checks that your documents match the information in your profile.",
-      "coherenceSuite": "Illegible or incomplete documents may be sent back.",
-      "acces": "Your documents can be seen by the teams in charge of verification.",
       "retour": "Back to profile",
-      "erreurs": {
-        "format": "Attach a PDF, JPG or PNG file.",
-        "taille": "The file is over 3 MB: attach a smaller file.",
-        "diplome": "Add at least one diploma or training certificate.",
-        "identite": "Add your identity document."
-      },
       "voir": "View",
       "voirAria": "View {{nom}}",
       "verifie": "Checked"
@@ -727,7 +644,7 @@
       "domainePlaceholder": "Select a sector",
       "experience": "Experience level",
       "disponibilite": "Availability",
-      "types": "Type of opportunity",
+      "types": "Opportunity types",
       "competences": "Skills",
       "competencesPlaceholder": "E.g. Preventive maintenance, Excel…",
       "apropos": "About me",
@@ -755,7 +672,7 @@
         "metiers": "Enter at least one job sought.",
         "filiere": "Choose your field of study.",
         "domaine": "Choose your sector.",
-        "contrats": "Tick at least one type of opportunity.",
+        "contrats": "Tick at least one opportunity type.",
         "experience": "Choose your experience level.",
         "disponibilite": "Choose your availability.",
         "emailRequis": "Enter your email address."
@@ -909,7 +826,7 @@
       "aTraiter_other": "{{count}} documents to handle",
       "verifie": "File checked",
       "aJour": "Documents ready to send",
-      "projet": "First complete your career plan (job, field, sector, type of opportunity, experience, availability, location) to send your documents.",
+      "projet": "First complete your career plan (job, field, sector, opportunity types, experience, availability, location) to send your documents.",
       "projetLien": "Edit my profile",
       "categories": {
         "identite": {
@@ -942,7 +859,8 @@
       "envoyees": "Documents sent to YIBOLO",
       "erreurs": {
         "format": "Attach a PDF, JPG or PNG file.",
-        "taille": "The file is over 3 MB: attach a lighter file."
+        "taille": "The file is over 3 MB: attach a lighter file.",
+        "obligatoire": "Add: {{piece}}."
       },
       "plusTardCourt": "Later",
       "ajouterAutre": "Add another document",

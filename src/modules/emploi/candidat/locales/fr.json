@@ -326,100 +326,17 @@
       "texte": "Commencez par vos informations essentielles. Vous pourrez compléter votre dossier ensuite.",
       "cv": "Vos informations servent à générer votre CV YIBOLO.",
       "cvSuite": "Vous pourrez les modifier.",
-      "personnelles": "Informations personnelles",
-      "nom": "Nom",
-      "nomPlaceholder": "Votre nom",
-      "prenom": "Prénom",
-      "prenomPlaceholder": "Votre prénom",
-      "naissance": "Date de naissance",
-      "pays": "Pays",
-      "paysPlaceholder": "Sélectionnez un pays",
-      "ville": "Ville",
-      "villePlaceholder": "Votre ville",
-      "telephone": "Téléphone",
-      "telephoneAide": "Un nouveau numéro est confirmé par un code envoyé par SMS.",
-      "email": "Email",
-      "emailPlaceholder": "votre@email.com",
-      "projet": "Projet professionnel",
-      "metier": "Métier recherché",
-      "metierPlaceholder": "Ex. : Technicien réseau, Commercial…",
-      "filiere": "Filière",
-      "filierePlaceholder": "Sélectionnez une filière",
-      "domaine": "Domaine",
-      "domainePlaceholder": "Sélectionnez un domaine",
-      "experience": "Niveau d'expérience",
-      "experiencePlaceholder": "Sélectionnez un niveau",
-      "disponibilite": "Disponibilité",
-      "disponibilitePlaceholder": "Sélectionnez votre disponibilité",
       "enregistrerBrouillon": "Enregistrer le brouillon",
-      "brouillon": "Brouillon enregistré.",
-      "villeRecherche": "Rechercher une ville",
-      "metierAide": "Tapez un métier puis Entrée ; vous pouvez en ajouter plusieurs.",
-      "photoAlt": "Photo du profil professionnel de {{nom}}",
-      "types": "Type de projet"
-    },
-    "erreurs": {
-      "nom": "Indiquez votre nom.",
-      "prenom": "Indiquez votre prénom.",
-      "pays": "Choisissez votre pays.",
-      "ville": "Choisissez votre ville.",
-      "email": "Indiquez votre e-mail.",
-      "emailInvalide": "Indiquez un e-mail valide, par exemple nom@exemple.cm.",
-      "emailPris": "Cet e-mail est déjà utilisé par un autre compte.",
-      "metier": "Indiquez le métier recherché.",
-      "filiere": "Choisissez une filière.",
-      "domaine": "Choisissez un domaine.",
-      "experience": "Choisissez votre niveau d'expérience.",
-      "disponibilite": "Choisissez votre disponibilité.",
-      "telephone": "Le numéro doit compter 9 chiffres, sans 0 devant.",
-      "telephonePris": "Ce numéro est déjà utilisé par un autre compte.",
-      "contrats": "Cochez au moins un type de projet."
+      "brouillon": "Brouillon enregistré."
     },
     "justificatifs": {
       "titre": "Ajouter mes justificatifs",
       "texte": "Ajoutez des documents lisibles pour appuyer les informations de votre profil.",
-      "categories": {
-        "diplome": {
-          "titre": "Diplômes et formations",
-          "texte": "Ajoutez vos diplômes, certificats de formation ou tout document attestant de vos formations."
-        },
-        "certificat": {
-          "titre": "Certificats et attestations",
-          "texte": "Ajoutez vos certificats de compétences, attestations de formation ou autres attestations pertinentes."
-        },
-        "experience": {
-          "titre": "Preuves d’expérience",
-          "texte": "Ajoutez des justificatifs de vos expériences professionnelles (attestation de travail, référence, etc.)."
-        },
-        "identite": {
-          "titre": "Pièce d’identité",
-          "texte": "Ajoutez votre carte nationale d’identité, votre passeport ou votre titre de séjour."
-        }
-      },
-      "obligatoire": "Obligatoire",
-      "optionnel": "Optionnel",
-      "formats": "Formats acceptés : PDF, JPG, PNG",
-      "taille": "Taille maximale : 3 Mo par fichier",
-      "glisser": "Glissez-déposez votre fichier ici",
-      "ou": "ou",
-      "ajouter": "Ajouter un document",
-      "televerses_one": "Document téléversé ({{count}})",
-      "televerses_other": "Documents téléversés ({{count}})",
       "remplacer": "Remplacer",
       "supprimer": "Supprimer",
       "remplacerAria": "Remplacer {{nom}}",
       "supprimerAria": "Supprimer {{nom}}",
-      "aucun": "Aucun document ajouté pour le moment.",
-      "coherence": "YIBOLO vérifie la cohérence des pièces avec les informations de votre profil.",
-      "coherenceSuite": "Les documents illisibles ou incomplets pourront être renvoyés.",
-      "acces": "Vos justificatifs sont accessibles aux équipes chargées de la vérification.",
       "retour": "Retour au profil",
-      "erreurs": {
-        "format": "Joignez un fichier PDF, JPG ou PNG.",
-        "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger.",
-        "diplome": "Ajoutez au moins un diplôme ou une attestation de formation.",
-        "identite": "Ajoutez votre pièce d’identité."
-      },
       "voir": "Voir",
       "voirAria": "Voir {{nom}}",
       "verifie": "Vérifié"
@@ -727,7 +644,7 @@
       "domainePlaceholder": "Sélectionnez un domaine",
       "experience": "Niveau d’expérience",
       "disponibilite": "Disponibilité",
-      "types": "Type de projet",
+      "types": "Types d’opportunités",
       "competences": "Compétences",
       "competencesPlaceholder": "Ex. : Maintenance préventive, Excel…",
       "apropos": "Présentation",
@@ -755,7 +672,7 @@
         "metiers": "Indiquez au moins un métier recherché.",
         "filiere": "Choisissez votre filière.",
         "domaine": "Choisissez votre domaine.",
-        "contrats": "Cochez au moins un type de projet.",
+        "contrats": "Cochez au moins un type d’opportunité.",
         "experience": "Choisissez votre niveau d’expérience.",
         "disponibilite": "Choisissez votre disponibilité.",
         "emailRequis": "Indiquez votre adresse e-mail."
@@ -909,7 +826,7 @@
       "aTraiter_other": "{{count}} pièces à traiter",
       "verifie": "Dossier vérifié",
       "aJour": "Pièces prêtes à envoyer",
-      "projet": "Complétez d’abord votre projet professionnel (métier, filière, domaine, type de projet, expérience, disponibilité, localisation) pour envoyer vos pièces.",
+      "projet": "Complétez d’abord votre projet professionnel (métier, filière, domaine, types d’opportunités, expérience, disponibilité, localisation) pour envoyer vos pièces.",
       "projetLien": "Modifier mon profil",
       "categories": {
         "identite": {
@@ -942,7 +859,8 @@
       "envoyees": "Pièces envoyées à YIBOLO",
       "erreurs": {
         "format": "Joignez un fichier PDF, JPG ou PNG.",
-        "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger."
+        "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger.",
+        "obligatoire": "Ajoutez : {{piece}}."
       },
       "plusTardCourt": "Plus tard",
       "ajouterAutre": "Ajouter un autre document",
