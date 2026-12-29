@@ -993,7 +993,10 @@
     "boutonModifier": "Modifier",
     "libelleFormation": "Formation",
     "libelleExperience": "Expérience",
-    "suivi": "Réf. dossier : {{reference}} · Suivre la vérification",
-    "corriger": "Corriger mes justificatifs"
+    "corriger": "Corriger mes justificatifs",
+    "reference": "Réf. dossier : {{reference}}",
+    "suivre": "Suivre la vérification",
+    "completeLibelle": "Profil complété",
+    "pourcentage": "{{pct}} %"
   }
 }

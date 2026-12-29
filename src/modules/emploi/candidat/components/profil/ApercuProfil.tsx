@@ -74,9 +74,12 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
             </Lien>
           }
         />
-        <div className="flex flex-col gap-4 rounded-lg border border-border p-4 sm:flex-row sm:items-center sm:gap-6">
-          <div className="flex min-w-0 flex-1 items-center gap-4">
-            <span className="block size-24 shrink-0 overflow-hidden rounded-lg sm:size-28">{photo ? <img src={photo} alt={t('photoAlt', { nom: compte.name })} className="size-full object-cover" /> : <ImageParDefaut civilite={compte.civilite} />}</span>
+        {/* L'identité à gauche ; à droite, l'état du profil, sa complétude et « Modifier », sur un fond léger. */}
+        <div className="grid gap-5 border-t border-border pt-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center lg:gap-8">
+          <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+            <span className="block size-24 shrink-0 overflow-hidden rounded-xl ring-4 ring-primary-wash sm:size-28">
+              {photo ? <img src={photo} alt={t('photoAlt', { nom: compte.name })} className="size-full object-cover" /> : <ImageParDefaut civilite={compte.civilite} />}
+            </span>
             <div className="flex min-w-0 flex-col gap-1.5">
               <h2 className="text-titre-sm font-extrabold [overflow-wrap:anywhere] text-foreground">{compte.name}</h2>
               {metier && (
@@ -91,19 +94,27 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
                   {lieu}
                 </span>
               )}
+              {/* La référence du dossier, et son suivi (« Dossier soumis à vérification »). */}
+              {profil?.reference && (
+                <span className="text-meta text-muted-foreground">
+                  {t('reference', { reference: profil.reference })} ·{' '}
+                  <Lien to={ROUTES.profilPro('soumis')} className="font-bold">
+                    {t('suivre')}
+                  </Lien>
+                </span>
+              )}
             </div>
           </div>
-          <div className="flex flex-col gap-2.5 sm:w-72">
-            <StatutProfil statut={statut} grand />
-            {/* La référence du dossier mène à son suivi (« Dossier soumis à vérification »). */}
-            {profil?.reference && (
-              <Lien to={ROUTES.profilPro('soumis')} className="text-sm font-bold">
-                {t('suivi', { reference: profil.reference })}
-              </Lien>
-            )}
-            <span className="text-sm font-bold text-foreground">{t('complete', { pct: complet })}</span>
-            <Progress value={complet} aria-label={t('complete', { pct: complet })} className="h-2.5" />
-            <Button asChild className="mt-1">
+          <div className="flex flex-col gap-3 rounded-lg bg-muted p-4">
+            <StatutProfil statut={statut} />
+            <div className="flex flex-col gap-1.5">
+              <span className="flex items-baseline justify-between gap-2 text-sm">
+                <span className="font-semibold text-foreground-soft">{t('completeLibelle')}</span>
+                <b className="text-foreground">{t('pourcentage', { pct: complet })}</b>
+              </span>
+              <Progress value={complet} aria-label={t('complete', { pct: complet })} className="h-2" />
+            </div>
+            <Button asChild>
               <Lien to={ROUTES.profilPro('modifier')}>
                 <Pencil aria-hidden />
                 {t('boutonModifier')}
@@ -122,7 +133,7 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
         )}
       </CarteCompte>
 
-      <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-4">
+      <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-4">
         <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
           <RubriqueProfil icone={UserRound} titre={t('personnelles')}>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -174,7 +185,7 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
           </RubriqueProfil>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-2 lg:gap-4">
+        <div className="flex min-w-0 flex-col gap-2 lg:sticky lg:top-24 lg:gap-4">
           <Carte className="gap-0 p-0">
             <div className={`flex items-center gap-2.5 rounded-t-lg px-5 py-4 ${statut === 'Validé' ? 'bg-success-soft' : 'bg-muted'}`}>
               <IdCard className={`size-6 ${statut === 'Validé' ? 'text-success' : 'text-primary'}`} aria-hidden />
@@ -198,20 +209,19 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
               {t('dossier.gerer')}
             </Lien>
           </Carte>
-          <Carte className="gap-2">
-            <div className="flex items-start gap-3">
-              <Eye className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <b id="profil-visible" className="text-sm text-foreground">
-                  {t('visibiliteCarte.titre')}
-                </b>
-                <span className="text-sm text-foreground-soft">{visible ? t('visibiliteCarte.texte') : t('visibiliteCarte.texteMasque')}</span>
-              </div>
+          {/* La visibilité : le titre sur une ligne, la phrase, puis le lien et la bascule sur la même ligne. */}
+          <Carte className="gap-2.5">
+            <b id="profil-visible" className="flex items-center gap-2 text-base text-foreground">
+              <Eye className="size-5 shrink-0 text-primary" aria-hidden />
+              {t('visibiliteCarte.titre')}
+            </b>
+            <span className="text-sm text-foreground-soft">{visible ? t('visibiliteCarte.texte') : t('visibiliteCarte.texteMasque')}</span>
+            <span className="flex items-center justify-between gap-3 border-t border-border pt-3">
+              <Lien to={ROUTES.profilPro('confidentialite')} className="text-sm font-bold">
+                {t('visibiliteCarte.gerer')}
+              </Lien>
               <Switch checked={visible} onCheckedChange={(v) => void changerVisibilite(v)} aria-labelledby="profil-visible" />
-            </div>
-            <Lien to={ROUTES.profilPro('confidentialite')} className="self-start pl-8 text-sm font-bold">
-              {t('visibiliteCarte.gerer')}
-            </Lien>
+            </span>
           </Carte>
         </div>
       </div>
@@ -242,7 +252,7 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
 function LigneParcours({ libelle, icone: Icone, ajouter, onAjouter, children }: { libelle: string; icone: typeof Briefcase; ajouter: string; onAjouter: () => void; children?: React.ReactNode[] }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro' })
   return (
-    <div className="flex flex-col gap-2 border-t border-border pt-3 sm:flex-row sm:gap-4">
+    <div className="flex flex-col gap-2 border-t border-border pt-3 first:border-t-0 first:pt-0 sm:flex-row sm:gap-4">
       <span className="flex w-36 shrink-0 items-center gap-2 self-start text-sm font-bold text-foreground">
         <Icone className="size-5 text-primary" aria-hidden />
         {libelle}

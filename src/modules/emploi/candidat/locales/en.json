@@ -993,7 +993,10 @@
     "boutonModifier": "Edit",
     "libelleFormation": "Education",
     "libelleExperience": "Experience",
-    "suivi": "File ref.: {{reference}} · Follow the check",
-    "corriger": "Correct my documents"
+    "corriger": "Correct my documents",
+    "reference": "File ref.: {{reference}}",
+    "suivre": "Follow the check",
+    "completeLibelle": "Profile completed",
+    "pourcentage": "{{pct}}%"
   }
 }
