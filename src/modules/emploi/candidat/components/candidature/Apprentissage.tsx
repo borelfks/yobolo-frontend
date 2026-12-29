@@ -545,7 +545,7 @@ export function ModalitesApprentissage({ offre: o, candidature }: { offre: Offre
         <CircleCheck className="size-5 shrink-0 fill-success text-white" aria-hidden />
         {t('aucunPaiement')}
       </p>
-      <div className="flex flex-col gap-2 px-4 sm:flex-row sm:gap-3 sm:px-0 print:hidden">
+      <div className="flex flex-col gap-2 px-4 sm:flex-row sm:justify-end sm:gap-3 sm:px-0 print:hidden">
         {candidature ? (
           <Button asChild size="lg">
             <Lien to={ROUTES.candidature(candidature.id)}>
