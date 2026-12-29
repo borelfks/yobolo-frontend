@@ -104,6 +104,7 @@
   --shadow-drawer: 4px 0 24px rgb(11 27 63 / 0.25); /* menu latéral sur téléphone */
   --shadow-panel: 0 4px 16px rgb(11 27 63 / 0.1); /* carte des écrans d'inscription et de mot de passe */
   --shadow-search: 0 2px 8px rgb(11 27 63 / 0.15); /* champ de recherche posé sur un bandeau */
+  --shadow-bulle: 0 1px 0.5px rgb(11 20 26 / 0.13); /* bulle d'une conversation */
 
   /* --- Texte (13 et 15 px sont très employés dans le canevas) --------------- */
   --text-meta: 0.8125rem;

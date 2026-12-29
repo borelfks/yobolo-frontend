@@ -1011,7 +1011,8 @@
     "vousPresentez": "You are presenting your screen",
     "aujourdhui": "Today",
     "hier": "Yesterday",
-    "envoye": "Sent"
+    "envoye": "Sent",
+    "ouvrir": "Open {{nom}}"
   },
   "creneau": {
     "aucun": "No free slot in the next 3 weeks.",

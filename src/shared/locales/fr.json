@@ -1011,7 +1011,8 @@
     "vousPresentez": "Vous présentez votre écran",
     "aujourdhui": "Aujourd’hui",
     "hier": "Hier",
-    "envoye": "Envoyé"
+    "envoye": "Envoyé",
+    "ouvrir": "Ouvrir {{nom}}"
   },
   "creneau": {
     "aucun": "Aucun créneau libre dans les 3 prochaines semaines.",

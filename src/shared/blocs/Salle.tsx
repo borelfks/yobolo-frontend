@@ -18,7 +18,8 @@ import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
 import { isToday, isYesterday } from 'date-fns'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
-import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { joindreFichier, tailleFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
+import { ApercuFichier } from '@/shared/blocs/ApercuFichier'
 
 /*
  * Une salle en ligne, simulée en attendant LiveKit, sur le modèle des
@@ -152,8 +153,73 @@ function useJourMessage() {
 }
 
 /**
- * La conversation à la façon de WhatsApp : l'en-tête, les bulles (les siennes à
- * droite en vert clair, celles de l'autre à gauche en blanc, l'heure dans la
+ * Une bulle de la conversation, comme WhatsApp : sans bordure, une ombre légère,
+ * la pointe en haut (premier message d'une suite) ; l'heure en bas à droite, sur
+ * la ligne du texte quand il est court. Un document : un bloc gris (l'icône de son
+ * type, son nom, « PDF · 340 Ko ») ; une photo : son aperçu. Un appui les ouvre dans l'application.
+ */
+function BulleMessage({ message: m, mien, pointe }: { message: MessageConversation; mien: boolean; pointe: boolean }) {
+  const { t } = useTranslation('common', { keyPrefix: 'salle' })
+  const fichier = useCollection('fichiers').find((f) => f.id === m.piece?.fichierId)
+  const [vu, setVu] = useState(false)
+  const nom = m.piece?.nom ?? ''
+  const extension = nom.includes('.') ? nom.split('.').pop()!.toUpperCase() : ''
+  const image = !!fichier && (fichier.type.startsWith('image/') || /^(JPE?G|PNG|WEBP)$/.test(extension))
+  const heure = (
+    <span className={cn('flex items-center gap-0.5 text-legende whitespace-nowrap', image ? 'rounded-full bg-noir/40 px-1.5 py-0.5 text-primary-foreground' : 'text-muted-foreground')}>
+      {formaterDate(m.le, 'heure')}
+      {mien && <CheckCheck className={cn('size-4', image ? 'text-primary-foreground' : 'text-primary')} aria-label={t('envoye')} />}
+    </span>
+  )
+  return (
+    <div
+      className={cn(
+        'relative rounded-lg px-2 py-1.5 text-sm leading-snug text-foreground shadow-bulle',
+        mien ? 'bg-primary-line' : 'bg-card',
+        pointe && (mien ? 'rounded-tr-none' : 'rounded-tl-none'),
+        // La pointe : un petit triangle de la couleur de la bulle, collé au coin du haut.
+        pointe && "before:absolute before:top-0 before:size-2 before:content-['']",
+        pointe && (mien ? 'before:-right-2 before:bg-primary-line before:[clip-path:polygon(0_0,100%_0,0_100%)]' : 'before:-left-2 before:bg-card before:[clip-path:polygon(0_0,100%_0,100%_100%)]'),
+      )}
+    >
+      {m.piece ? (
+        image ? (
+          <button type="button" onClick={() => setVu(true)} aria-label={t('ouvrir', { nom })} className="relative -mx-1 -my-0.5 block cursor-pointer overflow-hidden rounded-md">
+            <img src={fichier.dataUrl} alt={nom} className="block max-h-72 w-64 max-w-full object-cover" />
+            <span className="absolute right-1.5 bottom-1.5">{heure}</span>
+          </button>
+        ) : (
+          <div className="flex flex-col gap-1">
+            <button type="button" onClick={() => setVu(true)} disabled={!fichier} aria-label={t('ouvrir', { nom })} className={cn('flex w-64 max-w-full cursor-pointer items-center gap-3 rounded-md p-2.5 text-left', mien ? 'bg-primary-soft' : 'bg-muted')}>
+              <span className={cn('grid h-10 w-8 shrink-0 place-items-center rounded-sm text-micro font-extrabold text-primary-foreground', extension === 'PDF' ? 'bg-destructive' : /^(DOCX?)$/.test(extension) ? 'bg-primary' : /^(XLSX?)$/.test(extension) ? 'bg-success' : 'bg-muted-foreground')}>
+                {extension.slice(0, 4) || <FileText className="size-4" aria-hidden />}
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="line-clamp-2 text-sm font-medium [overflow-wrap:anywhere] text-foreground">{nom}</span>
+                <span className="text-xs text-muted-foreground">{[extension, fichier && tailleFichier(fichier.taille)].filter(Boolean).join(' · ')}</span>
+              </span>
+            </button>
+            <span className="self-end">{heure}</span>
+          </div>
+        )
+      ) : (
+        <>
+          <span className="whitespace-pre-line [overflow-wrap:anywhere]">
+            {m.texte}
+            {/* La place de l'heure sur la dernière ligne, pour qu'elle ne chevauche pas le texte. */}
+            <span className={cn('inline-block', mien ? 'w-16' : 'w-11')} aria-hidden />
+          </span>
+          <span className="absolute right-2 bottom-1">{heure}</span>
+        </>
+      )}
+      {fichier && <ApercuFichier fichier={vu ? { nom, type: fichier.type, dataUrl: fichier.dataUrl } : null} onFermer={() => setVu(false)} />}
+    </div>
+  )
+}
+
+/**
+ * La conversation à la façon de WhatsApp, aux couleurs de YIBOLO : l'en-tête, les bulles (les siennes à
+ * droite en bleu pâle, celles de l'autre à gauche en blanc, l'heure dans la
  * bulle), les jours séparés, les documents dans les bulles ; en bas, le
  * trombone, le champ arrondi et le bouton rond d'envoi (Entrée envoie, Maj+Entrée va à la ligne).
  */
@@ -168,30 +234,21 @@ function Messagerie({ messages, moi, ouvert, entete, texte, setTexte, envoi, env
   return (
     <div className="flex h-[min(70dvh,640px)] min-h-[420px] flex-col overflow-hidden border-y border-border bg-background lg:rounded-lg lg:border">
       {entete && <div className="flex items-center gap-3 border-b border-border bg-card px-4 py-3">{entete}</div>}
-      <ol ref={fil} aria-label={t('conversation')} className="flex flex-1 flex-col gap-1.5 overflow-y-auto px-3 py-4 sm:px-5">
-        {messages.length === 0 && <li className="m-auto rounded-lg bg-card px-4 py-2 text-center text-sm text-muted-foreground shadow-floating">{t('aucunMessage')}</li>}
+      <ol ref={fil} aria-label={t('conversation')} className="flex flex-1 flex-col overflow-y-auto bg-background px-3 py-3 sm:px-[6%]">
+        {messages.length === 0 && <li className="m-auto rounded-lg bg-card px-4 py-2 text-center text-sm text-muted-foreground shadow-bulle">{t('aucunMessage')}</li>}
         {messages.map((m, i) => {
           const mien = m.auteurCompteId === moi.id
-          const nouveauJour = i === 0 || jour(messages[i - 1].le) !== jour(m.le)
+          const avant = messages[i - 1]
+          const nouveauJour = !avant || jour(avant.le) !== jour(m.le)
+          // Comme WhatsApp : la pointe sur le premier message d'une suite du même auteur, moins d'écart ensuite.
+          const debutSuite = nouveauJour || avant.auteurCompteId !== m.auteurCompteId
           return (
             <Fragment key={m.id}>
               {nouveauJour && (
-                <li className="my-2 self-center rounded-md bg-card px-3 py-1 text-xs font-semibold text-foreground-soft shadow-floating">
-                  {jour(m.le)}
-                </li>
+                <li className="my-2 self-center rounded-md bg-card px-3 py-1 text-xs font-medium text-foreground-soft uppercase shadow-bulle">{jour(m.le)}</li>
               )}
-              <li className={cn('flex max-w-[85%] flex-col gap-1 rounded-lg border px-3 py-1.5 text-sm text-foreground sm:max-w-[70%]', mien ? 'self-end rounded-tr-sm border-success-line bg-success-wash' : 'self-start rounded-tl-sm border-border bg-card')}>
-                {m.piece ? (
-                  <div className="-mx-1 min-w-56">
-                    <RangeePiece titre={m.piece.nom} fichierId={m.piece.fichierId} />
-                  </div>
-                ) : (
-                  <span className="whitespace-pre-line [overflow-wrap:anywhere]">{m.texte}</span>
-                )}
-                <span className="flex items-center justify-end gap-1 self-end text-legende text-muted-foreground">
-                  {formaterDate(m.le, 'heure')}
-                  {mien && <CheckCheck className="size-3.5 text-success" aria-label={t('envoye')} />}
-                </span>
+              <li className={cn('flex max-w-[85%] sm:max-w-[65%]', mien ? 'self-end' : 'self-start', debutSuite ? 'mt-2' : 'mt-0.5')}>
+                <BulleMessage message={m} mien={mien} pointe={debutSuite} />
               </li>
             </Fragment>
           )
