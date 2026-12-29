@@ -304,13 +304,8 @@
   },
   "tableau": {
     "bonjour": "Bonjour, {{prenom}}",
-    "texte": "Ce qui vous attend sur YIBOLO, en un coup d’œil.",
-    "chiffres": {
-      "rendezVous": "Rendez-vous à venir",
-      "formations": "Formations à venir",
-      "candidatures": "Candidatures en cours",
-      "favoris": "Favoris"
-    },
+    "texte": "Voici l’essentiel de votre parcours professionnel.",
+    "chiffres": {},
     "aFaire": {
       "voir": "Voir",
       "entretien": "Confirmez votre entretien",
@@ -341,57 +336,73 @@
       "formation": "Formation avec {{consultant}}",
       "entretien": "Entretien · {{entreprise}}"
     },
-    "rapides": {
-      "formation": "Trouver une formation",
-      "consultant": "Trouver un consultant",
-      "emploi": "Voir les offres d’emploi",
-      "ecoles": "Trouver une école",
-      "profil": "Mon profil professionnel",
-      "consultations": "Mes consultations"
-    },
+    "rapides": {},
     "graphiques": {
       "candidatures": "Candidatures",
-      "consultations": "Consultations",
-      "formations": "Formations",
-      "activite": {
-        "titre": "Mon activité sur 6 mois",
-        "texte_one": "{{count}} candidature, consultation ou formation",
-        "texte_other": "{{count}} candidatures, consultations et formations"
-      },
-      "depenses": {
-        "titre": "Mes dépenses sur 6 mois",
-        "texte": "{{total}} payés en consultations, missions et formations",
-        "serie": "Payé"
-      },
+      "activite": {},
+      "depenses": {},
       "etats": {
         "titre": "Mes candidatures",
         "texte_one": "{{count}} candidature, par état",
         "texte_other": "{{count}} candidatures, par état",
         "vide": "Aucune candidature pour le moment.",
-        "nouvelle": "Envoyées",
-        "acceptee": "Acceptées",
-        "entretien": "Entretiens",
-        "attente": "En attente",
-        "recrutee": "Recrutées",
-        "refusee": "Refusées"
+        "entretien": "Entretien",
+        "etude": "À l’étude",
+        "reponse": "Réponse reçue"
       },
       "profil": {
-        "titre": "Mon profil professionnel",
-        "texte": "{{faites}} étapes sur {{total}}",
-        "serie": "Complété",
-        "aria": "Profil professionnel complété à {{pourcent}} %",
-        "fait": "Fait",
-        "aFaire": "À faire",
-        "etapes": {
-          "poste": "Poste recherché",
-          "domaines": "Domaines",
-          "parcours": "Diplômes ou expériences",
-          "competences": "Compétences",
-          "langues": "Langues",
-          "cv": "CV",
-          "valide": "Validé par YIBOLO"
-        }
+        "etapes": {}
+      },
+      "competences": {
+        "titre": "Compétences validées — 6 derniers mois",
+        "texte": "Celles de votre profil professionnel validé par YIBOLO",
+        "serie": "Compétences validées"
+      },
+      "formationsEtat": {
+        "titre": "État des formations",
+        "unite": "formations",
+        "enCours": "En cours",
+        "terminees": "Terminées",
+        "aCommencer": "À commencer"
       }
-    }
+    },
+    "tuiles": {
+      "candidatures": "Candidatures actives",
+      "competences": "Compétences validées",
+      "formations": "Formations en cours",
+      "session": "Prochaine session",
+      "aucune": "Aucune",
+      "heure": "à {{heure}}"
+    },
+    "dossier": {
+      "valide": {
+        "titre": "Dossier vérifié et validé",
+        "texte": "Votre profil peut être présenté aux entreprises (ce n’est pas une garantie d’embauche).",
+        "lien": "Voir mon profil"
+      },
+      "attente": {
+        "titre": "Dossier en cours de vérification",
+        "texte": "YIBOLO vérifie votre dossier ; vous serez prévenu(e) du résultat.",
+        "lien": "Suivre la vérification"
+      },
+      "refuse": {
+        "titre": "Dossier non validé",
+        "texte": "Corrigez votre dossier pour qu’il soit de nouveau vérifié.",
+        "motif": "Motif : {{motif}}",
+        "lien": "Corriger mon dossier"
+      },
+      "aPreparer": {
+        "titre": "Préparez votre profil candidat",
+        "texte": "Une fois vérifié par YIBOLO, il pourra être présenté aux entreprises.",
+        "lien": "Préparer mon profil"
+      }
+    },
+    "conseil": {
+      "titre": "Conseil carrière YIBOLO",
+      "texte": "Des recommandations de formations et d’offres basées sur votre profil et les exigences des offres (ce n’est pas une garantie d’embauche).",
+      "formations": "Voir les formations recommandées",
+      "offres": "Repérer des offres adaptées"
+    },
+    "parcourir": "Parcourir les offres"
   }
 }

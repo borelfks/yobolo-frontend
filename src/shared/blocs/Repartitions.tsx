@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Bar, BarChart, Cell, LabelList, Pie, PieChart, XAxis, YAxis } from 'recharts'
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/shared/shadcn/chart'
+import { cn } from '@/shared/utils/cn'
 import { num, pct } from '@/shared/utils/format'
 
 /*
@@ -33,9 +34,10 @@ function parts(lignes: LigneRepartition[], autres: string) {
  * Un anneau et sa légende (nom, valeur, part) : le total au centre. `unite` :
  * ce que compte le total (« visites », « comptes », « FCFA ») ; `texte` : la
  * valeur affichée d'une part (un montant, par exemple) ; `centre` : le total
- * écrit au centre (court, pour un montant).
+ * écrit au centre (court, pour un montant). `colonne` : la légende toujours
+ * sous l'anneau (une carte étroite).
  */
-export function AnneauRepartition({ nom, lignes, unite, texte, centre }: { nom: string; lignes: LigneRepartition[]; unite?: string; texte?: (valeur: number) => string; centre?: (total: number) => string }) {
+export function AnneauRepartition({ nom, lignes, unite, texte, centre, colonne = false }: { nom: string; lignes: LigneRepartition[]; unite?: string; texte?: (valeur: number) => string; centre?: (total: number) => string; colonne?: boolean }) {
   const { t } = useTranslation()
   const donnees = parts(lignes, t('graphique.autres'))
   const total = donnees.reduce((n, l) => n + l.valeur, 0)
@@ -43,7 +45,7 @@ export function AnneauRepartition({ nom, lignes, unite, texte, centre }: { nom: 
   if (total === 0) return <p className="py-2 text-sm text-muted-foreground">{t('graphique.vide')}</p>
   const config = Object.fromEntries(donnees.map((l, i) => [`p${i}`, { label: l.nom, color: COULEURS[i % COULEURS.length] }])) satisfies ChartConfig
   return (
-    <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
+    <div className={cn('flex flex-col items-center gap-4', !colonne && 'sm:flex-row sm:items-center')}>
       <div className="relative size-40 shrink-0">
         <ChartContainer config={config} className="aspect-square size-40" aria-label={t('graphique.resume', { nom, total: valeur(total) })}>
           <PieChart>
