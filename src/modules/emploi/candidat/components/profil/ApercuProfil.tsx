@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Award, Briefcase, BriefcaseBusiness, Check, Eye, FileText, GraduationCap, IdCard, Languages, Mail, MapPin, Pencil, Phone, Plus, UserRound } from 'lucide-react'
+import { Award, Briefcase, BriefcaseBusiness, Check, Eye, FileText, GraduationCap, IdCard, Languages, Mail, MapPin, Pencil, Phone, Plus, SlidersHorizontal, UserRound } from 'lucide-react'
 import { useVillesDuDecoupage } from '@/data/hooks'
 import { CATEGORIES_JUSTIFICATIF, completionProfil, enregistrerProfil, etatPieces, piecesDe } from '@/modules/emploi/candidat/candidatProfil'
 import { BadgePieces, InfoProfil, RubriqueProfil, StatutProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
@@ -218,7 +218,7 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
               {t('dossier.gerer')}
             </Lien>
           </Carte>
-          {/* La visibilité : le titre sur une ligne, la phrase, puis le lien et la bascule sur la même ligne. */}
+          {/* La visibilité : le titre, la phrase, la bascule et son état, puis « Gérer la visibilité ». */}
           <Carte className="gap-2.5">
             <b id="profil-visible" className="flex items-center gap-2 text-base text-foreground">
               <Eye className="size-5 shrink-0 text-primary" aria-hidden />
@@ -226,11 +226,15 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
             </b>
             <span className="text-sm text-foreground-soft">{visible ? t('visibiliteCarte.texte') : t('visibiliteCarte.texteMasque')}</span>
             <span className="flex items-center justify-between gap-3 border-t border-border pt-3">
-              <Lien to={ROUTES.profilPro('confidentialite')} className="text-sm font-bold">
-                {t('visibiliteCarte.gerer')}
-              </Lien>
+              <span className={`text-sm font-bold ${visible ? 'text-success' : 'text-muted-foreground'}`}>{visible ? t('visibiliteCarte.visible') : t('visibiliteCarte.masqueCourt')}</span>
               <Switch checked={visible} onCheckedChange={(v) => void changerVisibilite(v)} aria-labelledby="profil-visible" />
             </span>
+            <Button asChild variant="outline" className="w-full">
+              <Lien to={ROUTES.profilPro('confidentialite')}>
+                <SlidersHorizontal aria-hidden />
+                {t('visibiliteCarte.gerer')}
+              </Lien>
+            </Button>
           </Carte>
         </div>
       </div>

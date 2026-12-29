@@ -884,9 +884,11 @@
       "titre": "Profil visible par les entreprises",
       "texte": "Visible après validation pour les offres correspondant à votre profil.",
       "texteMasque": "Votre profil est masqué : les entreprises ne le voient pas.",
-      "gerer": "Confidentialité et visibilité",
+      "gerer": "Gérer la visibilité",
       "affiche": "Votre profil est de nouveau visible par les entreprises.",
-      "masque": "Votre profil est masqué aux entreprises."
+      "masque": "Votre profil est masqué aux entreprises.",
+      "visible": "Visible",
+      "masqueCourt": "Masqué"
     },
     "visibilite": {
       "titre": "Visibilité du profil",
@@ -949,11 +951,9 @@
     "public": {
       "titre": "Profil professionnel public",
       "texte": "Voici ce que les entreprises peuvent consulter.",
-      "apercu": "Aperçu entreprise",
       "visible": "Visible aux entreprises",
-      "visibleApres": "Visible aux entreprises après validation du dossier",
+      "visibleApres": "Visible aux entreprises après validation",
       "cache": "Masqué aux entreprises",
-      "masque": "Masqué aux entreprises",
       "formation": "Formation",
       "experience": "Expérience professionnelle",
       "competences": "Compétences clés",
@@ -964,7 +964,10 @@
       "coordonnees": "Vos coordonnées restent privées jusqu’à une étape de recrutement qui les nécessite.",
       "modifier": "Modifier mon profil",
       "gerer": "Gérer la visibilité",
-      "verifiees": "Les informations marquées comme vérifiées apparaîtront après validation par YIBOLO."
+      "verifiees": "Les informations marquées comme vérifiées apparaîtront après validation par YIBOLO.",
+      "visibleTexte": "Les entreprises de YIBOLO peuvent consulter ce profil et vous proposer des offres. Vos coordonnées restent privées.",
+      "visibleApresTexte": "Votre dossier est en cours de vérification : les entreprises verront ce profil dès qu’il sera validé par YIBOLO.",
+      "cacheTexte": "Les entreprises ne voient pas votre profil. Vous pouvez le rendre visible à tout moment."
     },
     "confidentialite": {
       "titre": "Confidentialité et visibilité",

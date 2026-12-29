@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { BarChart3, BriefcaseBusiness, CircleCheck, Eye, EyeOff, Globe, GraduationCap, Info, MapPin, Pencil, Settings2 } from 'lucide-react'
+import { BarChart3, BriefcaseBusiness, CircleCheck, Clock, Eye, EyeOff, Globe, GraduationCap, Info, MapPin, Pencil, Settings2 } from 'lucide-react'
 import { nomCourt } from '@/modules/emploi/candidat/candidatCandidature'
 import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
 import { ChoixVisibilite, RubriqueProfil, StatutProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
@@ -11,7 +11,6 @@ import { Encadre } from '@/shared/blocs/Formulaire'
 import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
-import { Switch } from '@/shared/shadcn/switch'
 import { Lien } from '@/shared/ui/Lien'
 import type { Compte, ProfilPro, VisibiliteProfilPro } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
@@ -24,19 +23,18 @@ const mois = (m: string) => new Date(`${m}-01T00:00:00`)
 /**
  * « Profil professionnel public » (document du client, écran 2.3,
  * 2026-12-28) : le profil tel que les entreprises le consultent, sans les
- * coordonnées privées. « Aperçu entreprise » allumé : seulement ce que la
- * personne leur montre (Confidentialité et visibilité) ; éteint : tout, les
- * rubriques cachées marquées « Masqué aux entreprises ». À droite, la
+ * coordonnées privées, et seulement ce que la personne leur montre
+ * (Confidentialité et visibilité) ; en haut, un bandeau dit s'il est visible. À droite, la
  * visibilité du profil (changée tout de suite), « Modifier mon profil » et « Gérer la visibilité ».
  */
 export function ProfilPublic({ compte, profil }: { compte: Compte; profil?: ProfilPro }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.public' })
   const { t: tm } = useTranslation('candidat', { keyPrefix: 'profilPro' })
   const { t: tc } = useTranslation()
-  const [apercu, setApercu] = useState(true)
   const visible = profil?.visibilite.profil ?? true
   const montre = (cle: keyof VisibiliteProfilPro) => !profil || montreAuxEntreprises(profil, cle)
-  const voit = (cle: keyof VisibiliteProfilPro) => !apercu || montre(cle)
+  // La page montre exactement ce que voient les entreprises.
+  const voit = montre
   const photo = profil?.photo || compte.avatar
   const pays = profil?.pays
   const lieu = [profil?.ville, pays].filter(Boolean).join(', ')
@@ -52,32 +50,25 @@ export function ProfilPublic({ compte, profil }: { compte: Compte; profil?: Prof
     }
   }
 
-  /** Le titre d'une rubrique, marqué « Masqué aux entreprises » quand elle leur est cachée (hors aperçu). */
-  const titre = (texte: string, cle: keyof VisibiliteProfilPro) => (
-    <span className="flex flex-wrap items-center gap-2">
-      {texte}
-      {!montre(cle) && (
-        <Badge variant="gray">
-          <EyeOff aria-hidden />
-          {t('masque')}
-        </Badge>
-      )}
-    </span>
-  )
+  /** L'état du profil pour les entreprises : visible (validé), visible après validation, ou masqué. */
+  const etat = !visible
+    ? { fond: 'bg-secondary', couleur: 'text-foreground-soft', icone: EyeOff, titre: t('cache'), texte: t('cacheTexte') }
+    : statut === 'Validé'
+      ? { fond: 'bg-success-soft', couleur: 'text-success', icone: CircleCheck, titre: t('visible'), texte: t('visibleTexte') }
+      : { fond: 'bg-warning-soft', couleur: 'text-warning-strong', icone: Clock, titre: t('visibleApres'), texte: t('visibleApresTexte') }
 
   return (
     <div className="flex flex-col gap-2 lg:gap-4">
       <CarteCompte className="gap-4">
         <EnTeteCompte titre={t('titre')} texte={t('texte')} />
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <label className="flex items-center gap-3 rounded-lg border border-border px-4 py-2.5 text-sm font-bold text-foreground">
-            <Eye className="size-5 text-primary" aria-hidden />
-            {t('apercu')}
-            <Switch checked={apercu} onCheckedChange={setApercu} />
-          </label>
-          <span className={`flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold ${visible ? 'bg-success-soft text-success' : 'bg-secondary text-foreground-soft'}`}>
-            {visible ? <CircleCheck className="size-5 shrink-0" aria-hidden /> : <EyeOff className="size-5 shrink-0" aria-hidden />}
-            {visible ? (statut === 'Validé' ? t('visible') : t('visibleApres')) : t('cache')}
+        {/* Ce que voient les entreprises en ce moment : un bandeau avec son icône, son titre et ce que ça veut dire. */}
+        <div className={`flex items-start gap-3 rounded-lg px-4 py-3.5 ${etat.fond}`}>
+          <span className={`grid size-10 shrink-0 place-items-center rounded-full bg-card ${etat.couleur}`}>
+            <etat.icone className="size-5" aria-hidden />
+          </span>
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <b className={`text-base ${etat.couleur}`}>{etat.titre}</b>
+            <span className="text-sm text-foreground-soft">{etat.texte}</span>
           </span>
         </div>
       </CarteCompte>
@@ -108,7 +99,7 @@ export function ProfilPublic({ compte, profil }: { compte: Compte; profil?: Prof
           {profil?.apropos && <p className="text-sm [overflow-wrap:anywhere] whitespace-pre-line text-foreground">{profil.apropos}</p>}
 
           {voit('formation') && (
-            <Rubrique icone={GraduationCap} titre={titre(t('formation'), 'formation')}>
+            <Rubrique icone={GraduationCap} titre={t('formation')}>
               {profil?.diplomes.length ? (
                 <Chronologie elements={profil.diplomes.map((d) => ({ id: d.id, titre: d.intitule, lignes: [d.etablissement, d.annee] }))} />
               ) : (
@@ -117,7 +108,7 @@ export function ProfilPublic({ compte, profil }: { compte: Compte; profil?: Prof
             </Rubrique>
           )}
           {voit('experience') && (
-            <Rubrique icone={BriefcaseBusiness} titre={titre(t('experience'), 'experience')}>
+            <Rubrique icone={BriefcaseBusiness} titre={t('experience')}>
               {profil?.experiences.length ? (
                 <Chronologie
                   elements={profil.experiences.map((x) => ({
@@ -132,7 +123,7 @@ export function ProfilPublic({ compte, profil }: { compte: Compte; profil?: Prof
             </Rubrique>
           )}
           {voit('competences') && (
-            <Rubrique icone={Settings2} titre={titre(t('competences'), 'competences')}>
+            <Rubrique icone={Settings2} titre={t('competences')}>
               {profil?.competences.length ? (
                 <span className="flex flex-wrap gap-1.5">
                   {profil.competences.map((c) => (

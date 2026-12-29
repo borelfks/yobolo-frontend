@@ -884,9 +884,11 @@
       "titre": "Profile visible to companies",
       "texte": "Visible after approval for the offers that match your profile.",
       "texteMasque": "Your profile is hidden: companies cannot see it.",
-      "gerer": "Privacy and visibility",
+      "gerer": "Manage visibility",
       "affiche": "Your profile is visible to companies again.",
-      "masque": "Your profile is hidden from companies."
+      "masque": "Your profile is hidden from companies.",
+      "visible": "Visible",
+      "masqueCourt": "Hidden"
     },
     "visibilite": {
       "titre": "Profile visibility",
@@ -949,11 +951,9 @@
     "public": {
       "titre": "Public professional profile",
       "texte": "This is what companies can see.",
-      "apercu": "Company view",
       "visible": "Visible to companies",
-      "visibleApres": "Visible to companies once the file is approved",
+      "visibleApres": "Visible to companies after approval",
       "cache": "Hidden from companies",
-      "masque": "Hidden from companies",
       "formation": "Education",
       "experience": "Work experience",
       "competences": "Key skills",
@@ -964,7 +964,10 @@
       "coordonnees": "Your contact details stay private until a recruitment step requires them.",
       "modifier": "Edit my profile",
       "gerer": "Manage visibility",
-      "verifiees": "Information marked as checked will appear once YIBOLO approves it."
+      "verifiees": "Information marked as checked will appear once YIBOLO approves it.",
+      "visibleTexte": "Companies on YIBOLO can view this profile and offer you jobs. Your contact details stay private.",
+      "visibleApresTexte": "Your file is being checked: companies will see this profile as soon as YIBOLO approves it.",
+      "cacheTexte": "Companies cannot see your profile. You can make it visible at any time."
     },
     "confidentialite": {
       "titre": "Privacy and visibility",
