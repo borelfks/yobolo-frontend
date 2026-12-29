@@ -21,7 +21,7 @@ import { ROUTES, accueilDuCompte } from '@/shared/utils/routes'
 import { horodatage } from '@/shared/utils/dates'
 import type { Compte } from '@/shared/types'
 import { decrireAppareil } from '@/shared/utils/appareil'
-import { accueilEspace, estEspace, estSuspendu, organisationDe } from '@/modules/compte/auth/espaces'
+import { estEspace, estSuspendu, organisationDe } from '@/modules/compte/auth/espaces'
 
 /** Le type d'un compte, dans le choix des comptes qui partagent un identifiant. */
 const typeDuCompteConnecte = (c: Compte) => (c.role === 'utilisateur' ? 'personne' : c.role === 'administrateur' ? 'equipe' : c.role === 'consultant' ? 'consultant' : c.role === 'entreprise' ? 'entreprise' : 'ecole')
@@ -129,11 +129,9 @@ export function Connexion() {
     if (compte.equipe) await data.update('comptes', compte.id, { equipe: { ...compte.equipe, derniereConnexion: horodatage() } })
     await data.create('activiteSecurite', { compteId: compte.id, evenement: 'connexion', le: maintenant(), appareil: decrireAppareil(), ok: true }, 'activite')
     toast.success(t('connexion.welcome', { name: compte.prenom ?? compte.name }))
-    // Une redirection (la page de connexion quitte l'historique). Sans page demandée : le tableau de bord d'un espace
-    // (aussi celui où une personne invitée était entrée), sinon l'accueil.
-    const suspensions = await data.list('statutsComptes')
-    const espace = estEspace(compte) ? compte : comptes.find((c) => c.id === compte.espaceActif && estEspace(c) && !estSuspendu(c, suspensions))
-    navigate({ href: retourDemande() ?? (espace ? accueilEspace(espace) : accueilDuCompte(compte)), replace: true })
+    // Une redirection (la page de connexion quitte l'historique). Sans page demandée : l'accueil, pour tous les comptes,
+    // école, entreprise et consultant compris (demande du 2026-12-28) ; l'équipe YIBOLO : l'administration.
+    navigate({ href: retourDemande() ?? accueilDuCompte(compte), replace: true })
   }
 
   const codeBon = async () => {

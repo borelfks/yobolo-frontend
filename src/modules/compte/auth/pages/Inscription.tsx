@@ -260,7 +260,8 @@ export function Inscription() {
       const rattache = await creer(brouillon)
       signIn(rattache)
       toast.success(message(rattache))
-      navigate({ href: accueilEspace(rattache) })
+      // L'accueil, comme tout le monde (2026-12-28) ; son espace s'ouvre par « Gérer mon espace ».
+      navigate({ href: ROUTES.accueil })
     } catch {
       toast.error(t('inscription.errors.saveFailed'))
       setEnvoi(false)

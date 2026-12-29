@@ -64,12 +64,12 @@ Mots anglais : glossaire de [.claude/rules/traduction.md](../.claude/rules/tradu
 | Rôle | Compte de départ | Première page | Espace |
 |---|---|---|---|
 | `utilisateur` | Jean Dupont (`jean.dupont@exemple.cm`) | `/accueil` | accueil, École, Emploi, profil professionnel, candidatures, favoris, profil, paramètres, notifications |
-| `ipes` | IPC Yaoundé (`contact@ipc.cm`) | `/pro/ecole` | espace pro (`ipc`) |
-| `cfp` | CFP du BTP (`contact@cfp-btp.cm`) | `/pro/ecole` | espace pro (`cfp-btp`) |
-| `autre` | Centre de Langues Global, centre linguistique (`contact@langues.cm`) | `/pro/ecole` | espace pro (`langues`), adapté aux cours de langue |
-| `autre` | Auto-École Conduite Plus (`contact@conduiteplus.cm`) | `/pro/ecole` | espace pro d'une auto-école (`conduite-plus`) |
-| `entreprise` | SCD, validée (`contact@scd.cm`) · AgriSud Cameroun, en attente (`contact@agrisud.cm`) | `/pro/entreprise` | espace entreprise |
-| `consultant` | Alain Tchana, vérifié (`alain.tchana@exemple.cm`) · Hélène Ndjock, en attente (`h.ndjock@exemple.cm`) · Jean Dupont consultant (`jean.dupont.consultant@exemple.cm`) | `/pro/consultant` | espace du consultant |
+| `ipes` | IPC Yaoundé (`contact@ipc.cm`) | `/accueil` | espace pro (`ipc`) |
+| `cfp` | CFP du BTP (`contact@cfp-btp.cm`) | `/accueil` | espace pro (`cfp-btp`) |
+| `autre` | Centre de Langues Global, centre linguistique (`contact@langues.cm`) | `/accueil` | espace pro (`langues`), adapté aux cours de langue |
+| `autre` | Auto-École Conduite Plus (`contact@conduiteplus.cm`) | `/accueil` | espace pro d'une auto-école (`conduite-plus`) |
+| `entreprise` | SCD, validée (`contact@scd.cm`) · AgriSud Cameroun, en attente (`contact@agrisud.cm`) | `/accueil` | espace entreprise |
+| `consultant` | Alain Tchana, vérifié (`alain.tchana@exemple.cm`) · Hélène Ndjock, en attente (`h.ndjock@exemple.cm`) · Jean Dupont consultant (`jean.dupont.consultant@exemple.cm`) | `/accueil` | espace du consultant |
 | `administrateur` | Mireille Atangana, super administratrice (`m.atangana@yibolo.cm`) · Patrick Essomba (`p.essomba@yibolo.cm`) · Carine Fouda (`c.fouda@yibolo.cm`) | `/admin` | administration |
 
 - Mot de passe des comptes de départ : `yibolo2026`. Connexion par e-mail ou téléphone, vérifiée dans la base (mot de passe haché).
