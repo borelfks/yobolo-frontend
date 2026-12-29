@@ -64,15 +64,9 @@ export function CarteCandidature({ c, offre: o }: { c: Candidature; offre: Offre
               {t('reference', { reference: c.reference })}
             </span>
           )}
-        </span>
-        {/* Sur téléphone, l'état sous le texte. */}
-        <span className="mt-1 sm:hidden">
+          {/* L'état à côté de la référence (2026-12-29). */}
           <BadgeCandidature etat={etat} candidat />
         </span>
-      </span>
-      {/* L'état juste après le texte, pas au bord de la carte (2026-12-29). */}
-      <span className="ml-4 hidden sm:block">
-        <BadgeCandidature etat={etat} candidat />
       </span>
     </Carte>
   )
