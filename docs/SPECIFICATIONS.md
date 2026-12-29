@@ -216,7 +216,7 @@ Validée par YIBOLO avant de publier (bandeau et bouton désactivé tant qu'elle
 | **Candidatures** | `/pro/entreprise/candidatures` (`?offre=`) | Toutes · Nouvelles · Retenues · Refusées, « Profils vérifiés », « Vérifiés d’abord » ; dossier ; Retenir · Refuser (motif) · Annuler la décision ; le candidat est prévenu |
 | **Talents** | `/pro/entreprise/talents`, `…/:id/:onglet?` | profils validés et visibles ; recherche, filtres, tri ; fiche Aperçu · Parcours · Avis, CV à télécharger ; « Contacter » seulement pour une entreprise validée |
 | **Statistiques** | `/pro/entreprise/statistiques` | vues des offres, candidatures, taux, sources, offres les plus consultées |
-| **Paramètres** | `/pro/entreprise/parametres/:onglet?` | ceux de l'espace pro (Compte, Sécurité, Notifications, Utilisateurs, À propos) |
+| **Paramètres** | `/pro/entreprise/parametres/:onglet?` | ceux de l'espace pro (Compte, Sécurité, Notifications, Préférences : paramètres de notifications et langue, Utilisateurs, À propos) |
 
 ---
 
