@@ -610,7 +610,9 @@
       "notifTitre": "Nouveau message d’un candidat",
       "notifTexte": "{{nom}} vous a écrit au sujet de « {{offre}} ».",
       "pratiquesCarte": "Bonnes pratiques"
-    }
+    },
+    "messagerieOuverte": "Messagerie ouverte. Vous pouvez contacter l’entreprise via YIBOLO.",
+    "retirerAide": "Une confirmation vous sera demandée avant de retirer votre candidature."
   },
   "profilPro": {
     "titre": "Profil professionnel",

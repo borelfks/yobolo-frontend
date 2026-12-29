@@ -161,20 +161,29 @@ function Suivi({ c, offre: o }: { c: Candidature; offre: OffreResumee }) {
         <b>{t('conseils.titre')}</b> {t('conseils.texte')}
       </Encadre>
       {/* Les deux actions dans le pied collé en bas de l'écran, comme les autres pages : l'une au-dessus de l'autre sur téléphone
-          (« Contacter l'entreprise » en haut), côte à côte à droite sur ordinateur ; sans texte dessous. */}
+          (« Contacter l'entreprise » en haut), sans texte ; sur ordinateur, côte à côte à droite, chacune avec son explication juste en dessous (2026-12-29). */}
       <PiedFormulaire>
         {peutRetirer && (
-          <Button variant="outline" className="border-destructive bg-card text-destructive hover:bg-destructive-soft hover:text-destructive" onClick={() => setARetirer(true)}>
-            <Trash2 aria-hidden />
-            {t('retirer')}
-          </Button>
+          <div className="flex flex-col gap-1.5 lg:w-64">
+            <Button variant="outline" className="w-full border-destructive bg-card text-destructive hover:bg-destructive-soft hover:text-destructive" onClick={() => setARetirer(true)}>
+              <Trash2 aria-hidden />
+              {t('retirer')}
+            </Button>
+            <span className="hidden text-center text-xs leading-snug text-muted-foreground lg:block">{t('retirerAide')}</span>
+          </div>
         )}
-        <Button asChild variant="outline" className="bg-card">
-          <Lien to={ROUTES.candidature(c.id, 'messages')}>
-            <MessageSquare aria-hidden />
-            {t('contacter')}
-          </Lien>
-        </Button>
+        <div className="flex flex-col gap-1.5 lg:w-64">
+          <Button asChild variant="outline" className="w-full bg-card">
+            <Lien to={ROUTES.candidature(c.id, 'messages')}>
+              <MessageSquare aria-hidden />
+              {t('contacter')}
+            </Lien>
+          </Button>
+          <span className="hidden items-start justify-center gap-1.5 text-center text-xs leading-snug text-muted-foreground lg:flex">
+            <span className="mt-1 size-2 shrink-0 rounded-full bg-success" aria-hidden />
+            {t('messagerieOuverte')}
+          </span>
+        </div>
       </PiedFormulaire>
       <AlertDialog open={aRetirer} onOpenChange={setARetirer}>
         <AlertDialogContent>
