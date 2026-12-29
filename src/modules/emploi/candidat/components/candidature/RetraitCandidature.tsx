@@ -91,8 +91,8 @@ export function RetirerCandidature({ c, offre: o }: { c: Candidature; offre: Off
       <Encadre ton="info" icone={Info} className="max-lg:mx-4">
         {t('information')}
       </Encadre>
-      {/* Sur téléphone, « Garder ma candidature » en haut ; sur ordinateur, à gauche (document du client). */}
-      <PiedFormulaire className="lg:flex-row-reverse lg:justify-center">
+      {/* Sur téléphone, « Garder ma candidature » en haut ; sur ordinateur, les boutons au bout, à droite (ordre inversé : « justify-start »). */}
+      <PiedFormulaire className="lg:flex-row-reverse lg:justify-start">
         <Button variant="outline" className="border-destructive bg-card text-destructive hover:bg-destructive-soft hover:text-destructive" loading={enCours} onClick={() => void confirmer()}>
           {t('confirmer')}
         </Button>
@@ -124,7 +124,7 @@ export function CandidatureConservee({ c, offre: o }: { c: Candidature; offre: O
           <b>{t('conservee.messages')}</b> {t('conservee.messagesTexte')}
         </Encadre>
       </div>
-      <PiedFormulaire className="lg:flex-row-reverse lg:justify-center">
+      <PiedFormulaire className="lg:flex-row-reverse lg:justify-start">
         <Button asChild variant="outline" className="bg-card">
           <Lien to={ROUTES.candidatures}>
             <ListChecks aria-hidden />
@@ -186,7 +186,7 @@ export function CandidatureRetiree({ c, offre: o }: { c: Candidature; offre: Off
           ))}
         </ul>
       </CarteTitre>
-      <PiedFormulaire className="lg:flex-row-reverse lg:justify-center">
+      <PiedFormulaire className="lg:flex-row-reverse lg:justify-start">
         <Button asChild variant="outline" className="bg-card">
           <Lien to={ROUTES.emploi}>
             <Search aria-hidden />
