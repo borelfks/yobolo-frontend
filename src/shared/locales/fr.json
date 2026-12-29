@@ -1012,7 +1012,15 @@
     "aujourdhui": "Aujourd’hui",
     "hier": "Hier",
     "envoye": "Envoyé",
-    "ouvrir": "Ouvrir {{nom}}"
+    "ouvrir": "Ouvrir {{nom}}",
+    "actionsMessage": "Actions du message",
+    "supprimerMessage": "Supprimer le message",
+    "supprimerTitre": "Supprimer ce message ?",
+    "supprimerTexte": "Il sera supprimé pour vous et pour votre interlocuteur. « Ce message a été supprimé » s’affichera à sa place.",
+    "garder": "Garder",
+    "supprime": "Message supprimé",
+    "supprimeParMoi": "Vous avez supprimé ce message",
+    "supprimeParAutre": "Ce message a été supprimé"
   },
   "creneau": {
     "aucun": "Aucun créneau libre dans les 3 prochaines semaines.",

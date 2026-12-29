@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { CalendarClock, CheckCheck, CircleCheck, FileText, Mic, MicOff, MonitorUp, Paperclip, PhoneOff, Send, Video, VideoOff, X, type LucideIcon } from 'lucide-react'
+import { Ban, CalendarClock, CheckCheck, ChevronDown, CircleCheck, FileText, Mic, MicOff, MonitorUp, Paperclip, PhoneOff, Send, Trash2, Video, VideoOff, X, type LucideIcon } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 import { data, useCollection } from '@/data'
 import { BoutonFichier } from '@/shared/blocs/BlocsPro'
@@ -10,6 +10,8 @@ import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 import { RangeePiece } from '@/shared/blocs/RangeePiece'
 import { Avatar, AvatarFallback, AvatarImage } from '@/shared/shadcn/avatar'
 import { Button } from '@/shared/shadcn/button'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { Compte } from '@/shared/types'
 import { useEstMobile } from '@/shared/hooks/useEstMobile'
@@ -160,6 +162,7 @@ function useJourMessage() {
  */
 function BulleMessage({ message: m, mien, pointe }: { message: MessageConversation; mien: boolean; pointe: boolean }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
+  const { t: tc } = useTranslation()
   const fichier = useCollection('fichiers').find((f) => f.id === m.piece?.fichierId)
   const [vu, setVu] = useState(false)
   const nom = m.piece?.nom ?? ''
@@ -171,10 +174,33 @@ function BulleMessage({ message: m, mien, pointe }: { message: MessageConversati
       {mien && <CheckCheck className={cn('size-4', image ? 'text-primary-foreground' : 'text-primary')} aria-label={t('envoye')} />}
     </span>
   )
+  const [aSupprimer, setASupprimer] = useState(false)
+  // Sur téléphone (pas de survol au doigt), toucher son message fait apparaître la flèche du menu.
+  const [touche, setTouche] = useState(false)
+  const supprimer = async () => {
+    try {
+      // Le message reste à sa place, vidé, comme WhatsApp ; son document n'est plus partagé.
+      await data.update('messagesConsultation', m.id, { texte: '', piece: undefined, supprimeLe: new Date().toISOString() })
+      toast.success(t('supprime'))
+    } catch (e) {
+      console.error(e)
+      toast.error(tc('errors.save'))
+    }
+  }
+  if (m.supprimeLe)
+    return (
+      <div className={cn('relative flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-muted-foreground italic shadow-bulle', mien ? 'bg-primary-line' : 'bg-card')}>
+        <Ban className="size-4 shrink-0" aria-hidden />
+        <span>{mien ? t('supprimeParMoi') : t('supprimeParAutre')}</span>
+        <span className="ml-2 self-end text-legende not-italic">{formaterDate(m.le, 'heure')}</span>
+      </div>
+    )
   return (
     <div
+      data-touche={(mien && touche) || undefined}
+      onClick={() => mien && setTouche(!touche)}
       className={cn(
-        'relative rounded-lg px-2 py-1.5 text-sm leading-snug text-foreground shadow-bulle',
+        'group/bulle relative rounded-lg px-2 py-1.5 text-sm leading-snug text-foreground shadow-bulle',
         mien ? 'bg-primary-line' : 'bg-card',
         pointe && (mien ? 'rounded-tr-none' : 'rounded-tl-none'),
         // La pointe : un petit triangle de la couleur de la bulle, collé au coin du haut.
@@ -213,6 +239,37 @@ function BulleMessage({ message: m, mien, pointe }: { message: MessageConversati
         </>
       )}
       {fichier && <ApercuFichier fichier={vu ? { nom, type: fichier.type, dataUrl: fichier.dataUrl } : null} onFermer={() => setVu(false)} />}
+      {/* Ses messages : la flèche du menu en haut à droite, au survol (en touchant le message sur téléphone), « Supprimer le message ». */}
+      {mien && (
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger
+            aria-label={t('actionsMessage')}
+            className="absolute top-0.5 right-0.5 grid size-7 cursor-pointer place-items-center rounded-full bg-primary-line text-foreground-soft opacity-0 outline-none group-hover/bulle:opacity-100 group-data-touche/bulle:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-ring data-[state=open]:opacity-100"
+          >
+            <ChevronDown className="size-4" aria-hidden />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem className="text-destructive-hover focus:text-destructive-hover [&_svg]:text-destructive-hover" onSelect={() => setASupprimer(true)}>
+              <Trash2 aria-hidden />
+              {t('supprimerMessage')}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+      <AlertDialog open={aSupprimer} onOpenChange={setASupprimer}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('supprimerTitre')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('supprimerTexte')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('garder')}</AlertDialogCancel>
+            <AlertDialogAction variant="destructive-solid" onClick={() => void supprimer()}>
+              {t('supprimerMessage')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }
