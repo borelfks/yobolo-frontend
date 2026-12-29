@@ -112,21 +112,38 @@ export function SkeletonStats({ count = 4 }: { count?: number }) {
   )
 }
 
+/** Une publication en chargement : photo ronde, nom et date, deux lignes de texte, l'image (le fil de l'accueil). */
+export function SquelettePublication() {
+  return (
+    <div className="flex flex-col gap-3 border-y border-border bg-card p-4 lg:rounded-lg lg:border">
+      <div className="flex gap-2">
+        <Skeleton className="size-12 rounded-full" />
+        <div className="flex flex-1 flex-col gap-2">
+          <Skeleton className="h-3.5 w-40" />
+          <Skeleton className="h-3 w-28" />
+        </div>
+      </div>
+      <Skeleton className="h-3.5 w-full" />
+      <Skeleton className="h-3.5 w-2/3" />
+      <Skeleton className="h-48 w-full" />
+    </div>
+  )
+}
+
 /**
  * Le squelette d'une page en chargement (demande du 2026-12-28 : « le skeleton,
- * pas le spinner, quand les données chargent ») : un en-tête et des cartes
- * grises à la forme d'un contenu. Sert pendant le chargement d'une page, de
- * ses données et des gardes d'accès, dans tous les cadres (site, espaces, admin).
+ * pas le spinner », puis « comme pour les publications ») : deux publications
+ * en chargement (`SquelettePublication`, celui du fil). Sert pendant le
+ * chargement d'une page, de ses données et des gardes d'accès, dans tous les
+ * cadres (site, espaces, admin).
  */
 export function SqueletteContenu({ className }: { className?: string }) {
   return (
-    <SkeletonZone className={cn('w-full p-4 sm:p-0', className)}>
-      <SkeletonPageHeader />
-      <SkeletonCard className="min-h-40" />
-      <div className="grid gap-4 lg:grid-cols-2">
-        <SkeletonCard className="min-h-56" />
-        <SkeletonCard className="min-h-56" />
-      </div>
+    // Dans la colonne de la page (1128 px au plus, centrée), jamais sur toute la largeur de l'écran ;
+    // dans le cadre public, avec la marge des pages (dans un espace, le cadre a déjà la sienne).
+    <SkeletonZone className={cn('mx-auto w-full max-w-page gap-2 in-[.cadre-public]:pb-4 in-[.cadre-public]:sm:px-4 in-[.cadre-public]:sm:pt-4', className)}>
+      <SquelettePublication />
+      <SquelettePublication />
     </SkeletonZone>
   )
 }

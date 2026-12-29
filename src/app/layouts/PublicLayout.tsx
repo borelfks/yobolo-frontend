@@ -30,7 +30,7 @@ export function PublicLayout() {
           <LandingHeader />
         </div>
       )}
-      <main className="flex-1">
+      <main className="cadre-public flex-1">
         <RouteOutlet />
       </main>
       {!account && (
