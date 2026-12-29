@@ -54,8 +54,8 @@ export const ROUTES = {
   emploi: '/emploi',
   /** La fiche d'une offre d'emploi, avec son onglet (« profil » : Profil recherché). */
   offre: (id: string, tab?: string) => withTab(`/emploi/offres/${encodeURIComponent(id)}`, tab),
-  /** La page publique d'une entreprise : ce qu'elle est et ses offres en cours (images du client, 2026-12-15). */
-  entrepriseEmploi: (id: string) => `/emploi/entreprises/${encodeURIComponent(id)}`,
+  /** La page publique d'une entreprise (images du client) ; `opportunites` : « Toutes les opportunités de l’entreprise ». */
+  entrepriseEmploi: (id: string, tab?: 'opportunites') => withTab(`/emploi/entreprises/${encodeURIComponent(id)}`, tab),
   /** L'entretien d'une candidature, vu par le candidat (`rejoindre` : ouvrir l'appel tout de suite). */
   entretienCandidature: (id: string, rejoindre = false) => `/candidatures/entretiens/${encodeURIComponent(id)}${rejoindre ? '?rejoindre=1' : ''}`,
   /** Les candidatures envoyées par une personne (menu du compte). */
@@ -245,7 +245,7 @@ export const ROUTE_PATTERNS = {
   notifications: 'notifications',
   profil: 'profil',
   offre: 'emploi/offres/$id/{-$tab}',
-  entrepriseEmploi: 'emploi/entreprises/$id',
+  entrepriseEmploi: 'emploi/entreprises/$id/{-$tab}',
   entretienCandidature: 'candidatures/entretiens/$id',
   postuler: 'emploi/offres/$id/postuler/{-$tab}',
   candidature: 'candidatures/$id/{-$tab}',

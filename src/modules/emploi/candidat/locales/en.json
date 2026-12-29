@@ -248,7 +248,39 @@
     "aucune": "No current offers",
     "aucuneTexte": "This company has no offers online at the moment.",
     "verifiees": "YIBOLO companies are verified before publishing.",
-    "voirEntreprise": "See the company and its offers"
+    "voirEntreprise": "See the company and its offers",
+    "voirOpportunites": "See all opportunities ({{n}})",
+    "secteur": "Sector",
+    "secteurValeur": "Sector: {{secteur}}",
+    "taille": "Size",
+    "aproposEntreprise": "About the company",
+    "voirProfil": "View company profile",
+    "bonASavoir": "Good to know",
+    "bonASavoirTexte": "Each opportunity has its own requirements (profile, skills, etc.) and shows the closing date when the company gives one.",
+    "opportunites": {
+      "fil": "Opportunities",
+      "titre": "All the company’s opportunities",
+      "onglets": {
+        "Emploi": "Jobs ({{n}})",
+        "Stage": "Internships ({{n}})",
+        "Apprentissage": "Apprenticeships ({{n}})"
+      },
+      "filtres": "Filters",
+      "filtresAria": "Filter opportunities",
+      "metier": "Job you are looking for",
+      "metierExemple": "E.g. technician, project, maintenance…",
+      "toutesLocalisations": "All locations",
+      "domaine": "Field",
+      "tousDomaines": "All fields",
+      "trier": "Sort by",
+      "recentes": "Most recent",
+      "limite": "Closing soon",
+      "effacer": "Clear filters",
+      "aucune": "No matching opportunity",
+      "aucuneTexte": "Change or clear the filters to see other opportunities.",
+      "resultats_one": "{{count}} opportunity",
+      "resultats_other": "{{count}} opportunities"
+    }
   },
   "entretien": {
     "titre": "Interview",

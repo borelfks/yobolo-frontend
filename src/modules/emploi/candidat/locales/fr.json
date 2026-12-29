@@ -248,7 +248,39 @@
     "aucune": "Aucune offre en cours",
     "aucuneTexte": "Cette entreprise n’a pas d’offre en ligne pour le moment.",
     "verifiees": "Les entreprises de YIBOLO sont vérifiées avant publication.",
-    "voirEntreprise": "Voir l’entreprise et ses offres"
+    "voirEntreprise": "Voir l’entreprise et ses offres",
+    "voirOpportunites": "Voir toutes les opportunités ({{n}})",
+    "secteur": "Secteur",
+    "secteurValeur": "Secteur : {{secteur}}",
+    "taille": "Taille",
+    "aproposEntreprise": "À propos de l’entreprise",
+    "voirProfil": "Voir le profil de l’entreprise",
+    "bonASavoir": "Bon à savoir",
+    "bonASavoirTexte": "Chaque offre contient ses propres exigences (profil, compétences, etc.) et indique la date limite de candidature lorsqu’elle est précisée par l’entreprise.",
+    "opportunites": {
+      "fil": "Opportunités",
+      "titre": "Toutes les opportunités de l’entreprise",
+      "onglets": {
+        "Emploi": "Emplois ({{n}})",
+        "Stage": "Stages ({{n}})",
+        "Apprentissage": "Contrats d’apprentissage ({{n}})"
+      },
+      "filtres": "Filtres",
+      "filtresAria": "Filtrer les opportunités",
+      "metier": "Métier recherché",
+      "metierExemple": "Ex. : technicien, projet, maintenance…",
+      "toutesLocalisations": "Toutes les localisations",
+      "domaine": "Domaine",
+      "tousDomaines": "Tous les domaines",
+      "trier": "Trier par",
+      "recentes": "Plus récentes",
+      "limite": "Date limite proche",
+      "effacer": "Effacer les filtres",
+      "aucune": "Aucune opportunité ne correspond",
+      "aucuneTexte": "Modifiez ou effacez les filtres pour voir d’autres offres.",
+      "resultats_one": "{{count}} opportunité",
+      "resultats_other": "{{count}} opportunités"
+    }
   },
   "entretien": {
     "titre": "Entretien",

@@ -42,7 +42,7 @@ Il écrit vite, avec des fautes de frappe : lire l'intention, et en cas de vrai 
 - Les **frais de formation** (nulle part), les **horaires** d'ouverture d'un établissement (une auto-école les a de nouveau depuis le 2026-12-21, à sa demande : « mets ce qui est sur l'image »), le **registre du commerce (RCCM)** pour les écoles (il reste pour les entreprises).
 - La **validation par YIBOLO** des comptes école et des formations ; les **brouillons** de formation ; le bouton « Aperçu » d'une formation.
 - La **préinscription**, l'**inscription en auto-école** et **Mon espace** (masqués, code gardé).
-- La **comparaison** d'établissements, le « Suivre » d'un expert, les **alertes emploi**.
+- La **comparaison** d'établissements, le « Suivre » d'un expert, le **« Suivre l’entreprise »** (2026-12-29), les **alertes emploi**.
 - Les notes par critère, « 4/5 – Très bien », l'encadré « Votre avis sera marqué Vérifié » (les pastilles Étudiants · Anciens étudiants · Entreprises et la mention du profil à côté du nom d'un avis sont revenues à sa demande le 2026-12-21 ; pas de profil « Autre »).
 - Les **boutons par notification** (« Marquer comme lue », « Supprimer ») : un clic la marque lue.
 - Les écoles et formations **mises en avant sur l'accueil** : l'accueil, ce sont les publications.

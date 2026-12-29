@@ -1,12 +1,13 @@
 import { useParams } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import { Briefcase, Globe, Info, Layers, Map as IconeCarte, MapPin, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Briefcase, Globe, Info, Layers, Map as IconeCarte, MapPin, ShieldCheck } from 'lucide-react'
 import { useEntreprise, useNomsDomaines, useOffresResumees, useRegions, useSuspendus } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { Ariane } from '@/modules/ecole/etablissements/components/Bases'
 import { BandeauApercu, BoutonPartager, SqueletteFiche } from '@/modules/ecole/etablissements/components/fiche/Fiche'
 import { CarteOffreEntreprise } from '@/modules/emploi/candidat/components/CarteOffreEntreprise'
 import { EnteteEntreprise } from '@/modules/emploi/candidat/components/EnteteEntreprise'
+import { OpportunitesEntreprise } from '@/modules/emploi/candidat/components/OpportunitesEntreprise'
 import { ChargementDonnees } from '@/shared/blocs/ChargementDonnees'
 import { EmptyState, MessagePage } from '@/shared/blocs/Etats'
 import { Encadre } from '@/shared/blocs/Formulaire'
@@ -16,6 +17,7 @@ import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
+import { Lien } from '@/shared/ui/Lien'
 import type { Entreprise, TypeContrat } from '@/shared/types'
 import { CONTRATS } from '@/shared/utils/emploi'
 import { lienCarte, lienDuPoint } from '@/shared/utils/liens'
@@ -29,29 +31,30 @@ import { ROUTES } from '@/shared/utils/routes'
  * « Voir sur la carte », sans grande carte) ; puis ses offres en cours, filtrées par type (Emploi, Stage,
  * Contrat d’apprentissage). On y arrive depuis une offre. L'entreprise y voit
  * l'aperçu de sa propre page (« Voir ma page publique »), sans « Partager ».
+ * `/opportunites` : « Toutes les opportunités de l’entreprise » (image du client).
  */
 export function EntrepriseEmploi() {
-  const { id = '' } = useParams({ strict: false })
+  const { id = '', tab } = useParams({ strict: false })
   return (
     <div className="mx-auto flex w-full max-w-page flex-col gap-2 pb-4 sm:gap-3 sm:px-4 sm:pt-4 sm:pb-10">
       <ChargementDonnees fallback={<SqueletteFiche />}>
-        <EntrepriseOuIntrouvable id={id} />
+        <EntrepriseOuIntrouvable id={id} opportunites={tab === 'opportunites'} />
       </ChargementDonnees>
     </div>
   )
 }
 
 /** Une entreprise inconnue, pas encore validée par YIBOLO ou suspendue : la page « introuvable » (sauf pour elle-même, en aperçu). */
-function EntrepriseOuIntrouvable({ id }: { id: string }) {
+function EntrepriseOuIntrouvable({ id, opportunites }: { id: string; opportunites: boolean }) {
   const { account } = useSession()
   const entreprise = useEntreprise(id)
   const suspendus = useSuspendus()
   const apercu = !!entreprise && account?.entrepriseId === entreprise.id
   if (!entreprise || (!apercu && (entreprise.statut !== 'Validée' || suspendus.has(entreprise.id)))) return <MessagePage type="404" />
-  return <PageEntreprise entreprise={entreprise} apercu={apercu} />
+  return <PageEntreprise entreprise={entreprise} apercu={apercu} opportunites={opportunites} />
 }
 
-function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; apercu: boolean }) {
+function PageEntreprise({ entreprise: e, apercu, opportunites }: { entreprise: Entreprise; apercu: boolean; opportunites: boolean }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'pageEntreprise' })
   const { t: tl } = useTranslation('candidat', { keyPrefix: 'liste' })
   const { t: tc } = useTranslation()
@@ -79,6 +82,7 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
     )
   const lieu = [e.quartier, e.ville].filter(Boolean).join(', ')
   const voirOffres = () => document.getElementById('offres-entreprise')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (opportunites) return <OpportunitesEntreprise entreprise={e} offres={offres} pays={pays} apercu={apercu} />
 
   return (
     <>
@@ -159,6 +163,12 @@ function PageEntreprise({ entreprise: e, apercu }: { entreprise: Entreprise; ape
             </ToggleGroup>
           )}
         </div>
+        {offres.length > 0 && (
+          <Lien to={ROUTES.entrepriseEmploi(e.id, 'opportunites')} className="inline-flex items-center gap-1.5 self-start text-sm font-bold text-primary no-underline hover:underline">
+            {t('voirOpportunites', { n: offres.length })}
+            <ArrowRight className="size-4 shrink-0" aria-hidden />
+          </Lien>
+        )}
         {visibles.length === 0 ? (
           <EmptyState titre={t('aucune')} texte={t('aucuneTexte')} />
         ) : (
