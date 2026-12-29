@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { CalendarClock, CircleCheck, FileText, Mic, MicOff, MonitorUp, PhoneOff, Send, Video, VideoOff, X, type LucideIcon } from 'lucide-react'
+import { CalendarClock, CheckCheck, CircleCheck, FileText, Mic, MicOff, MonitorUp, Paperclip, PhoneOff, Send, Video, VideoOff, X, type LucideIcon } from 'lucide-react'
 import { useNavigate } from '@tanstack/react-router'
 import { data, useCollection } from '@/data'
 import { BoutonFichier } from '@/shared/blocs/BlocsPro'
@@ -16,6 +16,8 @@ import { useEstMobile } from '@/shared/hooks/useEstMobile'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
+import { isToday, isYesterday } from 'date-fns'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 import { joindreFichier, TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
 /*
@@ -65,7 +67,7 @@ export type FilConversation = { rendezVousId: string } | { missionId: string } |
  * Une conversation et ses documents partagés, gardés avec leur fil. `ouvert` :
  * on peut encore écrire ; `onEnvoye` : après chaque message (prévenir l'autre).
  */
-export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false, onEnvoye }: { fil: FilConversation; ouvert: boolean; moi: Compte; nomMoi: string; /** Dans le panneau de l'appel : la conversation prend toute la hauteur. */ remplir?: boolean; onEnvoye?: () => Promise<void> | void }) {
+export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false, onEnvoye, messagerie }: { fil: FilConversation; ouvert: boolean; moi: Compte; nomMoi: string; /** Dans le panneau de l'appel : la conversation prend toute la hauteur. */ remplir?: boolean; onEnvoye?: () => Promise<void> | void; /** À la façon de WhatsApp (« Contacter l'entreprise », 2026-12-29) : son en-tête (photo, nom…), des bulles, les jours séparés, les documents dans les bulles, la barre d'envoi en bas. */ messagerie?: { entete?: ReactNode } }) {
   const { t } = useTranslation('common', { keyPrefix: 'salle' })
   const { t: tc } = useTranslation()
   const messages = useCollection('messagesConsultation')
@@ -90,6 +92,7 @@ export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false, onEnvo
     }
   }
   const pieces = messages.filter((m) => m.piece)
+  if (messagerie) return <Messagerie messages={messages} moi={moi} ouvert={ouvert} entete={messagerie.entete} texte={texte} setTexte={setTexte} envoi={envoi} envoyer={envoyer} />
   return (
     <div className={cn('flex min-h-0 flex-1 flex-col gap-3', remplir && 'h-full')}>
       <ol aria-label={t('conversation')} className={cn('flex min-h-[160px] flex-1 flex-col gap-2 overflow-y-auto', !remplir && 'max-h-[360px]')}>
@@ -136,6 +139,108 @@ export function Conversation({ fil, ouvert, moi, nomMoi, remplir = false, onEnvo
           <RangeePiece key={m.id} titre={m.piece!.nom} detail={m.auteurNom} fichierId={m.piece!.fichierId} />
         ))}
       </div>
+    </div>
+  )
+}
+
+type MessageConversation = ReturnType<typeof useCollection<'messagesConsultation'>>[number]
+
+/** Le jour d'un message, comme WhatsApp : « Aujourd'hui », « Hier », puis la date. */
+function useJourMessage() {
+  const { t } = useTranslation('common', { keyPrefix: 'salle' })
+  return (le: string) => (isToday(new Date(le)) ? t('aujourdhui') : isYesterday(new Date(le)) ? t('hier') : formaterDate(le, 'longue'))
+}
+
+/**
+ * La conversation à la façon de WhatsApp : l'en-tête, les bulles (les siennes à
+ * droite en vert clair, celles de l'autre à gauche en blanc, l'heure dans la
+ * bulle), les jours séparés, les documents dans les bulles ; en bas, le
+ * trombone, le champ arrondi et le bouton rond d'envoi (Entrée envoie, Maj+Entrée va à la ligne).
+ */
+function Messagerie({ messages, moi, ouvert, entete, texte, setTexte, envoi, envoyer }: { messages: MessageConversation[]; moi: Compte; ouvert: boolean; entete?: ReactNode; texte: string; setTexte: (v: string) => void; envoi: boolean; envoyer: (piece?: File) => Promise<void> }) {
+  const { t } = useTranslation('common', { keyPrefix: 'salle' })
+  const jour = useJourMessage()
+  const fil = useRef<HTMLOListElement>(null)
+  // Le dernier message reste visible : la conversation descend à chaque nouveau message.
+  useEffect(() => {
+    if (fil.current) fil.current.scrollTop = fil.current.scrollHeight
+  }, [messages.length])
+  return (
+    <div className="flex h-[min(70dvh,640px)] min-h-[420px] flex-col overflow-hidden border-y border-border bg-background lg:rounded-lg lg:border">
+      {entete && <div className="flex items-center gap-3 border-b border-border bg-card px-4 py-3">{entete}</div>}
+      <ol ref={fil} aria-label={t('conversation')} className="flex flex-1 flex-col gap-1.5 overflow-y-auto px-3 py-4 sm:px-5">
+        {messages.length === 0 && <li className="m-auto rounded-lg bg-card px-4 py-2 text-center text-sm text-muted-foreground shadow-floating">{t('aucunMessage')}</li>}
+        {messages.map((m, i) => {
+          const mien = m.auteurCompteId === moi.id
+          const nouveauJour = i === 0 || jour(messages[i - 1].le) !== jour(m.le)
+          return (
+            <Fragment key={m.id}>
+              {nouveauJour && (
+                <li className="my-2 self-center rounded-md bg-card px-3 py-1 text-xs font-semibold text-foreground-soft shadow-floating">
+                  {jour(m.le)}
+                </li>
+              )}
+              <li className={cn('flex max-w-[85%] flex-col gap-1 rounded-lg border px-3 py-1.5 text-sm text-foreground sm:max-w-[70%]', mien ? 'self-end rounded-tr-sm border-success-line bg-success-wash' : 'self-start rounded-tl-sm border-border bg-card')}>
+                {m.piece ? (
+                  <div className="-mx-1 min-w-56">
+                    <RangeePiece titre={m.piece.nom} fichierId={m.piece.fichierId} />
+                  </div>
+                ) : (
+                  <span className="whitespace-pre-line [overflow-wrap:anywhere]">{m.texte}</span>
+                )}
+                <span className="flex items-center justify-end gap-1 self-end text-legende text-muted-foreground">
+                  {formaterDate(m.le, 'heure')}
+                  {mien && <CheckCheck className="size-3.5 text-success" aria-label={t('envoye')} />}
+                </span>
+              </li>
+            </Fragment>
+          )
+        })}
+      </ol>
+      {ouvert && (
+        <form
+          // La barre d'envoi compte comme un pied de formulaire : la bulle d'aide remonte au-dessus d'elle.
+          data-pied-formulaire=""
+          className="flex items-end gap-2 border-t border-border bg-card px-3 py-2.5"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void envoyer()
+          }}
+        >
+          <Button asChild variant="ghost" size="icon" className="size-10 shrink-0 cursor-pointer rounded-full text-foreground-soft focus-within:outline-2 focus-within:outline-ring" title={t('partager')}>
+            <label aria-label={t('partager')}>
+              <Paperclip aria-hidden />
+              <EntreeFichier
+                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx"
+                className="sr-only"
+                onChange={(e) => {
+                  const f = e.target.files?.[0]
+                  e.target.value = ''
+                  if (f) void envoyer(f)
+                }}
+              />
+            </label>
+          </Button>
+          <Textarea
+            aria-label={t('ecrire')}
+            placeholder={t('ecrire')}
+            rows={1}
+            maxLength={1000}
+            value={texte}
+            onChange={(e) => setTexte(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault()
+                void envoyer()
+              }
+            }}
+            className="max-h-32 min-h-10 flex-1 resize-none rounded-3xl bg-background px-4 py-2.5"
+          />
+          <Button type="submit" size="icon" className="size-10 shrink-0 rounded-full" aria-label={t('envoyer')} loading={envoi} disabled={!texte.trim()}>
+            <Send />
+          </Button>
+        </form>
+      )}
     </div>
   )
 }

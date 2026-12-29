@@ -1008,7 +1008,10 @@
     "enCours": "In progress · {{duree}}",
     "arreterPartage": "Stop presenting",
     "fermerPanneau": "Close the panel",
-    "vousPresentez": "You are presenting your screen"
+    "vousPresentez": "You are presenting your screen",
+    "aujourdhui": "Today",
+    "hier": "Yesterday",
+    "envoye": "Sent"
   },
   "creneau": {
     "aucun": "No free slot in the next 3 weeks.",

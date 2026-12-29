@@ -155,7 +155,7 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
           {account && c.compteId && (
             <section className="flex flex-col gap-2 border-t border-border pt-3">
               <b className="text-sm text-foreground">{t('dossier.messages')}</b>
-              <Conversation fil={{ candidatureId: c.id }} ouvert moi={account} nomMoi={account.name} onEnvoye={prevenir} />
+              <Conversation fil={{ candidatureId: c.id }} ouvert moi={account} nomMoi={account.name} onEnvoye={prevenir} messagerie={{}} />
             </section>
           )}
         </>

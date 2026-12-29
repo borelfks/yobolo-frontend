@@ -1008,7 +1008,10 @@
     "enCours": "En cours · {{duree}}",
     "arreterPartage": "Arrêter de présenter",
     "fermerPanneau": "Fermer le panneau",
-    "vousPresentez": "Vous présentez votre écran"
+    "vousPresentez": "Vous présentez votre écran",
+    "aujourdhui": "Aujourd’hui",
+    "hier": "Hier",
+    "envoye": "Envoyé"
   },
   "creneau": {
     "aucun": "Aucun créneau libre dans les 3 prochaines semaines.",

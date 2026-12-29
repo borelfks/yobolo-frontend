@@ -218,35 +218,40 @@ function Messages({ c, offre: o, compte }: { c: Candidature; offre: OffreResumee
         </div>
       </div>
       <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-4">
-        <Carte className="gap-4">
-          <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center">
-            <span className="flex min-w-0 flex-1 items-center gap-3">
-              <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-14 shrink-0 rounded-md border border-border text-sm" />
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <b className="text-base [overflow-wrap:anywhere] text-foreground">{o.entreprise.nom}</b>
-                <span className="text-sm [overflow-wrap:anywhere] text-foreground-soft">{o.titre}</span>
-                <span className="text-xs text-muted-foreground">{[lieuOffre(o), c.reference && t('reference', { reference: c.reference })].filter(Boolean).join(' · ')}</span>
-              </span>
-            </span>
-            <span className="flex flex-col items-start gap-1.5 sm:items-end">
-              <BadgeCandidature etat={etat} candidat />
-              <Lien to={ROUTES.candidature(c.id)} className="inline-flex items-center gap-1 text-sm font-bold">
-                {t('messages.voirCandidature')}
-                <ExternalLink className="size-4" aria-hidden />
-              </Lien>
-            </span>
-          </div>
-          <Conversation fil={{ candidatureId: c.id }} ouvert moi={compte} nomMoi={compte.name} onEnvoye={prevenir} />
+        <div className="flex min-w-0 flex-col gap-2 lg:gap-3">
+          {/* La conversation, à la façon de WhatsApp (2026-12-29) : l'entreprise en tête, les bulles, la barre d'envoi. */}
+          <Conversation
+            fil={{ candidatureId: c.id }}
+            ouvert
+            moi={compte}
+            nomMoi={compte.name}
+            onEnvoye={prevenir}
+            messagerie={{
+              entete: (
+                <>
+                  <LogoEcole src={o.entreprise.logo} nom={o.entreprise.nom} genre="entreprise" className="size-11 shrink-0 rounded-full border border-border text-xs" />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <b className="truncate text-sm text-foreground">{o.entreprise.nom}</b>
+                    <span className="truncate text-xs text-muted-foreground">{o.titre}</span>
+                  </span>
+                  <Lien to={ROUTES.candidature(c.id)} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold">
+                    {t('messages.voirCandidature')}
+                    <ExternalLink className="size-3.5" aria-hidden />
+                  </Lien>
+                </>
+              ),
+            }}
+          />
           {dernier?.auteurCompteId === compte.id && (
             <p className="flex items-center justify-center gap-2 self-center rounded-full bg-muted px-4 py-1.5 text-sm text-foreground-soft">
               <Clock className="size-4" aria-hidden />
               {t('messages.enAttente')}
             </p>
           )}
-          <Encadre ton="succes" icone={ShieldCheck}>
+          <Encadre ton="succes" icone={ShieldCheck} className="max-lg:mx-4">
             <b>{t('messages.pratiquesTitre')}</b> {t('messages.pratiquesTexte')}
           </Encadre>
-        </Carte>
+        </div>
         <div className="flex flex-col gap-2 lg:gap-4">
           <CarteTitre icone={FileText} titre={t('messages.aPropos')}>
             <dl className="flex flex-col gap-3 text-sm">
