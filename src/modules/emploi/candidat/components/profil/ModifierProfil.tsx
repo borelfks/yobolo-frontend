@@ -348,11 +348,11 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
           {e.contrats?.message && <p className="text-xs font-semibold text-destructive">{e.contrats.message}</p>}
         </fieldset>
         <div className="grid gap-3.5 sm:grid-cols-2">
-          <Champ id="mp-filiere" label={t('filiere')} requis erreur={e.filiere?.message}>
-            <ListeDeroulante id="mp-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('filierePlaceholder')} invalide={!!e.filiere} recherche={tc('formulaire.rechercherFiliere')} options={filieres.map((f) => ({ value: f.id, label: f.nom, motsCles: motsCles(f.id) }))} />
-          </Champ>
           <Champ id="mp-domaine" label={t('domaine')} requis erreur={e.domaine?.message}>
             <ListeDeroulante id="mp-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('domainePlaceholder')} invalide={!!e.domaine} recherche={tc('formulaire.rechercherDomaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} />
+          </Champ>
+          <Champ id="mp-filiere" label={t('filiere')} requis erreur={e.filiere?.message}>
+            <ListeDeroulante id="mp-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('filierePlaceholder')} invalide={!!e.filiere} recherche={tc('formulaire.rechercherFiliere')} options={filieres.map((f) => ({ value: f.id, label: f.nom, motsCles: motsCles(f.id) }))} />
           </Champ>
           <Champ id="mp-experience" label={t('experience')} requis erreur={e.experience?.message}>
             <ListeDeroulante id="mp-experience" valeur={watch('experience')} onChange={(v) => setValue('experience', v, choix)} placeholder={t('choisir')} invalide={!!e.experience} options={EXPERIENCES.map((x) => ({ value: x, label: tc(`emploi.experiences.${x}`) }))} />
