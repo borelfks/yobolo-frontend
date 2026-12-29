@@ -65,9 +65,11 @@ export const piecesObligatoiresJointes = (p?: ProfilPro) => OBLIGATOIRES.every((
  * YIBOLO), en cours de vérification, vérifiée, ou action requise (dossier non validé).
  */
 export type EtatPieces = 'aFournir' | 'optionnel' | 'aEnvoyer' | 'enVerification' | 'verifiee' | 'actionRequise'
-export function etatPieces(c: CategorieJustificatif, pieces: { fichierId?: string }[], statut?: ProfilPro['statut']): EtatPieces {
+export function etatPieces(c: CategorieJustificatif, pieces: { fichierId?: string; verifie?: boolean }[], statut?: ProfilPro['statut']): EtatPieces {
   if (!pieces.length) return estObligatoire(c) ? 'aFournir' : 'optionnel'
   if (!statut || pieces.some((x) => !x.fichierId)) return 'aEnvoyer'
+  // Tous vérifiés par YIBOLO : la pièce reste vérifiée, même si le dossier repart en vérification pour une autre.
+  if (pieces.every((x) => x.verifie)) return 'verifiee'
   if (statut === 'En attente') return 'enVerification'
   return statut === 'Validé' ? 'verifiee' : 'actionRequise'
 }

@@ -11,7 +11,7 @@ import { ROUTES } from '@/shared/utils/routes'
 /**
  * Valider ou refuser le profil professionnel d'une personne (décisions du
  * 2026-12-03) : validé, ses candidatures portent la mention « Profil vérifié » ;
- * refusé, elle voit le motif. Elle en est prévenue (cloche) ; la décision est
+ * refusé, elle voit le motif. Validé, ses documents sont vérifiés (verrouillés). Elle en est prévenue (cloche) ; la décision est
  * notée au journal de l'équipe.
  */
 export function useValidationProfilPro() {
@@ -20,7 +20,14 @@ export function useValidationProfilPro() {
   const decider = async (p: ProfilPro, nom: string, statut: 'Validé' | 'Refusé', motif = '') => {
     const fr = i18next.getFixedT('fr', 'admin-utilisateurs', 'profilPro')
     try {
-      await data.update('profilsPro', p.id, { statut, decideeLe: new Date().toISOString(), decideePar: moi?.nom, motifRefus: statut === 'Refusé' ? motif.trim() : undefined })
+      await data.update('profilsPro', p.id, {
+        statut,
+        decideeLe: new Date().toISOString(),
+        decideePar: moi?.nom,
+        motifRefus: statut === 'Refusé' ? motif.trim() : undefined,
+        // Validé : chaque document du dossier est vérifié ; il ne se retire ni ne se remplace plus.
+        ...(statut === 'Validé' ? { justificatifs: (p.justificatifs ?? []).map((j) => ({ ...j, verifie: true })) } : {}),
+      })
       await notifier(p.compteId, {
         type: 'profilPro',
         titre: statut === 'Validé' ? fr('notification.valideTitre') : fr('notification.refuseTitre'),

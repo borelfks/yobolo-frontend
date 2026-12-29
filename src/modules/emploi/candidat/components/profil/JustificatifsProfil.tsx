@@ -72,7 +72,7 @@ export function JustificatifsProfil({ compte, profil }: { compte: Compte; profil
       const justificatifs: JustificatifPro[] = []
       for (const p of pieces) {
         const fichierId = p.fichier ? (await joindreFichier(p.fichier)).id : p.fichierId
-        if (fichierId) justificatifs.push({ id: p.id, categorie: p.categorie, fichierId, nom: p.nom, taille: p.taille })
+        if (fichierId) justificatifs.push({ id: p.id, categorie: p.categorie, fichierId, nom: p.nom, taille: p.taille, ...(p.verifie ? { verifie: true } : {}) })
       }
       const { revalide } = await enregistrerProfil(compte.id, profil, { justificatifs, ...(envoyer ? { reference: profil?.reference ?? nouvelleReference(profils) } : {}) }, { envoyer })
       if (envoyer || revalide) {

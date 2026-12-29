@@ -421,7 +421,8 @@
         "identite": "Add your identity document."
       },
       "voir": "View",
-      "voirAria": "View {{nom}}"
+      "voirAria": "View {{nom}}",
+      "verifie": "Checked"
     },
     "verification": {
       "titre": "Check and submit my file",
@@ -866,12 +867,18 @@
       "attente": "File being checked",
       "refuse": "File not approved",
       "aCompleter": "File to complete",
-      "identite": "Identity document",
-      "diplomes": "Diplomas",
       "cv": "YIBOLO CV",
       "cvAJour": "Up to date",
       "cvApres": "After approval",
-      "gerer": "Manage my documents"
+      "gerer": "Manage my documents",
+      "pieces": {
+        "identite": "Identity document",
+        "diplome": "Diplomas",
+        "experience": "Proof of experience",
+        "certificat": "Certifications"
+      },
+      "documents_one": "{{count}} document",
+      "documents_other": "{{count}} documents"
     },
     "visibiliteCarte": {
       "titre": "Profile visible to companies",

@@ -421,7 +421,8 @@
         "identite": "Ajoutez votre pièce d’identité."
       },
       "voir": "Voir",
-      "voirAria": "Voir {{nom}}"
+      "voirAria": "Voir {{nom}}",
+      "verifie": "Vérifié"
     },
     "verification": {
       "titre": "Vérifier et soumettre mon dossier",
@@ -866,12 +867,18 @@
       "attente": "Dossier en cours de vérification",
       "refuse": "Dossier non validé",
       "aCompleter": "Dossier à compléter",
-      "identite": "Pièce d’identité",
-      "diplomes": "Diplômes",
       "cv": "CV YIBOLO",
       "cvAJour": "À jour",
       "cvApres": "Après validation",
-      "gerer": "Gérer mes justificatifs"
+      "gerer": "Gérer mes justificatifs",
+      "pieces": {
+        "identite": "Pièce d’identité",
+        "diplome": "Diplômes",
+        "experience": "Preuves d’expérience",
+        "certificat": "Certifications"
+      },
+      "documents_one": "{{count}} document",
+      "documents_other": "{{count}} documents"
     },
     "visibiliteCarte": {
       "titre": "Profil visible par les entreprises",

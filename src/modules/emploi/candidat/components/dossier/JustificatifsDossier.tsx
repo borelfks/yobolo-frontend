@@ -18,7 +18,7 @@ import { joindreFichier, tailleFichier, TAILLE_MAX_DOCUMENT, telecharger } from 
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Une pièce à l'écran : déjà enregistrée (`fichierId`) ou choisie et pas encore envoyée (`fichier`). */
-export type Piece = { id: string; categorie: CategorieJustificatif; nom: string; taille: number; fichierId?: string; fichier?: File }
+export type Piece = { id: string; categorie: CategorieJustificatif; nom: string; taille: number; fichierId?: string; fichier?: File; verifie?: boolean }
 
 const ICONES: Record<CategorieJustificatif, LucideIcon> = { identite: IdCard, diplome: GraduationCap, certificat: Award, experience: BriefcaseBusiness }
 const empreinte = (pieces: { id: string; fichierId?: string }[]) => pieces.map((p) => `${p.id}:${p.fichierId ?? 'nouveau'}`).join('|')
@@ -222,7 +222,8 @@ function CarteCategorie({
  * Un document joint, comme les autres pièces de l'application (`Rangee`) : une
  * pastille selon le type (rouge pour un PDF, bleue pour une photo), le nom sur
  * deux lignes au plus (en entier au survol), le type et la taille ; puis
- * Voir, Remplacer et Supprimer en boutons-icônes (40 px sur téléphone).
+ * Voir, Remplacer et Supprimer en boutons-icônes (40 px sur téléphone). Un
+ * document vérifié par YIBOLO : Voir et « Vérifié », sans Remplacer ni Supprimer.
  */
 export function LignePiece({ piece, onRemplacer, onSupprimer }: { piece: Piece; onRemplacer: (f?: File) => void; onSupprimer: () => void }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'dossier.justificatifs' })
@@ -255,6 +256,14 @@ export function LignePiece({ piece, onRemplacer, onSupprimer }: { piece: Piece; 
           <Button type="button" variant="ghost" size="icon" className={bouton} onClick={voir} aria-label={t('voirAria', { nom: piece.nom })} title={t('voir')}>
             <Eye className="size-[18px]" aria-hidden />
           </Button>
+          {/* Vérifié par YIBOLO : il ne se retire ni ne se remplace plus. */}
+          {piece.verifie ? (
+            <Badge variant="green" className="ml-1">
+              <Lock aria-hidden />
+              {t('verifie')}
+            </Badge>
+          ) : (
+            <>
           <Button asChild variant="ghost" size="icon" className={cn(bouton, 'cursor-pointer focus-within:outline-2 focus-within:outline-ring')} title={t('remplacer')}>
             <label>
               <RefreshCw className="size-[18px]" aria-hidden />
@@ -273,6 +282,8 @@ export function LignePiece({ piece, onRemplacer, onSupprimer }: { piece: Piece; 
           <Button type="button" variant="ghost" size="icon" className={cn(bouton, 'hover:text-destructive')} onClick={onSupprimer} aria-label={t('supprimerAria', { nom: piece.nom })} title={t('supprimer')}>
             <Trash2 className="size-[18px]" aria-hidden />
           </Button>
+            </>
+          )}
         </span>
       }
     />

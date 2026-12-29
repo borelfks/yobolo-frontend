@@ -1369,7 +1369,15 @@ export type ExperiencePro = {
  * certificat ou une attestation, une preuve d'expérience. Vue seulement par YIBOLO.
  */
 export type CategorieJustificatif = 'identite' | 'diplome' | 'certificat' | 'experience'
-export type JustificatifPro = { id: string; categorie: CategorieJustificatif; fichierId: string; nom: string; taille: number }
+export type JustificatifPro = {
+  id: string
+  categorie: CategorieJustificatif
+  fichierId: string
+  nom: string
+  taille: number
+  /** Vérifié par YIBOLO (marqué quand l'équipe valide le profil) : il ne se retire ni ne se remplace plus. */
+  verifie?: boolean
+}
 
 /**
  * Ce que la personne montre aux entreprises (Mon profil › Confidentialité et

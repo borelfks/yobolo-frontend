@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Briefcase, BriefcaseBusiness, Check, Eye, FileText, GraduationCap, IdCard, Languages, Mail, MapPin, Pencil, Phone, Plus, UserRound } from 'lucide-react'
+import { Award, Briefcase, BriefcaseBusiness, Check, Eye, FileText, GraduationCap, IdCard, Languages, Mail, MapPin, Pencil, Phone, Plus, UserRound } from 'lucide-react'
 import { useVillesDuDecoupage } from '@/data/hooks'
-import { completionProfil, enregistrerProfil, etatPieces, piecesDe } from '@/modules/emploi/candidat/candidatProfil'
+import { CATEGORIES_JUSTIFICATIF, completionProfil, enregistrerProfil, etatPieces, piecesDe } from '@/modules/emploi/candidat/candidatProfil'
 import { BadgePieces, InfoProfil, RubriqueProfil, StatutProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { FenetreExperience } from '@/modules/emploi/candidat/components/profil/FenetreExperience'
 import { FenetreFormation } from '@/modules/emploi/candidat/components/profil/FenetreFormation'
@@ -16,10 +16,13 @@ import { Button } from '@/shared/shadcn/button'
 import { Progress } from '@/shared/shadcn/progress'
 import { Switch } from '@/shared/shadcn/switch'
 import { Lien } from '@/shared/ui/Lien'
-import type { Compte, DiplomePro, ExperiencePro, ProfilPro } from '@/shared/types'
+import type { CategorieJustificatif, Compte, DiplomePro, ExperiencePro, ProfilPro } from '@/shared/types'
 import { CONTRATS } from '@/shared/utils/emploi'
 import { ROUTES } from '@/shared/utils/routes'
 import { formaterNumero } from '@/shared/utils/telephone'
+
+/** L'icône de chaque pièce, comme sur « Justificatifs et vérification ». */
+const ICONES_PIECES: Record<CategorieJustificatif, typeof IdCard> = { identite: IdCard, diplome: GraduationCap, experience: BriefcaseBusiness, certificat: Award }
 
 /**
  * « Mon profil » (document du client, écran 2, 2026-12-28) : Mon profil et le
@@ -194,15 +197,15 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
               <IdCard className={`size-6 ${statut === 'Validé' ? 'text-success' : 'text-primary'}`} aria-hidden />
               <h2 className="text-lg font-bold text-foreground">{t(`dossier.${dossierTitre}`)}</h2>
             </div>
+            {/* Les quatre pièces du dossier (les mêmes que « Justificatifs et vérification »), puis le CV YIBOLO. */}
             <ul className="flex flex-col px-5">
-              <LigneDossier icone={IdCard} libelle={t('dossier.identite')}>
-                <BadgePieces etat={etatPieces('identite', piecesDe(profil, 'identite'), statut)} />
-              </LigneDossier>
-              <LigneDossier icone={GraduationCap} libelle={t('dossier.diplomes')}>
-                <BadgePieces etat={etatPieces('diplome', piecesDe(profil, 'diplome'), statut)} pluriel />
-              </LigneDossier>
+              {CATEGORIES_JUSTIFICATIF.map((c) => (
+                <LigneDossier key={c} icone={ICONES_PIECES[c]} libelle={t(`dossier.pieces.${c}`)} nombre={piecesDe(profil, c).length}>
+                  <BadgePieces etat={etatPieces(c, piecesDe(profil, c), statut)} pluriel={c !== 'identite'} />
+                </LigneDossier>
+              ))}
               <LigneDossier icone={FileText} libelle={t('dossier.cv')}>
-                <Badge variant={statut === 'Validé' ? 'green' : 'gray'}>
+                <Badge variant={statut === 'Validé' ? 'green' : 'gray'} className="h-auto min-h-6 py-0.5 whitespace-normal">
                   {statut === 'Validé' && <Check aria-hidden />}
                   {statut === 'Validé' ? t('dossier.cvAJour') : t('dossier.cvApres')}
                 </Badge>
@@ -297,13 +300,20 @@ function LignePreference({ libelle, children }: { libelle: string; children?: Re
   )
 }
 
-/** Une pièce du dossier : son icône, son nom, son état. */
-function LigneDossier({ icone: Icone, libelle, children }: { icone: typeof IdCard; libelle: string; children: React.ReactNode }) {
+/** Une pièce du dossier : son icône, son nom, son nombre de documents, son état. */
+function LigneDossier({ icone: Icone, libelle, nombre, children }: { icone: typeof IdCard; libelle: string; nombre?: number; children: React.ReactNode }) {
+  const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.dossier' })
+  // Le nom (et le nombre de documents) puis l'état dessous : rien ne déborde dans la colonne étroite.
   return (
-    <li className="flex items-center gap-3 border-b border-border py-3">
-      <Icone className="size-5 shrink-0 text-primary" aria-hidden />
-      <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">{libelle}</span>
-      {children}
+    <li className="flex items-start gap-3 border-b border-border py-3">
+      <Icone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+        <span className="text-sm font-semibold text-foreground">
+          {libelle}
+          {!!nombre && <span className="font-normal text-muted-foreground"> · {t('documents', { count: nombre })}</span>}
+        </span>
+        {children}
+      </div>
     </li>
   )
 }
