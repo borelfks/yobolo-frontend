@@ -7,7 +7,7 @@ import { CartePro } from '@/shared/blocs/BlocsPro'
 import { formaterDate } from '@/shared/utils/dates'
 
 const VALEURS = ['professionnalisme', 'fiabilite', 'inclusion', 'innovation'] as const
-const DOCUMENTS = ['cgu', 'cgv', 'confidentialite'] as const
+const DOCUMENTS = ['cgu', 'confidentialite'] as const
 /** La version de l'application et sa date (configuration, pas une donnée). */
 const VERSION = { numero: '2.4.0', date: new Date(2026, 10, 5) } as const
 

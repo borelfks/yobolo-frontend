@@ -1001,8 +1001,8 @@
       }
     },
     "aPropos": {
-      "accroche": "The platform connecting training, expertise, jobs and funding in Central Africa.",
-      "piliers": "Train · Consult experts · Recruit · Find funding",
+      "accroche": "The platform connecting training, expertise and employment in Central Africa.",
+      "piliers": "Train · Consult experts · Recruit",
       "mission": "Our mission",
       "missionTexte": "Make every quality institution visible and help every learner find the programme that leads to a job.",
       "valeurs": "Our values",
@@ -1018,7 +1018,6 @@
       "documents": "Useful documents",
       "listeDocuments": {
         "cgu": "Terms of use",
-        "cgv": "Terms of sale",
         "confidentialite": "Privacy policy"
       },
       "version": "Version",

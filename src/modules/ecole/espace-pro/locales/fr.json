@@ -1001,8 +1001,8 @@
       }
     },
     "aPropos": {
-      "accroche": "La plateforme qui connecte la formation, l’expertise, l’emploi et le financement en Afrique centrale.",
-      "piliers": "Formez-vous · Consultez des experts · Recrutez · Trouvez un financement",
+      "accroche": "La plateforme qui connecte la formation, l’expertise et l’emploi en Afrique centrale.",
+      "piliers": "Formez-vous · Consultez des experts · Recrutez",
       "mission": "Notre mission",
       "missionTexte": "Rendre visible chaque établissement de qualité et aider chaque apprenant à trouver la formation qui lui ouvrira un métier.",
       "valeurs": "Nos valeurs",
@@ -1018,7 +1018,6 @@
       "documents": "Documents utiles",
       "listeDocuments": {
         "cgu": "Conditions générales d’utilisation",
-        "cgv": "Conditions générales de vente",
         "confidentialite": "Politique de confidentialité"
       },
       "version": "Version",
