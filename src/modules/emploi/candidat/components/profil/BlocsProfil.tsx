@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, CircleAlert, CircleCheck, Clock, ShieldCheck, ShieldX, type LucideIcon } from 'lucide-react'
+import { BadgeCheck, ChevronDown, CircleAlert, CircleCheck, Clock, ShieldX, type LucideIcon } from 'lucide-react'
 import type { EtatPieces } from '@/modules/emploi/candidat/candidatProfil'
 import { BarreEtapes } from '@/shared/blocs/Formulaire'
 import { Carte } from '@/shared/blocs/Fiche'
@@ -10,22 +10,21 @@ import type { ProfilPro } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
 import { dateRelative } from '@/shared/utils/dates'
 
-/** L'état du profil en une pastille : vérifié et validé, vérification en cours, non validé, à compléter (pas encore envoyé). */
-export function StatutProfil({ statut, grand = false }: { statut?: ProfilPro['statut']; grand?: boolean }) {
+/**
+ * L'état du profil, en badge de vérification comme les autres de l'application
+ * (« Établissement vérifié ») : une pilule ronde avec son icône pleine,
+ * posée à côté du nom ; vérifié et validé (vert), vérification en cours
+ * (ambre), non validé (rouge), à compléter (gris).
+ */
+export function StatutProfil({ statut }: { statut?: ProfilPro['statut'] }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.statut' })
-  const [ton, Icone, cle]: [string, LucideIcon, 'valide' | 'attente' | 'refuse' | 'aCompleter'] =
-    statut === 'Validé'
-      ? ['bg-success-soft text-success', ShieldCheck, 'valide']
-      : statut === 'En attente'
-        ? ['bg-warning-soft text-warning-strong', Clock, 'attente']
-        : statut === 'Refusé'
-          ? ['bg-destructive-soft text-destructive-hover', ShieldX, 'refuse']
-          : ['bg-secondary text-foreground-soft', CircleAlert, 'aCompleter']
+  const [variante, Icone, cle]: ['green' | 'amber' | 'red' | 'gray', LucideIcon, 'valide' | 'attente' | 'refuse' | 'aCompleter'] =
+    statut === 'Validé' ? ['green', BadgeCheck, 'valide'] : statut === 'En attente' ? ['amber', Clock, 'attente'] : statut === 'Refusé' ? ['red', ShieldX, 'refuse'] : ['gray', CircleAlert, 'aCompleter']
   return (
-    <span className={cn('inline-flex w-fit items-center gap-2 rounded-md font-bold', ton, grand ? 'px-3.5 py-2 text-base' : 'px-2.5 py-1 text-sm')}>
-      <Icone className={grand ? 'size-5' : 'size-4'} aria-hidden />
+    <Badge variant={variante} className="h-7 gap-1.5 px-3 text-meta [&>svg]:size-4">
+      <Icone aria-hidden />
       {t(cle)}
-    </span>
+    </Badge>
   )
 }
 

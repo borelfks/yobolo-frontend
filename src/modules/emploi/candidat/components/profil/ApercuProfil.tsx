@@ -74,14 +74,18 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
             </Lien>
           }
         />
-        {/* L'identité à gauche ; à droite, l'état du profil, sa complétude et « Modifier », sur un fond léger. */}
+        {/* L'identité et l'état du profil à gauche ; à droite, sa complétude et « Modifier », sur un fond léger. */}
         <div className="grid gap-5 border-t border-border pt-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-center lg:gap-8">
           <div className="flex min-w-0 items-center gap-4 sm:gap-5">
             <span className="block size-24 shrink-0 overflow-hidden rounded-xl ring-4 ring-primary-wash sm:size-28">
               {photo ? <img src={photo} alt={t('photoAlt', { nom: compte.name })} className="size-full object-cover" /> : <ImageParDefaut civilite={compte.civilite} />}
             </span>
             <div className="flex min-w-0 flex-col gap-1.5">
-              <h2 className="text-titre-sm font-extrabold [overflow-wrap:anywhere] text-foreground">{compte.name}</h2>
+              {/* L'état du profil à côté du nom, comme une mention de vérification. */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                <h2 className="text-titre-sm font-extrabold [overflow-wrap:anywhere] text-foreground">{compte.name}</h2>
+                <StatutProfil statut={statut} />
+              </div>
               {metier && (
                 <span className="flex items-start gap-2 text-sm font-semibold text-foreground">
                   <BriefcaseBusiness className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
@@ -106,7 +110,6 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
             </div>
           </div>
           <div className="flex flex-col gap-3 rounded-lg bg-muted p-4">
-            <StatutProfil statut={statut} />
             <div className="flex flex-col gap-1.5">
               <span className="flex items-baseline justify-between gap-2 text-sm">
                 <span className="font-semibold text-foreground-soft">{t('completeLibelle')}</span>
