@@ -400,8 +400,8 @@ export function ListeMultiple({
   id?: string
   valeurs: string[]
   onChange: (valeurs: string[]) => void
-  /** `motsCles`, avec `recherche` : d'autres mots qui trouvent l'option (les spécialités d'une filière). */
-  options: { value: string; label: string; motsCles?: MotCle[] }[]
+  /** Avec `recherche` : `motsCles`, d'autres mots qui trouvent l'option (les spécialités d'une filière) ; `groupe`, son titre de groupe (les villes rangées par région, comme `ListeDeroulante`). */
+  options: { value: string; label: string; motsCles?: MotCle[]; groupe?: string }[]
   placeholder: string
   invalide?: boolean
   /** 48 px, comme les champs des écrans de connexion et d'inscription. */
@@ -415,6 +415,7 @@ export function ListeMultiple({
   const { t } = useTranslation()
   const [texte, setTexte] = useState('')
   const choisies = options.filter((o) => valeurs.includes(o.value))
+  const groupes = [...new Set(options.map((o) => o.groupe ?? ''))]
   const basculer = (valeur: string) => onChange(valeurs.includes(valeur) ? valeurs.filter((v) => v !== valeur) : [...valeurs, valeur])
   return (
     <Popover>
@@ -442,14 +443,18 @@ export function ListeMultiple({
             <CommandInput placeholder={recherche} value={texte} onValueChange={setTexte} />
             <CommandList className="max-h-72">
               <CommandEmpty>{t('tableau.aucun')}</CommandEmpty>
-              <CommandGroup>
-                {options.map((o) => (
-                  <CommandItem key={o.value} value={valeurCherchee(o.label, o.value, o.motsCles)} onSelect={() => basculer(o.value)} className="min-h-10 gap-2.5">
-                    <Checkbox checked={valeurs.includes(o.value)} tabIndex={-1} aria-hidden className="pointer-events-none" />
-                    <NomTrouve libelle={o.label} motsCles={o.motsCles} texte={texte} />
-                  </CommandItem>
-                ))}
-              </CommandGroup>
+              {groupes.map((g) => (
+                <CommandGroup key={g || 'sans-groupe'} heading={g || undefined}>
+                  {options
+                    .filter((o) => (o.groupe ?? '') === g)
+                    .map((o) => (
+                      <CommandItem key={o.value} value={valeurCherchee(`${o.label} ${o.groupe ?? ''}`, o.value, o.motsCles)} onSelect={() => basculer(o.value)} className="min-h-10 gap-2.5">
+                        <Checkbox checked={valeurs.includes(o.value)} tabIndex={-1} aria-hidden className="pointer-events-none" />
+                        <NomTrouve libelle={o.label} motsCles={o.motsCles} texte={texte} />
+                      </CommandItem>
+                    ))}
+                </CommandGroup>
+              ))}
             </CommandList>
           </Command>
         </PopoverContent>

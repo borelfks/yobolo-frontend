@@ -314,7 +314,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
             <p className="text-sm text-foreground-soft">{t('mobiliteQuestion')}</p>
           </div>
           <Champ id="mp-villes" label={t('villes')} facultatif aide={t('villesAide')}>
-            <ListeMultiple id="mp-villes" valeurs={watch('villes')} onChange={(v) => setValue('villes', v, choix)} placeholder={t('villesPlaceholder')} recherche={t('villeRecherche')} options={toutesVilles.map((v) => ({ value: v.value, label: v.label }))} />
+            <ListeMultiple id="mp-villes" valeurs={watch('villes')} onChange={(v) => setValue('villes', v, choix)} placeholder={t('villesPlaceholder')} recherche={t('villeRecherche')} options={toutesVilles} />
           </Champ>
           <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft">
             <Checkbox className="mt-0.5" checked={watch('cemac')} onCheckedChange={(v) => setValue('cemac', v === true, choix)} />
