@@ -356,7 +356,9 @@
     "publications": "My posts",
     "consultations": "My consultations",
     "tableau": "Dashboard",
-    "formations": "My training"
+    "formations": "My training",
+    "competences": "My skills",
+    "bureau": "My private office"
   },
   "confirmerNumero": {
     "titre": "Confirm your new number",

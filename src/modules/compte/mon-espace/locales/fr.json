@@ -404,5 +404,68 @@
       "offres": "Repérer des offres adaptées"
     },
     "parcourir": "Parcourir les offres"
+  },
+  "competences": {
+    "titre": "Mes compétences",
+    "texte": "Les compétences de votre profil professionnel, vérifiées par YIBOLO.",
+    "modifier": "Modifier mes compétences",
+    "vide": {
+      "titre": "Aucune compétence pour le moment",
+      "texte": "Préparez votre profil professionnel : vos compétences y sont saisies, puis vérifiées par YIBOLO.",
+      "action": "Préparer mon profil"
+    },
+    "competences": {
+      "titre_one": "Compétence ({{count}})",
+      "titre_other": "Compétences ({{count}})",
+      "vide": "Aucune compétence saisie."
+    },
+    "outils": {
+      "titre_one": "Outil maîtrisé ({{count}})",
+      "titre_other": "Outils maîtrisés ({{count}})",
+      "vide": "Aucun outil saisi."
+    },
+    "langues": {
+      "titre_one": "Langue ({{count}})",
+      "titre_other": "Langues ({{count}})",
+      "vide": "Aucune langue saisie."
+    },
+    "etat": {
+      "valide": {
+        "badge": "Validées par YIBOLO",
+        "texte": "Votre profil professionnel a été vérifié."
+      },
+      "attente": {
+        "badge": "En cours de vérification",
+        "texte": "YIBOLO vérifie votre profil professionnel."
+      },
+      "refuse": {
+        "badge": "Non validées",
+        "texte": "Corrigez votre profil professionnel pour qu’il soit de nouveau vérifié."
+      },
+      "brouillon": {
+        "badge": "Pas encore envoyées",
+        "texte": "Envoyez votre dossier à YIBOLO pour les faire vérifier."
+      }
+    }
+  },
+  "bureau": {
+    "titre": "Mon bureau privé",
+    "texte": "Votre espace pour vos entretiens et formations en ligne.",
+    "voir": "Voir",
+    "aConfirmer": "À confirmer",
+    "confirme": "Confirmé",
+    "entretiens": {
+      "titre_one": "Entretien en ligne ({{count}})",
+      "titre_other": "Entretiens en ligne ({{count}})",
+      "vide": "Aucun entretien en ligne à venir.",
+      "rejoindre": "Rejoindre l’entretien"
+    },
+    "formations": {
+      "titre_one": "Formation en ligne ({{count}})",
+      "titre_other": "Formations en ligne ({{count}})",
+      "vide": "Aucune formation en ligne à venir.",
+      "enCours": "Aujourd’hui",
+      "rejoindre": "Rejoindre la formation"
+    }
   }
 }

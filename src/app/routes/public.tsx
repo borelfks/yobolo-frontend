@@ -17,6 +17,8 @@ import {
   MesFormations,
   FormationConsultant,
   TableauDeBord,
+  MesCompetences,
+  BureauPrive,
   Salle,
   AutoEcoleProfil,
   AutoEcoles,
@@ -111,6 +113,8 @@ export const routesPubliques = cadre.addChildren([
   page(P.mesFormations, MesFormations, CLIENTS),
   page(P.recuFormation, MesFormations, CLIENTS),
   page(P.monCompte, TableauDeBord),
+  page(P.mesCompetences, MesCompetences),
+  page(P.bureauPrive, BureauPrive),
   page(ROUTES.emploi, OffresEmploi, TOUS),
   page(P.offre, OffreEmploi, TOUS),
   // La page d'une entreprise ; l'entreprise y voit l'aperçu de la sienne (« Voir ma page publique »).

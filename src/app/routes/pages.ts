@@ -89,6 +89,8 @@ export const SessionsFormation = page(() => import('@/modules/consultation/espac
 export const FormationConsultant = page(() => import('@/modules/consultation/consultants/pages/FormationConsultant'), 'FormationConsultant')
 export const MesFormations = page(() => import('@/modules/consultation/consultants/pages/MesFormations'), 'MesFormations')
 export const TableauDeBord = page(() => import('@/modules/compte/mon-espace/pages/TableauDeBord'), 'TableauDeBord')
+export const MesCompetences = page(() => import('@/modules/compte/mon-espace/pages/MesCompetences'), 'MesCompetences')
+export const BureauPrive = page(() => import('@/modules/compte/mon-espace/pages/BureauPrive'), 'BureauPrive')
 export const DisponibilitesConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/Disponibilites'), 'Disponibilites')
 export const DemandesConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/DemandesConsultant'), 'DemandesConsultant')
 export const AgendaConsultant = page(() => import('@/modules/consultation/espace-consultant/pages/Agenda'), 'Agenda')

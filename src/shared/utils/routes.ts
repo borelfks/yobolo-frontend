@@ -44,6 +44,9 @@ export const ROUTES = {
   recuFormation: (paiement: string) => `/mes-formations/recu/${encodeURIComponent(paiement)}`,
   /** Le tableau de bord d'une personne : la première page de « Mon compte ». */
   monCompte: '/mon-compte',
+  /** « Mes compétences » et « Mon bureau privé » du menu « Mon compte » (2026-12-29). */
+  mesCompetences: '/mes-competences',
+  bureauPrive: '/bureau-prive',
   /** La page d'une formation d'un consultant : ses sessions, « S’inscrire ». */
   formationConsultant: (service: string) => `/consultation/formations/${encodeURIComponent(service)}`,
   /** Comparer des consultants (3 au plus), côte à côte. */
@@ -308,6 +311,8 @@ export const ROUTE_PATTERNS = {
   mesFormations: 'mes-formations',
   recuFormation: 'mes-formations/recu/$id',
   monCompte: 'mon-compte',
+  mesCompetences: 'mes-competences',
+  bureauPrive: 'bureau-prive',
   formationConsultant: 'consultation/formations/$id',
   mesConsultationsDetail: 'mes-consultations/$tab/$id',
   /** Les consultations d'une école ou d'une entreprise, dans son espace. */

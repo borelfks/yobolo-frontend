@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
-import { FileText, GraduationCap, Heart, IdCard, LayoutDashboard, Megaphone, SlidersVertical, UserRound, type LucideIcon } from 'lucide-react'
+import { Award, FileText, GraduationCap, Heart, IdCard, LayoutDashboard, Megaphone, SlidersVertical, UserRound, Video, type LucideIcon } from 'lucide-react'
 import { useNotificationsCompte } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CadreCompte } from '@/shared/blocs/CadreCompte'
 import { ROUTES } from '@/shared/utils/routes'
 
 /** Les pages du menu « Mon compte » d'une personne, dans l'ordre du canevas. */
-export type PageMonCompte = 'tableau' | 'profil' | 'profilPro' | 'publications' | 'consultations' | 'formations' | 'candidatures' | 'favoris' | 'parametres'
+export type PageMonCompte = 'tableau' | 'profil' | 'profilPro' | 'publications' | 'consultations' | 'formations' | 'competences' | 'candidatures' | 'bureau' | 'favoris' | 'parametres'
 
 /**
  * Le cadre « Mon compte » d'une personne physique (Tableau de bord, puis
@@ -32,7 +32,10 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     // « Mes consultations » masqué à la demande (2026-12-29) : la page reste, sans lien dans le menu.
     // { cle: 'consultations', vers: ROUTES.mesConsultations, icone: Handshake },
     { cle: 'formations', vers: ROUTES.mesFormations, icone: GraduationCap },
+    // « Mes compétences » après « Mes formations », « Mon bureau privé » après « Mes candidatures » (2026-12-29).
+    { cle: 'competences', vers: ROUTES.mesCompetences, icone: Award },
     { cle: 'candidatures', vers: ROUTES.candidatures, icone: FileText },
+    { cle: 'bureau', vers: ROUTES.bureauPrive, icone: Video },
     { cle: 'favoris', vers: ROUTES.favorites, icone: Heart },
     { cle: 'parametres', vers: ROUTES.parametres(), icone: SlidersVertical },
   ]

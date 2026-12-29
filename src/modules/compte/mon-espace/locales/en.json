@@ -404,5 +404,68 @@
       "offres": "Find suitable opportunities"
     },
     "parcourir": "Browse opportunities"
+  },
+  "competences": {
+    "titre": "My skills",
+    "texte": "The skills in your professional profile, checked by YIBOLO.",
+    "modifier": "Edit my skills",
+    "vide": {
+      "titre": "No skills yet",
+      "texte": "Prepare your professional profile: you enter your skills there, then YIBOLO checks them.",
+      "action": "Prepare my profile"
+    },
+    "competences": {
+      "titre_one": "Skill ({{count}})",
+      "titre_other": "Skills ({{count}})",
+      "vide": "No skills entered."
+    },
+    "outils": {
+      "titre_one": "Tool mastered ({{count}})",
+      "titre_other": "Tools mastered ({{count}})",
+      "vide": "No tools entered."
+    },
+    "langues": {
+      "titre_one": "Language ({{count}})",
+      "titre_other": "Languages ({{count}})",
+      "vide": "No languages entered."
+    },
+    "etat": {
+      "valide": {
+        "badge": "Approved by YIBOLO",
+        "texte": "Your professional profile has been checked."
+      },
+      "attente": {
+        "badge": "Being checked",
+        "texte": "YIBOLO is checking your professional profile."
+      },
+      "refuse": {
+        "badge": "Not approved",
+        "texte": "Correct your professional profile so it can be checked again."
+      },
+      "brouillon": {
+        "badge": "Not sent yet",
+        "texte": "Send your file to YIBOLO to have them checked."
+      }
+    }
+  },
+  "bureau": {
+    "titre": "My private office",
+    "texte": "Your space for your online interviews and training.",
+    "voir": "View",
+    "aConfirmer": "To confirm",
+    "confirme": "Confirmed",
+    "entretiens": {
+      "titre_one": "Online interview ({{count}})",
+      "titre_other": "Online interviews ({{count}})",
+      "vide": "No upcoming online interview.",
+      "rejoindre": "Join the interview"
+    },
+    "formations": {
+      "titre_one": "Online training ({{count}})",
+      "titre_other": "Online training ({{count}})",
+      "vide": "No upcoming online training.",
+      "enCours": "Today",
+      "rejoindre": "Join the training"
+    }
   }
 }
