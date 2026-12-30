@@ -826,12 +826,9 @@
         "ville": "Choose the city.",
         "debut": "Enter the start month.",
         "fin": "Enter the end month, or tick “I still hold this position”.",
-        "finAvant": "The end must come after the start.",
-        "taches": "Describe the main tasks carried out."
+        "finAvant": "The end must come after the start."
       },
-      "villeRecherche": "Search for a city",
-      "taches": "Main tasks carried out",
-      "justificatif": "Proof of experience (supporting document)"
+      "villeRecherche": "Search for a city"
     },
     "ajouterFormation": "Add a qualification",
     "ajouterExperience": "Add an experience",
@@ -1122,7 +1119,6 @@
         "experiences": "Internships and apprenticeships",
         "diplome": "Diploma (supporting document)",
         "certificat": "Certificate (supporting document)",
-        "preuve": "Proof of experience (supporting document)",
         "taches": "Main tasks carried out",
         "aujourdhui": "today",
         "experience": {

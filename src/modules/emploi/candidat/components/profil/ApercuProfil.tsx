@@ -262,9 +262,8 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
         <FenetreExperience
           ouverte
           experience={experience.experience}
-          justificatif={experience.experience ? justificatifDe(profil?.justificatifs, experience.experience.id, 'experience') : undefined}
           onFermer={() => setExperience(null)}
-          onEnregistrer={(x, j) => enregistrer({ experiences: experience.experience ? (profil?.experiences ?? []).map((y) => (y.id === x.id ? x : y)) : [x, ...(profil?.experiences ?? [])], ...(j ? { justificatifs: avecJustificatif(profil?.justificatifs, j) } : {}) })}
+          onEnregistrer={(x) => enregistrer({ experiences: experience.experience ? (profil?.experiences ?? []).map((y) => (y.id === x.id ? x : y)) : [x, ...(profil?.experiences ?? [])] })}
           onRetirer={(id) => enregistrer({ experiences: (profil?.experiences ?? []).filter((y) => y.id !== id), justificatifs: sansJustificatifDe(profil?.justificatifs, id) })}
         />
       )}

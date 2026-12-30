@@ -826,12 +826,9 @@
         "ville": "Choisissez la ville.",
         "debut": "Indiquez le mois de début.",
         "fin": "Indiquez le mois de fin, ou cochez « J’occupe toujours ce poste ».",
-        "finAvant": "La fin doit venir après le début.",
-        "taches": "Décrivez les principales tâches réalisées."
+        "finAvant": "La fin doit venir après le début."
       },
-      "villeRecherche": "Rechercher une ville",
-      "taches": "Principales tâches réalisées",
-      "justificatif": "Preuve d’expérience (justificatif)"
+      "villeRecherche": "Rechercher une ville"
     },
     "ajouterFormation": "Ajouter une formation",
     "ajouterExperience": "Ajouter une expérience",
@@ -1122,7 +1119,6 @@
         "experiences": "Stages et contrats d’apprentissage",
         "diplome": "Diplôme (justificatif)",
         "certificat": "Certificat (justificatif)",
-        "preuve": "Preuve d’expérience (justificatif)",
         "taches": "Principales tâches réalisées",
         "aujourdhui": "aujourd’hui",
         "experience": {

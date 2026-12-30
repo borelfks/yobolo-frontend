@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -8,22 +8,19 @@ import { newId } from '@/data'
 import { useVillesDuDecoupage } from '@/data/hooks'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { CaseACocher, Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
-import { ChampJustificatif } from '@/modules/emploi/candidat/components/profil/ParcoursProfil'
-import { joindreFichier } from '@/shared/utils/fichiers'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { ExperiencePro, JustificatifPro } from '@/shared/types'
+import type { ExperiencePro } from '@/shared/types'
 import { CONTRATS } from '@/shared/utils/emploi'
 
 /**
  * « Ajouter une expérience » (Mon profil › Parcours) : poste, entreprise,
  * ville, type, début et fin (mois), « J’occupe toujours ce poste »,
- * les principales tâches réalisées (obligatoires, image du client) et la preuve
- * d'expérience, jointe ici même (facultative, 2026-12-30). « Modifier » ouvre la
- * même fenêtre, remplie, avec « Retirer ». La page ne la monte que pendant qu'elle est ouverte.
+ * description. « Modifier » ouvre la même fenêtre, remplie, avec « Retirer ».
+ * La page ne la monte que pendant qu'elle est ouverte.
  */
-export function FenetreExperience({ experience, justificatif, ouverte, onFermer, onEnregistrer, onRetirer }: { experience?: ExperiencePro; /** Celui déjà joint à cette expérience. */ justificatif?: JustificatifPro; ouverte: boolean; onFermer: () => void; onEnregistrer: (x: ExperiencePro, justificatif?: JustificatifPro) => Promise<void>; onRetirer: (id: string) => Promise<void> }) {
+export function FenetreExperience({ experience, ouverte, onFermer, onEnregistrer, onRetirer }: { experience?: ExperiencePro; ouverte: boolean; onFermer: () => void; onEnregistrer: (x: ExperiencePro) => Promise<void>; onRetirer: (id: string) => Promise<void> }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.experience' })
   const { t: tc } = useTranslation()
   // Une ville choisie seule : celles du découpage géographique, rangées par région, avec une recherche.
@@ -39,7 +36,7 @@ export function FenetreExperience({ experience, justificatif, ouverte, onFermer,
           debut: z.string().min(1, t('erreurs.debut')),
           fin: z.string(),
           enCours: z.boolean(),
-          description: z.string().trim().min(1, t('erreurs.taches')),
+          description: z.string(),
         })
         .refine((v) => v.enCours || !!v.fin, { path: ['fin'], message: t('erreurs.fin') })
         .refine((v) => v.enCours || !v.fin || !v.debut || v.fin >= v.debut, { path: ['fin'], message: t('erreurs.finAvant') }),
@@ -61,16 +58,11 @@ export function FenetreExperience({ experience, justificatif, ouverte, onFermer,
   })
   const e = formState.errors
   const enCours = watch('enCours')
-  const [fichier, setFichier] = useState<File>()
 
   const enregistrer = async (v: Valeurs) => {
     try {
-      const id = experience?.id ?? newId('exp')
-      // La preuve d'expérience choisie est enregistrée tout de suite, rattachée à l'expérience.
-      const joint = fichier ? await joindreFichier(fichier) : undefined
-      const j: JustificatifPro | undefined = joint && fichier ? { id: newId('just'), categorie: 'experience', fichierId: joint.id, nom: fichier.name, taille: fichier.size, pour: id } : undefined
       await onEnregistrer({
-        id,
+        id: experience?.id ?? newId('exp'),
         poste: v.poste.trim(),
         entreprise: v.entreprise.trim(),
         ville: v.ville,
@@ -78,7 +70,7 @@ export function FenetreExperience({ experience, justificatif, ouverte, onFermer,
         debut: v.debut,
         fin: v.enCours ? undefined : v.fin,
         description: v.description.trim() || undefined,
-      }, j)
+      })
       toast.success(experience ? t('modifiee') : t('ajoutee'))
       onFermer()
     } catch (err) {
@@ -147,10 +139,9 @@ export function FenetreExperience({ experience, justificatif, ouverte, onFermer,
         </Champ>
       </div>
       <CaseACocher label={t('enCours')} checked={enCours} onCheckedChange={(v) => setValue('enCours', v === true, { shouldValidate: formState.isSubmitted })} />
-      <Champ id="exp-description" label={t('taches')} requis erreur={e.description?.message}>
-        <Textarea id="exp-description" rows={3} maxLength={600} placeholder={t('descriptionExemple')} aria-invalid={!!e.description || undefined} {...register('description')} />
+      <Champ id="exp-description" label={t('description')} facultatif>
+        <Textarea id="exp-description" rows={3} maxLength={600} placeholder={t('descriptionExemple')} {...register('description')} />
       </Champ>
-      <ChampJustificatif titre={t('justificatif')} existant={justificatif} fichier={fichier} onFichier={setFichier} />
     </Fenetre>
   )
 }

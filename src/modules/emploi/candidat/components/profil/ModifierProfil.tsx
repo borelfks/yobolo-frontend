@@ -463,9 +463,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                 <span className="rounded-md border border-border px-2.5 py-1.5 text-meta whitespace-pre-line text-foreground-soft">{x.description}</span>
               </span>
             )}
-            <span className="text-meta text-muted-foreground">
-              <EtatJustificatif libelle={te('parcours.preuve')} j={justificatifDe(justifs, x.id, 'experience')} />
-            </span>
           </CarteParcours>
         ))}
       </SectionParcours>
@@ -783,12 +780,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         <FenetreExperience
           ouverte
           experience={experience.experience}
-          justificatif={experience.experience ? justificatifDe(justifs, experience.experience.id, 'experience') : undefined}
           onFermer={() => setExperience(null)}
-          onEnregistrer={async (x, j) => {
-            setValue('experiences', experience.experience ? watch('experiences').map((y) => (y.id === x.id ? x : y)) : [x, ...watch('experiences')], { shouldDirty: true })
-            if (j) setValue('justificatifs', avecJustificatif(watch('justificatifs'), j), { shouldDirty: true })
-          }}
+          onEnregistrer={async (x) => setValue('experiences', experience.experience ? watch('experiences').map((y) => (y.id === x.id ? x : y)) : [x, ...watch('experiences')], { shouldDirty: true })}
           onRetirer={async (id) => {
             setValue('experiences', watch('experiences').filter((y) => y.id !== id), { shouldDirty: true })
             setValue('justificatifs', sansJustificatifDe(watch('justificatifs'), id), { shouldDirty: true })
