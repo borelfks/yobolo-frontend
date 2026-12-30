@@ -238,7 +238,8 @@ export function AsideProfil({ onglet, compte, profil }: { onglet: OngletProfil; 
           </CarteAside>
         </>
       )}
-      <CarteBureau />
+      {/* Pas sur l'onglet Visibilité (demande du 2026-12-30). */}
+      {onglet !== 'visibilite' && <CarteBureau />}
     </aside>
   )
 }
