@@ -228,7 +228,10 @@ export function AsideTalent({ talent, domaine, autres, total, valide }: { talent
     <>
       <CartePro titre={t('contact')} serree>
         <div id="contact" className="flex scroll-mt-24 flex-col gap-1.5 text-sm">
-          {valide ? (
+          {valide && p.visibilite.coordonnees === false ? (
+            // Le talent a masqué ses coordonnées (Profil professionnel › Visibilité, 2026-12-29).
+            <span className="text-muted-foreground">{t('coordonneesMasquees')}</span>
+          ) : valide ? (
             <>
               <span className="font-semibold">{c.telephone}</span>
               {email && <span className="[overflow-wrap:anywhere]">{email}</span>}

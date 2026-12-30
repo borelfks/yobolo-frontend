@@ -53,7 +53,9 @@ function ListeTalents() {
 
   type Ligne = (typeof tous)[number]
   const passe = (x: Ligne, sauf?: FiltreTalent) => passeFiltres((f) => valeursTalent(x, f), selection, FILTRES_TALENTS, sauf) && (!permis || x.profil.permis.length > 0) && (!q || texteTalent(x).includes(q))
-  const deLaDispo = tous.filter((x) => !dispo || dispoDe(x) === dispo)
+  // Venu de « Profils suggérés par YIBOLO » : sans les talents qui ne veulent pas être suggérés (2026-12-29).
+  const suggeres = params.get('offre') ? tous.filter((x) => x.profil.visibilite.suggere !== false) : tous
+  const deLaDispo = suggeres.filter((x) => !dispo || dispoDe(x) === dispo)
   const liste = trierTalents(
     deLaDispo.filter((x) => passe(x)),
     tri,

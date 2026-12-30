@@ -64,6 +64,8 @@ function EtapeDuDossier({ etape }: { etape: Etape }) {
     if (etape === '') return <ApercuProfil compte={account} profil={profil} />
     // En vérification : rien ne se modifie avant la décision de YIBOLO.
     if (etape === 'modifier' && enVerification(profil)) return <Navigate to={ROUTES.profilPro()} replace />
+    // La visibilité est un onglet de « Modifier mon profil candidat » (2026-12-29) ; en vérification, l'ancienne page reste.
+    if (etape === 'confidentialite' && !enVerification(profil)) return <Navigate to={`${ROUTES.profilPro('modifier')}?onglet=visibilite`} replace />
     // Chaque page de l'espace du profil a son fil d'Ariane : « Profil professionnel › la page ».
     const vues = {
       soumis: { titre: td('soumis.titre'), vue: <DossierSoumis compte={account} profil={profil} /> },

@@ -535,7 +535,8 @@
       "aucunAvis": "No company has reviewed this talent yet.",
       "introuvable": "This talent is no longer visible.",
       "postes": "Positions sought",
-      "outils": "Tools mastered"
+      "outils": "Tools mastered",
+      "coordonneesMasquees": "This candidate shares their contact details after applying or with their consent."
     },
     "suggestion": "Profiles suggested by YIBOLO for “{{offre}}”: same sector and same offer type. Remove a filter to see more.",
     "suggestionCandidatures": "See the offer’s applications"

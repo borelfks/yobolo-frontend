@@ -5,25 +5,30 @@ import { useNavigate } from '@tanstack/react-router'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { ArrowRight, Briefcase, CircleCheck, GraduationCap, Globe, Info, MapPin, UserRound } from 'lucide-react'
+import { ArrowRight, Briefcase, CalendarClock, Check, CircleCheck, Eye, FileCheck2, FileText, GraduationCap, Globe, Info, Layers, ListChecks, Mail, MapPin, MessageSquareText, ShieldCheck, Sparkles, Target, UserRound, type LucideIcon } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
-import { ElementParcours, LigneParcours, RubriqueProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
+import { ChoixVisibilite, ElementParcours, LigneParcours, RubriqueProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
+import { AsideProfil, EnTeteProfilCandidat, GroupeChamps, LigneReglage, OngletsFormulaire, type OngletProfil } from '@/modules/emploi/candidat/components/profil/CadreModifierProfil'
 import { FenetreExperience } from '@/modules/emploi/candidat/components/profil/FenetreExperience'
 import { FenetreFormation } from '@/modules/emploi/candidat/components/profil/FenetreFormation'
 import { EnTeteDossier } from '@/modules/emploi/candidat/components/dossier/EnTeteDossier'
-import { CarteCompte, EnTeteCompte } from '@/shared/blocs/CadreCompte'
+import { Carte } from '@/shared/blocs/Fiche'
 import { CadrePhoto } from '@/shared/blocs/CadrePhoto'
 import { CaseACocher, Champ, ChampTelephone, Encadre, ListeDeroulante, ListeEtiquettes, ListeMultiple, PiedFormulaire } from '@/shared/blocs/Formulaire'
 import { useMotsClesFilieres } from '@/shared/hooks/useMotsClesFilieres'
+import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
+import { Badge } from '@/shared/shadcn/badge'
+import { Switch } from '@/shared/shadcn/switch'
+import { Lien } from '@/shared/ui/Lien'
 import { Button } from '@/shared/shadcn/button'
 import { Checkbox } from '@/shared/shadcn/checkbox'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { Compte, DiplomePro, ExperiencePro, ProfilPro } from '@/shared/types'
-import { CONTRATS, DISPONIBILITES, EXPERIENCES } from '@/shared/utils/emploi'
+import type { Compte, DiplomePro, ExperiencePro, NiveauLangue, ProfilPro } from '@/shared/types'
+import { CONTRATS, DISPONIBILITES, EXPERIENCES, MODES_TRAVAIL, NIVEAUX_LANGUE } from '@/shared/utils/emploi'
 import { allerALErreur } from '@/shared/utils/erreurs'
 import { aChange } from '@/shared/utils/modifications'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
@@ -31,6 +36,22 @@ import { actifsDansLOrdre } from '@/shared/utils/referentiels'
 import { ROUTES } from '@/shared/utils/routes'
 import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/telephone'
 import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
+
+/** Les onglets de la modification, dans l'ordre des images du client. */
+const ONGLETS: { cle: OngletProfil; icone: LucideIcon }[] = [
+  { cle: 'infos', icone: UserRound },
+  { cle: 'projet', icone: Briefcase },
+  { cle: 'parcours', icone: Layers },
+  { cle: 'visibilite', icone: Eye },
+]
+/** Les champs de chaque onglet (une erreur ouvre l'onglet qui la porte). */
+const CHAMPS_INFOS = ['prenom', 'nom', 'telephone', 'email', 'pays', 'region', 'ville']
+const CHAMPS_PROJET = ['metiers', 'filiere', 'domaine', 'contrats', 'experience', 'disponibilite', 'apropos']
+/** Les pièces vérifiées montrées dans « Informations personnelles ». */
+const PIECES_VERIFIEES = ['identite', 'diplome'] as const
+
+/** La visibilité d'un profil qui n'en a pas encore. */
+const VISIBILITE_DEFAUT = { profil: true, salaire: false, ageNationalite: false, whatsapp: true }
 
 /** Les langues proposées dans le profil professionnel : le français et l'anglais. */
 const LANGUES_PROFIL = ['Français', 'Anglais']
@@ -60,6 +81,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.modifier' })
   const { t: td } = useTranslation('candidat', { keyPrefix: 'dossier' })
   const { t: tp } = useTranslation('candidat', { keyPrefix: 'profilPro' })
+  const { t: te } = useTranslation('candidat', { keyPrefix: 'profilPro.edition' })
   const { t: tc } = useTranslation()
   const navigate = useNavigate()
   const comptes = useComptes()
@@ -102,6 +124,14 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     cemac: profil?.mobiliteCemac ?? false,
     villes: profil?.villes ?? [],
     langues: (profil?.langues ?? []).map((l) => l.langue),
+    // Le niveau de chaque langue (onglet « Parcours et langues », 2026-12-29).
+    niveaux: Object.fromEntries((profil?.langues ?? []).map((l) => [l.langue, l.niveau])) as Record<string, NiveauLangue>,
+    modes: [...(profil?.modes ?? [])] as string[],
+    // La visibilité (onglet « Visibilité »), enregistrée avec le reste du formulaire.
+    visible: profil?.visibilite.profil ?? true,
+    voirCv: profil?.visibilite.cv !== false,
+    coordonnees: profil?.visibilite.coordonnees !== false,
+    suggere: profil?.visibilite.suggere !== false,
     // Le parcours : en attente jusqu'à « Enregistrer », comme le reste du formulaire.
     diplomes: profil?.diplomes ?? [],
     experiences: profil?.experiences ?? [],
@@ -131,6 +161,12 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         cemac: z.boolean(),
         villes: z.array(z.string()),
         langues: z.array(z.string()),
+        niveaux: z.record(z.string(), z.custom<NiveauLangue>()),
+        modes: z.array(z.string()),
+        visible: z.boolean(),
+        voirCv: z.boolean(),
+        coordonnees: z.boolean(),
+        suggere: z.boolean(),
         diplomes: z.array(z.custom<DiplomePro>()),
         experiences: z.array(z.custom<ExperiencePro>()),
       }),
@@ -182,8 +218,10 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       villes: v.villes,
       diplomes: v.diplomes,
       experiences: v.experiences,
-      // Une langue gardée garde son niveau ; une nouvelle est « courant ».
-      langues: v.langues.map((l) => anciennes.find((x) => x.langue === l) ?? { langue: l, niveau: 'courant' }),
+      // Le niveau choisi ; sinon celui déjà enregistré ; une nouvelle langue est « courant ».
+      langues: v.langues.map((l) => ({ langue: l, niveau: v.niveaux[l] ?? anciennes.find((x) => x.langue === l)?.niveau ?? 'courant' })),
+      modes: MODES_TRAVAIL.filter((m) => v.modes.includes(m)),
+      visibilite: { ...(profil?.visibilite ?? VISIBILITE_DEFAUT), profil: v.visible, cv: v.voirCv, coordonnees: v.coordonnees, suggere: v.suggere },
     })
   }
 
@@ -207,6 +245,184 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     }
   }
 
+  const basculer = (cle: 'contrats' | 'langues' | 'modes', valeur: string, oui: boolean) => setValue(cle, oui ? [...watch(cle), valeur] : watch(cle).filter((x) => x !== valeur), choix)
+
+  // Les onglets de la modification (images du client, 2026-12-29) ; `?onglet=visibilite` ouvre la visibilité.
+  const [recherche] = useParametresRecherche()
+  const [ongletActif, setOnglet] = useState<OngletProfil>(() => ONGLETS.find((o) => o.cle === recherche.get('onglet'))?.cle ?? 'infos')
+  const photoVue = watch('photo') || compte.avatar || undefined
+  const lieuVu = [watch('ville'), watch('region'), watch('pays')].filter(Boolean).join(', ')
+  /** L'état d'une pièce du dossier : vérifiée par YIBOLO, envoyée, ou à ajouter. */
+  const etatPiece = (c: (typeof PIECES_VERIFIEES)[number]) => {
+    const docs = (profil?.justificatifs ?? []).filter((j) => j.categorie === c)
+    return docs.length === 0 ? 'manquant' : docs.every((j) => j.verifie) ? 'verifie' : 'envoye'
+  }
+
+  /* Les groupes de champs, les mêmes à la création (rubriques) et à la modification (onglets). */
+  const identite = (
+    <div className="flex min-w-0 flex-1 flex-col gap-3.5">
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        <Champ id="mp-prenom" label={t('prenom')} requis erreur={e.prenom?.message}>
+          <Input id="mp-prenom" autoComplete="given-name" aria-invalid={!!e.prenom || undefined} {...register('prenom')} />
+        </Champ>
+        <Champ id="mp-nom" label={t('nom')} requis erreur={e.nom?.message}>
+          <Input id="mp-nom" autoComplete="family-name" aria-invalid={!!e.nom || undefined} {...register('nom')} />
+        </Champ>
+        <Champ id="mp-naissance" label={t('naissance')} facultatif>
+          <Input id="mp-naissance" type="date" {...register('naissance')} />
+        </Champ>
+      </div>
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <Champ id="mp-telephone" label={t('telephone')} requis aide={t('telephoneAide')} erreur={e.telephone?.message}>
+          <ChampTelephone id="mp-telephone" taille="md" autoComplete="tel" aria-invalid={!!e.telephone || undefined} {...register('telephone')} />
+          <CaseACocher label={tc('formulaire.whatsapp')} checked={watch('whatsapp')} onCheckedChange={(x) => setValue('whatsapp', x === true, { shouldDirty: true })} className="mt-1 text-meta" />
+        </Champ>
+        <Champ id="mp-email" label={t('email')} requis erreur={e.email?.message}>
+          <Input id="mp-email" type="email" autoComplete="email" aria-invalid={!!e.email || undefined} {...register('email')} />
+        </Champ>
+      </div>
+    </div>
+  )
+  const lieu = (
+    <div className="grid gap-3.5 sm:grid-cols-3">
+      <Champ id="mp-pays" label={t('pays')} requis erreur={e.pays?.message}>
+        <ListeDeroulante
+          id="mp-pays"
+          valeur={pays}
+          onChange={(v) => {
+            setValue('pays', v, choix)
+            setValue('region', '', choix)
+            setValue('ville', '', choix)
+          }}
+          placeholder={t('choisir')}
+          invalide={!!e.pays}
+          options={listePays.map((p) => ({ value: p, label: p }))}
+        />
+      </Champ>
+      <Champ id="mp-region" label={t('region')} requis erreur={e.region?.message}>
+        <ListeDeroulante
+          id="mp-region"
+          valeur={region}
+          onChange={(v) => {
+            setValue('region', v, choix)
+            setValue('ville', '', choix)
+          }}
+          placeholder={t('choisir')}
+          invalide={!!e.region}
+          disabled={!pays}
+          options={regions.filter((r) => r.pays === pays).map((r) => ({ value: r.nom, label: r.nom }))}
+        />
+      </Champ>
+      <Champ id="mp-ville" label={t('ville')} requis erreur={e.ville?.message}>
+        <ListeDeroulante id="mp-ville" valeur={watch('ville')} onChange={(v) => setValue('ville', v, choix)} placeholder={t('choisir')} invalide={!!e.ville} disabled={!region} recherche={t('villeRecherche')} options={optionsVilles} />
+      </Champ>
+    </div>
+  )
+  // La mobilité : les villes souhaitées, puis la zone CEMAC avec ses pays écrits.
+  const mobilite = (
+    <>
+      <Champ id="mp-villes" label={t('villes')} facultatif aide={t('villesAide')}>
+        <ListeMultiple id="mp-villes" valeurs={watch('villes')} onChange={(v) => setValue('villes', v, choix)} placeholder={t('villesPlaceholder')} recherche={t('villeRecherche')} options={toutesVilles} />
+      </Champ>
+      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft">
+        <Checkbox className="mt-0.5" checked={watch('cemac')} onCheckedChange={(v) => setValue('cemac', v === true, choix)} />
+        <span className="flex flex-col gap-0.5">
+          <b className="text-sm text-foreground">{t('cemacLong')}</b>
+          <span className="text-sm text-foreground-soft">{t('cemacPays')}</span>
+        </span>
+      </label>
+    </>
+  )
+  const metiers = (
+    <Champ id="mp-metier" label={t('metier')} requis aide={t('metierAide')} erreur={e.metiers?.message}>
+      <ListeEtiquettes id="mp-metier" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('metierPlaceholder')} invalide={!!e.metiers} />
+    </Champ>
+  )
+  const types = (
+    <fieldset id="mp-contrats" className="flex flex-col gap-2" aria-invalid={!!e.contrats || undefined}>
+      <legend className={creation ? 'mb-2 text-sm font-bold text-foreground' : 'sr-only'}>
+        {t('types')} <span className="text-destructive">*</span>
+      </legend>
+      <div className="grid gap-2 sm:grid-cols-3">
+        {CONTRATS.map((c) => (
+          <CaseACocher
+            key={c}
+            label={tc(`emploi.contrats.${c}`)}
+            className="rounded-md border border-border px-3.5 py-3 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft"
+            checked={watch('contrats').includes(c)}
+            onCheckedChange={(x) => basculer('contrats', c, x === true)}
+          />
+        ))}
+      </div>
+      {e.contrats?.message && <p className="text-xs font-semibold text-destructive">{e.contrats.message}</p>}
+    </fieldset>
+  )
+  const ciblage = (
+    <>
+      <Champ id="mp-domaine" label={t('domaine')} requis erreur={e.domaine?.message}>
+        <ListeDeroulante id="mp-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('domainePlaceholder')} invalide={!!e.domaine} recherche={tc('formulaire.rechercherDomaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} />
+      </Champ>
+      <Champ id="mp-filiere" label={t('filiere')} requis erreur={e.filiere?.message}>
+        <ListeDeroulante id="mp-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('filierePlaceholder')} invalide={!!e.filiere} recherche={tc('formulaire.rechercherFiliere')} options={filieres.map((f) => ({ value: f.id, label: f.nom, motsCles: motsCles(f.id) }))} />
+      </Champ>
+      <Champ id="mp-experience" label={t('experience')} requis erreur={e.experience?.message}>
+        <ListeDeroulante id="mp-experience" valeur={watch('experience')} onChange={(v) => setValue('experience', v, choix)} placeholder={t('choisir')} invalide={!!e.experience} options={EXPERIENCES.map((x) => ({ value: x, label: tc(`emploi.experiences.${x}`) }))} />
+      </Champ>
+    </>
+  )
+  const disponibilite = (
+    <Champ id="mp-disponibilite" label={t('disponibilite')} requis erreur={e.disponibilite?.message}>
+      <ListeDeroulante id="mp-disponibilite" valeur={watch('disponibilite')} onChange={(v) => setValue('disponibilite', v, choix)} placeholder={t('choisir')} invalide={!!e.disponibilite} options={DISPONIBILITES.map((d) => ({ value: d, label: tc(`emploi.disponibilites.${d}`) }))} />
+    </Champ>
+  )
+  const presentation = (
+    <Champ id="mp-apropos" label={t('apropos')} requis aide={t('aproposAide')} erreur={e.apropos?.message}>
+      <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={t('aproposPlaceholder')} aria-invalid={!!e.apropos || undefined} {...register('apropos')} />
+    </Champ>
+  )
+  const parcours = (
+    <>
+      <LigneParcours libelle={tp('libelleFormation')} icone={GraduationCap} ajouter={tp('ajouterFormation')} onAjouter={() => setFormation({})}>
+        {watch('diplomes').map((d) => (
+          <ElementParcours key={d.id} titre={d.intitule} detail={[d.etablissement, d.annee].filter(Boolean).join(' · ')} onModifier={() => setFormation({ diplome: d })} libelle={tp('modifierElement', { nom: d.intitule })} />
+        ))}
+      </LigneParcours>
+      <LigneParcours libelle={tp('libelleExperience')} icone={Briefcase} ajouter={tp('ajouterExperience')} onAjouter={() => setExperience({})}>
+        {watch('experiences').map((x) => (
+          <ElementParcours key={x.id} titre={x.poste} detail={[x.entreprise, x.ville].filter(Boolean).join(' · ')} onModifier={() => setExperience({ experience: x })} libelle={tp('modifierElement', { nom: x.poste })} />
+        ))}
+      </LigneParcours>
+    </>
+  )
+  const competences = (
+    <Champ id="mp-competences" label={t('competences')} facultatif aide={t('competencesAide')}>
+      <ListeEtiquettes id="mp-competences" valeurs={watch('competences')} onChange={(v) => setValue('competences', v, choix)} placeholder={t('competencesPlaceholder')} />
+    </Champ>
+  )
+  // Le français et l'anglais seulement (2026-12-28), chacun avec son niveau (2026-12-29).
+  const langues = (
+    <fieldset className="flex flex-col gap-2.5">
+      <legend className={creation ? 'mb-2 text-sm font-bold text-foreground' : 'sr-only'}>{t('langues')}</legend>
+      {LANGUES_PROFIL.map((l) => {
+        const choisie = watch('langues').includes(l)
+        return (
+          <div key={l} className="grid items-center gap-2 sm:grid-cols-[160px_minmax(0,240px)]">
+            <CaseACocher label={l} checked={choisie} onCheckedChange={(x) => basculer('langues', l, x === true)} />
+            {choisie && (
+              <ListeDeroulante
+                id={`mp-niveau-${l}`}
+                valeur={watch('niveaux')[l] ?? ''}
+                onChange={(v) => setValue('niveaux', { ...watch('niveaux'), [l]: NIVEAUX_LANGUE.find((n) => n === v) ?? 'courant' }, choix)}
+                placeholder={te('niveau')}
+                options={NIVEAUX_LANGUE.map((n) => ({ value: n, label: tc(`emploi.niveauxLangue.${n}`) }))}
+              />
+            )}
+          </div>
+        )
+      })}
+    </fieldset>
+  )
+
   const enregistrer = handleSubmit(
     async (v) => {
       const autres = comptes.filter((c) => c.id !== compte.id)
@@ -224,215 +440,209 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         toast.error(tc('errors.save'))
       }
     },
-    () => allerALErreur(),
+    (erreurs) => {
+      // Une erreur dans un autre onglet l'ouvre, puis la page descend jusqu'au champ.
+      const cles = Object.keys(erreurs)
+      const onglet = cles.some((c) => CHAMPS_INFOS.includes(c)) ? 'infos' : cles.some((c) => CHAMPS_PROJET.includes(c)) ? 'projet' : undefined
+      if (!creation && onglet && onglet !== ongletActif) {
+        setOnglet(onglet)
+        window.setTimeout(() => allerALErreur(), 50)
+      } else allerALErreur()
+    },
   )
-
-  const basculer = (cle: 'contrats' | 'langues', valeur: string, oui: boolean) => setValue(cle, oui ? [...watch(cle), valeur] : watch(cle).filter((x) => x !== valeur), choix)
 
   return (
     <form noValidate onSubmit={(ev) => void enregistrer(ev)} className="flex flex-col gap-2 lg:gap-4">
       {creation ? (
-        // La création : l'étape 1 du dossier, avec ses trois étapes en haut.
-        <EnTeteDossier etape={0} titre={td('profil.titre')} texte={td('profil.texte')}>
-          <Encadre ton="succes" icone={CircleCheck}>
-            <b>{td('profil.cv')}</b> {td('profil.cvSuite')}
-          </Encadre>
-        </EnTeteDossier>
-      ) : (
-        <CarteCompte>
-          <EnTeteCompte titre={t('titre')} texte={t('texte')} />
-        </CarteCompte>
-      )}
-
-      <RubriqueProfil icone={UserRound} titre={t('personnelles')} ouverte forcee={!!(e.prenom || e.nom || e.telephone || e.email)}>
-        {/* La photo du profil professionnel à gauche ; l'identité sur une ligne, le contact sur la suivante. */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
-          <CadrePhoto taille={120} photo={watch('photo') || undefined} onChange={(x) => setValue('photo', x, choix)} alt={t('photoAlt', { nom: compte.name })} />
-          <div className="flex min-w-0 flex-1 flex-col gap-3.5">
-            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-              <Champ id="mp-prenom" label={t('prenom')} requis erreur={e.prenom?.message}>
-            <Input id="mp-prenom" autoComplete="given-name" aria-invalid={!!e.prenom || undefined} {...register('prenom')} />
-          </Champ>
-              <Champ id="mp-nom" label={t('nom')} requis erreur={e.nom?.message}>
-            <Input id="mp-nom" autoComplete="family-name" aria-invalid={!!e.nom || undefined} {...register('nom')} />
-          </Champ>
-              <Champ id="mp-naissance" label={t('naissance')} facultatif>
-            <Input id="mp-naissance" type="date" {...register('naissance')} />
-          </Champ>
+        <>
+          {/* La création : l'étape 1 du dossier, avec ses trois étapes en haut, et les rubriques l'une sous l'autre. */}
+          <EnTeteDossier etape={0} titre={td('profil.titre')} texte={td('profil.texte')}>
+            <Encadre ton="succes" icone={CircleCheck}>
+              <b>{td('profil.cv')}</b> {td('profil.cvSuite')}
+            </Encadre>
+          </EnTeteDossier>
+          <RubriqueProfil icone={UserRound} titre={t('personnelles')} ouverte forcee={!!(e.prenom || e.nom || e.telephone || e.email)}>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
+              <CadrePhoto taille={120} photo={watch('photo') || undefined} onChange={(x) => setValue('photo', x, choix)} alt={t('photoAlt', { nom: compte.name })} />
+              {identite}
             </div>
+          </RubriqueProfil>
+          <RubriqueProfil icone={MapPin} titre={t('localisationMobilite')} forcee={!!(e.pays || e.region || e.ville)}>
+            {lieu}
+            <div className="flex flex-col gap-3.5 border-t border-border pt-4">
+              <div className="flex flex-col gap-0.5">
+                <h3 className="text-base font-bold text-foreground">{t('mobilite')}</h3>
+                <p className="text-sm text-foreground-soft">{t('mobiliteQuestion')}</p>
+              </div>
+              {mobilite}
+            </div>
+          </RubriqueProfil>
+          <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.experience || e.disponibilite || e.apropos)}>
+            {metiers}
+            {types}
             <div className="grid gap-3.5 sm:grid-cols-2">
-              <Champ id="mp-telephone" label={t('telephone')} requis aide={t('telephoneAide')} erreur={e.telephone?.message}>
-            <ChampTelephone id="mp-telephone" taille="md" autoComplete="tel" aria-invalid={!!e.telephone || undefined} {...register('telephone')} />
-            <CaseACocher label={tc('formulaire.whatsapp')} checked={watch('whatsapp')} onCheckedChange={(x) => setValue('whatsapp', x === true, { shouldDirty: true })} className="mt-1 text-meta" />
-          </Champ>
-              <Champ id="mp-email" label={t('email')} requis erreur={e.email?.message}>
-            <Input id="mp-email" type="email" autoComplete="email" aria-invalid={!!e.email || undefined} {...register('email')} />
-          </Champ>
+              {ciblage}
+              {disponibilite}
             </div>
-          </div>
-        </div>
-      </RubriqueProfil>
-
-      <RubriqueProfil icone={MapPin} titre={t('localisationMobilite')} forcee={!!(e.pays || e.region || e.ville)}>
-        <div className="grid gap-3.5 sm:grid-cols-3">
-          <Champ id="mp-pays" label={t('pays')} requis erreur={e.pays?.message}>
-            <ListeDeroulante
-              id="mp-pays"
-              valeur={pays}
-              onChange={(v) => {
-                setValue('pays', v, choix)
-                setValue('region', '', choix)
-                setValue('ville', '', choix)
-              }}
-              placeholder={t('choisir')}
-              invalide={!!e.pays}
-              options={listePays.map((p) => ({ value: p, label: p }))}
-            />
-          </Champ>
-          <Champ id="mp-region" label={t('region')} requis erreur={e.region?.message}>
-            <ListeDeroulante
-              id="mp-region"
-              valeur={region}
-              onChange={(v) => {
-                setValue('region', v, choix)
-                setValue('ville', '', choix)
-              }}
-              placeholder={t('choisir')}
-              invalide={!!e.region}
-              disabled={!pays}
-              options={regions.filter((r) => r.pays === pays).map((r) => ({ value: r.nom, label: r.nom }))}
-            />
-          </Champ>
-          <Champ id="mp-ville" label={t('ville')} requis erreur={e.ville?.message}>
-            <ListeDeroulante id="mp-ville" valeur={watch('ville')} onChange={(v) => setValue('ville', v, choix)} placeholder={t('choisir')} invalide={!!e.ville} disabled={!region} recherche={t('villeRecherche')} options={optionsVilles} />
-          </Champ>
-        </div>
-        {/* La mobilité, dite clairement : la question, les villes souhaitées, puis la zone CEMAC avec ses pays écrits. */}
-        <div className="flex flex-col gap-3.5 border-t border-border pt-4">
-          <div className="flex flex-col gap-0.5">
-            <h3 className="text-base font-bold text-foreground">{t('mobilite')}</h3>
-            <p className="text-sm text-foreground-soft">{t('mobiliteQuestion')}</p>
-          </div>
-          <Champ id="mp-villes" label={t('villes')} facultatif aide={t('villesAide')}>
-            <ListeMultiple id="mp-villes" valeurs={watch('villes')} onChange={(v) => setValue('villes', v, choix)} placeholder={t('villesPlaceholder')} recherche={t('villeRecherche')} options={toutesVilles} />
-          </Champ>
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft">
-            <Checkbox className="mt-0.5" checked={watch('cemac')} onCheckedChange={(v) => setValue('cemac', v === true, choix)} />
-            <span className="flex flex-col gap-0.5">
-              <b className="text-sm text-foreground">{t('cemacLong')}</b>
-              <span className="text-sm text-foreground-soft">{t('cemacPays')}</span>
-            </span>
-          </label>
-        </div>
-      </RubriqueProfil>
-
-      <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.experience || e.disponibilite || e.apropos)}>
-        <Champ id="mp-metier" label={t('metier')} requis aide={t('metierAide')} erreur={e.metiers?.message}>
-          <ListeEtiquettes id="mp-metier" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('metierPlaceholder')} invalide={!!e.metiers} />
-        </Champ>
-        <fieldset id="mp-contrats" className="flex flex-col gap-2" aria-invalid={!!e.contrats || undefined}>
-          <legend className="mb-2 text-sm font-bold text-foreground">
-            {t('types')} <span className="text-destructive">*</span>
-          </legend>
-          <div className="grid gap-2 sm:grid-cols-3">
-            {CONTRATS.map((c) => (
-              <CaseACocher
-                key={c}
-                label={tc(`emploi.contrats.${c}`)}
-                className="rounded-md border border-border px-3.5 py-3 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft"
-                checked={watch('contrats').includes(c)}
-                onCheckedChange={(x) => basculer('contrats', c, x === true)}
-              />
-            ))}
-          </div>
-          {e.contrats?.message && <p className="text-xs font-semibold text-destructive">{e.contrats.message}</p>}
-        </fieldset>
-        <div className="grid gap-3.5 sm:grid-cols-2">
-          <Champ id="mp-domaine" label={t('domaine')} requis erreur={e.domaine?.message}>
-            <ListeDeroulante id="mp-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('domainePlaceholder')} invalide={!!e.domaine} recherche={tc('formulaire.rechercherDomaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} />
-          </Champ>
-          <Champ id="mp-filiere" label={t('filiere')} requis erreur={e.filiere?.message}>
-            <ListeDeroulante id="mp-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('filierePlaceholder')} invalide={!!e.filiere} recherche={tc('formulaire.rechercherFiliere')} options={filieres.map((f) => ({ value: f.id, label: f.nom, motsCles: motsCles(f.id) }))} />
-          </Champ>
-          <Champ id="mp-experience" label={t('experience')} requis erreur={e.experience?.message}>
-            <ListeDeroulante id="mp-experience" valeur={watch('experience')} onChange={(v) => setValue('experience', v, choix)} placeholder={t('choisir')} invalide={!!e.experience} options={EXPERIENCES.map((x) => ({ value: x, label: tc(`emploi.experiences.${x}`) }))} />
-          </Champ>
-          <Champ id="mp-disponibilite" label={t('disponibilite')} requis erreur={e.disponibilite?.message}>
-            <ListeDeroulante id="mp-disponibilite" valeur={watch('disponibilite')} onChange={(v) => setValue('disponibilite', v, choix)} placeholder={t('choisir')} invalide={!!e.disponibilite} options={DISPONIBILITES.map((d) => ({ value: d, label: tc(`emploi.disponibilites.${d}`) }))} />
-          </Champ>
-        </div>
-        <Champ id="mp-apropos" label={t('apropos')} requis aide={t('aproposAide')} erreur={e.apropos?.message}>
-          <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={t('aproposPlaceholder')} aria-invalid={!!e.apropos || undefined} {...register('apropos')} />
-        </Champ>
-      </RubriqueProfil>
-
-      <RubriqueProfil icone={Briefcase} titre={tp('parcours')}>
-        <LigneParcours libelle={tp('libelleFormation')} icone={GraduationCap} ajouter={tp('ajouterFormation')} onAjouter={() => setFormation({})}>
-          {watch('diplomes').map((d) => (
-            <ElementParcours key={d.id} titre={d.intitule} detail={[d.etablissement, d.annee].filter(Boolean).join(' · ')} onModifier={() => setFormation({ diplome: d })} libelle={tp('modifierElement', { nom: d.intitule })} />
-          ))}
-        </LigneParcours>
-        <LigneParcours libelle={tp('libelleExperience')} icone={Briefcase} ajouter={tp('ajouterExperience')} onAjouter={() => setExperience({})}>
-          {watch('experiences').map((x) => (
-            <ElementParcours key={x.id} titre={x.poste} detail={[x.entreprise, x.ville].filter(Boolean).join(' · ')} onModifier={() => setExperience({ experience: x })} libelle={tp('modifierElement', { nom: x.poste })} />
-          ))}
-        </LigneParcours>
-      </RubriqueProfil>
-
-      <RubriqueProfil icone={Globe} titre={t('competencesLangues')}>
-        <Champ id="mp-competences" label={t('competences')} facultatif aide={t('competencesAide')}>
-          <ListeEtiquettes id="mp-competences" valeurs={watch('competences')} onChange={(v) => setValue('competences', v, choix)} placeholder={t('competencesPlaceholder')} />
-        </Champ>
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-bold text-foreground">{t('langues')}</legend>
-          {/* Le français et l'anglais seulement (demande du 2026-12-28) ; une autre langue déjà choisie reste enregistrée. */}
-        <div className="flex flex-wrap gap-x-10 gap-y-3">
-          {LANGUES_PROFIL.map((l) => (
-            <CaseACocher key={l} label={l} checked={watch('langues').includes(l)} onCheckedChange={(x) => basculer('langues', l, x === true)} />
-          ))}
-        </div>
-        </fieldset>
-      </RubriqueProfil>
-
-      {!creation && (
-        <Encadre ton="info" icone={Info} className="mx-4 lg:hidden">
-          {t('note')}
-        </Encadre>
-      )}
-      {creation ? (
-        <PiedFormulaire modifie={modifie} className="lg:justify-between">
-          <Button type="button" variant="outline" disabled={!modifie || formState.isSubmitting} onClick={() => void brouillon()}>
-            {td('profil.enregistrerBrouillon')}
-          </Button>
-          <Button type="submit" loading={formState.isSubmitting}>
-            {td('enregistrerContinuer')}
-            <ArrowRight aria-hidden />
-          </Button>
-        </PiedFormulaire>
+            {presentation}
+          </RubriqueProfil>
+          <RubriqueProfil icone={Briefcase} titre={tp('parcours')}>
+            {parcours}
+          </RubriqueProfil>
+          <RubriqueProfil icone={Globe} titre={t('competencesLangues')}>
+            {competences}
+            {langues}
+          </RubriqueProfil>
+          <PiedFormulaire modifie={modifie} className="lg:justify-between">
+            <Button type="button" variant="outline" disabled={!modifie || formState.isSubmitting} onClick={() => void brouillon()}>
+              {td('profil.enregistrerBrouillon')}
+            </Button>
+            <Button type="submit" loading={formState.isSubmitting}>
+              {td('enregistrerContinuer')}
+              <ArrowRight aria-hidden />
+            </Button>
+          </PiedFormulaire>
+        </>
       ) : (
-      <PiedFormulaire
-        modifie={modifie}
-        debut={
-          <Encadre ton="info" icone={Info} className="max-lg:hidden">
-            {t('note')}
+        <>
+          {/* « Modifier mon profil candidat », en quatre onglets (images du client, 2026-12-29). */}
+          <h1 className="px-4 text-titre-sm font-extrabold tracking-[-0.02em] lg:px-0 lg:text-titre">{te('titre')}</h1>
+          <EnTeteProfilCandidat compte={compte} profil={profil} photo={photoVue} metier={watch('metiers')[0]} lieu={lieuVu} onPhoto={(x) => setValue('photo', x, choix)} />
+          <Encadre ton="info" icone={Info} className="max-lg:mx-4">
+            {te('note')}
           </Encadre>
-        }
-      >
-        <Button
-          type="button"
-          variant="outline"
-          disabled={!modifie || formState.isSubmitting}
-          onClick={() => {
-            reset(depart)
-            void navigate({ href: ROUTES.profilPro(), ignoreBlocker: true })
-          }}
-        >
-          {t('annuler')}
-        </Button>
-        <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
-          {t('enregistrer')}
-        </Button>
-      </PiedFormulaire>
+          <OngletsFormulaire onglets={ONGLETS.map((o) => ({ cle: o.cle, icone: o.icone, libelle: te(`onglets.${o.cle}`) }))} actif={ongletActif} onChange={setOnglet}>
+            <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-3">
+              <Carte className="gap-4">
+                {ongletActif === 'infos' && (
+                  <>
+                    <GroupeChamps icone={UserRound} titre={t('personnelles')}>
+                      {identite}
+                      {lieu}
+                    </GroupeChamps>
+                    <GroupeChamps icone={FileCheck2} titre={te('pieces.titre')}>
+                      <ul className="flex flex-col">
+                        {PIECES_VERIFIEES.map((c) => {
+                          const etat = etatPiece(c)
+                          return (
+                            <li key={c} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border py-2.5 text-sm first:border-t-0">
+                              <b className="min-w-0 flex-1 text-foreground">{te(`pieces.${c}`)}</b>
+                              <Badge variant={etat === 'verifie' ? 'green' : etat === 'envoye' ? 'amber' : 'gray'}>{te(`pieces.etats.${etat}`)}</Badge>
+                              <Lien to={ROUTES.profilPro('pieces')} className="text-sm font-bold text-primary underline">
+                                {te('pieces.lien')}
+                              </Lien>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </GroupeChamps>
+                    <GroupeChamps icone={Eye} titre={te('visibilite.titre')}>
+                      <label className="flex items-center gap-3 text-sm font-semibold text-foreground">
+                        <span className="flex-1">{te('visibilite.visible')}</span>
+                        <Switch checked={watch('visible')} onCheckedChange={(x) => setValue('visible', x, choix)} />
+                      </label>
+                      <Button type="button" variant="link" className="self-start px-0" onClick={() => setOnglet('visibilite')}>
+                        {te('visibilite.gerer')}
+                      </Button>
+                    </GroupeChamps>
+                  </>
+                )}
+                {ongletActif === 'projet' && (
+                  <>
+                    <GroupeChamps icone={ListChecks} titre={t('types')}>
+                      {types}
+                    </GroupeChamps>
+                    <GroupeChamps icone={Target} titre={te('ciblage')}>
+                      {metiers}
+                      <div className="grid gap-3.5 sm:grid-cols-3">{ciblage}</div>
+                    </GroupeChamps>
+                    <GroupeChamps icone={MapPin} titre={t('mobilite')}>
+                      <p className="-mt-2 text-sm text-foreground-soft">{t('mobiliteQuestion')}</p>
+                      {mobilite}
+                    </GroupeChamps>
+                    <GroupeChamps icone={CalendarClock} titre={te('disponibiliteFormat')}>
+                      <div className="grid gap-3.5 sm:grid-cols-2">
+                        {disponibilite}
+                        <fieldset className="flex flex-col gap-2">
+                          <legend className="mb-2 text-sm font-bold text-foreground">
+                            {te('format')} <span className="font-normal text-muted-foreground">{te('formatAide')}</span>
+                          </legend>
+                          <div className="flex flex-wrap gap-x-6 gap-y-2">
+                            {MODES_TRAVAIL.map((m) => (
+                              <CaseACocher key={m} label={tc(`emploi.modes.${m}`)} checked={watch('modes').includes(m)} onCheckedChange={(x) => basculer('modes', m, x === true)} />
+                            ))}
+                          </div>
+                        </fieldset>
+                      </div>
+                    </GroupeChamps>
+                    <GroupeChamps icone={MessageSquareText} titre={t('apropos')}>
+                      {presentation}
+                    </GroupeChamps>
+                  </>
+                )}
+                {ongletActif === 'parcours' && (
+                  <>
+                    <GroupeChamps icone={Briefcase} titre={tp('parcours')}>
+                      {parcours}
+                    </GroupeChamps>
+                    <GroupeChamps icone={Sparkles} titre={t('competences')}>
+                      {competences}
+                    </GroupeChamps>
+                    <GroupeChamps icone={Globe} titre={t('langues')}>
+                      {langues}
+                    </GroupeChamps>
+                  </>
+                )}
+                {ongletActif === 'visibilite' && (
+                  <GroupeChamps icone={ShieldCheck} titre={te('visibilite.parametres')}>
+                    <p className="-mt-2 text-sm text-foreground-soft">{te('visibilite.texte')}</p>
+                    <div className="flex flex-col">
+                      <LigneReglage icone={Eye} titre={te('visibilite.profil')} texte={te('visibilite.profilTexte')}>
+                        <Switch checked={watch('visible')} onCheckedChange={(x) => setValue('visible', x, choix)} aria-label={te('visibilite.profil')} />
+                      </LigneReglage>
+                      <div className="flex flex-col gap-2 pb-3.5 pl-8">
+                        <b className="text-meta text-foreground">{te('visibilite.qui')}</b>
+                        <ChoixVisibilite court visible={watch('visible')} onChange={(x) => setValue('visible', x, choix)} />
+                      </div>
+                      <LigneReglage icone={FileText} titre={te('visibilite.cv')} texte={te('visibilite.cvTexte')}>
+                        <Switch checked={watch('voirCv')} onCheckedChange={(x) => setValue('voirCv', x, choix)} aria-label={te('visibilite.cv')} />
+                      </LigneReglage>
+                      <LigneReglage icone={Mail} titre={te('visibilite.coordonnees')} texte={te('visibilite.coordonneesTexte')}>
+                        <Switch checked={watch('coordonnees')} onCheckedChange={(x) => setValue('coordonnees', x, choix)} aria-label={te('visibilite.coordonnees')} />
+                      </LigneReglage>
+                      <LigneReglage icone={Sparkles} titre={te('visibilite.suggere')} texte={te('visibilite.suggereTexte')}>
+                        <Switch checked={watch('suggere')} onCheckedChange={(x) => setValue('suggere', x, choix)} aria-label={te('visibilite.suggere')} />
+                      </LigneReglage>
+                      <LigneReglage icone={MapPin} titre={te('visibilite.lieu')} texte={[lieuVu, watch('cemac') ? te('visibilite.cemac') : ''].filter(Boolean).join(' · ')}>
+                        <Button type="button" variant="link" size="sm" className="px-0" onClick={() => setOnglet('projet')}>
+                          {te('visibilite.modifier')}
+                        </Button>
+                      </LigneReglage>
+                    </div>
+                  </GroupeChamps>
+                )}
+              </Carte>
+              <AsideProfil onglet={ongletActif} compte={compte} profil={profil} apercu={{ photo: photoVue, metier: watch('metiers')[0], lieu: lieuVu, competences: watch('competences') }} />
+            </div>
+          </OngletsFormulaire>
+          <PiedFormulaire modifie={modifie} garderSur={ROUTES.profilPro('modifier')}>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={!modifie || formState.isSubmitting}
+              onClick={() => {
+                reset(depart)
+                void navigate({ href: ROUTES.profilPro(), ignoreBlocker: true })
+              }}
+            >
+              {t('annuler')}
+            </Button>
+            <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
+              <Check aria-hidden />
+              {t('enregistrer')}
+            </Button>
+          </PiedFormulaire>
+        </>
       )}
       {formation && (
         <FenetreFormation

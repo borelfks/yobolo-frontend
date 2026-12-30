@@ -1405,6 +1405,12 @@ export type VisibiliteProfilPro = {
   competences?: boolean
   formation?: boolean
   experience?: boolean
+  /** « Afficher mon CV » : le CV du profil, téléchargeable par les entreprises (sans valeur : oui ; 2026-12-29). */
+  cv?: boolean
+  /** « Afficher mes coordonnées » (téléphone, e-mail) aux entreprises validées (sans valeur : oui). */
+  coordonnees?: boolean
+  /** « Être suggéré(e) à des employeurs pertinents » : dans « Profils suggérés par YIBOLO » (sans valeur : oui). */
+  suggere?: boolean
 }
 
 /** Le profil professionnel d'une personne (table `profilsPro`, un par compte, `id` = identifiant du compte). */

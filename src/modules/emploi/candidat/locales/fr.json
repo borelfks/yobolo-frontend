@@ -694,7 +694,6 @@
     "complete": "Profil complété à {{pct}} %",
     "modifier": {
       "titre": "Modifier mon profil",
-      "texte": "Mettez à jour vos informations pour présenter un profil à jour et attractif auprès des entreprises.",
       "personnelles": "Informations personnelles",
       "prenom": "Prénom",
       "nom": "Nom",
@@ -726,7 +725,6 @@
       "villes": "Villes où vous aimeriez travailler",
       "villesPlaceholder": "Choisir des villes",
       "langues": "Langues",
-      "note": "La modification de certaines informations peut nécessiter une nouvelle vérification.",
       "annuler": "Annuler",
       "enregistrer": "Enregistrer les modifications",
       "enregistre": "Profil mis à jour",
@@ -1004,7 +1002,106 @@
     "suivre": "Suivre la vérification",
     "completeLibelle": "Profil complété",
     "pourcentage": "{{pct}} %",
-    "verrouille": "Dossier en cours de vérification : vous pourrez le modifier après la décision de YIBOLO."
+    "verrouille": "Dossier en cours de vérification : vous pourrez le modifier après la décision de YIBOLO.",
+    "edition": {
+      "titre": "Modifier mon profil candidat",
+      "note": "Les modifications portant sur des informations ou documents déjà vérifiés peuvent nécessiter une nouvelle vérification par YIBOLO.",
+      "changerPhoto": "Changer la photo",
+      "formatsPhoto": "JPG, PNG (max. 2 Mo)",
+      "ongletsAria": "Rubriques du profil",
+      "onglets": {
+        "infos": "Informations personnelles",
+        "projet": "Projet professionnel",
+        "parcours": "Parcours et langues",
+        "visibilite": "Visibilité"
+      },
+      "pieces": {
+        "titre": "Pièces vérifiées",
+        "identite": "Pièce d’identité",
+        "diplome": "Diplôme(s)",
+        "lien": "Modifier et re-vérifier",
+        "etats": {
+          "verifie": "Vérifié",
+          "envoye": "En vérification",
+          "manquant": "À ajouter"
+        }
+      },
+      "ciblage": "Ciblage de mon projet",
+      "disponibiliteFormat": "Disponibilité et format de travail",
+      "format": "Format de travail préféré",
+      "formatAide": "(si pertinent)",
+      "niveau": "Niveau à choisir",
+      "visibilite": {
+        "titre": "Visibilité et confidentialité",
+        "visible": "Profil visible par les entreprises",
+        "gerer": "Gérer mes préférences de visibilité",
+        "parametres": "Paramètres de visibilité et de confidentialité",
+        "texte": "Définissez comment votre profil est visible auprès des entreprises, quelles informations sont partagées et dans quelles conditions elles peuvent vous contacter.",
+        "profil": "Visibilité de votre profil",
+        "profilTexte": "Rendre mon profil visible auprès des employeurs vérifiés sur YIBOLO.",
+        "qui": "Qui peut voir mon profil ?",
+        "cv": "Afficher mon CV",
+        "cvTexte": "Permettre aux entreprises autorisées de consulter mon CV.",
+        "coordonnees": "Afficher mes coordonnées (téléphone / e-mail)",
+        "coordonneesTexte": "Sinon, elles ne sont partagées qu’après votre candidature ou avec votre accord.",
+        "suggere": "Être suggéré(e) à des employeurs pertinents",
+        "suggereTexte": "Permettre à YIBOLO de recommander mon profil aux entreprises dont les besoins correspondent à mon métier, mes compétences et ma localisation.",
+        "lieu": "Visibilité par localisation et mobilité",
+        "cemac": "Mobilité CEMAC activée",
+        "modifier": "Modifier"
+      },
+      "aside": {
+        "aria": "Aides du profil",
+        "cv": {
+          "titre": "Aperçu du CV YIBOLO",
+          "texte": "Consultez le rendu de votre CV candidat généré par YIBOLO.",
+          "bouton": "Aperçu du CV YIBOLO"
+        },
+        "offres": {
+          "titre": "Voir les opportunités adaptées",
+          "texte": "Découvrez des offres en lien avec votre profil et vos objectifs.",
+          "lien": "Voir les offres"
+        },
+        "formations": {
+          "titre": "Formations recommandées",
+          "texte": "Des formations pour renforcer votre profil et vos chances.",
+          "lien": "Voir les formations"
+        },
+        "choix": {
+          "titre": "À quoi servent ces choix ?",
+          "texte": "Vos sélections permettent à YIBOLO de :",
+          "offres": "filtrer les offres publiques pertinentes pour votre profil ;",
+          "accompagnement": "vous proposer un accompagnement de carrière adapté à vos objectifs."
+        },
+        "parcours": {
+          "titre": "Votre CV YIBOLO vient de ce parcours",
+          "texte": "Décrivez les tâches et résultats concrets : votre CV YIBOLO les reprend tels quels, sans rien inventer."
+        },
+        "justificatifs": {
+          "titre": "Correspondance des justificatifs",
+          "texte": "Les informations de vos formations (établissement, diplôme, spécialité, dates) doivent correspondre aux justificatifs téléversés.",
+          "lien": "Gérer mes justificatifs"
+        },
+        "entreprise": {
+          "titre": "Aperçu côté entreprise",
+          "texte": "Ce que voient les employeurs vérifiés sur YIBOLO lorsqu’ils consultent votre profil.",
+          "verifie": "Vérifié",
+          "competences": "Compétences principales"
+        },
+        "confidentialite": {
+          "titre": "À propos de la confidentialité",
+          "verifiees": "Votre profil est visible uniquement par les entreprises vérifiées par YIBOLO.",
+          "coordonnees": "Vos coordonnées restent masquées si vous le choisissez, jusqu’à votre candidature ou votre accord.",
+          "cv": "Votre CV est partagé selon votre choix ci-contre.",
+          "modifier": "Vous pouvez modifier vos préférences à tout moment."
+        },
+        "bureau": {
+          "titre": "Mon bureau privé",
+          "texte": "Vos entretiens et formations en ligne se préparent dans ce menu.",
+          "ouvrir": "Ouvrir mon bureau privé"
+        }
+      }
+    }
   },
   "apprentissage": {
     "verifiee": "Entreprise vérifiée",

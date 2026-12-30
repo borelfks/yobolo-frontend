@@ -768,6 +768,8 @@ export function useTalents(): Talent[] {
       outils: v.competences === false ? [] : profil.outils,
       diplomes: v.formation === false ? [] : profil.diplomes,
       experiences: v.experience === false ? [] : profil.experiences,
+      // « Afficher mon CV » décoché : les entreprises ne le téléchargent pas (2026-12-29).
+      cvFichierId: v.cv === false ? undefined : profil.cvFichierId,
     }
     return [{ profil: montre, compte: v.photo === false ? { ...compte, avatar: '' } : compte, note, avis: siens.length }]
   })
