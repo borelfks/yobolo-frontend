@@ -380,7 +380,8 @@ function Tableau({ compte }: { compte: Compte }) {
         <GraphiqueCandidatures donnees={parEtat} />
       </div>
       <div className="grid gap-2 lg:grid-cols-2 lg:items-start lg:gap-3">
-        <CarteAFaire taches={taches.map((x) => ({ ...x, desactive: lienGrise(x.to) }))} />
+        {/* « À faire » : ses boutons grisés pour le moment (demande du 2026-12-30). */}
+        <CarteAFaire taches={taches.map((x) => ({ ...x, desactive: true }))} />
         <CartePro titre={t("prochains.titre")}>
           {prochains.length === 0 ? (
             <p className="border-t border-border pt-3.5 text-sm text-muted-foreground">
@@ -402,21 +403,10 @@ function Tableau({ compte }: { compte: Compte }) {
                       {formaterDate(p.quand, "dateHeure")} · {p.detail}
                     </span>
                   </span>
-                  {/* Une rubrique grisée (« Mes formations ») : « Voir » grisé. */}
-                  {lienGrise(p.to) ? (
-                    <Button variant="secondary" size="sm" className="h-[34px] px-3.5" disabled>
-                      {t("aFaire.voir")}
-                    </Button>
-                  ) : (
-                    <Button
-                      asChild
-                      variant="secondary"
-                      size="sm"
-                      className="h-[34px] px-3.5"
-                    >
-                      <Lien to={p.to}>{t("aFaire.voir")}</Lien>
-                    </Button>
-                  )}
+                  {/* « Prochainement » : ses liens grisés pour le moment (demande du 2026-12-30). */}
+                  <Button variant="secondary" size="sm" className="h-[34px] px-3.5" disabled>
+                    {t("aFaire.voir")}
+                  </Button>
                 </li>
               ))}
             </ul>
