@@ -24,7 +24,6 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Switch } from '@/shared/shadcn/switch'
 import { Lien } from '@/shared/ui/Lien'
 import { Button } from '@/shared/shadcn/button'
-import { Checkbox } from '@/shared/shadcn/checkbox'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { Compte, DiplomePro, ExperiencePro, NiveauLangue, ProfilPro } from '@/shared/types'
@@ -247,6 +246,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
 
   // Les onglets de la modification (images du client, 2026-12-29) ; `?onglet=visibilite` ouvre la visibilité.
   const [recherche] = useParametresRecherche()
+  // « Autres villes du … » : coché quand des villes souhaitées sont déjà enregistrées.
+  const [autresVilles, setAutresVilles] = useState(depart.villes.length > 0)
   const [ongletActif, setOnglet] = useState<OngletProfil>(() => ONGLETS.find((o) => o.cle === recherche.get('onglet'))?.cle ?? 'infos')
   const photoVue = watch('photo') || compte.avatar || undefined
   const lieuVu = [watch('ville'), watch('region'), watch('pays')].filter(Boolean).join(', ')
@@ -316,20 +317,32 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       </Champ>
     </div>
   )
-  // La mobilité : les villes souhaitées, puis la zone CEMAC avec ses pays écrits.
+  // La mobilité, comme l'image du client (2026-12-30) : en plus de la ville choisie, « Autres villes du Cameroun »
+  // (qui ouvre la liste des villes souhaitées, celles du pays choisi) et « Autres pays de la CEMAC ».
+  const villesDuPays = toutesVilles.filter((v) => regions.some((r) => r.nom === v.groupe && (!pays || r.pays === pays)) && v.value !== watch('ville'))
   const mobilite = (
-    <>
-      <Champ id="mp-villes" label={t('villes')} facultatif aide={t('villesAide')}>
-        <ListeMultiple id="mp-villes" valeurs={watch('villes')} onChange={(v) => setValue('villes', v, choix)} placeholder={t('villesPlaceholder')} recherche={t('villeRecherche')} options={toutesVilles} />
-      </Champ>
-      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3.5 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft">
-        <Checkbox className="mt-0.5" checked={watch('cemac')} onCheckedChange={(v) => setValue('cemac', v === true, choix)} />
-        <span className="flex flex-col gap-0.5">
-          <b className="text-sm text-foreground">{t('cemacLong')}</b>
-          <span className="text-sm text-foreground-soft">{t('cemacPays')}</span>
-        </span>
-      </label>
-    </>
+    <fieldset className="flex flex-col gap-3">
+      <legend className="mb-2 text-sm font-bold text-foreground">
+        {t('mobiliteGeo')} <span className="font-normal text-muted-foreground">{t('mobiliteGeoAide')}</span>
+      </legend>
+      <div className="flex flex-wrap gap-x-8 gap-y-2">
+        <CaseACocher
+          label={pays ? t('autresVilles', { pays }) : t('autresVillesPays')}
+          checked={autresVilles}
+          onCheckedChange={(x) => {
+            setAutresVilles(x === true)
+            if (x !== true) setValue('villes', [], choix)
+          }}
+        />
+        <CaseACocher label={t('autresPaysCemac')} checked={watch('cemac')} onCheckedChange={(x) => setValue('cemac', x === true, choix)} />
+      </div>
+      <p className="-mt-1 text-xs text-muted-foreground">{t('cemacPays')}</p>
+      {autresVilles && (
+        <Champ id="mp-villes" label={t('villes')} aide={t('villesAide')}>
+          <ListeMultiple id="mp-villes" valeurs={watch('villes')} onChange={(v) => setValue('villes', v, choix)} placeholder={t('villesPlaceholder')} recherche={t('villeRecherche')} options={villesDuPays} />
+        </Champ>
+      )}
+    </fieldset>
   )
   const metiers = (
     // « Métier cible » dans « Ciblage de mon projet » (demande du 2026-12-30) ; « Métier recherché » à la création.
@@ -562,7 +575,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                     {/* « Localisation et mobilité » (image du client ; nom demandé le 2026-12-30) : le lieu de résidence, puis la mobilité. */}
                     <GroupeChamps icone={MapPin} titre={t('localisationMobilite')}>
                       {lieu}
-                      <p className="text-sm text-foreground-soft">{t('mobiliteQuestion')}</p>
                       {mobilite}
                     </GroupeChamps>
                     <GroupeChamps icone={CalendarClock} titre={te('disponibiliteFormat')}>
