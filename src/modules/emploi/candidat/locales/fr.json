@@ -1085,12 +1085,7 @@
           "texte": "Les informations de vos formations (établissement, diplôme, spécialité, dates) doivent correspondre aux justificatifs téléversés.",
           "lien": "Gérer mes justificatifs"
         },
-        "entreprise": {
-          "titre": "Aperçu côté entreprise",
-          "texte": "Ce que voient les employeurs vérifiés sur YIBOLO lorsqu’ils consultent votre profil.",
-          "verifie": "Vérifié",
-          "competences": "Compétences principales"
-        },
+        "entreprise": {},
         "confidentialite": {
           "titre": "À propos de la confidentialité",
           "verifiees": "Votre profil est visible uniquement par les entreprises vérifiées par YIBOLO.",

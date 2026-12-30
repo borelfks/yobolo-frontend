@@ -1085,12 +1085,7 @@
           "texte": "Your training details (institution, diploma, field, dates) must match the documents you uploaded.",
           "lien": "Manage my documents"
         },
-        "entreprise": {
-          "titre": "What companies see",
-          "texte": "What employers verified on YIBOLO see when they view your profile.",
-          "verifie": "Verified",
-          "competences": "Main skills"
-        },
+        "entreprise": {},
         "confidentialite": {
           "titre": "About privacy",
           "verifiees": "Your profile is only visible to companies verified by YIBOLO.",

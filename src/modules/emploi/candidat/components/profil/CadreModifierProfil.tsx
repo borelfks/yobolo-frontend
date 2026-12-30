@@ -1,12 +1,11 @@
 import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { Briefcase, Camera, ChevronDown, Eye, FileCheck2, FileText, Info, Lightbulb, MapPin, Search, ShieldCheck, Sparkles, Video, type LucideIcon } from 'lucide-react'
+import { Briefcase, Camera, ChevronDown, FileCheck2, FileText, Info, Lightbulb, MapPin, Search, Sparkles, Video, type LucideIcon } from 'lucide-react'
 import { StatutProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { BoutonCvYibolo } from '@/shared/blocs/CvYibolo'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 import { Carte, LogoEcole } from '@/shared/blocs/Fiche'
-import { Badge } from '@/shared/shadcn/badge'
 import { Button } from '@/shared/shadcn/button'
 import type { Compte, ProfilPro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
@@ -175,10 +174,9 @@ function CarteBureau() {
 /**
  * La colonne de droite de chaque onglet (images du client) : le CV YIBOLO et
  * les liens utiles (informations), à quoi servent les choix (projet), le CV
- * tiré du parcours et les justificatifs (parcours), ce que voient les
- * entreprises (visibilité) ; « Mon bureau privé » partout.
+ * tiré du parcours et les justificatifs (parcours), l'aperçu du CV YIBOLO et la confidentialité (visibilité) ; « Mon bureau privé » partout.
  */
-export function AsideProfil({ onglet, compte, profil, apercu }: { onglet: OngletProfil; compte: Compte; profil?: ProfilPro; apercu: { photo?: string; metier?: string; lieu: string; competences: string[] } }) {
+export function AsideProfil({ onglet, compte, profil }: { onglet: OngletProfil; compte: Compte; profil?: ProfilPro }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.edition.aside' })
   return (
     <aside aria-label={t('aria')} className="flex flex-col gap-2 lg:gap-3">
@@ -225,38 +223,10 @@ export function AsideProfil({ onglet, compte, profil, apercu }: { onglet: Onglet
       )}
       {onglet === 'visibilite' && (
         <>
-          <CarteAside icone={Eye} titre={t('entreprise.titre')}>
-            <p className="text-sm text-foreground-soft">{t('entreprise.texte')}</p>
-            <div className="flex flex-col gap-2 rounded-md border border-border bg-card p-3">
-              <span className="flex items-center gap-3">
-                {apercu.photo ? <img src={apercu.photo} alt="" className="size-12 shrink-0 rounded-md object-cover" /> : <LogoEcole nom={compte.name} genre="personne" civilite={compte.civilite} className="size-12 shrink-0 rounded-md" />}
-                <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className="flex flex-wrap items-center gap-1.5">
-                    <b className="text-sm [overflow-wrap:anywhere] text-foreground">{compte.name}</b>
-                    {profil?.statut === 'Validé' && (
-                      <Badge variant="green" className="gap-1">
-                        <ShieldCheck className="size-3.5" aria-hidden />
-                        {t('entreprise.verifie')}
-                      </Badge>
-                    )}
-                  </span>
-                  {apercu.metier && <span className="text-meta text-foreground-soft">{apercu.metier}</span>}
-                  {apercu.lieu && <span className="text-meta text-muted-foreground">{apercu.lieu}</span>}
-                </span>
-              </span>
-              {apercu.competences.length > 0 && (
-                <>
-                  <b className="text-meta text-foreground">{t('entreprise.competences')}</b>
-                  <span className="flex flex-wrap gap-1">
-                    {apercu.competences.slice(0, 4).map((c) => (
-                      <Badge key={c} variant="blue" className="h-auto min-h-6 whitespace-normal">
-                        {c}
-                      </Badge>
-                    ))}
-                  </span>
-                </>
-              )}
-            </div>
+          {/* L'aperçu du CV YIBOLO, à la place de l'aperçu côté entreprise (demande du 2026-12-30). */}
+          <CarteAside icone={FileText} titre={t('cv.titre')}>
+            <p className="text-sm text-foreground-soft">{t('cv.texte')}</p>
+            {profil && <BoutonCvYibolo compte={compte} profil={profil} libelle={t('cv.bouton')} />}
           </CarteAside>
           <CarteAside icone={Info} titre={t('confidentialite.titre')}>
             <ul className="flex list-disc flex-col gap-1 pl-5 text-sm text-foreground-soft marker:text-primary">
@@ -274,7 +244,7 @@ export function AsideProfil({ onglet, compte, profil, apercu }: { onglet: Onglet
 }
 
 /** Une ligne d'un réglage de visibilité : l'icône, le titre et son explication, l'interrupteur à droite. */
-export function LigneReglage({ icone: Icone, titre, texte, children }: { icone: LucideIcon; titre: string; texte: string; children: ReactNode }) {
+export function LigneReglage({ icone: Icone, titre, texte, children }: { icone: LucideIcon; titre: string; texte: string; children?: ReactNode }) {
   return (
     <div className="flex items-start gap-3 border-t border-border py-3.5 first:border-t-0">
       <Icone className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />

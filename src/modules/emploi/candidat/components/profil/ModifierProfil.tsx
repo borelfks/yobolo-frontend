@@ -713,9 +713,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                   <GroupeChamps icone={ShieldCheck} titre={te('visibilite.parametres')}>
                     <p className="-mt-2 text-sm text-foreground-soft">{te('visibilite.texte')}</p>
                     <div className="flex flex-col">
-                      <LigneReglage icone={Eye} titre={te('visibilite.profil')} texte={te('visibilite.profilTexte')}>
-                        <Switch checked={watch('visible')} onCheckedChange={(x) => setValue('visible', x, choix)} aria-label={te('visibilite.profil')} />
-                      </LigneReglage>
+                      {/* Sans interrupteur : les deux choix dessous suffisent (demande du 2026-12-30). */}
+                      <LigneReglage icone={Eye} titre={te('visibilite.profil')} texte={te('visibilite.profilTexte')} />
                       <div className="flex flex-col gap-2 pb-3.5 pl-8">
                         <b className="text-meta text-foreground">{te('visibilite.qui')}</b>
                         <ChoixVisibilite court visible={watch('visible')} onChange={(x) => setValue('visible', x, choix)} />
@@ -738,7 +737,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                   </GroupeChamps>
                 )}
               </Carte>
-              <AsideProfil onglet={ongletActif} compte={compte} profil={profil} apercu={{ photo: photoVue, metier: watch('metiers').join(', '), lieu: lieuVu, competences: watch('competences') }} />
+              <AsideProfil onglet={ongletActif} compte={compte} profil={profil} />
             </div>
           </OngletsFormulaire>
           <PiedFormulaire modifie={modifie} garderSur={ROUTES.profilPro('modifier')}>
