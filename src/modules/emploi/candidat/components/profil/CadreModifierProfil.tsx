@@ -195,6 +195,11 @@ export function AsideProfil({ onglet, compte, profil, apercu }: { onglet: Onglet
             <li>{t('choix.offres')}</li>
             <li>{t('choix.accompagnement')}</li>
           </ul>
+          {/* La mention de l'image du client, demandée le 2026-12-30. */}
+          <p className="flex items-start gap-2 border-t border-primary-line pt-2 text-sm text-foreground-soft">
+            <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+            {t('choix.recommandations')}
+          </p>
         </CarteAside>
       )}
       {onglet === 'parcours' && (

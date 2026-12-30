@@ -1071,7 +1071,8 @@
           "titre": "À quoi servent ces choix ?",
           "texte": "Vos sélections permettent à YIBOLO de :",
           "offres": "filtrer les offres publiques pertinentes pour votre profil ;",
-          "accompagnement": "vous proposer un accompagnement de carrière adapté à vos objectifs."
+          "accompagnement": "vous proposer un accompagnement de carrière adapté à vos objectifs.",
+          "recommandations": "Des recommandations basées sur l’IA peuvent vous être proposées et expliquées, mais vous gardez toujours la décision finale."
         },
         "parcours": {
           "titre": "Votre CV YIBOLO vient de ce parcours",

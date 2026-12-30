@@ -1071,7 +1071,8 @@
           "titre": "What are these choices for?",
           "texte": "Your choices let YIBOLO:",
           "offres": "filter the public opportunities relevant to your profile;",
-          "accompagnement": "offer you career support suited to your goals."
+          "accompagnement": "offer you career support suited to your goals.",
+          "recommandations": "AI-based recommendations may be suggested and explained to you, but you always keep the final decision."
         },
         "parcours": {
           "titre": "Your YIBOLO CV comes from this background",
