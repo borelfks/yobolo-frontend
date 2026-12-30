@@ -1101,7 +1101,9 @@
         }
       },
       "typesRecherches": "Opportunity types sought",
-      "metierCible": "Target job"
+      "metierCible": "Target job",
+      "precisions": "Details",
+      "precisionsPlaceholder": "Add any useful information about your plan (e.g. preferences, constraints, details on your availability, etc.)"
     }
   },
   "apprentissage": {

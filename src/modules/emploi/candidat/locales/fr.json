@@ -1101,7 +1101,9 @@
         }
       },
       "typesRecherches": "Types d’opportunités recherchées",
-      "metierCible": "Métier cible"
+      "metierCible": "Métier cible",
+      "precisions": "Précisions",
+      "precisionsPlaceholder": "Ajoutez ici toute information utile à votre projet (ex. : préférences, contraintes, précisions sur votre disponibilité, etc.)"
     }
   },
   "apprentissage": {

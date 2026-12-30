@@ -378,8 +378,9 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     </Champ>
   )
   const presentation = (
-    <Champ id="mp-apropos" label={t('apropos')} requis aide={t('aproposAide')} erreur={e.apropos?.message}>
-      <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={t('aproposPlaceholder')} aria-invalid={!!e.apropos || undefined} {...register('apropos')} />
+    // « Précisions » dans l'onglet « Projet professionnel » (demande du 2026-12-30) ; « Présentation » à la création.
+    <Champ id="mp-apropos" label={creation ? t('apropos') : te('precisions')} requis aide={t('aproposAide')} erreur={e.apropos?.message}>
+      <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={creation ? t('aproposPlaceholder') : te('precisionsPlaceholder')} aria-invalid={!!e.apropos || undefined} {...register('apropos')} />
     </Champ>
   )
   const parcours = (
@@ -578,7 +579,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                         </fieldset>
                       </div>
                     </GroupeChamps>
-                    <GroupeChamps icone={MessageSquareText} titre={t('apropos')}>
+                    <GroupeChamps icone={MessageSquareText} titre={te('precisions')}>
                       {presentation}
                     </GroupeChamps>
                   </>
