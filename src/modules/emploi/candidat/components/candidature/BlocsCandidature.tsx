@@ -12,6 +12,7 @@ import { Badge } from '@/shared/shadcn/badge'
 import { Switch } from '@/shared/shadcn/switch'
 import type { Candidature, Compte, Entretien, ProfilPro } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
+import { etapesCandidature } from '@/modules/emploi/candidat/candidatCandidatures'
 import { formaterDate } from '@/shared/utils/dates'
 import { entretienDe } from '@/shared/utils/entretiens'
 
@@ -191,14 +192,9 @@ export function DocumentsTransmis({ c }: { c: Candidature }) {
  */
 export function EtapesCandidature({ c, entretiens, compacte = false }: { c: Candidature; entretiens: Entretien[]; compacte?: boolean }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'candidature.etapes' })
-  const entretien = entretienDe(entretiens, c.id)
   const decide = c.statut === 'recrutee' || c.statut === 'refusee'
-  const etapes = [
-    { cle: 'envoyee', faite: true, date: c.le },
-    { cle: 'consulte', faite: !!c.vueLe || c.statut !== 'nouvelle', date: c.vueLe },
-    { cle: 'entretien', faite: !!entretien || c.statut === 'acceptee' || c.statut === 'recrutee', date: entretien?.quand },
-    { cle: 'decision', faite: decide, date: undefined },
-  ] as const
+  // Les mêmes étapes que dans « Mes candidatures » (un seul calcul).
+  const etapes = etapesCandidature(c, entretienDe(entretiens, c.id))
   return (
     <ol className="flex flex-col">
       {etapes.map((e, i) => (

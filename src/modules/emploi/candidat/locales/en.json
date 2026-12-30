@@ -201,48 +201,136 @@
   },
   "candidatures": {
     "titre": "My applications",
-    "texte": "Follow the companies’ answers. You are also told in your notifications.",
-    "filtresAria": "Filter applications",
-    "filtres": {
-      "toutes": "All ({{count}})",
-      "nouvelle": "Sent ({{count}})",
-      "refusee": "Declined ({{count}})",
-      "attente": "On hold ({{count}})",
-      "entretien": "Interviews ({{count}})",
-      "acceptee": "Accepted ({{count}})",
-      "recrutee": "Hired ({{count}})",
-      "retiree": "Withdrawn ({{count}})"
-    },
-    "envoyee": "Sent {{quand}}",
-    "envoyeeVerifie": "Sent {{quand}} with the “Verified profile” label",
-    "etat": {
-      "nouvelle": "under review",
-      "refusee": "reason: {{motif}}",
-      "refuseeSansMotif": "the company declined your application",
-      "attente": "the company will decide later",
-      "entretienPropose": "the company offers you an interview: confirm it",
-      "entretienProgramme": "your interview is scheduled",
-      "entretienPasse": "the company is preparing its answer",
-      "acceptee": "your application is accepted: the company will offer you an interview",
-      "recrutee": "congratulations, the company is hiring you: it will contact you",
-      "retiree": "you withdrew your application"
-    },
-    "voirOffre": "See the offer",
-    "retirer": "Withdraw my application",
+    "texte": "Follow, manage and make the most of all your applications (jobs, internships, apprenticeships).",
     "vide": {
       "titre": "No applications yet",
       "texte": "Browse the job offers and apply for the ones you like.",
       "action": "See the offers"
     },
-    "astuce": {
-      "titre": "Tip",
-      "texte": "A complete, validated professional profile improves your chance of being hired."
-    },
     "brouillon": {
       "enregistre": "Draft saved {{quand}}",
       "rappel": "Reminder on {{date}}",
       "rappelArrive": "Remember to pick up your application"
-    }
+    },
+    "candidatYibolo": "YIBOLO candidate",
+    "modifierProfil": "Edit my profile",
+    "preparerProfil": "Prepare my profile",
+    "maj": "Last update:",
+    "prochaine": "Next step:",
+    "paiement": {
+      "titre": "Payment (apprenticeship):",
+      "texte": "no payment is requested when you apply.",
+      "lien": "See the terms"
+    },
+    "actions": {
+      "consultation": "Wait for the company to open your application.",
+      "retour": "Wait for the recruiter’s reply.",
+      "confirmer": "Confirm that you are available for the interview.",
+      "preparer": "Prepare for your interview on {{date}}.",
+      "acceptee": "Wait for the interview proposal.",
+      "entretienPasse": "Wait for the company’s decision.",
+      "attente": "The company will decide later.",
+      "recrutee": "The company will contact you.",
+      "refusee": "Look at other offers.",
+      "retiree": "None: you withdrew this application.",
+      "brouillon": "Resume and send your application."
+    },
+    "confirmerEntretien": "Confirm the interview",
+    "details": "See details",
+    "colonne": {
+      "aria": "Help with your applications",
+      "conseils": {
+        "titre": "YIBOLO career tips",
+        "analyse": "Your latest application: {{poste}}",
+        "adequation": "Match with the job:",
+        "adequationTexte": "{{pct}}% of the required skills ({{trouvees}} of {{total}}).",
+        "manquante": "Missing skill:",
+        "recommandation": "Recommendation:",
+        "recommandationTexte": "a course in {{competence}} would strengthen your profile.",
+        "formations": "See courses",
+        "noter": "Note:",
+        "noterTexte": "YIBOLO puts you in touch, but does not guarantee a job.",
+        "vide": "Your tips will appear here once you have an application in progress.",
+        "sansProfil": "Prepare your professional profile to receive tips on your applications."
+      },
+      "preparation": {
+        "titre": "Preparing my applications",
+        "pret": "Application file ready",
+        "aCompleter": "File to complete",
+        "points": {
+          "valide": "Profile checked and approved",
+          "cv": "YIBOLO CV up to date",
+          "pieces": "Supporting documents (ID, diplomas)",
+          "certificats": "Useful certificates"
+        },
+        "facultatif": "(optional)",
+        "lien": "See my professional profile"
+      },
+      "notifications": {
+        "titre": "Notifications",
+        "modifier": "Edit",
+        "texte": "Be told about news on your applications.",
+        "email": "By email",
+        "sms": "By text message"
+      },
+      "bureau": {
+        "titre": "My private office",
+        "texte": "Prepare for and join your online interviews and courses here.",
+        "bouton": "Go to my private office"
+      }
+    },
+    "groupes": {
+      "examen": "Under review",
+      "entretien": "Interview",
+      "reponse": "Reply received"
+    },
+    "parStatut": "Applications by status ({{n}})",
+    "evolution": "Applications over time (last 6 months)",
+    "serie": "Applications",
+    "liste": "List of my applications",
+    "typesAria": "Offer types",
+    "types": {
+      "toutes": "All ({{n}})",
+      "Emploi": "Job",
+      "Stage": "Internship",
+      "Apprentissage": "Apprenticeship"
+    },
+    "recherche": "Search an application (company, job…)",
+    "filtresBouton": "Filters",
+    "filtresListe": {
+      "ville": "City",
+      "pays": "Country",
+      "date": "Date",
+      "statut": "Status",
+      "entreprise": "Company"
+    },
+    "periodes": {
+      "30j": "Last 30 days",
+      "3m": "Last 3 months",
+      "6m": "Last 6 months",
+      "12m": "Last 12 months"
+    },
+    "statuts": {
+      "nouvelle": "Sent",
+      "acceptee": "Accepted",
+      "entretien": "Interviews",
+      "attente": "On hold",
+      "recrutee": "Hired",
+      "refusee": "Declined",
+      "retiree": "Withdrawn"
+    },
+    "tuiles": {
+      "actives": "Active applications",
+      "entretiens": "Interviews",
+      "reponses": "Replies received",
+      "actions": "Next steps"
+    },
+    "videFiltre": {
+      "titre": "No matching application",
+      "texte": "Change the search or the filters.",
+      "action": "Reset filters"
+    },
+    "unite": "applications"
   },
   "echec": "The change could not be saved. Try again.",
   "pageEntreprise": {
@@ -568,7 +656,9 @@
         "recrutee": "Decision: hired",
         "refusee": "Decision: application not selected"
       },
-      "aVenir": "Upcoming"
+      "aVenir": "Upcoming",
+      "aria": "Application steps",
+      "enCours": "In progress"
     },
     "notificationsActives": "Notifications on",
     "notificationsCoupees": "Notifications off",

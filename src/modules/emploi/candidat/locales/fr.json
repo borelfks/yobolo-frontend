@@ -201,48 +201,136 @@
   },
   "candidatures": {
     "titre": "Mes candidatures",
-    "texte": "Suivez la réponse des entreprises. Vous êtes aussi prévenu dans vos notifications.",
-    "filtresAria": "Filtrer les candidatures",
-    "filtres": {
-      "toutes": "Toutes ({{count}})",
-      "nouvelle": "Envoyées ({{count}})",
-      "refusee": "Refusées ({{count}})",
-      "attente": "En attente ({{count}})",
-      "entretien": "Entretiens ({{count}})",
-      "acceptee": "Acceptées ({{count}})",
-      "recrutee": "Recrutées ({{count}})",
-      "retiree": "Retirées ({{count}})"
-    },
-    "envoyee": "Envoyée {{quand}}",
-    "envoyeeVerifie": "Envoyée {{quand}} avec la mention « Profil vérifié »",
-    "etat": {
-      "nouvelle": "en cours d’examen",
-      "refusee": "motif : {{motif}}",
-      "refuseeSansMotif": "l’entreprise a refusé votre candidature",
-      "attente": "l’entreprise prendra sa décision plus tard",
-      "entretienPropose": "l’entreprise vous propose un entretien : confirmez-le",
-      "entretienProgramme": "votre entretien est programmé",
-      "entretienPasse": "l’entreprise prépare sa réponse",
-      "acceptee": "votre dossier est accepté : l’entreprise va vous proposer un entretien",
-      "recrutee": "félicitations, l’entreprise vous recrute : elle va vous contacter",
-      "retiree": "vous avez retiré votre candidature"
-    },
-    "voirOffre": "Voir l’offre",
-    "retirer": "Retirer ma candidature",
+    "texte": "Suivez, gérez et valorisez toutes vos candidatures (emploi, stage, apprentissage).",
     "vide": {
       "titre": "Aucune candidature pour le moment",
       "texte": "Parcourez les offres d’emploi et postulez à celles qui vous intéressent.",
       "action": "Voir les offres"
     },
-    "astuce": {
-      "titre": "Astuce",
-      "texte": "Un profil professionnel complet et validé augmente vos chances d’être recruté."
-    },
     "brouillon": {
       "enregistre": "Brouillon enregistré {{quand}}",
       "rappel": "Rappel le {{date}}",
       "rappelArrive": "Pensez à reprendre votre candidature"
-    }
+    },
+    "candidatYibolo": "Candidat(e) YIBOLO",
+    "modifierProfil": "Modifier mon profil",
+    "preparerProfil": "Préparer mon profil",
+    "maj": "Dernière mise à jour :",
+    "prochaine": "Prochaine action :",
+    "paiement": {
+      "titre": "Paiement (apprentissage) :",
+      "texte": "aucun paiement n’est demandé au dépôt de la candidature.",
+      "lien": "Voir les modalités"
+    },
+    "actions": {
+      "consultation": "Attendre que l’entreprise consulte votre dossier.",
+      "retour": "Attendre le retour du recruteur.",
+      "confirmer": "Confirmer votre disponibilité pour l’entretien.",
+      "preparer": "Préparer votre entretien du {{date}}.",
+      "acceptee": "Attendre la proposition d’entretien.",
+      "entretienPasse": "Attendre la décision de l’entreprise.",
+      "attente": "L’entreprise prendra sa décision plus tard.",
+      "recrutee": "L’entreprise va vous contacter.",
+      "refusee": "Consulter d’autres offres.",
+      "retiree": "Aucune : vous avez retiré cette candidature.",
+      "brouillon": "Reprendre et envoyer votre candidature."
+    },
+    "confirmerEntretien": "Confirmer l’entretien",
+    "details": "Voir les détails",
+    "colonne": {
+      "aria": "Aide pour vos candidatures",
+      "conseils": {
+        "titre": "Conseils carrière YIBOLO",
+        "analyse": "Votre dernière candidature : {{poste}}",
+        "adequation": "Adéquation au poste :",
+        "adequationTexte": "{{pct}} % des compétences demandées ({{trouvees}} sur {{total}}).",
+        "manquante": "Compétence manquante :",
+        "recommandation": "Recommandation :",
+        "recommandationTexte": "une formation en {{competence}} renforcerait votre profil.",
+        "formations": "Voir les formations",
+        "noter": "À noter :",
+        "noterTexte": "YIBOLO facilite la mise en relation, mais ne garantit pas l’embauche.",
+        "vide": "Vos conseils apparaîtront ici dès que vous aurez une candidature en cours.",
+        "sansProfil": "Préparez votre profil professionnel pour recevoir des conseils sur vos candidatures."
+      },
+      "preparation": {
+        "titre": "Préparation de mes candidatures",
+        "pret": "Dossier de candidature prêt",
+        "aCompleter": "Dossier à compléter",
+        "points": {
+          "valide": "Profil vérifié et validé",
+          "cv": "CV YIBOLO à jour",
+          "pieces": "Pièces justificatives (identité, diplômes)",
+          "certificats": "Attestations / certificats utiles"
+        },
+        "facultatif": "(facultatif)",
+        "lien": "Voir mon profil professionnel"
+      },
+      "notifications": {
+        "titre": "Notifications",
+        "modifier": "Modifier",
+        "texte": "Soyez prévenu(e) des nouvelles de vos candidatures.",
+        "email": "Par e-mail",
+        "sms": "Par SMS"
+      },
+      "bureau": {
+        "titre": "Mon bureau privé",
+        "texte": "Vos entretiens et formations en ligne se préparent et se rejoignent ici.",
+        "bouton": "Accéder à mon bureau privé"
+      }
+    },
+    "groupes": {
+      "examen": "En examen",
+      "entretien": "Entretien",
+      "reponse": "Réponse reçue"
+    },
+    "parStatut": "Candidatures par statut ({{n}})",
+    "evolution": "Évolution des candidatures (6 derniers mois)",
+    "serie": "Candidatures",
+    "liste": "Liste de mes candidatures",
+    "typesAria": "Types d’offre",
+    "types": {
+      "toutes": "Toutes ({{n}})",
+      "Emploi": "Emploi",
+      "Stage": "Stage",
+      "Apprentissage": "Apprentissage"
+    },
+    "recherche": "Rechercher une candidature (entreprise, poste…)",
+    "filtresBouton": "Filtres",
+    "filtresListe": {
+      "ville": "Ville",
+      "pays": "Pays",
+      "date": "Date",
+      "statut": "Statut",
+      "entreprise": "Entreprise"
+    },
+    "periodes": {
+      "30j": "30 derniers jours",
+      "3m": "3 derniers mois",
+      "6m": "6 derniers mois",
+      "12m": "12 derniers mois"
+    },
+    "statuts": {
+      "nouvelle": "Envoyées",
+      "acceptee": "Acceptées",
+      "entretien": "Entretiens",
+      "attente": "En attente",
+      "recrutee": "Recrutées",
+      "refusee": "Refusées",
+      "retiree": "Retirées"
+    },
+    "tuiles": {
+      "actives": "Candidatures actives",
+      "entretiens": "Entretiens",
+      "reponses": "Réponses reçues",
+      "actions": "Prochaines actions"
+    },
+    "videFiltre": {
+      "titre": "Aucune candidature ne correspond",
+      "texte": "Modifiez la recherche ou les filtres.",
+      "action": "Réinitialiser les filtres"
+    },
+    "unite": "candidatures"
   },
   "echec": "Le changement n’a pas pu être enregistré. Réessayez.",
   "pageEntreprise": {
@@ -568,7 +656,9 @@
         "recrutee": "Décision : recruté(e)",
         "refusee": "Décision : candidature non retenue"
       },
-      "aVenir": "À venir"
+      "aVenir": "À venir",
+      "aria": "Étapes de la candidature",
+      "enCours": "En cours"
     },
     "notificationsActives": "Notifications activées",
     "notificationsCoupees": "Notifications désactivées",

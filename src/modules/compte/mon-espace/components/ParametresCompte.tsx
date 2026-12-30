@@ -1,6 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-import { data } from '@/data'
 import { LANGUES, langueActive } from '@/i18n'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CartePro, LigneReglage } from '@/shared/blocs/BlocsPro'
@@ -12,8 +10,9 @@ import { Switch } from '@/shared/shadcn/switch'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
 import type { SujetNotification } from '@/shared/types'
 import { cn } from '@/shared/utils/cn'
-import { CANAUX_NOTIFICATION, preferenceDe, SUJETS_NOTIFICATION, SUJETS_NOTIFICATION_ENTREPRISE, type CanalNotification } from '@/shared/utils/notifications'
+import { CANAUX_NOTIFICATION, SUJETS_NOTIFICATION, SUJETS_NOTIFICATION_ENTREPRISE } from '@/shared/utils/notifications'
 import { ROUTES } from '@/shared/utils/routes'
+import { usePreferencesNotifications } from '@/modules/compte/mon-espace/hooks/usePreferencesNotifications'
 
 const COLONNES = 'grid grid-cols-[minmax(0,1fr)_repeat(2,56px)] items-center gap-x-1 sm:grid-cols-[minmax(0,1fr)_repeat(2,72px)]'
 
@@ -25,17 +24,8 @@ const COLONNES = 'grid grid-cols-[minmax(0,1fr)_repeat(2,56px)] items-center gap
 export function ReglagesNotifications({ entreprise = false, sujets }: { entreprise?: boolean; sujets?: readonly SujetNotification[] }) {
   const { t } = useTranslation('espace')
   const { account } = useSession()
+  const { aUnEmail, preference, changer } = usePreferencesNotifications()
   if (!account) return null
-  const aUnEmail = account.identifiant.includes('@')
-  const changer = async (sujet: SujetNotification, canal: CanalNotification, valeur: boolean) => {
-    const suite = { ...account.preferencesNotifications, [sujet]: { ...preferenceDe(account, sujet), [canal]: valeur } }
-    try {
-      await data.update('comptes', account.id, { preferencesNotifications: suite })
-      toast.success(t('parametres.notifications.enregistrees'), { id: 'preferences-notifications' })
-    } catch {
-      toast.error(t('parametres.notifications.echec'))
-    }
-  }
   return (
     <CartePro titre={t('parametres.notifications.reglages')} description={t('parametres.notifications.reglagesAide')}>
       <div role="table" aria-label={t('parametres.notifications.reglages')}>
@@ -48,7 +38,7 @@ export function ReglagesNotifications({ entreprise = false, sujets }: { entrepri
           ))}
         </div>
         {(entreprise ? SUJETS_NOTIFICATION_ENTREPRISE : (sujets ?? SUJETS_NOTIFICATION)).map((sujet) => {
-          const pref = preferenceDe(account, sujet)
+          const pref = preference(sujet)
           const titre = entreprise ? t(`parametres.notifications.sujetsEntreprise.${sujet as (typeof SUJETS_NOTIFICATION_ENTREPRISE)[number]}.titre`) : t(`parametres.notifications.sujets.${sujet}.titre`)
           return (
             <div key={sujet} role="row" className={cn(COLONNES, 'border-t border-border py-3')}>

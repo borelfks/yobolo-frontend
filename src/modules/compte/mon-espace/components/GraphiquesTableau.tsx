@@ -32,15 +32,28 @@ export function GraphiqueCompetences({
   donnees: { mois: string; nombre: number }[];
 }) {
   const { t } = useTranslation("espace", { keyPrefix: "tableau.graphiques" });
+  return <CourbeMois titre={t("competences.titre")} serie={t("competences.serie")} donnees={donnees} />;
+}
+
+/** Un nombre mois par mois, en courbe, le nombre au-dessus de chaque point (compétences validées, candidatures envoyées). */
+export function CourbeMois({
+  titre,
+  serie,
+  donnees,
+}: {
+  titre: string;
+  serie: string;
+  donnees: { mois: string; nombre: number }[];
+}) {
   const config = {
-    nombre: { label: t("competences.serie"), color: "var(--color-chart-1)" },
+    nombre: { label: serie, color: "var(--color-chart-1)" },
   } satisfies ChartConfig;
   return (
-    <CartePro titre={t("competences.titre")}>
+    <CartePro titre={titre}>
       <ChartContainer
         config={config}
         className="h-48 w-full"
-        aria-label={t("competences.titre")}
+        aria-label={titre}
       >
         <LineChart data={donnees} margin={{ left: 0, right: 12, top: 16 }}>
           <CartesianGrid vertical={false} />
@@ -90,8 +103,11 @@ export function GraphiqueFormations({ lignes }: { lignes: LigneRepartition[] }) 
 /** Ses candidatures par état, en barres horizontales (une seule teinte : on compare des quantités) ; le nombre au bout de chaque barre. */
 export function GraphiqueCandidatures({
   donnees,
+  titre,
 }: {
   donnees: { etat: string; nombre: number }[];
+  /** Un autre titre, sans description (« Candidatures par statut (5) » de « Mes candidatures »). */
+  titre?: string;
 }) {
   const { t } = useTranslation("espace", { keyPrefix: "tableau.graphiques" });
   const config = {
@@ -100,8 +116,8 @@ export function GraphiqueCandidatures({
   const total = donnees.reduce((n, d) => n + d.nombre, 0);
   return (
     <CartePro
-      titre={t("etats.titre")}
-      description={t("etats.texte", { count: total })}
+      titre={titre ?? t("etats.titre")}
+      description={titre ? undefined : t("etats.texte", { count: total })}
     >
       {total === 0 ? (
         <p className="text-sm text-muted-foreground">{t("etats.vide")}</p>
