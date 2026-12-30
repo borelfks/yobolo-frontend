@@ -36,7 +36,7 @@ export function GraphiqueCompetences({
     nombre: { label: t("competences.serie"), color: "var(--color-chart-1)" },
   } satisfies ChartConfig;
   return (
-    <CartePro titre={t("competences.titre")} description={t("competences.texte")}>
+    <CartePro titre={t("competences.titre")}>
       <ChartContainer
         config={config}
         className="h-48 w-full"
