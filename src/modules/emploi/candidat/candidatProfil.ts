@@ -5,8 +5,8 @@ import type { CategorieJustificatif, Compte, JustificatifPro, ProfilPro } from '
 
 /*
  * L'enregistrement du profil professionnel (table `profilsPro`, un par compte).
- * Un profil validé par YIBOLO qui change de métier, de diplôme / certification
- * ou de CV repart en vérification (canevas : « Un changement … est revérifié »).
+ * Un profil validé par YIBOLO ne repart en vérification que pour un **nouveau
+ * document** (justificatif ou CV) ; le reste se modifie librement (demande du 2026-12-30).
  */
 
 /** Un profil neuf : rien n'est rempli ; il est visible des entreprises une fois validé (Paramètres › Emploi). */
@@ -30,12 +30,15 @@ export const profilVide = (compteId: string): ProfilPro => ({
   visibilite: { profil: true, salaire: false, ageNationalite: false, whatsapp: true },
 })
 
-/** Un changement que YIBOLO revérifie sur un profil validé (les pièces du dossier comprises). */
-const sensible = (avant: ProfilPro, apres: ProfilPro) =>
-  JSON.stringify(avant.metiers) !== JSON.stringify(apres.metiers) ||
-  avant.cvFichierId !== apres.cvFichierId ||
-  JSON.stringify(avant.diplomes) !== JSON.stringify(apres.diplomes) ||
-  JSON.stringify(avant.justificatifs ?? []) !== JSON.stringify(apres.justificatifs ?? [])
+/**
+ * Ce que YIBOLO revérifie sur un profil validé : **seulement les documents** (demande du 2026-12-30 : « pas tous et
+ * n'importe quoi ») : un justificatif nouveau ou remplacé, un nouveau CV. Un document retiré, un métier, une formation,
+ * une langue… ne le renvoient pas en vérification.
+ */
+const sensible = (avant: ProfilPro, apres: ProfilPro) => {
+  const connus = new Set((avant.justificatifs ?? []).map((j) => j.fichierId))
+  return (apres.justificatifs ?? []).some((j) => !connus.has(j.fichierId)) || (!!apres.cvFichierId && apres.cvFichierId !== avant.cvFichierId)
+}
 
 /* --- Le dossier du candidat (image du client, 2026-12-28) : Profil, Justificatifs, Vérification --- */
 

@@ -1009,7 +1009,7 @@
     "verrouille": "Dossier en cours de vérification : vous pourrez le modifier après la décision de YIBOLO.",
     "edition": {
       "titre": "Modifier mon profil candidat",
-      "note": "Les modifications portant sur des informations ou documents déjà vérifiés peuvent nécessiter une nouvelle vérification par YIBOLO.",
+      "note": "Vos informations se modifient librement. Seul l’ajout ou le remplacement d’un document entraîne une nouvelle vérification par YIBOLO.",
       "changerPhoto": "Changer la photo",
       "formatsPhoto": "JPG, PNG (max. 2 Mo)",
       "ongletsAria": "Rubriques du profil",

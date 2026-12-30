@@ -79,7 +79,7 @@ const enTete = (v: string, liste: string[] = []) => (v ? [v, ...liste.slice(1).f
  * langues ; des rubriques pleine largeur, dans l'ordre de l'écran, les
  * libellés au-dessus des champs (demande du 2026-12-28 : « très mal organisés ») ;
  * sur téléphone, des rubriques qui se déplient. Un nouveau numéro
- * est confirmé par un code ; un changement de métier remet un profil validé en vérification.
+ * est confirmé par un code ; seul un nouveau document remet un profil validé en vérification.
  * `creation` : le même formulaire sert d'étape 1 du dossier (« Créer mon profil
  * candidat », demande du 2026-12-28 : « à la création, les champs se présentent
  * comme lors de la modification ») : les étapes en haut, « Enregistrer le

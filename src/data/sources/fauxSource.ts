@@ -24,7 +24,7 @@ import { effacerValeur, ecrireValeur, lireValeur } from './indexedDb'
  * du 2026-12-24). Une donnée de départ qu'ils avaient modifiée ou supprimée
  * revient telle qu'elle est dans les fichiers.
  */
-export const VERSION_DONNEES = '157'
+export const VERSION_DONNEES = '158'
 const CLE = 'fausses-donnees'
 const ANCIENNE_CLE_SQLITE = 'base-sqlite'
 

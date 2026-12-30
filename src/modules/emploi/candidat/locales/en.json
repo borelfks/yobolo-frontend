@@ -1009,7 +1009,7 @@
     "verrouille": "File being checked: you can edit it once YIBOLO has decided.",
     "edition": {
       "titre": "Edit my candidate profile",
-      "note": "Changes to information or documents already checked may require a new check by YIBOLO.",
+      "note": "You can change your details freely. Only adding or replacing a document leads to a new check by YIBOLO.",
       "changerPhoto": "Change photo",
       "formatsPhoto": "JPG, PNG (max. 2 MB)",
       "ongletsAria": "Profile sections",
