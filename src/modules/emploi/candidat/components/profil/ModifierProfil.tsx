@@ -677,6 +677,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                     {/* « Localisation et mobilité » (image du client ; nom demandé le 2026-12-30) : le lieu de résidence, puis la mobilité. */}
                     <GroupeChamps icone={MapPin} titre={t('localisationMobilite')}>
                       {lieu}
+                      {/* Le titre de la mobilité, « Où acceptez-vous de travailler ? » (demande du 2026-12-30). */}
+                      <h3 className="border-t border-border pt-4 text-base font-bold text-foreground">{t('mobiliteQuestion')}</h3>
                       {mobilite}
                     </GroupeChamps>
                     <GroupeChamps icone={CalendarClock} titre={te('disponibiliteFormat')}>
