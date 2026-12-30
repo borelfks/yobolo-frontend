@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
@@ -233,12 +233,32 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     })
   }
 
-  const apres = (revalide: boolean) => {
+  /** Après l'enregistrement : l'onglet suivant (« Enregistrer et continuer »), sinon l'aperçu du profil. */
+  const apres = (revalide: boolean, suivant?: OngletProfil) => {
     // À la création (étape 1 du dossier) : les justificatifs ; sinon, l'aperçu du profil.
     if (creation) return void navigate({ href: ROUTES.profilPro('justificatifs'), ignoreBlocker: true })
     toast.success(t('enregistre'), revalide ? { description: t('revalider') } : undefined)
+    if (suivant) return allerA(suivant)
     void navigate({ href: ROUTES.profilPro(), ignoreBlocker: true })
   }
+  /**
+   * L'onglet « Visibilité » s'enregistre tout de suite, sans bouton (demande du 2026-12-30) : seulement la
+   * visibilité ; ce qui attend dans les autres onglets reste en attente.
+   */
+  type CleVisibilite = 'visible' | 'voirCv' | 'coordonnees' | 'suggere'
+  const sauverVisibilite = async (cle: CleVisibilite, valeur: boolean) => {
+    setValue(cle, valeur)
+    const v = { ...getValues(), [cle]: valeur }
+    try {
+      await enregistrerProfil(compte.id, profil, { visibilite: { ...(profil?.visibilite ?? VISIBILITE_DEFAUT), profil: v.visible, cv: v.voirCv, coordonnees: v.coordonnees, suggere: v.suggere } })
+      toast.success(tp('confidentialite.enregistre'), { id: 'visibilite' })
+    } catch (err) {
+      console.error(err)
+      toast.error(tc('errors.save'))
+    }
+  }
+  // L'onglet suivant, gardé pendant la confirmation d'un nouveau numéro.
+  const suiteRef = useRef<OngletProfil | undefined>(undefined)
 
   /** « Enregistrer le brouillon » (création) : ce qui est saisi, sans rien exiger ; un nouveau numéro attend son code. */
   const brouillon = async () => {
@@ -262,6 +282,12 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
   // « Autres villes du … » : coché quand des villes souhaitées sont déjà enregistrées.
   const [autresVilles, setAutresVilles] = useState(depart.villes.length > 0)
   const [ongletActif, setOnglet] = useState<OngletProfil>(() => ONGLETS.find((o) => o.cle === recherche.get('onglet'))?.cle ?? 'infos')
+  // « Enregistrer et continuer » mène à l'onglet suivant ; le dernier enregistre et revient à l'aperçu (demande du 2026-12-30).
+  const ongletSuivant = creation ? undefined : ONGLETS[ONGLETS.findIndex((o) => o.cle === ongletActif) + 1]?.cle
+  const allerA = (o: OngletProfil) => {
+    setOnglet(o)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
   const photoVue = watch('photo') || compte.avatar || undefined
   const lieuVu = [watch('ville'), watch('region'), watch('pays')].filter(Boolean).join(', ')
   /** L'état d'une pièce du dossier : vérifiée par YIBOLO, envoyée, ou à ajouter. */
@@ -579,11 +605,12 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       if (chiffresDuNumero(v.telephone) !== chiffresDuNumero(compte.telephone)) {
         if (autres.some((c) => chiffresDuNumero(c.telephone) === chiffresDuNumero(v.telephone))) return setError('telephone', { message: t('erreurs.telephonePris') })
         // Un nouveau numéro : le code envoyé dessus le confirme avant l'enregistrement.
+        suiteRef.current = ongletSuivant
         return setAConfirmer(v)
       }
       try {
         const { revalide } = await sauver(v)
-        apres(revalide)
+        apres(revalide, ongletSuivant)
       } catch (err) {
         console.error(err)
         toast.error(tc('errors.save'))
@@ -768,7 +795,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                       {/* Comme l'image du client : la question à gauche, les deux choix à droite, « Recommandé » sur le premier. */}
                       <div className="flex flex-col gap-2.5 pb-3.5 pl-8 sm:flex-row sm:items-start sm:gap-6">
                         <b id="mp-qui" className="text-meta text-foreground sm:w-44 sm:shrink-0 sm:pt-0.5">{te('visibilite.qui')}</b>
-                        <RadioGroup aria-labelledby="mp-qui" value={watch('visible') ? 'visible' : 'masque'} onValueChange={(v) => setValue('visible', v === 'visible', choix)} className="gap-2.5">
+                        <RadioGroup aria-labelledby="mp-qui" value={watch('visible') ? 'visible' : 'masque'} onValueChange={(v) => void sauverVisibilite('visible', v === 'visible')} className="gap-2.5">
                           <label className="flex cursor-pointer flex-wrap items-center gap-2 text-sm font-semibold text-foreground">
                             <RadioGroupItem value="visible" />
                             {te('visibilite.entreprisesVerifiees')}
@@ -784,13 +811,13 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                         </RadioGroup>
                       </div>
                       <LigneReglage icone={FileText} titre={te('visibilite.cv')} texte={te('visibilite.cvTexte')}>
-                        <Switch checked={watch('voirCv')} onCheckedChange={(x) => setValue('voirCv', x, choix)} aria-label={te('visibilite.cv')} />
+                        <Switch checked={watch('voirCv')} onCheckedChange={(x) => void sauverVisibilite('voirCv', x)} aria-label={te('visibilite.cv')} />
                       </LigneReglage>
                       <LigneReglage icone={Mail} titre={te('visibilite.coordonnees')} texte={te('visibilite.coordonneesTexte')}>
-                        <Switch checked={watch('coordonnees')} onCheckedChange={(x) => setValue('coordonnees', x, choix)} aria-label={te('visibilite.coordonnees')} />
+                        <Switch checked={watch('coordonnees')} onCheckedChange={(x) => void sauverVisibilite('coordonnees', x)} aria-label={te('visibilite.coordonnees')} />
                       </LigneReglage>
                       <LigneReglage icone={Sparkles} titre={te('visibilite.suggere')} texte={te('visibilite.suggereTexte')}>
-                        <Switch checked={watch('suggere')} onCheckedChange={(x) => setValue('suggere', x, choix)} aria-label={te('visibilite.suggere')} />
+                        <Switch checked={watch('suggere')} onCheckedChange={(x) => void sauverVisibilite('suggere', x)} aria-label={te('visibilite.suggere')} />
                       </LigneReglage>
                       <LigneReglage icone={MapPin} titre={te('visibilite.lieu')} texte={[lieuVu, watch('cemac') ? te('visibilite.cemac') : ''].filter(Boolean).join(' · ')}>
                         <Button type="button" variant="link" size="sm" className="px-0" onClick={() => setOnglet('projet')}>
@@ -804,7 +831,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
               <AsideProfil onglet={ongletActif} compte={compte} profil={profil} />
             </div>
           </OngletsFormulaire>
-          <PiedFormulaire modifie={modifie} garderSur={ROUTES.profilPro('modifier')}>
+          {/* Sur « Visibilité », pas de bouton : tout s'y enregistre tout de suite ; le pied reste (caché) pour garder « Quitter sans enregistrer ? ». */}
+          <PiedFormulaire modifie={modifie} garderSur={ROUTES.profilPro('modifier')} className={ongletActif === 'visibilite' ? 'hidden' : undefined}>
             <Button
               type="button"
               variant="outline"
@@ -816,10 +844,18 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
             >
               {t('annuler')}
             </Button>
-            <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
-              <Check aria-hidden />
-              {t('enregistrer')}
-            </Button>
+            {ongletSuivant ? (
+              // Il enregistre toujours avant de passer à l'onglet suivant (demande du 2026-12-30).
+              <Button type="submit" loading={formState.isSubmitting}>
+                {td('enregistrerContinuer')}
+                <ArrowRight aria-hidden />
+              </Button>
+            ) : (
+              <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
+                <Check aria-hidden />
+                {t('enregistrer')}
+              </Button>
+            )}
           </PiedFormulaire>
         </>
       )}
@@ -866,7 +902,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
           try {
             const { revalide } = await sauver(aConfirmer, true)
             setAConfirmer(null)
-            apres(revalide)
+            apres(revalide, suiteRef.current)
           } catch (err) {
             console.error(err)
             toast.error(tc('errors.save'))
