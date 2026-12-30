@@ -450,7 +450,6 @@
     "filtres": {
       "domaine": "Domaine",
       "niveau": "Niveau d’études",
-      "experience": "Expérience",
       "contrat": "Type d’offre",
       "region": "Région",
       "ville": "Ville"
@@ -476,7 +475,6 @@
     "disponible": "Disponible",
     "aLEcoute": "À l’écoute",
     "recherche_": "Recherche : {{contrats}}",
-    "resume": "{{niveau}} · {{experience}}",
     "plus": "+{{n}}",
     "fiche": {
       "onglets": {
@@ -493,7 +491,6 @@
       "domaine": "Domaines",
       "specialite": "Spécialités",
       "niveau": "Niveau d’études",
-      "experience": "Expérience",
       "dernierPoste": "Dernier poste",
       "recherche": "Ce que recherche {{prenom}}",
       "contrats": "Types d’offre",

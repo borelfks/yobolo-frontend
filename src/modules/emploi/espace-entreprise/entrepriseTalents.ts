@@ -10,7 +10,7 @@ import { ROUTES } from '@/shared/utils/routes'
 
 export const PAR_PAGE_TALENTS = 12
 
-export const FILTRES_TALENTS = ['domaine', 'niveau', 'experience', 'contrat', 'region', 'ville'] as const
+export const FILTRES_TALENTS = ['domaine', 'niveau', 'contrat', 'region', 'ville'] as const
 export type FiltreTalent = (typeof FILTRES_TALENTS)[number]
 
 export const TRIS_TALENTS = ['notes', 'recents', 'nom'] as const
@@ -26,7 +26,6 @@ export const dispoDe = (t: Talent): Dispo => (t.profil.disponibilite === 'enPost
 export function valeursTalent(t: Talent & { domainesNoms: string[] }, f: FiltreTalent): string[] {
   if (f === 'domaine') return t.domainesNoms
   if (f === 'niveau') return t.profil.niveau ? [t.profil.niveau] : []
-  if (f === 'experience') return t.profil.experience ? [t.profil.experience] : []
   if (f === 'contrat') return t.profil.contrats
   if (f === 'region') return t.compte.region ? [t.compte.region] : []
   return [...new Set([...(t.compte.ville ? [t.compte.ville] : []), ...t.profil.villes])]

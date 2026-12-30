@@ -714,7 +714,6 @@
       "filierePlaceholder": "Sélectionnez une filière",
       "domaine": "Domaine",
       "domainePlaceholder": "Sélectionnez un domaine",
-      "experience": "Niveau d’expérience",
       "disponibilite": "Disponibilité",
       "types": "Types d’opportunités",
       "competences": "Compétences",
@@ -743,7 +742,6 @@
         "filiere": "Choisissez votre filière.",
         "domaine": "Choisissez votre domaine.",
         "contrats": "Cochez au moins un type d’opportunité.",
-        "experience": "Choisissez votre niveau d’expérience.",
         "disponibilite": "Choisissez votre disponibilité.",
         "emailRequis": "Indiquez votre adresse e-mail.",
         "apropos": "Présentez-vous en quelques phrases (20 caractères au moins)."

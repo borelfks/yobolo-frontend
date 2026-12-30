@@ -16,7 +16,7 @@ import { useMonEntreprise } from '@/modules/emploi/espace-entreprise/hooks/useMo
 import { EmptyState } from '@/shared/blocs/Etats'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Button } from '@/shared/shadcn/button'
-import { CONTRATS, EXPERIENCES, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
+import { CONTRATS, NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 import { pageDe } from '@/shared/utils/pages'
 import { ROUTES } from '@/shared/utils/routes'
 import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
@@ -35,7 +35,7 @@ export function Talents() {
   )
 }
 
-const ORDRES: Partial<Record<FiltreTalent, readonly string[]>> = { niveau: NIVEAUX_ETUDES, experience: EXPERIENCES, contrat: CONTRATS }
+const ORDRES: Partial<Record<FiltreTalent, readonly string[]>> = { niveau: NIVEAUX_ETUDES, contrat: CONTRATS }
 
 function ListeTalents() {
   const { t } = useTranslation('entreprise', { keyPrefix: 'talents' })
@@ -78,7 +78,7 @@ function ListeTalents() {
   const suggestion = offres.find((o) => o.id === params.get('offre'))
   const aFiltres = FILTRES_TALENTS.some((f) => selection[f].length > 0) || permis || !!q
   const libelle = (f: FiltreTalent, v: string) =>
-    f === 'niveau' ? tc(`emploi.niveaux.${v as (typeof NIVEAUX_ETUDES)[number]}`) : f === 'experience' ? tc(`emploi.experiences.${v as (typeof EXPERIENCES)[number]}`) : f === 'contrat' ? tc(`emploi.contrats.${v as (typeof CONTRATS)[number]}`) : v
+    f === 'niveau' ? tc(`emploi.niveaux.${v as (typeof NIVEAUX_ETUDES)[number]}`) : f === 'contrat' ? tc(`emploi.contrats.${v as (typeof CONTRATS)[number]}`) : v
   const motsDomaine = useMotsClesDomaines()
   const options = (f: FiltreTalent) => {
     const ordre = ORDRES[f]

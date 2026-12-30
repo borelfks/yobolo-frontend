@@ -28,7 +28,7 @@ import { Checkbox } from '@/shared/shadcn/checkbox'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
 import type { Compte, DiplomePro, ExperiencePro, NiveauLangue, ProfilPro } from '@/shared/types'
-import { CONTRATS, DISPONIBILITES, EXPERIENCES, MODES_TRAVAIL, NIVEAUX_LANGUE } from '@/shared/utils/emploi'
+import { CONTRATS, DISPONIBILITES, MODES_TRAVAIL, NIVEAUX_LANGUE } from '@/shared/utils/emploi'
 import { allerALErreur } from '@/shared/utils/erreurs'
 import { aChange } from '@/shared/utils/modifications'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
@@ -45,8 +45,8 @@ const ONGLETS: { cle: OngletProfil; icone: LucideIcon }[] = [
   { cle: 'visibilite', icone: Eye },
 ]
 /** Les champs de chaque onglet (une erreur ouvre l'onglet qui la porte). */
-const CHAMPS_INFOS = ['prenom', 'nom', 'telephone', 'email', 'pays', 'region', 'ville']
-const CHAMPS_PROJET = ['metiers', 'filiere', 'domaine', 'contrats', 'experience', 'disponibilite', 'apropos']
+const CHAMPS_INFOS = ['prenom', 'nom', 'telephone', 'email']
+const CHAMPS_PROJET = ['pays', 'region', 'ville', 'metiers', 'filiere', 'domaine', 'contrats', 'disponibilite', 'apropos']
 /** Les pièces vérifiées montrées dans « Informations personnelles ». */
 const PIECES_VERIFIEES = ['identite', 'diplome'] as const
 
@@ -117,7 +117,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     filiere: profil?.filieres?.[0] ?? '',
     domaine: profil?.domaines[0] ?? '',
     contrats: [...(profil?.contrats ?? [])] as string[],
-    experience: profil?.experience ?? '',
     disponibilite: profil?.disponibilite ?? '',
     competences: profil?.competences ?? [],
     apropos: profil?.apropos ?? '',
@@ -154,7 +153,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         filiere: z.string().min(1, t('erreurs.filiere')),
         domaine: z.string().min(1, t('erreurs.domaine')),
         contrats: z.array(z.string()).min(1, t('erreurs.contrats')),
-        experience: z.string().min(1, t('erreurs.experience')),
         disponibilite: z.string().min(1, t('erreurs.disponibilite')),
         competences: z.array(z.string()),
         apropos: z.string().trim().min(20, t('erreurs.apropos')),
@@ -208,7 +206,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       filieres: enTete(v.filiere, profil?.filieres),
       domaines: enTete(v.domaine, profil?.domaines),
       contrats: CONTRATS.filter((c) => v.contrats.includes(c)),
-      experience: EXPERIENCES.find((x) => x === v.experience),
       disponibilite: DISPONIBILITES.find((x) => x === v.disponibilite) ?? profil?.disponibilite ?? 'immediate',
       competences: v.competences,
       apropos: v.apropos.trim(),
@@ -357,17 +354,21 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       {e.contrats?.message && <p className="text-xs font-semibold text-destructive">{e.contrats.message}</p>}
     </fieldset>
   )
-  const ciblage = (
-    <>
-      <Champ id="mp-domaine" label={t('domaine')} requis erreur={e.domaine?.message}>
+  const champDomaine = (
+    <Champ id="mp-domaine" label={t('domaine')} requis erreur={e.domaine?.message}>
         <ListeDeroulante id="mp-domaine" valeur={watch('domaine')} onChange={(v) => setValue('domaine', v, choix)} placeholder={t('domainePlaceholder')} invalide={!!e.domaine} recherche={tc('formulaire.rechercherDomaine')} options={domaines.map((d) => ({ value: d.id, label: d.nom, motsCles: motsDomaine(d.id) }))} />
       </Champ>
-      <Champ id="mp-filiere" label={t('filiere')} requis erreur={e.filiere?.message}>
+  )
+  const champFiliere = (
+    <Champ id="mp-filiere" label={t('filiere')} requis erreur={e.filiere?.message}>
         <ListeDeroulante id="mp-filiere" valeur={watch('filiere')} onChange={(v) => setValue('filiere', v, choix)} placeholder={t('filierePlaceholder')} invalide={!!e.filiere} recherche={tc('formulaire.rechercherFiliere')} options={filieres.map((f) => ({ value: f.id, label: f.nom, motsCles: motsCles(f.id) }))} />
       </Champ>
-      <Champ id="mp-experience" label={t('experience')} requis erreur={e.experience?.message}>
-        <ListeDeroulante id="mp-experience" valeur={watch('experience')} onChange={(v) => setValue('experience', v, choix)} placeholder={t('choisir')} invalide={!!e.experience} options={EXPERIENCES.map((x) => ({ value: x, label: tc(`emploi.experiences.${x}`) }))} />
-      </Champ>
+  )
+  // À la création, le domaine puis la filière ; dans l'onglet « Projet professionnel », la filière d'abord (demande du 2026-12-30).
+  const ciblage = (
+    <>
+      {creation ? champDomaine : champFiliere}
+      {creation ? champFiliere : champDomaine}
     </>
   )
   const disponibilite = (
@@ -477,7 +478,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
               {mobilite}
             </div>
           </RubriqueProfil>
-          <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.experience || e.disponibilite || e.apropos)}>
+          <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.disponibilite || e.apropos)}>
             {metiers}
             {types}
             <div className="grid gap-3.5 sm:grid-cols-2">
@@ -518,7 +519,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                   <>
                     <GroupeChamps icone={UserRound} titre={t('personnelles')}>
                       {identite}
-                      {lieu}
                     </GroupeChamps>
                     <GroupeChamps icone={FileCheck2} titre={te('pieces.titre')}>
                       <ul className="flex flex-col">
@@ -554,10 +554,12 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                     </GroupeChamps>
                     <GroupeChamps icone={Target} titre={te('ciblage')}>
                       {metiers}
-                      <div className="grid gap-3.5 sm:grid-cols-3">{ciblage}</div>
+                      <div className="grid gap-3.5 sm:grid-cols-2">{ciblage}</div>
                     </GroupeChamps>
-                    <GroupeChamps icone={MapPin} titre={t('mobilite')}>
-                      <p className="-mt-2 text-sm text-foreground-soft">{t('mobiliteQuestion')}</p>
+                    {/* « Localisation et mobilité » (image du client ; nom demandé le 2026-12-30) : le lieu de résidence, puis la mobilité. */}
+                    <GroupeChamps icone={MapPin} titre={t('localisationMobilite')}>
+                      {lieu}
+                      <p className="text-sm text-foreground-soft">{t('mobiliteQuestion')}</p>
                       {mobilite}
                     </GroupeChamps>
                     <GroupeChamps icone={CalendarClock} titre={te('disponibiliteFormat')}>

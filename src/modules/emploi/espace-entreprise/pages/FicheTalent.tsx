@@ -101,7 +101,6 @@ function Fiche({ id, tab }: { id: string; tab: string }) {
               </span>
               <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-muted-foreground">
                 <NoteCourte note={talent.note} nbAvis={talent.avis} />
-                {p.experience && <span>{tc(`emploi.experiences.${p.experience}`)}</span>}
                 {p.le && <span>{t('fiche.misAJour', { quand: dateRelative(p.le) })}</span>}
               </span>
             </div>

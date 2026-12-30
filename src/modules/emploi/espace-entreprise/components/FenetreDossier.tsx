@@ -95,7 +95,7 @@ export function FenetreDossier({ candidature, offre, onFermer, onDecider }: { ca
             <Info nom={t('dossier.recue')}>{formaterDate(parseISO(c.le), 'dateHeure')}</Info>
             {profil?.metiers.length ? (
               <Info nom={t('dossier.profil')}>
-                {[postesRecherches(profil), profil.niveau && tc(`emploi.niveaux.${profil.niveau}`), profil.experience && tc(`emploi.experiences.${profil.experience}`), profilVerifie(profil) && t('dossier.valide')].filter(Boolean).join(' · ')}
+                {[postesRecherches(profil), profil.niveau && tc(`emploi.niveaux.${profil.niveau}`), profilVerifie(profil) && t('dossier.valide')].filter(Boolean).join(' · ')}
               </Info>
             ) : (
               c.profil && <Info nom={t('dossier.profil')}>{c.profil}</Info>

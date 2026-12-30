@@ -504,12 +504,7 @@
       "master": "Master (Bac + 5)",
       "doctorat": "Doctorat"
     },
-    "experiences": {
-      "debutant": "Débutant accepté",
-      "1-2": "1 à 2 ans",
-      "3-5": "3 à 5 ans",
-      "5+": "Plus de 5 ans"
-    },
+    "experiences": {},
     "etats": {
       "enLigne": "En ligne",
       "bientot": "Se termine bientôt",
@@ -1076,7 +1071,6 @@
     "projet": "Projet professionnel",
     "filiere": "Filière",
     "domaine": "Domaine",
-    "experience": "Niveau d’expérience",
     "disponibilite": "Disponibilité",
     "pied": "CV généré par YIBOLO à partir du profil professionnel.",
     "justificatifs": "Justificatifs fournis",

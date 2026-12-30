@@ -714,7 +714,6 @@
       "filierePlaceholder": "Select a field of study",
       "domaine": "Sector",
       "domainePlaceholder": "Select a sector",
-      "experience": "Experience level",
       "disponibilite": "Availability",
       "types": "Opportunity types",
       "competences": "Skills",
@@ -743,7 +742,6 @@
         "filiere": "Choose your field of study.",
         "domaine": "Choose your sector.",
         "contrats": "Tick at least one opportunity type.",
-        "experience": "Choose your experience level.",
         "disponibilite": "Choose your availability.",
         "emailRequis": "Enter your email address.",
         "apropos": "Introduce yourself in a few sentences (at least 20 characters)."

@@ -398,10 +398,7 @@
       "titre": "Niveaux d’études",
       "sous": "Le niveau demandé par une offre et celui du profil professionnel."
     },
-    "experiences": {
-      "titre": "Expérience",
-      "sous": "L’expérience demandée et celle du profil."
-    },
+    "experiences": {},
     "fonctions": {
       "titre": "Fonctions du responsable",
       "sous": "À l’inscription d’une entreprise."

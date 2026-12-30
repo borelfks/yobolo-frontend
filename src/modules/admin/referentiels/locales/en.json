@@ -398,10 +398,7 @@
       "titre": "Education levels",
       "sous": "The level an offer asks for and the profile’s level."
     },
-    "experiences": {
-      "titre": "Experience",
-      "sous": "The experience asked for and the profile’s."
-    },
+    "experiences": {},
     "fonctions": {
       "titre": "Manager’s position",
       "sous": "When a company signs up."

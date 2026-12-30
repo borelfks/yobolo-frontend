@@ -1,6 +1,6 @@
 import { differenceInCalendarDays, parseISO } from 'date-fns'
 import { BriefcaseBusiness, GraduationCap, Handshake, type LucideIcon } from 'lucide-react'
-import type { TypeEmploi, DisponibiliteEmploi, FinancementApprentissage, ExperienceDemandee, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat } from '@/shared/types'
+import type { TypeEmploi, DisponibiliteEmploi, FinancementApprentissage, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat } from '@/shared/types'
 
 /*
  * L'univers Emploi : les listes de choix (libellés : common, emploi.<liste>.<clé>)
@@ -42,7 +42,6 @@ export const FINANCEMENTS: readonly FinancementApprentissage[] = ['payant', 'gra
 export const LANGUES_OFFICIELLES = ['Français', 'Anglais']
 export const MODES_TRAVAIL: readonly ModeTravail[] = ['site', 'hybride', 'teletravail']
 export const NIVEAUX_ETUDES: readonly NiveauEtudes[] = ['aucun', 'bepc', 'bac', 'bac2', 'licence', 'master', 'doctorat']
-export const EXPERIENCES: readonly ExperienceDemandee[] = ['debutant', '1-2', '3-5', '5+']
 export const DISPONIBILITES: readonly DisponibiliteEmploi[] = ['immediate', 'unMois', 'troisMois', 'enPoste']
 export const NIVEAUX_LANGUE: readonly NiveauLangue[] = ['debutant', 'intermediaire', 'courant', 'maternelle']
 
@@ -75,7 +74,7 @@ export const CLE_STATUT_PROFIL_PRO = { 'En attente': 'enAttente', Validé: 'vali
 export const profilVerifie = (p?: Pick<ProfilPro, 'statut'>) => p?.statut === 'Validé'
 
 /** Ce qui manque à un profil pour être envoyé à YIBOLO : le poste, le niveau, l'expérience et le CV. */
-export const profilComplet = (p?: ProfilPro) => !!p && p.metiers.some((m) => m.trim()) && p.domaines.length > 0 && !!p.niveau && !!p.experience && !!p.cvFichierId
+export const profilComplet = (p?: ProfilPro) => !!p && p.metiers.some((m) => m.trim()) && p.domaines.length > 0 && !!p.niveau && !!p.cvFichierId
 
 /** Les métiers recherchés d'un profil, à la suite (« Comptable, Contrôleur de gestion »). */
 export const postesRecherches = (p?: Pick<ProfilPro, 'metiers'>) => (p?.metiers ?? []).join(', ')

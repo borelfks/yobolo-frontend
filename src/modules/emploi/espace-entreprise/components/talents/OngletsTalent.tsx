@@ -81,7 +81,6 @@ export function ApercuTalent({ talent, domaines }: { talent: Talent; domaines: s
           <Ligne cle={t('domaine')}>{domaines.join(', ') || '—'}</Ligne>
           {p.specialites.length > 0 && <Ligne cle={t('specialite')}>{p.specialites.join(', ')}</Ligne>}
           {p.niveau && <Ligne cle={t('niveau')}>{tc(`emploi.niveaux.${p.niveau}`)}</Ligne>}
-          {p.experience && <Ligne cle={t('experience')}>{tc(`emploi.experiences.${p.experience}`)}</Ligne>}
           {dernier && <Ligne cle={t('dernierPoste')}>{dernier.poste}</Ligne>}
         </dl>
       </CartePro>

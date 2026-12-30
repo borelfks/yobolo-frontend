@@ -450,7 +450,6 @@
     "filtres": {
       "domaine": "Field",
       "niveau": "Education level",
-      "experience": "Experience",
       "contrat": "Offer type",
       "region": "Region",
       "ville": "City"
@@ -476,7 +475,6 @@
     "disponible": "Available",
     "aLEcoute": "Open to offers",
     "recherche_": "Looking for: {{contrats}}",
-    "resume": "{{niveau}} · {{experience}}",
     "plus": "+{{n}}",
     "fiche": {
       "onglets": {
@@ -493,7 +491,6 @@
       "domaine": "Fields",
       "specialite": "Specialities",
       "niveau": "Education level",
-      "experience": "Experience",
       "dernierPoste": "Latest position",
       "recherche": "What {{prenom}} is looking for",
       "contrats": "Offer types",

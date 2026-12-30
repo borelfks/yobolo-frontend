@@ -93,7 +93,6 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
           <Ligne cle={t('disponibilite')} valeur={tc(`emploi.disponibilites.${profil.disponibilite}`)} />
           <Ligne cle={t('specialites')} valeur={profil.specialites.join(', ')} />
           <Ligne cle={t('niveau')} valeur={profil.niveau && tc(`emploi.niveaux.${profil.niveau}`)} />
-          <Ligne cle={t('experience')} valeur={profil.experience && tc(`emploi.experiences.${profil.experience}`)} />
           <Ligne cle={t('contrats')} valeur={profil.contrats.map((c) => tc(`emploi.contrats.${c}`)).join(', ')} />
           <Ligne cle={t('villes')} valeur={profil.villes.join(', ')} />
           <Ligne cle={t('diplomes')} valeur={profil.diplomes.map((d) => `${d.intitule} (${d.etablissement}, ${d.annee})`).join(' · ')} />

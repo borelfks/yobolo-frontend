@@ -97,7 +97,6 @@ export function CvYibolo({ compte, profil }: { compte: Compte; profil: ProfilPro
           <Ligne libelle={t('types')}>{profil.contrats.map((c) => tc(`emploi.contrats.${c}`)).join(', ')}</Ligne>
           <Ligne libelle={t('filiere')}>{filieres.join(', ')}</Ligne>
           <Ligne libelle={t('domaine')}>{domaines.join(', ')}</Ligne>
-          <Ligne libelle={t('experience')}>{profil.experience && tc(`emploi.experiences.${profil.experience}`)}</Ligne>
           <Ligne libelle={t('disponibilite')}>{tc(`emploi.disponibilites.${profil.disponibilite}`)}</Ligne>
           <Ligne libelle={t('mobilite')}>{mobilite}</Ligne>
         </dl>

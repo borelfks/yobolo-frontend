@@ -1289,7 +1289,6 @@ export type TypeEmploi = 'CDI' | 'CDD'
 export type FinancementApprentissage = 'payant' | 'gratuit'
 export type ModeTravail = 'site' | 'hybride' | 'teletravail'
 export type NiveauEtudes = 'aucun' | 'bepc' | 'bac' | 'bac2' | 'licence' | 'master' | 'doctorat'
-export type ExperienceDemandee = 'debutant' | '1-2' | '3-5' | '5+'
 
 /** Une offre d'emploi (table `offres`) : publiée tout de suite, fermée par l'entreprise ou à sa date limite. */
 export type Offre = {
@@ -1443,7 +1442,6 @@ export type ProfilPro = {
   apropos: string
   // 2. Parcours, diplômes et CV
   niveau?: NiveauEtudes
-  experience?: ExperienceDemandee
   diplomes: DiplomePro[]
   experiences: ExperiencePro[]
   competences: string[]

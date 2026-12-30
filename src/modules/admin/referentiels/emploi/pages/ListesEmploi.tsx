@@ -8,7 +8,7 @@ import { Conseil } from '@/shared/blocs/Formulaire'
 import { Rangee } from '@/shared/blocs/Rangees'
 import { SkeletonTable, SkeletonZone } from '@/shared/blocs/Squelettes'
 import { Badge } from '@/shared/shadcn/badge'
-import { CONTRATS, EXPERIENCES, FONCTIONS_ENTREPRISE, NIVEAUX_ETUDES, TYPES_EMPLOI } from '@/shared/utils/emploi'
+import { CONTRATS, FONCTIONS_ENTREPRISE, NIVEAUX_ETUDES, TYPES_EMPLOI } from '@/shared/utils/emploi'
 
 /** Une liste fixe de l'Emploi : chaque valeur, le nombre d'offres, de profils ou d'entreprises qui l'utilisent. */
 function ListeFixe({ titre, sous, lignes }: { titre: string; sous: string; lignes: { nom: string; usage: string }[] }) {
@@ -73,11 +73,6 @@ function Listes() {
         titre={t('niveaux.titre')}
         sous={t('niveaux.sous')}
         lignes={NIVEAUX_ETUDES.map((n) => ({ nom: tc(`emploi.niveaux.${n}`), usage: usage(0, profils.filter((p) => p.niveau === n).length) }))}
-      />
-      <ListeFixe
-        titre={t('experiences.titre')}
-        sous={t('experiences.sous')}
-        lignes={EXPERIENCES.map((x) => ({ nom: tc(`emploi.experiences.${x}`), usage: usage(0, profils.filter((p) => p.experience === x).length) }))}
       />
       <TableauReferentiel onglet="langues" titreVisible />
       <ListeFixe
