@@ -1131,7 +1131,13 @@
       "erreurs": {
         "type": "Le justificatif doit être un PDF, un JPG ou un PNG.",
         "taille": "Le justificatif ne doit pas dépasser 3 Mo."
-      }
+      },
+      "actions": "Actions pour {{nom}}",
+      "modifier": "Modifier",
+      "supprimer": "Supprimer",
+      "confirmerTitre": "Supprimer « {{nom}} » ?",
+      "confirmerTexte": "Il sera retiré de votre profil quand vous enregistrerez les modifications.",
+      "garder": "Garder"
     },
     "projet": {
       "titre": "Titre",

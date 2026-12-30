@@ -20,7 +20,7 @@ import { CONTRATS } from '@/shared/utils/emploi'
  * description. « Modifier » ouvre la même fenêtre, remplie, avec « Retirer ».
  * La page ne la monte que pendant qu'elle est ouverte.
  */
-export function FenetreExperience({ experience, ouverte, onFermer, onEnregistrer, onRetirer }: { experience?: ExperiencePro; ouverte: boolean; onFermer: () => void; onEnregistrer: (x: ExperiencePro) => Promise<void>; onRetirer: (id: string) => Promise<void> }) {
+export function FenetreExperience({ experience, ouverte, onFermer, onEnregistrer, onRetirer }: { experience?: ExperiencePro; ouverte: boolean; onFermer: () => void; onEnregistrer: (x: ExperiencePro) => Promise<void>; /** Absent : pas de « Retirer » (« Supprimer » est dans le menu de la carte). */ onRetirer?: (id: string) => Promise<void> }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.experience' })
   const { t: tc } = useTranslation()
   // Une ville choisie seule : celles du découpage géographique, rangées par région, avec une recherche.
@@ -87,7 +87,7 @@ export function FenetreExperience({ experience, ouverte, onFermer, onEnregistrer
       sousTitre={t('sous')}
       pied={
         <>
-          {experience && (
+          {experience && onRetirer && (
             <Button
               variant="destructive"
               className="sm:mr-auto"

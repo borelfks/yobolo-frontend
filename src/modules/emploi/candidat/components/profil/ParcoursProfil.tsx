@@ -1,11 +1,13 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { CircleCheck, Clock, FileText, MoreVertical, Plus, type LucideIcon } from 'lucide-react'
+import { CircleCheck, Clock, FileText, MoreVertical, Pencil, Plus, Trash2, type LucideIcon } from 'lucide-react'
 import { ACCEPTE, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
 import { PieceAJoindre } from '@/shared/blocs/Formulaire'
 import { Badge } from '@/shared/shadcn/badge'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Button } from '@/shared/shadcn/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/shadcn/dropdown-menu'
 import type { JustificatifPro } from '@/shared/types'
 import { TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
@@ -93,9 +95,12 @@ export function SectionParcours({ icone: Icone, titre, aide, ajouter, onAjouter,
 /**
  * Une carte du parcours : l'icône, le titre (et une étiquette), une ligne
  * dessous, les informations avec leurs icônes, puis le reste (les tâches
- * réalisées) ; « ⋮ » ouvre la fenêtre pour modifier ou retirer.
+ * réalisées) ; « ⋮ » ouvre un menu « Modifier » ou « Supprimer » (avec
+ * confirmation ; demande du 2026-12-30).
  */
-export function CarteParcours({ icone: Icone, titre, etiquette, sousTitre, infos, children, onModifier, libelleModifier }: { icone: LucideIcon; titre: string; etiquette?: string; sousTitre?: string; infos: ReactNode[]; children?: ReactNode; onModifier?: () => void; libelleModifier: string }) {
+export function CarteParcours({ icone: Icone, titre, etiquette, sousTitre, infos, children, onModifier, onSupprimer }: { icone: LucideIcon; titre: string; etiquette?: string; sousTitre?: string; infos: ReactNode[]; children?: ReactNode; onModifier?: () => void; onSupprimer?: () => void }) {
+  const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.parcoursCartes' })
+  const [confirmer, setConfirmer] = useState(false)
   return (
     <article className="flex gap-3 rounded-lg border border-border bg-card p-3">
       <span className="grid size-10 shrink-0 place-items-center rounded-md bg-primary-tint text-primary">
@@ -110,10 +115,44 @@ export function CarteParcours({ icone: Icone, titre, etiquette, sousTitre, infos
         {infos.length > 0 && <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-muted-foreground">{infos}</span>}
         {children}
       </div>
-      {onModifier && (
-        <Button type="button" variant="ghost" size="icon-sm" className="shrink-0" aria-label={libelleModifier} onClick={onModifier}>
-          <MoreVertical aria-hidden />
-        </Button>
+      {(onModifier || onSupprimer) && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" variant="ghost" size="icon-sm" className="shrink-0" aria-label={t('actions', { nom: titre })}>
+              <MoreVertical aria-hidden />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="min-w-40">
+            {onModifier && (
+              <DropdownMenuItem onSelect={onModifier}>
+                <Pencil aria-hidden />
+                {t('modifier')}
+              </DropdownMenuItem>
+            )}
+            {onSupprimer && (
+              <DropdownMenuItem variant="destructive" onSelect={() => setConfirmer(true)}>
+                <Trash2 aria-hidden />
+                {t('supprimer')}
+              </DropdownMenuItem>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+      {onSupprimer && (
+        <AlertDialog open={confirmer} onOpenChange={setConfirmer}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle className="text-xl font-extrabold">{t('confirmerTitre', { nom: titre })}</AlertDialogTitle>
+              <AlertDialogDescription>{t('confirmerTexte')}</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>{t('garder')}</AlertDialogCancel>
+              <AlertDialogAction variant="destructive-solid" onClick={onSupprimer}>
+                {t('supprimer')}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       )}
     </article>
   )

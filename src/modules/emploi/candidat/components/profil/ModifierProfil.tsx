@@ -430,7 +430,10 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
               <EtatJustificatif key="justificatif" libelle={d.type === 'certification' ? te('parcours.certificat') : te('parcours.diplome')} j={justificatifDe(justifs, d.id, d.type === 'certification' ? 'certificat' : 'diplome')} />,
             ]}
             onModifier={() => setFormation({ diplome: d })}
-            libelleModifier={tp('modifierElement', { nom: d.intitule })}
+            onSupprimer={() => {
+              setValue('diplomes', watch('diplomes').filter((x) => x.id !== d.id), { shouldDirty: true })
+              setValue('justificatifs', sansJustificatifDe(watch('justificatifs'), d.id), { shouldDirty: true })
+            }}
           />
         ))}
       </SectionParcours>
@@ -456,7 +459,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
               </span>,
             ]}
             onModifier={() => setExperience({ experience: x })}
-            libelleModifier={tp('modifierElement', { nom: x.poste })}
+            onSupprimer={() => setValue('experiences', watch('experiences').filter((y) => y.id !== x.id), { shouldDirty: true })}
           >
             {x.description && (
               <span className="mt-1 flex flex-col gap-1">
@@ -477,7 +480,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         onAjouter={() => setProjet({})}
       >
         {watch('projets').map((x) => (
-          <CarteParcours key={x.id} icone={Lightbulb} titre={x.titre} sousTitre={x.description} infos={[]} onModifier={() => setProjet({ projet: x })} libelleModifier={tp('modifierElement', { nom: x.titre })} />
+          <CarteParcours key={x.id} icone={Lightbulb} titre={x.titre} sousTitre={x.description} infos={[]} onModifier={() => setProjet({ projet: x })} onSupprimer={() => setValue('projets', watch('projets').filter((y) => y.id !== x.id), { shouldDirty: true })} />
         ))}
       </SectionParcours>
     </div>
@@ -789,10 +792,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
             setValue('diplomes', formation.diplome ? watch('diplomes').map((x) => (x.id === d.id ? d : x)) : [...watch('diplomes'), d], { shouldDirty: true })
             if (j) setValue('justificatifs', avecJustificatif(watch('justificatifs'), j), { shouldDirty: true })
           }}
-          onRetirer={async (id) => {
-            setValue('diplomes', watch('diplomes').filter((x) => x.id !== id), { shouldDirty: true })
-            setValue('justificatifs', sansJustificatifDe(watch('justificatifs'), id), { shouldDirty: true })
-          }}
         />
       )}
       {experience && (
@@ -801,10 +800,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
           experience={experience.experience}
           onFermer={() => setExperience(null)}
           onEnregistrer={async (x) => setValue('experiences', experience.experience ? watch('experiences').map((y) => (y.id === x.id ? x : y)) : [x, ...watch('experiences')], { shouldDirty: true })}
-          onRetirer={async (id) => {
-            setValue('experiences', watch('experiences').filter((y) => y.id !== id), { shouldDirty: true })
-            setValue('justificatifs', sansJustificatifDe(watch('justificatifs'), id), { shouldDirty: true })
-          }}
         />
       )}
       {projet && (
@@ -812,7 +807,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
           projet={projet.projet}
           onFermer={() => setProjet(null)}
           onEnregistrer={(x) => setValue('projets', projet.projet ? watch('projets').map((y) => (y.id === x.id ? x : y)) : [...watch('projets'), x], { shouldDirty: true })}
-          onRetirer={(id) => setValue('projets', watch('projets').filter((y) => y.id !== id), { shouldDirty: true })}
         />
       )}
       <ConfirmerNumero

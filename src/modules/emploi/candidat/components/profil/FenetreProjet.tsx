@@ -18,7 +18,7 @@ import type { ProjetPro } from '@/shared/types'
  * titre et une description facultative, sans choix de type. « ⋮ » d'une carte
  * rouvre la fenêtre, remplie, avec « Retirer ».
  */
-export function FenetreProjet({ projet, onFermer, onEnregistrer, onRetirer }: { projet?: ProjetPro; onFermer: () => void; onEnregistrer: (p: ProjetPro) => void; onRetirer: (id: string) => void }) {
+export function FenetreProjet({ projet, onFermer, onEnregistrer, onRetirer }: { projet?: ProjetPro; onFermer: () => void; onEnregistrer: (p: ProjetPro) => void; /** Absent : pas de « Retirer » (« Supprimer » est dans le menu de la carte). */ onRetirer?: (id: string) => void }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.projet' })
   const schema = useMemo(() => z.object({ titre: z.string().trim().min(1, t('erreur')), description: z.string() }), [t])
   type Valeurs = z.infer<typeof schema>
@@ -40,7 +40,7 @@ export function FenetreProjet({ projet, onFermer, onEnregistrer, onRetirer }: { 
       sousTitre={t('sous')}
       pied={
         <>
-          {projet && (
+          {projet && onRetirer && (
             <Button
               variant="destructive"
               className="sm:mr-auto"

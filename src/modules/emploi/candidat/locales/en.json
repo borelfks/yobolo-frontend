@@ -1131,7 +1131,13 @@
       "erreurs": {
         "type": "The document must be a PDF, JPG or PNG.",
         "taille": "The document must not exceed 3 MB."
-      }
+      },
+      "actions": "Actions for {{nom}}",
+      "modifier": "Edit",
+      "supprimer": "Delete",
+      "confirmerTitre": "Delete “{{nom}}”?",
+      "confirmerTexte": "It will be removed from your profile when you save your changes.",
+      "garder": "Keep"
     },
     "projet": {
       "titre": "Title",

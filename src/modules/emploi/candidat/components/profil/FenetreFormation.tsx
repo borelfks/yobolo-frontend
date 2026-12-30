@@ -27,7 +27,7 @@ const annees = () => Array.from({ length: getYear(new Date()) - 1969 }, (_, i) =
  * (image du client, 2026-12-30) ; vu seulement par YIBOLO. « Modifier » ouvre
  * la même fenêtre, remplie, avec « Retirer ».
  */
-export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onEnregistrer, onRetirer }: { diplome?: DiplomePro; /** Celui déjà joint à cette formation. */ justificatif?: JustificatifPro; ouverte: boolean; onFermer: () => void; onEnregistrer: (d: DiplomePro, justificatif?: JustificatifPro) => Promise<void>; onRetirer: (id: string) => Promise<void> }) {
+export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onEnregistrer, onRetirer }: { diplome?: DiplomePro; /** Celui déjà joint à cette formation. */ justificatif?: JustificatifPro; ouverte: boolean; onFermer: () => void; onEnregistrer: (d: DiplomePro, justificatif?: JustificatifPro) => Promise<void>; /** Absent : pas de « Retirer » (« Supprimer » est dans le menu de la carte). */ onRetirer?: (id: string) => Promise<void> }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.formation' })
   const { t: tc } = useTranslation()
   const schema = useMemo(
@@ -80,7 +80,7 @@ export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onE
       sousTitre={t('sous')}
       pied={
         <>
-          {diplome && (
+          {diplome && onRetirer && (
             <Button
               variant="destructive"
               className="sm:mr-auto"
