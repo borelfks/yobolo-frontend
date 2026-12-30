@@ -17,12 +17,12 @@ import { dateRelative } from '@/shared/utils/dates'
  * posée à côté du nom ; vérifié et validé (vert), vérification en cours
  * (ambre), non validé (rouge), à compléter (gris).
  */
-export function StatutProfil({ statut }: { statut?: ProfilPro['statut'] }) {
+export function StatutProfil({ statut, className }: { statut?: ProfilPro['statut']; /** Pour le resserrer (téléphone). */ className?: string }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.statut' })
   const [variante, Icone, cle]: ['green' | 'amber' | 'red' | 'gray', LucideIcon, 'valide' | 'attente' | 'refuse' | 'aCompleter'] =
     statut === 'Validé' ? ['green', BadgeCheck, 'valide'] : statut === 'En attente' ? ['amber', Clock, 'attente'] : statut === 'Refusé' ? ['red', ShieldX, 'refuse'] : ['gray', CircleAlert, 'aCompleter']
   return (
-    <Badge variant={variante} className="h-7 gap-1.5 px-3 text-meta [&>svg]:size-4">
+    <Badge variant={variante} className={cn('h-7 gap-1.5 px-3 text-meta [&>svg]:size-4', className)}>
       <Icone aria-hidden />
       {t(cle)}
     </Badge>

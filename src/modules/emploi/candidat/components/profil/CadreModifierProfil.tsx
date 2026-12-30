@@ -36,14 +36,15 @@ export function EnTeteProfilCandidat({ compte, profil, photo, metier, lieu, onPh
     }
   }
   return (
-    <Carte className="gap-4 sm:flex-row sm:items-center">
-      <div className="flex min-w-0 flex-1 items-center gap-4">
-        {photo ? <img src={photo} alt="" className="size-20 shrink-0 rounded-lg object-cover sm:size-24" /> : <LogoEcole nom={compte.name} genre="personne" civilite={compte.civilite} className="size-20 shrink-0 rounded-lg sm:size-24" />}
+    <Carte className="gap-4 max-sm:p-4 sm:flex-row sm:items-center">
+      <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+        {photo ? <img src={photo} alt="" className="size-14 shrink-0 rounded-lg object-cover sm:size-24" /> : <LogoEcole nom={compte.name} genre="personne" civilite={compte.civilite} className="size-14 shrink-0 rounded-lg sm:size-24" />}
         <span className="flex min-w-0 flex-col gap-1">
           {/* L'état du profil collé au nom (demande du 2026-12-30). */}
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-            <b className="text-titre-sm leading-tight font-extrabold [overflow-wrap:anywhere] text-foreground">{compte.name}</b>
-            <StatutProfil statut={profil?.statut} />
+          {/* Sur téléphone aussi, à côté du nom : le nom et le badge un peu resserrés. */}
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-3">
+            <b className="text-base leading-tight font-extrabold [overflow-wrap:anywhere] text-foreground sm:text-titre-sm">{compte.name}</b>
+            <StatutProfil statut={profil?.statut} className="max-sm:h-6 max-sm:gap-1 max-sm:px-2 max-sm:text-xs max-sm:[&>svg]:size-3.5" />
           </span>
           {metier && (
             <span className="inline-flex items-center gap-1.5 text-sm text-foreground-soft">

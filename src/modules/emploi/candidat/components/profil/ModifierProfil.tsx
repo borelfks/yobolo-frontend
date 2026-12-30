@@ -525,7 +525,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         <>
           {/* « Modifier mon profil candidat », en quatre onglets (images du client, 2026-12-29). */}
           <h1 className="px-4 text-titre-sm font-extrabold tracking-[-0.02em] lg:px-0 lg:text-titre">{te('titre')}</h1>
-          <EnTeteProfilCandidat compte={compte} profil={profil} photo={photoVue} metier={watch('metiers')[0]} lieu={lieuVu} onPhoto={(x) => setValue('photo', x, choix)} />
+          <EnTeteProfilCandidat compte={compte} profil={profil} photo={photoVue} metier={watch('metiers').join(', ')} lieu={lieuVu} onPhoto={(x) => setValue('photo', x, choix)} />
           <Encadre ton="info" icone={Info} className="max-lg:mx-4">
             {te('note')}
           </Encadre>
@@ -640,7 +640,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                   </GroupeChamps>
                 )}
               </Carte>
-              <AsideProfil onglet={ongletActif} compte={compte} profil={profil} apercu={{ photo: photoVue, metier: watch('metiers')[0], lieu: lieuVu, competences: watch('competences') }} />
+              <AsideProfil onglet={ongletActif} compte={compte} profil={profil} apercu={{ photo: photoVue, metier: watch('metiers').join(', '), lieu: lieuVu, competences: watch('competences') }} />
             </div>
           </OngletsFormulaire>
           <PiedFormulaire modifie={modifie} garderSur={ROUTES.profilPro('modifier')}>
