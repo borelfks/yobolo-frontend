@@ -605,6 +605,11 @@
       "refusee": "Refusée",
       "recrutee": "Recrutée",
       "retiree": "Retirée"
+    },
+    "typesProjet": {
+      "projet": "Projet pratique",
+      "associatif": "Activité associative",
+      "realisation": "Réalisation concrète"
     }
   },
   "siteWeb": {
@@ -1088,7 +1093,8 @@
     "formations": "Formation",
     "competences": "Compétences",
     "langues": "Langues",
-    "aujourdhui": "Aujourd’hui"
+    "aujourdhui": "Aujourd’hui",
+    "projets": "Expériences pratiques et projets"
   },
   "apercuFichier": {
     "description": "Le document ouvert dans YIBOLO.",

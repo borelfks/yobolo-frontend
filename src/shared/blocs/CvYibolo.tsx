@@ -117,6 +117,21 @@ export function CvYibolo({ compte, profil }: { compte: Compte; profil: ProfilPro
           </ul>
         </Rubrique>
       )}
+      {(profil.projets ?? []).length > 0 && (
+        <Rubrique titre={t('projets')}>
+          <ul className="flex flex-col gap-2.5">
+            {(profil.projets ?? []).map((x) => (
+              <li key={x.id} className="flex flex-col gap-0.5 text-sm">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <b className="[overflow-wrap:anywhere] text-foreground">{x.titre}</b>
+                  <span className="text-xs font-semibold text-muted-foreground">{tc(`emploi.typesProjet.${x.type}`)}</span>
+                </span>
+                {x.description && <span className="[overflow-wrap:anywhere] text-foreground">{x.description}</span>}
+              </li>
+            ))}
+          </ul>
+        </Rubrique>
+      )}
       {formations.length > 0 && (
         <Rubrique titre={t('formations')}>
           <ul className="flex flex-col gap-2.5">

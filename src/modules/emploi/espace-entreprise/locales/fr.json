@@ -533,7 +533,8 @@
       "introuvable": "Ce talent n’est plus visible.",
       "postes": "Postes recherchés",
       "outils": "Outils maîtrisés",
-      "coordonneesMasquees": "Ce talent partage ses coordonnées après sa candidature ou avec son accord."
+      "coordonneesMasquees": "Ce talent partage ses coordonnées après sa candidature ou avec son accord.",
+      "projets": "Expériences pratiques et projets"
     },
     "suggestion": "Profils suggérés par YIBOLO pour « {{offre}} » : même domaine et même type d’offre. Retirez un filtre pour en voir plus.",
     "suggestionCandidatures": "Voir les candidatures de l’offre"

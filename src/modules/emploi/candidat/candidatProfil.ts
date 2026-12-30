@@ -1,6 +1,6 @@
 import { getYear } from 'date-fns'
 import { data } from '@/data'
-import type { CategorieJustificatif, Compte, ProfilPro } from '@/shared/types'
+import type { CategorieJustificatif, Compte, JustificatifPro, ProfilPro } from '@/shared/types'
 
 /*
  * L'enregistrement du profil professionnel (table `profilsPro`, un par compte).
@@ -114,3 +114,17 @@ export async function enregistrerProfil(compteId: string, avant: ProfilPro | und
   await data.put('profilsPro', apres)
   return { profil: apres, revalide }
 }
+
+/**
+ * Le justificatif d'une formation ou d'une expérience (2026-12-30) : celui
+ * joint en l'ajoutant (`pour`), sinon, pour un ancien dossier, une pièce de sa
+ * catégorie qui n'est rattachée à rien.
+ */
+export const justificatifDe = (liste: JustificatifPro[] | undefined, id: string, categorie: CategorieJustificatif) =>
+  (liste ?? []).find((j) => j.pour === id) ?? (liste ?? []).find((j) => j.categorie === categorie && !j.pour)
+
+/** La liste des pièces avec un nouveau justificatif : il remplace celui, pas encore vérifié, de la même formation ou expérience. */
+export const avecJustificatif = (liste: JustificatifPro[] | undefined, j: JustificatifPro) => [...(liste ?? []).filter((x) => !(x.pour === j.pour && !x.verifie)), j]
+
+/** La liste des pièces sans celles, pas encore vérifiées, d'une formation ou d'une expérience retirée. */
+export const sansJustificatifDe = (liste: JustificatifPro[] | undefined, id: string) => (liste ?? []).filter((x) => !(x.pour === id && !x.verifie))

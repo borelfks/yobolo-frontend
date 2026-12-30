@@ -5,12 +5,14 @@ import { useNavigate } from '@tanstack/react-router'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { ArrowRight, Briefcase, CalendarClock, Check, CircleCheck, Eye, FileCheck2, FileText, GraduationCap, Globe, Info, Layers, ListChecks, Mail, MapPin, MessageSquareText, Plus, ShieldCheck, Sparkles, Target, UserRound, X, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Briefcase, Building2, CalendarClock, CalendarDays, Check, CircleCheck, Eye, FileCheck2, FileText, GraduationCap, Globe, Info, Layers, Lightbulb, ListChecks, Mail, MapPin, MessageSquareText, Plus, ShieldCheck, Sparkles, Target, UserRound, X, type LucideIcon } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
-import { enregistrerProfil } from '@/modules/emploi/candidat/candidatProfil'
-import { ChoixVisibilite, ElementParcours, LigneParcours, RubriqueProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
+import { avecJustificatif, enregistrerProfil, justificatifDe, sansJustificatifDe } from '@/modules/emploi/candidat/candidatProfil'
+import { ChoixVisibilite, RubriqueProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
+import { CarteParcours, EtatJustificatif, SectionParcours } from '@/modules/emploi/candidat/components/profil/ParcoursProfil'
+import { FenetreProjet } from '@/modules/emploi/candidat/components/profil/FenetreProjet'
 import { AsideProfil, EnTeteProfilCandidat, GroupeChamps, LigneReglage, OngletsFormulaire, type OngletProfil } from '@/modules/emploi/candidat/components/profil/CadreModifierProfil'
 import { FenetreExperience } from '@/modules/emploi/candidat/components/profil/FenetreExperience'
 import { FenetreFormation } from '@/modules/emploi/candidat/components/profil/FenetreFormation'
@@ -26,7 +28,7 @@ import { Lien } from '@/shared/ui/Lien'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { Compte, DiplomePro, ExperiencePro, NiveauLangue, ProfilPro } from '@/shared/types'
+import type { Compte, DiplomePro, ExperiencePro, JustificatifPro, NiveauLangue, ProfilPro, ProjetPro } from '@/shared/types'
 import { CONTRATS, DISPONIBILITES, MODES_TRAVAIL, NIVEAUX_LANGUE } from '@/shared/utils/emploi'
 import { allerALErreur } from '@/shared/utils/erreurs'
 import { aChange } from '@/shared/utils/modifications'
@@ -131,6 +133,9 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     // Le parcours : en attente jusqu'à « Enregistrer », comme le reste du formulaire.
     diplomes: profil?.diplomes ?? [],
     experiences: profil?.experiences ?? [],
+    projets: profil?.projets ?? [],
+    // Les justificatifs joints en ajoutant une formation ou une expérience, en attente comme le reste.
+    justificatifs: profil?.justificatifs ?? [],
   }
   type Valeurs = typeof depart
   const schema = useMemo(
@@ -165,6 +170,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         suggere: z.boolean(),
         diplomes: z.array(z.custom<DiplomePro>()),
         experiences: z.array(z.custom<ExperiencePro>()),
+        projets: z.array(z.custom<ProjetPro>()),
+        justificatifs: z.array(z.custom<JustificatifPro>()),
       }),
     [t],
   )
@@ -181,6 +188,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
   // Les fenêtres du parcours : ajouter (vide) ou modifier (l'élément) une formation, une expérience.
   const [formation, setFormation] = useState<{ diplome?: DiplomePro } | null>(null)
   const [experience, setExperience] = useState<{ experience?: ExperiencePro } | null>(null)
+  const [projet, setProjet] = useState<{ projet?: ProjetPro } | null>(null)
 
   /** Enregistre l'identité et le contact (le compte, comme l'étape 1 du dossier), puis le profil professionnel. */
   const sauver = async (v: Valeurs, telephoneVerifie = false) => {
@@ -213,6 +221,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       villes: v.villes,
       diplomes: v.diplomes,
       experiences: v.experiences,
+      projets: v.projets,
+      justificatifs: v.justificatifs,
       // Le niveau choisi ; sinon celui déjà enregistré ; une nouvelle langue est « courant ».
       langues: v.langues.map((l) => ({ langue: l, niveau: v.niveaux[l] ?? anciennes.find((x) => x.langue === l)?.niveau ?? 'courant' })),
       modes: MODES_TRAVAIL.filter((m) => v.modes.includes(m)),
@@ -398,19 +408,73 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={creation ? t('aproposPlaceholder') : te('precisionsPlaceholder')} {...register('apropos')} />
     </Champ>
   )
+  // Le parcours, comme l'image du client (2026-12-30) : des cartes par formation, expérience (stage, contrat
+  // d'apprentissage) et projet ; le justificatif d'une formation ou d'une expérience se joint en l'ajoutant.
+  const justifs = watch('justificatifs')
+  const annees = (x: ExperiencePro) => [x.debut.slice(0, 4), x.fin ? x.fin.slice(0, 4) : te('parcours.aujourdhui')].filter((a, k, l) => k === 0 || a !== l[0]).join(' – ')
   const parcours = (
-    <>
-      <LigneParcours libelle={tp('libelleFormation')} icone={GraduationCap} ajouter={tp('ajouterFormation')} onAjouter={() => setFormation({})}>
+    <div className="flex flex-col gap-4">
+      <SectionParcours niveau={creation ? 3 : 2} icone={GraduationCap} titre={te('parcours.formations')} ajouter={tp('ajouterFormation')} onAjouter={() => setFormation({})}>
         {watch('diplomes').map((d) => (
-          <ElementParcours key={d.id} titre={d.intitule} detail={[d.etablissement, d.annee].filter(Boolean).join(' · ')} onModifier={() => setFormation({ diplome: d })} libelle={tp('modifierElement', { nom: d.intitule })} />
+          <CarteParcours
+            key={d.id}
+            icone={GraduationCap}
+            titre={d.etablissement || d.intitule}
+            sousTitre={d.etablissement ? d.intitule : undefined}
+            infos={[
+              <span key="annee" className="inline-flex items-center gap-1.5">
+                <CalendarDays className="size-4 shrink-0" aria-hidden />
+                {d.annee}
+              </span>,
+              <EtatJustificatif key="justificatif" libelle={d.type === 'certification' ? te('parcours.certificat') : te('parcours.diplome')} j={justificatifDe(justifs, d.id, d.type === 'certification' ? 'certificat' : 'diplome')} />,
+            ]}
+            onModifier={() => setFormation({ diplome: d })}
+            libelleModifier={tp('modifierElement', { nom: d.intitule })}
+          />
         ))}
-      </LigneParcours>
-      <LigneParcours libelle={tp('libelleExperience')} icone={Briefcase} ajouter={tp('ajouterExperience')} onAjouter={() => setExperience({})}>
+      </SectionParcours>
+      <SectionParcours niveau={creation ? 3 : 2} icone={Briefcase} titre={te('parcours.experiences')} ajouter={tp('ajouterExperience')} onAjouter={() => setExperience({})}>
         {watch('experiences').map((x) => (
-          <ElementParcours key={x.id} titre={x.poste} detail={[x.entreprise, x.ville].filter(Boolean).join(' · ')} onModifier={() => setExperience({ experience: x })} libelle={tp('modifierElement', { nom: x.poste })} />
+          <CarteParcours
+            key={x.id}
+            icone={Briefcase}
+            titre={x.poste}
+            etiquette={x.contrat ? tc(`emploi.contrats.${x.contrat}`) : undefined}
+            infos={[
+              <span key="entreprise" className="inline-flex items-center gap-1.5">
+                <Building2 className="size-4 shrink-0" aria-hidden />
+                {x.entreprise}
+              </span>,
+              <span key="ville" className="inline-flex items-center gap-1.5">
+                <MapPin className="size-4 shrink-0" aria-hidden />
+                {x.ville}
+              </span>,
+              <span key="annees" className="inline-flex items-center gap-1.5">
+                <CalendarDays className="size-4 shrink-0" aria-hidden />
+                {annees(x)}
+              </span>,
+            ]}
+            onModifier={() => setExperience({ experience: x })}
+            libelleModifier={tp('modifierElement', { nom: x.poste })}
+          >
+            {x.description && (
+              <span className="mt-1 flex flex-col gap-1">
+                <b className="text-meta text-foreground">{te('parcours.taches')}</b>
+                <span className="rounded-md border border-border px-2.5 py-1.5 text-meta whitespace-pre-line text-foreground-soft">{x.description}</span>
+              </span>
+            )}
+            <span className="text-meta text-muted-foreground">
+              <EtatJustificatif libelle={te('parcours.preuve')} j={justificatifDe(justifs, x.id, 'experience')} />
+            </span>
+          </CarteParcours>
         ))}
-      </LigneParcours>
-    </>
+      </SectionParcours>
+      <SectionParcours niveau={creation ? 3 : 2} icone={Lightbulb} titre={te('parcours.projets')} aide={te('parcours.projetsAide')} ajouter={te('parcours.ajouterProjet')} onAjouter={() => setProjet({})}>
+        {watch('projets').map((x) => (
+          <CarteParcours key={x.id} icone={Lightbulb} titre={x.titre} etiquette={tc(`emploi.typesProjet.${x.type}`)} sousTitre={x.description} infos={[]} onModifier={() => setProjet({ projet: x })} libelleModifier={tp('modifierElement', { nom: x.titre })} />
+        ))}
+      </SectionParcours>
+    </div>
   )
   const competences = (
     <Champ id="mp-competences" label={t('competences')} facultatif aide={t('competencesAide')}>
@@ -637,9 +701,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                 )}
                 {ongletActif === 'parcours' && (
                   <>
-                    <GroupeChamps icone={Briefcase} titre={tp('parcours')}>
-                      {parcours}
-                    </GroupeChamps>
+                    {parcours}
                     <GroupeChamps icone={Globe} titre={t('langues')}>
                       {langues}
                     </GroupeChamps>
@@ -700,18 +762,40 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         <FenetreFormation
           ouverte
           diplome={formation.diplome}
+          justificatif={formation.diplome ? justificatifDe(justifs, formation.diplome.id, formation.diplome.type === 'certification' ? 'certificat' : 'diplome') : undefined}
           onFermer={() => setFormation(null)}
-          onEnregistrer={async (d) => setValue('diplomes', formation.diplome ? watch('diplomes').map((x) => (x.id === d.id ? d : x)) : [...watch('diplomes'), d], { shouldDirty: true })}
-          onRetirer={async (id) => setValue('diplomes', watch('diplomes').filter((x) => x.id !== id), { shouldDirty: true })}
+          onEnregistrer={async (d, j) => {
+            setValue('diplomes', formation.diplome ? watch('diplomes').map((x) => (x.id === d.id ? d : x)) : [...watch('diplomes'), d], { shouldDirty: true })
+            if (j) setValue('justificatifs', avecJustificatif(watch('justificatifs'), j), { shouldDirty: true })
+          }}
+          onRetirer={async (id) => {
+            setValue('diplomes', watch('diplomes').filter((x) => x.id !== id), { shouldDirty: true })
+            setValue('justificatifs', sansJustificatifDe(watch('justificatifs'), id), { shouldDirty: true })
+          }}
         />
       )}
       {experience && (
         <FenetreExperience
           ouverte
           experience={experience.experience}
+          justificatif={experience.experience ? justificatifDe(justifs, experience.experience.id, 'experience') : undefined}
           onFermer={() => setExperience(null)}
-          onEnregistrer={async (x) => setValue('experiences', experience.experience ? watch('experiences').map((y) => (y.id === x.id ? x : y)) : [x, ...watch('experiences')], { shouldDirty: true })}
-          onRetirer={async (id) => setValue('experiences', watch('experiences').filter((y) => y.id !== id), { shouldDirty: true })}
+          onEnregistrer={async (x, j) => {
+            setValue('experiences', experience.experience ? watch('experiences').map((y) => (y.id === x.id ? x : y)) : [x, ...watch('experiences')], { shouldDirty: true })
+            if (j) setValue('justificatifs', avecJustificatif(watch('justificatifs'), j), { shouldDirty: true })
+          }}
+          onRetirer={async (id) => {
+            setValue('experiences', watch('experiences').filter((y) => y.id !== id), { shouldDirty: true })
+            setValue('justificatifs', sansJustificatifDe(watch('justificatifs'), id), { shouldDirty: true })
+          }}
+        />
+      )}
+      {projet && (
+        <FenetreProjet
+          projet={projet.projet}
+          onFermer={() => setProjet(null)}
+          onEnregistrer={(x) => setValue('projets', projet.projet ? watch('projets').map((y) => (y.id === x.id ? x : y)) : [...watch('projets'), x], { shouldDirty: true })}
+          onRetirer={(id) => setValue('projets', watch('projets').filter((y) => y.id !== id), { shouldDirty: true })}
         />
       )}
       <ConfirmerNumero

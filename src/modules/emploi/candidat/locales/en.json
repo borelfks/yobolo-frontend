@@ -790,10 +790,11 @@
         "etablissement": "Enter the institution or organisation.",
         "annee": "Choose the year."
       },
-      "document": "The document is attached in “Documents and profile check”: only YIBOLO sees it.",
       "ajoutee": "Qualification added",
       "modifiee": "Qualification updated",
-      "retiree": "Qualification removed"
+      "retiree": "Qualification removed",
+      "justificatifDiplome": "Diploma (supporting document)",
+      "justificatifCertificat": "Certificate (supporting document)"
     },
     "experience": {
       "titreAjouter": "Add an experience",
@@ -825,9 +826,12 @@
         "ville": "Choose the city.",
         "debut": "Enter the start month.",
         "fin": "Enter the end month, or tick “I still hold this position”.",
-        "finAvant": "The end must come after the start."
+        "finAvant": "The end must come after the start.",
+        "taches": "Describe the main tasks carried out."
       },
-      "villeRecherche": "Search for a city"
+      "villeRecherche": "Search for a city",
+      "taches": "Main tasks carried out",
+      "justificatif": "Proof of experience (supporting document)"
     },
     "ajouterFormation": "Add a qualification",
     "ajouterExperience": "Add an experience",
@@ -1112,7 +1116,49 @@
       "niveauxPossibles": "Possible levels: {{niveaux}}.",
       "nouvelleLangue": "New language",
       "nouvelleLangueExemple": "E.g. Spanish",
-      "ajouter": "Add"
+      "ajouter": "Add",
+      "parcours": {
+        "formations": "Training",
+        "experiences": "Internships and apprenticeships",
+        "projets": "Practical experience and projects",
+        "projetsAide": "Projects, volunteering and concrete achievements can also showcase your skills.",
+        "ajouterProjet": "Add a project",
+        "diplome": "Diploma (supporting document)",
+        "certificat": "Certificate (supporting document)",
+        "preuve": "Proof of experience (supporting document)",
+        "taches": "Main tasks carried out",
+        "aujourdhui": "today"
+      }
+    },
+    "parcoursCartes": {
+      "verifie": "Verified",
+      "enVerification": "Being checked",
+      "aJoindre": "To attach",
+      "formats": "PDF, JPG or PNG (max. 3 MB)",
+      "erreurs": {
+        "type": "The document must be a PDF, JPG or PNG.",
+        "taille": "The document must not exceed 3 MB."
+      }
+    },
+    "projet": {
+      "titreAjouter": "Add a project",
+      "titreModifier": "Edit the project",
+      "sous": "A project, volunteering or a concrete achievement.",
+      "titre": "Title",
+      "titreExemple": "E.g. Installing and diagnosing a solar system",
+      "type": "Type",
+      "description": "Description",
+      "descriptionExemple": "What you did, with whom, and the result.",
+      "ajouter": "Add",
+      "enregistrer": "Save",
+      "annuler": "Cancel",
+      "retirer": "Remove",
+      "ajoute": "Project added",
+      "modifie": "Project updated",
+      "retire": "Project removed",
+      "erreurs": {
+        "titre": "Enter the project title."
+      }
     }
   },
   "apprentissage": {

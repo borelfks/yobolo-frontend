@@ -1386,7 +1386,14 @@ export type JustificatifPro = {
   taille: number
   /** Vérifié par YIBOLO (marqué quand l'équipe valide le profil) : il ne se retire ni ne se remplace plus. */
   verifie?: boolean
+  /** La formation (diplôme, certification) ou l'expérience qu'il justifie, jointe en l'ajoutant (2026-12-30). */
+  pour?: string
 }
+
+/** Le genre d'une expérience pratique (onglet « Parcours et langues », image du client, 2026-12-30). */
+export type TypeProjet = 'projet' | 'associatif' | 'realisation'
+/** Une expérience pratique ou un projet : un projet, une activité associative, une réalisation concrète. */
+export type ProjetPro = { id: string; titre: string; type: TypeProjet; description?: string }
 
 /**
  * Ce que la personne montre aux entreprises (Mon profil › Confidentialité et
@@ -1444,6 +1451,8 @@ export type ProfilPro = {
   niveau?: NiveauEtudes
   diplomes: DiplomePro[]
   experiences: ExperiencePro[]
+  /** Les expériences pratiques et projets (facultatifs, 2026-12-30). */
+  projets?: ProjetPro[]
   competences: string[]
   /** Les outils maîtrisés : logiciels, machines, matériel (« Excel », « Sage », « AutoCAD »), 2026-12-15. */
   outils?: string[]

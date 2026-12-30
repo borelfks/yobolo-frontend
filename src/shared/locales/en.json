@@ -605,6 +605,11 @@
       "refusee": "Declined",
       "recrutee": "Hired",
       "retiree": "Withdrawn"
+    },
+    "typesProjet": {
+      "projet": "Practical project",
+      "associatif": "Volunteering",
+      "realisation": "Concrete achievement"
     }
   },
   "siteWeb": {
@@ -1088,7 +1093,8 @@
     "formations": "Education",
     "competences": "Skills",
     "langues": "Languages",
-    "aujourdhui": "Present"
+    "aujourdhui": "Present",
+    "projets": "Practical experience and projects"
   },
   "apercuFichier": {
     "description": "The document opened in YIBOLO.",

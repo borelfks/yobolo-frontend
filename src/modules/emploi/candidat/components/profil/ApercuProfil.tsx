@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Award, Briefcase, BriefcaseBusiness, Check, Eye, FileText, GraduationCap, IdCard, Languages, Lock, Mail, MapPin, Pencil, Phone, SlidersHorizontal, UserRound } from 'lucide-react'
 import { useVillesDuDecoupage } from '@/data/hooks'
-import { CATEGORIES_JUSTIFICATIF, completionProfil, enregistrerProfil, enVerification, etatPieces, piecesDe } from '@/modules/emploi/candidat/candidatProfil'
+import { avecJustificatif, CATEGORIES_JUSTIFICATIF, completionProfil, enregistrerProfil, enVerification, etatPieces, justificatifDe, piecesDe, sansJustificatifDe } from '@/modules/emploi/candidat/candidatProfil'
 import { BadgePieces, ElementParcours, InfoProfil, LigneParcours, RubriqueProfil, StatutProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { FenetreExperience } from '@/modules/emploi/candidat/components/profil/FenetreExperience'
 import { FenetreFormation } from '@/modules/emploi/candidat/components/profil/FenetreFormation'
@@ -252,18 +252,20 @@ export function ApercuProfil({ compte, profil }: { compte: Compte; profil?: Prof
         <FenetreFormation
           ouverte
           diplome={formation.diplome}
+          justificatif={formation.diplome ? justificatifDe(profil?.justificatifs, formation.diplome.id, formation.diplome.type === 'certification' ? 'certificat' : 'diplome') : undefined}
           onFermer={() => setFormation(null)}
-          onEnregistrer={(d) => enregistrer({ diplomes: formation.diplome ? (profil?.diplomes ?? []).map((x) => (x.id === d.id ? d : x)) : [...(profil?.diplomes ?? []), d] })}
-          onRetirer={(id) => enregistrer({ diplomes: (profil?.diplomes ?? []).filter((x) => x.id !== id) })}
+          onEnregistrer={(d, j) => enregistrer({ diplomes: formation.diplome ? (profil?.diplomes ?? []).map((x) => (x.id === d.id ? d : x)) : [...(profil?.diplomes ?? []), d], ...(j ? { justificatifs: avecJustificatif(profil?.justificatifs, j) } : {}) })}
+          onRetirer={(id) => enregistrer({ diplomes: (profil?.diplomes ?? []).filter((x) => x.id !== id), justificatifs: sansJustificatifDe(profil?.justificatifs, id) })}
         />
       )}
       {experience && (
         <FenetreExperience
           ouverte
           experience={experience.experience}
+          justificatif={experience.experience ? justificatifDe(profil?.justificatifs, experience.experience.id, 'experience') : undefined}
           onFermer={() => setExperience(null)}
-          onEnregistrer={(x) => enregistrer({ experiences: experience.experience ? (profil?.experiences ?? []).map((y) => (y.id === x.id ? x : y)) : [x, ...(profil?.experiences ?? [])] })}
-          onRetirer={(id) => enregistrer({ experiences: (profil?.experiences ?? []).filter((y) => y.id !== id) })}
+          onEnregistrer={(x, j) => enregistrer({ experiences: experience.experience ? (profil?.experiences ?? []).map((y) => (y.id === x.id ? x : y)) : [x, ...(profil?.experiences ?? [])], ...(j ? { justificatifs: avecJustificatif(profil?.justificatifs, j) } : {}) })}
+          onRetirer={(id) => enregistrer({ experiences: (profil?.experiences ?? []).filter((y) => y.id !== id), justificatifs: sansJustificatifDe(profil?.justificatifs, id) })}
         />
       )}
     </div>

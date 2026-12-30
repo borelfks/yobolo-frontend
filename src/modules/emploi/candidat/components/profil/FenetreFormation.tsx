@@ -1,18 +1,19 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 import { getYear } from 'date-fns'
-import { Info } from 'lucide-react'
 import { newId } from '@/data'
 import { Fenetre } from '@/shared/blocs/Fenetre'
-import { Champ, Encadre, ListeDeroulante } from '@/shared/blocs/Formulaire'
+import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
+import { ChampJustificatif } from '@/modules/emploi/candidat/components/profil/ParcoursProfil'
+import { joindreFichier } from '@/shared/utils/fichiers'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
-import type { DiplomePro, NiveauEtudes } from '@/shared/types'
+import type { DiplomePro, JustificatifPro, NiveauEtudes } from '@/shared/types'
 import { NIVEAUX_ETUDES } from '@/shared/utils/emploi'
 
 const TYPES = ['diplome', 'certification'] as const
@@ -22,10 +23,11 @@ const annees = () => Array.from({ length: getYear(new Date()) - 1969 }, (_, i) =
 /**
  * « Ajouter une formation » (Mon profil › Parcours) : type (diplôme ou
  * certification), intitulé, établissement, niveau (pour un diplôme), année.
- * Le document se joint dans « Justificatifs et vérification » : ici, ce que
- * les entreprises lisent. « Modifier » ouvre la même fenêtre, remplie, avec « Retirer ».
+ * Son justificatif (le diplôme, le certificat) se joint ici même, en l'ajoutant
+ * (image du client, 2026-12-30) ; vu seulement par YIBOLO. « Modifier » ouvre
+ * la même fenêtre, remplie, avec « Retirer ».
  */
-export function FenetreFormation({ diplome, ouverte, onFermer, onEnregistrer, onRetirer }: { diplome?: DiplomePro; ouverte: boolean; onFermer: () => void; onEnregistrer: (d: DiplomePro) => Promise<void>; onRetirer: (id: string) => Promise<void> }) {
+export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onEnregistrer, onRetirer }: { diplome?: DiplomePro; /** Celui déjà joint à cette formation. */ justificatif?: JustificatifPro; ouverte: boolean; onFermer: () => void; onEnregistrer: (d: DiplomePro, justificatif?: JustificatifPro) => Promise<void>; onRetirer: (id: string) => Promise<void> }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.formation' })
   const { t: tc } = useTranslation()
   const schema = useMemo(
@@ -45,18 +47,23 @@ export function FenetreFormation({ diplome, ouverte, onFermer, onEnregistrer, on
     defaultValues: { type: diplome?.type ?? 'diplome', intitule: diplome?.intitule ?? '', etablissement: diplome?.etablissement ?? '', niveau: diplome?.niveau ?? '', annee: diplome?.annee ?? '' },
   })
   const e = formState.errors
+  const [fichier, setFichier] = useState<File>()
 
   const enregistrer = async (v: Valeurs) => {
     try {
+      const id = diplome?.id ?? newId('dip')
+      // Le justificatif choisi est enregistré tout de suite (table `fichiers`), rattaché à la formation.
+      const joint = fichier ? await joindreFichier(fichier) : undefined
+      const j: JustificatifPro | undefined = joint && fichier ? { id: newId('just'), categorie: v.type === 'certification' ? 'certificat' : 'diplome', fichierId: joint.id, nom: fichier.name, taille: fichier.size, pour: id } : undefined
       await onEnregistrer({
         ...diplome,
-        id: diplome?.id ?? newId('dip'),
+        id,
         type: v.type,
         intitule: v.intitule.trim(),
         etablissement: v.etablissement.trim(),
         niveau: v.type === 'diplome' ? NIVEAUX_ETUDES.find((n) => n === v.niveau) : undefined,
         annee: v.annee,
-      })
+      }, j)
       toast.success(diplome ? t('modifiee') : t('ajoutee'))
       onFermer()
     } catch (err) {
@@ -122,9 +129,7 @@ export function FenetreFormation({ diplome, ouverte, onFermer, onEnregistrer, on
           <ListeDeroulante id="form-annee" valeur={watch('annee')} onChange={(v) => setValue('annee', v, { shouldValidate: formState.isSubmitted })} placeholder={t('anneeChoisir')} invalide={!!e.annee} options={annees().map((a) => ({ value: a, label: a }))} />
         </Champ>
       </div>
-      <Encadre ton="info" icone={Info}>
-        {t('document')}
-      </Encadre>
+      <ChampJustificatif titre={watch('type') === 'certification' ? t('justificatifCertificat') : t('justificatifDiplome')} existant={justificatif} fichier={fichier} onFichier={setFichier} />
     </Fenetre>
   )
 }

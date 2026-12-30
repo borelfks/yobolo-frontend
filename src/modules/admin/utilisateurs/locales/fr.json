@@ -857,7 +857,8 @@
       "experience": "Justificatif : expérience professionnelle",
       "identite": "Justificatif : pièce d’identité"
     },
-    "photo": "Photo du profil professionnel de {{nom}}"
+    "photo": "Photo du profil professionnel de {{nom}}",
+    "projets": "Projets"
   },
   "ecoleAdmin": {
     "documents": "Documents",

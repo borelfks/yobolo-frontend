@@ -790,10 +790,11 @@
         "etablissement": "Indiquez l’établissement ou l’organisme.",
         "annee": "Choisissez l’année."
       },
-      "document": "Le document se joint dans « Justificatifs et vérification » : seul YIBOLO le voit.",
       "ajoutee": "Formation ajoutée",
       "modifiee": "Formation modifiée",
-      "retiree": "Formation retirée"
+      "retiree": "Formation retirée",
+      "justificatifDiplome": "Diplôme (justificatif)",
+      "justificatifCertificat": "Certificat (justificatif)"
     },
     "experience": {
       "titreAjouter": "Ajouter une expérience",
@@ -825,9 +826,12 @@
         "ville": "Choisissez la ville.",
         "debut": "Indiquez le mois de début.",
         "fin": "Indiquez le mois de fin, ou cochez « J’occupe toujours ce poste ».",
-        "finAvant": "La fin doit venir après le début."
+        "finAvant": "La fin doit venir après le début.",
+        "taches": "Décrivez les principales tâches réalisées."
       },
-      "villeRecherche": "Rechercher une ville"
+      "villeRecherche": "Rechercher une ville",
+      "taches": "Principales tâches réalisées",
+      "justificatif": "Preuve d’expérience (justificatif)"
     },
     "ajouterFormation": "Ajouter une formation",
     "ajouterExperience": "Ajouter une expérience",
@@ -1112,7 +1116,49 @@
       "niveauxPossibles": "Niveaux possibles : {{niveaux}}.",
       "nouvelleLangue": "Nouvelle langue",
       "nouvelleLangueExemple": "Ex. : Espagnol",
-      "ajouter": "Ajouter"
+      "ajouter": "Ajouter",
+      "parcours": {
+        "formations": "Formations",
+        "experiences": "Stages et contrats d’apprentissage",
+        "projets": "Expériences pratiques et projets",
+        "projetsAide": "Les projets, activités associatives et réalisations concrètes peuvent aussi valoriser votre savoir-faire.",
+        "ajouterProjet": "Ajouter un projet",
+        "diplome": "Diplôme (justificatif)",
+        "certificat": "Certificat (justificatif)",
+        "preuve": "Preuve d’expérience (justificatif)",
+        "taches": "Principales tâches réalisées",
+        "aujourdhui": "aujourd’hui"
+      }
+    },
+    "parcoursCartes": {
+      "verifie": "Vérifié",
+      "enVerification": "En vérification",
+      "aJoindre": "À joindre",
+      "formats": "PDF, JPG ou PNG (max. 3 Mo)",
+      "erreurs": {
+        "type": "Le justificatif doit être un PDF, un JPG ou un PNG.",
+        "taille": "Le justificatif ne doit pas dépasser 3 Mo."
+      }
+    },
+    "projet": {
+      "titreAjouter": "Ajouter un projet",
+      "titreModifier": "Modifier le projet",
+      "sous": "Un projet, une activité associative ou une réalisation concrète.",
+      "titre": "Titre",
+      "titreExemple": "Ex. : Installation et diagnostic d’un système solaire",
+      "type": "Type",
+      "description": "Description",
+      "descriptionExemple": "Ce que vous avez fait, avec qui, et le résultat.",
+      "ajouter": "Ajouter",
+      "enregistrer": "Enregistrer",
+      "annuler": "Annuler",
+      "retirer": "Retirer",
+      "ajoute": "Projet ajouté",
+      "modifie": "Projet modifié",
+      "retire": "Projet retiré",
+      "erreurs": {
+        "titre": "Indiquez le titre du projet."
+      }
     }
   },
   "apprentissage": {

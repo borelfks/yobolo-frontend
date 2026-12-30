@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { differenceInYears } from 'date-fns'
-import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap, Phone } from 'lucide-react'
+import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap, Phone, Lightbulb } from 'lucide-react'
 import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import { useCollection } from '@/data'
 import { useAvisTalent, useRepartitionTalent, type Talent } from '@/data/hooks'
@@ -156,6 +156,15 @@ export function ParcoursTalent({ talent }: { talent: Talent }) {
           ))}
         </div>
       </CartePro>
+      {(p.projets ?? []).length > 0 && (
+        <CartePro titre={t('projets')}>
+          <div>
+            {(p.projets ?? []).map((x) => (
+              <Rangee key={x.id} className="items-start" debut={<Pastille icone={Lightbulb} ton="bleu" carree />} titre={x.titre} detail={[tc(`emploi.typesProjet.${x.type}`), x.description].filter(Boolean).join(' · ')} />
+            ))}
+          </div>
+        </CartePro>
+      )}
       <CartePro titre={t('diplomes')} description={t('diplomesAide')}>
         {p.diplomes.length === 0 && <p className="text-sm text-muted-foreground">{t('aucunDiplome')}</p>}
         <div>
