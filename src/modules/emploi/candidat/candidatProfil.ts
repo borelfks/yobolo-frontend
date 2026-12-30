@@ -128,3 +128,6 @@ export const avecJustificatif = (liste: JustificatifPro[] | undefined, j: Justif
 
 /** La liste des pièces sans celles, pas encore vérifiées, d'une formation ou d'une expérience retirée. */
 export const sansJustificatifDe = (liste: JustificatifPro[] | undefined, id: string) => (liste ?? []).filter((x) => !(x.pour === id && !x.verifie))
+
+/** La pièce jointe d'une expérience ou d'un projet : seulement celle qui lui est rattachée (facultative, 2026-12-30). */
+export const pieceJointeDe = (liste: JustificatifPro[] | undefined, id: string) => (liste ?? []).find((j) => j.pour === id)

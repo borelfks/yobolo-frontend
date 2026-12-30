@@ -48,8 +48,14 @@ export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onE
   })
   const e = formState.errors
   const [fichier, setFichier] = useState<File>()
+  const [erreurPiece, setErreurPiece] = useState<string>()
 
   const enregistrer = async (v: Valeurs) => {
+    // Le justificatif est obligatoire (demande du 2026-12-30) : celui déjà joint suffit.
+    if (!fichier && !justificatif) {
+      setErreurPiece(t('erreurs.justificatif'))
+      return
+    }
     try {
       const id = diplome?.id ?? newId('dip')
       // Le justificatif choisi est enregistré tout de suite (table `fichiers`), rattaché à la formation.
@@ -97,7 +103,7 @@ export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onE
           <Button variant="outline" onClick={onFermer}>
             {t('annuler')}
           </Button>
-          <Button loading={formState.isSubmitting} onClick={() => void handleSubmit(enregistrer)()}>
+          <Button loading={formState.isSubmitting} onClick={() => void handleSubmit(enregistrer, () => !fichier && !justificatif && setErreurPiece(t('erreurs.justificatif')))()}>
             {diplome ? t('enregistrer') : t('ajouter')}
           </Button>
         </>
@@ -129,7 +135,10 @@ export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onE
           <ListeDeroulante id="form-annee" valeur={watch('annee')} onChange={(v) => setValue('annee', v, { shouldValidate: formState.isSubmitted })} placeholder={t('anneeChoisir')} invalide={!!e.annee} options={annees().map((a) => ({ value: a, label: a }))} />
         </Champ>
       </div>
-      <ChampJustificatif titre={watch('type') === 'certification' ? t('justificatifCertificat') : t('justificatifDiplome')} existant={justificatif} fichier={fichier} onFichier={setFichier} />
+      <ChampJustificatif titre={watch('type') === 'certification' ? t('justificatifCertificat') : t('justificatifDiplome')} existant={justificatif} fichier={fichier} requis erreur={erreurPiece} onFichier={(f) => {
+          setFichier(f)
+          if (f) setErreurPiece(undefined)
+        }} />
     </Fenetre>
   )
 }

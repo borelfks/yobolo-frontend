@@ -788,7 +788,8 @@
       "erreurs": {
         "intitule": "Indiquez l’intitulé.",
         "etablissement": "Indiquez l’établissement ou l’organisme.",
-        "annee": "Choisissez l’année."
+        "annee": "Choisissez l’année.",
+        "justificatif": "Joignez le justificatif de cette formation."
       },
       "ajoutee": "Formation ajoutée",
       "modifiee": "Formation modifiée",
@@ -828,7 +829,8 @@
         "fin": "Indiquez le mois de fin, ou cochez « J’occupe toujours ce poste ».",
         "finAvant": "La fin doit venir après le début."
       },
-      "villeRecherche": "Rechercher une ville"
+      "villeRecherche": "Rechercher une ville",
+      "pieceJointe": "Pièce jointe"
     },
     "ajouterFormation": "Ajouter une formation",
     "ajouterExperience": "Ajouter une expérience",
@@ -1127,7 +1129,7 @@
       "verifie": "Vérifié",
       "enVerification": "En vérification",
       "aJoindre": "À joindre",
-      "formats": "PDF, JPG ou PNG (max. 3 Mo)",
+      "formats": "PDF, JPG ou PNG · 3 Mo max.",
       "erreurs": {
         "type": "Le justificatif doit être un PDF, un JPG ou un PNG.",
         "taille": "Le justificatif ne doit pas dépasser 3 Mo."
@@ -1137,7 +1139,11 @@
       "supprimer": "Supprimer",
       "confirmerTitre": "Supprimer « {{nom}} » ?",
       "confirmerTexte": "Il sera retiré de votre profil quand vous enregistrerez les modifications.",
-      "garder": "Garder"
+      "garder": "Garder",
+      "facultatif": "(facultatif)",
+      "glisser": "Glissez le document ici ou",
+      "choisir": "choisissez un fichier",
+      "pieceJointe": "Pièce jointe : {{nom}}"
     },
     "projet": {
       "titre": "Titre",
@@ -1154,7 +1160,8 @@
       "ajoute": "Projet ajouté",
       "modifie": "Projet modifié",
       "retire": "Projet retiré",
-      "erreur": "Indiquez le titre du projet."
+      "erreur": "Indiquez le titre du projet.",
+      "pieceJointe": "Pièce jointe"
     }
   },
   "apprentissage": {

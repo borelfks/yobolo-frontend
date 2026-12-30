@@ -1,9 +1,11 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { CircleCheck, Clock, FileText, MoreVertical, Pencil, Plus, Trash2, type LucideIcon } from 'lucide-react'
+import { CircleCheck, Clock, FileText, MoreVertical, Paperclip, Pencil, Plus, Trash2, Upload, type LucideIcon } from 'lucide-react'
 import { ACCEPTE, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
-import { PieceAJoindre } from '@/shared/blocs/Formulaire'
+import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
+import { LignePiece } from '@/modules/emploi/candidat/components/profil/LignePiece'
+import { cn } from '@/shared/utils/cn'
 import { Badge } from '@/shared/shadcn/badge'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { Button } from '@/shared/shadcn/button'
@@ -11,44 +13,70 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import type { JustificatifPro } from '@/shared/types'
 import { TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
-/** La taille d'un fichier, lisible (« 340 Ko »). */
-const taille = (o: number) => (o >= 1024 * 1024 ? `${(o / 1024 / 1024).toFixed(1).replace('.', ',')} Mo` : `${Math.max(1, Math.round(o / 1024))} Ko`)
-
 /**
- * Le justificatif d'une formation ou d'une expérience, joint en l'ajoutant
- * (image du client, 2026-12-30) : vérifié par YIBOLO (il ne se change plus),
- * déjà joint (« Remplacer »), ou à choisir. Le fichier est remis à la fenêtre,
+ * Le justificatif d'une formation, joint en l'ajoutant (2026-12-30 : « trouve un
+ * meilleur moyen ») : sans fichier, une zone en pointillés où l'on glisse le
+ * document ou qu'on clique ; choisi, la rangée des pièces de l'application
+ * (`LignePiece` : Voir, Remplacer, Supprimer) ; déjà envoyé ou vérifié par
+ * YIBOLO, la même rangée, verrouillée. Le fichier est remis à la fenêtre,
  * enregistré avec elle.
  */
-export function ChampJustificatif({ titre, existant, fichier, onFichier }: { titre: string; existant?: JustificatifPro; fichier?: File; onFichier: (f: File) => void }) {
+export function ChampJustificatif({ titre, existant, fichier, onFichier, requis = false, erreur }: { titre: string; existant?: JustificatifPro; fichier?: File; onFichier: (f?: File) => void; /** Obligatoire (une formation, 2026-12-30) : l'astérisque rouge. */ requis?: boolean; /** Le message sous la zone quand il manque. */ erreur?: string }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.parcoursCartes' })
-  if (existant?.verifie && !fichier)
-    return (
-      <div className="flex flex-wrap items-center gap-3 rounded-lg bg-muted px-3.5 py-3">
-        <FileText className="size-5 shrink-0 text-primary" aria-hidden />
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <b className="text-sm text-foreground">{titre}</b>
-          <span className="text-meta [overflow-wrap:anywhere] text-muted-foreground">{existant.nom}</span>
-        </span>
-        <Badge variant="green" className="gap-1">
-          <CircleCheck className="size-3.5" aria-hidden />
-          {t('verifie')}
-        </Badge>
-      </div>
-    )
+  const [survol, setSurvol] = useState(false)
+  const choisir = (f?: File) => {
+    if (!f) return
+    if (!TYPES_ACCEPTES.includes(f.type)) return void toast.error(t('erreurs.type'))
+    if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('erreurs.taille'))
+    onFichier(f)
+  }
   return (
-    <PieceAJoindre
-      titre={titre}
-      requis={false}
-      aide={t('formats')}
-      accept={ACCEPTE}
-      nomFichier={fichier ? `${fichier.name} · ${taille(fichier.size)}` : existant ? `${existant.nom} · ${taille(existant.taille)}` : undefined}
-      onFichier={(f) => {
-        if (!TYPES_ACCEPTES.includes(f.type)) return void toast.error(t('erreurs.type'))
-        if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('erreurs.taille'))
-        onFichier(f)
-      }}
-    />
+    <div className="flex flex-col gap-1.5">
+      <span className="text-sm font-bold text-foreground">
+        {titre} {requis ? <span className="text-destructive">*</span> : <span className="font-normal text-muted-foreground">{t('facultatif')}</span>}
+      </span>
+      {fichier ? (
+        <LignePiece piece={{ id: 'nouveau', categorie: 'diplome', nom: fichier.name, taille: fichier.size, fichier }} onRemplacer={choisir} onSupprimer={() => onFichier(undefined)} />
+      ) : existant ? (
+        <LignePiece piece={{ ...existant }} verrou={existant.verifie ? 'verifie' : 'envoye'} onRemplacer={() => {}} onSupprimer={() => {}} />
+      ) : (
+        <label
+          onDragOver={(ev) => {
+            ev.preventDefault()
+            setSurvol(true)
+          }}
+          onDragLeave={() => setSurvol(false)}
+          onDrop={(ev) => {
+            ev.preventDefault()
+            setSurvol(false)
+            choisir(ev.dataTransfer.files?.[0])
+          }}
+          className={cn(
+            'flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-5 text-center transition-colors focus-within:outline-2 focus-within:outline-ring motion-reduce:transition-none',
+            survol ? 'border-primary bg-primary-wash' : erreur ? 'border-destructive bg-card' : 'border-input bg-card hover:border-primary hover:bg-primary-wash',
+          )}
+        >
+          <span className="grid size-10 place-items-center rounded-full bg-primary-tint text-primary">
+            <Upload className="size-5" aria-hidden />
+          </span>
+          <span className="text-sm text-foreground">
+            {t('glisser')} <span className="font-bold text-primary underline">{t('choisir')}</span>
+          </span>
+          <span className="text-meta text-muted-foreground">{t('formats')}</span>
+          <EntreeFichier
+            accept={ACCEPTE}
+            className="sr-only"
+            aria-label={titre}
+            aria-invalid={erreur ? true : undefined}
+            onChange={(ev) => {
+              choisir(ev.target.files?.[0])
+              ev.target.value = ''
+            }}
+          />
+        </label>
+      )}
+      {erreur && <p className="text-xs font-semibold text-destructive">{erreur}</p>}
+    </div>
   )
 }
 
@@ -67,6 +95,18 @@ export function EtatJustificatif({ libelle, j }: { libelle: string; j?: Justific
       ) : (
         <Badge variant="gray">{t('aJoindre')}</Badge>
       )}
+    </span>
+  )
+}
+
+/** La pièce jointe d'une expérience ou d'un projet, sur sa carte : « Pièce jointe : rapport.pdf » (rien sans pièce). */
+export function MentionPiece({ piece }: { piece?: JustificatifPro }) {
+  const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.parcoursCartes' })
+  if (!piece) return null
+  return (
+    <span className="inline-flex min-w-0 items-center gap-1.5 text-meta text-muted-foreground">
+      <Paperclip className="size-4 shrink-0" aria-hidden />
+      <span className="min-w-0 [overflow-wrap:anywhere]">{t('pieceJointe', { nom: piece.nom })}</span>
     </span>
   )
 }

@@ -9,9 +9,9 @@ import { ArrowRight, Briefcase, Building2, CalendarClock, CalendarDays, Check, C
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
-import { avecJustificatif, enregistrerProfil, justificatifDe, sansJustificatifDe } from '@/modules/emploi/candidat/candidatProfil'
+import { avecJustificatif, enregistrerProfil, justificatifDe, pieceJointeDe, sansJustificatifDe } from '@/modules/emploi/candidat/candidatProfil'
 import { RubriqueProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
-import { CarteParcours, EtatJustificatif, SectionParcours } from '@/modules/emploi/candidat/components/profil/ParcoursProfil'
+import { CarteParcours, EtatJustificatif, MentionPiece, SectionParcours } from '@/modules/emploi/candidat/components/profil/ParcoursProfil'
 import { FenetreProjet } from '@/modules/emploi/candidat/components/profil/FenetreProjet'
 import { AsideProfil, EnTeteProfilCandidat, GroupeChamps, LigneReglage, OngletsFormulaire, type OngletProfil } from '@/modules/emploi/candidat/components/profil/CadreModifierProfil'
 import { FenetreExperience } from '@/modules/emploi/candidat/components/profil/FenetreExperience'
@@ -459,7 +459,10 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
               </span>,
             ]}
             onModifier={() => setExperience({ experience: x })}
-            onSupprimer={() => setValue('experiences', watch('experiences').filter((y) => y.id !== x.id), { shouldDirty: true })}
+            onSupprimer={() => {
+              setValue('experiences', watch('experiences').filter((y) => y.id !== x.id), { shouldDirty: true })
+              setValue('justificatifs', sansJustificatifDe(watch('justificatifs'), x.id), { shouldDirty: true })
+            }}
           >
             {x.description && (
               <span className="mt-1 flex flex-col gap-1">
@@ -467,6 +470,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                 <span className="rounded-md border border-border px-2.5 py-1.5 text-meta whitespace-pre-line text-foreground-soft">{x.description}</span>
               </span>
             )}
+            <MentionPiece piece={pieceJointeDe(justifs, x.id)} />
           </CarteParcours>
         ))}
       </SectionParcours>
@@ -480,7 +484,12 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         onAjouter={() => setProjet({})}
       >
         {watch('projets').map((x) => (
-          <CarteParcours key={x.id} icone={Lightbulb} titre={x.titre} sousTitre={x.description} infos={[]} onModifier={() => setProjet({ projet: x })} onSupprimer={() => setValue('projets', watch('projets').filter((y) => y.id !== x.id), { shouldDirty: true })} />
+          <CarteParcours key={x.id} icone={Lightbulb} titre={x.titre} sousTitre={x.description} infos={[]} onModifier={() => setProjet({ projet: x })} onSupprimer={() => {
+            setValue('projets', watch('projets').filter((y) => y.id !== x.id), { shouldDirty: true })
+            setValue('justificatifs', sansJustificatifDe(watch('justificatifs'), x.id), { shouldDirty: true })
+          }}>
+            <MentionPiece piece={pieceJointeDe(justifs, x.id)} />
+          </CarteParcours>
         ))}
       </SectionParcours>
     </div>
@@ -798,15 +807,23 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         <FenetreExperience
           ouverte
           experience={experience.experience}
+          pieceJointe={experience.experience ? pieceJointeDe(justifs, experience.experience.id) : undefined}
           onFermer={() => setExperience(null)}
-          onEnregistrer={async (x) => setValue('experiences', experience.experience ? watch('experiences').map((y) => (y.id === x.id ? x : y)) : [x, ...watch('experiences')], { shouldDirty: true })}
+          onEnregistrer={async (x, piece) => {
+            setValue('experiences', experience.experience ? watch('experiences').map((y) => (y.id === x.id ? x : y)) : [x, ...watch('experiences')], { shouldDirty: true })
+            if (piece) setValue('justificatifs', avecJustificatif(watch('justificatifs'), piece), { shouldDirty: true })
+          }}
         />
       )}
       {projet && (
         <FenetreProjet
           projet={projet.projet}
+          pieceJointe={projet.projet ? pieceJointeDe(justifs, projet.projet.id) : undefined}
           onFermer={() => setProjet(null)}
-          onEnregistrer={(x) => setValue('projets', projet.projet ? watch('projets').map((y) => (y.id === x.id ? x : y)) : [...watch('projets'), x], { shouldDirty: true })}
+          onEnregistrer={(x, piece) => {
+            setValue('projets', projet.projet ? watch('projets').map((y) => (y.id === x.id ? x : y)) : [...watch('projets'), x], { shouldDirty: true })
+            if (piece) setValue('justificatifs', avecJustificatif(watch('justificatifs'), piece), { shouldDirty: true })
+          }}
         />
       )}
       <ConfirmerNumero

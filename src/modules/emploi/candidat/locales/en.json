@@ -788,7 +788,8 @@
       "erreurs": {
         "intitule": "Enter the title.",
         "etablissement": "Enter the institution or organisation.",
-        "annee": "Choose the year."
+        "annee": "Choose the year.",
+        "justificatif": "Attach the supporting document for this training."
       },
       "ajoutee": "Qualification added",
       "modifiee": "Qualification updated",
@@ -828,7 +829,8 @@
         "fin": "Enter the end month, or tick “I still hold this position”.",
         "finAvant": "The end must come after the start."
       },
-      "villeRecherche": "Search for a city"
+      "villeRecherche": "Search for a city",
+      "pieceJointe": "Attachment"
     },
     "ajouterFormation": "Add a qualification",
     "ajouterExperience": "Add an experience",
@@ -1127,7 +1129,7 @@
       "verifie": "Verified",
       "enVerification": "Being checked",
       "aJoindre": "To attach",
-      "formats": "PDF, JPG or PNG (max. 3 MB)",
+      "formats": "PDF, JPG or PNG · 3 MB max.",
       "erreurs": {
         "type": "The document must be a PDF, JPG or PNG.",
         "taille": "The document must not exceed 3 MB."
@@ -1137,7 +1139,11 @@
       "supprimer": "Delete",
       "confirmerTitre": "Delete “{{nom}}”?",
       "confirmerTexte": "It will be removed from your profile when you save your changes.",
-      "garder": "Keep"
+      "garder": "Keep",
+      "facultatif": "(optional)",
+      "glisser": "Drag the document here or",
+      "choisir": "choose a file",
+      "pieceJointe": "Attachment: {{nom}}"
     },
     "projet": {
       "titre": "Title",
@@ -1154,7 +1160,8 @@
       "ajoute": "Project added",
       "modifie": "Project updated",
       "retire": "Project removed",
-      "erreur": "Enter the project title."
+      "erreur": "Enter the project title.",
+      "pieceJointe": "Attachment"
     }
   },
   "apprentissage": {
