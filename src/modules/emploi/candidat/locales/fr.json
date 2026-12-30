@@ -1022,7 +1022,6 @@
       "pieces": {
         "titre": "Pièces vérifiées",
         "identite": "Pièce d’identité",
-        "diplome": "Diplôme(s)",
         "lien": "Modifier et re-vérifier",
         "etats": {
           "verifie": "Vérifié",

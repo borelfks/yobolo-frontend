@@ -36,6 +36,7 @@ import { allerALErreur } from '@/shared/utils/erreurs'
 import { aChange } from '@/shared/utils/modifications'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
 import { actifsDansLOrdre } from '@/shared/utils/referentiels'
+import { cn } from '@/shared/utils/cn'
 import { ROUTES } from '@/shared/utils/routes'
 import { chiffresDuNumero, formaterNumero, numeroValide } from '@/shared/utils/telephone'
 import { useMotsClesDomaines } from '@/shared/hooks/useMotsClesDomaines'
@@ -57,8 +58,8 @@ const CHAMPS_ONGLET = {
   parcours: ['photo', 'diplomes', 'experiences', 'projets', 'justificatifs', 'langues', 'niveaux'],
   visibilite: [],
 } as const satisfies Record<OngletProfil, readonly string[]>
-/** Les pièces vérifiées montrées dans « Informations personnelles ». */
-const PIECES_VERIFIEES = ['identite', 'diplome'] as const
+/** Les pièces vérifiées montrées dans « Informations personnelles » : la pièce d'identité seule (« Diplôme(s) » retiré le 2026-12-30). */
+const PIECES_VERIFIEES = ['identite'] as const
 
 /** La visibilité d'un profil qui n'en a pas encore. */
 const VISIBILITE_DEFAUT = { profil: true, salaire: false, ageNationalite: false, whatsapp: true }
@@ -555,12 +556,13 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     setNouvelleLangue('')
     setAjoutLangue(false)
   }
-  const champLangues = (libelle: boolean) => (
+  // `etroit` : dans une demi-colonne (« Préférences professionnelles ») : la langue, son niveau et la croix sur une ligne.
+  const champLangues = (libelle: boolean, etroit = false) => (
     <fieldset className="flex flex-col gap-2.5">
       <legend className={libelle ? 'mb-2 text-sm font-bold text-foreground' : 'sr-only'}>{t('langues')}</legend>
       {watch('langues').map((l) => (
-        <div key={l} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[140px_minmax(0,240px)_auto]">
-          <b className="text-sm text-foreground max-sm:col-span-2">{l}</b>
+        <div key={l} className={etroit ? 'grid grid-cols-[minmax(0,96px)_minmax(0,1fr)_auto] items-center gap-2 lg:grid-cols-[minmax(0,72px)_minmax(0,1fr)_auto]' : 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[140px_minmax(0,240px)_auto]'}>
+          <b className={cn('text-sm [overflow-wrap:anywhere] text-foreground', !etroit && 'max-sm:col-span-2')}>{l}</b>
           <ListeDeroulante
             id={`mp-niveau-${l}`}
             valeur={watch('niveaux')[l] ?? ''}
@@ -568,7 +570,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
             placeholder={te('niveau')}
             options={NIVEAUX_LANGUE.map((n) => ({ value: n, label: tc(`emploi.niveauxLangue.${n}`) }))}
           />
-          <Button type="button" variant="ghost" size="icon" aria-label={te('retirerLangue', { langue: l })} onClick={() => basculer('langues', l, false)}>
+          <Button type="button" variant="ghost" size="icon" className={etroit ? 'lg:size-8' : undefined} aria-label={te('retirerLangue', { langue: l })} onClick={() => basculer('langues', l, false)}>
             <X aria-hidden />
           </Button>
         </div>
@@ -753,15 +755,19 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                       {contact}
                       {lieu}
                     </GroupeChamps>
+                    {/* Comme l'image du client (demande du 2026-12-30 : « organise ça bien ») : métier et filière, puis compétences
+                        et langues côte à côte, puis la mobilité et les types d'opportunités, chacun sous un filet. */}
                     <GroupeChamps icone={Briefcase} titre={te('preferences')}>
                       <div className="grid gap-3.5 sm:grid-cols-2">
                         {metiers}
                         {champFiliere}
                       </div>
-                      {competences}
-                      {champLangues(true)}
-                      {mobilite}
-                      {champTypes(true)}
+                      <div className="grid gap-x-5 gap-y-3.5 border-t border-border pt-3.5 lg:grid-cols-2">
+                        {competences}
+                        {champLangues(true, true)}
+                      </div>
+                      <div className="border-t border-border pt-3.5">{mobilite}</div>
+                      <div className="border-t border-border pt-3.5">{champTypes(true)}</div>
                     </GroupeChamps>
                     <GroupeChamps icone={Eye} titre={te('visibilite.titre')}>
                       <label className="flex items-center gap-3 text-sm font-semibold text-foreground">
