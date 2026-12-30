@@ -715,11 +715,12 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         <>
           {/* « Modifier mon profil candidat », en quatre onglets (images du client, 2026-12-29). */}
           <h1 className="px-4 text-titre-sm font-extrabold tracking-[-0.02em] lg:px-0 lg:text-titre">{te('titre')}</h1>
-          <EnTeteProfilCandidat compte={compte} profil={profil} photo={photoVue} metier={watch('metiers').join(', ')} lieu={lieuVu} onPhoto={(x) => setValue('photo', x, choix)} />
+          <EnTeteProfilCandidat compte={compte} profil={profil} photo={photoVue} metier={watch('metiers').join(', ')} lieu={lieuVu} onPhoto={(x) => setValue('photo', x, choix)}>
+            <OngletsFormulaire onglets={ONGLETS.map((o) => ({ cle: o.cle, icone: o.icone, libelle: te(`onglets.${o.cle}`) }))} actif={ongletActif} onChange={changerOnglet} />
+          </EnTeteProfilCandidat>
           <Encadre ton="info" icone={Info} className="max-lg:mx-4">
             {te('note')}
           </Encadre>
-          <OngletsFormulaire onglets={ONGLETS.map((o) => ({ cle: o.cle, icone: o.icone, libelle: te(`onglets.${o.cle}`) }))} actif={ongletActif} onChange={changerOnglet}>
             <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-3">
               <Carte className="gap-4">
                 {ongletActif === 'infos' && (
@@ -861,7 +862,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
               </Carte>
               <AsideProfil onglet={ongletActif} compte={compte} profil={profil} />
             </div>
-          </OngletsFormulaire>
           {/* Sur « Visibilité », pas de bouton : tout s'y enregistre tout de suite ; le pied reste (caché) pour garder « Quitter sans enregistrer ? ». */}
           <PiedFormulaire modifie={modifie} garderSur={ROUTES.profilPro('modifier')} className={ongletActif === 'visibilite' ? 'hidden' : undefined}>
             <Button

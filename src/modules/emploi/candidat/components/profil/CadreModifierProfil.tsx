@@ -7,6 +7,7 @@ import { BoutonCvYibolo } from '@/shared/blocs/CvYibolo'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 import { Carte, LogoEcole } from '@/shared/blocs/Fiche'
 import { Button } from '@/shared/shadcn/button'
+import { tabTriggerClasses } from '@/shared/shadcn/tabs'
 import type { Compte, ProfilPro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
@@ -21,7 +22,7 @@ export type OngletProfil = 'infos' | 'projet' | 'parcours' | 'visibilite'
  * professionnel, le nom, le métier visé et le lieu ; l'état du profil ;
  * « Changer la photo » (JPG, PNG ; enregistrée avec le formulaire).
  */
-export function EnTeteProfilCandidat({ compte, profil, photo, metier, lieu, onPhoto }: { compte: Compte; profil?: ProfilPro; photo?: string; metier?: string; lieu: string; onPhoto: (photo: string) => void }) {
+export function EnTeteProfilCandidat({ compte, profil, photo, metier, lieu, onPhoto, children }: { compte: Compte; profil?: ProfilPro; photo?: string; metier?: string; lieu: string; onPhoto: (photo: string) => void; /** Les onglets, en bas de la carte (comme Paramètres). */ children?: ReactNode }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.edition' })
   const { t: tc } = useTranslation()
   const choisir = async (f?: File) => {
@@ -35,90 +36,71 @@ export function EnTeteProfilCandidat({ compte, profil, photo, metier, lieu, onPh
     }
   }
   return (
-    <Carte className="gap-4 max-sm:p-4 sm:flex-row sm:items-center">
-      <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
-        {photo ? <img src={photo} alt="" className="size-14 shrink-0 rounded-lg object-cover sm:size-24" /> : <LogoEcole nom={compte.name} genre="personne" civilite={compte.civilite} className="size-14 shrink-0 rounded-lg sm:size-24" />}
-        <span className="flex min-w-0 flex-col gap-1">
-          {/* L'état du profil collé au nom (demande du 2026-12-30). */}
-          {/* Sur téléphone aussi, à côté du nom : le nom et le badge un peu resserrés. */}
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-3">
-            <b className="text-base leading-tight font-extrabold [overflow-wrap:anywhere] text-foreground sm:text-titre-sm">{compte.name}</b>
-            <StatutProfil statut={profil?.statut} className="max-sm:h-6 max-sm:gap-1 max-sm:px-2 max-sm:text-xs max-sm:[&>svg]:size-3.5" />
+    <Carte className={cn('gap-4 max-sm:p-4', children && 'pb-0 max-sm:pb-0')}>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+          {photo ? <img src={photo} alt="" className="size-14 shrink-0 rounded-lg object-cover sm:size-24" /> : <LogoEcole nom={compte.name} genre="personne" civilite={compte.civilite} className="size-14 shrink-0 rounded-lg sm:size-24" />}
+          <span className="flex min-w-0 flex-col gap-1">
+            {/* L'état du profil collé au nom (demande du 2026-12-30). */}
+            {/* Sur téléphone aussi, à côté du nom : le nom et le badge un peu resserrés. */}
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-3">
+              <b className="text-base leading-tight font-extrabold [overflow-wrap:anywhere] text-foreground sm:text-titre-sm">{compte.name}</b>
+              <StatutProfil statut={profil?.statut} className="max-sm:h-6 max-sm:gap-1 max-sm:px-2 max-sm:text-xs max-sm:[&>svg]:size-3.5" />
+            </span>
+            {metier && (
+              <span className="inline-flex items-center gap-1.5 text-sm text-foreground-soft">
+                <Briefcase className="size-4 shrink-0" aria-hidden />
+                {metier}
+              </span>
+            )}
+            {lieu && (
+              <span className="inline-flex items-center gap-1.5 text-sm text-foreground-soft">
+                <MapPin className="size-4 shrink-0" aria-hidden />
+                {lieu}
+              </span>
+            )}
           </span>
-          {metier && (
-            <span className="inline-flex items-center gap-1.5 text-sm text-foreground-soft">
-              <Briefcase className="size-4 shrink-0" aria-hidden />
-              {metier}
-            </span>
-          )}
-          {lieu && (
-            <span className="inline-flex items-center gap-1.5 text-sm text-foreground-soft">
-              <MapPin className="size-4 shrink-0" aria-hidden />
-              {lieu}
-            </span>
-          )}
-        </span>
+        </div>
+        <div className="flex flex-col items-stretch gap-1 sm:items-center">
+          <Button asChild variant="outline" className="cursor-pointer bg-card focus-within:outline-2 focus-within:outline-ring">
+            <label>
+              <Camera aria-hidden />
+              {t('changerPhoto')}
+              <EntreeFichier
+                accept="image/png,image/jpeg"
+                className="sr-only"
+                onChange={(ev) => {
+                  void choisir(ev.target.files?.[0])
+                  ev.target.value = ''
+                }}
+              />
+            </label>
+          </Button>
+          <span className="text-center text-xs text-muted-foreground">{t('formatsPhoto')}</span>
+        </div>
       </div>
-      <div className="flex flex-col items-stretch gap-1 sm:items-center">
-        <Button asChild variant="outline" className="cursor-pointer bg-card focus-within:outline-2 focus-within:outline-ring">
-          <label>
-            <Camera aria-hidden />
-            {t('changerPhoto')}
-            <EntreeFichier
-              accept="image/png,image/jpeg"
-              className="sr-only"
-              onChange={(ev) => {
-                void choisir(ev.target.files?.[0])
-                ev.target.value = ''
-              }}
-            />
-          </label>
-        </Button>
-        <span className="text-center text-xs text-muted-foreground">{t('formatsPhoto')}</span>
-      </div>
+      {children}
     </Carte>
   )
 }
 
 /**
- * Les onglets d'un formulaire et son contenu (images du client) : sur
- * ordinateur, quatre grands onglets sur une ligne, le contenu dessous ; sur
- * téléphone, une rubrique par ligne, le contenu ouvert sous la rubrique
- * choisie. Le contenu n'est rendu qu'une fois (l'ordre seul change).
+ * Les onglets du formulaire, comme ceux de Paramètres (demande du 2026-12-30) :
+ * soulignés, avec leur icône, en bas de la carte d'en-tête, sous un filet ; ils passent
+ * à la ligne sur téléphone. Des boutons : changer d'onglet peut demander
+ * « Quitter sans enregistrer ? ».
  */
-export function OngletsFormulaire<T extends string>({ onglets, actif, onChange, children }: { onglets: { cle: T; libelle: string; icone: LucideIcon }[]; actif: T; onChange: (cle: T) => void; children: ReactNode }) {
+export function OngletsFormulaire<T extends string>({ onglets, actif, onChange }: { onglets: { cle: T; libelle: string; icone: LucideIcon }[]; actif: T; onChange: (cle: T) => void }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.edition' })
-  const ORDRES = ['order-1', 'order-3', 'order-5', 'order-7'] as const
-  const ORDRES_CONTENU = ['order-2', 'order-4', 'order-6', 'order-8'] as const
-  const rang = Math.max(0, onglets.findIndex((o) => o.cle === actif))
   return (
-    <div className="flex flex-col gap-2 lg:grid lg:grid-cols-4 lg:gap-3">
-      <span className="sr-only">{t('ongletsAria')}</span>
-      {onglets.map((o, i) => {
-        const Icone = o.icone
-        const choisi = o.cle === actif
-        return (
-          <Button
-            key={o.cle}
-            type="button"
-            variant="outline"
-            aria-pressed={choisi}
-            onClick={() => onChange(o.cle)}
-            className={cn(
-              'h-12 justify-start rounded-md border-border bg-card px-4 text-ui lg:justify-center',
-              choisi && 'border-primary bg-primary text-white hover:bg-primary-hover hover:text-white',
-              ORDRES[i],
-              'lg:order-none',
-            )}
-          >
-            <Icone aria-hidden />
-            <span className="flex-1 text-left lg:flex-none">{o.libelle}</span>
-            <ChevronDown className={cn('lg:hidden', choisi && 'rotate-180')} aria-hidden />
-          </Button>
-        )
-      })}
-      <div className={cn('min-w-0 lg:order-last lg:col-span-4', ORDRES_CONTENU[rang])}>{children}</div>
-    </div>
+    <nav aria-label={t('ongletsAria')} className="flex flex-wrap gap-x-[18px] border-t border-border lg:gap-x-6">
+      {onglets.map(({ cle, libelle, icone: Icone }) => (
+        <button key={cle} type="button" aria-current={cle === actif ? 'page' : undefined} onClick={() => onChange(cle)} className={tabTriggerClasses}>
+          <Icone aria-hidden />
+          {libelle}
+        </button>
+      ))}
+    </nav>
   )
 }
 
