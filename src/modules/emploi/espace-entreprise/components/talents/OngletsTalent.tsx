@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { differenceInYears } from 'date-fns'
-import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap, Phone, HandHeart, Lightbulb } from 'lucide-react'
+import { BadgeCheck, BriefcaseBusiness, FileText, GraduationCap, Phone, Lightbulb } from 'lucide-react'
 import { LogoMarque } from '@/shared/blocs/LogoMarque'
 import { useCollection } from '@/data'
 import { useAvisTalent, useRepartitionTalent, type Talent } from '@/data/hooks'
@@ -20,7 +20,7 @@ import { tailleFichier } from '@/shared/utils/fichiers'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
 import { lienTelephone, lienWhatsApp } from '@/shared/utils/liens'
 import { ROUTES } from '@/shared/utils/routes'
-import { postesRecherches, projetsDe } from '@/shared/utils/emploi'
+import { postesRecherches } from '@/shared/utils/emploi'
 import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
 
 /** Une ligne « intitulé : valeur » d'une carte de la fiche. */
@@ -156,17 +156,14 @@ export function ParcoursTalent({ talent }: { talent: Talent }) {
           ))}
         </div>
       </CartePro>
-      {(['experience', 'projet'] as const).map(
-        (genre) =>
-          projetsDe(p, genre).length > 0 && (
-            <CartePro key={genre} titre={t(genre === 'projet' ? 'projets' : 'experiencesPratiques')}>
-              <div>
-                {projetsDe(p, genre).map((x) => (
-                  <Rangee key={x.id} className="items-start" debut={<Pastille icone={genre === 'projet' ? Lightbulb : HandHeart} ton="bleu" carree />} titre={x.titre} detail={x.description} />
-                ))}
-              </div>
-            </CartePro>
-          ),
+      {(p.projets ?? []).length > 0 && (
+        <CartePro titre={t('projets')}>
+          <div>
+            {(p.projets ?? []).map((x) => (
+              <Rangee key={x.id} className="items-start" debut={<Pastille icone={Lightbulb} ton="bleu" carree />} titre={x.titre} detail={x.description} />
+            ))}
+          </div>
+        </CartePro>
       )}
       <CartePro titre={t('diplomes')} description={t('diplomesAide')}>
         {p.diplomes.length === 0 && <p className="text-sm text-muted-foreground">{t('aucunDiplome')}</p>}

@@ -10,17 +10,17 @@ import { Champ } from '@/shared/blocs/Formulaire'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { GenreProjet, ProjetPro } from '@/shared/types'
+import type { ProjetPro } from '@/shared/types'
 
 /**
- * « Ajouter une expérience pratique » ou « Ajouter un projet » (onglet
- * « Parcours et langues », deux rubriques à part depuis le 2026-12-30) : son
- * titre et une description facultative. « ⋮ » d'une carte rouvre la fenêtre,
- * remplie, avec « Retirer ».
+ * « Ajouter un projet » (onglet « Parcours et langues », rubrique
+ * « Expériences pratiques et projets », image du client, 2026-12-30) : son
+ * titre et une description facultative, sans choix de type. « ⋮ » d'une carte
+ * rouvre la fenêtre, remplie, avec « Retirer ».
  */
-export function FenetreProjet({ genre, projet, onFermer, onEnregistrer, onRetirer }: { genre: GenreProjet; projet?: ProjetPro; onFermer: () => void; onEnregistrer: (p: ProjetPro) => void; onRetirer: (id: string) => void }) {
+export function FenetreProjet({ projet, onFermer, onEnregistrer, onRetirer }: { projet?: ProjetPro; onFermer: () => void; onEnregistrer: (p: ProjetPro) => void; onRetirer: (id: string) => void }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.projet' })
-  const schema = useMemo(() => z.object({ titre: z.string().trim().min(1, t(`${genre}.erreur`)), description: z.string() }), [t, genre])
+  const schema = useMemo(() => z.object({ titre: z.string().trim().min(1, t('erreur')), description: z.string() }), [t])
   type Valeurs = z.infer<typeof schema>
   const { register, handleSubmit, formState } = useForm<Valeurs>({
     resolver: zodResolver(schema),
@@ -28,16 +28,16 @@ export function FenetreProjet({ genre, projet, onFermer, onEnregistrer, onRetire
   })
   const e = formState.errors
   const enregistrer = (v: Valeurs) => {
-    onEnregistrer({ id: projet?.id ?? newId(genre === 'projet' ? 'projet' : 'pratique'), genre, titre: v.titre.trim(), description: v.description.trim() || undefined })
-    toast.success(projet ? t(`${genre}.modifie`) : t(`${genre}.ajoute`))
+    onEnregistrer({ id: projet?.id ?? newId('projet'), titre: v.titre.trim(), description: v.description.trim() || undefined })
+    toast.success(projet ? t('modifie') : t('ajoute'))
     onFermer()
   }
   return (
     <Fenetre
       ouverte
       onFermer={onFermer}
-      titre={projet ? t(`${genre}.titreModifier`) : t(`${genre}.titreAjouter`)}
-      sousTitre={t(`${genre}.sous`)}
+      titre={projet ? t('titreModifier') : t('titreAjouter')}
+      sousTitre={t('sous')}
       pied={
         <>
           {projet && (
@@ -46,7 +46,7 @@ export function FenetreProjet({ genre, projet, onFermer, onEnregistrer, onRetire
               className="sm:mr-auto"
               onClick={() => {
                 onRetirer(projet.id)
-                toast(t(`${genre}.retire`))
+                toast(t('retire'))
                 onFermer()
               }}
             >
@@ -61,10 +61,10 @@ export function FenetreProjet({ genre, projet, onFermer, onEnregistrer, onRetire
       }
     >
       <Champ id="projet-titre" label={t('titre')} requis erreur={e.titre?.message}>
-        <Input id="projet-titre" placeholder={t(`${genre}.titreExemple`)} aria-invalid={!!e.titre || undefined} {...register('titre')} />
+        <Input id="projet-titre" placeholder={t('titreExemple')} aria-invalid={!!e.titre || undefined} {...register('titre')} />
       </Champ>
       <Champ id="projet-description" label={t('description')} facultatif>
-        <Textarea id="projet-description" rows={3} maxLength={500} placeholder={t(`${genre}.descriptionExemple`)} {...register('description')} />
+        <Textarea id="projet-description" rows={3} maxLength={500} placeholder={t('descriptionExemple')} {...register('description')} />
       </Champ>
     </Fenetre>
   )

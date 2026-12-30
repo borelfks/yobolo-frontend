@@ -1088,7 +1088,6 @@
           "texte": "Your training details (institution, diploma, field, dates) must match the documents you uploaded.",
           "lien": "Manage my documents"
         },
-        "entreprise": {},
         "confidentialite": {
           "titre": "About privacy",
           "verifiees": "Your profile is only visible to companies verified by YIBOLO.",
@@ -1119,16 +1118,9 @@
         "certificat": "Certificate (supporting document)",
         "taches": "Main tasks carried out",
         "aujourdhui": "today",
-        "experience": {
-          "titre": "Practical experience",
-          "aide": "Volunteering, community work and concrete achievements can also showcase your skills.",
-          "ajouter": "Add practical experience"
-        },
-        "projet": {
-          "titre": "Projects",
-          "aide": "Projects carried out alone or in a team show what you can do.",
-          "ajouter": "Add a project"
-        }
+        "projetsTitre": "Practical experience and projects",
+        "projetsAide": "Projects, volunteering and concrete achievements can also showcase your skills.",
+        "ajouterProjet": "Add a project"
       }
     },
     "parcoursCartes": {
@@ -1148,29 +1140,15 @@
       "enregistrer": "Save",
       "annuler": "Cancel",
       "retirer": "Remove",
-      "erreurs": {},
-      "experience": {
-        "titreAjouter": "Add practical experience",
-        "titreModifier": "Edit practical experience",
-        "sous": "Volunteering, community work or a concrete achievement.",
-        "titreExemple": "E.g. Treasurer of the student association",
-        "descriptionExemple": "What you did there, and for how long.",
-        "ajoute": "Practical experience added",
-        "modifie": "Practical experience updated",
-        "retire": "Practical experience removed",
-        "erreur": "Enter the title of the experience."
-      },
-      "projet": {
-        "titreAjouter": "Add a project",
-        "titreModifier": "Edit the project",
-        "sous": "A project carried out alone or in a team: its aim, what you did, the result.",
-        "titreExemple": "E.g. Installing and diagnosing a solar system",
-        "descriptionExemple": "The aim, your role and the result.",
-        "ajoute": "Project added",
-        "modifie": "Project updated",
-        "retire": "Project removed",
-        "erreur": "Enter the project title."
-      }
+      "titreAjouter": "Add a project",
+      "titreModifier": "Edit the project",
+      "sous": "A project, volunteering or a concrete achievement.",
+      "titreExemple": "E.g. Installing and diagnosing a solar system",
+      "descriptionExemple": "What you did, with whom, and the result.",
+      "ajoute": "Project added",
+      "modifie": "Project updated",
+      "retire": "Project removed",
+      "erreur": "Enter the project title."
     }
   },
   "apprentissage": {

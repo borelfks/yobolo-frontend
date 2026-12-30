@@ -7,7 +7,6 @@ import { ImageParDefaut } from '@/shared/blocs/ImageParDefaut'
 import { Button } from '@/shared/shadcn/button'
 import type { Compte, ProfilPro } from '@/shared/types'
 import { formaterDate } from '@/shared/utils/dates'
-import { projetsDe } from '@/shared/utils/emploi'
 import { formaterNumero } from '@/shared/utils/telephone'
 
 /** Les catégories de justificatifs, dans l'ordre du dossier. */
@@ -118,20 +117,17 @@ export function CvYibolo({ compte, profil }: { compte: Compte; profil: ProfilPro
           </ul>
         </Rubrique>
       )}
-      {(['experience', 'projet'] as const).map(
-        (genre) =>
-          projetsDe(profil, genre).length > 0 && (
-            <Rubrique key={genre} titre={t(genre === 'projet' ? 'projets' : 'experiencesPratiques')}>
-              <ul className="flex flex-col gap-2.5">
-                {projetsDe(profil, genre).map((x) => (
-                  <li key={x.id} className="flex flex-col gap-0.5 text-sm">
-                    <b className="[overflow-wrap:anywhere] text-foreground">{x.titre}</b>
-                    {x.description && <span className="[overflow-wrap:anywhere] text-foreground">{x.description}</span>}
-                  </li>
-                ))}
-              </ul>
-            </Rubrique>
-          ),
+      {(profil.projets ?? []).length > 0 && (
+        <Rubrique titre={t('projets')}>
+          <ul className="flex flex-col gap-2.5">
+            {(profil.projets ?? []).map((x) => (
+              <li key={x.id} className="flex flex-col gap-0.5 text-sm">
+                <b className="[overflow-wrap:anywhere] text-foreground">{x.titre}</b>
+                {x.description && <span className="[overflow-wrap:anywhere] text-foreground">{x.description}</span>}
+              </li>
+            ))}
+          </ul>
+        </Rubrique>
       )}
       {formations.length > 0 && (
         <Rubrique titre={t('formations')}>

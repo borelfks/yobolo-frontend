@@ -1088,7 +1088,6 @@
           "texte": "Les informations de vos formations (établissement, diplôme, spécialité, dates) doivent correspondre aux justificatifs téléversés.",
           "lien": "Gérer mes justificatifs"
         },
-        "entreprise": {},
         "confidentialite": {
           "titre": "À propos de la confidentialité",
           "verifiees": "Votre profil est visible uniquement par les entreprises vérifiées par YIBOLO.",
@@ -1119,16 +1118,9 @@
         "certificat": "Certificat (justificatif)",
         "taches": "Principales tâches réalisées",
         "aujourdhui": "aujourd’hui",
-        "experience": {
-          "titre": "Expériences pratiques",
-          "aide": "Les activités associatives, le bénévolat et les réalisations concrètes peuvent aussi valoriser votre savoir-faire.",
-          "ajouter": "Ajouter une expérience pratique"
-        },
-        "projet": {
-          "titre": "Projets",
-          "aide": "Les projets menés seul ou en équipe montrent ce que vous savez faire.",
-          "ajouter": "Ajouter un projet"
-        }
+        "projetsTitre": "Expériences pratiques et projets",
+        "projetsAide": "Les projets, activités associatives et réalisations concrètes peuvent aussi valoriser votre savoir-faire.",
+        "ajouterProjet": "Ajouter un projet"
       }
     },
     "parcoursCartes": {
@@ -1148,29 +1140,15 @@
       "enregistrer": "Enregistrer",
       "annuler": "Annuler",
       "retirer": "Retirer",
-      "erreurs": {},
-      "experience": {
-        "titreAjouter": "Ajouter une expérience pratique",
-        "titreModifier": "Modifier l’expérience pratique",
-        "sous": "Une activité associative, du bénévolat ou une réalisation concrète.",
-        "titreExemple": "Ex. : Trésorier de l’association des étudiants",
-        "descriptionExemple": "Ce que vous y faisiez, pendant combien de temps.",
-        "ajoute": "Expérience pratique ajoutée",
-        "modifie": "Expérience pratique modifiée",
-        "retire": "Expérience pratique retirée",
-        "erreur": "Indiquez le titre de l’expérience."
-      },
-      "projet": {
-        "titreAjouter": "Ajouter un projet",
-        "titreModifier": "Modifier le projet",
-        "sous": "Un projet mené seul ou en équipe : son objectif, ce que vous avez fait, le résultat.",
-        "titreExemple": "Ex. : Installation et diagnostic d’un système solaire",
-        "descriptionExemple": "L’objectif, votre rôle et le résultat.",
-        "ajoute": "Projet ajouté",
-        "modifie": "Projet modifié",
-        "retire": "Projet retiré",
-        "erreur": "Indiquez le titre du projet."
-      }
+      "titreAjouter": "Ajouter un projet",
+      "titreModifier": "Modifier le projet",
+      "sous": "Un projet, une activité associative ou une réalisation concrète.",
+      "titreExemple": "Ex. : Installation et diagnostic d’un système solaire",
+      "descriptionExemple": "Ce que vous avez fait, avec qui, et le résultat.",
+      "ajoute": "Projet ajouté",
+      "modifie": "Projet modifié",
+      "retire": "Projet retiré",
+      "erreur": "Indiquez le titre du projet."
     }
   },
   "apprentissage": {

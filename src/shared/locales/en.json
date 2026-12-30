@@ -1090,8 +1090,7 @@
     "competences": "Skills",
     "langues": "Languages",
     "aujourdhui": "Present",
-    "projets": "Projects",
-    "experiencesPratiques": "Practical experience"
+    "projets": "Practical experience and projects"
   },
   "apercuFichier": {
     "description": "The document opened in YIBOLO.",

@@ -858,8 +858,7 @@
       "identite": "Supporting document: identity document"
     },
     "photo": "Professional profile photo of {{nom}}",
-    "projets": "Projects",
-    "experiencesPratiques": "Practical experience"
+    "projets": "Practical experience and projects"
   },
   "ecoleAdmin": {
     "documents": "Documents",

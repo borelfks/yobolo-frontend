@@ -1,6 +1,6 @@
 import { differenceInCalendarDays, parseISO } from 'date-fns'
 import { BriefcaseBusiness, GraduationCap, Handshake, type LucideIcon } from 'lucide-react'
-import type { TypeEmploi, DisponibiliteEmploi, FinancementApprentissage, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat, GenreProjet } from '@/shared/types'
+import type { TypeEmploi, DisponibiliteEmploi, FinancementApprentissage, ModeTravail, NiveauEtudes, NiveauLangue, Offre, ProfilPro, StatutEntreprise, StatutProfilPro, TailleEntreprise, TypeContrat } from '@/shared/types'
 
 /*
  * L'univers Emploi : les listes de choix (libellés : common, emploi.<liste>.<clé>)
@@ -43,9 +43,6 @@ export const LANGUES_OFFICIELLES = ['Français', 'Anglais']
 export const MODES_TRAVAIL: readonly ModeTravail[] = ['site', 'hybride', 'teletravail']
 export const NIVEAUX_ETUDES: readonly NiveauEtudes[] = ['aucun', 'bepc', 'bac', 'bac2', 'licence', 'master', 'doctorat']
 export const DISPONIBILITES: readonly DisponibiliteEmploi[] = ['immediate', 'unMois', 'troisMois', 'enPoste']
-/** Les expériences pratiques ou les projets d'un profil (une ligne d'avant la séparation, sans genre, est un projet). */
-export const projetsDe = (p: Pick<ProfilPro, 'projets'>, genre: GenreProjet) => (p.projets ?? []).filter((x) => (x.genre ?? 'projet') === genre)
-
 export const NIVEAUX_LANGUE: readonly NiveauLangue[] = ['debutant', 'intermediaire', 'courant', 'maternelle']
 
 /** Une offre se termine « bientôt » dans les 7 jours qui précèdent sa date limite. */
