@@ -5,7 +5,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { ArrowRight, Briefcase, CalendarClock, Check, CircleCheck, Eye, FileCheck2, FileText, GraduationCap, Globe, Info, Layers, ListChecks, Mail, MapPin, MessageSquareText, ShieldCheck, Sparkles, Target, UserRound, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Briefcase, CalendarClock, Check, CircleCheck, Eye, FileCheck2, FileText, GraduationCap, Globe, Info, Layers, ListChecks, Mail, MapPin, MessageSquareText, Plus, ShieldCheck, Sparkles, Target, UserRound, X, type LucideIcon } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
@@ -52,8 +52,6 @@ const PIECES_VERIFIEES = ['identite', 'diplome'] as const
 /** La visibilité d'un profil qui n'en a pas encore. */
 const VISIBILITE_DEFAUT = { profil: true, salaire: false, ageNationalite: false, whatsapp: true }
 
-/** Les langues proposées dans le profil professionnel : le français et l'anglais. */
-const LANGUES_PROFIL = ['Français', 'Anglais']
 
 /** Une valeur choisie en tête de liste, les autres gardées derrière (un profil peut avoir plusieurs domaines, filières). */
 const enTete = (v: string, liste: string[] = []) => (v ? [v, ...liste.slice(1).filter((x) => x !== v)] : liste)
@@ -246,6 +244,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
 
   // Les onglets de la modification (images du client, 2026-12-29) ; `?onglet=visibilite` ouvre la visibilité.
   const [recherche] = useParametresRecherche()
+  const [ajoutLangue, setAjoutLangue] = useState(false)
+  const [nouvelleLangue, setNouvelleLangue] = useState('')
   // « Autres villes du … » : coché quand des villes souhaitées sont déjà enregistrées.
   const [autresVilles, setAutresVilles] = useState(depart.villes.length > 0)
   const [ongletActif, setOnglet] = useState<OngletProfil>(() => ONGLETS.find((o) => o.cle === recherche.get('onglet'))?.cle ?? 'infos')
@@ -417,27 +417,60 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       <ListeEtiquettes id="mp-competences" valeurs={watch('competences')} onChange={(v) => setValue('competences', v, choix)} placeholder={t('competencesPlaceholder')} />
     </Champ>
   )
-  // Le français et l'anglais seulement (2026-12-28), chacun avec son niveau (2026-12-29).
+  // Les langues, chacune avec son niveau, et « Ajouter une langue (optionnel) », que la personne écrit
+  // (image du client, 2026-12-30 ; avant : le français et l'anglais seulement).
+  const ajouterLangue = () => {
+    const l = nouvelleLangue.trim().replace(/\s+/g, ' ')
+    if (l && !watch('langues').some((x) => x.toLowerCase() === l.toLowerCase())) basculer('langues', l.charAt(0).toUpperCase() + l.slice(1), true)
+    setNouvelleLangue('')
+    setAjoutLangue(false)
+  }
   const langues = (
     <fieldset className="flex flex-col gap-2.5">
       <legend className={creation ? 'mb-2 text-sm font-bold text-foreground' : 'sr-only'}>{t('langues')}</legend>
-      {LANGUES_PROFIL.map((l) => {
-        const choisie = watch('langues').includes(l)
-        return (
-          <div key={l} className="grid items-center gap-2 sm:grid-cols-[160px_minmax(0,240px)]">
-            <CaseACocher label={l} checked={choisie} onCheckedChange={(x) => basculer('langues', l, x === true)} />
-            {choisie && (
-              <ListeDeroulante
-                id={`mp-niveau-${l}`}
-                valeur={watch('niveaux')[l] ?? ''}
-                onChange={(v) => setValue('niveaux', { ...watch('niveaux'), [l]: NIVEAUX_LANGUE.find((n) => n === v) ?? 'courant' }, choix)}
-                placeholder={te('niveau')}
-                options={NIVEAUX_LANGUE.map((n) => ({ value: n, label: tc(`emploi.niveauxLangue.${n}`) }))}
-              />
-            )}
-          </div>
-        )
-      })}
+      {watch('langues').map((l) => (
+        <div key={l} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[140px_minmax(0,240px)_auto]">
+          <b className="text-sm text-foreground max-sm:col-span-2">{l}</b>
+          <ListeDeroulante
+            id={`mp-niveau-${l}`}
+            valeur={watch('niveaux')[l] ?? ''}
+            onChange={(v) => setValue('niveaux', { ...watch('niveaux'), [l]: NIVEAUX_LANGUE.find((n) => n === v) ?? 'courant' }, choix)}
+            placeholder={te('niveau')}
+            options={NIVEAUX_LANGUE.map((n) => ({ value: n, label: tc(`emploi.niveauxLangue.${n}`) }))}
+          />
+          <Button type="button" variant="ghost" size="icon" aria-label={te('retirerLangue', { langue: l })} onClick={() => basculer('langues', l, false)}>
+            <X aria-hidden />
+          </Button>
+        </div>
+      ))}
+      {ajoutLangue ? (
+        // La personne écrit elle-même la langue (demande du 2026-12-30) ; Entrée ou « Ajouter » l'ajoute.
+        <div className="flex gap-2 sm:max-w-[420px]">
+          <Input
+            id="mp-nouvelle-langue"
+            autoFocus
+            aria-label={te('nouvelleLangue')}
+            placeholder={te('nouvelleLangueExemple')}
+            value={nouvelleLangue}
+            onChange={(ev) => setNouvelleLangue(ev.target.value)}
+            onKeyDown={(ev) => {
+              if (ev.key === 'Enter') {
+                ev.preventDefault()
+                ajouterLangue()
+              }
+            }}
+          />
+          <Button type="button" variant="outline" className="bg-card" onClick={ajouterLangue}>
+            {te('ajouter')}
+          </Button>
+        </div>
+      ) : (
+        <Button type="button" variant="outline" size="md" className="self-start bg-card" onClick={() => setAjoutLangue(true)}>
+          <Plus aria-hidden />
+          {te('ajouterLangue')}
+        </Button>
+      )}
+      <p className="text-xs text-muted-foreground">{te('niveauxPossibles', { niveaux: NIVEAUX_LANGUE.map((n) => tc(`emploi.niveauxLangue.${n}`)).join(', ') })}</p>
     </fieldset>
   )
 
@@ -537,6 +570,10 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                     <GroupeChamps icone={UserRound} titre={t('personnelles')}>
                       {identite}
                     </GroupeChamps>
+                    {/* Les compétences, ici comme sur l'image du client (2026-12-30). */}
+                    <GroupeChamps icone={Sparkles} titre={t('competences')}>
+                      {competences}
+                    </GroupeChamps>
                     <GroupeChamps icone={FileCheck2} titre={te('pieces.titre')}>
                       <ul className="flex flex-col">
                         {PIECES_VERIFIEES.map((c) => {
@@ -602,9 +639,6 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                   <>
                     <GroupeChamps icone={Briefcase} titre={tp('parcours')}>
                       {parcours}
-                    </GroupeChamps>
-                    <GroupeChamps icone={Sparkles} titre={t('competences')}>
-                      {competences}
                     </GroupeChamps>
                     <GroupeChamps icone={Globe} titre={t('langues')}>
                       {langues}

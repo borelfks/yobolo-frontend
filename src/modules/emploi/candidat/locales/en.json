@@ -1106,7 +1106,13 @@
       "typesRecherches": "Opportunity types sought",
       "metierCible": "Target job",
       "precisions": "Details",
-      "precisionsPlaceholder": "Add any useful information about your plan (e.g. preferences, constraints, details on your availability, etc.)"
+      "precisionsPlaceholder": "Add any useful information about your plan (e.g. preferences, constraints, details on your availability, etc.)",
+      "ajouterLangue": "Add a language (optional)",
+      "retirerLangue": "Remove {{langue}}",
+      "niveauxPossibles": "Possible levels: {{niveaux}}.",
+      "nouvelleLangue": "New language",
+      "nouvelleLangueExemple": "E.g. Spanish",
+      "ajouter": "Add"
     }
   },
   "apprentissage": {
