@@ -45,12 +45,13 @@ export function BadgePieces({ etat, pluriel = false }: { etat: EtatPieces; pluri
 /**
  * Le choix de la visibilité du profil (images du client) : « Visible aux
  * entreprises après validation » ou « Masquer mon profil », chacun en carte
- * avec son rond et sa phrase ; `court` : les titres seuls (téléphone, colonne étroite).
+ * avec son rond et sa phrase ; `court` : les titres seuls (téléphone, colonne étroite) ;
+ * `colonnes` : les deux choix côte à côte à partir de la tablette (onglet Visibilité, 2026-12-30).
  */
-export function ChoixVisibilite({ visible, onChange, court = false, disabled }: { visible: boolean; onChange: (visible: boolean) => void; court?: boolean; disabled?: boolean }) {
+export function ChoixVisibilite({ visible, onChange, court = false, colonnes = false, disabled }: { visible: boolean; onChange: (visible: boolean) => void; court?: boolean; colonnes?: boolean; disabled?: boolean }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.visibilite' })
   return (
-    <RadioGroup value={visible ? 'visible' : 'masque'} onValueChange={(v) => onChange(v === 'visible')} aria-label={t('titre')} className="gap-2.5" disabled={disabled}>
+    <RadioGroup value={visible ? 'visible' : 'masque'} onValueChange={(v) => onChange(v === 'visible')} aria-label={t('titre')} className={cn('gap-2.5', colonnes && 'sm:grid-cols-2')} disabled={disabled}>
       {(['visible', 'masque'] as const).map((v) => (
         <RadioGroupCard key={v} value={v} className="items-start gap-3 p-3.5 data-[state=checked]:border-success data-[state=checked]:bg-success-soft">
           <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-input bg-card group-data-[state=checked]:border-primary">

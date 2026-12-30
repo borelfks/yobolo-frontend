@@ -717,7 +717,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                       <LigneReglage icone={Eye} titre={te('visibilite.profil')} texte={te('visibilite.profilTexte')} />
                       <div className="flex flex-col gap-2 pb-3.5 pl-8">
                         <b className="text-meta text-foreground">{te('visibilite.qui')}</b>
-                        <ChoixVisibilite court visible={watch('visible')} onChange={(x) => setValue('visible', x, choix)} />
+                        <ChoixVisibilite court colonnes visible={watch('visible')} onChange={(x) => setValue('visible', x, choix)} />
                       </div>
                       <LigneReglage icone={FileText} titre={te('visibilite.cv')} texte={te('visibilite.cvTexte')}>
                         <Switch checked={watch('voirCv')} onCheckedChange={(x) => setValue('voirCv', x, choix)} aria-label={te('visibilite.cv')} />
