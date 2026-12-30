@@ -1,3 +1,4 @@
+import { ROUTES } from '@/shared/utils/routes'
 import type { PageMonCompte } from '@/modules/compte/auth/components/CadreMonCompte'
 
 /**
@@ -10,3 +11,13 @@ export const PAGES_GRISEES: readonly PageMonCompte[] = ['formations', 'competenc
 
 /** La rubrique est-elle grisée ? */
 export const estGrisee = (page: PageMonCompte) => PAGES_GRISEES.includes(page)
+
+/** Un lien qui mène à une rubrique grisée (« Mes formations » et son reçu, « Mes compétences », « Mon bureau privé ») : il se grise aussi. */
+export function lienGrise(to: string) {
+  const chemin = to.split(/[?#]/)[0]
+  return (
+    (estGrisee('formations') && (chemin === ROUTES.mesFormations || chemin.startsWith(`${ROUTES.mesFormations}/`))) ||
+    (estGrisee('competences') && chemin === ROUTES.mesCompetences) ||
+    (estGrisee('bureau') && chemin === ROUTES.bureauPrive)
+  )
+}

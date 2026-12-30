@@ -13,7 +13,7 @@ import { cn } from '@/shared/utils/cn'
  */
 
 /** Une tâche du bloc « À faire » : pastille, titre, texte, bouton. */
-export type Tache = { id: string; icone: LucideIcon; ton: TonPastille; titre: string; texte: string; action: string; to: string; principale?: boolean }
+export type Tache = { id: string; icone: LucideIcon; ton: TonPastille; titre: string; texte: string; action: string; to: string; principale?: boolean; /** Le bouton grisé, sans lien (sa page n'est pas encore ouverte). */ desactive?: boolean }
 
 /** « À faire » : les actions qui attendent le compte (calculées). */
 export function CarteAFaire({ taches }: { taches: Tache[] }) {
@@ -31,9 +31,15 @@ export function CarteAFaire({ taches }: { taches: Tache[] }) {
                 <b className="text-ui text-foreground">{x.titre}</b>
                 <span className="text-meta text-muted-foreground">{x.texte}</span>
               </span>
-              <Button asChild variant={x.principale ? 'default' : 'secondary'} size="sm" className="h-[34px] px-3.5">
-                <Lien to={x.to}>{x.action}</Lien>
-              </Button>
+              {x.desactive ? (
+                <Button variant={x.principale ? 'default' : 'secondary'} size="sm" className="h-[34px] px-3.5" disabled>
+                  {x.action}
+                </Button>
+              ) : (
+                <Button asChild variant={x.principale ? 'default' : 'secondary'} size="sm" className="h-[34px] px-3.5">
+                  <Lien to={x.to}>{x.action}</Lien>
+                </Button>
+              )}
             </li>
           ))}
         </ul>

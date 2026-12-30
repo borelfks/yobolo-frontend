@@ -47,7 +47,7 @@ import { etatSession, participeA } from "@/shared/utils/formations";
 import { mesConsultationsDe } from "@/shared/utils/rendezVous";
 import { occupe } from "@/shared/utils/reservations";
 import { ROUTES } from "@/shared/utils/routes";
-import { estGrisee } from "@/modules/compte/auth/monCompte";
+import { lienGrise } from "@/modules/compte/auth/monCompte";
 
 /**
  * Le tableau de bord d'une personne (première page de « Mon compte »), comme
@@ -361,9 +361,11 @@ function Tableau({ compte }: { compte: Compte }) {
       <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3 max-sm:px-3">
         {tuiles.map((x) => (
           <li key={x.cle} className="min-w-0">
-            {/* « Mes formations » grisé (2026-12-30) : ses tuiles ne mènent nulle part. */}
-            {x.to === ROUTES.mesFormations && estGrisee("formations") ? (
-              <TuileChiffre nom={x.nom} valeur={x.valeur} detail={x.detail} icone={x.icone} ton={x.ton} className="h-full" />
+            {/* Une rubrique grisée (2026-12-30) : sa tuile se grise et ne mène nulle part. */}
+            {lienGrise(x.to) ? (
+              <div aria-disabled="true" className="h-full cursor-not-allowed opacity-60">
+                <TuileChiffre nom={x.nom} valeur={x.valeur} detail={x.detail} icone={x.icone} ton={x.ton} className="h-full" />
+              </div>
             ) : (
               <Lien to={x.to} className="block h-full rounded-lg no-underline outline-none hover:[&>span]:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
                 <TuileChiffre nom={x.nom} valeur={x.valeur} detail={x.detail} icone={x.icone} ton={x.ton} className="h-full" />
@@ -378,7 +380,7 @@ function Tableau({ compte }: { compte: Compte }) {
         <GraphiqueCandidatures donnees={parEtat} />
       </div>
       <div className="grid gap-2 lg:grid-cols-2 lg:items-start lg:gap-3">
-        <CarteAFaire taches={taches} />
+        <CarteAFaire taches={taches.map((x) => ({ ...x, desactive: lienGrise(x.to) }))} />
         <CartePro titre={t("prochains.titre")}>
           {prochains.length === 0 ? (
             <p className="border-t border-border pt-3.5 text-sm text-muted-foreground">
@@ -400,14 +402,21 @@ function Tableau({ compte }: { compte: Compte }) {
                       {formaterDate(p.quand, "dateHeure")} · {p.detail}
                     </span>
                   </span>
-                  <Button
-                    asChild
-                    variant="secondary"
-                    size="sm"
-                    className="h-[34px] px-3.5"
-                  >
-                    <Lien to={p.to}>{t("aFaire.voir")}</Lien>
-                  </Button>
+                  {/* Une rubrique grisée (« Mes formations ») : « Voir » grisé. */}
+                  {lienGrise(p.to) ? (
+                    <Button variant="secondary" size="sm" className="h-[34px] px-3.5" disabled>
+                      {t("aFaire.voir")}
+                    </Button>
+                  ) : (
+                    <Button
+                      asChild
+                      variant="secondary"
+                      size="sm"
+                      className="h-[34px] px-3.5"
+                    >
+                      <Lien to={p.to}>{t("aFaire.voir")}</Lien>
+                    </Button>
+                  )}
                 </li>
               ))}
             </ul>
