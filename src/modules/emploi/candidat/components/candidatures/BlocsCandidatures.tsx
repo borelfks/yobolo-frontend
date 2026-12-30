@@ -1,9 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CircleAlert, CircleCheck, Clock, ChevronDown, FileCheck2, Lightbulb, Mail, MapPin, MessageSquare, Pencil, ReceiptText, Sparkles, Target, Video } from 'lucide-react'
+import { CircleAlert, CircleCheck, Clock, ChevronDown, FileCheck2, Lightbulb, Mail, MapPin, MessageSquare, ReceiptText, Sparkles, Target, Video } from 'lucide-react'
 import { etapesCandidature, prochaineAction, derniereMiseAJour } from '@/modules/emploi/candidat/candidatCandidatures'
 import { piecesDe, piecesObligatoiresJointes, profilDossierComplet } from '@/modules/emploi/candidat/candidatProfil'
-import { StatutProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { usePreferencesNotifications } from '@/modules/compte/mon-espace/hooks/usePreferencesNotifications'
 import type { OffreResumee } from '@/data/hooks'
 import { BadgeCandidature } from '@/shared/blocs/BadgesEmploi'
@@ -14,7 +13,7 @@ import { Button } from '@/shared/shadcn/button'
 import { Progress } from '@/shared/shadcn/progress'
 import { Switch } from '@/shared/shadcn/switch'
 import { useLibellesEmploi } from '@/shared/hooks/useLibellesEmploi'
-import type { BrouillonCandidature, Candidature, Compte, Entretien, ProfilPro } from '@/shared/types'
+import type { BrouillonCandidature, Candidature, Entretien, ProfilPro } from '@/shared/types'
 import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { formaterDate } from '@/shared/utils/dates'
@@ -24,45 +23,19 @@ import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
 
 /*
- * Les blocs de « Mes candidatures » (image du client, 2026-12-30) : l'en-tête
- * avec la carte du candidat, une candidature en carte (étapes en ligne,
+ * Les blocs de « Mes candidatures » (image du client, 2026-12-30) : l'en-tête,
+ * une candidature en carte (étapes en ligne,
  * dernière mise à jour, prochaine action), et la colonne de droite (conseils,
  * préparation, notifications, bureau privé). Tout est calculé.
  */
 
-/** Le haut de la page : le titre et sa phrase ; à droite, la carte du candidat (photo, nom, lieu, état du profil, « Modifier mon profil »). */
-export function EnTeteCandidatures({ compte, profil }: { compte: Compte; profil?: ProfilPro }) {
+/** Le haut de la page : le titre et sa phrase (plus de carte du candidat, retirée le 2026-12-30). */
+export function EnTeteCandidatures() {
   const { t } = useTranslation('candidat', { keyPrefix: 'candidatures' })
-  const photo = profil?.photo || compte.avatar
-  const lieu = [profil?.ville ?? compte.ville, profil?.pays].filter(Boolean).join(', ')
   return (
-    <div className="flex flex-col gap-3 px-4 pt-2 lg:flex-row lg:items-center lg:justify-between lg:px-0 lg:pt-0">
-      <div className="flex min-w-0 flex-col gap-1">
-        <h1 className="text-titre-sm font-extrabold tracking-[-0.02em] text-foreground lg:text-titre">{t('titre')}</h1>
-        <p className="text-sm text-foreground-soft">{t('texte')}</p>
-      </div>
-      <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-3 max-lg:hidden">
-        {photo ? <img src={photo} alt="" className="size-14 shrink-0 rounded-md object-cover" /> : <LogoEcole nom={compte.name} genre="personne" civilite={compte.civilite} className="size-14 shrink-0 rounded-md" />}
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <b className="text-sm text-foreground">{compte.name}</b>
-          <span className="text-meta text-foreground-soft">{t('candidatYibolo')}</span>
-          {lieu && (
-            <span className="inline-flex items-center gap-1 text-meta text-muted-foreground">
-              <MapPin className="size-3.5 shrink-0" aria-hidden />
-              {lieu}
-            </span>
-          )}
-        </span>
-        <span className="flex flex-col items-stretch gap-1.5 border-l border-border pl-3">
-          <StatutProfil statut={profil?.statut} />
-          <Button asChild variant="outline" size="sm">
-            <Lien to={profil ? ROUTES.profilPro('modifier') : ROUTES.profilPro()}>
-              <Pencil aria-hidden />
-              {profil ? t('modifierProfil') : t('preparerProfil')}
-            </Lien>
-          </Button>
-        </span>
-      </div>
+    <div className="flex min-w-0 flex-col gap-1 px-4 pt-2 lg:px-0 lg:pt-0">
+      <h1 className="text-titre-sm font-extrabold tracking-[-0.02em] text-foreground lg:text-titre">{t('titre')}</h1>
+      <p className="text-sm text-foreground-soft">{t('texte')}</p>
     </div>
   )
 }

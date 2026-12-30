@@ -36,8 +36,7 @@ const TOUS = 'tous'
 const PAR_PAGE = 10
 
 /**
- * « Mes candidatures » (image du client, 2026-12-30) : la carte du candidat ;
- * quatre chiffres (candidatures actives, entretiens, réponses reçues,
+ * « Mes candidatures » (image du client, 2026-12-30) : quatre chiffres (candidatures actives, entretiens, réponses reçues,
  * prochaines actions) ; les candidatures par statut et leur évolution sur six
  * mois ; les types d'offre (Toutes, Emploi, Stage, Apprentissage), la
  * recherche et les filtres (ville, pays, date, statut, entreprise) ; chaque
@@ -166,7 +165,7 @@ function Candidatures() {
 
   return (
     <div className="flex flex-col gap-2 lg:gap-3">
-      <EnTeteCandidatures compte={account} profil={profil} />
+      <EnTeteCandidatures />
       <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3 max-sm:px-3">
         {tuiles.map((x) => (
           <li key={x.cle}>
