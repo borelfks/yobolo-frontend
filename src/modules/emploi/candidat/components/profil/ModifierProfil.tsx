@@ -5,7 +5,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { ArrowRight, Briefcase, Building2, CalendarClock, CalendarDays, Check, CircleCheck, Eye, FileText, GraduationCap, Globe, Info, Layers, Lightbulb, ListChecks, Lock, Mail, MapPin, MessageSquareText, Plus, ShieldCheck, Sparkles, Target, UserRound, X, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Briefcase, Building2, CalendarClock, CalendarDays, CircleCheck, Eye, FileText, GraduationCap, Globe, Info, Layers, Lightbulb, ListChecks, Lock, Mail, MapPin, MessageSquareText, Plus, ShieldCheck, Sparkles, Target, UserRound, X, type LucideIcon } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
@@ -23,6 +23,7 @@ import { CaseACocher, Champ, ChampTelephone, Encadre, ListeDeroulante, ListeEtiq
 import { useMotsClesFilieres } from '@/shared/hooks/useMotsClesFilieres'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Badge } from '@/shared/shadcn/badge'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/shared/shadcn/alert-dialog'
 import { RadioGroup, RadioGroupItem } from '@/shared/shadcn/radio-group'
 import { Switch } from '@/shared/shadcn/switch'
 import { Lien } from '@/shared/ui/Lien'
@@ -46,11 +47,16 @@ const ONGLETS: { cle: OngletProfil; icone: LucideIcon }[] = [
   { cle: 'parcours', icone: Layers },
   { cle: 'visibilite', icone: Eye },
 ]
-/** Les champs de chaque onglet (une erreur ouvre l'onglet qui la porte, sauf si l'onglet ouvert la montre). */
-const CHAMPS_ONGLET: Partial<Record<OngletProfil, string[]>> = {
-  infos: ['prenom', 'nom', 'telephone', 'email', 'pays', 'region', 'ville', 'metiers', 'filiere', 'contrats'],
-  projet: ['pays', 'region', 'ville', 'metiers', 'filiere', 'domaine', 'contrats', 'disponibilite'],
-}
+/**
+ * Les champs de chaque onglet : « Enregistrer et continuer » n'enregistre que ceux de l'onglet ouvert (demande du
+ * 2026-12-30) ; la photo de l'en-tête va avec chacun. La visibilité s'enregistre seule, tout de suite.
+ */
+const CHAMPS_ONGLET = {
+  infos: ['photo', 'prenom', 'nom', 'naissance', 'telephone', 'whatsapp', 'email', 'pays', 'region', 'ville', 'metiers', 'filiere', 'competences', 'langues', 'niveaux', 'cemac', 'villes', 'contrats', 'visible'],
+  projet: ['photo', 'contrats', 'metiers', 'filiere', 'domaine', 'pays', 'region', 'ville', 'cemac', 'villes', 'disponibilite', 'modes', 'apropos'],
+  parcours: ['photo', 'diplomes', 'experiences', 'projets', 'justificatifs', 'langues', 'niveaux'],
+  visibilite: [],
+} as const satisfies Record<OngletProfil, readonly string[]>
 /** Les pièces vérifiées montrées dans « Informations personnelles ». */
 const PIECES_VERIFIEES = ['identite', 'diplome'] as const
 
@@ -178,7 +184,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       }),
     [t],
   )
-  const { register, handleSubmit, watch, setValue, setError, formState, reset, getValues } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: depart })
+  const { register, handleSubmit, watch, setValue, setError, formState, reset, getValues, trigger } = useForm<Valeurs>({ resolver: zodResolver(schema), defaultValues: depart })
   const modifie = aChange(watch(), depart)
   const e = formState.errors
   const choix = { shouldDirty: true, shouldValidate: formState.isSubmitted }
@@ -598,38 +604,63 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     </fieldset>
   )
 
-  const enregistrer = handleSubmit(
-    async (v) => {
-      const autres = comptes.filter((c) => c.id !== compte.id)
-      if (autres.some((c) => normaliserIdentifiant(c.identifiant) === normaliserIdentifiant(v.email.trim()))) return setError('email', { message: t('erreurs.emailPris') })
-      if (chiffresDuNumero(v.telephone) !== chiffresDuNumero(compte.telephone)) {
-        if (autres.some((c) => chiffresDuNumero(c.telephone) === chiffresDuNumero(v.telephone))) return setError('telephone', { message: t('erreurs.telephonePris') })
-        // Un nouveau numéro : le code envoyé dessus le confirme avant l'enregistrement.
-        suiteRef.current = ongletSuivant
-        return setAConfirmer(v)
-      }
-      try {
-        const { revalide } = await sauver(v)
-        apres(revalide, ongletSuivant)
-      } catch (err) {
-        console.error(err)
-        toast.error(tc('errors.save'))
-      }
-    },
-    (erreurs) => {
-      // Une erreur dans un autre onglet l'ouvre, puis la page descend jusqu'au champ.
-      const cles = Object.keys(erreurs)
-      const dans = (o: OngletProfil) => cles.some((c) => CHAMPS_ONGLET[o]?.includes(c))
-      const onglet = dans(ongletActif) ? ongletActif : ONGLETS.find((o) => dans(o.cle))?.cle
-      if (!creation && onglet && onglet !== ongletActif) {
-        setOnglet(onglet)
-        window.setTimeout(() => allerALErreur(), 50)
-      } else allerALErreur()
-    },
-  )
+  /** Vérifie l'e-mail et le numéro, puis enregistre (un nouveau numéro attend son code). */
+  const envoyer = async (v: Valeurs) => {
+    const autres = comptes.filter((c) => c.id !== compte.id)
+    if (autres.some((c) => normaliserIdentifiant(c.identifiant) === normaliserIdentifiant(v.email.trim()))) return setError('email', { message: t('erreurs.emailPris') })
+    if (chiffresDuNumero(v.telephone) !== chiffresDuNumero(compte.telephone)) {
+      if (autres.some((c) => chiffresDuNumero(c.telephone) === chiffresDuNumero(v.telephone))) return setError('telephone', { message: t('erreurs.telephonePris') })
+      // Un nouveau numéro : le code envoyé dessus le confirme avant l'enregistrement.
+      suiteRef.current = ongletSuivant
+      return setAConfirmer(v)
+    }
+    try {
+      const { revalide } = await sauver(v)
+      apres(revalide, ongletSuivant)
+    } catch (err) {
+      console.error(err)
+      toast.error(tc('errors.save'))
+    }
+  }
+  // À la création : tout le formulaire.
+  const enregistrer = handleSubmit(envoyer, () => allerALErreur())
+
+  // À la modification : seulement l'onglet ouvert ; ce qui attend dans les autres onglets reste en attente.
+  const champsOnglet: readonly (keyof Valeurs)[] = CHAMPS_ONGLET[ongletActif]
+  const tranche = (v: Valeurs) => Object.fromEntries(champsOnglet.map((c) => [c, v[c]]))
+  const modifieOnglet = aChange(tranche(watch()), tranche(depart))
+  const [enCours, setEnCours] = useState(false)
+  // Changer d'onglet avec des modifications non enregistrées demande confirmation (demande du 2026-12-30).
+  const [ongletDemande, setOngletDemande] = useState<OngletProfil | null>(null)
+  const changerOnglet = (o: OngletProfil) => (o === ongletActif ? undefined : modifieOnglet ? setOngletDemande(o) : setOnglet(o))
+  /** « Quitter sans enregistrer » : les champs de l'onglet reviennent à ce qui est enregistré. */
+  const abandonnerOnglet = () => {
+    for (const c of champsOnglet) setValue(c, depart[c])
+    if (champsOnglet.includes('villes')) setAutresVilles(depart.villes.length > 0)
+    if (ongletDemande) setOnglet(ongletDemande)
+    setOngletDemande(null)
+  }
+  const enregistrerOnglet = async () => {
+    if (!modifieOnglet || enCours) return
+    setEnCours(true)
+    try {
+      if (!(await trigger([...champsOnglet]))) return void window.setTimeout(() => allerALErreur(), 50)
+      // Les champs de l'onglet ; les autres tels qu'ils sont enregistrés.
+      await envoyer({ ...depart, ...tranche(getValues()) })
+    } finally {
+      setEnCours(false)
+    }
+  }
 
   return (
-    <form noValidate onSubmit={(ev) => void enregistrer(ev)} className="flex flex-col gap-2 lg:gap-4">
+    <form
+      noValidate
+      onSubmit={(ev) => {
+        if (creation) return void enregistrer(ev)
+        ev.preventDefault()
+        void enregistrerOnglet()
+      }}
+      className="flex flex-col gap-2 lg:gap-4">
       {creation ? (
         <>
           {/* La création : l'étape 1 du dossier, avec ses trois étapes en haut, et les rubriques l'une sous l'autre. */}
@@ -688,7 +719,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
           <Encadre ton="info" icone={Info} className="max-lg:mx-4">
             {te('note')}
           </Encadre>
-          <OngletsFormulaire onglets={ONGLETS.map((o) => ({ cle: o.cle, icone: o.icone, libelle: te(`onglets.${o.cle}`) }))} actif={ongletActif} onChange={setOnglet}>
+          <OngletsFormulaire onglets={ONGLETS.map((o) => ({ cle: o.cle, icone: o.icone, libelle: te(`onglets.${o.cle}`) }))} actif={ongletActif} onChange={changerOnglet}>
             <div className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-3">
               <Carte className="gap-4">
                 {ongletActif === 'infos' && (
@@ -736,7 +767,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                         <span className="flex-1">{te('visibilite.visible')}</span>
                         <Switch checked={watch('visible')} onCheckedChange={(x) => setValue('visible', x, choix)} />
                       </label>
-                      <Button type="button" variant="link" className="self-start px-0" onClick={() => setOnglet('visibilite')}>
+                      <Button type="button" variant="link" className="self-start px-0" onClick={() => changerOnglet('visibilite')}>
                         {te('visibilite.gerer')}
                       </Button>
                     </GroupeChamps>
@@ -844,18 +875,11 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
             >
               {t('annuler')}
             </Button>
-            {ongletSuivant ? (
-              // Il enregistre toujours avant de passer à l'onglet suivant (demande du 2026-12-30).
-              <Button type="submit" loading={formState.isSubmitting}>
-                {td('enregistrerContinuer')}
-                <ArrowRight aria-hidden />
-              </Button>
-            ) : (
-              <Button type="submit" loading={formState.isSubmitting} disabled={!modifie}>
-                <Check aria-hidden />
-                {t('enregistrer')}
-              </Button>
-            )}
+            {/* Gris tant que rien n'a changé dans l'onglet ; il enregistre l'onglet, puis ouvre le suivant (demande du 2026-12-30). */}
+            <Button type="submit" loading={enCours} disabled={!modifieOnglet}>
+              {td('enregistrerContinuer')}
+              <ArrowRight aria-hidden />
+            </Button>
           </PiedFormulaire>
         </>
       )}
@@ -894,6 +918,20 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
           }}
         />
       )}
+      <AlertDialog open={!!ongletDemande} onOpenChange={(o) => !o && setOngletDemande(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{tc('formulaire.quitter.titre')}</AlertDialogTitle>
+            <AlertDialogDescription>{tc('formulaire.quitter.texte')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{tc('formulaire.quitter.rester')}</AlertDialogCancel>
+            <AlertDialogAction variant="destructive-solid" onClick={abandonnerOnglet}>
+              {tc('formulaire.quitter.quitter')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <ConfirmerNumero
         telephone={aConfirmer ? formaterNumero(aConfirmer.telephone) : undefined}
         onFermer={() => setAConfirmer(null)}
