@@ -13,7 +13,7 @@ import { tailleFichier } from '@/shared/utils/fichiers'
 import { ApercuFichier, type FichierAVoir } from '@/shared/blocs/ApercuFichier'
 
 /** Une pièce à l'écran : déjà enregistrée (`fichierId`) ou choisie et pas encore envoyée (`fichier`). */
-export type Piece = { id: string; categorie: CategorieJustificatif; nom: string; taille: number; fichierId?: string; fichier?: File; verifie?: boolean }
+export type Piece = { id: string; categorie: CategorieJustificatif; nom: string; taille: number; fichierId?: string; fichier?: File; verifie?: boolean; /** La formation, l'expérience ou le projet qu'elle justifie. */ pour?: string }
 
 /**
  * Un document joint, comme les autres pièces de l'application (`Rangee`) : une
@@ -23,7 +23,7 @@ export type Piece = { id: string; categorie: CategorieJustificatif; nom: string;
  * document vérifié par YIBOLO, ou envoyé et en vérification : Voir et « Vérifié »
  * ou « Envoyé · En vérification », sans Remplacer ni Supprimer.
  */
-export function LignePiece({ piece, verrou, onRemplacer, onSupprimer }: { piece: Piece; /** Vérifié, ou envoyé et en vérification : ni Remplacer ni Supprimer. */ verrou?: 'verifie' | 'envoye'; onRemplacer: (f?: File) => void; onSupprimer: () => void }) {
+export function LignePiece({ piece, verrou, lecture = false, onRemplacer, onSupprimer }: { piece: Piece; /** Vérifié, ou envoyé et en vérification : ni Remplacer ni Supprimer. */ verrou?: 'verifie' | 'envoye'; /** Voir seulement (un document géré ailleurs, ex. dans « Parcours et langues »). */ lecture?: boolean; onRemplacer?: (f?: File) => void; onSupprimer?: () => void }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'dossier.justificatifs' })
   const enregistre = useCollection('fichiers').find((f) => f.id === piece.fichierId)
   const pdf = /\.pdf$/i.test(piece.nom)
@@ -57,7 +57,7 @@ export function LignePiece({ piece, verrou, onRemplacer, onSupprimer }: { piece:
               {verrou === 'verifie' ? <Lock aria-hidden /> : <Clock aria-hidden />}
               {t(verrou === 'verifie' ? 'verifie' : 'envoye')}
             </Badge>
-          ) : (
+          ) : lecture ? null : (
             <>
           <Button asChild variant="ghost" size="icon" className={cn(bouton, 'cursor-pointer focus-within:outline-2 focus-within:outline-ring')} title={t('remplacer')}>
             <label>
@@ -69,7 +69,7 @@ export function LignePiece({ piece, verrou, onRemplacer, onSupprimer }: { piece:
                 onChange={(ev) => {
                   const f = ev.target.files?.[0]
                   ev.target.value = ''
-                  onRemplacer(f)
+                  onRemplacer?.(f)
                 }}
               />
             </label>

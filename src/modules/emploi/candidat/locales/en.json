@@ -909,31 +909,18 @@
       "aTraiter_other": "{{count}} documents to handle",
       "verifie": "File checked",
       "aJour": "Documents ready to send",
-      "projet": "First complete your career plan (job, field, sector, opportunity types, experience, availability, presentation, location) to send your documents.",
+      "projet": "First complete your career plan (job, field of study, sector, opportunity types, location) to send your documents.",
       "projetLien": "Edit my profile",
       "categories": {
         "identite": {
           "titre": "Identity document",
           "texte": "National identity card, passport or residence permit."
-        },
-        "diplome": {
-          "titre": "Diploma or certificate of completion",
-          "texte": "Diploma, certificate of success or equivalent."
-        },
-        "experience": {
-          "titre": "Work certificate / proof of experience",
-          "texte": "Work certificate, employment certificate or any relevant proof of your experience."
-        },
-        "certificat": {
-          "titre": "Professional certifications",
-          "texte": "Training certificate, licence, etc."
         }
       },
       "facultatif": "(optional)",
       "format": "Format: PDF, JPG or PNG, max. 3 MB.",
       "actionRequise": "Add a clearer version or the right document, then send again.",
       "ajouterDocument": "Add a document",
-      "ajouter": "Add",
       "prive": "Your documents are used to check your identity and the information you give. They are not shown publicly.",
       "aide": "Need help?",
       "plusTard": "Save for later",
@@ -944,14 +931,25 @@
         "format": "Attach a PDF, JPG or PNG file.",
         "taille": "The file is over 3 MB: attach a lighter file.",
         "manque": {
-          "identite": "Add your identity document.",
-          "diplome": "Add at least one diploma or certificate."
+          "identite": "Add your identity document."
         }
       },
       "plusTardCourt": "Later",
-      "ajouterAutre": "Add another document",
       "enCours": "Being checked",
-      "verrouille": "Your file is being checked: nothing can be added, replaced or removed until YIBOLO has decided."
+      "verrouille": "Your file is being checked: nothing can be added, replaced or removed until YIBOLO has decided.",
+      "parcours": {
+        "titre": "Career documents",
+        "texte": "The diplomas and attachments of your programmes, internships, contracts and projects. Add or replace them in “Background and languages”.",
+        "texteCreation": "The diplomas and attachments of your programmes, internships, contracts and projects. Add or replace them in your profile (step 1).",
+        "gerer": "Manage in Background and languages",
+        "gererCreation": "Edit my career",
+        "manque": "Add at least one programme with its diploma.",
+        "aucuneFormation": "No programme yet."
+      },
+      "autres": {
+        "titre": "Other documents",
+        "texte": "Documents added before they were linked to your career."
+      }
     },
     "public": {
       "titre": "Public professional profile",

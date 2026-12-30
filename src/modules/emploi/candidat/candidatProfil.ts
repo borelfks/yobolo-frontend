@@ -63,8 +63,18 @@ export const piecesDe = (p: ProfilPro | undefined, c: CategorieJustificatif) => 
 /** Étape 1 remplie (et « Modifier mon profil ») : le projet professionnel (dont les types d’opportunités et la présentation) et la localisation (le nom vient du compte). */
 export const profilDossierComplet = (p?: ProfilPro) => !!p && !!p.metiers[0]?.trim() && !!p.filieres?.length && p.domaines.length > 0 && p.contrats.length > 0 && !!p.pays && !!p.ville
 
-/** Étape 2 remplie : les pièces obligatoires jointes (pièce d'identité, diplôme). */
-export const piecesObligatoiresJointes = (p?: ProfilPro) => OBLIGATOIRES.every((c) => piecesDe(p, c).length > 0)
+/**
+ * Le parcours est justifié : au moins une formation (diplôme ou certification) avec son document, joint dans sa
+ * fenêtre (2026-12-30) ; un ancien diplôme rattaché à rien compte aussi.
+ */
+export const parcoursJustifie = (p?: ProfilPro) =>
+  !!p && ((p.diplomes ?? []).some((d) => piecesDuParcours(p.justificatifs, d.id, categorieFormation(d)).length > 0) || piecesDe(p, 'diplome').some((j) => !j.pour))
+
+/** La catégorie du document d'une formation : un diplôme ou une certification. */
+export const categorieFormation = (d: { type?: string }): CategorieJustificatif => (d.type === 'certification' ? 'certificat' : 'diplome')
+
+/** Étape 2 remplie : la pièce d'identité et le parcours justifié (une formation et son document). */
+export const piecesObligatoiresJointes = (p?: ProfilPro) => piecesDe(p, 'identite').length > 0 && parcoursJustifie(p)
 
 /**
  * L'état d'une catégorie de pièces, comme sur l'écran du client : à fournir

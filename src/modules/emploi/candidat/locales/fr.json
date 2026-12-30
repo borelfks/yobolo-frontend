@@ -909,31 +909,18 @@
       "aTraiter_other": "{{count}} pièces à traiter",
       "verifie": "Dossier vérifié",
       "aJour": "Pièces prêtes à envoyer",
-      "projet": "Complétez d’abord votre projet professionnel (métier, filière, domaine, types d’opportunités, expérience, disponibilité, présentation, localisation) pour envoyer vos pièces.",
+      "projet": "Complétez d’abord votre projet professionnel (métier, filière, domaine, types d’opportunités, localisation) pour envoyer vos pièces.",
       "projetLien": "Modifier mon profil",
       "categories": {
         "identite": {
           "titre": "Pièce d’identité",
           "texte": "Carte nationale d’identité, passeport ou titre de séjour."
-        },
-        "diplome": {
-          "titre": "Diplôme ou attestation",
-          "texte": "Diplôme, attestation de réussite ou équivalent."
-        },
-        "experience": {
-          "titre": "Certificat de travail / preuve d’expérience",
-          "texte": "Attestation de travail, certificat d’emploi ou tout justificatif pertinent de votre expérience."
-        },
-        "certificat": {
-          "titre": "Certifications professionnelles",
-          "texte": "Certificat de formation, habilitation, etc."
         }
       },
       "facultatif": "(facultatif)",
       "format": "Format : PDF, JPG ou PNG, max. 3 Mo.",
       "actionRequise": "Ajoutez une version plus nette ou la bonne pièce, puis renvoyez.",
       "ajouterDocument": "Ajouter un document",
-      "ajouter": "Ajouter",
       "prive": "Vos pièces servent à vérifier l’identité et les informations déclarées. Elles ne sont pas affichées publiquement.",
       "aide": "Besoin d’aide ?",
       "plusTard": "Enregistrer pour plus tard",
@@ -944,14 +931,25 @@
         "format": "Joignez un fichier PDF, JPG ou PNG.",
         "taille": "Le fichier dépasse 3 Mo : joignez un fichier plus léger.",
         "manque": {
-          "identite": "Ajoutez votre pièce d’identité.",
-          "diplome": "Ajoutez au moins un diplôme ou une attestation."
+          "identite": "Ajoutez votre pièce d’identité."
         }
       },
       "plusTardCourt": "Plus tard",
-      "ajouterAutre": "Ajouter un autre document",
       "enCours": "En cours de vérification",
-      "verrouille": "Votre dossier est en cours de vérification : rien ne peut être ajouté, remplacé ni retiré avant la décision de YIBOLO."
+      "verrouille": "Votre dossier est en cours de vérification : rien ne peut être ajouté, remplacé ni retiré avant la décision de YIBOLO.",
+      "parcours": {
+        "titre": "Documents du parcours",
+        "texte": "Les diplômes et pièces jointes de vos formations, stages, contrats et projets. Ils s’ajoutent et se remplacent dans « Parcours et langues ».",
+        "texteCreation": "Les diplômes et pièces jointes de vos formations, stages, contrats et projets. Ils s’ajoutent et se remplacent dans votre profil (étape 1).",
+        "gerer": "Gérer dans Parcours et langues",
+        "gererCreation": "Modifier mon parcours",
+        "manque": "Ajoutez au moins une formation avec son diplôme.",
+        "aucuneFormation": "Aucune formation pour le moment."
+      },
+      "autres": {
+        "titre": "Autres documents",
+        "texte": "Documents joints avant leur rattachement au parcours."
+      }
     },
     "public": {
       "titre": "Profil professionnel public",
