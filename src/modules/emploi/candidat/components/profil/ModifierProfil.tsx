@@ -549,7 +549,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                 )}
                 {ongletActif === 'projet' && (
                   <>
-                    <GroupeChamps icone={ListChecks} titre={t('types')}>
+                    <GroupeChamps icone={ListChecks} titre={te('typesRecherches')}>
                       {types}
                     </GroupeChamps>
                     <GroupeChamps icone={Target} titre={te('ciblage')}>
