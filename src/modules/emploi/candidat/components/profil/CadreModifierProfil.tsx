@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { Briefcase, Camera, ChevronDown, Eye, FileCheck2, FileText, Info, Lightbulb, MapPin, Search, ShieldCheck, Sparkles, Video, type LucideIcon } from 'lucide-react'
@@ -124,15 +124,26 @@ export function OngletsFormulaire<T extends string>({ onglets, actif, onChange, 
   )
 }
 
-/** Une petite carte de la colonne de droite : l'icône, le titre, le texte, puis ce qui suit. */
+/**
+ * Une petite carte de la colonne de droite : l'icône, le titre, le texte, puis
+ * ce qui suit. Sur téléphone, pliable et fermée au départ (demande du 2026-12-30).
+ */
 function CarteAside({ icone: Icone, titre, ton = 'bleu', children }: { icone: LucideIcon; titre: string; ton?: 'bleu' | 'vert'; children: ReactNode }) {
+  const [ouverte, setOuverte] = useState(false)
   return (
-    <section className={cn('flex flex-col gap-2 border-y p-4 sm:rounded-lg sm:border', ton === 'vert' ? 'border-success-line bg-success-wash' : 'border-primary-line bg-primary-wash')}>
-      <h2 className="flex items-center gap-2 text-base font-bold text-foreground">
+    <section className={cn('flex flex-col gap-2 border-y p-4 sm:rounded-lg sm:border', !ouverte && 'max-sm:gap-0 max-sm:py-2', ton === 'vert' ? 'border-success-line bg-success-wash' : 'border-primary-line bg-primary-wash')}>
+      <h2 className="flex items-center gap-2 text-base font-bold text-foreground max-sm:hidden">
         <Icone className={cn('size-5 shrink-0', ton === 'vert' ? 'text-success' : 'text-primary')} aria-hidden />
         {titre}
       </h2>
-      {children}
+      <h2 className="sm:hidden">
+        <button type="button" aria-expanded={ouverte} onClick={() => setOuverte(!ouverte)} className="flex min-h-10 w-full items-center gap-2 text-left text-base font-bold text-foreground">
+          <Icone className={cn('size-5 shrink-0', ton === 'vert' ? 'text-success' : 'text-primary')} aria-hidden />
+          <span className="min-w-0 flex-1">{titre}</span>
+          <ChevronDown className={cn('size-5 shrink-0 text-foreground-soft transition-transform motion-reduce:transition-none', ouverte && 'rotate-180')} aria-hidden />
+        </button>
+      </h2>
+      <div className={cn('flex flex-col gap-2', !ouverte && 'max-sm:hidden')}>{children}</div>
     </section>
   )
 }
