@@ -64,7 +64,8 @@ export function JustificatifsProfil({ compte, profil, creation = false }: { comp
   const autres = sauvees.filter((j) => j.categorie !== 'identite' && !montres.has(j.id))
   const identite = pieces.filter((p) => p.categorie === 'identite')
   const etatIdentite = etatPieces('identite', identite, statut)
-  const etatParcours = parcoursJustifie(profil) ? etatPieces('diplome', formations.flatMap((f) => f.pieces), statut) : 'aFournir'
+  // L'état de tous les documents du parcours (formations, stages et contrats, projets).
+  const etatParcours = parcoursJustifie(profil) ? etatPieces('diplome', [...formations, ...experiences, ...projets].flatMap((x) => x.pieces), statut) : 'aFournir'
   const aTraiter = [etatIdentite, etatParcours].filter((e) => e === 'aFournir' || e === 'actionRequise').length
   const versParcours = creation ? ROUTES.profilPro() : `${ROUTES.profilPro('modifier')}?onglet=parcours`
   const projetPret = profilDossierComplet(profil)
