@@ -355,12 +355,13 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       <legend className={creation ? 'mb-2 text-sm font-bold text-foreground' : 'sr-only'}>
         {t('types')} <span className="text-destructive">*</span>
       </legend>
-      <div className="grid gap-2 sm:grid-cols-3">
+      {/* Sur une seule ligne, aussi sur téléphone (demande du 2026-12-30) : des cases serrées, « Contrat d’apprentissage » en entier sur deux lignes. */}
+      <div className="grid grid-cols-[auto_auto_minmax(0,1fr)] gap-1 sm:grid-cols-3 sm:gap-2">
         {CONTRATS.map((c) => (
           <CaseACocher
             key={c}
             label={tc(`emploi.contrats.${c}`)}
-            className="rounded-md border border-border px-3.5 py-3 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft"
+            className="min-w-0 items-center rounded-md border border-border px-1.5 py-2 max-sm:gap-1 max-sm:text-xs max-sm:leading-tight sm:px-3.5 sm:py-3 has-[[data-state=checked]]:border-success has-[[data-state=checked]]:bg-success-soft"
             checked={watch('contrats').includes(c)}
             onCheckedChange={(x) => basculer('contrats', c, x === true)}
           />
