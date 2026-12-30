@@ -606,11 +606,7 @@
       "recrutee": "Hired",
       "retiree": "Withdrawn"
     },
-    "typesProjet": {
-      "projet": "Practical project",
-      "associatif": "Volunteering",
-      "realisation": "Concrete achievement"
-    }
+    "typesProjet": {}
   },
   "siteWeb": {
     "titre": "You don’t have a website yet?",
@@ -1094,7 +1090,8 @@
     "competences": "Skills",
     "langues": "Languages",
     "aujourdhui": "Present",
-    "projets": "Practical experience and projects"
+    "projets": "Projects",
+    "experiencesPratiques": "Practical experience"
   },
   "apercuFichier": {
     "description": "The document opened in YIBOLO.",

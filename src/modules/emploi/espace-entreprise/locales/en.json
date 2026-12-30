@@ -534,7 +534,8 @@
       "postes": "Positions sought",
       "outils": "Tools mastered",
       "coordonneesMasquees": "This candidate shares their contact details after applying or with their consent.",
-      "projets": "Practical experience and projects"
+      "projets": "Projects",
+      "experiencesPratiques": "Practical experience"
     },
     "suggestion": "Profiles suggested by YIBOLO for “{{offre}}”: same sector and same offer type. Remove a filter to see more.",
     "suggestionCandidatures": "See the offer’s applications"

@@ -1390,10 +1390,10 @@ export type JustificatifPro = {
   pour?: string
 }
 
-/** Le genre d'une expérience pratique (onglet « Parcours et langues », image du client, 2026-12-30). */
-export type TypeProjet = 'projet' | 'associatif' | 'realisation'
-/** Une expérience pratique ou un projet : un projet, une activité associative, une réalisation concrète. */
-export type ProjetPro = { id: string; titre: string; type: TypeProjet; description?: string }
+/** Une expérience pratique (activité associative, bénévolat, réalisation concrète) ou un projet : deux rubriques à part (2026-12-30). */
+export type GenreProjet = 'experience' | 'projet'
+/** Une expérience pratique ou un projet (onglet « Parcours et langues ») : son titre et une description facultative. */
+export type ProjetPro = { id: string; genre: GenreProjet; titre: string; description?: string }
 
 /**
  * Ce que la personne montre aux entreprises (Mon profil › Confidentialité et

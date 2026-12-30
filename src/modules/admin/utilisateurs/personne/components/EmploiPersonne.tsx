@@ -10,7 +10,7 @@ import { Encadre } from '@/shared/blocs/Formulaire'
 import { Pastille, Rangee } from '@/shared/blocs/Rangees'
 import { Badge } from '@/shared/shadcn/badge'
 import { dateRelative, formaterDate } from '@/shared/utils/dates'
-import { CLE_STATUT_PROFIL_PRO, postesRecherches, TON_PROFIL_PRO } from '@/shared/utils/emploi'
+import { CLE_STATUT_PROFIL_PRO, postesRecherches, TON_PROFIL_PRO, projetsDe } from '@/shared/utils/emploi'
 import { tailleFichier } from '@/shared/utils/fichiers'
 import { useEtatCandidature } from '@/shared/hooks/useEtatCandidature'
 import { BoutonVoirFichier } from '@/shared/blocs/ApercuFichier'
@@ -97,7 +97,8 @@ export function ProfilProPersonne({ compteId, nom }: { compteId: string; nom: st
           <Ligne cle={t('villes')} valeur={profil.villes.join(', ')} />
           <Ligne cle={t('diplomes')} valeur={profil.diplomes.map((d) => `${d.intitule} (${d.etablissement}, ${d.annee})`).join(' · ')} />
           <Ligne cle={t('experiences')} valeur={profil.experiences.map((x) => `${x.poste} · ${x.entreprise}`).join(' · ')} />
-          <Ligne cle={t('projets')} valeur={(profil.projets ?? []).map((x) => `${x.titre} (${tc(`emploi.typesProjet.${x.type}`)})`).join(' · ')} />
+          <Ligne cle={t('experiencesPratiques')} valeur={projetsDe(profil, 'experience').map((x) => x.titre).join(' · ')} />
+          <Ligne cle={t('projets')} valeur={projetsDe(profil, 'projet').map((x) => x.titre).join(' · ')} />
           <Ligne cle={t('competences')} valeur={profil.competences.join(', ')} />
           <Ligne cle={t('outils')} valeur={(profil.outils ?? []).join(', ')} />
           <Ligne cle={t('langues')} valeur={profil.langues.map((l) => `${l.langue} (${tc(`emploi.niveauxLangue.${l.niveau}`)})`).join(', ')} />

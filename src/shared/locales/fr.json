@@ -606,11 +606,7 @@
       "recrutee": "Recrutée",
       "retiree": "Retirée"
     },
-    "typesProjet": {
-      "projet": "Projet pratique",
-      "associatif": "Activité associative",
-      "realisation": "Réalisation concrète"
-    }
+    "typesProjet": {}
   },
   "siteWeb": {
     "titre": "Vous n’avez pas encore de site web ?",
@@ -1094,7 +1090,8 @@
     "competences": "Compétences",
     "langues": "Langues",
     "aujourdhui": "Aujourd’hui",
-    "projets": "Expériences pratiques et projets"
+    "projets": "Projets",
+    "experiencesPratiques": "Expériences pratiques"
   },
   "apercuFichier": {
     "description": "Le document ouvert dans YIBOLO.",

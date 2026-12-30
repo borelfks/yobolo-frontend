@@ -5,7 +5,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { ArrowRight, Briefcase, Building2, CalendarClock, CalendarDays, Check, CircleCheck, Eye, FileCheck2, FileText, GraduationCap, Globe, Info, Layers, Lightbulb, ListChecks, Mail, MapPin, MessageSquareText, Plus, ShieldCheck, Sparkles, Target, UserRound, X, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Briefcase, Building2, CalendarClock, CalendarDays, HandHeart, Check, CircleCheck, Eye, FileCheck2, FileText, GraduationCap, Globe, Info, Layers, Lightbulb, ListChecks, Mail, MapPin, MessageSquareText, Plus, ShieldCheck, Sparkles, Target, UserRound, X, type LucideIcon } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
@@ -28,8 +28,8 @@ import { Lien } from '@/shared/ui/Lien'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
-import type { Compte, DiplomePro, ExperiencePro, JustificatifPro, NiveauLangue, ProfilPro, ProjetPro } from '@/shared/types'
-import { CONTRATS, DISPONIBILITES, MODES_TRAVAIL, NIVEAUX_LANGUE } from '@/shared/utils/emploi'
+import type { Compte, DiplomePro, ExperiencePro, GenreProjet, JustificatifPro, NiveauLangue, ProfilPro, ProjetPro } from '@/shared/types'
+import { CONTRATS, DISPONIBILITES, MODES_TRAVAIL, NIVEAUX_LANGUE, projetsDe } from '@/shared/utils/emploi'
 import { allerALErreur } from '@/shared/utils/erreurs'
 import { aChange } from '@/shared/utils/modifications'
 import { normaliserIdentifiant } from '@/shared/utils/motDePasse'
@@ -188,7 +188,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
   // Les fenêtres du parcours : ajouter (vide) ou modifier (l'élément) une formation, une expérience.
   const [formation, setFormation] = useState<{ diplome?: DiplomePro } | null>(null)
   const [experience, setExperience] = useState<{ experience?: ExperiencePro } | null>(null)
-  const [projet, setProjet] = useState<{ projet?: ProjetPro } | null>(null)
+  const [projet, setProjet] = useState<{ genre: GenreProjet; projet?: ProjetPro } | null>(null)
 
   /** Enregistre l'identité et le contact (le compte, comme l'étape 1 du dossier), puis le profil professionnel. */
   const sauver = async (v: Valeurs, telephoneVerifie = false) => {
@@ -469,11 +469,14 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
           </CarteParcours>
         ))}
       </SectionParcours>
-      <SectionParcours niveau={creation ? 3 : 2} icone={Lightbulb} titre={te('parcours.projets')} aide={te('parcours.projetsAide')} ajouter={te('parcours.ajouterProjet')} onAjouter={() => setProjet({})}>
-        {watch('projets').map((x) => (
-          <CarteParcours key={x.id} icone={Lightbulb} titre={x.titre} etiquette={tc(`emploi.typesProjet.${x.type}`)} sousTitre={x.description} infos={[]} onModifier={() => setProjet({ projet: x })} libelleModifier={tp('modifierElement', { nom: x.titre })} />
-        ))}
-      </SectionParcours>
+      {/* Les expériences pratiques et les projets : deux rubriques à part (demande du 2026-12-30). */}
+      {(['experience', 'projet'] as const).map((genre) => (
+        <SectionParcours key={genre} niveau={creation ? 3 : 2} icone={genre === 'projet' ? Lightbulb : HandHeart} titre={te(`parcours.${genre}.titre`)} aide={te(`parcours.${genre}.aide`)} ajouter={te(`parcours.${genre}.ajouter`)} onAjouter={() => setProjet({ genre })}>
+          {projetsDe({ projets: watch('projets') }, genre).map((x) => (
+            <CarteParcours key={x.id} icone={genre === 'projet' ? Lightbulb : HandHeart} titre={x.titre} sousTitre={x.description} infos={[]} onModifier={() => setProjet({ genre, projet: x })} libelleModifier={tp('modifierElement', { nom: x.titre })} />
+          ))}
+        </SectionParcours>
+      ))}
     </div>
   )
   const competences = (
@@ -676,9 +679,9 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                     </GroupeChamps>
                     {/* « Localisation et mobilité » (image du client ; nom demandé le 2026-12-30) : le lieu de résidence, puis la mobilité. */}
                     <GroupeChamps icone={MapPin} titre={t('localisationMobilite')}>
+                      {/* « Où acceptez-vous de travailler ? » en haut du groupe (demande du 2026-12-30). */}
+                      <h3 className="-mt-1 text-sm font-semibold text-foreground-soft">{t('mobiliteQuestion')}</h3>
                       {lieu}
-                      {/* Le titre de la mobilité, « Où acceptez-vous de travailler ? » (demande du 2026-12-30). */}
-                      <h3 className="border-t border-border pt-4 text-base font-bold text-foreground">{t('mobiliteQuestion')}</h3>
                       {mobilite}
                     </GroupeChamps>
                     <GroupeChamps icone={CalendarClock} titre={te('disponibiliteFormat')}>
@@ -794,6 +797,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       )}
       {projet && (
         <FenetreProjet
+          genre={projet.genre}
           projet={projet.projet}
           onFermer={() => setProjet(null)}
           onEnregistrer={(x) => setValue('projets', projet.projet ? watch('projets').map((y) => (y.id === x.id ? x : y)) : [...watch('projets'), x], { shouldDirty: true })}
