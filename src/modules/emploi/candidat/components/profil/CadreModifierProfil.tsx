@@ -13,6 +13,7 @@ import { Lien } from '@/shared/ui/Lien'
 import { cn } from '@/shared/utils/cn'
 import { lireImage, TAILLE_MAX_PHOTO } from '@/shared/utils/fichiers'
 import { ROUTES } from '@/shared/utils/routes'
+import { estGrisee } from '@/modules/compte/auth/monCompte'
 
 /** Les quatre onglets de « Modifier mon profil candidat » (images du client, 2026-12-29). */
 export type OngletProfil = 'infos' | 'projet' | 'parcours' | 'visibilite'
@@ -143,12 +144,20 @@ function CarteBureau() {
   return (
     <CarteAside icone={Video} titre={t('bureau.titre')}>
       <p className="text-sm text-foreground-soft">{t('bureau.texte')}</p>
-      <Button asChild size="md" className="self-start">
-        <Lien to={ROUTES.bureauPrive}>
+      {/* Grisé tant que « Mon bureau privé » n'est pas ouvert (2026-12-30). */}
+      {estGrisee('bureau') ? (
+        <Button size="md" className="self-start" disabled>
           <Video aria-hidden />
           {t('bureau.ouvrir')}
-        </Lien>
-      </Button>
+        </Button>
+      ) : (
+        <Button asChild size="md" className="self-start">
+          <Lien to={ROUTES.bureauPrive}>
+            <Video aria-hidden />
+            {t('bureau.ouvrir')}
+          </Lien>
+        </Button>
+      )}
     </CarteAside>
   )
 }

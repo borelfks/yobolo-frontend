@@ -5,6 +5,7 @@ import { useNotificationsCompte } from '@/data/hooks'
 import { useSession } from '@/modules/compte/auth/hooks/useSession'
 import { CadreCompte } from '@/shared/blocs/CadreCompte'
 import { ROUTES } from '@/shared/utils/routes'
+import { PAGES_GRISEES } from '@/modules/compte/auth/monCompte'
 
 /** Les pages du menu « Mon compte » d'une personne, dans l'ordre du canevas. */
 export type PageMonCompte = 'tableau' | 'profil' | 'profilPro' | 'publications' | 'consultations' | 'formations' | 'competences' | 'candidatures' | 'bureau' | 'favoris' | 'parametres'
@@ -45,7 +46,7 @@ export function CadreMonCompte({ page, children }: { page: PageMonCompte; childr
     <CadreCompte
       compte={{ nom: account.name, photo: account.avatar || undefined, civilite: account.civilite, role: account.ville ? `${role} · ${account.ville}` : role }}
       titreMenu={t('menu')}
-      liens={(consultant ? liens.filter((l) => l.cle === 'publications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'parametres' ? nonLues : undefined }))}
+      liens={(consultant ? liens.filter((l) => l.cle === 'publications') : liens.filter((l) => l.cle !== 'publications')).map((l) => ({ ...l, libelle: t(l.cle), actif: l.cle === page, badge: l.cle === 'parametres' ? nonLues : undefined, desactive: PAGES_GRISEES.includes(l.cle) }))}
     >
       {children}
     </CadreCompte>

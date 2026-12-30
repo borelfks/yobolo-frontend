@@ -21,6 +21,7 @@ import { correspondance, estApprentissage, ICONE_CONTRAT } from '@/shared/utils/
 import type { EtatCandidature } from '@/shared/utils/entretiens'
 import { num } from '@/shared/utils/format'
 import { ROUTES } from '@/shared/utils/routes'
+import { estGrisee } from '@/modules/compte/auth/monCompte'
 
 /*
  * Les blocs de « Mes candidatures » (image du client, 2026-12-30) : l'en-tête,
@@ -304,9 +305,16 @@ export function ColonneCandidatures({ profil, derniere }: { profil?: ProfilPro; 
       </CartePro>
       <CartePro titre={<TitreIcone icone={Video}>{t('bureau.titre')}</TitreIcone>}>
         <p className="text-meta text-foreground-soft">{t('bureau.texte')}</p>
-        <Button asChild size="sm" className="self-start">
-          <Lien to={ROUTES.bureauPrive}>{t('bureau.bouton')}</Lien>
-        </Button>
+        {/* Grisé tant que « Mon bureau privé » n'est pas ouvert (2026-12-30). */}
+        {estGrisee('bureau') ? (
+          <Button size="sm" className="self-start" disabled>
+            {t('bureau.bouton')}
+          </Button>
+        ) : (
+          <Button asChild size="sm" className="self-start">
+            <Lien to={ROUTES.bureauPrive}>{t('bureau.bouton')}</Lien>
+          </Button>
+        )}
       </CartePro>
     </aside>
   )

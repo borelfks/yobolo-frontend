@@ -18,6 +18,8 @@ export type LienLateral = {
   compteur?: number
   /** Allumée aussi hors de son adresse : une page qui en fait partie (le dossier du candidat dans « Mon profil »). */
   actif?: boolean
+  /** Grisée et non cliquable (une rubrique pas encore ouverte, ex. « Mes formations » de « Mon compte », 2026-12-30). */
+  desactive?: boolean
 }
 
 /** Ce qu'un menu reçoit : `onNavigate` ferme le tiroir (téléphone), `enTete` y pose le bouton « Fermer ». */
@@ -33,6 +35,12 @@ export function NavLaterale({ liens, ariaLabel, onNavigate, pied }: { liens: Lie
     <nav aria-label={ariaLabel} className="flex flex-col py-2">
       {liens.map((l) => (
         <div key={l.cle}>
+          {l.desactive ? (
+            <span aria-disabled="true" className="flex min-h-[42px] w-full cursor-not-allowed items-center gap-2.5 border-l-[3px] border-transparent px-4 py-2 text-sm font-semibold text-muted-foreground opacity-60">
+              <l.icone className="size-[18px] shrink-0" aria-hidden />
+              <span className="flex-1">{l.libelle}</span>
+            </span>
+          ) : (
           <LienActif
             to={l.vers}
             end={l.end}
@@ -49,6 +57,7 @@ export function NavLaterale({ liens, ariaLabel, onNavigate, pied }: { liens: Lie
             <span className="flex-1">{l.libelle}</span>
             {l.compteur ? <span className="grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1.5 text-legende font-extrabold text-white">{l.compteur}</span> : null}
           </LienActif>
+          )}
         </div>
       ))}
       {pied}

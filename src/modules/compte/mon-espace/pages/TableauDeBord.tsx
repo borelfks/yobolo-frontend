@@ -47,6 +47,7 @@ import { etatSession, participeA } from "@/shared/utils/formations";
 import { mesConsultationsDe } from "@/shared/utils/rendezVous";
 import { occupe } from "@/shared/utils/reservations";
 import { ROUTES } from "@/shared/utils/routes";
+import { estGrisee } from "@/modules/compte/auth/monCompte";
 
 /**
  * Le tableau de bord d'une personne (première page de « Mon compte »), comme
@@ -360,9 +361,14 @@ function Tableau({ compte }: { compte: Compte }) {
       <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3 max-sm:px-3">
         {tuiles.map((x) => (
           <li key={x.cle} className="min-w-0">
-            <Lien to={x.to} className="block h-full rounded-lg no-underline outline-none hover:[&>span]:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
+            {/* « Mes formations » grisé (2026-12-30) : ses tuiles ne mènent nulle part. */}
+            {x.to === ROUTES.mesFormations && estGrisee("formations") ? (
               <TuileChiffre nom={x.nom} valeur={x.valeur} detail={x.detail} icone={x.icone} ton={x.ton} className="h-full" />
-            </Lien>
+            ) : (
+              <Lien to={x.to} className="block h-full rounded-lg no-underline outline-none hover:[&>span]:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
+                <TuileChiffre nom={x.nom} valeur={x.valeur} detail={x.detail} icone={x.icone} ton={x.ton} className="h-full" />
+              </Lien>
+            )}
           </li>
         ))}
       </ul>

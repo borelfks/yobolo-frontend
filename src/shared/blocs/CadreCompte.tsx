@@ -6,7 +6,7 @@ import { cn } from '@/shared/utils/cn'
 import { ImageParDefaut } from './ImageParDefaut'
 import { CadreLateral, NavLaterale, type LienLateral } from './MenuLateral'
 
-export type LienCompte = { cle: string; vers: string; libelle: string; icone: LienLateral['icone']; actif: boolean; /** Allumé seulement sur son adresse exacte. */ end?: boolean; /** Pastille rouge (notifications non lues). */ badge?: number }
+export type LienCompte = { cle: string; vers: string; libelle: string; icone: LienLateral['icone']; actif: boolean; /** Allumé seulement sur son adresse exacte. */ end?: boolean; /** Pastille rouge (notifications non lues). */ badge?: number; /** Grisé et non cliquable. */ desactive?: boolean }
 
 /**
  * Le cadre des pages « Mon compte » d'une personne : le même que les espaces
@@ -54,7 +54,7 @@ export function CadreCompte({
           <NavLaterale
             ariaLabel={titreMenu}
             onNavigate={onNavigate}
-            liens={liens.map((l) => ({ cle: l.cle, vers: l.vers, libelle: l.libelle, icone: l.icone, end: l.end, compteur: l.badge, actif: l.actif }))}
+            liens={liens.map((l) => ({ cle: l.cle, vers: l.vers, libelle: l.libelle, icone: l.icone, end: l.end, compteur: l.badge, actif: l.actif, desactive: l.desactive }))}
           />
         </>
       )}
