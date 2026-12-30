@@ -743,8 +743,7 @@
         "domaine": "Choisissez votre domaine.",
         "contrats": "Cochez au moins un type d’opportunité.",
         "disponibilite": "Choisissez votre disponibilité.",
-        "emailRequis": "Indiquez votre adresse e-mail.",
-        "apropos": "Présentez-vous en quelques phrases (20 caractères au moins)."
+        "emailRequis": "Indiquez votre adresse e-mail."
       },
       "photoAlt": "Photo du profil professionnel de {{nom}}",
       "metierAide": "Un ou plusieurs : tapez un métier puis Entrée.",

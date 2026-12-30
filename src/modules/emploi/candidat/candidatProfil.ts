@@ -57,7 +57,7 @@ export const estObligatoire = (c: CategorieJustificatif) => OBLIGATOIRES.include
 export const piecesDe = (p: ProfilPro | undefined, c: CategorieJustificatif) => (p?.justificatifs ?? []).filter((j) => j.categorie === c)
 
 /** Étape 1 remplie (et « Modifier mon profil ») : le projet professionnel (dont les types d’opportunités et la présentation) et la localisation (le nom vient du compte). */
-export const profilDossierComplet = (p?: ProfilPro) => !!p && !!p.metiers[0]?.trim() && !!p.filieres?.length && p.domaines.length > 0 && p.contrats.length > 0 && p.apropos.trim().length >= 20 && !!p.pays && !!p.ville
+export const profilDossierComplet = (p?: ProfilPro) => !!p && !!p.metiers[0]?.trim() && !!p.filieres?.length && p.domaines.length > 0 && p.contrats.length > 0 && !!p.pays && !!p.ville
 
 /** Étape 2 remplie : les pièces obligatoires jointes (pièce d'identité, diplôme). */
 export const piecesObligatoiresJointes = (p?: ProfilPro) => OBLIGATOIRES.every((c) => piecesDe(p, c).length > 0)

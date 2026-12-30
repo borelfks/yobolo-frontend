@@ -46,7 +46,7 @@ const ONGLETS: { cle: OngletProfil; icone: LucideIcon }[] = [
 ]
 /** Les champs de chaque onglet (une erreur ouvre l'onglet qui la porte). */
 const CHAMPS_INFOS = ['prenom', 'nom', 'telephone', 'email']
-const CHAMPS_PROJET = ['pays', 'region', 'ville', 'metiers', 'filiere', 'domaine', 'contrats', 'disponibilite', 'apropos']
+const CHAMPS_PROJET = ['pays', 'region', 'ville', 'metiers', 'filiere', 'domaine', 'contrats', 'disponibilite']
 /** Les pièces vérifiées montrées dans « Informations personnelles ». */
 const PIECES_VERIFIEES = ['identite', 'diplome'] as const
 
@@ -155,7 +155,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         contrats: z.array(z.string()).min(1, t('erreurs.contrats')),
         disponibilite: z.string().min(1, t('erreurs.disponibilite')),
         competences: z.array(z.string()),
-        apropos: z.string().trim().min(20, t('erreurs.apropos')),
+        // Facultatif (demande du 2026-12-30).
+        apropos: z.string(),
         cemac: z.boolean(),
         villes: z.array(z.string()),
         langues: z.array(z.string()),
@@ -379,8 +380,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
   )
   const presentation = (
     // « Précisions » dans l'onglet « Projet professionnel » (demande du 2026-12-30) ; « Présentation » à la création.
-    <Champ id="mp-apropos" label={creation ? t('apropos') : te('precisions')} requis aide={t('aproposAide')} erreur={e.apropos?.message}>
-      <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={creation ? t('aproposPlaceholder') : te('precisionsPlaceholder')} aria-invalid={!!e.apropos || undefined} {...register('apropos')} />
+    <Champ id="mp-apropos" label={creation ? t('apropos') : te('precisions')} facultatif aide={t('aproposAide')}>
+      <Textarea id="mp-apropos" rows={3} maxLength={600} placeholder={creation ? t('aproposPlaceholder') : te('precisionsPlaceholder')} {...register('apropos')} />
     </Champ>
   )
   const parcours = (
@@ -480,7 +481,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
               {mobilite}
             </div>
           </RubriqueProfil>
-          <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.disponibilite || e.apropos)}>
+          <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.disponibilite)}>
             {metiers}
             {types}
             <div className="grid gap-3.5 sm:grid-cols-2">

@@ -743,8 +743,7 @@
         "domaine": "Choose your sector.",
         "contrats": "Tick at least one opportunity type.",
         "disponibilite": "Choose your availability.",
-        "emailRequis": "Enter your email address.",
-        "apropos": "Introduce yourself in a few sentences (at least 20 characters)."
+        "emailRequis": "Enter your email address."
       },
       "photoAlt": "Professional profile photo of {{nom}}",
       "metierAide": "One or more: type a job then press Enter.",
