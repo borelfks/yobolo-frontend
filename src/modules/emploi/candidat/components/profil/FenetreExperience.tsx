@@ -9,7 +9,7 @@ import { useVillesDuDecoupage } from '@/data/hooks'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { CaseACocher, Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { ChampJustificatif } from '@/modules/emploi/candidat/components/profil/ParcoursProfil'
-import { joindreFichier } from '@/shared/utils/fichiers'
+import { joindrePieces } from '@/modules/emploi/candidat/candidatProfil'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { Textarea } from '@/shared/shadcn/textarea'
@@ -22,7 +22,7 @@ import { CONTRATS } from '@/shared/utils/emploi'
  * description. « Modifier » ouvre la même fenêtre, remplie, avec « Retirer ».
  * La page ne la monte que pendant qu'elle est ouverte.
  */
-export function FenetreExperience({ experience, pieceJointe, ouverte, onFermer, onEnregistrer, onRetirer }: { experience?: ExperiencePro; /** Celle déjà jointe à cette expérience. */ pieceJointe?: JustificatifPro; ouverte: boolean; onFermer: () => void; onEnregistrer: (x: ExperiencePro, piece?: JustificatifPro) => Promise<void>; /** Absent : pas de « Retirer » (« Supprimer » est dans le menu de la carte). */ onRetirer?: (id: string) => Promise<void> }) {
+export function FenetreExperience({ experience, piecesJointes = [], ouverte, onFermer, onEnregistrer, onRetirer }: { experience?: ExperiencePro; /** Celles déjà jointes à cette expérience. */ piecesJointes?: JustificatifPro[]; ouverte: boolean; onFermer: () => void; onEnregistrer: (x: ExperiencePro, nouvelles: JustificatifPro[]) => Promise<void>; /** Absent : pas de « Retirer » (« Supprimer » est dans le menu de la carte). */ onRetirer?: (id: string) => Promise<void> }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.experience' })
   const { t: tc } = useTranslation()
   // Une ville choisie seule : celles du découpage géographique, rangées par région, avec une recherche.
@@ -61,13 +61,12 @@ export function FenetreExperience({ experience, pieceJointe, ouverte, onFermer, 
   const e = formState.errors
   const enCours = watch('enCours')
   // Une pièce jointe facultative (demande du 2026-12-30), enregistrée avec l'expérience.
-  const [fichier, setFichier] = useState<File>()
+  const [fichiers, setFichiers] = useState<File[]>([])
 
   const enregistrer = async (v: Valeurs) => {
     try {
       const id = experience?.id ?? newId('exp')
-      const joint = fichier ? await joindreFichier(fichier) : undefined
-      const piece: JustificatifPro | undefined = joint && fichier ? { id: newId('just'), categorie: 'experience', fichierId: joint.id, nom: fichier.name, taille: fichier.size, pour: id } : undefined
+      const nouvelles = await joindrePieces(fichiers, 'experience', id)
       await onEnregistrer({
         id,
         poste: v.poste.trim(),
@@ -77,7 +76,7 @@ export function FenetreExperience({ experience, pieceJointe, ouverte, onFermer, 
         debut: v.debut,
         fin: v.enCours ? undefined : v.fin,
         description: v.description.trim() || undefined,
-      }, piece)
+      }, nouvelles)
       toast.success(experience ? t('modifiee') : t('ajoutee'))
       onFermer()
     } catch (err) {
@@ -149,7 +148,7 @@ export function FenetreExperience({ experience, pieceJointe, ouverte, onFermer, 
       <Champ id="exp-description" label={t('description')} facultatif>
         <Textarea id="exp-description" rows={3} maxLength={600} placeholder={t('descriptionExemple')} {...register('description')} />
       </Champ>
-      <ChampJustificatif titre={t('pieceJointe')} existant={pieceJointe} fichier={fichier} onFichier={setFichier} />
+      <ChampJustificatif titre={t('pieceJointe')} existants={piecesJointes} fichiers={fichiers} onFichiers={setFichiers} />
     </Fenetre>
   )
 }

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { CircleCheck, Clock, FileText, MoreVertical, Paperclip, Pencil, Plus, Trash2, Upload, type LucideIcon } from 'lucide-react'
-import { ACCEPTE, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
+import { ACCEPTE, PIECES_PAR_ELEMENT, TYPES_ACCEPTES } from '@/modules/emploi/candidat/candidatProfil'
 import { EntreeFichier } from '@/shared/blocs/EntreeFichier'
 import { LignePiece } from '@/modules/emploi/candidat/components/profil/LignePiece'
 import { cn } from '@/shared/utils/cn'
@@ -14,32 +14,44 @@ import type { JustificatifPro } from '@/shared/types'
 import { TAILLE_MAX_DOCUMENT } from '@/shared/utils/fichiers'
 
 /**
- * Le justificatif d'une formation, joint en l'ajoutant (2026-12-30 : « trouve un
- * meilleur moyen ») : sans fichier, une zone en pointillés où l'on glisse le
- * document ou qu'on clique ; choisi, la rangée des pièces de l'application
- * (`LignePiece` : Voir, Remplacer, Supprimer) ; déjà envoyé ou vérifié par
- * YIBOLO, la même rangée, verrouillée. Le fichier est remis à la fenêtre,
- * enregistré avec elle.
+ * Les documents d'une formation, d'une expérience ou d'un projet, joints en
+ * l'ajoutant (plusieurs, 5 au plus, 2026-12-30) : ceux déjà envoyés ou
+ * vérifiés, verrouillés ; ceux choisis, dans la rangée des pièces de
+ * l'application (`LignePiece` : Voir, Remplacer, Supprimer) ; puis une zone en
+ * pointillés où l'on glisse ou choisit un ou plusieurs documents. Les fichiers
+ * sont remis à la fenêtre, enregistrés avec elle.
  */
-export function ChampJustificatif({ titre, existant, fichier, onFichier, requis = false, erreur }: { titre: string; existant?: JustificatifPro; fichier?: File; onFichier: (f?: File) => void; /** Obligatoire (une formation, 2026-12-30) : l'astérisque rouge. */ requis?: boolean; /** Le message sous la zone quand il manque. */ erreur?: string }) {
+export function ChampJustificatif({ titre, existants, fichiers, onFichiers, requis = false, erreur }: { titre: string; existants: JustificatifPro[]; fichiers: File[]; onFichiers: (f: File[]) => void; /** Au moins un (une formation, 2026-12-30) : l'astérisque rouge. */ requis?: boolean; /** Le message sous la zone quand il manque. */ erreur?: string }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.parcoursCartes' })
   const [survol, setSurvol] = useState(false)
-  const choisir = (f?: File) => {
-    if (!f) return
+  const place = PIECES_PAR_ELEMENT - existants.length - fichiers.length
+  const valide = (f: File) => {
     if (!TYPES_ACCEPTES.includes(f.type)) return void toast.error(t('erreurs.type'))
     if (f.size > TAILLE_MAX_DOCUMENT) return void toast.error(t('erreurs.taille'))
-    onFichier(f)
+    return true
+  }
+  const ajouter = (liste?: FileList | null) => {
+    const choisis = [...(liste ?? [])].filter((f) => valide(f))
+    if (choisis.length > place) toast.error(t('erreurs.nombre', { max: PIECES_PAR_ELEMENT }))
+    if (choisis.length) onFichiers([...fichiers, ...choisis.slice(0, Math.max(0, place))])
   }
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-sm font-bold text-foreground">
         {titre} {requis ? <span className="text-destructive">*</span> : <span className="font-normal text-muted-foreground">{t('facultatif')}</span>}
       </span>
-      {fichier ? (
-        <LignePiece piece={{ id: 'nouveau', categorie: 'diplome', nom: fichier.name, taille: fichier.size, fichier }} onRemplacer={choisir} onSupprimer={() => onFichier(undefined)} />
-      ) : existant ? (
-        <LignePiece piece={{ ...existant }} verrou={existant.verifie ? 'verifie' : 'envoye'} onRemplacer={() => {}} onSupprimer={() => {}} />
-      ) : (
+      {existants.map((j) => (
+        <LignePiece key={j.id} piece={{ ...j }} verrou={j.verifie ? 'verifie' : 'envoye'} onRemplacer={() => {}} onSupprimer={() => {}} />
+      ))}
+      {fichiers.map((f, k) => (
+        <LignePiece
+          key={`${f.name}-${k}`}
+          piece={{ id: `nouveau-${k}`, categorie: 'diplome', nom: f.name, taille: f.size, fichier: f }}
+          onRemplacer={(n) => n && valide(n) && onFichiers(fichiers.map((x, i) => (i === k ? n : x)))}
+          onSupprimer={() => onFichiers(fichiers.filter((_, i) => i !== k))}
+        />
+      ))}
+      {place > 0 && (
         <label
           onDragOver={(ev) => {
             ev.preventDefault()
@@ -49,10 +61,11 @@ export function ChampJustificatif({ titre, existant, fichier, onFichier, requis 
           onDrop={(ev) => {
             ev.preventDefault()
             setSurvol(false)
-            choisir(ev.dataTransfer.files?.[0])
+            ajouter(ev.dataTransfer.files)
           }}
           className={cn(
-            'flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-5 text-center transition-colors focus-within:outline-2 focus-within:outline-ring motion-reduce:transition-none',
+            'flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border-2 border-dashed text-center transition-colors focus-within:outline-2 focus-within:outline-ring motion-reduce:transition-none',
+            existants.length + fichiers.length ? 'px-4 py-3' : 'px-4 py-5',
             survol ? 'border-primary bg-primary-wash' : erreur ? 'border-destructive bg-card' : 'border-input bg-card hover:border-primary hover:bg-primary-wash',
           )}
         >
@@ -60,16 +73,17 @@ export function ChampJustificatif({ titre, existant, fichier, onFichier, requis 
             <Upload className="size-5" aria-hidden />
           </span>
           <span className="text-sm text-foreground">
-            {t('glisser')} <span className="font-bold text-primary underline">{t('choisir')}</span>
+            {existants.length + fichiers.length ? t('glisserAutre') : t('glisser')} <span className="font-bold text-primary underline">{t('choisir')}</span>
           </span>
-          <span className="text-meta text-muted-foreground">{t('formats')}</span>
+          <span className="text-meta text-muted-foreground">{t('formats', { max: PIECES_PAR_ELEMENT })}</span>
           <EntreeFichier
             accept={ACCEPTE}
+            multiple
             className="sr-only"
             aria-label={titre}
             aria-invalid={erreur ? true : undefined}
             onChange={(ev) => {
-              choisir(ev.target.files?.[0])
+              ajouter(ev.target.files)
               ev.target.value = ''
             }}
           />
@@ -80,17 +94,18 @@ export function ChampJustificatif({ titre, existant, fichier, onFichier, requis 
   )
 }
 
-/** L'état du justificatif sur une carte : « Diplôme (justificatif) : Vérifié », « En vérification » ou « À joindre ». */
-export function EtatJustificatif({ libelle, j }: { libelle: string; j?: JustificatifPro }) {
+/** L'état des justificatifs sur une carte : « Diplôme (justificatif) : Vérifié », « En vérification » ou « À joindre », et leur nombre s'il y en a plusieurs. */
+export function EtatJustificatif({ libelle, pieces }: { libelle: string; pieces: JustificatifPro[] }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.parcoursCartes' })
+  const verifies = pieces.length > 0 && pieces.every((j) => j.verifie)
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
       <FileText className="size-4 shrink-0" aria-hidden />
-      {libelle}
-      {j ? (
-        <Badge variant={j.verifie ? 'green' : 'amber'} className="gap-1">
-          {j.verifie ? <CircleCheck className="size-3.5" aria-hidden /> : <Clock className="size-3.5" aria-hidden />}
-          {j.verifie ? t('verifie') : t('enVerification')}
+      {pieces.length > 1 ? t('nombreDocuments', { libelle, count: pieces.length }) : libelle}
+      {pieces.length ? (
+        <Badge variant={verifies ? 'green' : 'amber'} className="gap-1">
+          {verifies ? <CircleCheck className="size-3.5" aria-hidden /> : <Clock className="size-3.5" aria-hidden />}
+          {verifies ? t('verifie') : t('enVerification')}
         </Badge>
       ) : (
         <Badge variant="gray">{t('aJoindre')}</Badge>
@@ -99,14 +114,14 @@ export function EtatJustificatif({ libelle, j }: { libelle: string; j?: Justific
   )
 }
 
-/** La pièce jointe d'une expérience ou d'un projet, sur sa carte : « Pièce jointe : rapport.pdf » (rien sans pièce). */
-export function MentionPiece({ piece }: { piece?: JustificatifPro }) {
+/** Les pièces jointes d'une expérience ou d'un projet, sur sa carte : « Pièce jointe : rapport.pdf », « Pièces jointes (2) : … » (rien sans pièce). */
+export function MentionPiece({ pieces }: { pieces: JustificatifPro[] }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.parcoursCartes' })
-  if (!piece) return null
+  if (!pieces.length) return null
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5 text-meta text-muted-foreground">
       <Paperclip className="size-4 shrink-0" aria-hidden />
-      <span className="min-w-0 [overflow-wrap:anywhere]">{t('pieceJointe', { nom: piece.nom })}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">{t('piecesJointes', { count: pieces.length, noms: pieces.map((j) => j.nom).join(', ') })}</span>
     </span>
   )
 }

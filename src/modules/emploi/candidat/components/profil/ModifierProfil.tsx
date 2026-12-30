@@ -9,7 +9,7 @@ import { ArrowRight, Briefcase, Building2, CalendarClock, CalendarDays, Check, C
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
-import { avecJustificatif, enregistrerProfil, justificatifDe, pieceJointeDe, sansJustificatifDe } from '@/modules/emploi/candidat/candidatProfil'
+import { enregistrerProfil, piecesDuParcours, sansJustificatifDe } from '@/modules/emploi/candidat/candidatProfil'
 import { RubriqueProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { CarteParcours, EtatJustificatif, MentionPiece, SectionParcours } from '@/modules/emploi/candidat/components/profil/ParcoursProfil'
 import { FenetreProjet } from '@/modules/emploi/candidat/components/profil/FenetreProjet'
@@ -427,7 +427,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                 <CalendarDays className="size-4 shrink-0" aria-hidden />
                 {d.annee}
               </span>,
-              <EtatJustificatif key="justificatif" libelle={d.type === 'certification' ? te('parcours.certificat') : te('parcours.diplome')} j={justificatifDe(justifs, d.id, d.type === 'certification' ? 'certificat' : 'diplome')} />,
+              <EtatJustificatif key="justificatif" libelle={d.type === 'certification' ? te('parcours.certificat') : te('parcours.diplome')} pieces={piecesDuParcours(justifs, d.id, d.type === 'certification' ? 'certificat' : 'diplome')} />,
             ]}
             onModifier={() => setFormation({ diplome: d })}
             onSupprimer={() => {
@@ -470,7 +470,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                 <span className="rounded-md border border-border px-2.5 py-1.5 text-meta whitespace-pre-line text-foreground-soft">{x.description}</span>
               </span>
             )}
-            <MentionPiece piece={pieceJointeDe(justifs, x.id)} />
+            <MentionPiece pieces={piecesDuParcours(justifs, x.id)} />
           </CarteParcours>
         ))}
       </SectionParcours>
@@ -488,7 +488,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
             setValue('projets', watch('projets').filter((y) => y.id !== x.id), { shouldDirty: true })
             setValue('justificatifs', sansJustificatifDe(watch('justificatifs'), x.id), { shouldDirty: true })
           }}>
-            <MentionPiece piece={pieceJointeDe(justifs, x.id)} />
+            <MentionPiece pieces={piecesDuParcours(justifs, x.id)} />
           </CarteParcours>
         ))}
       </SectionParcours>
@@ -795,11 +795,11 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         <FenetreFormation
           ouverte
           diplome={formation.diplome}
-          justificatif={formation.diplome ? justificatifDe(justifs, formation.diplome.id, formation.diplome.type === 'certification' ? 'certificat' : 'diplome') : undefined}
+          justificatifs={formation.diplome ? piecesDuParcours(justifs, formation.diplome.id, formation.diplome.type === 'certification' ? 'certificat' : 'diplome') : []}
           onFermer={() => setFormation(null)}
-          onEnregistrer={async (d, j) => {
+          onEnregistrer={async (d, nouveaux) => {
             setValue('diplomes', formation.diplome ? watch('diplomes').map((x) => (x.id === d.id ? d : x)) : [...watch('diplomes'), d], { shouldDirty: true })
-            if (j) setValue('justificatifs', avecJustificatif(watch('justificatifs'), j), { shouldDirty: true })
+            if (nouveaux.length) setValue('justificatifs', [...watch('justificatifs'), ...nouveaux], { shouldDirty: true })
           }}
         />
       )}
@@ -807,22 +807,22 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
         <FenetreExperience
           ouverte
           experience={experience.experience}
-          pieceJointe={experience.experience ? pieceJointeDe(justifs, experience.experience.id) : undefined}
+          piecesJointes={experience.experience ? piecesDuParcours(justifs, experience.experience.id) : []}
           onFermer={() => setExperience(null)}
-          onEnregistrer={async (x, piece) => {
+          onEnregistrer={async (x, nouvelles) => {
             setValue('experiences', experience.experience ? watch('experiences').map((y) => (y.id === x.id ? x : y)) : [x, ...watch('experiences')], { shouldDirty: true })
-            if (piece) setValue('justificatifs', avecJustificatif(watch('justificatifs'), piece), { shouldDirty: true })
+            if (nouvelles.length) setValue('justificatifs', [...watch('justificatifs'), ...nouvelles], { shouldDirty: true })
           }}
         />
       )}
       {projet && (
         <FenetreProjet
           projet={projet.projet}
-          pieceJointe={projet.projet ? pieceJointeDe(justifs, projet.projet.id) : undefined}
+          piecesJointes={projet.projet ? piecesDuParcours(justifs, projet.projet.id) : []}
           onFermer={() => setProjet(null)}
-          onEnregistrer={(x, piece) => {
+          onEnregistrer={(x, nouvelles) => {
             setValue('projets', projet.projet ? watch('projets').map((y) => (y.id === x.id ? x : y)) : [...watch('projets'), x], { shouldDirty: true })
-            if (piece) setValue('justificatifs', avecJustificatif(watch('justificatifs'), piece), { shouldDirty: true })
+            if (nouvelles.length) setValue('justificatifs', [...watch('justificatifs'), ...nouvelles], { shouldDirty: true })
           }}
         />
       )}

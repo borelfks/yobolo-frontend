@@ -830,7 +830,7 @@
         "finAvant": "The end must come after the start."
       },
       "villeRecherche": "Search for a city",
-      "pieceJointe": "Attachment"
+      "pieceJointe": "Attachments"
     },
     "ajouterFormation": "Add a qualification",
     "ajouterExperience": "Add an experience",
@@ -1129,10 +1129,11 @@
       "verifie": "Verified",
       "enVerification": "Being checked",
       "aJoindre": "To attach",
-      "formats": "PDF, JPG or PNG · 3 MB max.",
+      "formats": "PDF, JPG or PNG · 3 MB max. per document · up to {{max}} documents",
       "erreurs": {
         "type": "The document must be a PDF, JPG or PNG.",
-        "taille": "The document must not exceed 3 MB."
+        "taille": "The document must not exceed 3 MB.",
+        "nombre": "Up to {{max}} documents."
       },
       "actions": "Actions for {{nom}}",
       "modifier": "Edit",
@@ -1143,7 +1144,11 @@
       "facultatif": "(optional)",
       "glisser": "Drag the document here or",
       "choisir": "choose a file",
-      "pieceJointe": "Attachment: {{nom}}"
+      "glisserAutre": "Drag another document here or",
+      "nombreDocuments_one": "{{libelle}} · {{count}} document",
+      "nombreDocuments_other": "{{libelle}} · {{count}} documents",
+      "piecesJointes_one": "Attachment: {{noms}}",
+      "piecesJointes_other": "Attachments ({{count}}): {{noms}}"
     },
     "projet": {
       "titre": "Title",
@@ -1161,7 +1166,7 @@
       "modifie": "Project updated",
       "retire": "Project removed",
       "erreur": "Enter the project title.",
-      "pieceJointe": "Attachment"
+      "pieceJointe": "Attachments"
     }
   },
   "apprentissage": {

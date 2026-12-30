@@ -830,7 +830,7 @@
         "finAvant": "La fin doit venir après le début."
       },
       "villeRecherche": "Rechercher une ville",
-      "pieceJointe": "Pièce jointe"
+      "pieceJointe": "Pièces jointes"
     },
     "ajouterFormation": "Ajouter une formation",
     "ajouterExperience": "Ajouter une expérience",
@@ -1129,10 +1129,11 @@
       "verifie": "Vérifié",
       "enVerification": "En vérification",
       "aJoindre": "À joindre",
-      "formats": "PDF, JPG ou PNG · 3 Mo max.",
+      "formats": "PDF, JPG ou PNG · 3 Mo max. par document · {{max}} documents au plus",
       "erreurs": {
         "type": "Le justificatif doit être un PDF, un JPG ou un PNG.",
-        "taille": "Le justificatif ne doit pas dépasser 3 Mo."
+        "taille": "Le justificatif ne doit pas dépasser 3 Mo.",
+        "nombre": "{{max}} documents au plus."
       },
       "actions": "Actions pour {{nom}}",
       "modifier": "Modifier",
@@ -1143,7 +1144,11 @@
       "facultatif": "(facultatif)",
       "glisser": "Glissez le document ici ou",
       "choisir": "choisissez un fichier",
-      "pieceJointe": "Pièce jointe : {{nom}}"
+      "glisserAutre": "Glissez un autre document ici ou",
+      "nombreDocuments_one": "{{libelle}} · {{count}} document",
+      "nombreDocuments_other": "{{libelle}} · {{count}} documents",
+      "piecesJointes_one": "Pièce jointe : {{noms}}",
+      "piecesJointes_other": "Pièces jointes ({{count}}) : {{noms}}"
     },
     "projet": {
       "titre": "Titre",
@@ -1161,7 +1166,7 @@
       "modifie": "Projet modifié",
       "retire": "Projet retiré",
       "erreur": "Indiquez le titre du projet.",
-      "pieceJointe": "Pièce jointe"
+      "pieceJointe": "Pièces jointes"
     }
   },
   "apprentissage": {

@@ -9,7 +9,7 @@ import { newId } from '@/data'
 import { Fenetre } from '@/shared/blocs/Fenetre'
 import { Champ, ListeDeroulante } from '@/shared/blocs/Formulaire'
 import { ChampJustificatif } from '@/modules/emploi/candidat/components/profil/ParcoursProfil'
-import { joindreFichier } from '@/shared/utils/fichiers'
+import { joindrePieces } from '@/modules/emploi/candidat/candidatProfil'
 import { Button } from '@/shared/shadcn/button'
 import { Input } from '@/shared/shadcn/input'
 import { ToggleGroup, ToggleGroupItem } from '@/shared/shadcn/toggle-group'
@@ -27,7 +27,7 @@ const annees = () => Array.from({ length: getYear(new Date()) - 1969 }, (_, i) =
  * (image du client, 2026-12-30) ; vu seulement par YIBOLO. « Modifier » ouvre
  * la même fenêtre, remplie, avec « Retirer ».
  */
-export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onEnregistrer, onRetirer }: { diplome?: DiplomePro; /** Celui déjà joint à cette formation. */ justificatif?: JustificatifPro; ouverte: boolean; onFermer: () => void; onEnregistrer: (d: DiplomePro, justificatif?: JustificatifPro) => Promise<void>; /** Absent : pas de « Retirer » (« Supprimer » est dans le menu de la carte). */ onRetirer?: (id: string) => Promise<void> }) {
+export function FenetreFormation({ diplome, justificatifs = [], ouverte, onFermer, onEnregistrer, onRetirer }: { diplome?: DiplomePro; /** Ceux déjà joints à cette formation. */ justificatifs?: JustificatifPro[]; ouverte: boolean; onFermer: () => void; onEnregistrer: (d: DiplomePro, nouveaux: JustificatifPro[]) => Promise<void>; /** Absent : pas de « Retirer » (« Supprimer » est dans le menu de la carte). */ onRetirer?: (id: string) => Promise<void> }) {
   const { t } = useTranslation('candidat', { keyPrefix: 'profilPro.formation' })
   const { t: tc } = useTranslation()
   const schema = useMemo(
@@ -47,20 +47,19 @@ export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onE
     defaultValues: { type: diplome?.type ?? 'diplome', intitule: diplome?.intitule ?? '', etablissement: diplome?.etablissement ?? '', niveau: diplome?.niveau ?? '', annee: diplome?.annee ?? '' },
   })
   const e = formState.errors
-  const [fichier, setFichier] = useState<File>()
+  const [fichiers, setFichiers] = useState<File[]>([])
   const [erreurPiece, setErreurPiece] = useState<string>()
 
   const enregistrer = async (v: Valeurs) => {
     // Le justificatif est obligatoire (demande du 2026-12-30) : celui déjà joint suffit.
-    if (!fichier && !justificatif) {
+    if (!fichiers.length && !justificatifs.length) {
       setErreurPiece(t('erreurs.justificatif'))
       return
     }
     try {
       const id = diplome?.id ?? newId('dip')
-      // Le justificatif choisi est enregistré tout de suite (table `fichiers`), rattaché à la formation.
-      const joint = fichier ? await joindreFichier(fichier) : undefined
-      const j: JustificatifPro | undefined = joint && fichier ? { id: newId('just'), categorie: v.type === 'certification' ? 'certificat' : 'diplome', fichierId: joint.id, nom: fichier.name, taille: fichier.size, pour: id } : undefined
+      // Les justificatifs choisis sont enregistrés tout de suite (table `fichiers`), rattachés à la formation.
+      const nouveaux = await joindrePieces(fichiers, v.type === 'certification' ? 'certificat' : 'diplome', id)
       await onEnregistrer({
         ...diplome,
         id,
@@ -69,7 +68,7 @@ export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onE
         etablissement: v.etablissement.trim(),
         niveau: v.type === 'diplome' ? NIVEAUX_ETUDES.find((n) => n === v.niveau) : undefined,
         annee: v.annee,
-      }, j)
+      }, nouveaux)
       toast.success(diplome ? t('modifiee') : t('ajoutee'))
       onFermer()
     } catch (err) {
@@ -103,7 +102,7 @@ export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onE
           <Button variant="outline" onClick={onFermer}>
             {t('annuler')}
           </Button>
-          <Button loading={formState.isSubmitting} onClick={() => void handleSubmit(enregistrer, () => !fichier && !justificatif && setErreurPiece(t('erreurs.justificatif')))()}>
+          <Button loading={formState.isSubmitting} onClick={() => void handleSubmit(enregistrer, () => !fichiers.length && !justificatifs.length && setErreurPiece(t('erreurs.justificatif')))()}>
             {diplome ? t('enregistrer') : t('ajouter')}
           </Button>
         </>
@@ -135,9 +134,9 @@ export function FenetreFormation({ diplome, justificatif, ouverte, onFermer, onE
           <ListeDeroulante id="form-annee" valeur={watch('annee')} onChange={(v) => setValue('annee', v, { shouldValidate: formState.isSubmitted })} placeholder={t('anneeChoisir')} invalide={!!e.annee} options={annees().map((a) => ({ value: a, label: a }))} />
         </Champ>
       </div>
-      <ChampJustificatif titre={watch('type') === 'certification' ? t('justificatifCertificat') : t('justificatifDiplome')} existant={justificatif} fichier={fichier} requis erreur={erreurPiece} onFichier={(f) => {
-          setFichier(f)
-          if (f) setErreurPiece(undefined)
+      <ChampJustificatif titre={watch('type') === 'certification' ? t('justificatifCertificat') : t('justificatifDiplome')} existants={justificatifs} fichiers={fichiers} requis erreur={erreurPiece} onFichiers={(f) => {
+          setFichiers(f)
+          if (f.length) setErreurPiece(undefined)
         }} />
     </Fenetre>
   )

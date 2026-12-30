@@ -1,5 +1,6 @@
 import { getYear } from 'date-fns'
-import { data } from '@/data'
+import { data, newId } from '@/data'
+import { joindreFichier } from '@/shared/utils/fichiers'
 import type { CategorieJustificatif, Compte, JustificatifPro, ProfilPro } from '@/shared/types'
 
 /*
@@ -115,19 +116,31 @@ export async function enregistrerProfil(compteId: string, avant: ProfilPro | und
   return { profil: apres, revalide }
 }
 
+/** Le nombre de documents qu'on joint au plus à une formation, une expérience ou un projet (2026-12-30). */
+export const PIECES_PAR_ELEMENT = 5
+
 /**
- * Le justificatif d'une formation ou d'une expérience (2026-12-30) : celui
- * joint en l'ajoutant (`pour`), sinon, pour un ancien dossier, une pièce de sa
- * catégorie qui n'est rattachée à rien.
+ * Les documents joints à une formation, une expérience ou un projet
+ * (plusieurs possibles, 2026-12-30) : ceux qui lui sont rattachés (`pour`) ;
+ * pour la formation d'un ancien dossier (`categorie`), à défaut, une pièce de
+ * sa catégorie rattachée à rien.
  */
-export const justificatifDe = (liste: JustificatifPro[] | undefined, id: string, categorie: CategorieJustificatif) =>
-  (liste ?? []).find((j) => j.pour === id) ?? (liste ?? []).find((j) => j.categorie === categorie && !j.pour)
+export function piecesDuParcours(liste: JustificatifPro[] | undefined, id: string, categorie?: CategorieJustificatif) {
+  const siennes = (liste ?? []).filter((j) => j.pour === id)
+  if (siennes.length || !categorie) return siennes
+  const ancienne = (liste ?? []).find((j) => j.categorie === categorie && !j.pour)
+  return ancienne ? [ancienne] : []
+}
 
-/** La liste des pièces avec un nouveau justificatif : il remplace celui, pas encore vérifié, de la même formation ou expérience. */
-export const avecJustificatif = (liste: JustificatifPro[] | undefined, j: JustificatifPro) => [...(liste ?? []).filter((x) => !(x.pour === j.pour && !x.verifie)), j]
+/** Les fichiers choisis dans une fenêtre du parcours, enregistrés (table `fichiers`) et rattachés à leur élément. */
+export async function joindrePieces(fichiers: File[], categorie: CategorieJustificatif, pour: string): Promise<JustificatifPro[]> {
+  const pieces: JustificatifPro[] = []
+  for (const f of fichiers) {
+    const joint = await joindreFichier(f)
+    pieces.push({ id: newId('just'), categorie, fichierId: joint.id, nom: f.name, taille: f.size, pour })
+  }
+  return pieces
+}
 
-/** La liste des pièces sans celles, pas encore vérifiées, d'une formation ou d'une expérience retirée. */
+/** La liste des pièces sans celles, pas encore vérifiées, d'une formation, d'une expérience ou d'un projet retiré. */
 export const sansJustificatifDe = (liste: JustificatifPro[] | undefined, id: string) => (liste ?? []).filter((x) => !(x.pour === id && !x.verifie))
-
-/** La pièce jointe d'une expérience ou d'un projet : seulement celle qui lui est rattachée (facultative, 2026-12-30). */
-export const pieceJointeDe = (liste: JustificatifPro[] | undefined, id: string) => (liste ?? []).find((j) => j.pour === id)
