@@ -1100,7 +1100,8 @@
           "ouvrir": "Open my private office"
         }
       },
-      "typesRecherches": "Opportunity types sought"
+      "typesRecherches": "Opportunity types sought",
+      "metierCible": "Target job"
     }
   },
   "apprentissage": {

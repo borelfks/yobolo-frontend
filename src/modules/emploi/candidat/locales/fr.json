@@ -1100,7 +1100,8 @@
           "ouvrir": "Ouvrir mon bureau privé"
         }
       },
-      "typesRecherches": "Types d’opportunités recherchées"
+      "typesRecherches": "Types d’opportunités recherchées",
+      "metierCible": "Métier cible"
     }
   },
   "apprentissage": {

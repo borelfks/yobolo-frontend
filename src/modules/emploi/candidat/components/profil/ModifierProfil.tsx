@@ -331,7 +331,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     </>
   )
   const metiers = (
-    <Champ id="mp-metier" label={t('metier')} requis aide={t('metierAide')} erreur={e.metiers?.message}>
+    // « Métier cible » dans « Ciblage de mon projet » (demande du 2026-12-30) ; « Métier recherché » à la création.
+    <Champ id="mp-metier" label={creation ? t('metier') : te('metierCible')} requis aide={t('metierAide')} erreur={e.metiers?.message}>
       <ListeEtiquettes id="mp-metier" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('metierPlaceholder')} invalide={!!e.metiers} />
     </Champ>
   )
