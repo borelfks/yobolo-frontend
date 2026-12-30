@@ -5,7 +5,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
-import { ArrowRight, Briefcase, Building2, CalendarClock, CalendarDays, Check, CircleCheck, Eye, FileCheck2, FileText, GraduationCap, Globe, Info, Layers, Lightbulb, ListChecks, Mail, MapPin, MessageSquareText, Plus, ShieldCheck, Sparkles, Target, UserRound, X, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Briefcase, Building2, CalendarClock, CalendarDays, Check, CircleCheck, Eye, FileText, GraduationCap, Globe, Info, Layers, Lightbulb, ListChecks, Lock, Mail, MapPin, MessageSquareText, Plus, ShieldCheck, Sparkles, Target, UserRound, X, type LucideIcon } from 'lucide-react'
 import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
@@ -46,9 +46,11 @@ const ONGLETS: { cle: OngletProfil; icone: LucideIcon }[] = [
   { cle: 'parcours', icone: Layers },
   { cle: 'visibilite', icone: Eye },
 ]
-/** Les champs de chaque onglet (une erreur ouvre l'onglet qui la porte). */
-const CHAMPS_INFOS = ['prenom', 'nom', 'telephone', 'email']
-const CHAMPS_PROJET = ['pays', 'region', 'ville', 'metiers', 'filiere', 'domaine', 'contrats', 'disponibilite']
+/** Les champs de chaque onglet (une erreur ouvre l'onglet qui la porte, sauf si l'onglet ouvert la montre). */
+const CHAMPS_ONGLET: Partial<Record<OngletProfil, string[]>> = {
+  infos: ['prenom', 'nom', 'telephone', 'email', 'pays', 'region', 'ville', 'metiers', 'filiere', 'contrats'],
+  projet: ['pays', 'region', 'ville', 'metiers', 'filiere', 'domaine', 'contrats', 'disponibilite'],
+}
 /** Les pièces vérifiées montrées dans « Informations personnelles ». */
 const PIECES_VERIFIEES = ['identite', 'diplome'] as const
 
@@ -269,28 +271,41 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
   }
 
   /* Les groupes de champs, les mêmes à la création (rubriques) et à la modification (onglets). */
+  // « Vérifié » à côté du libellé, seulement quand c'est vrai (image du client, 2026-12-30) : le nom, quand la pièce
+  // d'identité est vérifiée par YIBOLO et le nom inchangé ; le téléphone, confirmé par son code et inchangé.
+  const verifie = <Badge variant="green" className="gap-1"><CircleCheck className="size-3.5" aria-hidden />{te('pieces.etats.verifie')}</Badge>
+  const nomVerifie = !creation && etatPiece('identite') === 'verifie' && watch('prenom') === depart.prenom && watch('nom') === depart.nom
+  const telephoneVerifie = !creation && !!compte.telephoneVerifie && chiffresDuNumero(watch('telephone')) === chiffresDuNumero(compte.telephone)
+  // L'identité (prénom, nom, naissance) et le contact (téléphone, e-mail) : l'un sous l'autre à la création ;
+  // à la modification, l'identité à côté des pièces vérifiées, le contact dessous (image du client).
+  const noms = (
+    <div className={creation ? 'grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3' : 'grid min-w-0 gap-3.5 sm:grid-cols-2'}>
+      <Champ id="mp-prenom" label={t('prenom')} requis erreur={e.prenom?.message} action={nomVerifie ? verifie : undefined}>
+        <Input id="mp-prenom" autoComplete="given-name" aria-invalid={!!e.prenom || undefined} {...register('prenom')} />
+      </Champ>
+      <Champ id="mp-nom" label={t('nom')} requis erreur={e.nom?.message} action={nomVerifie ? verifie : undefined}>
+        <Input id="mp-nom" autoComplete="family-name" aria-invalid={!!e.nom || undefined} {...register('nom')} />
+      </Champ>
+      <Champ id="mp-naissance" label={t('naissance')} facultatif>
+        <Input id="mp-naissance" type="date" {...register('naissance')} />
+      </Champ>
+    </div>
+  )
+  const contact = (
+    <div className="grid gap-3.5 sm:grid-cols-2">
+      <Champ id="mp-telephone" label={t('telephone')} requis aide={t('telephoneAide')} erreur={e.telephone?.message} action={telephoneVerifie ? verifie : undefined}>
+        <ChampTelephone id="mp-telephone" taille="md" autoComplete="tel" aria-invalid={!!e.telephone || undefined} {...register('telephone')} />
+        <CaseACocher label={tc('formulaire.whatsapp')} checked={watch('whatsapp')} onCheckedChange={(x) => setValue('whatsapp', x === true, { shouldDirty: true })} className="mt-1 text-meta" />
+      </Champ>
+      <Champ id="mp-email" label={t('email')} requis erreur={e.email?.message}>
+        <Input id="mp-email" type="email" autoComplete="email" aria-invalid={!!e.email || undefined} {...register('email')} />
+      </Champ>
+    </div>
+  )
   const identite = (
     <div className="flex min-w-0 flex-1 flex-col gap-3.5">
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        <Champ id="mp-prenom" label={t('prenom')} requis erreur={e.prenom?.message}>
-          <Input id="mp-prenom" autoComplete="given-name" aria-invalid={!!e.prenom || undefined} {...register('prenom')} />
-        </Champ>
-        <Champ id="mp-nom" label={t('nom')} requis erreur={e.nom?.message}>
-          <Input id="mp-nom" autoComplete="family-name" aria-invalid={!!e.nom || undefined} {...register('nom')} />
-        </Champ>
-        <Champ id="mp-naissance" label={t('naissance')} facultatif>
-          <Input id="mp-naissance" type="date" {...register('naissance')} />
-        </Champ>
-      </div>
-      <div className="grid gap-3.5 sm:grid-cols-2">
-        <Champ id="mp-telephone" label={t('telephone')} requis aide={t('telephoneAide')} erreur={e.telephone?.message}>
-          <ChampTelephone id="mp-telephone" taille="md" autoComplete="tel" aria-invalid={!!e.telephone || undefined} {...register('telephone')} />
-          <CaseACocher label={tc('formulaire.whatsapp')} checked={watch('whatsapp')} onCheckedChange={(x) => setValue('whatsapp', x === true, { shouldDirty: true })} className="mt-1 text-meta" />
-        </Champ>
-        <Champ id="mp-email" label={t('email')} requis erreur={e.email?.message}>
-          <Input id="mp-email" type="email" autoComplete="email" aria-invalid={!!e.email || undefined} {...register('email')} />
-        </Champ>
-      </div>
+      {noms}
+      {contact}
     </div>
   )
   const lieu = (
@@ -361,9 +376,10 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
       <ListeEtiquettes id="mp-metier" valeurs={watch('metiers')} onChange={(v) => setValue('metiers', v, choix)} placeholder={t('metierPlaceholder')} invalide={!!e.metiers} />
     </Champ>
   )
-  const types = (
+  // Le libellé se voit à la création et dans « Informations personnelles » ; caché sous le titre « Types d’opportunités recherchées ».
+  const champTypes = (libelle: boolean) => (
     <fieldset id="mp-contrats" className="flex flex-col gap-2" aria-invalid={!!e.contrats || undefined}>
-      <legend className={creation ? 'mb-2 text-sm font-bold text-foreground' : 'sr-only'}>
+      <legend className={libelle ? 'mb-2 text-sm font-bold text-foreground' : 'sr-only'}>
         {t('types')} <span className="text-destructive">*</span>
       </legend>
       {/* Sur une seule ligne, aussi sur téléphone (demande du 2026-12-30) : des cases serrées, « Contrat d’apprentissage » en entier sur deux lignes. */}
@@ -507,9 +523,9 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     setNouvelleLangue('')
     setAjoutLangue(false)
   }
-  const langues = (
+  const champLangues = (libelle: boolean) => (
     <fieldset className="flex flex-col gap-2.5">
-      <legend className={creation ? 'mb-2 text-sm font-bold text-foreground' : 'sr-only'}>{t('langues')}</legend>
+      <legend className={libelle ? 'mb-2 text-sm font-bold text-foreground' : 'sr-only'}>{t('langues')}</legend>
       {watch('langues').map((l) => (
         <div key={l} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:grid-cols-[140px_minmax(0,240px)_auto]">
           <b className="text-sm text-foreground max-sm:col-span-2">{l}</b>
@@ -576,7 +592,8 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
     (erreurs) => {
       // Une erreur dans un autre onglet l'ouvre, puis la page descend jusqu'au champ.
       const cles = Object.keys(erreurs)
-      const onglet = cles.some((c) => CHAMPS_INFOS.includes(c)) ? 'infos' : cles.some((c) => CHAMPS_PROJET.includes(c)) ? 'projet' : undefined
+      const dans = (o: OngletProfil) => cles.some((c) => CHAMPS_ONGLET[o]?.includes(c))
+      const onglet = dans(ongletActif) ? ongletActif : ONGLETS.find((o) => dans(o.cle))?.cle
       if (!creation && onglet && onglet !== ongletActif) {
         setOnglet(onglet)
         window.setTimeout(() => allerALErreur(), 50)
@@ -612,7 +629,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
           </RubriqueProfil>
           <RubriqueProfil icone={GraduationCap} titre={t('projet')} forcee={!!(e.metiers || e.filiere || e.domaine || e.contrats || e.disponibilite)}>
             {metiers}
-            {types}
+            {champTypes(true)}
             <div className="grid gap-3.5 sm:grid-cols-2">
               {ciblage}
               {disponibilite}
@@ -624,7 +641,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
           </RubriqueProfil>
           <RubriqueProfil icone={Globe} titre={t('competencesLangues')}>
             {competences}
-            {langues}
+            {champLangues(true)}
           </RubriqueProfil>
           <PiedFormulaire modifie={modifie} className="lg:justify-between">
             <Button type="button" variant="outline" disabled={!modifie || formState.isSubmitting} onClick={() => void brouillon()}>
@@ -649,28 +666,43 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
               <Carte className="gap-4">
                 {ongletActif === 'infos' && (
                   <>
+                    {/* Comme l'image du client (2026-12-30) : l'identité et les pièces vérifiées côte à côte, puis le lieu ;
+                        les préférences professionnelles ; la visibilité. Les mêmes champs que dans les autres onglets. */}
                     <GroupeChamps icone={UserRound} titre={t('personnelles')}>
-                      {identite}
+                      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_240px] md:gap-5">
+                        {noms}
+                        <ul className="flex flex-col gap-2.5 max-md:border-t max-md:border-border max-md:pt-3.5" aria-label={te('pieces.titre')}>
+                          {PIECES_VERIFIEES.map((c) => {
+                            const etat = etatPiece(c)
+                            return (
+                              <li key={c} className="flex flex-col gap-1.5 rounded-md border border-border px-3 py-2.5 text-sm">
+                                <b className="flex items-center gap-1.5 text-foreground">
+                                  <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                                  {te(`pieces.${c}`)}
+                                </b>
+                                <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                  <Badge variant={etat === 'verifie' ? 'green' : etat === 'envoye' ? 'amber' : 'gray'}>{te(`pieces.etats.${etat}`)}</Badge>
+                                  <Lien to={ROUTES.profilPro('pieces')} className="text-meta font-bold text-primary underline">
+                                    {te('pieces.lien')}
+                                  </Lien>
+                                </span>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </div>
+                      {contact}
+                      {lieu}
                     </GroupeChamps>
-                    {/* Les compétences, ici comme sur l'image du client (2026-12-30). */}
-                    <GroupeChamps icone={Sparkles} titre={t('competences')}>
+                    <GroupeChamps icone={Briefcase} titre={te('preferences')}>
+                      <div className="grid gap-3.5 sm:grid-cols-2">
+                        {metiers}
+                        {champFiliere}
+                      </div>
                       {competences}
-                    </GroupeChamps>
-                    <GroupeChamps icone={FileCheck2} titre={te('pieces.titre')}>
-                      <ul className="flex flex-col">
-                        {PIECES_VERIFIEES.map((c) => {
-                          const etat = etatPiece(c)
-                          return (
-                            <li key={c} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border py-2.5 text-sm first:border-t-0">
-                              <b className="min-w-0 flex-1 text-foreground">{te(`pieces.${c}`)}</b>
-                              <Badge variant={etat === 'verifie' ? 'green' : etat === 'envoye' ? 'amber' : 'gray'}>{te(`pieces.etats.${etat}`)}</Badge>
-                              <Lien to={ROUTES.profilPro('pieces')} className="text-sm font-bold text-primary underline">
-                                {te('pieces.lien')}
-                              </Lien>
-                            </li>
-                          )
-                        })}
-                      </ul>
+                      {champLangues(true)}
+                      {mobilite}
+                      {champTypes(true)}
                     </GroupeChamps>
                     <GroupeChamps icone={Eye} titre={te('visibilite.titre')}>
                       <label className="flex items-center gap-3 text-sm font-semibold text-foreground">
@@ -686,7 +718,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                 {ongletActif === 'projet' && (
                   <>
                     <GroupeChamps icone={ListChecks} titre={te('typesRecherches')}>
-                      {types}
+                      {champTypes(false)}
                     </GroupeChamps>
                     <GroupeChamps icone={Target} titre={te('ciblage')}>
                       {metiers}
@@ -723,7 +755,7 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                   <>
                     {parcours}
                     <GroupeChamps icone={Globe} titre={t('langues')}>
-                      {langues}
+                      {champLangues(false)}
                     </GroupeChamps>
                   </>
                 )}
