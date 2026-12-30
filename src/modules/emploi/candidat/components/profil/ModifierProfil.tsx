@@ -10,7 +10,7 @@ import { data, useCollection } from '@/data'
 import { useComptes, useDomainesActivite, useNomenclature, useRegions, useVillesDuDecoupage } from '@/data/hooks'
 import { ConfirmerNumero } from '@/modules/compte/auth/components/ConfirmerNumero'
 import { avecJustificatif, enregistrerProfil, justificatifDe, sansJustificatifDe } from '@/modules/emploi/candidat/candidatProfil'
-import { ChoixVisibilite, RubriqueProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
+import { RubriqueProfil } from '@/modules/emploi/candidat/components/profil/BlocsProfil'
 import { CarteParcours, EtatJustificatif, SectionParcours } from '@/modules/emploi/candidat/components/profil/ParcoursProfil'
 import { FenetreProjet } from '@/modules/emploi/candidat/components/profil/FenetreProjet'
 import { AsideProfil, EnTeteProfilCandidat, GroupeChamps, LigneReglage, OngletsFormulaire, type OngletProfil } from '@/modules/emploi/candidat/components/profil/CadreModifierProfil'
@@ -23,6 +23,7 @@ import { CaseACocher, Champ, ChampTelephone, Encadre, ListeDeroulante, ListeEtiq
 import { useMotsClesFilieres } from '@/shared/hooks/useMotsClesFilieres'
 import { useParametresRecherche } from '@/shared/hooks/useParametresRecherche'
 import { Badge } from '@/shared/shadcn/badge'
+import { RadioGroup, RadioGroupItem } from '@/shared/shadcn/radio-group'
 import { Switch } from '@/shared/shadcn/switch'
 import { Lien } from '@/shared/ui/Lien'
 import { Button } from '@/shared/shadcn/button'
@@ -715,9 +716,23 @@ export function ModifierProfil({ compte, profil, creation = false }: { compte: C
                     <div className="flex flex-col">
                       {/* Sans interrupteur : les deux choix dessous suffisent (demande du 2026-12-30). */}
                       <LigneReglage icone={Eye} titre={te('visibilite.profil')} texte={te('visibilite.profilTexte')} />
-                      <div className="flex flex-col gap-2 pb-3.5 pl-8">
-                        <b className="text-meta text-foreground">{te('visibilite.qui')}</b>
-                        <ChoixVisibilite court colonnes visible={watch('visible')} onChange={(x) => setValue('visible', x, choix)} />
+                      {/* Comme l'image du client : la question à gauche, les deux choix à droite, « Recommandé » sur le premier. */}
+                      <div className="flex flex-col gap-2.5 pb-3.5 pl-8 sm:flex-row sm:items-start sm:gap-6">
+                        <b id="mp-qui" className="text-meta text-foreground sm:w-44 sm:shrink-0 sm:pt-0.5">{te('visibilite.qui')}</b>
+                        <RadioGroup aria-labelledby="mp-qui" value={watch('visible') ? 'visible' : 'masque'} onValueChange={(v) => setValue('visible', v === 'visible', choix)} className="gap-2.5">
+                          <label className="flex cursor-pointer flex-wrap items-center gap-2 text-sm font-semibold text-foreground">
+                            <RadioGroupItem value="visible" />
+                            {te('visibilite.entreprisesVerifiees')}
+                            <Badge variant="green" className="gap-1">
+                              <ShieldCheck className="size-3.5" aria-hidden />
+                              {te('visibilite.recommande')}
+                            </Badge>
+                          </label>
+                          <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-foreground">
+                            <RadioGroupItem value="masque" />
+                            {te('visibilite.aucuneEntreprise')}
+                          </label>
+                        </RadioGroup>
                       </div>
                       <LigneReglage icone={FileText} titre={te('visibilite.cv')} texte={te('visibilite.cvTexte')}>
                         <Switch checked={watch('voirCv')} onCheckedChange={(x) => setValue('voirCv', x, choix)} aria-label={te('visibilite.cv')} />

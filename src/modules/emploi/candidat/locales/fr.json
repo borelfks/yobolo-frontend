@@ -1050,7 +1050,10 @@
         "suggereTexte": "Permettre à YIBOLO de recommander mon profil aux entreprises dont les besoins correspondent à mon métier, mes compétences et ma localisation.",
         "lieu": "Visibilité par localisation et mobilité",
         "cemac": "Mobilité CEMAC activée",
-        "modifier": "Modifier"
+        "modifier": "Modifier",
+        "entreprisesVerifiees": "Entreprises vérifiées YIBOLO",
+        "recommande": "Recommandé",
+        "aucuneEntreprise": "Aucune entreprise (profil privé)"
       },
       "aside": {
         "aria": "Aides du profil",

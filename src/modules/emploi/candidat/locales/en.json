@@ -1050,7 +1050,10 @@
         "suggereTexte": "Allow YIBOLO to recommend my profile to companies whose needs match my job, skills and location.",
         "lieu": "Visibility by location and mobility",
         "cemac": "CEMAC mobility on",
-        "modifier": "Edit"
+        "modifier": "Edit",
+        "entreprisesVerifiees": "Companies verified by YIBOLO",
+        "recommande": "Recommended",
+        "aucuneEntreprise": "No company (private profile)"
       },
       "aside": {
         "aria": "Profile help",
